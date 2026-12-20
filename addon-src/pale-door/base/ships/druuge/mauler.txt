@@ -45,5 +45,5 @@ Hulk
 #(MAULER)
 |-2|DREDGER
 #(Desc)
-Armored scrap-hauler.
-Heavy kinetic recoil cannon.
+Armored foundry-barge.
+Slag-shrapnel recoil cannon.

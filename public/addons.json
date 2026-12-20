@@ -13,9 +13,9 @@
     "id": "pale-door",
     "name": "Beyond the Pale Door 2.1 Total Conversion Pack",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=5",
-    "packVersion": 5,
-    "sizeBytes": 3940295,
+    "url": "/assets/pale-door.uqm?v=6",
+    "packVersion": 6,
+    "sizeBytes": 4554107,
     "required": true
   },
   "addons": [

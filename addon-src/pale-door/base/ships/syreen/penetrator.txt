@@ -45,5 +45,5 @@ ANDROSYNTH
 #(PENETRATOR)
 ECHO
 #(Desc)
-Lead-shielded survivor craft.
-Disrupts enemy crew minds.
+Lead-shielded interceptor.
+Twin stilettos & echo pulse.

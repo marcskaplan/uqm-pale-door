@@ -26,37 +26,37 @@
 #include "uqm/tactrans.h" // Kruzen: for sounds on April Fools
 #include "uqm/battle.h"
 
-// Core characteristics
-#define MAX_CREW 20
+// Core characteristics (Trader Krell's Astrolabe Cruiser: rapid-charge plasma + EMP)
+#define MAX_CREW 24
 #define MAX_ENERGY MAX_ENERGY_SIZE
 #define ENERGY_REGENERATION 1
 #define ENERGY_WAIT 4
-#define MAX_THRUST 36
+#define MAX_THRUST 38
 #define THRUST_INCREMENT 6
 #define THRUST_WAIT 4
-#define TURN_WAIT 4
+#define TURN_WAIT 3
 #define SHIP_MASS 7
 
-// Blaster Pulse
+// Rapid-Charge Solar Plasma
 #define WEAPON_ENERGY_COST 5
 #define WEAPON_WAIT 1
 #define MELNORME_OFFSET RES_SCALE (24)
-#define LEVEL_COUNTER 72
+#define LEVEL_COUNTER 42
 #define MAX_PUMP 4
-#define PUMPUP_SPEED DISPLAY_TO_WORLD (45)
-#define PUMPUP_LIFE 10
+#define PUMPUP_SPEED DISPLAY_TO_WORLD (50)
+#define PUMPUP_LIFE 13
 #define PUMPUP_DAMAGE 2
 #define MIN_PUMPITUDE_ANIMS 3
 #define NUM_PUMP_ANIMS 5
 #define REVERSE_DIR (BYTE)(1 << 7)
 
-// Confusion Pulse
-#define SPECIAL_ENERGY_COST 20
-#define SPECIAL_WAIT 20
-#define CMISSILE_SPEED DISPLAY_TO_WORLD (RES_SCALE (30))
-#define CMISSILE_LIFE 20
+// Bridge-EMP Disruptor Pulse
+#define SPECIAL_ENERGY_COST 14
+#define SPECIAL_WAIT 14
+#define CMISSILE_SPEED DISPLAY_TO_WORLD (RES_SCALE (36))
+#define CMISSILE_LIFE 22
 #define CMISSILE_HITS 200
-#define CMISSILE_DAMAGE 0
+#define CMISSILE_DAMAGE 1
 #define CMISSILE_OFFSET RES_SCALE (4)
 
 // HD

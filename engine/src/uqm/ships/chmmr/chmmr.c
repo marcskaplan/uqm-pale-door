@@ -24,35 +24,35 @@
 #include "uqm/globdata.h"
 #include "libs/mathlib.h"
 
-// Core characteristics
+// Core characteristics (Architect Conduit: radiant lattice dreadnought)
 #define MAX_CREW MAX_CREW_SIZE
 #define MAX_ENERGY MAX_ENERGY_SIZE
 #define ENERGY_REGENERATION 1
 #define ENERGY_WAIT 1
-#define MAX_THRUST 35
+#define MAX_THRUST 36
 #define THRUST_INCREMENT 7
 #define THRUST_WAIT 5
-#define TURN_WAIT 3
+#define TURN_WAIT 2
 #define SHIP_MASS 10
 
-// Laser
+// Prismatic Harmonic Laser
 #define WEAPON_ENERGY_COST 2
 #define WEAPON_WAIT 0
 #define CHMMR_OFFSET RES_SCALE (18)
-#define LASER_RANGE DISPLAY_TO_WORLD (RES_SCALE (150))
+#define LASER_RANGE DISPLAY_TO_WORLD (RES_SCALE (170))
 #define NUM_CYCLES 4
 
-// Tractor Beam
+// Harmonic Tractor Beam
 #define SPECIAL_ENERGY_COST 1
 #define SPECIAL_WAIT 0
 #define NUM_SHADOWS 5
 
-// Satellites
-#define NUM_SATELLITES 3
+// 4 Orbiting Crystal Zap-Nodes
+#define NUM_SATELLITES 4
 #define SATELLITE_OFFSET DISPLAY_TO_WORLD (RES_SCALE (64))
 #define SATELLITE_HITPOINTS 10
 #define SATELLITE_MASS 10
-#define DEFENSE_RANGE (UWORD)RES_SCALE (64)
+#define DEFENSE_RANGE (UWORD)RES_SCALE (72)
 #define DEFENSE_WAIT 2
 
 static RACE_DESC chmmr_desc =
@@ -222,10 +222,10 @@ initialize_megawatt_laser (ELEMENT *ShipPtr, HELEMENT LaserArray[])
 	LASER_BLOCK LaserBlock;
 	static const Color cycle_array[] =
 	{
-		BUILD_COLOR (MAKE_RGB15_INIT (0x17, 0x00, 0x00), 0x2B),
-		BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x03, 0x00), 0x7F),
-		BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x11, 0x00), 0x7B),
-		BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x03, 0x00), 0x7F),
+		BUILD_COLOR (MAKE_RGB15_INIT (0x08, 0x18, 0x1F), 0x4D),
+		BUILD_COLOR (MAKE_RGB15_INIT (0x10, 0x1F, 0x1F), 0x0B),
+		BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x1F, 0x18), 0x0F),
+		BUILD_COLOR (MAKE_RGB15_INIT (0x10, 0x1F, 0x1F), 0x0B),
 	};
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
@@ -369,11 +369,11 @@ chmmr_postprocess (ELEMENT *ElementPtr)
 				};
 				static const Color color_tab[] =
 				{
-					BUILD_COLOR (MAKE_RGB15_INIT (0x00, 0x00, 0x10), 0x53),
-					BUILD_COLOR (MAKE_RGB15_INIT (0x00, 0x00, 0x0E), 0x54),
-					BUILD_COLOR (MAKE_RGB15_INIT (0x00, 0x00, 0x0C), 0x55),
-					BUILD_COLOR (MAKE_RGB15_INIT (0x00, 0x00, 0x09), 0x56),
-					BUILD_COLOR (MAKE_RGB15_INIT (0x00, 0x00, 0x07), 0x57),
+					BUILD_COLOR (MAKE_RGB15_INIT (0x14, 0x1A, 0x1F), 0x0B),
+					BUILD_COLOR (MAKE_RGB15_INIT (0x0E, 0x16, 0x1F), 0x4D),
+					BUILD_COLOR (MAKE_RGB15_INIT (0x08, 0x12, 0x1C), 0x51),
+					BUILD_COLOR (MAKE_RGB15_INIT (0x05, 0x0C, 0x18), 0x53),
+					BUILD_COLOR (MAKE_RGB15_INIT (0x03, 0x07, 0x12), 0x55),
 				};
 				DWORD current_speed, max_speed;
 
@@ -584,7 +584,7 @@ spawn_point_defense (ELEMENT *ElementPtr)
 		LaserBlock.sender = SattPtr->playerNr;
 		LaserBlock.flags = IGNORE_SIMILAR;
 		LaserBlock.pixoffs = 0;
-		LaserBlock.color = BUILD_COLOR (MAKE_RGB15 (0x00, 0x01, 0x1F), 0x4D);
+		LaserBlock.color = BUILD_COLOR (MAKE_RGB15 (0x0A, 0x1F, 0x1F), 0x0B);
 		hPointDefense = initialize_laser (&LaserBlock);
 		if (hPointDefense)
 		{

@@ -20,33 +20,37 @@
 #include "druuge.h"
 #include "resinst.h"
 
-// Core characteristics
-#define MAX_CREW 14
+//// Core characteristics (Korrak Dredger: heavy foundry-barge with slag-shrapnel cannon)
+#define MAX_CREW 16
 #define MAX_ENERGY 32
 #define ENERGY_REGENERATION 1
-#define ENERGY_WAIT 50
-#define MAX_THRUST 20
-#define THRUST_INCREMENT 2
+#define ENERGY_WAIT 32
+#define MAX_THRUST 24
+#define THRUST_INCREMENT 3
 #define THRUST_WAIT 1
-#define TURN_WAIT 4
-#define SHIP_MASS 5
+#define TURN_WAIT 3
+#define SHIP_MASS 6
 
-// Mass Driver
+// Molten Slag-Cannon + Shrapnel Burst
 #define WEAPON_ENERGY_COST 4
 #define WEAPON_WAIT 10
 #define DRUUGE_OFFSET RES_SCALE (24)
 #define MISSILE_OFFSET RES_SCALE (6)
-#define MISSILE_SPEED DISPLAY_TO_WORLD (30)
+#define MISSILE_SPEED DISPLAY_TO_WORLD (34)
 #define MISSILE_LIFE 20
 #define MISSILE_RANGE (MISSILE_SPEED * MISSILE_LIFE)
 #define MISSILE_HITS 4
-#define MISSILE_DAMAGE 6
+#define MISSILE_DAMAGE 7
+#define SHRAPNEL_COUNT 3
+#define SHRAPNEL_DAMAGE 2
+#define SHRAPNEL_LIFE 6
+#define SHRAPNEL_SPEED DISPLAY_TO_WORLD (22)
 #define RECOIL_VELOCITY WORLD_TO_VELOCITY (DISPLAY_TO_WORLD (RES_SCALE (6)))
 #define MAX_RECOIL_VELOCITY (RECOIL_VELOCITY * 4)
 
 // Furnace
 #define SPECIAL_ENERGY_COST 16
-#define SPECIAL_WAIT 30
+#define SPECIAL_WAIT 26
 
 // HD
 #define MISSILE_SPEED_HD RES_SCALE (MISSILE_SPEED)
@@ -126,10 +130,62 @@ static RACE_DESC druuge_desc =
 };
 
 static void
+spawn_slag_shrapnel (ELEMENT *ElementPtr, COUNT impact_facing)
+{
+	STARSHIP *StarShipPtr;
+	MISSILE_BLOCK MissileBlock;
+	static const SBYTE fan_offsets[SHRAPNEL_COUNT] = { -2, 0, 2 };
+	COUNT i;
+
+	GetElementStarShip (ElementPtr, &StarShipPtr);
+	if (!StarShipPtr || !StarShipPtr->RaceDescPtr)
+		return;
+
+	MissileBlock.cx = ElementPtr->current.location.x;
+	MissileBlock.cy = ElementPtr->current.location.y;
+	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+	MissileBlock.sender = ElementPtr->playerNr;
+	MissileBlock.flags = IGNORE_SIMILAR;
+	MissileBlock.pixoffs = RES_SCALE (8);
+	MissileBlock.speed = RES_SCALE (SHRAPNEL_SPEED);
+	MissileBlock.hit_points = 1;
+	MissileBlock.damage = SHRAPNEL_DAMAGE;
+	MissileBlock.life = SHRAPNEL_LIFE;
+	MissileBlock.preprocess_func = NULL;
+	MissileBlock.blast_offs = MISSILE_OFFSET;
+
+	for (i = 0; i < SHRAPNEL_COUNT; ++i)
+	{
+		HELEMENT hShard;
+		COUNT shard_face = NORMALIZE_FACING (impact_facing + fan_offsets[i]);
+
+		MissileBlock.face = shard_face;
+		MissileBlock.index = shard_face;
+		hShard = initialize_missile (&MissileBlock);
+		if (hShard)
+		{
+			ELEMENT *ShardPtr;
+
+			LockElement (hShard, &ShardPtr);
+			SetElementStarShip (ShardPtr, StarShipPtr);
+			UnlockElement (hShard);
+			PutElement (hShard);
+		}
+	}
+}
+
+static void
 cannon_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 		ELEMENT *ElementPtr1, POINT *pPt1)
 {
+	COUNT shell_facing = GetFrameIndex (ElementPtr0->next.image.frame);
+
 	weapon_collision (ElementPtr0, pPt0, ElementPtr1, pPt1);
+
+	if (ElementPtr0->state_flags & DISAPPEARING)
+	{
+		spawn_slag_shrapnel (ElementPtr0, shell_facing);
+	}
 
 	if ((ElementPtr1->state_flags & PLAYER_SHIP)
 			&& ElementPtr1->crew_level
@@ -143,9 +199,7 @@ cannon_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 		StarShipPtr->cur_status_flags &=
 				~(SHIP_AT_MAX_SPEED | SHIP_BEYOND_MAX_SPEED);
 
-		angle = FACING_TO_ANGLE (
-				GetFrameIndex (ElementPtr0->next.image.frame)
-				);
+		angle = FACING_TO_ANGLE (shell_facing);
 		DeltaVelocityComponents (&ElementPtr1->velocity,
 				COSINE (angle, RECOIL_VELOCITY),
 				SINE (angle, RECOIL_VELOCITY));

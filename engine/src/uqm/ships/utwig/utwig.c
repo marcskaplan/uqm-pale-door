@@ -23,23 +23,23 @@
 #include "uqm/globdata.h"
 #include "libs/mathlib.h"
 
-// Core characteristics
-#define MAX_CREW 20
-#define MAX_ENERGY 20
-#define ENERGY_REGENERATION 0
-#define ENERGY_WAIT 255
-#define MAX_THRUST 36
+// Core characteristics (Veshari Resonator: agile crystal bell-craft with gentle passive hum)
+#define MAX_CREW 22
+#define MAX_ENERGY 24
+#define ENERGY_REGENERATION 1
+#define ENERGY_WAIT 40
+#define MAX_THRUST 38
 #define THRUST_INCREMENT 6
-#define THRUST_WAIT 6
+#define THRUST_WAIT 5
 #define TURN_WAIT 1
 #define SHIP_MASS 8
 
-// Weapon
+// Weapon (6-beam Harmonic Chord with extended reach)
 #define WEAPON_ENERGY_COST 0
-#define WEAPON_WAIT 7
+#define WEAPON_WAIT 6
 #define UTWIG_OFFSET 9
-#define MISSILE_SPEED DISPLAY_TO_WORLD (RES_SCALE (30))
-#define MISSILE_LIFE 10
+#define MISSILE_SPEED DISPLAY_TO_WORLD (RES_SCALE (34))
+#define MISSILE_LIFE 12
 #define MISSILE_HITS 1
 #define MISSILE_DAMAGE 1
 #define MISSILE_OFFSET RES_SCALE (1)
