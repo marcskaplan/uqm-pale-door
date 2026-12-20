@@ -26,41 +26,42 @@
 #include "uqm/colors.h"
 #include <stdlib.h>
 
-// Core characteristics
+// Core characteristics (Penitent Anchorite: heavy iron-and-gold armored bastion)
 #define MAX_CREW MAX_CREW_SIZE
 #define MAX_ENERGY MAX_ENERGY_SIZE
 #define ENERGY_REGENERATION 1
 #define ENERGY_WAIT 4
-#define MAX_THRUST 30
+#define MAX_THRUST 28
 #define THRUST_INCREMENT 6
 #define THRUST_WAIT 6
 #define TURN_WAIT 4
-#define SHIP_MASS 10
+#define SHIP_MASS 12
 
-// Fusion blast
-#define WEAPON_ENERGY_COST 6
-#define WEAPON_WAIT 6
-#define MISSILE_SPEED DISPLAY_TO_WORLD (20)
+// Twin-Linked Anchor Lance (parallel dual sun-gold bolts from twin prow emitters)
+#define WEAPON_ENERGY_COST 7
+#define WEAPON_WAIT 7
+#define MISSILE_SPEED DISPLAY_TO_WORLD (24)
 #define MISSILE_LIFE 20
-#define MISSILE_HITS 10
-#define MISSILE_DAMAGE 6
+#define MISSILE_HITS 8
+#define MISSILE_DAMAGE 4
 #define MISSILE_OFFSET RES_BOOL (8, 21)
-#define URQUAN_OFFSET RES_SCALE (32)
+#define URQUAN_OFFSET RES_SCALE (24)
+#define LANCE_SIDE_OFFSET DISPLAY_TO_WORLD (RES_SCALE (8))
 
-// Fighters
-#define SPECIAL_ENERGY_COST 8
-#define SPECIAL_WAIT 9
+// Aegis Anchor-Drones (3-drone escort wing with cyan harmonic beams)
+#define SPECIAL_ENERGY_COST 9
+#define SPECIAL_WAIT 10
 #define FIGHTER_OFFSET RES_SCALE (4)
-#define FIGHTER_SPEED DISPLAY_TO_WORLD (RES_SCALE (8))
-#define ONE_WAY_FLIGHT 125
+#define FIGHTER_SPEED DISPLAY_TO_WORLD (RES_SCALE (10))
+#define ONE_WAY_FLIGHT 130
 #define TRACK_THRESHOLD 6
 #define FIGHTER_LIFE (ONE_WAY_FLIGHT + ONE_WAY_FLIGHT + 150)
 #define FIGHTER_HITS 1
 #define FIGHTER_MASS 0
-#define FIGHTER_WEAPON_WAIT 8
-#define FIGHTER_LASER_RANGE DISPLAY_TO_WORLD (RES_SCALE (40) + FIGHTER_OFFSET)
+#define FIGHTER_WEAPON_WAIT 7
+#define FIGHTER_LASER_RANGE DISPLAY_TO_WORLD (RES_SCALE (48) + FIGHTER_OFFSET)
 #define ION_LIFE 1
-#define START_ION_COLOR BUILD_COLOR_RGBA (0xfc, 0xb8, 0xfc, 0xff)
+#define START_ION_COLOR BUILD_COLOR_RGBA (0x38, 0xbd, 0xf8, 0xff)
 
 // HD
 #define MISSILE_SPEED_HD RES_SCALE (MISSILE_SPEED)
@@ -143,10 +144,10 @@ initialize_fusion (ELEMENT *ShipPtr, HELEMENT FusionArray[])
 {
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK MissileBlock;
+	COUNT perp_angle;
+	SIZE side_x, side_y;
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
-	MissileBlock.cx = ShipPtr->next.location.x;
-	MissileBlock.cy = ShipPtr->next.location.y;
 	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
 	MissileBlock.face = MissileBlock.index = StarShipPtr->ShipFacing;
 	MissileBlock.sender = ShipPtr->playerNr;
@@ -158,9 +159,20 @@ initialize_fusion (ELEMENT *ShipPtr, HELEMENT FusionArray[])
 	MissileBlock.life = MISSILE_LIFE;
 	MissileBlock.preprocess_func = NULL;
 	MissileBlock.blast_offs = MISSILE_OFFSET;
+
+	perp_angle = FACING_TO_ANGLE (MissileBlock.face) + QUADRANT;
+	side_x = COSINE (perp_angle, LANCE_SIDE_OFFSET);
+	side_y = SINE (perp_angle, LANCE_SIDE_OFFSET);
+
+	MissileBlock.cx = ShipPtr->next.location.x + side_x;
+	MissileBlock.cy = ShipPtr->next.location.y + side_y;
 	FusionArray[0] = initialize_missile (&MissileBlock);
 
-	return (1);
+	MissileBlock.cx = ShipPtr->next.location.x - side_x;
+	MissileBlock.cy = ShipPtr->next.location.y - side_y;
+	FusionArray[1] = initialize_missile (&MissileBlock);
+
+	return (2);
 }
 
 static void
@@ -179,7 +191,7 @@ fighter_postprocess (ELEMENT *ElementPtr)
 	LaserBlock.sender = ElementPtr->playerNr;
 	LaserBlock.flags = IGNORE_SIMILAR;
 	LaserBlock.pixoffs = FIGHTER_OFFSET;
-	LaserBlock.color = BUILD_COLOR (MAKE_RGB15 (0x1F, 0x1F, 0x0A), 0x0E);
+	LaserBlock.color = BUILD_COLOR (MAKE_RGB15 (0x0E, 0x1F, 0x1F), 0x0B);
 	Laser = initialize_laser (&LaserBlock);
 	if (Laser)
 	{
@@ -483,7 +495,7 @@ spawn_fighters (ELEMENT *ElementPtr)
 	delta_x = COSINE (FACING_TO_ANGLE (facing), DISPLAY_TO_WORLD (RES_SCALE (14)));
 	delta_y = SINE (FACING_TO_ANGLE (facing), DISPLAY_TO_WORLD (RES_SCALE (14)));
 
-	i = ElementPtr->crew_level > 2 ? 2 : 1;
+	i = ElementPtr->crew_level > 3 ? 3 : (ElementPtr->crew_level > 2 ? 2 : 1);
 	while (i-- && (hFighterElement = AllocElement ()))
 	{
 		SDWORD sx, sy;
@@ -515,7 +527,14 @@ spawn_fighters (ELEMENT *ElementPtr)
 		}
 
 		FighterElementPtr->current.location = ElementPtr->next.location;
-		if (i == 1)
+		if (i == 2)
+		{
+			FighterElementPtr->turn_wait = LEFT;
+			fighter_facing = NORMALIZE_FACING (facing);
+			FighterElementPtr->current.location.x += delta_x;
+			FighterElementPtr->current.location.y += delta_y;
+		}
+		else if (i == 1)
 		{
 			FighterElementPtr->turn_wait = LEFT;
 			fighter_facing = NORMALIZE_FACING (facing + 2);

@@ -280,7 +280,7 @@ SHIP_TEXT_OVERRIDES = {
         "Warden 3", "Warden 47", "Warden 10", "Warden 78", "Warden 52",
         "Warden 21",
         "PENITENT", "ANCHOR.",
-        "Ancient Ur-Quan splinter.\nHeavy fusion lance & drones.",
+        "Oathbound iron-gold cruiser.\nTwin lances & 3-drone wing.",
     ],
     "base/ships/kohrah/marauder.txt": [
         "Stillness", "Stillness", "Stillness",
@@ -290,7 +290,7 @@ SHIP_TEXT_OVERRIDES = {
         "Null 43", "Null 3", "Null 5", "Null 47", "Null 53",
         "Null 83",
         "STILLNESS", "V-SHARD",
-        "Herald of Below.\nSpinning rift-blades & hush-nova.",
+        "Obsidian herald of Below.\nPlasma-burst saws & hush-nova.",
     ],
     "base/ships/chmmr/avatar.txt": [
         "Architect", "Architect", "Architect",
