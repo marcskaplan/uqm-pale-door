@@ -52,3 +52,17 @@ Workflow: `.github/workflows/deploy-firebase.yml` (Firebase Hosting project `uqm
 - **Live production deploy:** Merging/pushing to `main` (or triggering `workflow_dispatch`) deploys the `live` channel to **https://uqm-web-new.web.app**.
 - **Base archive caching:** CI caches `public/assets/mm-0.8.5-content.uqm` across runs and fetches it from `https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm` on cache misses.
 - Always commit updated `public/assets/pale-door.uqm` (and any `addon-src/` / `scripts/story/` / `public/img/` changes) before opening a PR or merging.
+
+## Recompile WASM Engine (`engine/`)
+
+Use **Emscripten `3.1.74`** (newer 5.x–7.x `emsdk latest` builds regress `-pthread` + `-sASYNCIFY` main-thread locking in Super Melee):
+
+```bash
+source /path/to/emsdk/emsdk_env.sh   # activated with 3.1.74
+export EMSCRIPTEN=1
+cd engine
+./build.sh uqm -j$(nproc)
+cp UrQuanMasters.js UrQuanMasters.wasm ../public/wasm/
+```
+
+When shipping a new WASM binary or `pale-door.uqm`, bump `CACHE_VERSION` in `public/sw.js` (and `packVersion` in `public/addons.json` for `.uqm` pack changes) so returning browsers refresh cached assets.
