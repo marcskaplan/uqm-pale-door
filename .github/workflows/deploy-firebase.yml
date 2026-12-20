@@ -3,11 +3,19 @@ name: Deploy Beyond the Pale Door to Firebase Hosting
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  deploy:
+  preview:
+    name: Deploy PR Preview to Firebase Hosting
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,6 +32,43 @@ jobs:
         run: |
           mkdir -p public/assets
           curl -fSL -o public/assets/mm-0.8.5-content.uqm https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm
+
+      - name: Verify pale-door.uqm rebuild
+        run: python3 scripts/build-addon.py
+
+      - name: Deploy PR preview to Firebase Hosting (uqm-web-new)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UQM_WEB_NEW }}
+          expires: 7d
+          projectId: uqm-web-new
+
+  deploy:
+    name: Deploy Live to Firebase Hosting
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache base UQM 0.8.5 archive
+        id: cache-base
+        uses: actions/cache@v4
+        with:
+          path: public/assets/mm-0.8.5-content.uqm
+          key: uqm-mm-0.8.5-content-v1
+
+      - name: Fetch base UQM 0.8.5 archive (cached after first run)
+        if: steps.cache-base.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p public/assets
+          curl -fSL -o public/assets/mm-0.8.5-content.uqm https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm
+
+      - name: Verify pale-door.uqm rebuild
+        run: python3 scripts/build-addon.py
 
       - name: Deploy to Firebase Hosting (uqm-web-new)
         uses: FirebaseExtended/action-hosting-deploy@v0

@@ -1,0 +1,54 @@
+# AGENTS.md — *UQM: Beyond the Pale Door*
+
+Quick operational guide for developing, testing, and deploying this repository in local or cloud environments.
+
+## Key Paths
+
+- `scripts/story/` — Python modules defining world strings, hub dialogues, and faction dialogues (optional `studio_overrides.json` layers Story Studio edits on top).
+- `addon-src/pale-door/` — Custom artwork (`.png`/`.ani`), generated text overrides, and `pale-door.rmp`.
+- `public/` — Static web app (`index.html`, `app.js`, `style.css`, `sw.js`), compiled WASM (`public/wasm/`), and built addon pack (`public/assets/pale-door.uqm`).
+- `studio/Pale_Door_Story_Studio.html` — Standalone visual editor for portraits, dialogue, and world strings.
+- `engine/` — Modified UQM MegaMod 0.8.5 C source (Emscripten/WASM target).
+
+## Rebuild `pale-door.uqm`
+
+```bash
+python3 scripts/build-addon.py
+```
+
+- Uses repo-relative paths automatically (no hardcoded workspace paths).
+- Auto-downloads and caches the gitignored base archive `public/assets/mm-0.8.5-content.uqm` from `https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm` if it is not already present locally (override URL with `UQM_BASE_ARCHIVE_URL` if needed).
+- Enforces strict integrity checks: exact `#(TAG)` count/order, preserved `<% ... %>` Lua calls, subtitle track headers, and valid `pale-door.rmp` resource keys.
+- Outputs `public/assets/pale-door.uqm` and updates generated files under `addon-src/pale-door/`.
+
+## Apply Story Studio JSON Patches
+
+Export `pale-door-story-patch.json` from `studio/Pale_Door_Story_Studio.html`, then run:
+
+```bash
+python3 scripts/apply-studio-patch.py path/to/pale-door-story-patch.json
+```
+
+- Converts any dragged-and-dropped base64 portraits into 4-frame UQM comm sprites (`212x126` `.png` + `.ani`) and `640x360` web Codex thumbnails in `public/img/` (requires Pillow: `pip install pillow`).
+- Writes dialogue, planet, and device edits to `scripts/story/studio_overrides.json`.
+- Automatically invokes `scripts/build-addon.py` to rebuild and validate `public/assets/pale-door.uqm`.
+
+## Preview Locally
+
+1. Make sure `public/assets/mm-0.8.5-content.uqm` is cached locally (running `python3 scripts/build-addon.py` downloads it automatically).
+2. Start the COOP/COEP-enabled static dev server (required for WASM `SharedArrayBuffer`):
+
+```bash
+PORT=8081 node server.mjs
+```
+
+Open `http://localhost:8081` (or pass a different `PORT`).
+
+## Deploy via GitHub Actions
+
+Workflow: `.github/workflows/deploy-firebase.yml` (Firebase Hosting project `uqm-web-new`).
+
+- **Pull Request previews:** Opening or pushing to a same-repo PR targeting `main` rebuilds/validates `pale-door.uqm` and deploys a temporary Firebase Hosting preview channel (expires after 7 days), posting the preview URL directly on the PR.
+- **Live production deploy:** Merging/pushing to `main` (or triggering `workflow_dispatch`) deploys the `live` channel to **https://uqm-web-new.web.app**.
+- **Base archive caching:** CI caches `public/assets/mm-0.8.5-content.uqm` across runs and fetches it from `https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm` on cache misses.
+- Always commit updated `public/assets/pale-door.uqm` (and any `addon-src/` / `scripts/story/` / `public/img/` changes) before opening a PR or merging.
