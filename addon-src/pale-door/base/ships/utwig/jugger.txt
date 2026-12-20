@@ -48,4 +48,4 @@ Lumen
 |-2|RESONATOR
 #(Desc)
 Crystal bell-craft.
-Absorbent harmonic shields.
+Long-chord beams & hum-shield.

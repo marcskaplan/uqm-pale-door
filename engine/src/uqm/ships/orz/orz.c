@@ -25,42 +25,43 @@
 #include "uqm/globdata.h"
 #include "libs/mathlib.h"
 
-// Core characteristics
-#define MAX_CREW 16
-#define MAX_ENERGY 20
+// Core characteristics (Orz Nemesis: abyssal cephalopod-cruiser with twin turret)
+#define MAX_CREW 18
+#define MAX_ENERGY 24
 #define ENERGY_REGENERATION 1
-#define ENERGY_WAIT 6
-#define MAX_THRUST 35
-#define THRUST_INCREMENT 5
+#define ENERGY_WAIT 5
+#define MAX_THRUST 36
+#define THRUST_INCREMENT 6
 #define THRUST_WAIT 0
 #define TURN_WAIT 1
 #define SHIP_MASS 4
 
-// Howitzer
-#define WEAPON_ENERGY_COST (MAX_ENERGY / 3)
+// Twin-Barrel Rotating Howitzer
+#define WEAPON_ENERGY_COST 5
 #define WEAPON_WAIT 4
 #define ORZ_OFFSET 9
-#define MISSILE_SPEED DISPLAY_TO_WORLD (30)
-#define MISSILE_LIFE 12
+#define TURRET_SIDE_OFFSET DISPLAY_TO_WORLD (RES_SCALE (4))
+#define MISSILE_SPEED DISPLAY_TO_WORLD (34)
+#define MISSILE_LIFE 13
 #define MISSILE_HITS 2
-#define MISSILE_DAMAGE 3
+#define MISSILE_DAMAGE 2
 #define MISSILE_OFFSET 1
 
-// Marine
+// Unmasked Boarding Marines
 #define SPECIAL_ENERGY_COST 0
 #define SPECIAL_WAIT 12
-#define MARINE_MAX_THRUST RES_SCALE (32)
+#define MARINE_MAX_THRUST RES_SCALE (34)
 #define MARINE_THRUST_INCREMENT RES_SCALE (8)
-#define MARINE_HIT_POINTS 3
+#define MARINE_HIT_POINTS 4
 #define MARINE_MASS_POINTS 1
 #define MAX_MARINES 8
-#define MARINE_WAIT 12
+#define MARINE_WAIT 11
 #define ION_LIFE 1
 #define START_ION_COLOR BUILD_COLOR (MAKE_RGB15 (0x1F, 0x15, 0x00), 0x7A)
 
 // Rotating Turret
 #define TURRET_OFFSET RES_SCALE (14)
-#define TURRET_WAIT 3
+#define TURRET_WAIT 2
 
 // HD
 #define MISSILE_SPEED_HD RES_SCALE (MISSILE_SPEED)
@@ -152,10 +153,10 @@ initialize_turret_missile (ELEMENT *ShipPtr, HELEMENT MissileArray[])
 	ELEMENT *TurretPtr;
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK MissileBlock;
+	COUNT perp_angle, i;
+	SIZE side_x, side_y;
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
-	MissileBlock.cx = ShipPtr->next.location.x;
-	MissileBlock.cy = ShipPtr->next.location.y;
 	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
 
 	LockElement (GetSuccElement (ShipPtr), &TurretPtr);
@@ -184,18 +185,28 @@ initialize_turret_missile (ELEMENT *ShipPtr, HELEMENT MissileArray[])
 	MissileBlock.life = MISSILE_LIFE;
 	MissileBlock.preprocess_func = NULL;
 	MissileBlock.blast_offs = MISSILE_OFFSET;
-	MissileArray[0] = initialize_missile (&MissileBlock);
 
-	if (MissileArray[0])
+	perp_angle = FACING_TO_ANGLE (MissileBlock.face) + QUADRANT;
+	side_x = COSINE (perp_angle, TURRET_SIDE_OFFSET);
+	side_y = SINE (perp_angle, TURRET_SIDE_OFFSET);
+
+	for (i = 0; i < 2; ++i)
 	{
-		ELEMENT *HowitzerPtr;
+		MissileBlock.cx = ShipPtr->next.location.x + (i == 0 ? side_x : -side_x);
+		MissileBlock.cy = ShipPtr->next.location.y + (i == 0 ? side_y : -side_y);
+		MissileArray[i] = initialize_missile (&MissileBlock);
 
-		LockElement (MissileArray[0], &HowitzerPtr);
-		HowitzerPtr->collision_func = howitzer_collision;
-		UnlockElement (MissileArray[0]);
+		if (MissileArray[i])
+		{
+			ELEMENT *HowitzerPtr;
+
+			LockElement (MissileArray[i], &HowitzerPtr);
+			HowitzerPtr->collision_func = howitzer_collision;
+			UnlockElement (MissileArray[i]);
+		}
 	}
 
-	return (1);
+	return (2);
 }
 
 static BYTE

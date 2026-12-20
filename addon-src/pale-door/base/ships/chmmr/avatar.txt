@@ -45,5 +45,5 @@ Chorus
 #(AVATAR)
 |-1|CONDUIT
 #(Desc)
-Lattice-forged sentinel.
-Twin harmonic beams & nodes.
+Diamond lattice sentinel.
+Prism beam & 4 zap-nodes.

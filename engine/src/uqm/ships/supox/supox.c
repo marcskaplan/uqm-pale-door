@@ -22,24 +22,25 @@
 
 #include "libs/mathlib.h"
 
-// Core characteristics
-#define MAX_CREW 12
-#define MAX_ENERGY 16
+//// Core characteristics (Mycelid Spore-Pod: agile omnidirectional fungal-manta)
+#define MAX_CREW 16
+#define MAX_ENERGY 20
 #define ENERGY_REGENERATION 1
 #define ENERGY_WAIT 4
-#define MAX_THRUST 40
-#define THRUST_INCREMENT 8
+#define MAX_THRUST 44
+#define THRUST_INCREMENT 10
 #define THRUST_WAIT 0
 #define TURN_WAIT 1
 #define SHIP_MASS 4
 
-// Gob launcher
-#define WEAPON_ENERGY_COST 1
-#define WEAPON_WAIT 2
-#define SUPOX_OFFSET RES_SCALE (23)
+// Twin Bio-Spore Volley
+#define WEAPON_ENERGY_COST 2
+#define WEAPON_WAIT 3
+#define SUPOX_OFFSET RES_SCALE (20)
+#define SPORE_SIDE_OFFSET DISPLAY_TO_WORLD (RES_SCALE (5))
 #define MISSILE_OFFSET 2
-#define MISSILE_SPEED DISPLAY_TO_WORLD (30)
-#define MISSILE_LIFE 10
+#define MISSILE_SPEED DISPLAY_TO_WORLD (34)
+#define MISSILE_LIFE 13
 #define MISSILE_HITS 1
 #define MISSILE_DAMAGE 1
 
@@ -63,7 +64,7 @@ static RACE_DESC supox_desc =
 		SUPOX_RACE_STRINGS,
 		SUPOX_ICON_MASK_PMAP_ANIM,
 		SUPOX_MICON_MASK_PMAP_ANIM,
-		NULL, NULL, NULL
+		NULL, NULL, NULL,
 	},
 	{ /* FLEET_STUFF */
 		333 / SPHERE_RADIUS_INCREMENT * 2, /* Initial SoI radius */
@@ -195,10 +196,10 @@ initialize_horn (ELEMENT *ShipPtr, HELEMENT HornArray[])
 {
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK MissileBlock;
+	COUNT perp_angle;
+	SIZE side_x, side_y;
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
-	MissileBlock.cx = ShipPtr->next.location.x;
-	MissileBlock.cy = ShipPtr->next.location.y;
 	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
 	MissileBlock.face = MissileBlock.index = StarShipPtr->ShipFacing;
 	MissileBlock.sender = ShipPtr->playerNr;
@@ -210,8 +211,19 @@ initialize_horn (ELEMENT *ShipPtr, HELEMENT HornArray[])
 	MissileBlock.life = MISSILE_LIFE;
 	MissileBlock.preprocess_func = NULL;
 	MissileBlock.blast_offs = MISSILE_OFFSET;
+
+	perp_angle = FACING_TO_ANGLE (MissileBlock.face) + QUADRANT;
+	side_x = COSINE (perp_angle, SPORE_SIDE_OFFSET);
+	side_y = SINE (perp_angle, SPORE_SIDE_OFFSET);
+
+	MissileBlock.cx = ShipPtr->next.location.x + side_x;
+	MissileBlock.cy = ShipPtr->next.location.y + side_y;
 	HornArray[0] = initialize_missile (&MissileBlock);
-	return (1);
+
+	MissileBlock.cx = ShipPtr->next.location.x - side_x;
+	MissileBlock.cy = ShipPtr->next.location.y - side_y;
+	HornArray[1] = initialize_missile (&MissileBlock);
+	return (2);
 }
 
 static void

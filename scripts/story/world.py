@@ -240,7 +240,7 @@ SHIP_TEXT_OVERRIDES = {
         "Hush", "Klang", "Vela", "Tonal", "Cadence",
         "Choral", "Lumen",
         "|-2|VESHARI", "|-2|RESONATOR",
-        "Crystal bell-craft.\nAbsorbent harmonic shields.",
+        "Crystal bell-craft.\nLong-chord beams & hum-shield.",
     ],
     "base/ships/druuge/mauler.txt": [
         "Korrak", "Korrak", "Korrak",
@@ -250,7 +250,7 @@ SHIP_TEXT_OVERRIDES = {
         "Smelt", "Tongs", "Bellows", "Clinker", "Rust",
         "Hulk",
         "|-2|KORRAK", "|-2|DREDGER",
-        "Armored scrap-hauler.\nHeavy kinetic recoil cannon.",
+        "Armored foundry-barge.\nSlag-shrapnel recoil cannon.",
     ],
     "base/ships/supox/blade.txt": [
         "Mycelid", "Mycelid", "Mycelid",
@@ -260,7 +260,7 @@ SHIP_TEXT_OVERRIDES = {
         "Loom", "Bramble", "Nectar", "Grove", "Chorus",
         "Thallus",
         "|-2|MYCELID", "|-2|SPORE-POD",
-        "Agile fungal archive-ship.\nOmnidirectional drift thrusters.",
+        "Fungal manta-craft.\nTwin bio-spores & drift-jets.",
     ],
     "base/ships/syreen/penetrator.txt": [
         "Androsynth", "Androsynth", "Androsynth",
@@ -270,7 +270,7 @@ SHIP_TEXT_OVERRIDES = {
         "Juno", "Bram", "Tessa", "Orin", "Lyra",
         "Echo-7",
         "ANDROSYNTH", "ECHO",
-        "Lead-shielded survivor craft.\nDisrupts enemy crew minds.",
+        "Lead-shielded interceptor.\nTwin stilettos & echo pulse.",
     ],
     "base/ships/urquan/dreadnought.txt": [
         "Penitent", "Penitent", "Penitent",
@@ -300,7 +300,7 @@ SHIP_TEXT_OVERRIDES = {
         "Quartz", "Helios", "Crystalline", "Aegis", "Vertex",
         "Chorus",
         "|-1|ARCHITECT", "|-1|CONDUIT",
-        "Lattice-forged sentinel.\nTwin harmonic beams & nodes.",
+        "Diamond lattice sentinel.\nPrism beam & 4 zap-nodes.",
     ],
 }
 

@@ -45,5 +45,5 @@ Thallus
 #(BLADE)
 |-2|SPORE-POD
 #(Desc)
-Agile fungal archive-ship.
-Omnidirectional drift thrusters.
+Fungal manta-craft.
+Twin bio-spores & drift-jets.

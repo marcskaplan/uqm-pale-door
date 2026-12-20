@@ -23,32 +23,33 @@
 #include "../../setupmenu.h"
 #include "libs/mathlib.h"
 
-// Core characteristics
+// Core characteristics (Androsynth Echo: sleek lead-shielded phase interceptor)
 #define SYREEN_MAX_CREW_SIZE MAX_CREW_SIZE
-#define MAX_CREW 12
-#define MAX_ENERGY 16
+#define MAX_CREW 16
+#define MAX_ENERGY 20
 #define ENERGY_REGENERATION 1
-#define ENERGY_WAIT 6
-#define MAX_THRUST /* DISPLAY_TO_WORLD (8) */ 36
-#define THRUST_INCREMENT /* DISPLAY_TO_WORLD (2) */ 9
+#define ENERGY_WAIT 5
+#define MAX_THRUST 38
+#define THRUST_INCREMENT 9
 #define THRUST_WAIT 1
 #define TURN_WAIT 1
-#define SHIP_MASS 2
+#define SHIP_MASS 3
 
-// Particle Beam Stiletto
-#define WEAPON_ENERGY_COST 1
-#define WEAPON_WAIT 8
-#define SYREEN_OFFSET RES_SCALE (30)
-#define MISSILE_SPEED DISPLAY_TO_WORLD (30)
-#define MISSILE_LIFE 10
+// Twin Phase-Stiletto Burst
+#define WEAPON_ENERGY_COST 2
+#define WEAPON_WAIT 7
+#define SYREEN_OFFSET RES_SCALE (24)
+#define DAGGER_SIDE_OFFSET DISPLAY_TO_WORLD (RES_SCALE (4))
+#define MISSILE_SPEED DISPLAY_TO_WORLD (36)
+#define MISSILE_LIFE 12
 #define MISSILE_HITS 1
 #define MISSILE_DAMAGE 2
 #define MISSILE_OFFSET RES_SCALE (3)
 
-// Syreen song
+// Echo Resonance Pulse
 #define SPECIAL_ENERGY_COST 5
-#define SPECIAL_WAIT 20
-#define ABANDONER_RANGE RES_SCALE (208) /* originally SPACE_HEIGHT */
+#define SPECIAL_WAIT 16
+#define ABANDONER_RANGE RES_SCALE (230)
 #define MAX_ABANDONERS 8
 
 // HD
@@ -132,10 +133,10 @@ initialize_dagger (ELEMENT *ShipPtr, HELEMENT DaggerArray[])
 {
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK MissileBlock;
+	COUNT perp_angle;
+	SIZE side_x, side_y;
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
-	MissileBlock.cx = ShipPtr->next.location.x;
-	MissileBlock.cy = ShipPtr->next.location.y;
 	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
 	MissileBlock.face = MissileBlock.index = StarShipPtr->ShipFacing;
 	MissileBlock.sender = ShipPtr->playerNr;
@@ -147,9 +148,20 @@ initialize_dagger (ELEMENT *ShipPtr, HELEMENT DaggerArray[])
 	MissileBlock.life = MISSILE_LIFE;
 	MissileBlock.preprocess_func = NULL;
 	MissileBlock.blast_offs = MISSILE_OFFSET;
+
+	perp_angle = FACING_TO_ANGLE (MissileBlock.face) + QUADRANT;
+	side_x = COSINE (perp_angle, DAGGER_SIDE_OFFSET);
+	side_y = SINE (perp_angle, DAGGER_SIDE_OFFSET);
+
+	MissileBlock.cx = ShipPtr->next.location.x + side_x;
+	MissileBlock.cy = ShipPtr->next.location.y + side_y;
 	DaggerArray[0] = initialize_missile (&MissileBlock);
 
-	return (1);
+	MissileBlock.cx = ShipPtr->next.location.x - side_x;
+	MissileBlock.cy = ShipPtr->next.location.y - side_y;
+	DaggerArray[1] = initialize_missile (&MissileBlock);
+
+	return (2);
 }
 
 static void
