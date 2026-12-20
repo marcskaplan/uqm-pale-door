@@ -1,0 +1,11 @@
+#(MOTHER_ARK 1)
+ANDROSYNTH ECHO ARK:
+A colossal lead-clad sleeper vessel wedged into the canyon floor.
+Thousands of preserved Androsynth consciousness-cores wait inside,
+shielded from the Bleed by humming magnetic cages.
+
+#(MOTHER_ARK 2)
+ARK NAVIGATION LOG:
+'Only an Echo Shuttle piloted by Archivist Vance's crew can wake the
+dormant cores safely without drawing the attention of the Stillness.'
+

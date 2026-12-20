@@ -1,0 +1,548 @@
+#(=========== This is the PC intro script =========================)
+
+#( !!!WARNING!!! Do not mess with the timing of this script starting )
+#( from SYNC in Slide 1. The music is synchronized to the slides. If )
+#( you MUST change timing of a subtitle, make sure this change is    )
+#( balanced off by another subtitle within the same slide!           )
+
+#(Clear entire screen first; set size...)
+DIMS 320 240
+
+#(... and clear)
+CLS
+
+#(Set sequence dimensions; param1=width; param2=height)
+DIMS 320 200
+#(Everything is drawn within the clipping rect defined by DIMS, from 0, 0)
+
+#(Fade all to black; param1=fade time)
+FTB 0
+
+#(Set text fore color; 0xRRGGBB)
+TC FFFFFF
+#(Set text back color; 0xRRGGBB)
+TBC 000000
+#(Set text effect; Traced, None, others when added)
+TE TRACED
+
+#(Load font to use later)
+FONT1X 0 base/fonts/starcon.fon
+#(Load font to use later)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load font to use later)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+#(Load font to use later)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(************ Title Screen ******************************************)
+
+#(+++++++++++ Title 1 +++++++++++++++++++++++++++++++++)
+
+#(Set font to use)
+FONT 0
+
+#(Set ANIM to draw slides from)
+ANI1X base/cutscene/intro/title.ani
+
+#(Set ANIM to draw slides from)
+ANI4X addons/mm-hd/cutscene/intro/title.ani
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC 000000
+
+#(Set text vertical position; can be T=top, B=bottom, M=middle)
+TVA B
+
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Fade-in a slide; param1=fade time)
+FTC 1500
+#(Wait)
+WAIT 2000
+#(Fade slide to black; param1=fade time)
+FTB 2000
+#(Wait)
+WAIT 500
+
+#(++++++++++++ Title 2 +++++++++++++++++++++++++++++++++++)
+
+#(Play music)
+MUSIC base/cutscene/intro/introx.mod
+
+#(Move sync point to current time index)
+RESYNC
+
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Fade-in a slide; param1=fade time)
+FTC 3000
+#(Synchronize)
+SYNC 5000
+#(Text fade-in)
+TFI THE UR-QUAN MASTERS:
+BEYOND THE PALE DOOR
+#(Synchronize)
+SYNC 8000
+#(Text fade-out)
+TFO
+#(Wait)
+WAIT 200
+#(Text fade-in)
+TFI An original total-conversion story
+built on UQM MegaMod 0.8.5
+#(Synchronize)
+SYNC 12000
+#(Text fade-out)
+TFO
+#(Wait)
+WAIT 200
+#(Text fade-in)
+TFI Based on the open-source legacy
+of Fred Ford & Paul Reiche III
+
+#(Synchronize)
+SYNC 16000
+
+#(Fade slide to black; param1=fade time)
+FTB 3000
+
+#(************* Slides *********************************************)
+
+#(Set font to use)
+FONT 1
+
+#(Set ANIM to draw slides from)
+ANI base/cutscene/intro/intro.ani
+
+#(Set ANIM to draw slides from)
+ANI4X addons/mm-hd/cutscene/intro/intro.ani
+
+#(Set text vertical position; can be T=top, B=bottom, M=middle)
+TVA T
+
+#(++++++++++++++++++++ Slide 1 ++++++++++++++++++++++++)
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC 1018BC
+
+#(!!! Milestone Sync 1 !!!)
+SYNC 20000
+
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Fade-in a slide; param1=fade time)
+FTC 700
+#(Text fade-in)
+TFI Four years after the fall
+of the Sa-Matra...
+#(Wait)
+WAIT 2500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Year 2159. Peace held across
+the Orion Arm...
+#(Wait)
+WAIT 3000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Until the Arilou Lalee'lay sent
+a desperate, midnight summons.
+#(!!! Milestone Sync 2 !!!)
+SYNC 35000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Falayalaralfali was slipping
+out of its TrueSpace eddy.
+#(Wait)
+WAIT 2000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Something from Below was pulling
+their sanctuary into darkness.
+#(!!! Milestone Sync 3 !!!)
+SYNC 41000
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Your Precursor flagship answered
+the call through the Pale Door...
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+
+#(Wait)
+WAIT 700
+
+#(Fade slide to black; param1=fade time)
+FTB 700
+
+#(+++++++++++++++++++++ Slide 2 ++++++++++++++++++++++)
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC 707070
+
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Fade-in a slide; param1=fade time)
+FTC 700
+
+#(Text fade-in)
+TFI Alongside an Arilou Waystation,
+a Melnorme Bridge-Trader...
+#(Wait)
+WAIT 3500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI ...and one terrified Spathi
+stowaway.
+#(Wait)
+WAIT 6000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Halfway through QuasiSpace,
+a catastrophic fatigue-storm struck.
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI The corridors of reality tore
+open like wet paper...
+#(Wait)
+WAIT 6500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI ...flinging your ships forty
+thousand light-years from Sol.
+#(Wait)
+WAIT 6500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI No star charts matched.
+No Earth beacons answered.
+#(Wait)
+WAIT 3500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Only a pale, mist-wrapped cluster
+of unknown suns lay ahead.
+#(Wait)
+WAIT 3000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 700
+
+#(Fade slide to black; param1=fade time)
+FTB 700
+
+#(+++++++++++++++++++++++ Slide 3 +++++++++++++++++++++++++++)
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC FCA030
+
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Fade-in a slide; param1=fade time)
+FTC 700
+
+#(Text fade-in)
+TFI Caretaker Laleel named this
+uncharted exile: The Pale Drift.
+#(Wait)
+WAIT 3000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Here, vast Still Zones spread
+quietly between the stars...
+#(Wait)
+WAIT 4500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Where whole civilizations go
+Numb -- losing memory and will.
+#(Wait)
+WAIT 4500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI And here, the Arilou whispered
+a confession centuries old...
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI They had not called you by
+accident.
+#(Wait)
+WAIT 3000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+
+#(Wait)
+WAIT 700
+
+#(Fade slide to black; param1=fade time)
+FTB 700
+
+#(+++++++++++++++++++++++ Slide 4 +++++++++++++++++++++++++++)
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC FC480C
+
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Fade-in a slide; param1=fade time)
+FTC 700
+
+#(Text fade-in)
+TFI They brought humanity through
+the Pale Door for one reason:
+#(Wait)
+WAIT 4500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Human minds carry a fierce,
+chaotic static the Stillness
+cannot erase.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Now the Lantern Waystation
+orbits a lonely yellow star.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Your flagship, the Vanguard,
+stands fueled and ready.
+#(Wait)
+WAIT 3500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI To seal the Bleed -- and reopen
+the Long Door Home --
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI You must recover the Five
+Harmonic Anchors across the Drift.
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+
+#(Wait)
+WAIT 700
+
+#(Fade slide to black; param1=fade time)
+FTB 700
+
+#(+++++++++++++++++++++++ Slide 5 +++++++++++++++++++++++++++)
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC 000000
+
+#(Draw slide; param1=ANI index)
+DRAW 4
+#(Fade-in a slide; param1=fade time)
+FTC 700
+
+#(Text fade-in)
+TFI Unite crystal bell-makers, scrap
+lords, fungal archivists, and
+forgotten Ur-Quan Penitents...
+#(Wait)
+WAIT 6000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 4
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Uncover the surviving Androsynth
+hiding in lead-lined bunkers...
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 4
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Trace the Precursor evacuation
+trail toward an Eleventh Rainbow World...
+#(Wait)
+WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 4
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Confront the Voice of Below
+at the Threshold itself...
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 4
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI And light the Pale Drift before
+the galaxy forgets its own name.
+#(Wait)
+WAIT 6000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 4
+
+#(Wait)
+WAIT 700
+
+#(Fade slide to black; param1=fade time)
+FTB 700
+
+#(***************************** The End ********************************)

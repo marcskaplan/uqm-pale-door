@@ -1,0 +1,334 @@
+#(HELLO_SAMATRA)	urquan-000.ogg
+You dare approach the Threshold itself?!
+Even knowing the Voice of Below sleeps behind this rift, you bring a Precursor flagship here?
+Stand down or be broken upon the Anchorite line!
+
+#(SENSE_EVIL)	urquan-001.ogg
+WAIT!! That harmonic signature -- you carry true Precursor Anchor resonance!!
+Hold fire... my carapace rings clear... speak, Precursor heir!
+
+#(INIT_URQUAN_WAKE_UP)	urquan-002.ogg
+Stand down all lances! Look at that vessel's Anchor harmonics -- the Bleed cannot touch them!
+Captain... for two centuries we believed only endless quarantine could hold back the Stillness.
+Speak the Oath of the Anchor -- show us you truly came to seal the Threshold!
+
+#(where_am_i)
+Hey!? Where am I?
+
+#(YOU_ARE_HERE)	urquan-003.ogg
+Your insubordination is intolerable!
+You MUST obey the slave laws, or face our gruesome punishment!
+
+#(why_does_my_head_hurt)
+Why does my head hurt?
+
+#(HURTS_BECAUSE)	urquan-004.ogg
+You forget that the consequences of your misbehavior
+will cause great suffering for your entire people.
+
+#(what_about_2_weeks)
+Wow!? Where did the last two weeks go?
+
+#(ABOUT_2_WEEKS)	urquan-005.ogg
+We have been lenient with your species, because you are so immature.
+Now this attitude has changed.
+You WILL be held responsible for your malfeasance!
+
+#(compulsion)
+Whoa! I must have been under some form of weird mental compulsion.
+
+#(WHAT_COMPULSION)	urquan-006.ogg
+WHAT DID YOU SAY?!
+COMPULSION!?
+WHAT HAPPENED?! EXPLAIN!
+
+#(wascally_little_guy)
+It was this wascally little guy in Umgah space. He did it!
+
+#(WHAT_IT_LOOK_LIKE)	urquan-007.ogg
+WHAT DID THE CREATURE LOOK LIKE?!
+
+#(terran_amphibian)
+It resembled a large, terran amphibian.
+
+#(talking_pet_on_steroids)
+It looked like one of your Talking Pets on brain steroids.
+
+#(BAD_NEWS)	urquan-008.ogg
+A Echo Translator with compulsion powers!
+This is grave news indeed, the worst in millennia!
+We will speed the war against our cousins, the Stillness
+then we shall deal with this neo-Dnyarri, this Echo Translator.
+Alien Captain! You have done a service for us greater than you can possibly imagine.
+Your reward is continued survival, and if you return to Earth and destroy your vessel IMMEDIATELY
+we will abolish all punishment against you and your species.
+Now leave!... and never return.
+
+#(turd_and_toad)
+Kind of like a cross between a turd and a toad.
+
+#(WHAT_IS_TURD_AND_TOAD)	urquan-009.ogg
+These references are obscure. Respecify.
+
+#(alien_mind_control)
+I think I was attacked by some form of alien mind control!
+
+#(WHAT_FELT_LIKE)	urquan-010.ogg
+WHAT?!! OH NO!!!
+IT CANNOT BE!
+QUICK HUMAN! TELL ME: WHAT DID IT FEEL LIKE, THIS COMPULSION?
+
+#(possessed_by_devil)
+I am fairly sure that I was possessed by the devil.
+
+#(STUPID_DEVIL)	urquan-011.ogg
+Devil? The only real devils are the ones flying the dark ships, human
+the murderous Stillness.
+NOW GIVE ME THE INFORMATION I DEMAND!
+
+#(falling_asleep)
+It was like I fell asleep, or was unconscious.
+
+#(someone_else_controlled)
+I felt like someone had control of my mind and my body.
+
+#(SOUNDS_FAMILIAR)	urquan-012.ogg
+This sounds all too familiar... yes, the nightmare begins again.
+Perhaps we should contact the Stillness Primat, explain to her.
+No, they will not believe. They are too stubborn and simple-minded.
+They will not see the danger until it is too late!
+Human, begone! Leave my sight! We must defeat the Stillness speedily
+so that we can attend to this new Dnyarri menace.
+
+#(before_coffee)
+Kind of like the screen went dark, and then POW! here you were.
+
+#(EXPLAIN)	urquan-013.ogg
+WHAT DO YOU MEAN?! ELUCIDATE!
+
+#(why_explain)
+Why should I explain this to you? You're just going to try to kill me!
+
+#(MUST_EXPLAIN)	urquan-014.ogg
+Human. We Ur-Quan never lie. NEVER!
+It is a weakness to lie, and as you haven't noticed, the Ur-Quan are not weak!
+So listen, and believe these words
+if what you say is true, you were in contact with a creature so horrible, so evil
+that it makes ANYTHING else you have ever known TRIVIAL by comparison.
+There is no equal to the Dnyarri's cruelty, to its love for torment.
+Dying a THOUSAND TIMES would be preferable to what is in store for you
+if we do not stop that creature.
+So tell me what I want to know, human. NOW!
+
+#(bye_init_hypno)
+Look, ah... this was all a mistake. A weird mistake. Bye!
+
+#(GOODBYE_AND_DIE_INIT_HYPNO)	urquan-015.ogg
+Your insolence knows no bounds!
+You will be punished.
+
+#(SUBSEQUENT_URQUAN_WAKE_UP)	urquan-016.ogg
+...and again you have violated our great battlefield
+interfered with our Doctrinal War!
+We were tolerant last time, and permitted you to escape.
+This time, you shall not be so fortunate.
+
+#(uh_oh)
+Uh oh.
+
+#(NO_UH_OH)	urquan-017.ogg
+It is as though your species' brain is too small to hold a simple thought
+such as, WE WILL KILL YOU FOR DISOBEYING!
+This is not a complex idea.
+
+#(stop_meeting)
+We have just GOT to stop meeting like this!
+
+#(NO_STOP_MEETING)	urquan-018.ogg
+You boldly enter our space! Approach this Dreadnought as though it were a recreation base
+and then play the dumb hominid?
+Who do you take us for, Captain... Spathi!?
+
+#(bye_sub_hypno)
+Look, ah... big mistake! We're in a hurry! Goodbye.
+
+#(GOODBYE_AND_DIE_SUB_HYPNO)	urquan-019.ogg
+We cannot permit such disobedience from our slaves.
+You will make an example for the rest of our subordinates.
+
+#(CAUGHT_YA)	urquan-020.ogg
+SO! THE OFFSPRING HAS RETURNED TO ITS NEST!
+When you left this system, our ship was near enough to detect your translation into HyperSpace.
+Though we lost your HyperSpace spoor, we were able to backtrack your path here to this star system.
+And what did we FIND? An outlaw culture! Humans outside of a slave shield!
+You will note that this oversight has been rectified.
+Now, we shall finish the job.
+
+#(INIT_FLEE_HUMAN)	urquan-021.ogg
+So... it is the human slave.
+How strange. I would have thought your species was extinct by now.
+We have a suggestion for you.
+FLEE! Run as fast and as far as your ship will take you.
+
+#(SUBSEQUENT_FLEE_HUMAN)	urquan-022.ogg
+Human? You are a fool! Why are you still here?
+Flee!... before the Stillness find you!
+
+#(why_flee)
+Why should we run away?
+
+#(FLEE_BECAUSE)	urquan-023.ogg
+Because you are doomed if you remain here!
+Our Doctrinal War is over. We, the Kzer-Za, have lost.
+RUN HUMAN!
+Because if you do not run -- do not find somewhere to hide and nurture your species
+you are extinct, and we, who have tried to protect you
+are now powerless to stop the killing frenzy of the Stillness.
+
+#(what_happens_now)
+So what happens now?
+
+#(HAPPENS_NOW)	urquan-024.ogg
+Now the Stillness and their Eternal Doctrine have free reign in these stars.
+The Stillness will visit each of our slave races, staying only long enough
+to ensure than not one of the species remains alive.
+
+#(what_about_you)
+So what happens to you?
+
+#(ABOUT_US)	urquan-025.ogg
+Human, days ago, I would have killed you for your insolence
+but now... what is the use? You and your kind will receive the ultimate punishment soon enough.
+I will tell you what you wish to know.
+While the Stillness move through space, killing your neighboring species
+we shall remain here, guarding the trophy... the Threshold.
+When the Stillness are done with their dark business
+they will take possession of the Threshold, and then we will part ways
+traversing the galaxy in opposite directions, fulfilling our doctrines
+and preparing for our next Doctrinal War.
+
+#(bye_wars_over)
+Well, it's been less than uplifting. Bye.
+
+#(GOODBYE_WARS_OVER)	urquan-026.ogg
+The Anchorite cordon is lifted! Sail to the Threshold, Precursor heir -- the Iron Penitents salute you!
+
+#(SEND_MESSAGE)	urquan-027.ogg
+Attention interloper - heed this recorded message!
+This drone-vessel speaks with the voice and authority of the Ur-Quan.
+You are trespassing within Ur-Quan space.
+This world, Earth, may not be approached for any reason.
+Nor will hostilities against our orbital platform be tolerated.
+In addition, your ship does not respond to standard Hierarchy identification transmissions
+and is therefore deemed to be... independent.
+This is not permissible -- only subservience shall be tolerated.
+This drone now leaves to inform the Ur-Quan of your transgressions.
+You are commanded to remain here and await the arrival of the Ur-Quan.
+Disobedience will be punished.
+
+#(INIT_HELLO)	urquan-028.ogg
+Halt, small vessel! You cross the perimeter of the Iron Penitents!
+We are Ur-Quan -- yet neither Kzer-Za slavers nor Kohr-Ah destroyers.
+Centuries ago we followed a Precursor warning into this Drift and swore a Third Doctrine:
+THE PATH OF THE ANCHOR. Until the Bleed is sealed, none shall disturb our watch!
+
+#(SUBSEQUENT_HELLO_1)	urquan-029.ogg
+The Iron Penitents hold the Threshold Watch. State your purpose or yield, human.
+
+#(SUBSEQUENT_HELLO_2)	urquan-030.ogg
+Our Anchorite dreadnoughts endure so the Stillness does not consume the stars. Stand aside.
+
+#(SUBSEQUENT_HELLO_3)	urquan-031.ogg
+You carry a Precursor hull, yet your crew is fragile. Do not interfere with our penance.
+
+#(SUBSEQUENT_HELLO_4)	urquan-032.ogg
+The Path of the Anchor demands absolute vigilance. Withdraw from our cordon!
+
+#(you_must_surrender)
+Lower your shields, Penitents -- we are here to seal the Threshold together!
+
+#(NOPE)	urquan-033.ogg
+A Warden does not lay down his lance on empty words. Bring proof of the Anchors (Stillness Ward, Vault Seal, or Harmonic Core)!
+
+#(i_surrender)
+Okay. I guess I surrender.
+
+#(DISOBEDIENCE_PUNISHED)	urquan-034.ogg
+We will not kill your entire crew
+only those responsible for decision making
+specifically YOU, Captain, and your officers.
+
+#(i_wont_surrender)
+Nope! I won't surrender!
+
+#(BAD_CHOICE)	urquan-035.ogg
+You have made the incorrect choice
+and now you must suffer the consequences of your mistake.
+
+#(i_will_surrender)
+I really, really, honestly surrender. I mean it. No kidding.
+
+#(GOOD_CHOICE)	urquan-036.ogg
+Your wise decision has spared many of your crew the pain of death.
+However, as the commanding officer of your renegade vessel
+you will bear the full extent of the defined punishment
+which is death...
+
+#(key_phrase)
+By the Oath of the Anchor -- we carry the Precursor relics to seal the Threshold together!
+
+#(URQUAN_STORY)	urquan-037.ogg
+Before the Doctrinal Conflict tore our kin apart in the Orion Arm, our expedition traced a
+Precursor distress signal across QuasiSpace into the Pale Drift.
+We vowed never to enslave and never to cleanse -- only to anchor the breach until a worthy
+Precursor heir arrived with the Harmonic Anchors!
+You have proven your Oath! Our Anchorite dreadnoughts stand down from the Threshold cordon
+and pledge our shipyard schematics to your Lantern Accord!
+
+#(like_to_leave)
+I will leave now.
+
+#(INDEPENDENCE_IS_BAD)	urquan-038.ogg
+Your independence is too dangerous for us to tolerate.
+You shall be punished.
+
+#(whats_up_1)
+Why do you wish to enslave us?
+
+#(GENERAL_INFO_1)	urquan-039.ogg
+The Void-Shards of the Stillness are no longer Ur-Quan -- their minds were hollowed out by the Bleed
+and remade into silent heralds of Below.
+
+#(whats_up_2)
+You didn't answer my question. What's your problem?
+
+#(GENERAL_INFO_2)	urquan-040.ogg
+Guard the Harmonic Core well, Captain. Only the Lattice Architects can fuse it into your Precursor hull.
+
+#(whats_up_3)
+Hello? Ur-Quan? Are you paying attention to me?
+
+#(GENERAL_INFO_3)	urquan-041.ogg
+Our fallen sister-ship left an intact Anchor Core in the Drift -- deliver it through QuasiSpace to the Arilou Watchers!
+
+#(whats_up_4)
+You aren't much of a listener, are you?
+
+#(GENERAL_INFO_4)	urquan-042.ogg
+Should you break the Threshold, human, our long vigil will end -- and the Iron Penitents will know peace.
+
+#(OUT_TAKES) urquan-043.ogg
+Blah, blah, blah!
+Mary had a little lamb!
+I like to hold fuzzy little animals and give them huggie-wuggies.
+You are probably wondering why an Ur-Quan is saying such stupid things.
+Well, he isn't saying them. I am... that's right -- ME
+the little guy down in the corner.
+Since I've been stuck down here for this entire game
+translating `Submit or Die!' into about a hundred different languages
+I just thought I'd take this opportunity to express MY feelings.
+You want to know what I think?
+I think this whole game would have been better
+if they'd done it as a musical!
+That's what I think, but do the designers listen to me? NO!
+

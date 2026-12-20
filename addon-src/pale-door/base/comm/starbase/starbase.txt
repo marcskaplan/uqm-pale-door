@@ -1,0 +1,990 @@
+#(BEFORE_WE_GO_ON_1) starbase-000.ogg
+Captain, the Lantern's listening array caught something urgent while you were out.
+
+#(BEFORE_WE_GO_ON_2) starbase-001.ogg
+Hold a moment, Captain -- a new signal just broke through the Pale Drift static.
+
+#(BEFORE_WE_GO_ON_3) starbase-002.ogg
+Before you refit, Captain, there is a Drift bulletin you need to hear.
+
+#(BEFORE_WE_GO_ON_4) starbase-003.ogg
+Wait a second, Captain. The Lantern's harmonic sensors logged a new development.
+
+#(BEFORE_WE_GO_ON_5) starbase-004.ogg
+I have fresh intelligence from the outer Drift, Captain.
+
+#(BEFORE_WE_GO_ON_6) starbase-005.ogg
+Our Arilou scouts just transmitted a priority report to the Lantern.
+
+#(BEFORE_WE_GO_ON_7) starbase-006.ogg
+I know your holds are humming, Captain, but listen to this first.
+
+#(NORMAL_HELLO_A) starbase-007.ogg
+Welcome back to the Lantern, Captain <% state.sis.getCaptainName() %>. Your static is still bright.
+
+#(NORMAL_HELLO_B) starbase-008.ogg
+Greetings, Captain <% state.sis.getCaptainName() %>. The Lantern's cradles are ready.
+
+#(NORMAL_HELLO_C) starbase-009.ogg
+Always a relief to see your hull clear the mist, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_HELLO_D) starbase-010.ogg
+Ah, Captain <% state.sis.getCaptainName() %> -- still remembering your own name? Splendid.
+
+#(NORMAL_HELLO_E) starbase-011.ogg
+Hello, Captain <% state.sis.getCaptainName() %>. The Drift grew a little quieter while you were gone.
+
+#(NORMAL_HELLO_F) starbase-012.ogg
+The Lantern of Falayalaralfali stands at your service, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_HELLO_G) starbase-013.ogg
+Good to see you in one piece, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_HELLO_H) starbase-014.ogg
+May the Resonance hold strong, Captain <% state.sis.getCaptainName() %>.
+
+#(RETURN_HELLO) starbase-015.ogg
+Yes, Captain? What does the Vanguard need?
+
+#(NORMAL_GOODBYE_A) starbase-016.ogg
+Keep your hull singing, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_B) starbase-017.ogg
+Bring back plenty of Drift ore, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_C) starbase-018.ogg
+Return before the mist thickens, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_D) starbase-019.ogg
+Fair winds through the Pale Drift, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_E) starbase-020.ogg
+Try not to stare too long into the Still Zones, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_F) starbase-021.ogg
+The Lantern's beacon will stay lit for you, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_G) starbase-022.ogg
+Give the Voice of Below something noisy to chew on, Captain <% state.sis.getCaptainName() %>.
+
+#(NORMAL_GOODBYE_H) starbase-023.ogg
+Watch the horizon, Captain <% state.sis.getCaptainName() %>.
+
+#(LIGHT_LOAD_A) starbase-024.ogg
+Every ton of Drift ore strengthens the Vanguard against the Bleed, Captain <% state.sis.getCaptainName() %>.
+
+#(LIGHT_LOAD_B) starbase-025.ogg
+A modest haul this run, Captain <% state.sis.getCaptainName() %>, but the smelters welcome it.
+
+#(LIGHT_LOAD_C0) starbase-026.ogg
+Another light load, Captain <% state.sis.getCaptainName() %>.
+
+#(LIGHT_LOAD_C1) starbase-027.ogg
+Still, every crystal shard keeps the Lantern's tether burning.
+
+#(LIGHT_LOAD_D) starbase-028.ogg
+Only a handful of ore, Captain <% state.sis.getCaptainName() %>? The deeper systems hold richer veins.
+
+#(LIGHT_LOAD_E) starbase-029.ogg
+Small cargo today, Captain <% state.sis.getCaptainName() %>. Try the molten and emerald worlds out past Lantern Point.
+
+#(LIGHT_LOAD_F) starbase-030.ogg
+Not much in the bays this trip, Captain <% state.sis.getCaptainName() %>. Better hunting on the next jump.
+
+#(LIGHT_LOAD_G) starbase-030.ogg
+A slim harvest, Captain <% state.sis.getCaptainName() %>, yet every unit counts.
+
+#(MEDIUM_LOAD_A) starbase-031.ogg
+Solid mining work, Captain <% state.sis.getCaptainName() %>.
+
+#(MEDIUM_LOAD_B) starbase-032.ogg
+Well done, Captain <% state.sis.getCaptainName() %> -- the Lantern fabricators are humming.
+
+#(MEDIUM_LOAD_C) starbase-033.ogg
+Much appreciated, Captain <% state.sis.getCaptainName() %>.
+
+#(MEDIUM_LOAD_D) starbase-034.ogg
+Keep that ore flowing, Captain <% state.sis.getCaptainName() %>.
+
+#(MEDIUM_LOAD_E) starbase-035.ogg
+A respectable haul, Captain <% state.sis.getCaptainName() %>. Just imagine what an extra cargo bay would bring.
+
+#(MEDIUM_LOAD_F) starbase-036.ogg
+Good work, Captain <% state.sis.getCaptainName() %> -- we will convert every gram into Anchor-grade upgrades.
+
+#(MEDIUM_LOAD_G) starbase-037.ogg
+A fair Drift harvest, Captain <% state.sis.getCaptainName() %>.
+
+#(HEAVY_LOAD_A) starbase-038.ogg
+Magnificent haul, Captain <% state.sis.getCaptainName() %>! The Lantern shines brighter already!
+
+#(HEAVY_LOAD_B) starbase-039.ogg
+Now THAT is what I call a mother lode, Captain <% state.sis.getCaptainName() %>!
+
+#(HEAVY_LOAD_C) starbase-040.ogg
+Extraordinary work, Captain <% state.sis.getCaptainName() %>!
+
+#(HEAVY_LOAD_D) starbase-041.ogg
+Whoa, <% state.sis.getCaptainName() %> -- your cargo bays are practically singing under that weight!
+
+#(HEAVY_LOAD_E) starbase-042.ogg
+Keep bringing hauls like this, <% state.sis.getCaptainName() %>, and the Vanguard will outshine any Void-Shard!
+
+#(HEAVY_LOAD_F) starbase-043.ogg
+Superb piloting and prospecting, Captain <% state.sis.getCaptainName() %>.
+
+#(HEAVY_LOAD_G) starbase-044.ogg
+Pure Resonance fuel, Captain <% state.sis.getCaptainName() %>! Let us turn this ore into starship steel.
+
+#(STARBASE_IS_READY) starbase-045.ogg
+The Lantern's Precursor cradles are completely calibrated to the <% state.sis.getShipName() %>.
+You can now refit the <% state.sis.getShipName() %>, commission allied Drift escorts in the Lantern Dockyard,
+and offload minerals for Resource Units whenever you return.
+
+#(WHAT_KIND_OF_INFO) starbase-046.ogg
+Certainly, Captain. What corner of the Pale Drift shall we examine?
+
+#(WHICH_FUNCTION) starbase-047.ogg
+The Lantern can refit the Vanguard, build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.
+
+#(WHICH_HISTORY) starbase-048.ogg
+What part of the Drift's history -- or our exile from Sol -- do you want to review?
+
+#(WHICH_MISSION) starbase-049.ogg
+What aspect of sealing the Bleed and reopening the Long Door Home shall we discuss?
+
+#(OK_NO_NEED_INFO) starbase-050.ogg
+Understood, Captain. Anything else before you undock?
+
+#(ABOUT_FUEL) starbase-051.ogg
+The Lantern's siphon taps Lantern Prime's corona directly, providing pure HyperSpace fuel.
+Always check your orange fuel gauge before crossing wide gaps in the Pale Drift.
+If you ever run dry deep in the cluster, Trader Krell's Melnorme Bridge-Ship can sell emergency fuel.
+
+#(ABOUT_MODULES) starbase-052.ogg
+Your Precursor flagship is modular by design. At the Lantern we can fit fusion thrusters,
+turning jets, cargo bays, crew pods, fuel tanks, dynamos, point-defense lasers, and heavy cannons.
+Upgrading your thrusters and dynamos early will save your skin against Stillness patrols.
+
+#(ABOUT_CREW) starbase-053.ogg
+Several hundred volunteer Earth officers, Arilou technicians, and rescued Drift spacers
+are stationed aboard the Lantern, ready to crew the <% state.sis.getShipName() %> and your escort wing.
+Remember: each crew member you bring home alive adds human static against the Numbness.
+
+#(ABOUT_SHIPS) starbase-054.ogg
+Our automated Precursor dockyard can construct any allied ship class once that faction shares its schematics.
+You already have Arilou Skiffs unlocked; winning over the Veshari, Mycelids, Androsynth Echoes,
+and Iron Penitents will give you a fleet capable of storming the Threshold itself.
+
+#(ABOUT_RU) starbase-055.ogg
+Every ton of ore you offload here is converted into Resource Units (RU) inside the Lantern's fabricators.
+Use RU to outfit the Vanguard, replace lost landers, buy fuel, and build escort ships.
+
+#(ABOUT_MINERALS) starbase-056.ogg
+Radioactives and Exotic minerals yield the highest RU per ton -- look for hot inner worlds,
+tectonic crusts, and shimmering emerald or sapphire worlds out in the Drift.
+Be careful of lightning storms, quakes, and corrosive atmospheres when landing.
+
+#(ABOUT_LIFE) starbase-057.ogg
+The Lantern doesn't pay RU for biological specimens -- we need metals for the shipyard.
+HOWEVER, Trader Krell's Melnorme Bridge-Ship pays handsomely in Bridge Credits for Pale Drift lifeform data
+and Precursor Beacon (Rainbow World) coordinates!
+
+#(OK_ENOUGH_STARBASE) starbase-058.ogg
+What else can I tell you?
+
+#(OK_ENOUGH_MISSION) starbase-059.ogg
+What else can I tell you?
+
+#(GET_MINERALS) starbase-060.ogg
+Mine nearby mineral-rich worlds first to upgrade your Vanguard's thrusters, fuel tanks, and cargo bays.
+A fast ship with deep fuel reserves can explore the entire Pale Drift without ever getting stranded.
+
+#(ABOUT_ALIENS) starbase-061.ogg
+Every civilization in the Pale Drift has survived the Stillness in a different way.
+The Veshari use crystal song; the Korrak hoard scrap; the Mycelids root their memories in soil;
+the Androsynth Echoes hide in lead bunkers; and the Iron Penitents keep an eternal vigil.
+Speak first whenever you can -- diplomacy unlocks the Harmonic Anchors.
+
+#(MUST_DEFEAT) starbase-062.ogg
+We cannot simply outshoot the Voice of Below, Captain. The Stillness is a fissure in reality itself.
+To seal the Bleed and reopen the Long Door Home, we must recover the Five Harmonic Anchors,
+forge a resonant counter-charge around the Harmonic Core, break through the Void-Shard guards,
+and detonate the Resonance Pulse inside the Threshold itself.
+
+#(DEFEAT_LIKE_SO) starbase-063.ogg
+Three pillars will win this campaign: first, an upgraded Vanguard with maxed thrusters, dynamos, and weapons;
+second, an alliance of Drift factions to unlock the Five Harmonic Anchors;
+and third, the amplified Harmonic Core to collapse the Threshold tear for good.
+
+#(FIND_URQUAN) starbase-064.ogg
+The Iron Penitents and Stillness Void-Shards both patrol near the Threshold.
+Trader Krell's Melnorme intelligence network and the Arilou Watchers can pinpoint their constellations.
+
+#(FIGHT_URQUAN) starbase-065.ogg
+Stillness Void-Shards are terrifyingly fast and unleash an expanding hush-nova up close.
+Never brawl one head-on in an un-upgraded hull: invest in thrusters, point-defense lasers,
+and agile allied escorts like Veshari Resonators or Arilou Skiffs.
+
+#(ALLY_LIKE_SO) starbase-066.ogg
+Follow our five Anchor trails in order:
+1) Fire your Pale Door Key into QuasiSpace to visit the Arilou Watchers at Falayalaralfali.
+2) Meet the Mycelids at <% comm.getStarName("Beta Librae", "supox") %> & Veshari at <% comm.getStarName("Beta Aquarii", "utwig") %>.
+3) Aid Archivist Vance's Androsynth Echoes at <% comm.getStarName("Betelgeuse", "syreen") %> and visit Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %>!
+
+#(STRONG_LIKE_SO) starbase-067.ogg
+Mine exotic worlds for RU, trade bio-scans to Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %> for Precursor hull tech,
+and unlock allied shipyards by helping the factions of the Pale Drift.
+
+#(OK_ENOUGH_DEFEAT) starbase-068.ogg
+What else can we discuss?
+
+#(WHICH_ALIEN) starbase-069.ogg
+Which group of aliens?
+
+#(WHICH_WAR) starbase-070.ogg
+What about the War?
+
+#(WHICH_ANCIENT) starbase-071.ogg
+We have some data on this subject.  What do you want to know about?
+
+#(OK_ENOUGH_HISTORY) starbase-072.ogg
+Sure. Anything else?
+
+#(WHICH_ALLIANCE) starbase-073.ogg
+Okay, which race?
+
+#(WHICH_HIERARCHY) starbase-074.ogg
+Which species?
+
+#(ABOUT_OTHER) starbase-075.ogg
+Several outer constellations near <% comm.getConstellation("Giclas", "pkunk") %>, <% comm.swapIfSeeded("directly coreward ", "near the ") %><% comm.getConstellation("from", "zoqfot") %><% comm.swapIfSeeded(" Procyon", " constellation") %>, and <% comm.getConstellation("Draconis", "thraddash") %> went completely quiet before we arrived.
+Their worlds now hold only silent Precursor ruins -- including the Crystal Spindle at <% comm.getStarName("Gamma Krueger", "pkunk") %>
+and the Resonance Helix at <% comm.getStarName("Zeta Draconis", "aqua helix") %>!
+
+#(OK_ENOUGH_ALIENS) starbase-076.ogg
+Would you like information on any other aspect of history?
+
+#(ABOUT_SHOFIXTI) starbase-077.ogg
+The old outpost near <% comm.getStarName("Delta Gorno", "shofixti") %> fell silent to the Bleed long ago.
+Focus on our living allies across the Pale Drift instead, Captain.
+
+#(ABOUT_YEHAT) starbase-078.ogg
+Those ancient star-lanes fell silent before the fatigue-storm. Only empty ruins remain out there now.
+
+#(ABOUT_ARILOU) starbase-079.ogg
+My own people, Captain -- and I will not lie to you about us.
+Fire your Pale Door Key in HyperSpace to visit Falayalaralfali inside QuasiSpace.
+Bring them the Anchor Core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> to cut your Key cost to 1 fuel
+and claim the Precursor Flare Stabilizer!
+
+#(ABOUT_CHENJESU) starbase-080.ogg
+In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName("Procyon", "chmmr") %>.
+Activate the Arilou's Flare Stabilizer in orbit there to awaken them and fuse the Harmonic Core!
+
+#(ABOUT_MMRNMHRM) starbase-081.ogg
+The Lattice Architects at <% comm.getStarName("Procyon", "chmmr") %> build heavy Conduit sentinels
+whose Precursor crystal-matrix shares deep roots with your own Vanguard.
+
+#(ABOUT_SYREEN) starbase-082.ogg
+Archivist Vance and the Androsynth Echoes hide in lead-lined bunkers at <% comm.getStarName("Betelgeuse", "syreen") %>!
+They escaped the Orz purge through QuasiSpace and hold the Echo Shuttle needed to unlock the Stabilizer Vault
+at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
+
+#(OK_ENOUGH_ALLIANCE) starbase-083.ogg
+What other group of aliens are you interested in?
+
+#(ABOUT_URQUAN) starbase-084.ogg
+The Iron Penitents! A lost Ur-Quan splinter who swore a Third Doctrine: the Path of the Anchor.
+Bring them Anchor proof (the Stillness Ward, unlocked Stabilizer Vault, or Harmonic Core) and speak
+the Oath of the Anchor -- they will ally with you and lift their cordon around the Threshold!
+
+#(ABOUT_MYCON) starbase-085.ogg
+Those volcanic systems fell silent to the Bleed long ago -- only unguarded Precursor relics remain.
+
+#(ABOUT_SPATHI) starbase-086.ogg
+Scout Clench's stowaway pod crashed out on Quiet Rim (Planet 6 in this very Lantern system)!
+Pick him up safely whenever you're ready for a nervous extra escort.
+
+#(ABOUT_UMGAH) starbase-087.ogg
+That distant sector went silent under the Stillness long ago -- only quiet glass ruins remain there.
+
+#(ABOUT_ANDROSYNTH) starbase-088.ogg
+Back in Orion, the Androsynth vanished overnight when their dimensional drives drew the Orz.
+Check the ruins near <% comm.getStarName("Eta Vulpeculae", "androsynth") %> -- or fly straight to
+Archivist Vance's surviving Echo Vault at <% comm.getStarName("Betelgeuse", "syreen") %>!
+
+#(ABOUT_VUX) starbase-089.ogg
+Only silent, Numb ruins remain in those outer lanes. Focus on the living Drift factions instead.
+
+#(ABOUT_ILWRATH) starbase-090.ogg
+The raiders who once prowled near the Lattice Forge are long gone -- the Forge at <% comm.getStarName("Procyon", "chmmr") %> is clear.
+
+#(OK_ENOUGH_HIERARCHY) starbase-091.ogg
+What other group of aliens are you interested in?
+
+#(ABOUT_PRECURSORS) starbase-092.ogg
+Two hundred thousand years ago, the Precursors built ten Rainbow Beacons and Five Harmonic Anchors
+to hold back the Stillness. Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %>
+pays handsomely for Rainbow World coordinates and sells exact Drift intelligence!
+
+#(ABOUT_OLD_RACES) starbase-093.ogg
+Before the Drift fell quiet, an elder race near <% comm.getConstellation("Vulpeculae", "taalo protector") %>
+forged the Stillness Ward -- visit the Orz at <% comm.getStarName("Gamma Vulpeculae", "orz") %> or check
+<% comm.getStarName("Delta Vulpeculae", "taalo protector") %> to recover it!
+
+#(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
+For ten thousand years, the Arilou slipped into human skies in silver skiffs -- nudging your curiosity,
+preserving that wild creative static in your minds. We always feared the day Below would wake.
+Now that day has come.
+
+#(OK_ENOUGH_ANCIENT) starbase-095.ogg
+Would you like information on any other aspect of history?
+
+#(URQUAN_STARTED_WAR) starbase-096.ogg
+The Bleed began long before our fatigue-storm. Centuries ago, a fissure opened near
+<% comm.getConstellation("Orionis", "talking pet") %>, leaking a cold silence across the outer Drift.
+One by one, starfaring cultures forgot why they built starships.
+
+#(WAR_WAS_LIKE_SO) starbase-097.ogg
+The Iron Penitents fought a desperate holding action across <% comm.getConstellation("Luyten", "vux") %>
+and <% comm.getConstellation("Brahe", "mycon") %>, trying to wall off the expanding Still Zones.
+Without the Five Harmonic Anchors, even their Anchorite dreadnoughts could only slow the tide.
+
+#(LOST_WAR_BECAUSE) starbase-098.ogg
+When the Veshari's Great Chime cracked and the signals from <% comm.getStarName("Vela", "start colony") %>
+and <% comm.getStarName("Procyon", "chmmr") %> went dark, Falayalaralfali itself began slipping out of QuasiSpace.
+That is when the Arilou Watchers opened the Pale Door and called your flagship.
+
+#(AFTER_WAR) starbase-099.ogg
+Now all of us -- human, Arilou, Melnorme, and Drift survivor alike -- share one fragile harbor: the Lantern.
+Either we light the Five Harmonic Anchors and seal the Threshold, or the Pale Drift claims us too.
+
+#(OK_ENOUGH_WAR) starbase-100.ogg
+Would you like any information on any other aspect of history?
+
+#(STARBASE_BULLETIN_TAIL) starbase-101.ogg
+That's all for now, Captain.
+
+#(BETWEEN_BULLETINS) starbase-102.ogg
+also
+
+#(STARBASE_BULLETIN_1) starbase-103.ogg
+Captain! Scout Clench's Spathi crew has docked a trembling liaison pod at the Lantern.
+They insist they are 'bravely providing rear-echelon support' -- and their Eluder schematics are now in our Dockyard.
+
+#(STARBASE_BULLETIN_2) starbase-104.ogg
+Wonderful news, Captain! Archivist Vance's Androsynth Echoes have synced their lead-shielded navigation grids
+with the Lantern. Their Echo craft can now be built in our Dockyard!
+
+#(STARBASE_BULLETIN_3) starbase-105.ogg
+The Mycelid Chorus has rooted a living spore-relay into our hydroponics bay, Captain!
+They are delighted by the Vanguard's resonance, and their agile Spore-Pods are ready for construction.
+
+#(STARBASE_BULLETIN_4) starbase-106.ogg
+A choir of Veshari bell-makers arrived at the Lantern this morning, singing crystal harmonics across the hull!
+Our Dockyard can now fabricate Veshari Resonators whenever you need them.
+
+#(STARBASE_BULLETIN_5) starbase-107.ogg
+Captain, strange 'Orz' vessels have begun orbiting the outer beacon, transmitting cheerful gibberish
+about 'happy campers' and 'dancing above Below.' Keep your shields tuned around them.
+
+#(STARBASE_BULLETIN_6) starbase-108.ogg
+More Arilou Watchers have broken ranks with the Sleepers and joined the Lantern!
+Our Skiff bays are fully stocked and ready to fly at your wing, Captain.
+
+#(STARBASE_BULLETIN_7) starbase-109.ogg
+Priority distress signal! An allied outpost at <% comm.getStarName("Alpha Tucanae", "zoqfot") %>
+reports encroaching Stillness raiders and requests immediate Vanguard assistance!
+
+#(STARBASE_BULLETIN_8) starbase-110.ogg
+Trader Krell's Melnorme Bridge-Ship has broadcast a commercial beacon from
+<% comm.getStarName("Alpha Centauri", "melnorme 1") %>. He says he survived the fatigue-storm
+with his entire cargo of Precursor tech intact -- and is eager to trade for Drift bio-data!
+
+#(STARBASE_BULLETIN_9) starbase-111.ogg
+Trader Krell checked in again on the Lantern frequency, Captain. He says he has fresh Pale Drift charts
+and Precursor upgrades waiting whenever you have Bridge Credits to spend.
+
+#(STARBASE_BULLETIN_10) starbase-112.ogg
+Our deep-space array detected a faint Rift Relay ping echoing from Jade Eddy in this very system.
+Nothing hostile -- just the Lantern's outer harmonic buoys stabilizing.
+
+#(STARBASE_BULLETIN_11) starbase-113.ogg
+Captain, Scout Clench's Spathi flotilla just panicked at a passing shadow and bolted for their bunker!
+Typical Spathi nerves... they may need a stern pep-talk if we want their ships back.
+
+#(STARBASE_BULLETIN_12) starbase-114.ogg
+We are receiving a broad-beam harmonic transmission from the direction of <% comm.getStarName("Rigel", "zoq scout") %>.
+Someone out there is answering the Lantern Accord's call!
+
+#(STARBASE_BULLETIN_13) starbase-115.ogg
+A historic breakthrough, Captain! The crystal harmonizers have joined our alliance.
+Their heavy vessels are now unlocked in the Lantern Dockyard -- and they can amplify our Harmonic Core!
+
+#(STARBASE_BULLETIN_14) starbase-116.ogg
+The lost scouts have rallied to our banner! Their nimble interceptors are now available in the Lantern Dockyard.
+
+#(STARBASE_BULLETIN_15) starbase-117.ogg
+Our QuasiSpace sensors logged a shimmering ripple near <% comm.getPoint("100:50", "pkunk") %>.
+Another Drift faction appears to be migrating across the Pale Wake.
+
+#(STARBASE_BULLETIN_16) starbase-118.ogg
+Captain, our sensors spotted an erratic Precursor survey drone tumbling along the outer shipping lanes.
+Its memory core may be corrupted by the Bleed -- watch out if it starts self-replicating!
+
+#(STARBASE_BULLETIN_18) starbase-119.ogg
+This seems strange to me, and I considered not bringing it up
+but not long ago, six of my people fell unconscious simultaneously for no apparent reason.
+When they awoke hours later, they reported being overwhelmed by a feeling
+of something VERY wrong that had taken place.
+The Med Techs couldn't find anything wrong with these crew members, but they discovered one correlation.
+All six of them have exceptionally high esper ratings.
+
+#(STARBASE_BULLETIN_19) starbase-120.ogg
+It is done, Captain! The Harmonic Core has been fused into the Vanguard's weapon spine!
+At full resonance, it will shatter the Threshold and seal the Voice of Below forever!
+
+#(STARBASE_BULLETIN_22) starbase-121.ogg
+Somber news, Captain. Stillness patrols have overrun the border near <% comm.getConstellation("Tucanae", "zoqfot") %>.
+Time is running short before the Bleed reaches Lantern Point.
+
+#(STARBASE_BULLETIN_27) starbase-122.ogg
+Captain, I have an unpleasant topic to discuss with you, but this needs to be resolved right away.
+There is some kind of wild rumor blowing around the Lantern
+that you have sold your own crew to the Korrak as slaves.
+Pretty crazy, eh?
+Look Captain, I know you would never do anything like that, and I'm sorry I even had to mention this
+but now I can assure everyone that this is just one of those damn fool lies that gets spread during wartime.
+Thank you for your patience, Captain.
+
+#(STARBASE_BULLETIN_28) starbase-123.ogg
+I have just received incontrovertible evidence
+that you HAVE been selling members of your own crew to the Korrak.
+Captain, how could you!? Don't you know what the Korrak will use those men and women for?
+Cannon-fodder, plain and simple. They are probably already dead, thanks to you.
+It's a crime, Captain, a heinous crime -- even during wartime.
+You must assure me that you will NEVER do this again!
+Even with that assurance, great damage has been done.
+With the word out on what you have done, it's going to be pretty damn hard to recruit volunteers
+for your next trip.
+I expect the RU cost for crew will sky-rocket.
+
+#(STARBASE_BULLETIN_29) starbase-124.ogg
+Well Captain, we have another problem.
+Your efforts on our behalf have been amazing, I truly believe we may win this struggle
+but these achievements have not been gained without a price.
+Over a thousand of my people have gone away with you on your ship
+and not returned.
+A THOUSAND, Captain!
+Crew are quickly becoming a valuable commodity
+and I expect their RU cost will reflect this.
+
+#(STARBASE_BULLETIN_30) starbase-125.ogg
+I can't believe what I've just heard!
+Captain, you're a heinous slave-trader!
+Your exchanges with the Korrak have become a horror story throughout the entire Lantern.
+If anyone here is stupid enough to join your crew, I expect the RU cost will be sky high.
+If you weren't our only hope for freedom, Captain, I'd kill you where you stand.
+As it is, expect me to bring charges against you when this is all over.
+
+#(DEVICE_HEAD) starbase-126.ogg
+The analysis reads as follows:
+
+#(BETWEEN_DEVICES) starbase-127.ogg
+The next entry in the analysis is:
+
+#(DEVICE_TAIL) starbase-128.ogg
+That's the end of our scientists' report.
+
+#(ABOUT_PORTAL) starbase-129.ogg
+SUBJECT: Pale Door Key (QuasiSpace Spawner). DATA: Installed on your Vanguard by Caretaker Laleel.
+Activate it from Devices in HyperSpace for just 3 fuel to slip into QuasiSpace and ride the 15-portal web
+across the Pale Drift! Deliver an Anchor Core to Falayalaralfali to tune it down to 1 fuel per jump.
+
+#(ABOUT_TALKPET) starbase-130.ogg
+SUBJECT: Echo Translator. DATA: A rare telepathic amplifier capable of piercing the Stillness's hush
+and speaking directly to the Iron Penitents' command cortex without triggering their defensive wards.
+
+#(ABOUT_BOMB) starbase-131.ogg
+SUBJECT: Precursor Harmonic Core. DATA: One of the Five Harmonic Anchors! Unmodified, its output is
+tremendous yet unfocused. Once coupled to the Vanguard's Precursor hull by the Lattice Architects,
+it can collapse the Threshold tear itself.
+
+#(ABOUT_SUN) starbase-132.ogg
+SUBJECT: Flare Stabilizer. DATA: A Precursor solar-modulation engine granted by the Arilou Watchers.
+Use it at the Lattice Forge to awaken the dormant Lattice Architects so they can amplify the Harmonic Core!
+
+#(ABOUT_MAIDENS) starbase-133.ogg
+SUBJECT: Shofixti Maidens.
+DATA: Subjects appear to be 16 Shofixti females, all in young adulthood.
+Subjects appear to be in good condition, with little or no freezer burn or other degeneration.
+Hibernation maintenance units are functioning normally, and resuscitation equipment is easily activated.
+SUMMARY: We can wake them, but why? What shall we tell them? That they are an extinct species?
+Until such a time as we feel we can induce artificial parthenogenesis
+or otherwise give the Shofixti sexual viability, our recommendation is to keep them as they are
+asleep.
+
+#(ABOUT_SPHERE) starbase-134.ogg
+SUBJECT: Chime Sphere. DATA: A singing sphere of rose-quartz vibrating at the exact pitch needed
+to mend the Veshari's cracked Great Chime.
+
+#(ABOUT_HELIX) starbase-135.ogg
+SUBJECT: Resonance Helix. DATA: A braided sapphire cylinder whose resonant fluid harmonizes with
+the Veshari Great Chime.
+
+#(ABOUT_SPINDLE) starbase-136.ogg
+SUBJECT: Crystal Spindle. DATA: A Precursor prism that splits QuasiSpace light into eleven bands.
+Fits directly into the central socket of the Veshari Great Chime.
+
+#(ABOUT_ULTRON_0) starbase-137.ogg
+SUBJECT: Cracked Great Chime. DATA: The Veshari's sacred Harmonic Anchor, fractured into silence.
+Three missing crystal components -- Sphere, Helix, and Spindle -- are required to restore its song.
+
+#(ABOUT_ULTRON_1) starbase-138.ogg
+SUBJECT: Great Chime (Partially Restored). DATA: One resonant crystal is seated! Seek the remaining
+components -- or consult the Lattice Architects near <% comm.getStarName("Procyon", "chmmr") %>.
+
+#(ABOUT_ULTRON_2) starbase-139.ogg
+SUBJECT: Great Chime (Nearly Complete). DATA: Two crystals are singing in unison. Only one final
+Precursor component remains to make the Great Chime whole!
+
+#(ABOUT_ULTRON_3) starbase-140.ogg
+SUBJECT: Restored Great Chime. DATA: Flawless harmonic resonance! Return this Anchor to the Veshari
+bell-makers -- their song will break their despair and visibly push back the Stillness Sphere!
+
+#(ABOUT_UCASTER) starbase-141.ogg
+SUBJECT: HyperWave Broadcaster - Umgah Design.
+DATA: This unit is capable of generating extremely intense HyperWave transmissions
+though it is otherwise similar to our own 'Casters.
+SUMMARY: This thing would be great for practical jokes. You could scream `Boo!' from an Oort Cloud
+and scare the pants, or whatever, off everyone in the system.
+If you used it in HyperSpace, there's no telling who might hear you and come running.
+
+#(ABOUT_BCASTER) starbase-142.ogg
+SUBJECT: HyperWave Broadcaster - Unknown Design.
+DATA: This technology is new to us, but though a bit primitive by Alliance standards
+is capable of generating a VERY strong signal.
+SUMMARY: Should you wish to call someone in HyperSpace, or send a message through a mile of steel
+this baby will do just fine.
+
+#(ABOUT_SHIELD) starbase-143.ogg
+SUBJECT: Stillness Ward. DATA: An ancient neural-static torus that shields your crew's minds from
+Below's whisper -- and proves your Anchor oath to the Iron Penitents and Lattice Architects.
+
+#(ABOUT_EGGCASE_0) starbase-144.ogg
+SUBJECT: Mycon Egg Case.
+DATA: We really didn't know Mycon came from eggs, but our analysis of this sheath
+shows that it has been subjected to phenomenal temperatures and pressures.
+The most unusual aspect of the egg case is its size
+we know Mycons range in height from .5 to 3.5 meters
+but our reconstruction of the whole egg case shows it to be over 25 meters high!
+SUMMARY: If a Mycon came out of this, it's gotta be really big.
+
+#(ABOUT_SHUTTLE) starbase-145.ogg
+SUBJECT: Androsynth Echo Shuttle. DATA: A lead-shielded rescue craft built by Archivist Vance's crew
+to unseal the Iron Penitent Stabilizer Vault without waking the Stillness.
+
+#(ABOUT_VUXBEAST0) starbase-146.ogg
+SUBJECT: Hostile Alien Creature.
+
+#(ABOUT_VUXBEAST1) starbase-191.ogg
+DATA: This is newly-promoted, junior scientist Hawkins reporting.
+Dr. Chu -- y'know, he's the leader of this section -- he's still in sick bay.
+He's been there ever since that thing took a swipe at him and he got too close to the cage.
+I guess it's got like, triple-jointed arms or something... with spikes and razor-plates all over.
+Uh... data? Oh yeah, right, right
+Subject is a Xenoteratomorph -- a big honkin' one, I might add.
+It eats everything -- plants, animal tissue, wood
+ceramics, plastics, asbestos fibers
+several types of metal
+chairs, a desk and about half of everything a security officer wears.
+What is doesn't eat, it chews, and what it doesn't chew
+well, it breaks up into tiny little pieces.
+What... summary? Oh, oh yeah
+SUMMARY: The sooner you get that thing off this Lantern
+the less likely it is that that thing will get loose and kill us all.
+Uh... I, uh, I guess that's it.
+
+#(ABOUT_DESTRUCT) starbase-147.ogg
+SUBJECT: Slylandro Probe Destruct Code Sequence.
+DATA: This is a complex sequence of program instructions
+using an encryption sequence similar in some ways to the Rolling-Phung algorithm.
+SUMMARY: When a Slylandro Probe approaches, open a hailing frequency, wait for a response
+and then transmit the code.
+
+#(ABOUT_WARPPOD) starbase-148.ogg
+SUBJECT: Anchor Core. DATA: Salvaged from a fallen Penitent Anchorite dreadnought. Carry it through
+QuasiSpace to Falayalaralfali -- the Arilou Watchers will tune your Pale Door Key to 1 fuel per jump
+and grant you the Precursor Flare Stabilizer!
+
+#(ABOUT_ARTIFACT_2) starbase-149.ogg
+SUBJECT: Wimbli's Trident Device.
+DATA: I presume this device is named `Wimbli's Trident'
+because of the name, `Wimbli', crudely etched into its base.
+SUMMARY: To be honest, Captain, I believe that the Korrak robbed you blind.
+
+#(ABOUT_ARTIFACT_3) starbase-150.ogg
+SUBJECT: Glowing Rod Device.
+DATA: We had high hopes for this device, Captain, because of the constant, pulsing aura it generated.
+However, I am afraid after investigating the object, and locating its concealed batteries slot
+we had to conclude that this was nothing more than a well-crafted toy.
+SUMMARY: In the future, Captain, I would be very careful of what I bought from the Korrak.
+
+#(LETS_SEE) starbase-151.ogg
+Hmm... let's see...
+
+#(GO_GET_MINERALS) starbase-152.ogg
+I guess I'd gather more minerals to build up a good supply of resource units.
+
+#(IMPROVE_FLAGSHIP_WITH_RU) starbase-153.ogg
+Use the Resource Units you have accumulated to improve your flagship.
+
+#(GOT_OK_FLAGSHIP) starbase-154.ogg
+Your flagship is in pretty good shape.
+
+#(GO_ALLY_WITH_ALIENS) starbase-155.ogg
+You should investigate building alliances with non-hostile alien races.
+Their assistance is crucial to our success.
+
+#(MADE_SOME_ALLIES) starbase-156.ogg
+You have established several successful alliances with alien races.
+
+#(GET_SHIPS_BY_MINING_OR_ALLIANCE) starbase-157.ogg
+Build up your fleet of combat vessels.
+Their additional strength and the flexibility granted by their various powers
+will greatly enhance your ability to survive in space.
+
+#(GOT_OK_FLEET) starbase-158.ogg
+You've assembled a good-sized fleet of combat ships.
+
+#(BUY_COMBAT_SHIPS) starbase-159.ogg
+You need to build combat escorts and assemble a fleet to accompany you through space.
+
+#(GO_LEARN_ABOUT_URQUAN) starbase-160.ogg
+We must uncover how the Voice of Below anchors the Still Zones -- seek out the Androsynth Echoes,
+the Veshari bell-makers, and Trader Krell's Melnorme archives.
+
+#(MAKE_FLAGSHIP_AWESOME) starbase-161.ogg
+My guess is you need to upgrade further your flagship
+to make it more than a match for any enemy ship you might encounter.
+You know the Ur-Quan's Achilles' heel -- their Threshold super-starship.
+
+#(KNOW_ABOUT_SAMATRA) starbase-162.ogg
+You have located the Threshold -- the great rift where the Voice of Below bleeds into the Pale Drift!
+
+#(GOT_AWESOME_FLAGSHIP) starbase-163.ogg
+You have constructed a flagship of unrivaled power.
+
+#(GOT_BOMB) starbase-164.ogg
+You have secured the Precursor Harmonic Core from the Veshari!
+
+#(FIND_WAY_TO_DESTROY_SAMATRA) starbase-165.ogg
+We need a Harmonic Core strong enough to collapse the Threshold tear from the inside.
+
+#(MUST_INCREASE_BOMB_STRENGTH) starbase-166.ogg
+The Harmonic Core is potent, Captain, yet uncoupled it cannot seal a fissure as vast as the Threshold.
+Awaken the Lattice Architects with the Flare Stabilizer and let them fuse it into the Vanguard's spine!
+
+#(MUST_ACQUIRE_AWESOME_FLEET) starbase-167.ogg
+I'm certain we need to assemble a more powerful fleet of combat ships before you face the Threshold.
+
+#(MUST_ELIMINATE_URQUAN_GUARDS) starbase-168.ogg
+The Threshold is ringed by Stillness Void-Shards and wary Iron Penitents.
+Present an Anchor relic (Stillness Ward, Vault Seal, or Harmonic Core) to swear the Oath of the Anchor
+with the Iron Penitents so they stand down their cordon!
+
+#(CHMMR_IMPROVED_BOMB) starbase-169.ogg
+Your Vanguard now carries the amplified Harmonic Core -- ready to sing the Threshold shut!
+
+#(GOT_AWESOME_FLEET) starbase-170.ogg
+You have amassed a powerful fleet of combat ships.
+
+#(GO_DESTROY_SAMATRA) starbase-171.ogg
+Everything is in place, Captain! Fly to the Threshold, punch through the Void-Shards,
+and seal the Bleed before the Pale Drift goes silent forever!
+
+#(GOOD_LUCK_AGAIN) starbase-172.ogg
+We're all depending on you.  Goodbye, and good luck.
+
+#(IMPROVE_1) starbase-173.ogg
+You need to build up and balance the strength of your flagship.
+
+#(IMPROVE_2) starbase-174.ogg
+My guess is you need to upgrade your flagship
+to make it more than a match for any enemy ship you might encounter.
+
+#(NEED_THRUSTERS_1) starbase-175.ogg
+I would add thrusters up to say, 5 or 6.
+Speed is essential in combat, but it would also pay off over the long haul in HyperSpace
+and if you prefer to avoid confrontation, nothing beats a great pair of legs.
+
+#(NEED_THRUSTERS_2) starbase-176.ogg
+I would maximize your ship's thrusters. You will need speed when you confront the Ur-Quan.
+
+#(NEED_TURN_1) starbase-177.ogg
+I would add turning jets for increased maneuverability.
+
+#(NEED_TURN_2) starbase-178.ogg
+I would maximize rotation speed by filling your turning jet slots.
+
+#(NEED_GUNS_1) starbase-179.ogg
+I would add enough weapons to defend yourself if you are caught without escort ships.
+
+#(NEED_GUNS_2) starbase-180.ogg
+I would take advantage of your ship's capacity for combat by increasing its firepower.
+Add more weaponry.
+
+#(NEED_CREW_1) starbase-181.ogg
+You need more crew, at least 50, to make productive voyages into space.
+
+#(NEED_CREW_2) starbase-182.ogg
+You need even more crew, perhaps as many as 200, to face the challenges ahead.
+
+#(NEED_FUEL_1) starbase-183.ogg
+You need additional fuel, at least 50 units.
+
+#(NEED_FUEL_2) starbase-184.ogg
+You need large quantities of fuel, at least 150 units.
+
+#(NEED_STORAGE_1) starbase-185.ogg
+Increase your cargo capacity by adding more Storage Bays to your flagship.
+
+#(NEED_LANDERS_2) starbase-186.ogg
+You need at least one lander.
+
+#(NEED_LANDERS_1) starbase-187.ogg
+Build more landers.
+
+#(NEED_DYNAMOS_1) starbase-188.ogg
+Your weapons will be underpowered in combat if you don't have at least 1 dynamo.
+
+#(NEED_DYNAMOS_2) starbase-189.ogg
+You need more dynamo power;
+otherwise your weapon re-energizing delays will be your undoing in combat.
+
+#(NEED_POINT) starbase-190.ogg
+I suggest you invest in one or more point-defense laser systems.
+
+#(have_minerals)
+Laleel, we have Drift minerals ready to offload.
+
+#(goodbye_commander)
+Farewell, Caretaker Laleel.
+
+#(repeat_bulletins)
+Laleel, could you repeat the latest Pale Drift bulletins?
+
+#(need_info)
+I need an intelligence briefing on the Pale Drift.
+
+#(starbase_functions)
+Explain the Lantern Waystation's facilities.
+
+#(history)
+Tell me about the history of the Pale Drift and its factions.
+
+#(our_mission)
+Advise me on sealing the Bleed and getting home.
+
+#(no_need_info)
+I do not require additional information.
+
+#(enough_starbase)
+You have answered my questions on this topic.
+
+#(enough_mission)
+I have learned what I need to know about this subject, for now.
+
+#(tell_me_about_fuel)
+How will I get fuel for the <% state.sis.getShipName() %>?
+
+#(tell_me_about_modules)
+What can you do to enhance and modify the <% state.sis.getShipName() %>?
+
+#(tell_me_about_crew)
+How will we acquire additional personnel for my ship?
+
+#(tell_me_about_ships)
+How can I assemble a fleet of fighting ships?
+
+#(tell_me_about_ru)
+Would you please explain your resource allocation system?
+
+#(tell_me_about_minerals)
+What kind of resources are most useful to our mission?
+
+#(tell_me_about_life)
+What use are our planet landers' sophisticated lifeform analysis features?
+
+#(where_get_minerals)
+Where can I find the most useful, plentiful mineral resources?
+
+#(what_about_aliens)
+How should I deal with aliens I meet in space?
+
+#(what_about_urquan)
+How do we deal with the Stillness and the Iron Penitents?
+
+#(how_defeat)
+What is our full plan to seal the Threshold?
+
+#(how_find_urquan)
+Where do we find the Threshold and the Anchors?
+
+#(how_fight_urquan)
+How should we fight Stillness Void-Shards?
+
+#(how_ally)
+How can I make alliances and with whom?
+
+#(enough_defeat)
+Let us move on to another topic.
+
+#(alien_races)
+I would like to know about the other starfaring races.
+
+#(the_war)
+Tell me how the Bleed began.
+
+#(ancient_history)
+I need some information on ancient galactic history.
+
+#(enough_history)
+No more history, thank you.
+
+#(what_about_alliance)
+Drift Allies & Arilou Watchers.
+
+#(what_about_hierarchy)
+The Penitents, Stillness & Outer Enclaves.
+
+#(what_about_other)
+Were there any alien races who weren't in the War?
+
+#(enough_aliens)
+I have sufficient information on this subject.
+
+#(shofixti)
+The Shofixti.
+
+#(yehat)
+The Yehat.
+
+#(arilou)
+The Arilou.
+
+#(chenjesu)
+The Chenjesu.
+
+#(mmrnmhrm)
+The Mmrnmhrm.
+
+#(syreen)
+The Androsynth Echoes (Archivist Vance).
+
+#(enough_alliance)
+That is enough about the Alliance for now.
+
+#(urquan)
+The Iron Penitents (Third Doctrine).
+
+#(mycon)
+The Mycon.
+
+#(spathi)
+Scout Clench & the Spathi Stowaways.
+
+#(umgah)
+The Umgah.
+
+#(androsynth)
+The Androsynth.
+
+#(vux)
+The VUX.
+
+#(ilwrath)
+The Ilwrath.
+
+#(enough_hierarchy)
+That's enough information about the Hierarchy.
+
+#(precursors)
+What can you tell me about the Precursors
+
+#(old_races)
+What about other races from the ancient past?
+
+#(aliens_on_earth)
+Is there any indication that aliens visited Earth in the past?
+
+#(enough_ancient)
+This is fascinating, but I must move on.
+
+#(what_started_war)
+How did the War with the Ur-Quan start?
+
+#(what_was_war_like)
+What happened during the War?
+
+#(why_lose_war)
+How did the War end, Commander?
+
+#(what_after_war)
+What happened after the War?
+
+#(enough_war)
+Thanks, Commander, for the briefing.
+
+#(new_devices)
+Can the Lantern's scholars analyze the Anchors and relics we found?
+
+#(how_get_strong)
+What is the fastest way for us to build up our strength?
+
+#(what_do_now)
+Laleel, what should our next move in the Pale Drift be?
+
+#(CARGO_LIST) null.ogg
+The <% state.sis.getShipName() %>'s cargo manifest lists:
+
+#(ELLIPSES) null.ogg
+...
+
+#(BLANK) null.ogg
+ 
+
+#(KILOTONS_OF) null.ogg
+ Kilotons of
+
+#(COMMONR) null.ogg
+ common elements
+
+#(CORROSR) null.ogg
+ corrosives
+
+#(BASEMER) null.ogg
+ base metals
+
+#(NOBLESR) null.ogg
+ noble elements
+
+#(RAREEAR) null.ogg
+ rare earths
+
+#(PRECIOR) null.ogg
+ precious elements
+
+#(RADIOAR) null.ogg
+ radioactives
+
+#(EXOTICR) null.ogg
+ exotic substances
+
+#(FOR) null.ogg
+ for 
+
+#(RESUNITS) null.ogg
+ ResUnits...
+

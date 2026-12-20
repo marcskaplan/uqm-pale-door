@@ -1,0 +1,7 @@
+#(STELE 1)
+IRON PENITENT OATH-STELE:
+Carved into solid neutronium in archaic Ur-Quan script:
+'We are neither Kzer-Za nor Kohr-Ah. We rejected both the Slave Shield
+and the Eternal Cleansing. We chose the Third Doctrine: THE PATH OF
+THE ANCHOR. Until the Bleed is sealed, we hold the Threshold Watch.'
+

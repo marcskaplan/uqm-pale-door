@@ -1,0 +1,9 @@
+#(SPINDLE 1)
+CRYSTAL SPINDLE DETECTED:
+A spiraling prism of clear Precursor quartz. When held near the hull,
+it bends faint QuasiSpace light into a spectrum of eleven bands.
+
+#(SPINDLE 2)
+CRYSTAL SPINDLE SECURED:
+One of the three lost resonators needed to mend the Veshari Great Chime.
+

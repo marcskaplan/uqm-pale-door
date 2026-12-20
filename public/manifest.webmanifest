@@ -1,0 +1,18 @@
+{
+  "name": "The Ur-Quan Masters: Beyond the Pale Door",
+  "short_name": "Pale Door",
+  "description": "An Arilou-centered total-conversion sci-fi RPG built on UQM MegaMod 0.8.5 WebAssembly. Play offline after first load.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070d12",
+  "theme_color": "#0c161f",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23070d12'/%3E%3Ccircle cx='64' cy='64' r='42' fill='none' stroke='%236ee7d8' stroke-width='6'/%3E%3Ccircle cx='64' cy='64' r='16' fill='%23e7b45a'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

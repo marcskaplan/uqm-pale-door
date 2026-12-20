@@ -1,0 +1,16 @@
+#(SYRVAULT 1)
+IRON PENITENT STABILIZER VAULT:
+Massive blast doors stamped with the crossed-anchor sigil of the Third
+Doctrine seal this subterranean hangar. Inside wait dozens of pristine
+warships and the Anchor Stabilizer Matrix.
+
+#(SYRVAULT 2)
+VAULT ACCESS DENIED:
+The Warden seals will not yield to brute force. Only the Androsynth
+Echo Shuttle -- or an Oath of the Anchor -- can unlock the bay.
+
+#(SYRVAULT 3)
+VAULT UNSEALED:
+The blast doors part with a deep resonant chime. The dormant fleet's
+reactors ignite in pale cyan light, ready to stand against the Bleed!
+

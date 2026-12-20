@@ -1,0 +1,3914 @@
+diff --git a/Makeproject b/Makeproject
+index 9455a13..511d39c 100644
+--- a/Makeproject
++++ b/Makeproject
+@@ -1,11 +1,15 @@
+ TARGETS="uqm"
+ 
+ # For the 'uqm' target:
++OBJ_SUFFIX=""
++if [ "$BUILD_SYSTEM" = "Emscripten" ]; then
++	OBJ_SUFFIX="-wasm"
++fi
+ if [ "$DEBUG" = "1" ]; then
+-	uqm_OBJS=obj/debug/    # Directory for object files
++	uqm_OBJS="obj/debug$OBJ_SUFFIX/"    # Directory for object files
+ 	uqm_NAME=UrQuanMastersDebug     # File name of executable
+ else
+-	uqm_OBJS=obj/release/  # Directory for object files
++	uqm_OBJS="obj/release$OBJ_SUFFIX/"  # Directory for object files
+ 	uqm_NAME=UrQuanMasters           # File name of executable
+ fi
+ case "$HOST_SYSTEM" in
+@@ -15,6 +19,9 @@ case "$HOST_SYSTEM" in
+ 	MINGW32*|CYGWIN*)
+ 		uqm_NAME="$uqm_NAME.exe"
+ 		;;
++	Emscripten)
++		uqm_NAME="$uqm_NAME.js"
++		;;
+ esac
+ uqm_CFLAGS="$uqm_CFLAGS -Isrc"
+ uqm_CXXFLAGS="$uqm_CXXFLAGS -Isrc"
+diff --git a/build.vars.in b/build.vars.in
+index 03e1222..a507169 100644
+--- a/build.vars.in
++++ b/build.vars.in
+@@ -34,7 +34,7 @@ REZ='@REZ@'
+ WINDRES='@WINDRES@'
+ uqm_CFLAGS='@CFLAGS@'
+ uqm_CXXFLAGS='@CXXFLAGS@'
+-uqm_LDFLAGS='@LDFLAGS@'
++uqm_LDFLAGS='@LDFLAGS@ @LDFLAGS_FINAL@'
+ uqm_INSTALL_BINDIR='@INSTALL_BINDIR@'
+ uqm_INSTALL_LIBDIR='@INSTALL_LIBDIR@'
+ uqm_INSTALL_SHAREDIR='@INSTALL_SHAREDIR@'
+diff --git a/build/unix/build.config b/build/unix/build.config
+index fcb136b..741a598 100644
+--- a/build/unix/build.config
++++ b/build/unix/build.config
+@@ -74,6 +74,11 @@ uqm_requirements()
+ 		MINGW32*)
+ 				LDFLAGS="$LDFLAGS -lregex"
+ 			;;
++		Emscripten)
++			LDFLAGS="$LDFLAGS -sASSERTIONS=0 -sASYNCIFY -pthread"
++			LDFLAGS_FINAL="$LDFLAGS_FINAL -sASYNCIFY_STACK_SIZE=65536 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=134217728 -sMAXIMUM_MEMORY=2147483648 -sPTHREAD_POOL_SIZE=16 -sMODULARIZE=1 -sEXPORT_NAME=createUqmModule -sINVOKE_RUN=0 -sFORCE_FILESYSTEM=1 -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain,ENV -lidbfs.js"
++			CCOMMONFLAGS="$CCOMMONFLAGS -sASYNCIFY -pthread"
++			;;
+ 	esac
+ 	
+ 	# Add define for HAVE__BOOL
+@@ -94,7 +99,7 @@ uqm_prepare_config()
+ 	MENU_main_ITEMS="debug graphics sound mikmod lua ovcodec netplay \
+ 			joystick ioformat accel threadlib"
+ 	case "$HOST_SYSTEM" in
+-		Darwin|WINSCW|ARMV5|GCCE)
++		Darwin|WINSCW|ARMV5|GCCE|Emscripten)
+ 			# Installation directory not modifiable
+ 			;;
+ 		MINGW32*|cegcc)
+@@ -133,6 +138,10 @@ uqm_prepare_config()
+ 			GCCE)
+ 				CCOMMONFLAGS="$CCOMMONFLAGS -O3 -DNDEBUG"
+ 				;;				
++			Emscripten)
++				CCOMMONFLAGS="$CCOMMONFLAGS -O2 -DNDEBUG --std=gnu99"
++				LDFLAGS="$LDFLAGS -O2"
++				;;
+ 			*)
+ 				CCOMMONFLAGS="$CCOMMONFLAGS -O3 -DNDEBUG --std=gnu99"
+ 				;;	
+@@ -149,6 +158,10 @@ uqm_prepare_config()
+ 			ARMV5|GCCE)
+ 				CCOMMONFLAGS="$CCOMMONFLAGS -g -O0 -DDEBUG -D_DEBUG"
+ 				;;
++			Emscripten)
++				CCOMMONFLAGS="$CCOMMONFLAGS -O1 -W -Wall -DDEBUG --std=gnu99"
++				LDFLAGS="$LDFLAGS -O1"
++				;;
+ 			*)
+ 				CCOMMONFLAGS="$CCOMMONFLAGS -g -O0 -W -Wall -DDEBUG --std=gnu99"
+ 				LDFLAGS="$LDFLAGS -O0"
+@@ -208,7 +221,7 @@ uqm_prepare_config()
+ 		DEBUG=1
+ 	}	
+ 	case "$HOST_SYSTEM" in
+-		ARMV5|WINSCW|GCCE)
++		ARMV5|WINSCW|GCCE|Emscripten)
+ 			CHOICE_debug_DEFAULT=nodebug
+ 			;;
+ 		*)
+@@ -245,7 +258,14 @@ uqm_prepare_config()
+ 		SOUNDMODULE=openal
+ 		use_library openal
+ 	}
+-	CHOICE_sound_DEFAULT=mixsdl
++	case "$HOST_SYSTEM" in
++		Emscripten)
++			CHOICE_sound_DEFAULT=openal
++			;;
++		*)
++			CHOICE_sound_DEFAULT=mixsdl
++			;;
++	esac
+ 
+ 	CHOICE_ovcodec_OPTIONS="standard tremor none"
+ 	CHOICE_ovcodec_TITLE="Ogg Vorbis codec"
+@@ -380,7 +400,14 @@ uqm_prepare_config()
+ 	accel_plainc_action() {
+ 		USE_PLATFORM_ACCEL=0
+ 	}
+-	CHOICE_accel_DEFAULT=asm
++	case "$HOST_SYSTEM" in
++		Emscripten)
++			CHOICE_accel_DEFAULT=plainc
++			;;
++		*)
++			CHOICE_accel_DEFAULT=asm
++			;;
++	esac
+ 
+ 	CHOICE_threadlib_OPTIONS="sdl pthread"
+ 	CHOICE_threadlib_TITLE="Thread library"
+@@ -398,7 +425,14 @@ uqm_prepare_config()
+ 		THREADLIB="PTHREAD"
+ 		use_library pthread
+ 	}
+-	CHOICE_threadlib_DEFAULT=sdl
++	case "$HOST_SYSTEM" in
++		Emscripten)
++			CHOICE_threadlib_DEFAULT=pthread
++			;;
++		*)
++			CHOICE_threadlib_DEFAULT=sdl
++			;;
++	esac
+ 
+ 	MENU_install_path_ITEMS="install_prefix install_bindir install_libdir \
+ 			install_sharedir install_appdir install_icondir"
+@@ -484,7 +518,7 @@ uqm_process_config() {
+ 	substitute_vars SUBSTITUTE_VARS SUBSTITUTE_FILES src "$BUILD_WORK"
+ 
+ 	# Make build.vars from build.vars.in, substituting variables.
+-	SUBSTITUTE_VARS="BUILD_SYSTEM HOST_SYSTEM CFLAGS CXXFLAGS LDFLAGS LINK \
++	SUBSTITUTE_VARS="BUILD_SYSTEM HOST_SYSTEM CFLAGS CXXFLAGS LDFLAGS LDFLAGS_FINAL LINK \
+ 			PREPROC_C MKDEP_C COMPILE_C \
+ 			PREPROC_CXX MKDEP_CXX COMPILE_CXX \
+ 			PREPROC_OBJC MKDEP_OBJC COMPILE_OBJC \
+diff --git a/build/unix/config_functions b/build/unix/config_functions
+index 23adc2d..59b2214 100644
+--- a/build/unix/config_functions
++++ b/build/unix/config_functions
+@@ -1055,7 +1055,11 @@ EOF
+ 
+ # Define the build system type.
+ set_build_system() {
+-	BUILD_SYSTEM=`uname -s`
++	if [ -z "$EMSCRIPTEN" ]; then
++		BUILD_SYSTEM=`uname -s`
++	else
++		BUILD_SYSTEM="Emscripten"
++	fi
+ }
+ 
+ # Define the host system type.
+diff --git a/build/unix/config_proginfo_build b/build/unix/config_proginfo_build
+index fed6589..687551e 100644
+--- a/build/unix/config_proginfo_build
++++ b/build/unix/config_proginfo_build
+@@ -171,6 +171,37 @@ case "$HOST_SYSTEM" in
+ 		BUILDTOOL_LINK_COMMAND="\$PROG_gcce_FILE $EXTRA_GCCE_FLAGS_LINK"
+ 		BUILDTOOL_LINK_DEPEND='gcce'
+ 		;;	
++	Emscripten)
++		BUILDTOOL_PREPROC_C_COMMAND="\$PROG_emcc_FILE -E $EXTRA_PLATFORM_EMCC_FLAGS_PREPROC_C"
++		BUILDTOOL_PREPROC_C_DEPEND='emcc'
++
++		BUILDTOOL_MKDEP_C_COMMAND="\$PROG_emcc_FILE -MM $EXTRA_PLATFORM_EMCC_FLAGS_MKDEP_C"
++		BUILDTOOL_MKDEP_C_DEPEND='emcc'
++
++		BUILDTOOL_COMPILE_C_COMMAND="\$PROG_emcc_FILE -c $EXTRA_PLATFORM_EMCC_FLAGS_COMPILE_C"
++		BUILDTOOL_COMPILE_C_DEPEND='emcc'
++
++		BUILDTOOL_PREPROC_CXX_COMMAND="\$PROG_emxx_FILE -E $EXTRA_PLATFORM_EMCC_FLAGS_PREPROC_CXX"
++		BUILDTOOL_PREPROC_CXX_DEPEND='emxx'
++
++		BUILDTOOL_MKDEP_CXX_COMMAND="\$PROG_emxx_FILE -MM $EXTRA_PLATFORM_EMCC_FLAGS_MKDEP_CXX"
++		BUILDTOOL_MKDEP_CXX_DEPEND='emxx'
++
++		BUILDTOOL_COMPILE_CXX_COMMAND="\$PROG_emxx_FILE -c $EXTRA_PLATFORM_EMCC_FLAGS_COMPILE_CXX"
++		BUILDTOOL_COMPILE_CXX_DEPEND='emxx'
++
++		BUILDTOOL_PREPROC_OBJC_COMMAND="\$PROG_emcc_FILE -E $EXTRA_PLATFORM_EMCC_FLAGS_PREPROC_OBJC"
++		BUILDTOOL_PREPROC_OBJC_DEPEND='emcc'
++
++		BUILDTOOL_MKDEP_OBJC_COMMAND="\$PROG_emcc_FILE -MM $EXTRA_PLATFORM_EMCC_FLAGS_MKDEP_OBJC"
++		BUILDTOOL_MKDEP_OBJC_DEPEND='emcc'
++
++		BUILDTOOL_COMPILE_OBJC_COMMAND="\$PROG_emcc_FILE -c $EXTRA_PLATFORM_EMCC_FLAGS_COMPILE_OBJC"
++		BUILDTOOL_COMPILE_OBJC_DEPEND='emcc'
++
++		BUILDTOOL_LINK_COMMAND="\$PROG_emcc_FILE $EXTRA_PLATFORM_EMCC_FLAGS_LINK"
++		BUILDTOOL_LINK_DEPEND='emcc'
++		;;
+ 	*)
+ 		useGccBuildTools
+ 		;;
+@@ -339,6 +370,19 @@ PROG_mingw_gcc_ACTION=""
+ PROG_mingw_gcc_VERSION='$(i686-pc-mingw32-gcc --version)'
+ 
+ 
++### emcc ###
++PROG_emcc_NAME="Emscripten Clang cross-compiler"
++PROG_emcc_FILE="emcc"
++PROG_emcc_ACTION=""
++PROG_emcc_VERSION='$(emcc --version)'
++
++### emxx ###
++PROG_emxx_NAME="Emscripten Clang C++ cross-compiler"
++PROG_emxx_FILE="em++"
++PROG_emxx_ACTION=""
++PROG_emxx_VERSION='$(em++ --version)'
++
++
+ ##############################################################################
+ # Describe the libaries (possibly) used:                                     #
+ ##############################################################################
+diff --git a/build/unix/config_proginfo_host b/build/unix/config_proginfo_host
+index d32bd2f..04942a6 100644
+--- a/build/unix/config_proginfo_host
++++ b/build/unix/config_proginfo_host
+@@ -47,6 +47,12 @@ case "$HOST_SYSTEM" in
+ 	WINSCW|GCCE|ARMV5)
+ 		LIB_SDL2_DETECT="false"
+ 		;;
++	Emscripten)
++		LIB_SDL2_DETECT="true"
++		LIB_SDL2_CFLAGS="-sUSE_SDL=2"
++		LIB_SDL2_LDFLAGS="-sUSE_SDL=2"
++		LIB_SDL2_VERSION="2.30"
++		;;
+ 	Darwin)
+ 		if not have_framework SDL2; then
+ 			LIB_SDL2_DETECT="have_command sdl2-config"
+@@ -80,6 +86,10 @@ case "$HOST_SYSTEM" in
+ 			LIB_libpng_LDFLAGS="-lpng"
+ 		fi
+ 		;;
++	Emscripten)
++		LIB_libpng_CFLAGS="-sUSE_LIBPNG=1"
++		LIB_libpng_LDFLAGS="-sUSE_LIBPNG=1"
++		;;
+ 	*)
+ 		LIB_libpng_CFLAGS=""
+ 		LIB_libpng_LDFLAGS="-lpng"
+@@ -110,6 +120,9 @@ case "$HOST_SYSTEM" in
+ 	Darwin)
+ 		## Apple does not ship pkg-config on Mac OSX
+ 		;;
++	Emscripten)
++		LIB_openal_DETECT="true"
++		;;
+ 	*)
+ 		LIB_openal_DETECT="try_pkgconfig_lib openal openal"
+ 		LIB_openal_DEPEND_DETECT_BIN="pkgconfig"
+@@ -138,6 +151,10 @@ case "$HOST_SYSTEM" in
+ 		LIB_vorbisfile_CFLAGS=""
+ 		LIB_vorbisfile_LDFLAGS="-lvorbisfile -lvorbis -logg -lm"
+ 		;;
++	Emscripten)
++		LIB_vorbisfile_CFLAGS="-sUSE_VORBIS=1"
++		LIB_vorbisfile_LDFLAGS="-sUSE_VORBIS=1"
++		;;
+ 	*)
+ 		LIB_vorbisfile_CFLAGS=""
+ 		LIB_vorbisfile_LDFLAGS="-lvorbisfile -lvorbis"
+@@ -151,6 +168,9 @@ case "$HOST_SYSTEM" in
+ 	Darwin)
+ 		## Apple does not ship pkg-config on Mac OSX
+ 		;;
++	Emscripten)
++		LIB_vorbisfile_DETECT="true"
++		;;
+ 	*)
+ 		LIB_vorbisfile_DETECT="try_pkgconfig_lib vorbisfile vorbisfile"
+ 		LIB_vorbisfile_DEPEND_DETECT_BIN="pkgconfig"
+@@ -186,7 +206,7 @@ LIB_tremor_VERSION=""
+ ### libmikmod ###
+ LIB_libmikmod_NAME="libmikmod"
+ case "$HOST_SYSTEM" in
+-	ARMV5|WINSCW|GCCE)
++	ARMV5|WINSCW|GCCE|Emscripten)
+ 		LIB_libmikmod_DETECT="false"
+ 		;;
+ 	*)
+@@ -208,13 +228,17 @@ case "$HOST_SYSTEM" in
+ 	ARMV5|WINSCW|GCCE)
+ 		LIB_zlib_LDFLAGS=""
+ 		;;
++	Emscripten)
++		LIB_zlib_CFLAGS="-sUSE_ZLIB=1"
++		LIB_zlib_LDFLAGS="-sUSE_ZLIB=1"
++		;;
+ 	*)
+ 		LIB_zlib_LDFLAGS="-lz"
+ 		;;
+ esac
+ LIB_zlib_VERSION=""
+ case "$HOST_SYSTEM" in
+-	ARMV5|WINSCW|GCCE)
++	ARMV5|WINSCW|GCCE|Emscripten)
+ 		LIB_zlib_DETECT="true"
+ 		;;
+ 	Darwin)
+@@ -231,7 +255,7 @@ esac
+ ### pthread ###
+ LIB_pthread_NAME="pthread"
+ case "$HOST_SYSTEM" in
+-	Linux)
++	Linux|Emscripten)
+ 		LIB_pthread_CFLAGS=""
+ 		LIB_pthread_LDFLAGS=""
+ 		LIB_pthread_VERSION=""
+@@ -264,7 +288,14 @@ case "$HOST_SYSTEM" in
+ 		;;
+ esac
+ LIB_lua_VERSION=""
+-LIB_lua_DETECT="try_pkgconfig_lib lua lua"
++case "$HOST_SYSTEM" in
++	Emscripten)
++		LIB_lua_DETECT="false"
++		;;
++	*)
++		LIB_lua_DETECT="try_pkgconfig_lib lua lua"
++		;;
++esac
+ 
+ 
+ # Additional platform-specific libraries for networking.
+@@ -275,7 +306,7 @@ case "$HOST_SYSTEM" in
+ 		LIB_netlibs_LDFLAGS="-lsocket"
+ 		LIB_netlibs_VERSION=""
+ 		;;
+-	ARMV5|WINSCW|GCCE)
++	ARMV5|WINSCW|GCCE|Emscripten)
+ 		LIB_netlibs_DETECT="false"
+ 		;;
+ esac
+diff --git a/src/libs/graphics/sdl/sdl2_pure.c b/src/libs/graphics/sdl/sdl2_pure.c
+index e44111b..89358c6 100644
+--- a/src/libs/graphics/sdl/sdl2_pure.c
++++ b/src/libs/graphics/sdl/sdl2_pure.c
+@@ -154,9 +154,8 @@ TFB_Pure_ConfigureVideo (int driver, int flags, int width, int height,
+ 	(void) togglefullscreen; /* satisfy compiler (unused parameter) */
+ 	(void) windowType; /* satisfy compiler (unused parameter) */
+ 
+-	snprintf (caption, sizeof (caption), "The Ur-Quan Masters v%d.%d.%d %s",
+-			UQM_MAJOR_VERSION, UQM_MINOR_VERSION, UQM_PATCH_VERSION,
+-			(resFactor ? "HD " UQM_EXTRA_VERSION : UQM_EXTRA_VERSION));
++	snprintf (caption, sizeof (caption), "UQM: Beyond the Pale Door (v%d.%d.%d)",
++			UQM_MAJOR_VERSION, UQM_MINOR_VERSION, UQM_PATCH_VERSION);
+ 
+ 	if (window == NULL)
+ 	{
+diff --git a/src/libs/log/uqmlog.c b/src/libs/log/uqmlog.c
+index 5668fd8..9cc3b3a 100644
+--- a/src/libs/log/uqmlog.c
++++ b/src/libs/log/uqmlog.c
+@@ -130,7 +130,11 @@ log_init (int max_lines)
+ 	int i;
+ 
+ 	maxDisp = max_lines;
++#ifdef EMSCRIPTEN
++	streamOut = stdout;
++#else
+ 	streamOut = stderr;
++#endif
+ 
+ 	// pre-term queue strings
+ 	for (i = 0; i < MAX_LOG_ENTRIES; ++i)
+diff --git a/src/libs/threads/pthread/posixthreads.c b/src/libs/threads/pthread/posixthreads.c
+index 4f0d2e8..c16b9ab 100644
+--- a/src/libs/threads/pthread/posixthreads.c
++++ b/src/libs/threads/pthread/posixthreads.c
+@@ -238,10 +238,18 @@ CreateThread_PT (ThreadFunction func, void *data, SDWORD stackSize
+ 	return thread;
+ }
+ 
++#ifdef EMSCRIPTEN
++#include "../thrcommon.h"
++#endif
++
+ void
+ SleepThread_PT (TimeCount sleepTime)
+ {
++#ifdef EMSCRIPTEN
++	SleepMs_Emscripten ((unsigned int) (sleepTime * 1000 / ONE_SECOND));
++#else
+ 	usleep (sleepTime * 1000000 / ONE_SECOND);
++#endif
+ }
+ 
+ void
+@@ -252,12 +260,20 @@ SleepThreadUntil_PT (TimeCount wakeTime) {
+ 	if (wakeTime <= now)
+ 		TaskSwitch_PT ();
+ 	else
++#ifdef EMSCRIPTEN
++		SleepMs_Emscripten ((unsigned int) ((wakeTime - now) * 1000 / ONE_SECOND));
++#else
+ 		usleep ((wakeTime - now) * 1000000 / ONE_SECOND);
++#endif
+ }
+ 
+ void
+ TaskSwitch_PT (void) {
++#ifdef EMSCRIPTEN
++	TaskSwitch_Emscripten ();
++#else
+ 	usleep (1000);
++#endif
+ }
+ 
+ void
+diff --git a/src/libs/threads/sdl/sdlthreads.c b/src/libs/threads/sdl/sdlthreads.c
+index 99eb0cb..e33354e 100644
+--- a/src/libs/threads/sdl/sdlthreads.c
++++ b/src/libs/threads/sdl/sdlthreads.c
+@@ -307,9 +307,17 @@ SleepThreadUntil_SDL (TimeCount wakeTime) {
+ 		SDL_Delay ((wakeTime - now) * 1000 / ONE_SECOND);
+ }
+ 
++#ifdef EMSCRIPTEN
++#include "../thrcommon.h"
++#endif
++
+ void
+ TaskSwitch_SDL (void) {
++#ifdef EMSCRIPTEN
++	TaskSwitch_Emscripten ();
++#else
+ 	SDL_Delay (1);
++#endif
+ }
+ 
+ void
+diff --git a/src/libs/threads/thrcommon.c b/src/libs/threads/thrcommon.c
+index bc54751..33c4742 100644
+--- a/src/libs/threads/thrcommon.c
++++ b/src/libs/threads/thrcommon.c
+@@ -449,3 +449,31 @@ GetRecursiveMutexDepth (RecursiveMutex mutex)
+ {
+ 	return NativeGetRecursiveMutexDepth (mutex);
+ }
++
++#ifdef EMSCRIPTEN
++#include <emscripten.h>
++#include <emscripten/threading.h>
++#include <unistd.h>
++
++/* Emscripten needs Asyncify emscripten_sleep() on the browser main thread
++ * to yield to the event loop and prevent freezing the page. */
++void
++TaskSwitch_Emscripten (void)
++{
++	if (emscripten_is_main_runtime_thread ())
++		emscripten_sleep (1);
++	else
++		usleep (1000);
++}
++
++void
++SleepMs_Emscripten (unsigned int ms)
++{
++	if (ms == 0)
++		ms = 1;
++	if (emscripten_is_main_runtime_thread ())
++		emscripten_sleep (ms);
++	else
++		usleep (ms * 1000);
++}
++#endif
+diff --git a/src/libs/threads/thrcommon.h b/src/libs/threads/thrcommon.h
+index d6d6d41..67c35b8 100644
+--- a/src/libs/threads/thrcommon.h
++++ b/src/libs/threads/thrcommon.h
+@@ -25,4 +25,10 @@
+ #endif  /* defined(THREADLIB_PTHREAD) */
+ 
+ 
++#ifdef EMSCRIPTEN
++/* Emscripten requires Asyncify-aware yield/sleep functions on main thread */
++void TaskSwitch_Emscripten (void);
++void SleepMs_Emscripten (unsigned int ms);
++#endif
++
+ #endif  /* _THR_COMMON_H */
+diff --git a/src/libs/uio/uiostream.c b/src/libs/uio/uiostream.c
+index 9530b4a..700c8f6 100644
+--- a/src/libs/uio/uiostream.c
++++ b/src/libs/uio/uiostream.c
+@@ -31,6 +31,9 @@
+ #ifdef uio_MEM_DEBUG
+ #	include "memdebug.h"
+ #endif
++#ifdef EMSCRIPTEN
++#	include <emscripten.h>
++#endif
+ 
+ #define uio_Stream_BLOCK_SIZE 1024
+ 
+@@ -114,10 +117,22 @@ uio_fopen(uio_DirHandle *dir, const char *path, const char *mode) {
+ 
+ int
+ uio_fclose(uio_Stream *stream) {
++#ifdef EMSCRIPTEN
++	bool wasWrite = (stream->operation == uio_StreamOperation_write);
++#endif
+ 	if (stream->operation == uio_StreamOperation_write)
+ 		uio_Stream_flushWriteBuffer(stream);
+ 	uio_close(stream->handle);
+ 	uio_Stream_delete(stream);
++#ifdef EMSCRIPTEN
++	if (wasWrite) {
++		MAIN_THREAD_EM_ASM({
++			if (typeof window !== 'undefined' && window.wasm_syncfs) {
++				window.wasm_syncfs();
++			}
++		});
++	}
++#endif
+ 	return 0;
+ }
+ 
+diff --git a/src/uqm.c b/src/uqm.c
+index e79aaa8..636870d 100644
+--- a/src/uqm.c
++++ b/src/uqm.c
+@@ -330,13 +330,21 @@ int main(int argc, char** argv)
+ 
+ 		INIT_CONFIG_OPTION(  opengl,            false ),
+ 		INIT_CONFIG_OPTION2( resolution,        640, 480 ),
++#ifdef EMSCRIPTEN
++		INIT_CONFIG_OPTION(  fullscreen,        0 ),
++#else
+ 		INIT_CONFIG_OPTION(  fullscreen,        2 ),
++#endif
+ 		INIT_CONFIG_OPTION(  scanlines,         false ),
+ 		INIT_CONFIG_OPTION(  scaler,            0 ),
+ 		INIT_CONFIG_OPTION(  showFps,           false ),
+ 		INIT_CONFIG_OPTION(  keepAspectRatio,   false ),
+ 		INIT_CONFIG_OPTION(  gamma,             1.0f ),
++#if defined(EMSCRIPTEN) && defined(HAVE_OPENAL)
++		INIT_CONFIG_OPTION(  soundDriver,       audio_DRIVER_OPENAL ),
++#else
+ 		INIT_CONFIG_OPTION(  soundDriver,       audio_DRIVER_MIXSDL ),
++#endif
+ 		INIT_CONFIG_OPTION(  soundQuality,      audio_QUALITY_HIGH ),
+ 		INIT_CONFIG_OPTION(  use3doMusic,       true ),
+ 		INIT_CONFIG_OPTION(  useRemixMusic,     false ),
+@@ -367,50 +375,50 @@ int main(int argc, char** argv)
+ 		INIT_CONFIG_OPTION(  infiniteRU,        false ),
+ 		INIT_CONFIG_OPTION(  skipIntro,         false ),
+ 		INIT_CONFIG_OPTION(  mainMenuMusic,     true ),
+-		INIT_CONFIG_OPTION(  nebulae,           false ),
+-		INIT_CONFIG_OPTION(  orbitingPlanets,   false ),
+-		INIT_CONFIG_OPTION(  texturedPlanets,   false ),
++		INIT_CONFIG_OPTION(  nebulae,           true ),
++		INIT_CONFIG_OPTION(  orbitingPlanets,   true ),
++		INIT_CONFIG_OPTION(  texturedPlanets,   true ),
+ 		INIT_CONFIG_OPTION(  optDateFormat,     0 ),
+ 		INIT_CONFIG_OPTION(  infiniteFuel,      false ),
+-		INIT_CONFIG_OPTION(  partialPickup,     false ),
++		INIT_CONFIG_OPTION(  partialPickup,     true ),
+ 		INIT_CONFIG_OPTION(  submenu,           false ),
+ 		INIT_CONFIG_OPTION(  infiniteCredits,   false ),
+ 		INIT_CONFIG_OPTION(  customBorder,      false ),
+-		INIT_CONFIG_OPTION(  seedType,          0 ),
+-		INIT_CONFIG_OPTION(  customSeed,        PrimeA ),
++		INIT_CONFIG_OPTION(  seedType,          OPTVAL_STAR ),
++		INIT_CONFIG_OPTION(  customSeed,        215908 ),
+ 		INIT_CONFIG_OPTION(  shipSeed,          false ),
+-		INIT_CONFIG_OPTION(  sphereColors,      0 ),
++		INIT_CONFIG_OPTION(  sphereColors,      1 ),
+ 		INIT_CONFIG_OPTION(  spaceMusic,        0 ),
+ 		INIT_CONFIG_OPTION(  volasMusic,        false ),
+-		INIT_CONFIG_OPTION(  wholeFuel,         false ),
++		INIT_CONFIG_OPTION(  wholeFuel,         true ),
+ 		INIT_CONFIG_OPTION(  dirJoyP1,          0 ),
+ 		INIT_CONFIG_OPTION(  landerHold,        OPT_3DO ),
+ 		INIT_CONFIG_OPTION(  scrTrans,          OPT_3DO ),
+ 		INIT_CONFIG_OPTION(  optDifficulty,     0 ),
+ 		INIT_CONFIG_OPTION(  optDiffChooser,    3 ),
+-		INIT_CONFIG_OPTION(  optFuelRange,      0 ),
+-		INIT_CONFIG_OPTION(  extended,          false ),
++		INIT_CONFIG_OPTION(  optFuelRange,      1 ),
++		INIT_CONFIG_OPTION(  extended,          true ),
+ 		INIT_CONFIG_OPTION(  nomad,             0 ),
+ 		INIT_CONFIG_OPTION(  gameOver,          false ),
+-		INIT_CONFIG_OPTION(  shipDirectionIP,   false ),
+-		INIT_CONFIG_OPTION(  hazardColors,      false ),
+-		INIT_CONFIG_OPTION(  orzCompFont,       false ),
++		INIT_CONFIG_OPTION(  shipDirectionIP,   true ),
++		INIT_CONFIG_OPTION(  hazardColors,      true ),
++		INIT_CONFIG_OPTION(  orzCompFont,       true ),
+ 		INIT_CONFIG_OPTION(  optControllerType, 0 ),
+-		INIT_CONFIG_OPTION(  smartAutoPilot,    false ),
++		INIT_CONFIG_OPTION(  smartAutoPilot,    true ),
+ 		INIT_CONFIG_OPTION(  tintPlanSphere,    OPT_3DO ),
+ 		INIT_CONFIG_OPTION(  planetStyle,       OPT_3DO ),
+ 		INIT_CONFIG_OPTION(  starBackground,    0 ),
+ 		INIT_CONFIG_OPTION(  scanStyle,         OPT_3DO ),
+-		INIT_CONFIG_OPTION(  nonStopOscill,     false ),
++		INIT_CONFIG_OPTION(  nonStopOscill,     true ),
+ 		INIT_CONFIG_OPTION(  scopeStyle,        OPT_3DO ),
+-		INIT_CONFIG_OPTION(  hyperStars,        false ),
++		INIT_CONFIG_OPTION(  hyperStars,        true ),
+ 		INIT_CONFIG_OPTION(  landerStyle,       OPT_3DO ),
+ 		INIT_CONFIG_OPTION(  planetTexture,     true ),
+ 		INIT_CONFIG_OPTION(  flagshipColor,     OPT_PC ),
+ 		INIT_CONFIG_OPTION(  noHQEncounters,    false ),
+ 		INIT_CONFIG_OPTION(  deCleansing,       false ),
+ 		INIT_CONFIG_OPTION(  meleeObstacles,    false ),
+-		INIT_CONFIG_OPTION(  showVisitedStars,  false ),
++		INIT_CONFIG_OPTION(  showVisitedStars,  true ),
+ 		INIT_CONFIG_OPTION(  unscaledStarSystem,false ),
+ 		INIT_CONFIG_OPTION(  sphereType,        2 ),
+ 		INIT_CONFIG_OPTION(  nebulaevol,        16 ),
+diff --git a/src/uqm/build.c b/src/uqm/build.c
+index 1b5e740..6e85c21 100644
+--- a/src/uqm/build.c
++++ b/src/uqm/build.c
+@@ -1229,44 +1229,35 @@ DefaultFleetLocation (SPECIES_ID SpeciesID, COUNT visit)
+ 	}
+ }
+ 
+-// Provide the war era strength for the given species ID (from fleet).
++// Beyond the Pale Door: Pale Drift Chart 2159 faction zones (no classic SC2 races)
+ COUNT
+ WarEraStrength (SPECIES_ID SpeciesID)
+ {
+ 	switch (SpeciesID)
+ 	{
+-		case EARTHLING_ID:
++		case ARILOU_ID:
++			return 420 / SPHERE_RADIUS_INCREMENT * 2;
++		case UTWIG_ID: /* Veshari */
++			return 640 / SPHERE_RADIUS_INCREMENT * 2;
++		case DRUUGE_ID: /* Korrak Syndicate */
++			return 680 / SPHERE_RADIUS_INCREMENT * 2;
++		case SUPOX_ID: /* Mycelid Chorus */
++			return 520 / SPHERE_RADIUS_INCREMENT * 2;
++		case SYREEN_ID: /* Androsynth Echoes */
+ 			return 460 / SPHERE_RADIUS_INCREMENT * 2;
+-		case PKUNK_ID:
+-			return 350 / SPHERE_RADIUS_INCREMENT * 2;
+-		case SHOFIXTI_ID:
+-			return 329 / SPHERE_RADIUS_INCREMENT * 2;
+-		case SPATHI_ID:
+-			return 1007 / SPHERE_RADIUS_INCREMENT * 2;
+-		case THRADDASH_ID:
+-			return 723 / SPHERE_RADIUS_INCREMENT * 2;
+-		case VUX_ID:
+-			return 572 / SPHERE_RADIUS_INCREMENT * 2;
+-		case YEHAT_ID:
+-			return 1029 / SPHERE_RADIUS_INCREMENT * 2;
+-		case DRUUGE_ID:
+-			return 745 / SPHERE_RADIUS_INCREMENT * 2;
+-		case ILWRATH_ID:
+-			return 470 / SPHERE_RADIUS_INCREMENT * 2;
+-		case MYCON_ID:
+-			return 591 / SPHERE_RADIUS_INCREMENT * 2;
+-		case UMGAH_ID:
+-			return 506 / SPHERE_RADIUS_INCREMENT * 2;
+-		case ANDROSYNTH_ID:
+-			return 504 / SPHERE_RADIUS_INCREMENT * 2;
+-		case CHENJESU_ID:
+-			return 657 / SPHERE_RADIUS_INCREMENT * 2;
+-		case MMRNMHRM_ID:
+-			return 482 / SPHERE_RADIUS_INCREMENT * 2;
++		case CHMMR_ID: /* Lattice Architects */
++			return 440 / SPHERE_RADIUS_INCREMENT * 2;
++		case ORZ_ID: /* Orz Unmasked */
++			return 540 / SPHERE_RADIUS_INCREMENT * 2;
++		case SPATHI_ID: /* Clench's Refuge */
++			return 380 / SPHERE_RADIUS_INCREMENT * 2;
++		case UR_QUAN_ID: /* Iron Penitents */
++			return 780 / SPHERE_RADIUS_INCREMENT * 2;
++		case KOHR_AH_ID: /* The Stillness */
++			return 860 / SPHERE_RADIUS_INCREMENT * 2;
+ 		default:
+ 			return 0;
+ 	}
+-	return 0;
+ }
+ 
+ // Provide the homeworld plot ID for the given species ID (from fleet).
+diff --git a/src/uqm/clock.h b/src/uqm/clock.h
+index 72c7ab7..67704bf 100644
+--- a/src/uqm/clock.h
++++ b/src/uqm/clock.h
+@@ -27,7 +27,7 @@ extern "C" {
+ #endif
+ 
+ 
+-#define START_YEAR 2155
++#define START_YEAR 2159
+ 
+ 	// the running of the game-clock is based on game framerates
+ 	// *not* on the system (or translated) timer
+diff --git a/src/uqm/comm/arilou/arilouc.c b/src/uqm/comm/arilou/arilouc.c
+index cb8492b..707c4d5 100644
+--- a/src/uqm/comm/arilou/arilouc.c
++++ b/src/uqm/comm/arilou/arilouc.c
+@@ -47,7 +47,7 @@ static LOCDATA arilou_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	ARILOU_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	20, /* NumAnimations */
++	0, /* NumAnimations (custom Arilou Watcher portrait) */
+ 	{ /* AlienAmbientArray (ambient animations) */
+ 		{
+ 			4, /* StartIndex */
+@@ -383,9 +383,15 @@ ArilouHome (RESPONSE_REF R)
+ 			NPCPhrase (CLEVER_HUMAN);
+ 		NPCPhrase (GIVE_PORTAL);
+ 
++		/* Beyond the Pale Door: Anchor Core stabilizes Falayalaralfali, upgrades Pale Door Key
++		 * to 1-fuel QuasiSpace jumps, grants the Flare Stabilizer, and pushes back Stillness! */
+ 		SET_GAME_STATE (PORTAL_KEY_ON_SHIP, 0);
+ 		SET_GAME_STATE (PORTAL_SPAWNER, 1);
+ 		SET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP, 1);
++		SET_GAME_STATE (DISCUSSED_PORTAL_SPAWNER, 1);
++		SET_GAME_STATE (SUN_DEVICE, 1);
++		SET_GAME_STATE (SUN_DEVICE_ON_SHIP, 1);
++		PushBackStillness (45);
+ 	}
+ #ifdef NEVER
+ 	else if (PLAYER_SAID (R, got_tpet))
+@@ -461,11 +467,12 @@ ArilouHome (RESPONSE_REF R)
+ 			Response (pStr[i], ArilouHome);
+ 	}
+ 
+-	if (GET_GAME_STATE (KNOW_ARILOU_WANT_WRECK))
++	if (!GET_GAME_STATE (DISCUSSED_PORTAL_SPAWNER))
+ 	{
+ 		if (GET_GAME_STATE (PORTAL_KEY_ON_SHIP))
+ 			Response (got_it, ArilouHome);
+-		else if (PHRASE_ENABLED (about_portal_again) && !GET_GAME_STATE (PORTAL_SPAWNER))
++		else if (GET_GAME_STATE (KNOW_ARILOU_WANT_WRECK)
++				&& PHRASE_ENABLED (about_portal_again))
+ 			Response (about_portal_again, ArilouHome);
+ 	}
+ 	if (GET_GAME_STATE (ARILOU_MANNER) != 3)
+@@ -770,7 +777,7 @@ Intro (void)
+ 		}
+ 		else
+ 		{
+-			if (!GET_GAME_STATE (PORTAL_SPAWNER)
++			if (!GET_GAME_STATE (DISCUSSED_PORTAL_SPAWNER)
+ 					&& GET_GAME_STATE (KNOW_ARILOU_WANT_WRECK))
+ 			{
+ 				NumVisits = GET_GAME_STATE (NO_PORTAL_VISITS);
+diff --git a/src/uqm/comm/blackur/blackurc.c b/src/uqm/comm/blackur/blackurc.c
+index 4e25fb7..9f3926a 100644
+--- a/src/uqm/comm/blackur/blackurc.c
++++ b/src/uqm/comm/blackur/blackurc.c
+@@ -43,95 +43,24 @@ static LOCDATA blackurq_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	BLACKURQ_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	9, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{
+-			7, /* StartIndex */
+-			6, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			13, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{	// New eye animation
+-			42, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			20, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			23, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			26, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			29, /* StartIndex */
+-			4, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 10, 0, /* FrameRate */
+-			ONE_SECOND / 10, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{	// "Left" extremity
+-			33, /* StartIndex */
+-			5, /* NumFrames */
+-			CIRCULAR_ANIM | WAIT_TALKING, /* AnimFlags */
+-			ONE_SECOND / 10, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{	// "Right" extremeity
+-			38, /* StartIndex */
+-			4, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 10, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Pale Door portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+-		1, /* StartIndex */
+-		2, /* NumFrames */
++		0, /* StartIndex */
++		0, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 30, 0, /* FrameRate */
++		0, 0, /* FrameRate */
+ 		0, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	{ /* AlienTalkDesc */
+-		2, /* StartIndex */
+-		5, /* NumFrames */
++		1, /* StartIndex */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 15, 0, /* FrameRate */
+-		ONE_SECOND / 12, 0, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+diff --git a/src/uqm/comm/chmmr/chmmrc.c b/src/uqm/comm/chmmr/chmmrc.c
+index 2c7082f..3e594ce 100644
+--- a/src/uqm/comm/chmmr/chmmrc.c
++++ b/src/uqm/comm/chmmr/chmmrc.c
+@@ -54,55 +54,10 @@ static LOCDATA chmmr_desc =
+ 		CHMMR_PROCESS_MUSIC, /* AlienAltSong */
+ 	},
+ 	CHMMR_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	6, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
++	0, /* NumAnimations (custom Lattice Architects portrait) */
++	{ /* AlienAmbientArray (unused) */
+ 		{
+-			12, /* StartIndex */
+-			5, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			17, /* StartIndex */
+-			5, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			22, /* StartIndex */
+-			5, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			27, /* StartIndex */
+-			20, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			47, /* StartIndex */
+-			14, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			61, /* StartIndex */
+-			24, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
++			0, 0, 0, 0, 0, 0, 0, 0,
+ 		},
+ 	},
+ 	{ /* AlienTransitionDesc */
+@@ -115,10 +70,10 @@ static LOCDATA chmmr_desc =
+ 	},
+ 	{ /* AlienTalkDesc */
+ 		1, /* StartIndex */
+-		11, /* NumFrames */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 60, 0, /* FrameRate */
+-		ONE_SECOND / 60, 0, /* RestartRate */
++		ONE_SECOND / 15, 0, /* FrameRate */
++		ONE_SECOND / 12, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -174,6 +129,7 @@ ExitConversation (RESPONSE_REF R)
+ 		NPCPhrase (TAKE_2_WEEKS);
+ 
+ 		SetRaceAllied (CHMMR_SHIP, TRUE);
++		PushBackStillness (50);
+ 
+ 		SET_GAME_STATE (CHMMR_HOME_VISITS, 0);
+ 		SET_GAME_STATE (CHMMR_STACK, 0);
+@@ -310,7 +266,10 @@ NotReady (RESPONSE_REF R)
+ 		Response (further_assistance, NotReady);
+ 	if (PHRASE_ENABLED (where_weapon) && !GET_GAME_STATE (UTWIG_BOMB_ON_SHIP))
+ 		Response (where_weapon, NotReady);
+-	if (PHRASE_ENABLED (where_distraction) && !GET_GAME_STATE (TALKING_PET_ON_SHIP))
++	if (PHRASE_ENABLED (where_distraction)
++			&& !GET_GAME_STATE (TALKING_PET_ON_SHIP)
++			&& !GET_GAME_STATE (URQUAN_MESSED_UP)
++			&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+ 		Response (where_distraction, NotReady);
+ 	Response (bye, ExitConversation);
+ }
+@@ -386,7 +345,9 @@ ChmmrFree (RESPONSE_REF R)
+ 			SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
+ 		}
+ 
+-		if (GET_GAME_STATE (TALKING_PET_ON_SHIP))
++		if (GET_GAME_STATE (TALKING_PET_ON_SHIP)
++				|| GET_GAME_STATE (URQUAN_MESSED_UP)
++				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+ 			NPCPhrase (HAVE_TALKING_PET);
+ 		else
+ 			NPCPhrase (NEED_DISTRACTION);
+@@ -396,7 +357,9 @@ ChmmrFree (RESPONSE_REF R)
+ 		else
+ 			NPCPhrase (NEED_WEAPON);
+ 
+-		if (!GET_GAME_STATE (TALKING_PET_ON_SHIP)
++		if ((!GET_GAME_STATE (TALKING_PET_ON_SHIP)
++				&& !GET_GAME_STATE (URQUAN_MESSED_UP)
++				&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+ 				|| !GET_GAME_STATE (UTWIG_BOMB_ON_SHIP))
+ 			NotReady ((RESPONSE_REF)0);
+ 		else
+@@ -582,7 +545,9 @@ Intro (void)
+ 	}
+ 	else if (GET_GAME_STATE (CHMMR_UNLEASHED))
+ 	{
+-		if (!GET_GAME_STATE (TALKING_PET_ON_SHIP)
++		if ((!GET_GAME_STATE (TALKING_PET_ON_SHIP)
++				&& !GET_GAME_STATE (URQUAN_MESSED_UP)
++				&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+ 				|| !GET_GAME_STATE (UTWIG_BOMB_ON_SHIP))
+ 			NotReady ((RESPONSE_REF)0);
+ 		else
+diff --git a/src/uqm/comm/comandr/comandr.c b/src/uqm/comm/comandr/comandr.c
+index a4ea6d8..1ab4aee 100644
+--- a/src/uqm/comm/comandr/comandr.c
++++ b/src/uqm/comm/comandr/comandr.c
+@@ -51,42 +51,9 @@ static LOCDATA commander_desc =
+ 		COMMANDER_LOWPOW_MUSIC, /* AlienAltSong */
+ 	},
+ 	COMMANDER_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	4, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{ /* Blink */
+-			1, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Running light */
+-			10, /* StartIndex */
+-			30, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			ONE_SECOND * 2, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* SD "rave party" */
+-			1, /* StartIndex */
+-			3, /* NumFrames */
+-			RANDOM_ANIM | COLORXFORM_ANIM
+-			| ANIM_DISABLED,/* AnimFlags */
+-			0, ONE_SECOND / 30, /* FrameRate */
+-			0, ONE_SECOND / 15, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* HD static distortion */
+-			40, /* StartIndex */
+-			16, /* NumFrames */
+-			RANDOM_ANIM | ANIM_DISABLED
+-			| IMMUME_TO_RESTART, /* AnimFlags */
+-			0, ONE_SECOND / 5, /* FrameRate */
+-			0, ONE_SECOND / 4, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations */
++	{ /* AlienAmbientArray (unused for custom Lantern portrait) */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+ 		0, /* StartIndex */
+@@ -97,11 +64,11 @@ static LOCDATA commander_desc =
+ 		0, /* BlockMask */
+ 	},
+ 	{ /* AlienTalkDesc */
+-		4, /* StartIndex */
+-		6, /* NumFrames */
++		1, /* StartIndex */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 10, ONE_SECOND / 15, /* FrameRate */
+-		ONE_SECOND * 7 / 60, ONE_SECOND / 12, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -111,48 +78,10 @@ static LOCDATA commander_desc =
+ 	NULL,
+ };
+ 
+-static FILTER_DESC commander_filters =
+-{
+-	2, /* Number of filters */
+-	{ /* Filter array */
+-		{
+-			0, /* Color index */
+-			1, /* Opacity index */
+-			56, /* Frame index */
+-			DRAW_MULTIPLY, /* DrawKind*/
+-			FILTER_DISABLED, /* Flags */
+-		},
+-		{
+-			2, /* Color index */
+-			3, /* Opacity index */
+-			56, /* Frame index */
+-			DRAW_OVERLAY, /* DrawKind*/
+-			TURN_OFF_OFT, /* Flags */
+-		},
+-	}
+-};
+-
+ static void
+ RaveParty (void)
+ {
+-	CommData.AlienColorMap = SetAbsColorMapIndex (CommData.AlienColorMap,
+-			(TFB_Random () % 3) + 1);
+-
+-	if (IS_HD && EXTENDED)
+-	{
+-		CommData.AlienFrame = SetAbsFrameIndex (CommData.AlienFrame,
+-				(TFB_Random () % 15) + 40);
+-		SwitchSequences (FALSE);
+-		EnableTalkingAnim (FALSE);
+-		CommData.AlienAmbientArray[3].AnimFlags &= ~ANIM_DISABLED;
+-	}
+-	else
+-	{
+-		CommData.AlienAmbientArray[2].AnimFlags &= ~ANIM_DISABLED;
+-
+-		if (IS_HD)
+-			EngageFilters (&commander_filters);
+-	}
++	/* Disabled for custom Caretaker Laleel portrait */
+ }
+ 
+ static void
+@@ -612,49 +541,6 @@ GiveRadios (RESPONSE_REF R)
+ 
+ 		NPCPhrase (FUEL_UP0);
+ 		NPCPhrase (FUEL_UP1);
+-		AlienTalkSegue (1);
+-		
+-		CommData.AlienAmbientArray[2].AnimFlags |= ANIM_DISABLED;
+-
+-		if (IS_HD && EXTENDED)
+-		{	// Disable noisy static animation in hi-res.
+-			CommData.AlienFrame =
+-					SetAbsFrameIndex (CommData.AlienFrame, 0);
+-
+-			CommData.AlienAmbientArray[0].AnimFlags &= ~ANIM_DISABLED;
+-			CommData.AlienAmbientArray[1].AnimFlags &= ~ANIM_DISABLED;
+-			CommData.AlienAmbientArray[3].AnimFlags |= ANIM_DISABLED;
+-			EnableTalkingAnim (TRUE);
+-
+-			EngageFilters (&commander_filters);
+-			FilterData.FilterArray[0].Flags = TURN_OFF_OFT;
+-			FilterData.FilterArray[1].Flags |= FILTER_DISABLED;
+-		}
+-
+-		if (IS_HD && !EXTENDED)
+-		{
+-			FilterData.FilterArray[0].Flags = TURN_OFF_OFT;
+-			FilterData.FilterArray[1].Flags = FILTER_DISABLED;
+-		}
+-
+-		XFormColorMap (GetColorMapAddress (
+-				SetAbsColorMapIndex (CommData.AlienColorMap, 0)
+-					), ONE_SECOND / 2);
+-
+-		if (altResFlags & USE_ALT_SONG)
+-		{
+-			DWORD MusicPos = PLRGetPos ();
+-			StopMusic ();
+-			CommData.AlienSong = LoadMusic (CommData.AlienSongRes);
+-
+-			SetMusicVolume (MUTE_VOLUME);
+-			PlayMusic (CommData.AlienSong, TRUE, 1);
+-			SeekMusic (MusicPos);
+-			FadeMusic (NORMAL_VOLUME, ONE_SECOND);
+-
+-			altResFlags &= ~USE_ALT_SONG;
+-		}
+-
+ 		AlienTalkSegue ((COUNT)~0);
+ 
+ 		RevealSelf (0);
+@@ -675,9 +561,6 @@ GiveRadios (RESPONSE_REF R)
+ static void
+ Intro (void)
+ {
+-	if (IS_HD)// To smooth out HD blink animation
+-		CommData.AlienAmbientArray[0].BaseFrameRate = ONE_SECOND / 40;
+-
+ 	if (GET_GAME_STATE (PROBE_ILWRATH_ENCOUNTER))
+ 	{
+ 		NPCPhrase (VERY_IMPRESSIVE);
+@@ -686,41 +569,28 @@ Intro (void)
+ 		Response (overthrow_evil_aliens, ByeBye);
+ 		Response (annihilate_those_monsters, ByeBye);
+ 	}
+-	else if (GET_GAME_STATE (STARBASE_VISITED))
++	else if (!GET_GAME_STATE (STARBASE_VISITED))
+ 	{
+-		if (GET_GAME_STATE (RADIOACTIVES_PROVIDED))
+-		{
+-			if (GET_GAME_STATE (MOONBASE_DESTROYED) == 0)
+-			{
+-				TellMoonBase (0);
+-			}
+-			else
+-			{
+-				BaseDestroyed (0);
+-			}
+-		}
+-		else
+-		{
+-			RaveParty ();
++		/* First docking at the Lantern of Falayalaralfali:
++		 * Caretaker Laleel briefs you on the Pale Drift & unlocks Starbase */
++		SET_GAME_STATE (STARBASE_VISITED, 1);
++		SET_GAME_STATE (STARBASE_AVAILABLE, 1);
++		SET_GAME_STATE (RADIOACTIVES_PROVIDED, 1);
++		SET_GAME_STATE (MOONBASE_DESTROYED, 1);
+ 
+-			NPCPhrase (DO_YOU_HAVE_RADIO_THIS_TIME);
++		NPCPhrase (ARE_YOU_SUPPLY_SHIP);
++		NPCPhrase (STARBASE_IS);
++		NPCPhrase (HAPPENED_TO_EARTH);
++		NPCPhrase (URQUAN_LEFT);
+ 
+-			if (GLOBAL_SIS (ElementAmounts[RADIOACTIVE]))
+-				GiveRadios (0);
+-			else
+-				AskAfterRadios (0);
+-		}
++		Response (cook_their_butts, ByeBye);
++		Response (overthrow_evil_aliens, ByeBye);
++		Response (annihilate_those_monsters, ByeBye);
+ 	}
+-	else /* first visit */
++	else
+ 	{
+-		RaveParty ();
+-
+-		SET_GAME_STATE (STARBASE_VISITED, 1);
+-
+-		NPCPhrase (ARE_YOU_SUPPLY_SHIP);
+-		Response (no_but_well_help, NoRadioactives);
+-		Response (yes_this_is_supply_ship, NoRadioactives);
+-		Response (what_slave_planet, NoRadioactives);
++		SET_GAME_STATE (STARBASE_AVAILABLE, 1);
++		BaseDestroyed (0);
+ 	}
+ }
+ 
+diff --git a/src/uqm/comm/druuge/druugec.c b/src/uqm/comm/druuge/druugec.c
+index 6a38fc4..b820838 100644
+--- a/src/uqm/comm/druuge/druugec.c
++++ b/src/uqm/comm/druuge/druugec.c
+@@ -50,97 +50,9 @@ static LOCDATA druuge_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	DRUUGE_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	11, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-	
+-		{	// Biggest flame
+-			5, /* StartIndex */
+-			4, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND * 3 / 40, 0, /* FrameRate */
+-			ONE_SECOND * 3 / 40, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{	// Flame on the right
+-			9, /* StartIndex */
+-			4, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND * 3 / 40, 0, /* FrameRate */
+-			ONE_SECOND * 3 / 40, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{	// Smallest flame (behind the biggest flame)
+-			13, /* StartIndex */
+-			6, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND * 3 / 40, 0, /* FrameRate */
+-			ONE_SECOND * 3 / 40, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{	// Flashing eyes
+-			19, /* StartIndex */
+-			3, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			22, /* StartIndex */
+-			3, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 12, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			25, /* StartIndex */
+-			3, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 12, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			28, /* StartIndex */
+-			3, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 12, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			31, /* StartIndex */
+-			2, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 12, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			33, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM | WAIT_TALKING, /* AnimFlags */
+-			ONE_SECOND / 12, 0, /* FrameRate */
+-			ONE_SECOND * 7, ONE_SECOND * 3,/* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			40, /* StartIndex */
+-			4, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND * 3 / 10, 0, /* FrameRate */
+-			ONE_SECOND * 3 / 10, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			44, /* StartIndex */
+-			4, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 5, 0, /* FrameRate */
+-			ONE_SECOND / 5, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Pale Door portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+ 		0, /* StartIndex */
+@@ -152,10 +64,10 @@ static LOCDATA druuge_desc =
+ 	},
+ 	{ /* AlienTalkDesc */
+ 		1, /* StartIndex */
+-		4, /* NumFrames */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-		ONE_SECOND / 12, ONE_SECOND / 12, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -259,9 +171,20 @@ Buy (RESPONSE_REF R)
+ 		}
+ 	}
+ #define ARTIFACT_CREW_COST 100
++#define KORRAK_SPHERE_RU_COST 2500
+ 	else if (PLAYER_SAID (R, buy_rosy_sphere))
+ 	{
+-		if (GLOBAL_SIS (CrewEnlisted) < ARTIFACT_CREW_COST)
++		/* Beyond the Pale Door: Buy Chime Sphere cleanly with 2,500 RU salvage credit
++		 * (no forced human slave-trading!), or fall back to crew barter if short on RU */
++		if (GLOBAL_SIS (ResUnits) >= KORRAK_SPHERE_RU_COST)
++		{
++			DeltaSISGauges (0, 0, -KORRAK_SPHERE_RU_COST);
++			SET_GAME_STATE (ROSY_SPHERE_ON_SHIP, 1);
++			SET_GAME_STATE (ROSY_SPHERE, 1);
++
++			NPCPhrase (BOUGHT_SPHERE);
++		}
++		else if (GLOBAL_SIS (CrewEnlisted) < ARTIFACT_CREW_COST)
+ 			NPCPhrase (NOT_ENOUGH_CREW);
+ 		else
+ 		{
+diff --git a/src/uqm/comm/melnorm/melnorm.c b/src/uqm/comm/melnorm/melnorm.c
+index 9a595b7..f5665c5 100644
+--- a/src/uqm/comm/melnorm/melnorm.c
++++ b/src/uqm/comm/melnorm/melnorm.c
+@@ -62,7 +62,7 @@ static LOCDATA melnorme_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	MELNORME_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	5, /* NumAnimations */
++	0, /* NumAnimations (custom Trader Krell portrait) */
+ 	{ /* AlienAmbientArray (ambient animations) */
+ 		{
+ 			6, /* StartIndex */
+@@ -115,7 +115,7 @@ static LOCDATA melnorme_desc =
+ 	},
+ 	{ /* AlienTalkDesc */
+ 		1, /* StartIndex */
+-		5, /* NumFrames */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+ 		ONE_SECOND / 15, 0, /* FrameRate */
+ 		ONE_SECOND / 12, 0, /* RestartRate */
+diff --git a/src/uqm/comm/orz/orzc.c b/src/uqm/comm/orz/orzc.c
+index efb0d21..8faf6b9 100644
+--- a/src/uqm/comm/orz/orzc.c
++++ b/src/uqm/comm/orz/orzc.c
+@@ -51,7 +51,7 @@ static LOCDATA orz_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	ORZ_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	13, /* NumAnimations */
++	0, /* NumAnimations (custom Orz Unmasked portrait) */
+ 	{ /* AlienAmbientArray (ambient animations) */
+ 		{
+ 			4, /* StartIndex */
+diff --git a/src/uqm/comm/spahome/spahome.c b/src/uqm/comm/spahome/spahome.c
+index 4ba9c9f..d27df3e 100644
+--- a/src/uqm/comm/spahome/spahome.c
++++ b/src/uqm/comm/spahome/spahome.c
+@@ -47,7 +47,7 @@ static LOCDATA spahome_desc =
+ 		SPAHOME_MUSIC, /* AlienAltSong */
+ 	},
+ 	SPATHI_HOME_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	14, /* NumAnimations */
++	0, /* NumAnimations (custom Scout Clench Refuge portrait) */
+ 	{ /* AlienAmbientArray (ambient animations) */
+ 		{
+ 			1, /* StartIndex */
+@@ -173,12 +173,12 @@ static LOCDATA spahome_desc =
+ 		0, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+-	{ /* AlienTalkDesc - empty */
+-		0, /* StartIndex */
+-		0, /* NumFrames */
++	{ /* AlienTalkDesc */
++		1, /* StartIndex */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		0, 0, /* FrameRate */
+-		0, 0, /* RestartRate */
++		ONE_SECOND / 15, 0, /* FrameRate */
++		ONE_SECOND / 12, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+diff --git a/src/uqm/comm/spathi/spathic.c b/src/uqm/comm/spathi/spathic.c
+index afc5a7c..429dc19 100644
+--- a/src/uqm/comm/spathi/spathic.c
++++ b/src/uqm/comm/spathi/spathic.c
+@@ -46,7 +46,7 @@ static LOCDATA spathi_desc =
+ 		FWIFFO_MUSIC, /* AlienAltSong */
+ 	},
+ 	SPATHI_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	8, /* NumAnimations */
++	0, /* NumAnimations (custom Scout Clench portrait) */
+ 	{ /* AlienAmbientArray (ambient animations) */
+ 		{
+ 			1, /* StartIndex */
+@@ -123,25 +123,14 @@ static LOCDATA spathi_desc =
+ 		0, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+-#ifdef NEVER
+ 	{ /* AlienTalkDesc */
+-		29, /* StartIndex */
+-		5, /* NumFrames */
++		1, /* StartIndex */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+ 		ONE_SECOND / 15, 0, /* FrameRate */
+ 		ONE_SECOND / 12, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+-#else
+-	{ /* AlienTalkDesc - empty */
+-		0, /* StartIndex */
+-		0, /* NumFrames */
+-		0, /* AnimFlags */
+-		0, 0, /* FrameRate */
+-		0, 0, /* RestartRate */
+-		0, /* BlockMask */
+-	},
+-#endif /* NEVER */
+ 	NULL, /* AlienNumberSpeech - none */
+ 	/* Filler for loaded resources */
+ 	NULL, NULL, NULL,
+diff --git a/src/uqm/comm/starbas/starbas.c b/src/uqm/comm/starbas/starbas.c
+index 391f299..61e2cb2 100644
+--- a/src/uqm/comm/starbas/starbas.c
++++ b/src/uqm/comm/starbas/starbas.c
+@@ -60,88 +60,9 @@ static LOCDATA commander_desc =
+ 		STARBASE_ALT_MUSIC, /* AlienAltSong */
+ 	},
+ 	STARBASE_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	10, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{ /* Blink */
+-			1, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Running light */
+-			10, /* StartIndex */
+-			30, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			ONE_SECOND * 2, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 0 */
+-			40, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 1 */
+-			47, /* StartIndex */
+-			8, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 2 */
+-			55, /* StartIndex */
+-			6, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 3 */
+-			61, /* StartIndex */
+-			6, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 4 */
+-			67, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 5 */
+-			74, /* StartIndex */
+-			11, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Arc welder 6 */
+-			85, /* StartIndex */
+-			10, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 40, 0, /* FrameRate */
+-			0, ONE_SECOND * 8, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{ /* Flagship picture */
+-			95, /* StartIndex */
+-			1, /* NumFrames */
+-			0, /* AnimFlags */
+-			0, 0, /* FrameRate */
+-			0, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Laleel Lantern portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+ 		0, /* StartIndex */
+@@ -152,11 +73,11 @@ static LOCDATA commander_desc =
+ 		0, /* BlockMask */
+ 	},
+ 	{ /* AlienTalkDesc */
+-		4, /* StartIndex */
+-		6, /* NumFrames */
++		1, /* StartIndex */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 10, ONE_SECOND / 15, /* FrameRate */
+-		ONE_SECOND * 7 / 60, ONE_SECOND / 12, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -857,7 +778,9 @@ AnalyzeCondition (void)
+ 			else
+ 			{
+ 				NPCPhrase (GOT_AWESOME_FLEET);
+-				if (!GET_GAME_STATE (TALKING_PET_ON_SHIP))
++				if (!GET_GAME_STATE (TALKING_PET_ON_SHIP)
++						&& !GET_GAME_STATE (URQUAN_MESSED_UP)
++						&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+ 					NPCPhrase (MUST_ELIMINATE_URQUAN_GUARDS);
+ 				else
+ 					NPCPhrase (GO_DESTROY_SAMATRA);
+@@ -1857,7 +1780,7 @@ static void
+ Intro (void)
+ {
+ 	if (IS_HD)// To smooth out HD blink animation
+-		CommData.AlienAmbientArray[0].BaseFrameRate = ONE_SECOND / 40;
++		/* custom Laleel portrait */
+ 
+ 	NormalStarbase (0);
+ }
+diff --git a/src/uqm/comm/supox/supoxc.c b/src/uqm/comm/supox/supoxc.c
+index 44f3ffd..749eeb8 100644
+--- a/src/uqm/comm/supox/supoxc.c
++++ b/src/uqm/comm/supox/supoxc.c
+@@ -46,41 +46,9 @@ static LOCDATA supox_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	SUPOX_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	4, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{
+-			4, /* StartIndex */
+-			5, /* NumFrames */
+-			YOYO_ANIM
+-					| WAIT_TALKING, /* AnimFlags */
+-			ONE_SECOND / 10, ONE_SECOND / 10, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			9, /* StartIndex */
+-			10, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			19, /* StartIndex */
+-			10, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			29, /* StartIndex */
+-			13, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Pale Door portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+ 		0, /* StartIndex */
+@@ -94,8 +62,8 @@ static LOCDATA supox_desc =
+ 		1, /* StartIndex */
+ 		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 15, 0, /* FrameRate */
+-		ONE_SECOND / 12, 0, /* RestartRate */	
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+diff --git a/src/uqm/comm/syreen/syreenc.c b/src/uqm/comm/syreen/syreenc.c
+index a2b5442..68fd491 100644
+--- a/src/uqm/comm/syreen/syreenc.c
++++ b/src/uqm/comm/syreen/syreenc.c
+@@ -47,130 +47,9 @@ static LOCDATA syreen_desc =
+ 		NULL_RESOURCE, /* AlienAltSong */
+ 	},
+ 	SYREEN_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	15, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{
+-			5, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			7, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			9, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			11, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			13, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			15, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			(1 << 12), /* BlockMask */
+-		},
+-		{
+-			17, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			19, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			(1 << 13),
+-		},
+-		{
+-			21, /* StartIndex */
+-			6, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			27, /* StartIndex */
+-			4, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			(1 << 14), /* BlockMask */
+-		},
+-		{
+-			31, /* StartIndex */
+-			6, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			37, /* StartIndex */
+-			4, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND / 15, ONE_SECOND / 15, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			41, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 10, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			(1 << 5), /* BlockMask */
+-		},
+-		{
+-			44, /* StartIndex */
+-			4, /* NumFrames */
+-			YOYO_ANIM
+-					| WAIT_TALKING, /* AnimFlags */
+-			ONE_SECOND / 6, 0, /* FrameRate */
+-			ONE_SECOND * 3, ONE_SECOND, /* RestartRate */
+-			(1 << 7) | (1 << 14), /* BlockMask */
+-		},
+-		{
+-			48, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM
+-					| WAIT_TALKING, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 15, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND,/* RestartRate */
+-			(1 << 9) | (1 << 13), /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Pale Door portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+ 		0, /* StartIndex */
+@@ -182,10 +61,10 @@ static LOCDATA syreen_desc =
+ 	},
+ 	{ /* AlienTalkDesc */
+ 		1, /* StartIndex */
+-		4, /* NumFrames */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 15, 0, /* FrameRate */
+-		ONE_SECOND / 12, 0, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -653,32 +532,11 @@ NormalSyreen (RESPONSE_REF R)
+ 		return;
+ 	}
+ 
+-	if (GET_GAME_STATE (KNOW_ABOUT_SHATTERED) < 3)
++	/* Beyond the Pale Door: Archivist Vance directly offers the Iron Penitent
++	 * Stabilizer Vault & Echo Shuttle quest (no Mycon egg-case gate!) */
++	if (!GET_GAME_STATE (SYREEN_SHUTTLE) && !GET_GAME_STATE (SHIP_VAULT_UNLOCKED))
+ 	{
+-		if (GET_GAME_STATE (KNOW_ABOUT_SHATTERED) == 2
+-				&& GET_GAME_STATE (KNOW_SYREEN_WORLD_SHATTERED))
+-		{
+-			if (PHRASE_ENABLED (know_about_deep_children))
+-				pStr[0] = know_about_deep_children;
+-			else
+-				pStr[0] = mycons_involved;
+-		}
+-	}
+-	else
+-	{
+-		if (GET_GAME_STATE (EGG_CASE0_ON_SHIP)
+-				|| GET_GAME_STATE (EGG_CASE1_ON_SHIP)
+-				|| GET_GAME_STATE (EGG_CASE2_ON_SHIP))
+-		{
+-			if (PHRASE_ENABLED (have_proof))
+-				pStr[0] = have_proof;
+-			else
+-				pStr[0] = look_at_egg_sacks;
+-		}
+-		else if (!GET_GAME_STATE (SYREEN_WANT_PROOF))
+-		{
+-			pStr[0] = have_no_proof;
+-		}
++		Response (whats_next_step, SyreenShuttle);
+ 	}
+ 	switch (GET_GAME_STATE (SYREEN_STACK0))
+ 	{
+diff --git a/src/uqm/comm/urquan/urquanc.c b/src/uqm/comm/urquan/urquanc.c
+index 405dc60..39c7db2 100644
+--- a/src/uqm/comm/urquan/urquanc.c
++++ b/src/uqm/comm/urquan/urquanc.c
+@@ -19,6 +19,7 @@
+ #include "../commall.h"
+ #include "resinst.h"
+ #include "strings.h"
++#include "uqm/build.h"
+ #include "uqm/lua/luacomm.h"
+ 
+ static LOCDATA urquan_desc =
+@@ -43,95 +44,24 @@ static LOCDATA urquan_desc =
+ 		URQUAN_PROBE_MUSIC, /* AlienAltSong */
+ 	},
+ 	URQUAN_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	9, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{
+-			7, /* StartIndex */
+-			6, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 10, 0, /* FrameRate */
+-			ONE_SECOND / 10, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			13, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			16, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			19, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			22, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			29, /* StartIndex */
+-			7, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			36, /* StartIndex */
+-			8, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, 0, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			44, /* StartIndex */
+-			5, /* NumFrames */
+-			CIRCULAR_ANIM | ANIM_DISABLED, /* AnimFlags */
+-			ONE_SECOND / 20, 0, /* FrameRate */
+-			ONE_SECOND * 3, ONE_SECOND * 5, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			49, /* StartIndex */
+-			1, /* NumFrames */
+-			CIRCULAR_ANIM | ANIM_DISABLED, /* AnimFlags */
+-			0, 0, /* FrameRate */
+-			0, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Pale Door portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+-		1, /* StartIndex */
+-		2, /* NumFrames */
++		0, /* StartIndex */
++		0, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 30, 0, /* FrameRate */
++		0, 0, /* FrameRate */
+ 		0, 0, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	{ /* AlienTalkDesc */
+-		2, /* StartIndex */
+-		5, /* NumFrames */
++		1, /* StartIndex */
++		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 15, 0, /* FrameRate */
+-		ONE_SECOND / 12, 0, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -362,15 +292,31 @@ NormalUrquan (RESPONSE_REF R)
+ 	}
+ 	else
+ 	{
++		BOOLEAN hasAnchorProof = (GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
++				|| GET_GAME_STATE (SHIP_VAULT_UNLOCKED)
++				|| GET_GAME_STATE (UTWIG_BOMB_ON_SHIP)
++				|| GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2);
++
+ 		if (PLAYER_SAID (R, key_phrase))
+ 		{
+ 			NPCPhrase (URQUAN_STORY);
+-
+ 			SET_GAME_STATE (KNOW_URQUAN_STORY, 2);
++
++			/* Beyond the Pale Door: Speaking the Oath of the Anchor with Harmonic Proof
++			 * wins the Iron Penitents' alliance and opens the Threshold cordon! */
++			if (hasAnchorProof && !GET_GAME_STATE (URQUAN_MESSED_UP))
++			{
++				SetRaceAllied (URQUAN_SHIP, TRUE);
++				SET_GAME_STATE (URQUAN_MESSED_UP, 1);
++				PushBackStillness (40);
++				setSegue (Segue_peace);
++				return;
++			}
+ 		}
+ 
+ 		Response (you_must_surrender, CombatIsInevitable);
+-		if (GET_GAME_STATE (KNOW_URQUAN_STORY) == 1)
++		if (GET_GAME_STATE (KNOW_URQUAN_STORY) == 1
++				|| (hasAnchorProof && !GET_GAME_STATE (URQUAN_MESSED_UP)))
+ 		{
+ 			Response (key_phrase, NormalUrquan);
+ 		}
+@@ -432,8 +378,8 @@ Intro (void)
+ 
+ 	if (EXTENDED)
+ 	{
+-		CommData.AlienAmbientArray[7].AnimFlags &= ~ANIM_DISABLED;
+-		CommData.AlienAmbientArray[8].AnimFlags &= ~CIRCULAR_ANIM;
++		/* custom portrait */
++		/* custom portrait */
+ 	}
+ 
+ 	if (LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
+diff --git a/src/uqm/comm/utwig/utwigc.c b/src/uqm/comm/utwig/utwigc.c
+index 2a88b34..4e5d7b6 100644
+--- a/src/uqm/comm/utwig/utwigc.c
++++ b/src/uqm/comm/utwig/utwigc.c
+@@ -47,137 +47,9 @@ static LOCDATA utwig_desc =
+ 		UTWIG_ULTRON_MUSIC, /* AlienAltSong */
+ 	},
+ 	UTWIG_CONVERSATION_PHRASES, /* PlayerPhrases */
+-	16, /* NumAnimations */
+-	{ /* AlienAmbientArray (ambient animations) */
+-		{
+-			4, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			7, /* StartIndex */
+-			4, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			(1 << 2), /* BlockMask */
+-		},
+-		{
+-			11, /* StartIndex */
+-			2, /* NumFrames */
+-			YOYO_ANIM
+-					| WAIT_TALKING, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			(1 << 1), /* BlockMask */
+-		},
+-		{
+-			13, /* StartIndex */
+-			5, /* NumFrames */
+-			CIRCULAR_ANIM, /* AnimFlags */
+-			ONE_SECOND / 12, 0, /* FrameRate */
+-			ONE_SECOND / 12, 0, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			18, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			20, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			22, /* StartIndex */
+-			3, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			25, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			27, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			30, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			32, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			34, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			36, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			38, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			40, /* StartIndex */
+-			2, /* NumFrames */
+-			RANDOM_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
+-		{
+-			42, /* StartIndex */
+-			3, /* NumFrames */
+-			YOYO_ANIM, /* AnimFlags */
+-			ONE_SECOND * 2 / 15, ONE_SECOND / 30, /* FrameRate */
+-			ONE_SECOND * 10, ONE_SECOND * 3, /* RestartRate */
+-			0, /* BlockMask */
+-		},
++	0, /* NumAnimations (custom Pale Door portrait) */
++	{ /* AlienAmbientArray */
++		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
+ 	},
+ 	{ /* AlienTransitionDesc */
+ 		0, /* StartIndex */
+@@ -191,8 +63,8 @@ static LOCDATA utwig_desc =
+ 		1, /* StartIndex */
+ 		3, /* NumFrames */
+ 		0, /* AnimFlags */
+-		ONE_SECOND / 20, ONE_SECOND / 20, /* FrameRate */
+-		ONE_SECOND * 7 / 60, ONE_SECOND / 2, /* RestartRate */
++		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
++		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
+ 		0, /* BlockMask */
+ 	},
+ 	NULL, /* AlienNumberSpeech - none */
+@@ -270,6 +142,7 @@ ExitConversation (RESPONSE_REF R)
+ 			else
+ 			{
+ 				NPCPhrase (HAPPY_DAYS);
++				PushBackStillness (45);
+ 				if (GET_GAME_STATE (KOHR_AH_FRENZY))
+ 					NPCPhrase (TOO_LATE);
+ 				else
+diff --git a/src/uqm/gameev.c b/src/uqm/gameev.c
+index f001a2d..85761c7 100644
+--- a/src/uqm/gameev.c
++++ b/src/uqm/gameev.c
+@@ -140,11 +140,11 @@ void
+ AddInitialGameEvents (void)
+ {	
+ 	AddEvent (RELATIVE_EVENT, 0, 1, 0, HYPERSPACE_ENCOUNTER_EVENT);
+-	AddEvent (ABSOLUTE_EVENT, 3, 17, START_YEAR, ARILOU_ENTRANCE_EVENT);
++	/* Beyond the Pale Door: Natural Pale Door opens on the 14th each month */
++	AddEvent (ABSOLUTE_EVENT, 3, 14, START_YEAR, ARILOU_ENTRANCE_EVENT);
+ 	AddEvent (RELATIVE_EVENT, 0, 0,
+ 			YEARS_TO_KOHRAH_VICTORY + DIF_CASE (0, 2, -1),
+ 			KOHR_AH_VICTORIOUS_EVENT);
+-	AddEvent (RELATIVE_EVENT, 0, 0, 0, SLYLANDRO_RAMP_UP);
+ }
+ 
+ void
+@@ -185,7 +185,8 @@ static int
+ arilou_entrance_event (int arg)
+ {
+ 	SET_GAME_STATE (ARILOU_SPACE, OPENING);
+-	AddEvent (RELATIVE_EVENT, 0, 3, 0, ARILOU_EXIT_EVENT);
++	/* Pale Door stays open 8 full days every month */
++	AddEvent (RELATIVE_EVENT, 0, 8, 0, ARILOU_EXIT_EVENT);
+ 	(void) arg;
+ 	return 0;
+ }
+@@ -202,7 +203,7 @@ arilou_exit_event (int arg)
+ 
+ 	SET_GAME_STATE (ARILOU_SPACE, CLOSING);
+ 	AddEvent (ABSOLUTE_EVENT,
+-			month_index, 17, year_index, ARILOU_ENTRANCE_EVENT);
++			month_index, 14, year_index, ARILOU_ENTRANCE_EVENT);
+ 
+ 	(void) arg;
+ 	return 0;
+diff --git a/src/uqm/globdata.c b/src/uqm/globdata.c
+index 805cbe6..894f106 100644
+--- a/src/uqm/globdata.c
++++ b/src/uqm/globdata.c
+@@ -459,49 +459,49 @@ LoadFleetInfo (void)
+ 			// Rebel special case
+ 			if (i == YEHAT_REBEL_SHIP)
+ 				FleetPtr->actual_strength = 0;
+-#ifdef DEBUG_SPHERE_COLOR
++
++			/* Beyond the Pale Door: Purge all classic SC2 races outside our
++			 * curated 10-faction Pale Drift cast so zero stray SC2 aliens appear
++			 * in HyperSpace OR on their old homeworlds (allied_state = DEAD_GUY). */
+ 			switch (i)
+ 			{
+-				case HUMAN_SHIP:
+-					FleetPtr->actual_strength = 200;
+-					FleetPtr->known_loc = plot_map[SOL_DEFINED].star_pt;
+-					break;
+ 				case SHOFIXTI_SHIP:
+-					FleetPtr->actual_strength = 150;
+-					FleetPtr->known_loc = plot_map[SHOFIXTI_DEFINED].star_pt;
+-					break;
+-				case MELNORME_SHIP:
+-					FleetPtr->actual_strength = 300;
+-					FleetPtr->known_loc = plot_map[MELNORME6_DEFINED].star_pt;
+-					break;
+-				case ANDROSYNTH_SHIP:
+-					FleetPtr->actual_strength = 100;
+-					FleetPtr->known_loc = plot_map[START_COLONY_DEFINED].star_pt;
+-					break;
++				case YEHAT_SHIP:
++				case YEHAT_REBEL_SHIP:
++				case PKUNK_SHIP:
++				case ZOQFOTPIK_SHIP:
++				case THRADDASH_SHIP:
++				case ILWRATH_SHIP:
++				case VUX_SHIP:
++				case UMGAH_SHIP:
++				case MYCON_SHIP:
++				case SLYLANDRO_SHIP:
+ 				case CHENJESU_SHIP:
+-					FleetPtr->actual_strength = 100;
+-					FleetPtr->known_loc = plot_map[ILWRATH_DEFINED].star_pt;
+-					break;
+ 				case MMRNMHRM_SHIP:
+-					FleetPtr->actual_strength = 100;
+-					FleetPtr->known_loc = plot_map[MOTHER_ARK_DEFINED].star_pt;
++				case ANDROSYNTH_SHIP:
++					FleetPtr->actual_strength = 0;
++					FleetPtr->allied_state = DEAD_GUY;
+ 					break;
+-				case SLYLANDRO_SHIP:
+-					FleetPtr->actual_strength = 300;
+-					FleetPtr->known_loc = plot_map[SLYLANDRO_DEFINED].star_pt;
++				case BLACK_URQUAN_SHIP: /* The Stillness: live expanding Still Zone */
++					FleetPtr->actual_strength = 280;
++					FleetPtr->allied_state = BAD_GUY;
+ 					break;
+-				case YEHAT_REBEL_SHIP:
+-					FleetPtr->actual_strength = 200;
+-					FleetPtr->known_loc = plot_map[RAINBOW0_DEFINED].star_pt;
++				case URQUAN_SHIP: /* The Iron Penitents */
++					FleetPtr->actual_strength = 240;
++					FleetPtr->allied_state = BAD_GUY;
++					break;
++				case CHMMR_SHIP: /* Lattice Architects */
++					FleetPtr->actual_strength = 140;
++					FleetPtr->allied_state = BAD_GUY;
+ 					break;
+ 				default:
++					FleetPtr->allied_state = BAD_GUY;
+ 					break;
+ 			}
+-#endif
+ 		}
+ 		else
+ 		{
+-			// Ur-Quan probe.
++			// Ur-Quan probe (unused in Pale Door)
+ 			RACE_DESC *RDPtr = load_ship (FleetPtr->SpeciesID,
+ 					FALSE);
+ 			if (RDPtr)
+@@ -511,13 +511,14 @@ LoadFleetInfo (void)
+ 				// avail_race_q owns these resources now
+ 				free_ship (RDPtr, FALSE, FALSE);
+ 			}
++			FleetPtr->actual_strength = 0;
++			FleetPtr->allied_state = DEAD_GUY;
+ 		}
+ 
+-		FleetPtr->allied_state = BAD_GUY;
+ 		FleetPtr->known_strength = 0;
+ 		FleetPtr->loc = FleetPtr->known_loc;
+ 		FleetPtr->growth = 0;
+-		FleetPtr->growth_fract = 0;
++		FleetPtr->growth_fract = (i == BLACK_URQUAN_SHIP) ? 48 : 0;
+ 		FleetPtr->growth_err_term = 255 >> 1;
+ 		FleetPtr->days_left = 0;
+ 		FleetPtr->func_index = ~0;
+@@ -618,54 +619,33 @@ InitGameStructures (void)
+ 
+ 	for (i = 0; i < NUM_DRIVE_SLOTS; ++i)
+ 		GLOBAL_SIS (DriveSlots[i]) = EMPTY_SLOT + 0;
+-	GLOBAL_SIS (DriveSlots[5]) =
+-			GLOBAL_SIS (DriveSlots[6]) = FUSION_THRUSTER;
++	GLOBAL_SIS (DriveSlots[4]) =
++			GLOBAL_SIS (DriveSlots[5]) =
++			GLOBAL_SIS (DriveSlots[6]) =
++			GLOBAL_SIS (DriveSlots[7]) = FUSION_THRUSTER;
+ 	for (i = 0; i < NUM_JET_SLOTS; ++i)
+ 		GLOBAL_SIS (JetSlots[i]) = EMPTY_SLOT + 1;
+ 	GLOBAL_SIS (JetSlots[0]) =
+-			GLOBAL_SIS (JetSlots[6]) = TURNING_JETS;
++			GLOBAL_SIS (JetSlots[1]) =
++			GLOBAL_SIS (JetSlots[6]) =
++			GLOBAL_SIS (JetSlots[7]) = TURNING_JETS;
+ 	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
+ 		GLOBAL_SIS (ModuleSlots[i]) = EMPTY_SLOT + 2;
+ 	GLOBAL_SIS (ModuleSlots[15]) = GUN_WEAPON;
+ 	GLOBAL_SIS (ModuleSlots[2]) = CREW_POD;
+-	// Make crew 31 at start to align with the amount of crew lost on the
+-	// Tobermoon during the journey from Vela to Sol, Hard and/or Extended
+-	// mode only
+-	GLOBAL_SIS (CrewEnlisted) =
+-			(DIF_HARD || EXTENDED) ? 31 : CREW_POD_CAPACITY;
++	GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY;
+ 	GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
+ 	GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
+-	GLOBAL_SIS (FuelOnBoard) = IF_EASY(10 * FUEL_TANK_SCALE, 4338);
+-
+-	if (DIF_EASY)
+-	{
+-		GLOBAL_SIS (DriveSlots[7]) =
+-			GLOBAL_SIS (DriveSlots[8]) = FUSION_THRUSTER;
+-		GLOBAL_SIS (JetSlots[1]) =
+-			GLOBAL_SIS (JetSlots[7]) = TURNING_JETS;
+-	}
++	GLOBAL_SIS (FuelOnBoard) = 50 * FUEL_TANK_SCALE;
+ 
+-	if (NOMAD_DIF (OPTVAL_NOM_EASY))
+-	{
+-		GLOBAL_SIS (DriveSlots[3]) =
+-			GLOBAL_SIS (DriveSlots[4]) = FUSION_THRUSTER;
+-		GLOBAL_SIS (JetSlots[2]) =
+-			GLOBAL_SIS (JetSlots[5]) = TURNING_JETS;
+-		GLOBAL_SIS (FuelOnBoard) += 20 * FUEL_TANK_SCALE;
+-	}
+- 
+-	if (optHeadStart)
+-	{
+-		SET_GAME_STATE (FOUND_PLUTO_SPATHI, 2);
+-		SetHomeworldKnown (SPATHI_HOME);
+-		if (!NOMAD)
+-		{
+-			SET_GAME_STATE (MOONBASE_ON_SHIP, 1);
+-			SET_GAME_STATE (MOONBASE_DESTROYED, 1);
+-			GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 1;
+-			GLOBAL_SIS (TotalElementMass) = 1;
+-		}
+-	}
++	/* Beyond the Pale Door: skip vanilla Sol tutorial gates AND start with the
++	 * Arilou Pale Door Key (QuasiSpace Portal Spawner) already mounted on Vanguard! */
++	SET_GAME_STATE (PROBE_MESSAGE_DELIVERED, 1);
++	SET_GAME_STATE (RADIOACTIVES_PROVIDED, 1);
++	SET_GAME_STATE (MOONBASE_DESTROYED, 1);
++	SET_GAME_STATE (ARILOU_VISITS, 0);
++	SET_GAME_STATE (PORTAL_SPAWNER, 1);
++	SET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP, 1);
+ 
+ 	loadGameCheats ();
+ 
+@@ -681,9 +661,9 @@ InitGameStructures (void)
+ 
+ 	GLOBAL (CurrentActivity) = IN_INTERPLANETARY | START_INTERPLANETARY;
+ 
+-	GLOBAL_SIS (ResUnits) = IF_EASY(0, 2500);
++	GLOBAL_SIS (ResUnits) = IF_EASY(4000, 6000);
+ 	GLOBAL (CrewCost) = 3;
+-	GLOBAL (FuelCost) = FUEL_COST_RU; // JMS: Was "20"
++	GLOBAL (FuelCost) = FUEL_COST_RU;
+ 	GLOBAL (ModuleCost[PLANET_LANDER]) = 500 / MODULE_COST_SCALE;
+ 	GLOBAL (ModuleCost[FUSION_THRUSTER]) = 500 / MODULE_COST_SCALE;
+ 	GLOBAL (ModuleCost[TURNING_JETS]) = 500 / MODULE_COST_SCALE;
+@@ -693,28 +673,28 @@ InitGameStructures (void)
+ 	GLOBAL (ModuleCost[DYNAMO_UNIT]) = 2000 / MODULE_COST_SCALE;
+ 	GLOBAL (ModuleCost[GUN_WEAPON]) = 2000 / MODULE_COST_SCALE;
+ 
+-	GLOBAL_SIS (NumLanders) = IF_EASY(1, 2);
++	GLOBAL_SIS (NumLanders) = 2;
+ 
+ 	utf8StringCopy (GLOBAL_SIS (ShipName),
+ 			sizeof (GLOBAL_SIS (ShipName)),
+-			GAME_STRING (NAMING_STRING_BASE + 6)); // UNNAMED
++			"Vanguard");
+ 	utf8StringCopy (GLOBAL_SIS (CommanderName),
+ 			sizeof (GLOBAL_SIS (CommanderName)),
+-			GAME_STRING (NAMING_STRING_BASE + 6)); // UNNAMED
+-
+-	SetRaceAllied (HUMAN_SHIP, TRUE);
+-	CloneShipFragment (HUMAN_SHIP, &GLOBAL (built_ship_q), 0);
+-
+-	if (optHeadStart)
+-	{
+-		BYTE SpaCrew = IF_EASY(1, MAX_CREW_SIZE);
+-		AddEscortShips (SPATHI_SHIP, 1);
+-		// Make the Eluder escort captained by Fwiffo alone or have a full
+-		// compliment for Easy mode.
+-		SetEscortCrewComplement (SPATHI_SHIP,
+-				SpaCrew, NAME_OFFSET + NUM_CAPTAINS_NAMES);
+-		StartSphereTracking (SPATHI_SHIP);
+-	}
++			"Captain");
++
++	/* Start allied with the Arilou Watchers (2 Arilou Skiff escorts) */
++	SetRaceAllied (ARILOU_SHIP, TRUE);
++	AddEscortShips (ARILOU_SHIP, 2);
++
++	/* Reveal the core Pale Drift spheres on the starmap at expedition start */
++	StartSphereTracking (ARILOU_SHIP);
++	StartSphereTracking (BLACK_URQUAN_SHIP); /* Expanding Still Zone */
++	StartSphereTracking (URQUAN_SHIP);       /* Iron Penitents */
++	StartSphereTracking (UTWIG_SHIP);        /* Veshari */
++	StartSphereTracking (SUPOX_SHIP);        /* Mycelid Chorus */
++	StartSphereTracking (DRUUGE_SHIP);       /* Korrak Syndicate */
++	StartSphereTracking (SYREEN_SHIP);       /* Androsynth Echoes */
++	StartSphereTracking (ORZ_SHIP);          /* Orz Unmasked */
+ 
+ 	GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SOL_DEFINED].star_pt.x);
+ 	GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SOL_DEFINED].star_pt.y);
+@@ -729,6 +709,29 @@ InitGameStructures (void)
+ 	return (TRUE);
+ }
+ 
++void
++PushBackStillness (SIZE amount)
++{
++	HFLEETINFO hStill;
++	FLEET_INFO *StillPtr;
++
++	hStill = GetStarShipFromIndex (&GLOBAL (avail_race_q), BLACK_URQUAN_SHIP);
++	if (!hStill)
++		return;
++	StillPtr = LockFleetInfo (&GLOBAL (avail_race_q), hStill);
++	if (StillPtr->actual_strength > 90)
++	{
++		SIZE next = (SIZE)StillPtr->actual_strength - amount;
++		if (next < 90)
++			next = 90;
++		StillPtr->actual_strength = (COUNT)next;
++		StillPtr->known_strength = StillPtr->actual_strength;
++		if (StillPtr->growth_fract > 8)
++			StillPtr->growth_fract -= 8;
++	}
++	UnlockFleetInfo (&GLOBAL (avail_race_q), hStill);
++}
++
+ void
+ FreeSC2Data (void)
+ {
+@@ -880,7 +883,8 @@ InitStarseed (BOOLEAN newgame)
+ 		// Here we will split off, provide default plotmap, return
+ 		// This makes it easier to integrate seemlessly old vs new
+ 		DefaultPlot (plot_map, star_array);
+-		DefaultQuasispace (portal_map);
++		if (!SeedQuasispace (portal_map, plot_map, star_array))
++			DefaultQuasispace (portal_map);
+ 		// Done with StarGenRNG for now; will create later if moving fleets
+ 		if (StarGenRNG)
+ 			RandomContext_Delete (StarGenRNG);
+diff --git a/src/uqm/globdata.h b/src/uqm/globdata.h
+index d03d453..ee92ffb 100644
+--- a/src/uqm/globdata.h
++++ b/src/uqm/globdata.h
+@@ -1256,6 +1256,8 @@ SetHomeworldKnown (DWORD homeworld)
+ 	SET_GAME_STATE (KNOW_HOMEWORLD, current);
+ }
+ 
++extern void PushBackStillness (SIZE amount);
++
+ #if defined(__cplusplus)
+ }
+ #endif
+diff --git a/src/uqm/hyper.c b/src/uqm/hyper.c
+index 4ce3b93..a910704 100644
+--- a/src/uqm/hyper.c
++++ b/src/uqm/hyper.c
+@@ -906,6 +906,13 @@ DoAdvancedAutoPilot (void)
+ 
+ }
+ 
++// Wrapper needed for WebAssembly (strict indirect function call signatures)
++static void
++hyper_preprocess (ELEMENT *ElementPtr)
++{
++	hyper_transition (ElementPtr);
++}
++
+ BOOLEAN
+ hyper_transition (ELEMENT *ElementPtr)
+ {
+@@ -924,8 +931,7 @@ hyper_transition (ELEMENT *ElementPtr)
+ 		}
+ 		else
+ 		{
+-			ElementPtr->preprocess_func =
+-					(void(*)(struct element *ElementPtr))hyper_transition;
++			ElementPtr->preprocess_func = hyper_preprocess;
+ 			ElementPtr->postprocess_func = NULL;
+ 			ElementPtr->state_flags |= NONSOLID;
+ 			ElementPtr->next.image.frame =
+diff --git a/src/uqm/misc.c b/src/uqm/misc.c
+index 7920c27..3b10bae 100644
+--- a/src/uqm/misc.c
++++ b/src/uqm/misc.c
+@@ -32,6 +32,13 @@
+ #include "igfxres.h"
+ #include "nameref.h"
+ 
++// Wrapper needed for WebAssembly (strict indirect function call signatures)
++static void
++planet_postprocess (ELEMENT *ElementPtr)
++{
++	CalculateGravity (ElementPtr);
++}
++
+ void
+ spawn_planet (void)
+ {
+@@ -70,8 +77,7 @@ spawn_planet (void)
+ 			PlanetElementPtr->current.image.frame =
+ 					PlanetElementPtr->current.image.farray[0];
+ 			PlanetElementPtr->collision_func = collision;
+-			PlanetElementPtr->postprocess_func =
+-					(void (*) (struct element *ElementPtr))CalculateGravity;
++			PlanetElementPtr->postprocess_func = planet_postprocess;
+ 			ZeroVelocityComponents (&PlanetElementPtr->velocity);
+ 			do
+ 			{
+diff --git a/src/uqm/planets/devices.c b/src/uqm/planets/devices.c
+index 85167eb..84bb8f9 100644
+--- a/src/uqm/planets/devices.c
++++ b/src/uqm/planets/devices.c
+@@ -454,17 +454,18 @@ InvokeDevice (BYTE which_device)
+ 		case DESTRUCT_CODE_DEVICE:
+ 			break;
+ 		case PORTAL_SPAWNER_DEVICE:
+-#define PORTAL_FUEL_COST (DIF_CASE(10, 5, 20) * FUEL_TANK_SCALE)
++		{
++			/* Beyond the Pale Door: Pale Door Key costs 3 fuel initially,
++			 * dropping to 1 fuel after stabilizing Falayalaralfali for the Watchers */
++			DWORD portalFuelCost = (GET_GAME_STATE (DISCUSSED_PORTAL_SPAWNER)
++					? 1 : 3) * FUEL_TANK_SCALE;
+ 			if ((inHyperSpace () || (EXTENDED && inHQSpace ()))
+-					&& GLOBAL_SIS (FuelOnBoard) >= (DWORD)PORTAL_FUEL_COST)
++					&& GLOBAL_SIS (FuelOnBoard) >= portalFuelCost)
+ 			{
+-				/* No DeltaSISGauges because the flagship picture
+-				 * is currently obscured.
+-				 */
+ 				if (!optInfiniteFuel
+ 						|| (EXTENDED && !optInfiniteFuel
+ 						&& inHyperSpace ()))
+-					GLOBAL_SIS (FuelOnBoard) -= PORTAL_FUEL_COST;
++					GLOBAL_SIS (FuelOnBoard) -= portalFuelCost;
+ 
+ 				if (EXTENDED && inHyperSpace ())
+ 				{
+@@ -477,6 +478,7 @@ InvokeDevice (BYTE which_device)
+ 				return DEVICE_SUCCESS;
+ 			}
+ 			break;
++		}
+ 		case URQUAN_WARP_DEVICE:
+ 			break;
+ 		case LUNAR_BASE_DEVICE:
+diff --git a/src/uqm/planets/generate/genchmmr.c b/src/uqm/planets/generate/genchmmr.c
+index dab438c..f1aaa38 100644
+--- a/src/uqm/planets/generate/genchmmr.c
++++ b/src/uqm/planets/generate/genchmmr.c
+@@ -192,60 +192,12 @@ GenerateChmmr_generateOrbital (SOLARSYS_STATE *solarSys,
+ 
+ 			return true;
+ 		}
+-		else if (GET_GAME_STATE (SUN_DEVICE_ON_SHIP)
+-				&& ((!GET_GAME_STATE (ILWRATH_DECEIVED)
+-				&& StartSphereTracking (ILWRATH_SHIP))
+-				|| HardModeBS ))
++		else if (GET_GAME_STATE (SUN_DEVICE_ON_SHIP))
+ 		{
+-			BOOLEAN Survivors;
+-			UWORD state;
+-
+-			PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+-			ReinitQueue (&GLOBAL (ip_group_q));
+-			assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
+-
+-			if (GET_GAME_STATE (ILWRATH_DECEIVED) && DIF_HARD)
+-			{
+-				COUNT lim, i;
+-
+-				if (StartSphereTracking (ILWRATH_SHIP))
+-					lim = 14;
+-				else
+-					lim = 6;
+-
+-				for (i = 0; i < lim; ++i)
+-				{
+-					CloneShipFragment (ILWRATH_SHIP,
+-							&GLOBAL (npc_built_ship_q), 0);
+-				}
+-			}
+-			else
+-			{
+-				CloneShipFragment (ILWRATH_SHIP,
+-						&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
+-			}
+-
+-			SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 6);
+-			GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+-			InitCommunication (ILWRATH_CONVERSATION);
+-
+-			if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+-				return true;
+-
+-			Survivors = GetHeadLink (&GLOBAL (npc_built_ship_q)) != 0;
+-
+-			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
+-			ReinitQueue (&GLOBAL (npc_built_ship_q));
+-			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
+-
+-			if (Survivors)
+-				return true;
+-
+-			state = GET_GAME_STATE (HM_ENCOUNTERS);
+-			state |= 1 << ILWRATH_ENCOUNTER;
+-			SET_GAME_STATE (HM_ENCOUNTERS, state);
+-
+-			RepairSISBorder ();
++			/* Beyond the Pale Door: Flare Stabilizer awakens the Lattice Architects
++			 * cleanly without any classic Ilwrath ambush */
++			GenerateDefault_generateOrbital (solarSys, world);
++			return true;
+ 		}
+ 	}
+ 
+diff --git a/src/uqm/planets/generate/genorz.c b/src/uqm/planets/generate/genorz.c
+index 8cd8f81..67a85cc 100644
+--- a/src/uqm/planets/generate/genorz.c
++++ b/src/uqm/planets/generate/genorz.c
+@@ -293,6 +293,7 @@ GenerateOrz_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
+ 
+ 		SET_GAME_STATE (TAALO_PROTECTOR, 1);
+ 		SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
++		PushBackStillness (30);
+ 
+ 		return true; // picked up
+ 	}
+diff --git a/src/uqm/planets/generate/genpet.c b/src/uqm/planets/generate/genpet.c
+index f9e2244..8d1906e 100644
+--- a/src/uqm/planets/generate/genpet.c
++++ b/src/uqm/planets/generate/genpet.c
+@@ -97,61 +97,22 @@ GenerateTalkingPet_generateOrbital (SOLARSYS_STATE *solarSys,
+ 		PLANET_DESC *world)
+ {
+ 	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET)
+-			&& (GET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES)
+-			|| !GET_GAME_STATE (TALKING_PET)
+-			|| StartSphereTracking (UMGAH_SHIP)))
++			&& StartSphereTracking (UMGAH_SHIP))
+ 	{
+ 		NotifyOthers (UMGAH_SHIP, IPNL_ALL_CLEAR);
+ 		PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+ 		ReinitQueue (&GLOBAL (ip_group_q));
+ 		assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
+ 
+-		if (StartSphereTracking (UMGAH_SHIP))
+-		{
+-			GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+-			SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
+-			if (!GET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES))
+-			{
+-				CloneShipFragment (UMGAH_SHIP,
+-						&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
+-				InitCommunication (UMGAH_CONVERSATION);
+-			}
+-			else
+-			{
+-				COUNT i;
+-
+-				for (i = 0; i < 10; ++i)
+-				{
+-					CloneShipFragment (UMGAH_SHIP,
+-							&GLOBAL (npc_built_ship_q), 0);
+-				}
+-				InitCommunication (TALKING_PET_CONVERSATION);
+-			}
+-		}
++		GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
++		SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
++		CloneShipFragment (UMGAH_SHIP,
++				&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
++		InitCommunication (UMGAH_CONVERSATION);
+ 
+ 		if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
+ 		{
+-			BOOLEAN UmgahSurvivors;
+-
+-			UmgahSurvivors = GetHeadLink (
+-					&GLOBAL (npc_built_ship_q)) != 0;
+ 			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
+-
+-			if (GET_GAME_STATE (PLAYER_HYPNOTIZED))
+-				ZapToUrquanEncounter ();
+-			else if (GET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES)
+-					&& !UmgahSurvivors)
+-			{
+-				// Defeated the zombie fleet.
+-				InitCommunication (TALKING_PET_CONVERSATION);
+-			}
+-			else if (!(StartSphereTracking (UMGAH_SHIP)))
+-			{
+-				// The Kohr-Ah have destroyed the Umgah, but the
+-				// talking pet survived.
+-				InitCommunication (TALKING_PET_CONVERSATION);
+-			}
+-
+ 			ReinitQueue (&GLOBAL (npc_built_ship_q));
+ 			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
+ 		}
+diff --git a/src/uqm/planets/generate/genshof.c b/src/uqm/planets/generate/genshof.c
+index c8a7198..b5ec381 100644
+--- a/src/uqm/planets/generate/genshof.c
++++ b/src/uqm/planets/generate/genshof.c
+@@ -63,7 +63,8 @@ const GenerateFunctions generateShofixtiFunctions = {
+ static bool
+ GenerateShofixti_initNpcs (SOLARSYS_STATE *solarSys)
+ {
+-	if (!GET_GAME_STATE (SHOFIXTI_RECRUITED)
++	if (StartSphereTracking (SHOFIXTI_SHIP)
++			&& !GET_GAME_STATE (SHOFIXTI_RECRUITED)
+ 			&& (!GET_GAME_STATE (SHOFIXTI_KIA)
+ 			|| (!GET_GAME_STATE (SHOFIXTI_BRO_KIA)
+ 			&& GET_GAME_STATE (MAIDENS_ON_SHIP))))
+diff --git a/src/uqm/planets/generate/gensly.c b/src/uqm/planets/generate/gensly.c
+index 3a0ed20..a1ec74c 100644
+--- a/src/uqm/planets/generate/gensly.c
++++ b/src/uqm/planets/generate/gensly.c
+@@ -18,6 +18,7 @@
+ 
+ #include "genall.h"
+ #include "../planets.h"
++#include "../../build.h"
+ #include "../../comm.h"
+ #include "../../gamestr.h"
+ 
+@@ -94,7 +95,8 @@ static bool
+ GenerateSlylandro_generateOrbital (SOLARSYS_STATE *solarSys,
+ 		PLANET_DESC *world)
+ {
+-	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
++	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET)
++			&& StartSphereTracking (SLYLANDRO_SHIP))
+ 	{
+ 		InitCommunication (SLYLANDRO_HOME_CONVERSATION);
+ 		return true;
+diff --git a/src/uqm/planets/generate/gensol.c b/src/uqm/planets/generate/gensol.c
+index 22956b3..fe23331 100644
+--- a/src/uqm/planets/generate/gensol.c
++++ b/src/uqm/planets/generate/gensol.c
+@@ -118,12 +118,14 @@ GenerateSol_generatePlanets (SOLARSYS_STATE *solarSys)
+ {
+ 	COUNT planetI;
+ 
+-#define SOL_SEED 334241042L
+-	RandomContext_SeedRandom (SysGenRNG, SOL_SEED +
++#define LANTERN_SEED 21590842L
++	RandomContext_SeedRandom (SysGenRNG, LANTERN_SEED +
+ 			(StarSeed ? optCustomSeed : 0));
+ 
+-	solarSys->SunDesc[0].NumPlanets = 9;
+-	for (planetI = 0; planetI < 9; ++planetI)
++	/* Beyond the Pale Door: The Lantern Sanctuary — 6 alien Pale Drift worlds
++	 * (No Sol, no Earth, no Red Slave Shield!) */
++	solarSys->SunDesc[0].NumPlanets = 6;
++	for (planetI = 0; planetI < 6; ++planetI)
+ 	{
+ 		DWORD rand_val;
+ 		UWORD word_val;
+@@ -136,55 +138,38 @@ GenerateSol_generatePlanets (SOLARSYS_STATE *solarSys)
+ 
+ 		switch (planetI)
+ 		{
+-			case 0: /* MERCURY */
+-				pCurDesc->data_index = METAL_WORLD;
+-				pCurDesc->radius = EARTH_RADIUS * 39L / 100;
++			case 0: /* Shards of Falay — fractured crystal-metal world rich in exotics */
++				pCurDesc->data_index = SHATTERED_WORLD;
++				pCurDesc->radius = EARTH_RADIUS * 42L / 100;
+ 				pCurDesc->NumPlanets = 0;
+ 				break;
+-			case 1: /* VENUS */
+-				pCurDesc->data_index = PRIMORDIAL_WORLD;
+-				pCurDesc->radius = EARTH_RADIUS * 72L / 100;
++			case 1: /* Beacon Hollow — opalescent inner sanctuary */
++				pCurDesc->data_index = OPALESCENT_WORLD;
++				pCurDesc->radius = EARTH_RADIUS * 75L / 100;
+ 				pCurDesc->NumPlanets = 0;
+ 				pCurDesc->angle =
+ 						NORMALIZE_ANGLE (FULL_CIRCLE - pCurDesc->angle);
+ 				break;
+-			case 2: /* EARTH */
+-				pCurDesc->data_index = WATER_WORLD | PLANET_SHIELDED;
+-				pCurDesc->radius = EARTH_RADIUS;
++			case 2: /* Lantern Prime — unshielded luminous Sapphire world hosting The Lantern */
++				pCurDesc->data_index = SAPPHIRE_WORLD;
++				pCurDesc->radius = EARTH_RADIUS * 110L / 100;
+ 				pCurDesc->NumPlanets = 2;
+ 				break;
+-			case 3: /* MARS */
+-				pCurDesc->data_index = DUST_WORLD;
+-				pCurDesc->radius = EARTH_RADIUS * 152L / 100;
+-				pCurDesc->NumPlanets = 0;
+-				break;
+-			case 4: /* JUPITER */
+-				pCurDesc->data_index = RED_GAS_GIANT;
+-				pCurDesc->radius = EARTH_RADIUS * 500L /* 520L */ / 100;
+-				pCurDesc->NumPlanets = 4;
++			case 3: /* Drifter's Veil — cyan QuasiSpace-mist gas giant with 3 moons */
++				pCurDesc->data_index = CYA_GAS_GIANT;
++				pCurDesc->radius = EARTH_RADIUS * 260L / 100;
++				pCurDesc->NumPlanets = 3;
+ 				break;
+-			case 5: /* SATURN */
+-				pCurDesc->data_index = ORA_GAS_GIANT;
+-				pCurDesc->radius = EARTH_RADIUS * 750L /* 952L */ / 100;
++			case 4: /* Still Deep — eerie magnetized eddy world */
++				pCurDesc->data_index = MAGNETIC_WORLD;
++				pCurDesc->radius = EARTH_RADIUS * 420L / 100;
+ 				pCurDesc->NumPlanets = 1;
+ 				break;
+-			case 6: /* URANUS */
+-				pCurDesc->data_index = GRN_GAS_GIANT;
+-				pCurDesc->radius = EARTH_RADIUS * 1000L /* 1916L */ / 100;
++			case 5: /* Quiet Rim — outer frozen world where Scout Clench's pod crash-landed */
++				pCurDesc->data_index = FLUORESCENT_WORLD;
++				pCurDesc->radius = EARTH_RADIUS * 610L / 100;
+ 				pCurDesc->NumPlanets = 0;
+ 				break;
+-			case 7: /* NEPTUNE */
+-				pCurDesc->data_index = BLU_GAS_GIANT;
+-				pCurDesc->radius = EARTH_RADIUS * 1250L /* 2999L */ / 100;
+-				pCurDesc->NumPlanets = 1;
+-				break;
+-			case 8: /* PLUTO */
+-				pCurDesc->data_index = PELLUCID_WORLD;
+-				pCurDesc->radius = EARTH_RADIUS * 1550L /* 3937L */ / 100;
+-				pCurDesc->NumPlanets = EXTENDED;
+-				if (PrimeSeed)
+-					pCurDesc->angle = FULL_CIRCLE - OCTANT;
+-				break;
+ 		}
+ 		pCurDesc->orb_speed = FULL_CIRCLE / (365.25 *
+ 				pow((float)pCurDesc->radius / EARTH_RADIUS, 1.5));
+@@ -206,11 +191,11 @@ GenerateSol_generateMoons (SOLARSYS_STATE *solarSys, PLANET_DESC *planet)
+ 	planetNr = planetIndex (solarSys, planet);
+ 	switch (planetNr)
+ 	{
+-		case 2: /* moons of EARTH */
++		case 2: /* Moons of Lantern Prime */
+ 		{
+ 			COUNT angle;
+ 
+-			/* Starbase: */
++			/* Moon 0: The Lantern of Falayalaralfali (Arilou Waystation) */
+ 			solarSys->MoonDesc[0].data_index = HIERARCHY_STARBASE;
+ 			solarSys->MoonDesc[0].radius = MIN_MOON_RADIUS;
+ 			angle = HALF_CIRCLE + QUADRANT;
+@@ -220,8 +205,8 @@ GenerateSol_generateMoons (SOLARSYS_STATE *solarSys, PLANET_DESC *planet)
+ 					SINE (angle, solarSys->MoonDesc[0].radius);
+ 			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 11.46;
+ 
+-			/* Luna: */
+-			solarSys->MoonDesc[1].data_index = SELENIC_WORLD;
++			/* Moon 1: Lantern Tether (Arilou Rift Relay moon) */
++			solarSys->MoonDesc[1].data_index = PELLUCID_WORLD;
+ 			solarSys->MoonDesc[1].radius = MIN_MOON_RADIUS
+ 					+ (4 - 1) * MOON_DELTA;
+ 			rand_val = RandomContext_Random (SysGenRNG);
+@@ -230,39 +215,20 @@ GenerateSol_generateMoons (SOLARSYS_STATE *solarSys, PLANET_DESC *planet)
+ 					COSINE (angle, solarSys->MoonDesc[1].radius);
+ 			solarSys->MoonDesc[1].location.y =
+ 					SINE (angle, solarSys->MoonDesc[1].radius);
+-			solarSys->MoonDesc[1].orb_speed = FULL_CIRCLE / 27.32;
++			solarSys->MoonDesc[1].orb_speed = FULL_CIRCLE / 24.0;
+ 			break;
+ 		}
+-		case 4: /* moons of JUPITER */
+-			solarSys->MoonDesc[0].data_index = RADIOACTIVE_WORLD;
+-			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 1.75;
+-					/* Io */
+-			solarSys->MoonDesc[1].data_index = HALIDE_WORLD;
+-			solarSys->MoonDesc[1].orb_speed = FULL_CIRCLE / 3.5;
+-					/* Europa */
+-			solarSys->MoonDesc[2].data_index = CYANIC_WORLD;
+-			solarSys->MoonDesc[2].orb_speed = FULL_CIRCLE / 7.16;
+-					/* Ganymede */
+-			solarSys->MoonDesc[3].data_index = PELLUCID_WORLD;
+-			solarSys->MoonDesc[3].orb_speed = FULL_CIRCLE / 16.7;
+-					/* Callisto */
+-			break;
+-		case 5: /* moons of SATURN */
+-			solarSys->MoonDesc[0].data_index = ALKALI_WORLD;
+-			/*solarSys->MoonDesc[0].radius = MIN_MOON_RADIUS
+-					+ (MAX_GEN_MOONS - 1) * MOON_DELTA;*/
+-			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 15.22;
+-					/* Titan */
++		case 3: /* Moons of Drifter's Veil */
++			solarSys->MoonDesc[0].data_index = CYANIC_WORLD;
++			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 3.5;
++			solarSys->MoonDesc[1].data_index = AZURE_WORLD;
++			solarSys->MoonDesc[1].orb_speed = FULL_CIRCLE / 7.2;
++			solarSys->MoonDesc[2].data_index = EMERALD_WORLD;
++			solarSys->MoonDesc[2].orb_speed = FULL_CIRCLE / 14.8;
+ 			break;
+-		case 7: /* moons of NEPTUNE */
+-			solarSys->MoonDesc[0].data_index = VINYLOGOUS_WORLD;
+-			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / -5.87;
+-					/* Triton */
+-			break;
+-		case 8: /* moons of Pluto */
+-			solarSys->MoonDesc[0].data_index = SELENIC_WORLD;
+-			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 6.38;
+-					/* Charon */
++		case 4: /* Moon of Still Deep */
++			solarSys->MoonDesc[0].data_index = RADIOACTIVE_WORLD;
++			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 9.4;
+ 			break;
+ 	}
+ 
+@@ -292,36 +258,16 @@ GenerateSol_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
+ 
+ 	if (matchWorld (solarSys, world, 2, 0))
+ 	{
+-		if (!NOMAD)
+-		{
+-			/* Starbase */
+-			PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+-			ReinitQueue (&GLOBAL (ip_group_q));
+-			assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
+-
+-			EncounterGroup = 0;
+-			GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+-			SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, (BYTE)~0);
+-
+-			return true;
+-		}
+-		else
+-		{
+-			LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
+-
+-			solarSys->SysInfo.PlanetInfo.DiscoveryString =
+-				CaptureStringTable (
+-					LoadStringTable (NOMAD_BASE_STRTAB));
+-
+-			DoDiscoveryReport (MenuSounds);
++		/* The Lantern of Falayalaralfali (Arilou Waystation) */
++		PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
++		ReinitQueue (&GLOBAL (ip_group_q));
++		assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
+ 
+-			DestroyStringTable (ReleaseStringTable (
+-				solarSys->SysInfo.PlanetInfo.DiscoveryString));
+-			solarSys->SysInfo.PlanetInfo.DiscoveryString = 0;
+-			FreeLanderFont (&solarSys->SysInfo.PlanetInfo);
++		EncounterGroup = 0;
++		GLOBAL (CurrentActivity) |= START_ENCOUNTER;
++		SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, (BYTE)~0);
+ 
+-			return true;
+-		}
++		return true;
+ 	}
+ 
+ 	DoPlanetaryAnalysis (&solarSys->SysInfo, world);
+@@ -336,102 +282,58 @@ GenerateSol_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
+ 	{
+ 		switch (planetNr)
+ 		{
+-			case 0: /* MERCURY */
++			case 0: /* Shards of Falay */
+ 				solarSys->SysInfo.PlanetInfo.AtmoDensity = 0;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 98;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 38;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 3;
++				solarSys->SysInfo.PlanetInfo.PlanetDensity = 112;
++				solarSys->SysInfo.PlanetInfo.PlanetRadius = 46;
++				solarSys->SysInfo.PlanetInfo.AxialTilt = 14;
+ 				solarSys->SysInfo.PlanetInfo.Weather = 0;
+ 				solarSys->SysInfo.PlanetInfo.Tectonics = 2;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 59 * 240;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = 165;
+-				break;
+-			case 1: /* VENUS */
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity = 90 *
+-						EARTH_ATMOSPHERE;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 95;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 95;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 177;
+-				solarSys->SysInfo.PlanetInfo.Weather = 7;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 1;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 243 * 240;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = 457;
++				solarSys->SysInfo.PlanetInfo.RotationPeriod = 310;
++				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = 94;
+ 				break;
+-			case 2: /* EARTH */
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity =
+-						EARTH_ATMOSPHERE;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 100;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 100;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 23;
+-				solarSys->SysInfo.PlanetInfo.Weather = 1;
++			case 1: /* Beacon Hollow */
++				solarSys->SysInfo.PlanetInfo.AtmoDensity = 45;
++				solarSys->SysInfo.PlanetInfo.PlanetDensity = 92;
++				solarSys->SysInfo.PlanetInfo.PlanetRadius = 82;
++				solarSys->SysInfo.PlanetInfo.AxialTilt = 19;
++				solarSys->SysInfo.PlanetInfo.Weather = 2;
+ 				solarSys->SysInfo.PlanetInfo.Tectonics = 1;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 240;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = 22;
++				solarSys->SysInfo.PlanetInfo.RotationPeriod = 220;
++				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = 48;
+ 				break;
+-			case 3: /* MARS */
+-				// XXX: Mars atmo should actually be 1/2 in current units
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity = 1;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 72;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 53;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 24;
++			case 2: /* Lantern Prime — Sapphire Arilou sanctuary world */
++				solarSys->SysInfo.PlanetInfo.AtmoDensity = EARTH_ATMOSPHERE;
++				solarSys->SysInfo.PlanetInfo.PlanetDensity = 96;
++				solarSys->SysInfo.PlanetInfo.PlanetRadius = 104;
++				solarSys->SysInfo.PlanetInfo.AxialTilt = 16;
+ 				solarSys->SysInfo.PlanetInfo.Weather = 1;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 1;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 246;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -53;
+-				break;
+-			case 4: /* JUPITER */
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity =
+-						GAS_GIANT_ATMOSPHERE;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 24;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 1120;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 3;
+-				solarSys->SysInfo.PlanetInfo.Weather = 7;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 98;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -143;
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 520L / 100;
+-				break;
+-			case 5: /* SATURN */
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity =
+-						GAS_GIANT_ATMOSPHERE;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 13;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 945;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 27;
+-				solarSys->SysInfo.PlanetInfo.Weather = 7;
+ 				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 102;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -197;
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 952L / 100;
++				solarSys->SysInfo.PlanetInfo.RotationPeriod = 210;
++				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = 14;
++				solarSys->SysInfo.PlanetInfo.ScanSeed[BIOLOGICAL_SCAN] = rand_val;
+ 				break;
+-			case 6: /* URANUS */
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity =
+-						GAS_GIANT_ATMOSPHERE;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 21;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 411;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 98;
+-				solarSys->SysInfo.PlanetInfo.Weather = 7;
++			case 3: /* Drifter's Veil — Cyan Gas Giant */
++				solarSys->SysInfo.PlanetInfo.AtmoDensity = GAS_GIANT_ATMOSPHERE;
++				solarSys->SysInfo.PlanetInfo.PlanetDensity = 22;
++				solarSys->SysInfo.PlanetInfo.PlanetRadius = 960;
++				solarSys->SysInfo.PlanetInfo.AxialTilt = 12;
++				solarSys->SysInfo.PlanetInfo.Weather = 6;
+ 				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 172;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -217;
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 1916L / 100;
++				solarSys->SysInfo.PlanetInfo.RotationPeriod = 110;
++				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -132;
+ 				break;
+-			case 7: /* NEPTUNE */
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity =
+-						GAS_GIANT_ATMOSPHERE;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 28;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 396;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 30;
+-				solarSys->SysInfo.PlanetInfo.Weather = 7;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 182;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -229;
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 2999L / 100;
++			case 4: /* Still Deep — Magnetized Eddy World */
++				solarSys->SysInfo.PlanetInfo.AtmoDensity = 12;
++				solarSys->SysInfo.PlanetInfo.PlanetDensity = 135;
++				solarSys->SysInfo.PlanetInfo.PlanetRadius = 74;
++				solarSys->SysInfo.PlanetInfo.AxialTilt = 44;
++				solarSys->SysInfo.PlanetInfo.Weather = 1;
++				solarSys->SysInfo.PlanetInfo.Tectonics = 2;
++				solarSys->SysInfo.PlanetInfo.RotationPeriod = 480;
++				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -88;
+ 				break;
+-			case 8: /* PLUTO */
++			case 5: /* Quiet Rim — Scout Clench's crash-landed stowaway pod */
+ 				if (!GET_GAME_STATE (FOUND_PLUTO_SPATHI))
+ 				{
+ 					LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
+@@ -442,219 +344,61 @@ GenerateSol_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
+ 							CaptureStringTable (
+ 							LoadStringTable (SPAPLUTO_STRTAB));
+ 				}
+-
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity = 0;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 33;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 18;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 119;
++				solarSys->SysInfo.PlanetInfo.AtmoDensity = 5;
++				solarSys->SysInfo.PlanetInfo.PlanetDensity = 42;
++				solarSys->SysInfo.PlanetInfo.PlanetRadius = 32;
++				solarSys->SysInfo.PlanetInfo.AxialTilt = 78;
+ 				solarSys->SysInfo.PlanetInfo.Weather = 0;
+ 				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 1533;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -235;
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 3937L / 100;
++				solarSys->SysInfo.PlanetInfo.RotationPeriod = 920;
++				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -182;
+ 				break;
+ 		}
+ 
+ 		solarSys->SysInfo.PlanetInfo.SurfaceGravity =
+ 				CalcGravity (&solarSys->SysInfo.PlanetInfo);
+ 
+-		{	// For Sol Textures
+-			RESOURCE maskAnim = NULL;
+-
+-			if (optScanSphere)
+-			{
+-				switch (planetNr)
+-				{
+-					case 0: // MERCURY
+-						maskAnim = MERCURY_MASK_ANIM;
+-						break;
+-					case 1: // VENUS
+-						maskAnim = VENUS_MASK_ANIM;
+-						break;
+-					case 2: // EARTH
+-						maskAnim = EARTH_MASK_ANIM;
+-						break;
+-					case 3: // MARS
+-						maskAnim = MARS_MASK_ANIM;
+-						break;
+-					case 4: // JUPITER
+-						maskAnim = JUPITER_MASK_ANIM;
+-						break;
+-					case 5: // SATURN
+-						maskAnim = SATURN_MASK_ANIM;
+-						break;
+-					case 6: // URANUS
+-						maskAnim = URANUS_MASK_ANIM;
+-						break;
+-					case 7: // NEPTUNE
+-						maskAnim = NEPTUNE_MASK_ANIM;
+-						break;
+-					case 8: // PLUTO
+-						maskAnim = PLUTO_MASK_ANIM;
+-						break;
+-				}
+-			}
+-			else if (planetNr == 2)
+-				maskAnim = EARTH_MASK_ANIM;
+-
+-			LoadPlanet (CaptureDrawable (LoadGraphic (maskAnim)));
+-		}
++		/* Always procedurally render alien Pale Drift worlds (no Earth/Sol masks!) */
++		LoadPlanet (NULL);
+ 	}
+ 	else
+ 	{
+-		// World is a moon.
+-		COUNT moonNr = moonIndex (solarSys, world);
+-
++		/* Moon of a Lantern Sanctuary planet */
+ 		solarSys->SysInfo.PlanetInfo.AxialTilt = 0;
+ 		solarSys->SysInfo.PlanetInfo.AtmoDensity = 0;
+ 		solarSys->SysInfo.PlanetInfo.Weather = 0;
+-		switch (planetNr)
+-		{
+-			case 2: /* moons of EARTH */
+-				//   NOTE: Even though we save the seed here, it is
+-				//   irrelevant. The seed will be used to randomly place
+-				//   the tractors, but since they are mobile, they will be
+-				//   moved to different locations not governed by this seed.
+-				solarSys->SysInfo.PlanetInfo.ScanSeed[BIOLOGICAL_SCAN] =
+-						rand_val;
+-
+-				if (!GET_GAME_STATE (MOONBASE_DESTROYED))
+-				{
+-					LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
+-					solarSys->PlanetSideFrame[1] =
+-							CaptureDrawable (
+-							LoadGraphic (MOONBASE_MASK_PMAP_ANIM));
+-					solarSys->SysInfo.PlanetInfo.DiscoveryString =
+-							CaptureStringTable (
+-							LoadStringTable (MOONBASE_STRTAB));
+-				}
+-
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 60;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 25;
+-				solarSys->SysInfo.PlanetInfo.AxialTilt = 0;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 240 * 29;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -18;
+-				break;
++		solarSys->SysInfo.PlanetInfo.ScanSeed[BIOLOGICAL_SCAN] = rand_val;
+ 
+-			case 4: /* moons of JUPITER */
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 520L / 100;
+-				switch (moonNr)
+-				{
+-					case 0: /* Io */
+-						solarSys->SysInfo.PlanetInfo.PlanetDensity = 69;
+-						solarSys->SysInfo.PlanetInfo.PlanetRadius = 25;
+-						solarSys->SysInfo.PlanetInfo.Tectonics = 3;
+-						solarSys->SysInfo.PlanetInfo.RotationPeriod = 390;
+-						solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -163;
+-						break;
+-					case 1: /* Europa */
+-						solarSys->SysInfo.PlanetInfo.PlanetDensity = 54;
+-						solarSys->SysInfo.PlanetInfo.PlanetRadius = 25;
+-						solarSys->SysInfo.PlanetInfo.Tectonics = 1;
+-						solarSys->SysInfo.PlanetInfo.RotationPeriod = 840;
+-						solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -161;
+-						break;
+-					case 2: /* Ganymede */
+-						solarSys->SysInfo.PlanetInfo.PlanetDensity = 35;
+-						solarSys->SysInfo.PlanetInfo.PlanetRadius = 41;
+-						solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-						solarSys->SysInfo.PlanetInfo.RotationPeriod = 1728;
+-						solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -164;
+-						break;
+-					case 3: /* Callisto */
+-						solarSys->SysInfo.PlanetInfo.PlanetDensity = 35;
+-						solarSys->SysInfo.PlanetInfo.PlanetRadius = 38;
+-						solarSys->SysInfo.PlanetInfo.Tectonics = 1;
+-						solarSys->SysInfo.PlanetInfo.RotationPeriod = 4008;
+-						solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -167;
+-						break;
+-				}
+-				break;
+-
+-			case 5: /* moon of SATURN: Titan */
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 952L / 100;
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity = 160;
+-				solarSys->SysInfo.PlanetInfo.Weather = 2;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 34;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 40;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 1;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 3816;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -178;
+-				break;
+-
+-			case 7: /* moon of NEPTUNE: Triton */
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-						EARTH_RADIUS * 2999L / 100;
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity = 10;
+-				solarSys->SysInfo.PlanetInfo.Weather = 1;
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 95;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 27;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 4300;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -216;
+-				break;
+-
+-			case 8: /* moon of Pluto: Charon */
+-				solarSys->SysInfo.PlanetInfo.PlanetDensity = 1;
+-				solarSys->SysInfo.PlanetInfo.PlanetRadius = 9;
+-				solarSys->SysInfo.PlanetInfo.AtmoDensity = 0;
+-				solarSys->SysInfo.PlanetInfo.Weather = 0;
+-				solarSys->SysInfo.PlanetInfo.Tectonics = 0;
+-				solarSys->SysInfo.PlanetInfo.RotationPeriod = 1533;
+-				solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -220;
+-				solarSys->SysInfo.PlanetInfo.PlanetToSunDist =
+-					EARTH_RADIUS * 3937L / 100;
+-				break;
++		if (planetNr == 2)
++		{
++			/* Lantern Tether — Arilou Rift Relay moon */
++			LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
++			solarSys->PlanetSideFrame[1] =
++					CaptureDrawable (
++					LoadGraphic (MOONBASE_MASK_PMAP_ANIM));
++			solarSys->SysInfo.PlanetInfo.DiscoveryString =
++					CaptureStringTable (
++					LoadStringTable (MOONBASE_STRTAB));
++
++			solarSys->SysInfo.PlanetInfo.PlanetDensity = 64;
++			solarSys->SysInfo.PlanetInfo.PlanetRadius = 28;
++			solarSys->SysInfo.PlanetInfo.Tectonics = 0;
++			solarSys->SysInfo.PlanetInfo.RotationPeriod = 600;
++			solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -24;
++		}
++		else
++		{
++			solarSys->SysInfo.PlanetInfo.PlanetDensity = 55;
++			solarSys->SysInfo.PlanetInfo.PlanetRadius = 30;
++			solarSys->SysInfo.PlanetInfo.Tectonics = 1;
++			solarSys->SysInfo.PlanetInfo.RotationPeriod = 840;
++			solarSys->SysInfo.PlanetInfo.SurfaceTemperature = -140;
+ 		}
+ 
+ 		solarSys->SysInfo.PlanetInfo.SurfaceGravity =
+ 				CalcGravity (&solarSys->SysInfo.PlanetInfo);
+ 
+-		{	// For Sol Textures
+-			RESOURCE maskAnim = NULL;
+-
+-			if (optScanSphere)
+-			{
+-				switch (planetNr)
+-				{
+-					case 2: // moon of EARTH: LUNA
+-						if (moonNr == 1)
+-							maskAnim = LUNA_MASK_ANIM;
+-						break;
+-					case 4: // moons of JUPITER
+-						switch (moonNr)
+-						{
+-							case 0: // IO
+-								maskAnim = IO_MASK_ANIM;
+-								break;
+-							case 1: // EUROPA
+-								maskAnim = EUROPA_MASK_ANIM;
+-								break;
+-							case 2: // GANYMEDE
+-								maskAnim = GANYMEDE_MASK_ANIM;
+-								break;
+-							case 3: // CALLISTO
+-								maskAnim = CALLISTO_MASK_ANIM;
+-								break;
+-						}
+-						break;
+-					case 5: // moon of SATURN: TITAN
+-						maskAnim = TITAN_MASK_ANIM;
+-						break;
+-					case 7: // moon of NEPTUNE : TRITON
+-						maskAnim = TRITON_MASK_ANIM;
+-						break;
+-					case 8: // moon of PLUTO: CHARON
+-						maskAnim = CHARON_MASK_ANIM;
+-						break;
+-				}
+-			}
+-			LoadPlanet (CaptureDrawable (LoadGraphic (maskAnim)));
+-		}
++		LoadPlanet (NULL);
+ 	}
+ 
+ 	return true;
+@@ -664,20 +408,13 @@ static COUNT
+ GenerateSol_generateMinerals (const SOLARSYS_STATE *solarSys,
+ 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
+ {
+-	if (EXTENDED && matchWorld (solarSys, world, 8, 0))
++	if (matchWorld (solarSys, world, 0, MATCH_PLANET))
+ 	{
+-		/* Pluto's Moon, Charon */
++		/* Shards of Falay: rich exotic & radioactive crystal deposits */
+ 		return CustomMineralDeposits (&solarSys->SysInfo, whichNode, info,
+-				5, CHARON_DUST, LIGHT);
++				8, RADIOACTIVE_COMPOUNDS, MEDIUM);
+ 	}
+-	else if (!PrimeSeed && matchWorld (solarSys, world, 0, MATCH_PLANET))
+-	{
+-		/* Mercury */
+-		return CustomMineralDeposits (&solarSys->SysInfo, whichNode, info,
+-				5, RADIOACTIVE_COMPOUNDS, LIGHT);
+-	}
+-	else
+-		return GenerateMineralDeposits (&solarSys->SysInfo, whichNode, info);
++	return GenerateMineralDeposits (&solarSys->SysInfo, whichNode, info);
+ }
+ 
+ 
+@@ -685,43 +422,29 @@ static COUNT
+ GenerateSol_generateEnergy (const SOLARSYS_STATE *solarSys,
+ 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
+ {
+-	if (matchWorld (solarSys, world, 8, MATCH_PLANET))
++	if (matchWorld (solarSys, world, 5, MATCH_PLANET))
+ 	{
+-		/* Pluto */
+-		// This check is needed because the retrieval bit is not set for
+-		// this node to keep it on the surface while the lander is taking
+-		// off
++		/* Quiet Rim: Scout Clench's stowaway Spathi escape pod */
+ 		if (GET_GAME_STATE (FOUND_PLUTO_SPATHI))
+-		{	// already picked up
+ 			return 0;
+-		}
+ 
+ 		if (info)
+ 		{
+-			info->loc_pt.x = RES_SCALE (20);
+-			info->loc_pt.y = MAP_HEIGHT - RES_SCALE (8);
++			info->loc_pt.x = RES_SCALE (40);
++			info->loc_pt.y = MAP_HEIGHT - RES_SCALE (20);
+ 		}
+-
+-		return 1; // only matters when count is requested
++		return 1;
+ 	}
+ 
+ 	if (matchWorld (solarSys, world, 2, 1))
+ 	{
+-		/* Earth Moon */
+-		// This check is redundant since the retrieval bit will keep the
+-		// node from showing up again
+-		if (GET_GAME_STATE (MOONBASE_DESTROYED))
+-		{	// already picked up
+-			return 0;
+-		}
+-
++		/* Lantern Tether: Arilou Rift Relay diagnostic pylon */
+ 		if (info)
+ 		{
+ 			info->loc_pt.x = SCALED_MAP_WIDTH * 3 / 4;
+ 			info->loc_pt.y = MAP_HEIGHT * 1 / 4;
+ 		}
+-
+-		return 1; // only matters when count is requested
++		return 1;
+ 	}
+ 
+ 	(void) whichNode;
+@@ -732,43 +455,22 @@ static bool
+ GenerateSol_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
+ 		COUNT whichNode)
+ {
+-	if (matchWorld (solarSys, world, 8, MATCH_PLANET))
+-	{	// Pluto
++	if (matchWorld (solarSys, world, 5, MATCH_PLANET))
++	{
++		/* Found Scout Clench's stowaway pod on Quiet Rim — hail him without killing crew! */
+ 		assert (!GET_GAME_STATE (FOUND_PLUTO_SPATHI) && whichNode == 0);
+ 
+-		// Ran into Fwiffo on Pluto
+-		#define FWIFFO_FRAGS  8
+-		if (!KillLanderCrewSeq (FWIFFO_FRAGS, ONE_SECOND / 20))
+-			return false; // lander probably died
+-
+ 		SET_GAME_STATE (FOUND_PLUTO_SPATHI, 1);
+-
+ 		GenerateDefault_landerReport (solarSys);
+ 		SetLanderTakeoff ();
+-
+-		// Do not remove the node from the surface while the lander is
+-		// taking off. FOUND_PLUTO_SPATHI bit will keep the node from
+-		// showing up on subsequent visits.
+ 		return false;
+ 	}
+ 
+ 	if (matchWorld (solarSys, world, 2, 1))
+-	{	// Earth Moon
+-		assert (!GET_GAME_STATE (MOONBASE_DESTROYED) && whichNode == 0);
+-
++	{
++		/* Lantern Tether Rift Relay: read diagnostic report cleanly */
+ 		GenerateDefault_landerReport (solarSys);
+-
+-		if (!NOMAD)
+-		{
+-			SetLanderTakeoff ();
+-
+-			SET_GAME_STATE (MOONBASE_DESTROYED, 1);
+-			SET_GAME_STATE (MOONBASE_ON_SHIP, 1);
+-
+-			return true; // picked up
+-		}
+-		else
+-			return false;
++		return false;
+ 	}
+ 
+ 	(void) whichNode;
+@@ -779,13 +481,11 @@ static COUNT
+ GenerateSol_generateLife (const SOLARSYS_STATE *solarSys,
+ 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
+ {
+-	if (matchWorld (solarSys, world, 2, 1))
++	if (matchWorld (solarSys, world, 2, MATCH_PLANET))
+ 	{
+-		/* Earth Moon */
+-		return GenerateRandomNodes (&solarSys->SysInfo, BIOLOGICAL_SCAN,
+-				10, BRAINBOX_BULLDOZER, whichNode, info);
++		/* Lantern Prime: luminescent Drift fauna for early Melnorme bio-data! */
++		return GenerateDefault_generateLife (solarSys, world, whichNode, info);
+ 	}
+-
+ 	return 0;
+ }
+ 
+diff --git a/src/uqm/planets/generate/genthrad.c b/src/uqm/planets/generate/genthrad.c
+index 1e594b9..dfd6bb2 100644
+--- a/src/uqm/planets/generate/genthrad.c
++++ b/src/uqm/planets/generate/genthrad.c
+@@ -155,8 +155,7 @@ GenerateThraddash_generateOrbital (SOLARSYS_STATE *solarSys,
+ 					&& !GET_GAME_STATE (HELIX_UNPROTECTED)
+ 					&& !(GET_GAME_STATE (HM_ENCOUNTERS)
+ 						& 1 << THRADDASH_ENCOUNTER)
+-					&& (StartSphereTracking (THRADDASH_SHIP)
+-						|| !(GET_GAME_STATE(KOHR_AH_FRENZY))))
++					&& StartSphereTracking (THRADDASH_SHIP))
+ 		{
+ 			COUNT sum, i;
+ 
+diff --git a/src/uqm/planets/generate/genvault.c b/src/uqm/planets/generate/genvault.c
+index 6ff990a..b56e076 100644
+--- a/src/uqm/planets/generate/genvault.c
++++ b/src/uqm/planets/generate/genvault.c
+@@ -189,6 +189,8 @@ GenerateVault_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
+ 			SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+ 			SET_GAME_STATE (SYREEN_SHUTTLE_ON_SHIP, 0);
+ 			SET_GAME_STATE (SYREEN_HOME_VISITS, 0);
++			SetRaceAllied (SYREEN_SHIP, TRUE);
++			PushBackStillness (40);
+ 		}
+ 		else
+ 		{
+diff --git a/src/uqm/planets/generate/genwreck.c b/src/uqm/planets/generate/genwreck.c
+index 30bb934..81c5501 100644
+--- a/src/uqm/planets/generate/genwreck.c
++++ b/src/uqm/planets/generate/genwreck.c
+@@ -87,7 +87,8 @@ GenerateWreck_generateOrbital (SOLARSYS_STATE *solarSys,
+ {
+ 	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
+ 	{
+-		if (DIF_HARD && !(GET_GAME_STATE (HM_ENCOUNTERS)
++		if (DIF_HARD && StartSphereTracking (SLYLANDRO_SHIP)
++				&& !(GET_GAME_STATE (HM_ENCOUNTERS)
+ 				& 1 << PROBE_ENCOUNTER))
+ 		{
+ 			COUNT sum, i;
+diff --git a/src/uqm/planets/generate/genzfpscout.c b/src/uqm/planets/generate/genzfpscout.c
+index 933c6de..f35e254 100644
+--- a/src/uqm/planets/generate/genzfpscout.c
++++ b/src/uqm/planets/generate/genzfpscout.c
+@@ -47,7 +47,7 @@ const GenerateFunctions generateZoqFotPikScoutFunctions = {
+ static bool
+ GenerateZoqFotPikScout_initNpcs (SOLARSYS_STATE *solarSys)
+ {
+-	if (!GET_GAME_STATE (MET_ZOQFOT))
++	if (StartSphereTracking (ZOQFOTPIK_SHIP) && !GET_GAME_STATE (MET_ZOQFOT))
+ 	{
+ 		GLOBAL (BattleGroupRef) = GET_GAME_STATE (ZOQFOT_GRPOFFS);
+ 		if (GLOBAL (BattleGroupRef) == 0)
+diff --git a/src/uqm/setup.c b/src/uqm/setup.c
+index 70d4682..613287c 100644
+--- a/src/uqm/setup.c
++++ b/src/uqm/setup.c
+@@ -168,18 +168,8 @@ LoadKernel (int argc, char *argv[])
+ 	if (IS_DOS && isAddonAvailable (DOS_MODE (IS_HD)))
+ 		loadAddon (DOS_MODE (IS_HD));
+ 
+-	usingSpeech = (BOOLEAN)optSpeech;
+-	if (optSpeech && !loadAddon ("mm-3dovoice"))
+-		usingSpeech = FALSE;
+-	
+-	if (usingSpeech)
+-	{
+-		loadAddon ("mm-rmx-utwig");
+-		// Autoload support for Soul Reaver's dialog fixes
+-		loadAddon ("mm-MelnormeVoiceFix");
+-		loadAddon ("mm-distorted-hayes");
+-		SyreenVoiceFix = loadAddon ("mm-SyreenVoiceFix");
+-	}
++	/* Beyond the Pale Door uses rewritten story dialogue (subtitles + music) */
++	usingSpeech = FALSE;
+ 
+ 	if (opt3doMusic)
+ 		loadAddon ("3domusic");
+@@ -200,6 +190,9 @@ LoadKernel (int argc, char *argv[])
+ 	if (optWhichIntro == OPT_3DO)
+ 		loadAddon ("3dovideo");
+ 
++	/* Load Beyond the Pale Door total conversion overrides last so they take precedence */
++	loadAddon ("pale-door");
++
+ 	loadAddon ("ProfanePkunk");
+ 	loadAddon ("GlaDOS");
+ 
+diff --git a/src/uqm/starbase.c b/src/uqm/starbase.c
+index 4b79a92..67630c1 100644
+--- a/src/uqm/starbase.c
++++ b/src/uqm/starbase.c
+@@ -287,6 +287,18 @@ rotateStarbase (MENU_STATE *pMS, FRAME AniFrame)
+ 		pMS->flash_rect0.corner.x = SAFE_X;
+ 		pMS->flash_rect0.corner.y = SAFE_Y;
+ 	}
++
++	if (GetFrameCount (pMS->CurFrame) <= 1)
++	{
++		if (AniFrame)
++		{
++			STAMP s;
++			s.origin = pMS->flash_rect0.corner;
++			s.frame = pMS->flash_frame0;
++			DrawStamp (&s);
++		}
++		return;
++	}
+ 	
+ 	if (Now >= NextTime || AniFrame)
+ 	{
+@@ -499,41 +511,16 @@ VisitStarBase (void)
+ 
+ 	if (!GET_GAME_STATE (STARBASE_AVAILABLE))
+ 	{
+-		HSHIPFRAG hStarShip;
+-		SHIP_FRAGMENT *FragPtr;
+-
+-		// Unallied Starbase conversation
++		// First dock at The Lantern of Falayalaralfali: Caretaker Laleel's briefing
+ 		SetCommIntroMode (CIM_CROSSFADE_SCREEN, 0);
+ 		InitCommunication (COMMANDER_CONVERSATION);
+-		if (!GET_GAME_STATE (PROBE_ILWRATH_ENCOUNTER)
+-				|| (GLOBAL (CurrentActivity) & CHECK_ABORT))
++		if ((GLOBAL (CurrentActivity) & CHECK_ABORT)
++				|| !GET_GAME_STATE (STARBASE_AVAILABLE))
+ 		{
+ 			CleanupAfterStarBase ();
+ 			return;
+ 		}
+-
+-		/* Create an Ilwrath ship responding to the Ur-Quan
+-		 * probe's broadcast */
+-		hStarShip = CloneShipFragment (ILWRATH_SHIP,
+-				&GLOBAL (npc_built_ship_q), 7);
+-		FragPtr = LockShipFrag (&GLOBAL (npc_built_ship_q), hStarShip);
+-		/* Hack (sort of): Suppress the tally and salvage info
+-		 * after the battle */
+-		FragPtr->race_id = (BYTE)~0;
+-		UnlockShipFrag (&GLOBAL (npc_built_ship_q), hStarShip);
+-
+-		InitCommunication (ILWRATH_CONVERSATION);
+-		if (GLOBAL_SIS (CrewEnlisted) == (COUNT)~0
+-				|| (GLOBAL (CurrentActivity) & CHECK_ABORT))
+-			return; // Killed by Ilwrath
+-		
+-		// After Ilwrath battle, about-to-ally Starbase conversation
+-		SetCommIntroMode (CIM_CROSSFADE_SCREEN, 0);
+-		InitCommunication (COMMANDER_CONVERSATION);
+-		if (GLOBAL (CurrentActivity) & CHECK_ABORT)
+-			return;
+-		// XXX: InitCommunication() clears these flags, and we need them
+-		//   This marks that we are in Starbase.
++		// Mark that we are docked at The Lantern and continue straight into the Waystation menu
+ 		SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, (BYTE)~0);
+ 	}
+ 
+diff --git a/src/uqm/starmap.c b/src/uqm/starmap.c
+index f839e35..015b61a 100644
+--- a/src/uqm/starmap.c
++++ b/src/uqm/starmap.c
+@@ -1545,125 +1545,71 @@ SeedQuasispace (PORTAL_LOCATION *portalmap, PLOT_LOCATION *plotmap,
+ 		StarGenRNG = RandomContext_New ();
+ 	}
+ 	RandomContext_SeedRandom (StarGenRNG, optCustomSeed);
+-	// NUM_HYPER_VORTICES is the Arilou Homeworld, but no reason to move it
++	/* Beyond the Pale Door: Anchor all 15 QuasiSpace portals directly near
++	 * the major Pale Drift hubs, faction homeworlds, and Harmonic Anchor sites
++	 * so QuasiSpace serves as the living Arilou highway across the Drift. */
++	static const BYTE paleDoorTargets[NUM_HYPER_VORTICES] = {
++		SOL_DEFINED,             /* 0: Lantern Sanctuary (Home) */
++		UTWIG_DEFINED,           /* 1: Veshari Bell-Spire */
++		DRUUGE_DEFINED,          /* 2: Korrak Prime */
++		SUPOX_DEFINED,           /* 3: Mycelid Spore-Heart */
++		SYREEN_DEFINED,          /* 4: Androsynth Echo Vault */
++		CHMMR_DEFINED,           /* 5: Lattice Architects' Harmonic Forge */
++		ORZ_DEFINED,             /* 6: Smiling Reef (Orz Unmasked) */
++		TAALO_PROTECTOR_DEFINED, /* 7: Stillness Ward Moon */
++		SHIP_VAULT_DEFINED,      /* 8: Iron Penitent Stabilizer Vault */
++		URQUAN_WRECK_DEFINED,    /* 9: Fallen Penitent Anchorite Wreck */
++		BOMB_DEFINED,            /* 10: Harmonic Core Vault */
++		PKUNK_DEFINED,           /* 11: Crystal Spindle Ruins */
++		AQUA_HELIX_DEFINED,      /* 12: Resonance Helix Spire */
++		SUN_DEVICE_DEFINED,      /* 13: Flare Stabilizer Beacon */
++		SAMATRA_DEFINED,         /* 14: The Threshold Approach */
++	};
++
++	// NUM_HYPER_VORTICES is the Arilou Homeworld, kept at (ARILOU_HOME_X, ARILOU_HOME_Y)
+ 	for (i = 0; i < NUM_HYPER_VORTICES; i++)
+ 	{
++		POINT anchor = plotmap[paleDoorTargets[i]].star_pt;
++		COUNT tries = 0;
+ 		do
+ 		{
++			COORD dx, dy, px, py;
+ 			valid = TRUE;
+-			// Place a portal near, but not too near, SOL first.
+-			if (i == 0)
+-			{
+-				rand_val = RandomContext_Random (StarGenRNG);
+-				// I know this seems arbitrary but rand(256) * 9 gives a value
+-				// between 0 and 2295.  Half of that is below 1147, the other
+-				// half above.
+-				// We locate the portal by up to 1147 (114.7) in any direction.
+-				// Also note COORD is just SWORD and can be negative.
+-				portalmap[i].star_pt = (POINT) {
+-						(COORD) LOBYTE (rand_val) * 9 +
+-						plotmap[SOL_DEFINED].star_pt.x - 1147,
+-						(COORD) HIBYTE (rand_val) * 9 +
+-						plotmap[SOL_DEFINED].star_pt.y - 1147};
+-				// Take care of anything off the map (w/in 18.9) or too close
+-				// to SOL.  Here, 250000 (50.0 squared) is the min distance
+-				// squared from SOL to portal and 1000000 (100.0 squared) is
+-				// the max distance squared from SOL to portal.
+-				// Note: as long as MIN_PORTAL > 1000 + 500 (1500) you don't
+-				// have to check for other portals too close to SOL
+-				// (as long as 500 is that limit).
+-				if ((portalmap[i].star_pt.x < 189) ||
+-						(portalmap[i].star_pt.x > MAX_X_UNIVERSE - 189) ||
+-						(portalmap[i].star_pt.y < 189) ||
+-						(portalmap[i].star_pt.y > MAX_Y_UNIVERSE - 189) ||
+-						((portalmap[i].star_pt.x -
+-						plotmap[SOL_DEFINED].star_pt.x) *
+-						(portalmap[i].star_pt.x -
+-						plotmap[SOL_DEFINED].star_pt.x) +
+-						(portalmap[i].star_pt.y -
+-						plotmap[SOL_DEFINED].star_pt.y) *
+-						(portalmap[i].star_pt.y -
+-						plotmap[SOL_DEFINED].star_pt.y) < 250000) ||
+-						((portalmap[i].star_pt.x -
+-						plotmap[SOL_DEFINED].star_pt.x) *
+-						(portalmap[i].star_pt.x -
+-						plotmap[SOL_DEFINED].star_pt.x) +
+-						(portalmap[i].star_pt.y -
+-						plotmap[SOL_DEFINED].star_pt.y) *
+-						(portalmap[i].star_pt.y -
+-						plotmap[SOL_DEFINED].star_pt.y) > 1000000))
+-				{
+-					valid = FALSE;
+-					continue;
+-				}
+-			}
+-			// Place a portal, make sure it is MIN_PORTAL from the others
+-			else
++			rand_val = RandomContext_Random (StarGenRNG);
++			/* Offset 35..80 units around the destination star */
++			dx = (COORD)((SBYTE)(LOBYTE (rand_val) % 121) - 60);
++			dy = (COORD)((SBYTE)(HIBYTE (rand_val) % 121) - 60);
++			if (dx * dx + dy * dy < 900)
+ 			{
+-				rand_val = RandomContext_Random (StarGenRNG);
+-				// Squeeze gently at the sides to prevent being close to
+-				// map edges.  This should give a value between
+-				// 189 [0] and 9810 [255].
+-				// ([rnd] 255 * 9999 / 265 = 9621) + 189 = 9810
+-				// (or 189 below the top)
+-				portalmap[i].star_pt = (POINT) {LOBYTE (rand_val) *
+-						MAX_X_UNIVERSE / 265 + 189,
+-						HIBYTE (rand_val) * MAX_Y_UNIVERSE / 265 + 189};
+-				for (j = 0; j < i; j++)
+-				{
+-					if ((portalmap[i].star_pt.x - portalmap[j].star_pt.x) *
+-							(portalmap[i].star_pt.x - portalmap[j].star_pt.x) +
+-							(portalmap[i].star_pt.y - portalmap[j].star_pt.y) *
+-							(portalmap[i].star_pt.y - portalmap[j].star_pt.y) <
+-							MIN_PORTAL * MIN_PORTAL)
+-						valid = FALSE;
+-				}
+-				if (!valid)
+-					continue;
++				dx = (dx >= 0) ? 42 : -42;
++				dy = (dy >= 0) ? 36 : -36;
+ 			}
+-			if (portalmap[i].star_pt.x <= 0 ||
+-					portalmap[i].star_pt.x >= MAX_X_UNIVERSE ||
+-					portalmap[i].star_pt.y <= 0 ||
+-					portalmap[i].star_pt.y >= MAX_Y_UNIVERSE)
+-			{
+-				fprintf (stderr, "BAD Quasi Portal %c at %05.1f : %05.1f, %s",
+-					'A' + i, (float) portalmap[i].star_pt.x / 10,
+-					(float) portalmap[i].star_pt.y / 10,
+-					"but no star found with FindNearestStar.\n");
+-				valid = FALSE;
+-				continue;
+-			}
+-			// Find the nearest constellation name to assign to this portal
++			px = anchor.x + dx;
++			py = anchor.y + dy;
++			if (px < 200) px = 200;
++			if (px > MAX_X_UNIVERSE - 200) px = MAX_X_UNIVERSE - 200;
++			if (py < 200) py = 200;
++			if (py > MAX_Y_UNIVERSE - 200) py = MAX_Y_UNIVERSE - 200;
++			portalmap[i].star_pt = (POINT) {px, py};
++
+ 			portalmap[i].nearest_star = FindNearestConstellation
+ 					(star_array, portalmap[i].star_pt);
+ 			if (!portalmap[i].nearest_star)
+ 			{
+-				fprintf (stderr, "BAD Quasi Portal %c at %05.1f : %05.1f, %s",
+-					'A' + i, (float) portalmap[i].star_pt.x / 10,
+-					(float) portalmap[i].star_pt.y / 10,
+-					"but no star found with FindNearestStar.\n");
+ 				valid = FALSE;
+ 				continue;
+ 			}
+-			if ((portalmap[i].nearest_star->star_pt.x -
++			if (tries < 24 && ((portalmap[i].nearest_star->star_pt.x -
+ 					portalmap[i].star_pt.x) *
+ 					(portalmap[i].nearest_star->star_pt.x -
+ 					portalmap[i].star_pt.x) +
+ 					(portalmap[i].nearest_star->star_pt.y -
+ 					portalmap[i].star_pt.y) *
+ 					(portalmap[i].nearest_star->star_pt.y -
+-					portalmap[i].star_pt.y) < 400)
++					portalmap[i].star_pt.y) < 400))
+ 			{
+-#ifdef DEBUG_STARSEED
+-				fprintf(stderr, "Picked Quasi Portal %c at %05.1f : %05.1f, ",
+-						'A' + i, (float) portalmap[i].star_pt.x / 10,
+-						(float) portalmap[i].star_pt.y / 10);
+-				fprintf(stderr, "nearest star found at %05.1f : %05.1f, ",
+-						(float) portalmap[i].nearest_star->star_pt.x / 10,
+-						(float) portalmap[i].nearest_star->star_pt.y / 10);
+-				fprintf(stderr, "portal TOO CLOSE to star.\n");
+-#endif
+ 				valid = FALSE;
++				tries++;
+ 				continue;
+ 			}
+ 		} while (!valid);
+diff --git a/src/uqmversion.h b/src/uqmversion.h
+index 16f3761..cf7697e 100644
+--- a/src/uqmversion.h
++++ b/src/uqmversion.h
+@@ -30,9 +30,9 @@
+ #endif
+ #define UQM_PATCH_VERSION_S  "5"
+ #if defined(DEBUG)
+-#define UQM_EXTRA_VERSION    "MegaMod Debug"
++#define UQM_EXTRA_VERSION    "Beyond the Pale Door Debug"
+ #else
+-#define UQM_EXTRA_VERSION    "MegaMod"
++#define UQM_EXTRA_VERSION    "Beyond the Pale Door"
+ #endif
+ /* The final version is interpreted as:
+  * printf ("%d.%d.%d%s", UQM_MAJOR_VERSION, UQM_MINOR_VERSION,

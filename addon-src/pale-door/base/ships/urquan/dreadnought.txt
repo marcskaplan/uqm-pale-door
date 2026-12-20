@@ -1,0 +1,49 @@
+#(Ur-Quan)
+Penitent
+#(Ur-Quan)
+Penitent
+#(Ur-Quan)
+Penitent
+#(Dreadnought)
+Anchorite
+#(Dreadnt.)
+Anchor.
+#(Lord 999)
+Warden 9
+#(Lord 342)
+Warden 42
+#(Lord 88)
+Warden 88
+#(Lord 156)
+Warden 15
+#(Lord 43)
+Warden 43
+#(Lord 412)
+Warden 71
+#(Lord 666)
+Warden 66
+#(Lord 18)
+Warden 18
+#(Lord 237)
+Warden 23
+#(Lord 89)
+Warden 89
+#(Lord 3)
+Warden 3
+#(Lord 476)
+Warden 47
+#(Lord 103)
+Warden 10
+#(Lord 783)
+Warden 78
+#(Lord 52)
+Warden 52
+#(Lord 21)
+Warden 21
+#(UR-QUAN)
+PENITENT
+#(DREADNT.)
+ANCHOR.
+#(Desc)
+Ancient Ur-Quan splinter.
+Heavy fusion lance & drones.

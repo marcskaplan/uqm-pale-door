@@ -1,0 +1,10 @@
+#(SPHERE 1)
+CHIME SPHERE DETECTED:
+A flawless five-centimeter orb of singing rose-quartz, vibrating at
+precisely the harmonic interval missing from the Veshari Great Chime.
+
+#(SPHERE 2)
+CHIME SPHERE SECURED:
+Lander telemetry confirms the sphere harmonizes cleanly with the
+Vanguard's Precursor hull plating.
+

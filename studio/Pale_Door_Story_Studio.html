@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pale Door Story Studio — Visual Game Harness</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .board-grid {
+      background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .node-card {
+      touch-action: none;
+      user-select: none;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .node-card.dragging {
+      cursor: grabbing !important;
+      z-index: 40;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Top Studio Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Pale Door Story Studio</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">v2.1 · Seed 215908</span>
+          <span id="edit-badge" class="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hidden">0 edits</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Drag scenes to plan quests, drop PNG/JPG art to swap alien portraits, edit dialogue with safe clue chips, then export a 1-click JSON patch.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer font-medium">
+          Import Patch
+          <input id="import-patch-input" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="btn-export-patch" class="text-xs px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">
+          Export Story Patch (.json)
+        </button>
+        <button id="btn-reset-all" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]">
+      <button data-tab="board" class="tab-btn text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-t-lg border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">
+        1. Visual Scene Board (Drag &amp; Drop)
+      </button>
+      <button data-tab="editor" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        2. Comm Preview &amp; Dialogue Editor
+      </button>
+      <button data-tab="world" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        3. Planets, Devices &amp; QuasiSpace
+      </button>
+      <button data-tab="workflow" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        4. Hands-Off Build Pipeline
+      </button>
+    </nav>
+
+    <!-- TAB 1: DRAG-AND-DROP VISUAL SCENE BOARD -->
+    <section id="panel-board" class="tab-panel space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="btn-link-mode" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium hover:bg-[var(--secondary)] cursor-pointer">
+            Link Clues: OFF
+          </button>
+          <button id="btn-add-scene" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium hover:bg-[var(--secondary)] cursor-pointer">
+            + Add Custom Scene
+          </button>
+          <button id="btn-auto-layout" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium hover:bg-[var(--secondary)] cursor-pointer">
+            Auto-Arrange Flow
+          </button>
+        </div>
+        <span id="board-hint" class="text-xs text-[var(--muted-foreground)]">
+          Drag any card to rearrange · Click "Edit Scene" to modify portrait &amp; dialogue
+        </span>
+      </div>
+
+      <div class="relative w-full overflow-x-auto bg-[var(--card)] border border-[var(--border)] rounded-xl">
+        <div id="board-stage" class="relative w-[1120px] h-[660px] text-[var(--border)] board-grid">
+          <svg id="board-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1120 660">
+            <defs>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+              </marker>
+            </defs>
+            <g id="edges-layer" class="text-[var(--primary)]"></g>
+          </svg>
+          <div id="nodes-layer" class="absolute inset-0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE UQM COMM PREVIEW & DIALOGUE EDITOR -->
+    <section id="panel-editor" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Left Column: Faction Selector + Live UQM Comm Viewport -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="faction-select" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Active Scene / Faction</label>
+              <span id="editor-star-badge" class="text-xs font-mono text-[var(--primary)]">Lantern (503.9 : 37.3)</span>
+            </div>
+            <select id="faction-select" class="w-full text-sm px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></select>
+
+            <!-- Authentic UQM Comm-Screen Preview + Drag-and-Drop Portrait Swapper -->
+            <div id="portrait-dropzone" class="relative rounded-xl border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] p-3 space-y-2.5 transition-colors">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-mono font-semibold text-[var(--primary)]">UQM COMM VIEWPORT (212×126)</span>
+                <label class="text-xs underline cursor-pointer text-[var(--link)]">
+                  Swap Image
+                  <input id="portrait-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                </label>
+              </div>
+              <div class="relative w-full aspect-[212/126] rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--card)] flex items-center justify-center">
+                <img id="preview-portrait-img" alt="Faction portrait preview" class="w-full h-full object-cover hidden" />
+                <div id="preview-portrait-svg" class="w-full h-full flex flex-col items-center justify-center p-4 text-center"></div>
+                <div class="absolute bottom-2 right-2 text-xs px-2 py-0.5 rounded bg-[var(--background)]/85 border border-[var(--border)] font-mono">
+                  Drop PNG/JPG here
+                </div>
+              </div>
+
+              <!-- Live Oscilloscope + Subtitle Simulator -->
+              <canvas id="comm-wave-canvas" width="380" height="36" class="w-full h-9 rounded-md border border-[var(--border)] bg-[var(--card)]"></canvas>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 min-h-[108px] flex flex-col justify-between gap-2">
+                <p id="comm-subtitle-preview" class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap text-[var(--foreground)]"></p>
+                <div class="flex items-center justify-between pt-1 border-t border-[var(--border)]">
+                  <span id="comm-tag-label" class="text-xs font-mono text-[var(--muted-foreground)]">TAG: URQUAN_LEFT</span>
+                  <button id="btn-play-typewriter" class="text-xs px-2.5 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">
+                    ▶ Preview Typing
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Dialogue Lines & Safe Clue Chips -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold" id="editor-faction-title">Caretaker Laleel — Opening Briefing</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="editor-file-path">base/comm/commander/commander.txt</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">
+              .ogg headers preserved automatically
+            </span>
+          </div>
+
+          <!-- Dialogue Tag Selector Pills -->
+          <div id="tag-pills" class="flex flex-wrap gap-1.5"></div>
+
+          <!-- Safe Dynamic Clue Chip Toolbar -->
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">1-Click Dynamic Star &amp; Lore Chips (Always Matches Any Seed):</span>
+            <div id="clue-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Textarea Editor -->
+          <textarea id="dialogue-textarea" rows="8" class="w-full text-sm font-mono p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] leading-relaxed"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="lua-validation-status" class="font-mono text-[var(--success)]">✓ All dynamic Lua clue tags valid</span>
+            <button id="btn-revert-line" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              Revert Line
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLANETS, DEVICES & QUASISPACE -->
+    <section id="panel-world" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 6 Lantern Sanctuary Planets -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">Lantern Sanctuary — 6 Alien Home Worlds</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Edit planet names in your starting system (indices 405–410 of gamestrings.txt).</p>
+          </div>
+          <div id="planets-editor-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Key Harmonic Anchor Devices -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">Harmonic Anchor Devices &amp; Relics</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Rename key artifacts shown in your flagship's Devices bay.</p>
+          </div>
+          <div id="devices-editor-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 15 QuasiSpace Portal Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <h2 class="text-sm font-bold">15-Portal QuasiSpace Highway (Seed 215908)</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Anchored in C (`starmap.c`) directly beside every Pale Drift hub and Anchor world.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-mono">#</th>
+                <th class="py-2 pr-3">QuasiSpace Vortex</th>
+                <th class="py-2 pr-3">HyperSpace Exit</th>
+                <th class="py-2">Destination</th>
+              </tr>
+            </thead>
+            <tbody id="qs-table-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HANDS-OFF WORKFLOW GUIDE -->
+    <section id="panel-workflow" class="tab-panel hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <h2 class="text-base font-bold">How the Hands-Off Visual Development Pipeline Works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 1 · DESIGN VISUALLY</span>
+            <p class="font-semibold text-sm">Rearrange, Swap Art &amp; Edit Dialogue Here</p>
+            <p class="text-[var(--muted-foreground)]">Use the Scene Board to map quest flow, drag any PNG/JPG onto an alien viewport to replace its portrait, and tweak dialogue using 1-click dynamic clue chips.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 2 · EXPORT 1 JSON FILE</span>
+            <p class="font-semibold text-sm">Click "Export Story Patch (.json)"</p>
+            <p class="text-[var(--muted-foreground)]">Packs all your custom portraits, edited lines, planet/device renames, and scene layout into one portable file (`pale-door-story-patch.json`).</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 3 · AUTO-BUILD PACK</span>
+            <p class="font-semibold text-sm">1-Command Rebuild (`apply-studio-patch.py`)</p>
+            <p class="text-[var(--muted-foreground)]">Run <code class="font-mono text-[var(--code-foreground)]">python3 scripts/apply-studio-patch.py pale-door-story-patch.json</code> (or drop the JSON in chat!) — it auto-generates 4-frame UQM `.png/.ani` sprites and rebuilds `pale-door.uqm` with zero manual coding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pale_door_story_studio_v21';
+
+    const DEFAULT_SCENES = [
+      {
+        id: 'laleel', name: 'Caretaker Laleel', role: 'ACT I · HUB', star: 'Lantern (503.9 : 37.3)',
+        qs: 'QS 456.0:456.0', color: '#2dd4bf', x: 30, y: 240,
+        file: 'base/comm/commander/commander.txt',
+        reward: 'Day-1 Pale Door Key (3 fuel) + 2 Arilou Skiffs',
+        lines: {
+          STARBASE_IS: 'This Arilou Waystation -- The Lantern -- orbits the sapphire sanctuary world Lantern Prime.\nI have already installed a prototype Pale Door Key in your Devices bay -- activate it in HyperSpace for just 3 fuel to ride our 15-portal web across the Pale Drift!',
+          URQUAN_LEFT: 'To seal the Bleed -- follow three clear opening leads:\n1) Fire your Pale Door Key in HyperSpace to visit the Arilou Watchers at Falayalaralfali in QuasiSpace.\n2) Trade wildlife scans with Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %>.\n3) Seek the Mycelid Chorus at <% comm.getStarName("Beta Librae", "supox") %> and the Veshari at <% comm.getStarName("Beta Aquarii", "utwig") %>!',
+        }
+      },
+      {
+        id: 'arilou', name: 'Arilou Watchers', role: 'ANCHOR 1', star: 'Falayalaralfali (QS 613.4 : 590.0)',
+        qs: 'Wreck: QS 496.0:468.0', color: '#38bdf8', x: 255, y: 30,
+        file: 'base/comm/arilou/arilou.txt',
+        reward: '1-Fuel Key + Flare Stabilizer + Stillness -45',
+        lines: {
+          ABOUT_PORTAL: 'Salvage the intact Precursor Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> and bring it here through QuasiSpace.\nWe will stabilize our eddy, tune your Key to 1 fuel per jump, and grant you the Flare Stabilizer!',
+          GIVE_PORTAL: 'It is done! Falayalaralfali is anchored -- the Stillness Sphere is shrinking already!\nYour Pale Door Key now opens QuasiSpace for just 1 FUEL per jump, AND we mounted our Flare Stabilizer! Fly to the Lattice Forge at <% comm.getStarName("Procyon", "chmmr") %>!',
+        }
+      },
+      {
+        id: 'orz', name: 'Orz Unmasked', role: 'ANCHOR 2', star: 'Alpha Ephemeris (200.4 : 44.1)',
+        qs: 'QS 450.0:520.0 / 452.0:474.0', color: '#a78bfa', x: 255, y: 185,
+        file: 'base/comm/orz/orz.txt',
+        reward: 'Stillness Ward (Anchor Proof) + Stillness -30',
+        lines: {
+          INIT_HELLO: 'Oh! Oh! So *bright*!! New *campers* fell right through the *Pale Ceiling*!\nHappy day! We are *Orz*! Look how loud your *fuzzy thoughts* dance above *Below*!',
+          GENERAL_INFO_ALLY_2: 'Listen closely, *noisy friend*! At <% comm.getPoint("372.1, 261.9", "taalo protector") %> sits a *Stillness Ward* -- makes *campers* too loud for *Quiet Neighbor* to hush!',
+        }
+      },
+      {
+        id: 'androsynth', name: 'Archivist Vance', role: 'ANCHOR 3', star: 'Threshold Key (74.2 : 226.8)',
+        qs: 'Vault: Beta Sailsong (QS 524.0:468.0)', color: '#60a5fa', x: 255, y: 340,
+        file: 'base/comm/syreen/syreen.txt',
+        reward: 'Androsynth Echoes Fleet + Stillness -40',
+        lines: {
+          DONT_KNOW_WHERE: 'Our long-range scans pinpointed the Iron Penitent Stabilizer Vault orbiting a <% comm.getColor("either red or orange", "ship vault") %> star at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!\nVerify the seal, report back, and I will hand over the Echo Shuttle immediately.',
+          GIVE_SHUTTLE: 'Transferring the lead-shielded Echo Shuttle to your Vanguard now.\nFly straight back to <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>, unlock the Stabilizer Vault, and our Echo fleet will immediately join the Lantern Accord!',
+        }
+      },
+      {
+        id: 'mycelid', name: 'Mycelid Chorus', role: 'ANCHOR 4A', star: 'Cunning (570.8 : 460.4)',
+        qs: 'QS 528.0:506.0', color: '#4ade80', x: 255, y: 495,
+        file: 'base/comm/supox/supox.txt',
+        reward: 'Cracked Chime + Exact 3 Crystal Clues',
+        lines: {
+          TAKE_ULTRON: 'We rescued the cracked husk of the Great Chime! Our root-archive tracked all three missing crystals:\n1) Chime Sphere: Korrak Prime at <% comm.getStarName("Zeta Persei", "druuge") %> (2,500 RU).\n2) Crystal Spindle: Silent ruins at <% comm.getStarName("Gamma Krueger", "pkunk") %>.\n3) Resonance Helix: Unguarded ruins at <% comm.getStarName("Zeta Draconis", "aqua helix") %>.',
+        }
+      },
+      {
+        id: 'korrak', name: 'Korrak Syndicate', role: 'ANCHOR 4B', star: 'Beta Smiling Reef (364.1 : 251.2)',
+        qs: 'QS 530.0:528.0', color: '#fb923c', x: 485, y: 495,
+        file: 'base/comm/druuge/druuge.txt',
+        reward: 'Chime Sphere (2,500 RU — Zero Crew Sold)',
+        lines: {
+          TRADE_FOR_SPHERE: 'Aha! Eyeing that singing rose-quartz Chime Sphere we liberated from the Veshari?\nNo need to sell your own crew, Captain -- pay us 2,500 Resource Units in refined salvage and the Chime Sphere is yours on the spot!',
+        }
+      },
+      {
+        id: 'veshari', name: 'The Veshari', role: 'ANCHOR 4C', star: 'Eta Longreach (620.8 : 422.9)',
+        qs: 'Core: Delta Longreach (QS 480.0:530.0)', color: '#facc15', x: 485, y: 340,
+        file: 'base/comm/utwig/utwig.txt',
+        reward: 'Harmonic Core + Veshari/Mycelid Fleets (-45)',
+        lines: {
+          HAPPY_DAYS: 'OH!! DO YOU HEAR THAT OVERTONE?! THE GREAT CHIME LIVES!!\nThe Stillness Sphere is retreating! Claim the Precursor Harmonic Core at <% comm.getStarName("Zeta Hyades", "bomb") %> -- then carry it to the Lattice Architects at <% comm.getStarName("Procyon", "chmmr") %> for final fusion!',
+        }
+      },
+      {
+        id: 'architect', name: 'Lattice Architects', role: 'ANCHOR 5A', star: 'Delta Lattice (725.0 : 458.3)',
+        qs: 'QS 476.0:468.0', color: '#22d3ee', x: 715, y: 120,
+        file: 'base/comm/chmmr/chmmr.txt',
+        reward: 'Architect Conduits + Final Fusion (-50)',
+        lines: {
+          WE_ARE_FREE: 'THE LATTICE IS AWAKE!!\nYOUR FLARE STABILIZER HAS SHATTERED TEN THOUSAND YEARS OF STASIS!\nTHE HARMONIC FORGE BURNS BRIGHT ONCE MORE!',
+          TAKE_2_WEEKS: 'THE HARMONIC FUSION IS COMPLETE! THE STILLNESS SPHERE IS ALREADY RETREATING!\nSAIL TO THE THRESHOLD, CAPTAIN, AND LIGHT THE LONG DOOR HOME!',
+        }
+      },
+      {
+        id: 'penitent', name: 'Iron Penitents', role: 'ANCHOR 5B', star: 'Beta Galehorn (303.5 : 517.8)',
+        qs: 'Oath of the Anchor', color: '#34d399', x: 715, y: 340,
+        file: 'base/comm/urquan/urquanc.txt',
+        reward: 'Penitent Anchorites + Lifts Cordon (-40)',
+        lines: {
+          INIT_HELLO: 'Halt, small vessel! We are Ur-Quan -- yet neither Kzer-Za slavers nor Kohr-Ah destroyers.\nWe swore a Third Doctrine: THE PATH OF THE ANCHOR. Until the Bleed is sealed, none shall disturb our watch!',
+          URQUAN_STORY: 'You have proven your Oath! Our Anchorite dreadnoughts stand down from the Threshold cordon and pledge our shipyard schematics to your Lantern Accord!',
+        }
+      },
+      {
+        id: 'krell', name: 'Trader Krell', role: 'HUB · INTEL', star: 'Alpha Braidstar (486.1 : 26.2)',
+        qs: 'Next door to Lantern', color: '#f59e0b', x: 30, y: 45,
+        file: 'base/comm/melnorme/melnorme.txt',
+        reward: 'Precursor Ship Tech + All 8 Anchor Coords',
+        lines: {
+          HELLO_NOW_DOWN_TO_BUSINESS_1: 'Ah! Another survivor of that appalling QuasiSpace fatigue-storm!\nI am Trader Krell, Bridge-Trader of the Melnorme Guild -- forty thousand light-years off my route, yet remarkably well-stocked!',
+          OK_BUY_EVENT_5: 'ANCHOR INTEL: A fallen Penitent dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> holds an intact Anchor Core. Deliver it through QuasiSpace to Falayalaralfali for 1-fuel jumps AND the Flare Stabilizer!',
+        }
+      },
+      {
+        id: 'stillness', name: 'The Stillness', role: 'FINALE', star: 'Alpha Plumbline (142.5 : 540.4)',
+        qs: 'QS 508.0:454.0', color: '#f43f5e', x: 910, y: 230,
+        file: 'base/comm/kohrah/kohrah.txt',
+        reward: 'Seal Below -> Reopen Long Door Home!',
+        lines: {
+          HELLO_SAMATRA: 'SO... THE LOUDEST SPARK IN THE GALAXY REACHES THE THRESHOLD ITSELF.\nYou carry the Five Harmonic Anchors -- crystal song, stubborn memory, human static.\nCome then! Let us see whether your little chorus can drown out the Voice of Below!',
+        }
+      },
+    ];
+
+    const DEFAULT_EDGES = [
+      ['laleel', 'krell'], ['laleel', 'arilou'], ['laleel', 'orz'], ['laleel', 'androsynth'], ['laleel', 'mycelid'],
+      ['mycelid', 'korrak'], ['korrak', 'veshari'], ['mycelid', 'veshari'],
+      ['arilou', 'architect'], ['veshari', 'architect'],
+      ['orz', 'penitent'], ['androsynth', 'penitent'], ['veshari', 'penitent'],
+      ['architect', 'stillness'], ['penitent', 'stillness'],
+    ];
+
+    const DEFAULT_PLANETS = [
+      { idx: 405, slot: 'Planet 1 (Shattered Rich Exotics)', name: 'Shards of Falay' },
+      { idx: 406, slot: 'Planet 2 (Opalescent Inner)', name: 'Beacon Hollow' },
+      { idx: 407, slot: 'Planet 3 (Sapphire Home + The Lantern)', name: 'Lantern Prime' },
+      { idx: 408, slot: 'Planet 4 (Cyan Gas Giant + 3 Moons)', name: "Drifter's Veil" },
+      { idx: 409, slot: 'Planet 5 (Magnetic Eddy + Moon)', name: 'Still Deep' },
+      { idx: 410, slot: 'Planet 6 (Scout Clench Stowaway Pod)', name: 'Quiet Rim' },
+    ];
+
+    const DEFAULT_DEVICES = [
+      { idx: 150, slot: 'Portal Spawner (Day 1)', name: 'Pale Door Key' },
+      { idx: 152, slot: 'Final Threshold Weapon', name: 'Harmonic Core' },
+      { idx: 153, slot: 'Awakens Lattice Architects', name: 'Flare Stabilizer' },
+      { idx: 154, slot: 'Korrak 2,500 RU Crystal', name: 'Chime Sphere' },
+      { idx: 155, slot: 'Iota Shifting Crystal', name: 'Resonance Helix' },
+      { idx: 156, slot: 'Beta Coilreach Ruins Crystal', name: 'Crystal Spindle' },
+      { idx: 160, slot: 'Restored Veshari Artifact', name: 'Great Chime' },
+      { idx: 167, slot: 'Orz / Eta Ephemeris Shield', name: 'Stillness Ward' },
+      { idx: 171, slot: 'Androsynth Vault Key', name: 'Echo Shuttle' },
+      { idx: 174, slot: 'Penitent Wreck Salvage', name: 'Anchor Core' },
+    ];
+
+    const QS_PORTALS = [
+      [0, '472.0 : 452.0', '74.4 : 36.4', 'Gamma Shale (Alternate Flare Beacon)'],
+      [1, '508.0 : 454.0', '136.7 : 542.9', 'Alpha Plumbline (THE THRESHOLD)'],
+      [2, '456.0 : 456.0', '504.0 : 33.8', 'Lantern (Home Sanctuary)'],
+      [3, '476.0 : 468.0', '727.8 : 462.5', 'Delta Lattice (Lattice Architects)'],
+      [4, '496.0 : 468.0', '627.8 : 214.8', 'Epsilon Stingveil (Anchor Core Wreck)'],
+      [5, '524.0 : 468.0', '90.0 : 402.0', 'Beta Sailsong (Stabilizer Vault)'],
+      [6, '452.0 : 474.0', '168.1 : 39.8', 'Eta Ephemeris (Stillness Ward)'],
+      [7, '488.0 : 482.0', '70.3 : 229.2', 'Threshold Key (Androsynth Echo Vault)'],
+      [8, '472.0 : 506.0', '615.7 : 419.7', 'Eta Longreach (Veshari Bell-Spire)'],
+      [9, '528.0 : 506.0', '566.1 : 460.4', 'Cunning (Mycelid Spore-Heart)'],
+      [10, '450.0 : 520.0', '195.5 : 39.4', 'Alpha Ephemeris (Orz Smiling Reef)'],
+      [11, '530.0 : 528.0', '360.9 : 246.5', 'Beta Smiling Reef (Korrak Prime)'],
+      [12, '480.0 : 530.0', '630.8 : 378.9', 'Delta Longreach (Harmonic Core Vault)'],
+      [13, '548.0 : 542.0', '780.3 : 659.4', 'Beta Coilreach (Crystal Spindle Ruins)'],
+      [14, '498.0 : 544.0', '511.3 : 687.3', 'Iota Shifting (Resonance Helix Spire)'],
+    ];
+
+    const CLUE_CHIPS = [
+      { label: 'Captain Name', code: '<% state.sis.getCaptainName() %>' },
+      { label: 'Flagship Name', code: '<% state.sis.getShipName() %>' },
+      { label: 'Star: Krell', code: '<% comm.getStarName("Alpha Centauri", "melnorme 1") %>' },
+      { label: 'Star: Anchor Wreck', code: '<% comm.getStarName("Alpha Pavonis", "urquan wreck") %>' },
+      { label: 'Star: Mycelids', code: '<% comm.getStarName("Beta Librae", "supox") %>' },
+      { label: 'Star: Korrak Prime', code: '<% comm.getStarName("Zeta Persei", "druuge") %>' },
+      { label: 'Star: Crystal Spindle', code: '<% comm.getStarName("Gamma Krueger", "pkunk") %>' },
+      { label: 'Star: Resonance Helix', code: '<% comm.getStarName("Zeta Draconis", "aqua helix") %>' },
+      { label: 'Star: Veshari', code: '<% comm.getStarName("Beta Aquarii", "utwig") %>' },
+      { label: 'Star: Harmonic Core', code: '<% comm.getStarName("Zeta Hyades", "bomb") %>' },
+      { label: 'Star: Echo Vault', code: '<% comm.getStarName("Betelgeuse", "syreen") %>' },
+      { label: 'Star: Stabilizer Vault', code: '<% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>' },
+      { label: 'Star: Stillness Ward', code: '<% comm.getStarName("Delta Vulpeculae", "taalo protector") %>' },
+      { label: 'Star: Lattice Forge', code: '<% comm.getStarName("Procyon", "chmmr") %>' },
+      { label: 'Star: The Threshold', code: '<% comm.getStarName("Delta Crateris", "samatra") %>' },
+    ];
+
+    let state = loadState();
+    let activeFactionId = state.scenes[0].id;
+    let activeTag = Object.keys(state.scenes[0].lines)[0];
+    let linkMode = false;
+    let linkSource = null;
+    let typingTimer = null;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.scenes) return saved;
+      } catch {}
+      return {
+        scenes: structuredClone(DEFAULT_SCENES),
+        edges: structuredClone(DEFAULT_EDGES),
+        customPortraits: {},
+        dialogueEdits: {},
+        planetEdits: {},
+        deviceEdits: {},
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateEditBadge();
+    }
+
+    function updateEditBadge() {
+      let count = Object.keys(state.customPortraits).length + Object.keys(state.planetEdits).length + Object.keys(state.deviceEdits).length;
+      for (const f of Object.values(state.dialogueEdits)) count += Object.keys(f).length;
+      const badge = document.getElementById('edit-badge');
+      if (count > 0) {
+        badge.textContent = `${count} ${count === 1 ? 'edit' : 'edits'}`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // === TAB SWITCHING ===
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === tabName;
+        b.classList.toggle('border-[var(--primary)]', on);
+        b.classList.toggle('text-[var(--foreground)]', on);
+        b.classList.toggle('font-semibold', on);
+        b.classList.toggle('border-transparent', !on);
+        b.classList.toggle('text-[var(--muted-foreground)]', !on);
+      });
+      if (tabName === 'board') renderBoard();
+      if (tabName === 'editor') renderEditor();
+      if (tabName === 'world') renderWorld();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // === TAB 1: VISUAL SCENE BOARD ===
+    function renderBoard() {
+      const nodesLayer = document.getElementById('nodes-layer');
+      nodesLayer.innerHTML = '';
+
+      for (const sc of state.scenes) {
+        const el = document.createElement('div');
+        el.className = 'node-card absolute w-[190px] rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5 cursor-grab shadow-sm';
+        el.style.left = `${sc.x}px`;
+        el.style.top = `${sc.y}px`;
+        if (linkSource === sc.id) {
+          el.style.borderColor = 'var(--primary)';
+          el.style.boxShadow = '0 0 0 2px var(--primary)';
+        }
+
+        const hasCustomImg = Boolean(state.customPortraits[sc.id]);
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-mono font-bold truncate" style="color:${sc.color}">${sc.role}</span>
+            ${hasCustomImg ? '<span class="text-xs px-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">ART</span>' : ''}
+          </div>
+          <div class="text-sm font-bold text-[var(--foreground)] truncate">${sc.name}</div>
+          <div class="text-xs font-mono text-[var(--muted-foreground)] truncate mt-0.5">${sc.star}</div>
+          <div class="text-xs text-[var(--muted-foreground)] line-clamp-2 mt-1 leading-snug">${sc.reward}</div>
+          <div class="mt-2 pt-1.5 border-t border-[var(--border)] flex items-center justify-between">
+            <span class="text-xs font-mono text-[var(--muted-foreground)] truncate max-w-[104px]">${sc.qs}</span>
+            <button class="open-editor-btn text-xs font-semibold text-[var(--link)] hover:underline cursor-pointer">Edit →</button>
+          </div>
+        `;
+
+        el.querySelector('.open-editor-btn').addEventListener('pointerdown', e => e.stopPropagation());
+        el.querySelector('.open-editor-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          activeFactionId = sc.id;
+          activeTag = Object.keys(sc.lines)[0];
+          switchTab('editor');
+        });
+
+        // Dragging & Link Mode
+        el.addEventListener('pointerdown', e => {
+          if (linkMode) {
+            if (!linkSource) {
+              linkSource = sc.id;
+              document.getElementById('board-hint').textContent = `Linking from "${sc.name}" — click destination scene card`;
+              renderBoard();
+            } else if (linkSource === sc.id) {
+              linkSource = null;
+              document.getElementById('board-hint').textContent = 'Link Mode ON: Click a source card, then a target card';
+              renderBoard();
+            } else {
+              const existsIdx = state.edges.findIndex(([a, b]) => a === linkSource && b === sc.id);
+              if (existsIdx >= 0) state.edges.splice(existsIdx, 1);
+              else state.edges.push([linkSource, sc.id]);
+              linkSource = null;
+              saveState();
+              document.getElementById('board-hint').textContent = 'Connection toggled! Click another source card or turn Link Mode OFF.';
+              renderBoard();
+            }
+            return;
+          }
+
+          el.setPointerCapture(e.pointerId);
+          el.classList.add('dragging');
+          const startX = e.clientX, startY = e.clientY;
+          const origX = sc.x, origY = sc.y;
+
+          const onMove = ev => {
+            sc.x = Math.max(8, Math.min(920, Math.round(origX + ev.clientX - startX)));
+            sc.y = Math.max(8, Math.min(510, Math.round(origY + ev.clientY - startY)));
+            el.style.left = `${sc.x}px`;
+            el.style.top = `${sc.y}px`;
+            renderEdges();
+          };
+          const onUp = () => {
+            el.classList.remove('dragging');
+            el.removeEventListener('pointermove', onMove);
+            el.removeEventListener('pointerup', onUp);
+            saveState();
+          };
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerup', onUp);
+        });
+
+        nodesLayer.appendChild(el);
+      }
+      renderEdges();
+    }
+
+    function renderEdges() {
+      const g = document.getElementById('edges-layer');
+      g.innerHTML = '';
+      const byId = Object.fromEntries(state.scenes.map(s => [s.id, s]));
+      for (const [aId, bId] of state.edges) {
+        const a = byId[aId], b = byId[bId];
+        if (!a || !b) continue;
+        const x1 = a.x + 190, y1 = a.y + 62;
+        const x2 = b.x, y2 = b.y + 62;
+        const dx = Math.max(40, Math.abs(x2 - x1) * 0.45);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '2');
+        path.setAttribute('stroke-opacity', '0.55');
+        path.setAttribute('marker-end', 'url(#arrow-head)');
+        g.appendChild(path);
+      }
+    }
+
+    document.getElementById('btn-link-mode').addEventListener('click', () => {
+      linkMode = !linkMode;
+      linkSource = null;
+      const btn = document.getElementById('btn-link-mode');
+      btn.textContent = `Link Clues: ${linkMode ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('bg-[var(--primary)]', linkMode);
+      btn.classList.toggle('text-[var(--primary-foreground)]', linkMode);
+      document.getElementById('board-hint').textContent = linkMode
+        ? 'Link Mode ON: Click a source card, then click a destination card to add/remove a clue arrow'
+        : 'Drag any card to rearrange · Click "Edit →" to modify portrait & dialogue';
+      renderBoard();
+    });
+
+    document.getElementById('btn-add-scene').addEventListener('click', () => {
+      const n = state.scenes.length + 1;
+      const id = `custom_${Date.now()}`;
+      state.scenes.push({
+        id, name: `New Encounter ${n}`, role: 'CUSTOM SCENE', star: 'Unassigned Star',
+        qs: 'Custom Branch', color: '#e879f9', x: 460, y: 40,
+        file: 'base/comm/commander/commander.txt',
+        reward: 'Describe quest reward or clue',
+        lines: { CUSTOM_LINE_1: 'Enter new alien dialogue here...' }
+      });
+      saveState();
+      renderBoard();
+    });
+
+    document.getElementById('btn-auto-layout').addEventListener('click', () => {
+      const defMap = Object.fromEntries(DEFAULT_SCENES.map(s => [s.id, s]));
+      for (const sc of state.scenes) {
+        if (defMap[sc.id]) { sc.x = defMap[sc.id].x; sc.y = defMap[sc.id].y; }
+      }
+      saveState();
+      renderBoard();
+    });
+
+    // === TAB 2: COMM PREVIEW & DIALOGUE EDITOR ===
+    function getScene(id) {
+      return state.scenes.find(s => s.id === id) || state.scenes[0];
+    }
+
+    function getCurrentLineText(sc, tag) {
+      return (state.dialogueEdits[sc.file] && state.dialogueEdits[sc.file][tag] !== undefined)
+        ? state.dialogueEdits[sc.file][tag]
+        : (sc.lines[tag] || '');
+    }
+
+    function renderResolvedPreview(raw) {
+      return raw
+        .replace(/<% state\.sis\.getCaptainName\(\) %>/g, 'Captain')
+        .replace(/<% state\.sis\.getShipName\(\) %>/g, 'Vanguard')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"melnorme 1"\) %>/g, 'Alpha Braidstar')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"urquan wreck"\) %>/g, 'Epsilon Stingveil')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"supox"\) %>/g, 'Cunning')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"utwig"\) %>/g, 'Eta Longreach')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"druuge"\) %>/g, 'Beta Smiling Reef')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"pkunk"\) %>/g, 'Beta Coilreach')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"aqua helix"\) %>/g, 'Iota Shifting')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"bomb"\) %>/g, 'Delta Longreach')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"syreen"\) %>/g, 'Threshold Key')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"ship vault"\) %>/g, 'Beta Sailsong')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"taalo protector"\) %>/g, 'Eta Ephemeris')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"chmmr"\) %>/g, 'Delta Lattice')
+        .replace(/<% comm\.getStarName\("[^"]*",\s*"samatra"\) %>/g, 'Alpha Plumbline')
+        .replace(/<% comm\.getPoint\("[^"]*",\s*"taalo protector"\) %>/g, '174.0, 42.3')
+        .replace(/<% comm\.getColor\("[^"]*",\s*"ship vault"\) %>/g, 'red');
+    }
+
+    function renderEditor() {
+      const sel = document.getElementById('faction-select');
+      sel.innerHTML = state.scenes.map(s => `<option value="${s.id}" ${s.id === activeFactionId ? 'selected' : ''}>${s.role} — ${s.name}</option>`).join('');
+
+      const sc = getScene(activeFactionId);
+      const tags = Object.keys(sc.lines);
+      if (!tags.includes(activeTag)) activeTag = tags[0];
+
+      document.getElementById('editor-star-badge').textContent = sc.star;
+      document.getElementById('editor-faction-title').textContent = `${sc.name} (${sc.role})`;
+      document.getElementById('editor-file-path').textContent = sc.file;
+      document.getElementById('comm-tag-label').textContent = `TAG: ${activeTag}`;
+
+      // Portrait Preview
+      const imgEl = document.getElementById('preview-portrait-img');
+      const svgEl = document.getElementById('preview-portrait-svg');
+      if (state.customPortraits[sc.id]) {
+        imgEl.src = state.customPortraits[sc.id];
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        svgEl.classList.remove('hidden');
+        svgEl.innerHTML = `
+          <svg width="72" height="72" viewBox="0 0 72 72" class="mb-2">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="${sc.color}" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle cx="36" cy="36" r="14" fill="${sc.color}" fill-opacity="0.25" stroke="${sc.color}" stroke-width="2"/>
+            <circle cx="36" cy="36" r="4" fill="${sc.color}"/>
+          </svg>
+          <div class="text-sm font-bold">${sc.name}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Using built-in Pale Door 2.1 portrait · Drag &amp; drop a PNG/JPG here to override</div>
+        `;
+      }
+
+      // Tag pills
+      const pills = document.getElementById('tag-pills');
+      pills.innerHTML = '';
+      for (const t of tags) {
+        const b = document.createElement('button');
+        const edited = Boolean(state.dialogueEdits[sc.file]?.[t]);
+        b.className = `text-xs font-mono px-2.5 py-1 rounded-lg border cursor-pointer ${
+          t === activeTag
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+            : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+        b.textContent = edited ? `${t} *` : t;
+        b.onclick = () => { activeTag = t; renderEditor(); };
+        pills.appendChild(b);
+      }
+
+      // Clue chips
+      const chips = document.getElementById('clue-chips');
+      chips.innerHTML = '';
+      for (const ch of CLUE_CHIPS) {
+        const b = document.createElement('button');
+        b.className = 'text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer';
+        b.textContent = `+ ${ch.label}`;
+        b.onclick = () => insertAtCursor(ch.code);
+        chips.appendChild(b);
+      }
+
+      const txt = getCurrentLineText(sc, activeTag);
+      const ta = document.getElementById('dialogue-textarea');
+      ta.value = txt;
+      updateLivePreview(txt);
+    }
+
+    function insertAtCursor(snippet) {
+      const ta = document.getElementById('dialogue-textarea');
+      const s = ta.selectionStart, e = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s) + snippet + ta.value.slice(e);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = s + snippet.length;
+      ta.dispatchEvent(new Event('input'));
+    }
+
+    function updateLivePreview(raw) {
+      if (typingTimer) clearInterval(typingTimer);
+      document.getElementById('comm-subtitle-preview').textContent = renderResolvedPreview(raw);
+      const opens = (raw.match(/<%/g) || []).length;
+      const closes = (raw.match(/%>/g) || []).length;
+      const st = document.getElementById('lua-validation-status');
+      if (opens === closes) {
+        st.textContent = `✓ All dynamic Lua clue tags balanced (${opens} tags) · Seed 215908 preview live`;
+        st.style.color = 'var(--success)';
+      } else {
+        st.textContent = `⚠ Unbalanced <% ... %> Lua tag (${opens} open vs ${closes} close)`;
+        st.style.color = 'var(--error)';
+      }
+    }
+
+    document.getElementById('faction-select').addEventListener('change', e => {
+      activeFactionId = e.target.value;
+      activeTag = Object.keys(getScene(activeFactionId).lines)[0];
+      renderEditor();
+    });
+
+    document.getElementById('dialogue-textarea').addEventListener('input', e => {
+      const sc = getScene(activeFactionId);
+      if (!state.dialogueEdits[sc.file]) state.dialogueEdits[sc.file] = {};
+      state.dialogueEdits[sc.file][activeTag] = e.target.value;
+      saveState();
+      updateLivePreview(e.target.value);
+    });
+
+    document.getElementById('btn-revert-line').addEventListener('click', () => {
+      const sc = getScene(activeFactionId);
+      if (state.dialogueEdits[sc.file]) {
+        delete state.dialogueEdits[sc.file][activeTag];
+        if (Object.keys(state.dialogueEdits[sc.file]).length === 0) delete state.dialogueEdits[sc.file];
+      }
+      saveState();
+      renderEditor();
+    });
+
+    document.getElementById('btn-play-typewriter').addEventListener('click', () => {
+      const sc = getScene(activeFactionId);
+      const full = renderResolvedPreview(getCurrentLineText(sc, activeTag));
+      const box = document.getElementById('comm-subtitle-preview');
+      if (typingTimer) clearInterval(typingTimer);
+      let idx = 0;
+      box.textContent = '';
+      typingTimer = setInterval(() => {
+        idx += 2;
+        box.textContent = full.slice(0, idx);
+        if (idx >= full.length) clearInterval(typingTimer);
+      }, 22);
+    });
+
+    // Drag & Drop Portrait Swapper
+    function handlePortraitFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customPortraits[activeFactionId] = reader.result;
+        saveState();
+        renderEditor();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const dz = document.getElementById('portrait-dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-[var(--primary)]'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-[var(--primary)]'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('border-[var(--primary)]');
+      handlePortraitFile(e.dataTransfer.files[0]);
+    });
+    document.getElementById('portrait-file-input').addEventListener('change', e => handlePortraitFile(e.target.files[0]));
+
+    // Animated Comm Oscilloscope Canvas (theme-aware!)
+    let wavePhase = 0;
+    function drawWave() {
+      const canvas = document.getElementById('comm-wave-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const style = getComputedStyle(document.documentElement);
+      const strokeCol = style.getPropertyValue('--primary').trim() || '#2dd4bf';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2;
+      for (let x = 0; x < canvas.width; x += 3) {
+        const env = Math.sin((x / canvas.width) * Math.PI);
+        const y = canvas.height / 2 + Math.sin(x * 0.08 + wavePhase) * 10 * env * (0.5 + 0.5 * Math.sin(wavePhase * 0.35));
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      wavePhase += 0.16;
+      requestAnimationFrame(drawWave);
+    }
+    window.addEventListener('themechange', drawWave);
+    requestAnimationFrame(drawWave);
+
+    // === TAB 3: WORLD, PLANETS & QUASISPACE ===
+    function renderWorld() {
+      const pl = document.getElementById('planets-editor-list');
+      pl.innerHTML = '';
+      for (const p of DEFAULT_PLANETS) {
+        const val = state.planetEdits[p.idx] ?? p.name;
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <span class="text-xs text-[var(--muted-foreground)] w-48 shrink-0">${p.slot}</span>
+          <input type="text" value="${val.replace(/"/g, '&quot;')}" class="flex-1 text-xs font-mono px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        `;
+        row.querySelector('input').addEventListener('input', e => {
+          if (e.target.value === p.name) delete state.planetEdits[p.idx];
+          else state.planetEdits[p.idx] = e.target.value;
+          saveState();
+        });
+        pl.appendChild(row);
+      }
+
+      const dl = document.getElementById('devices-editor-list');
+      dl.innerHTML = '';
+      for (const d of DEFAULT_DEVICES) {
+        const val = state.deviceEdits[d.idx] ?? d.name;
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <span class="text-xs text-[var(--muted-foreground)] w-48 shrink-0">${d.slot}</span>
+          <input type="text" value="${val.replace(/"/g, '&quot;')}" class="flex-1 text-xs font-mono px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        `;
+        row.querySelector('input').addEventListener('input', e => {
+          if (e.target.value === d.name) delete state.deviceEdits[d.idx];
+          else state.deviceEdits[d.idx] = e.target.value;
+          saveState();
+        });
+        dl.appendChild(row);
+      }
+
+      document.getElementById('qs-table-body').innerHTML = QS_PORTALS.map(([num, qs, hs, dest]) => `
+        <tr>
+          <td class="py-1.5 pr-3 font-mono text-[var(--muted-foreground)]">${num}</td>
+          <td class="py-1.5 pr-3 font-mono text-[var(--primary)]">${qs}</td>
+          <td class="py-1.5 pr-3 font-mono">${hs}</td>
+          <td class="py-1.5 font-medium">${dest}</td>
+        </tr>
+      `).join('');
+    }
+
+    // === EXPORT / IMPORT / RESET ===
+    document.getElementById('btn-export-patch').addEventListener('click', () => {
+      const payload = {
+        format: 'pale-door-story-patch-v1',
+        exportedAt: new Date().toISOString(),
+        customPortraits: state.customPortraits,
+        dialogueEdits: state.dialogueEdits,
+        planetEdits: state.planetEdits,
+        deviceEdits: state.deviceEdits,
+        sceneLayout: { scenes: state.scenes.map(({ id, name, role, x, y }) => ({ id, name, role, x, y })), edges: state.edges },
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pale-door-story-patch.json';
+      a.click();
+    });
+
+    document.getElementById('import-patch-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const patch = JSON.parse(r.result);
+          if (patch.customPortraits) state.customPortraits = patch.customPortraits;
+          if (patch.dialogueEdits) state.dialogueEdits = patch.dialogueEdits;
+          if (patch.planetEdits) state.planetEdits = patch.planetEdits;
+          if (patch.deviceEdits) state.deviceEdits = patch.deviceEdits;
+          if (patch.sceneLayout?.edges) state.edges = patch.sceneLayout.edges;
+          saveState();
+          renderBoard();
+          renderEditor();
+          renderWorld();
+        } catch (err) {
+          alert('Could not parse Story Patch JSON: ' + err.message);
+        }
+      };
+      r.readAsText(file);
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      if (!confirm('Reset all Story Studio edits and scene positions back to Pale Door 2.1 defaults?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      updateEditBadge();
+      renderBoard();
+      renderEditor();
+      renderWorld();
+    });
+
+    // Boot
+    updateEditBadge();
+    renderBoard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "title": "The Ur-Quan Masters: Beyond the Pale Door",
+  "version": "0.8.5-pale-door",
+  "baseContent": {
+    "id": "base-content",
+    "name": "UQM MegaMod 0.8.5 Base Archive",
+    "filename": "mm-0.8.5-content.uqm",
+    "url": "/assets/mm-0.8.5-content.uqm",
+    "sizeBytes": 26385603,
+    "required": true
+  },
+  "paleDoorPack": {
+    "id": "pale-door",
+    "name": "Beyond the Pale Door 2.1 Total Conversion Pack",
+    "filename": "pale-door.uqm",
+    "url": "/assets/pale-door.uqm?v=4",
+    "packVersion": 4,
+    "sizeBytes": 3745000,
+    "required": true
+  },
+  "addons": [
+    {
+      "id": "3do-music",
+      "name": "3DO Orchestral Soundtrack (Optional Import)",
+      "filename": "mm-0.8.5-3domusic.uqm",
+      "category": "Audio",
+      "sizeBytes": 18979225,
+      "description": "Drop a local UQM 3DO music .uqm file to swap the classic MOD soundtrack for 3DO audio."
+    },
+    {
+      "id": "precursors-remix",
+      "name": "Precursors Remix Soundtrack (Optional Import)",
+      "filename": "mm-0.8.5-remix.uqm",
+      "category": "Audio",
+      "sizeBytes": 146800640,
+      "description": "Drop a local Precursors Remix .uqm package to play with remastered symphonic music."
+    }
+  ]
+}

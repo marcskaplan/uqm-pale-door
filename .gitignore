@@ -1,0 +1,22 @@
+# Build artifacts & object files
+engine/obj/
+engine/UrQuanMasters.js
+engine/UrQuanMasters.wasm
+engine/UrQuanMasters.worker.js
+engine/config.state
+engine/build.vars
+*.o
+*.d
+*.a
+
+# Large upstream base archive (download mm-0.8.5-content.uqm from UQM MegaMod 0.8.5)
+public/assets/mm-0.8.5-content.uqm
+
+# Packaged tarballs & local logs
+*.tar.gz
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.firebase/
+firebase-debug.log

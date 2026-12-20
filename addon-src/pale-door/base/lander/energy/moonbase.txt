@@ -1,0 +1,7 @@
+#(MOONBASE 1)
+LANTERN TETHER -- RIFT RELAY:
+An automated Arilou-Precursor signal pylon anchored to Lantern Tether.
+Its diagnostic screen blinks steady pale green: 'WAYSTATION TETHER
+ONLINE. QUASISPACE DRIFT FACTOR: 40,118 LY. STILLNESS MARGIN: STABLE.'
+No hostile forces remain here -- only the hum of the Pale Door beacon.
+

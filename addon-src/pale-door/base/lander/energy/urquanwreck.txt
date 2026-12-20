@@ -1,0 +1,11 @@
+#(URQWRECK 1)
+PENITENT ANCHORITE WRECKAGE:
+The sundered hull of an Iron Penitent dreadnought that fought a Stillness
+Void-Shard to a standstill centuries ago. Its black-box log still plays:
+'THE ANCHOR CORE SURVIVED. DELIVER IT TO THE LANTERN OR THE THRESHOLD.'
+
+#(URQWRECK 2)
+ANCHOR CORE SALVAGED:
+Your lander extracts the intact Precursor-forged Anchor Core from the
+wreck's shielded engineering bay.
+

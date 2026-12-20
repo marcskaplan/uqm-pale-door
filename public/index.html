@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Ur-Quan Masters: Beyond the Pale Door</title>
+  <meta name="theme-color" content="#0c1720" />
+  <meta name="description" content="An original Arilou-centered total-conversion sci-fi RPG built on UQM MegaMod 0.8.5 WebAssembly." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060c11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2362dfd0' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='%23e6b35a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">Beyond the Pale Door</span>
+        <span class="brand-sub">UQM Total Conversion · Year 2159 · Seed 215908</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="status-chip" id="status-chip" data-state="loading">
+        <span class="status-dot"></span>
+        <span id="status-text">Initializing...</span>
+      </div>
+      <button id="btn-audio" class="btn-ghost hidden" title="Toggle Audio">Sound: On</button>
+      <button id="btn-render-mode" class="btn-ghost hidden" title="Toggle Crisp/Smooth Scaling">Crisp Pixels</button>
+      <button id="btn-touch" class="btn-ghost hidden" title="Toggle On-Screen Controls">Touch Pad</button>
+      <button id="btn-controls-modal" class="btn-ghost" title="Flight Controls">Controls</button>
+      <button id="btn-console" class="btn-ghost" title="Toggle Engine Log">Log</button>
+      <button id="btn-fullscreen" class="btn-ghost hidden" title="Fullscreen">Fullscreen</button>
+      <button id="btn-reboot" class="btn-danger hidden" title="Return to Launcher">Exit</button>
+    </div>
+  </header>
+
+  <div id="isolation-warning" class="banner-warning hidden">
+    <strong>Cross-Origin Isolation Required:</strong> SharedArrayBuffer is unavailable. Serve over HTTPS or localhost with COOP/COEP headers.
+  </div>
+
+  <main class="shell">
+    <section class="stage-section" id="stage-viewport">
+      <canvas id="starfield-canvas" class="starfield-canvas" aria-hidden="true"></canvas>
+      <canvas id="canvas" class="game-canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+
+      <div id="launcher-overlay" class="launcher-overlay">
+        <div class="hero-card">
+          <div class="hero-media">
+            <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — the Vanguard crossing the Arilou rift into the Pale Drift" />
+            <div class="hero-media-scrim"></div>
+            <div class="hero-caption">
+              <span class="eyebrow">Arilou Expedition · 40,000 Light-Years From Sol</span>
+              <h1>The Ur-Quan Masters:<br />Beyond the Pale Door</h1>
+              <p class="hero-lead">
+                Four years after the fall of the Sa-Matra, an Arilou summons flings your Precursor flagship
+                <em>Vanguard</em> and the Lantern Waystation into an uncharted cluster where expanding Still Zones
+                turn entire civilizations Numb.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-actions-bar">
+            <div class="cta-group">
+              <button id="btn-launch-main" class="btn-primary">Launch Expedition</button>
+              <button id="btn-launch-load" class="btn-secondary">Load Saved Drift</button>
+              <button id="btn-launch-melee" class="btn-secondary">Super Melee</button>
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Story Pack</span>
+                <span class="telemetry-val" id="meta-pack-status">Checking...</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Saved Games</span>
+                <span class="telemetry-val" id="meta-saves-count">0 slots</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Offline Mode</span>
+                <span class="telemetry-val" id="meta-offline-status">Preparing...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-box">
+          <h2 id="loading-title">Opening the Pale Door...</h2>
+          <p id="loading-detail">Mounting Pale Drift star-charts and WebAssembly engine...</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="touch-controls" class="touch-controls hidden" aria-label="On-screen touch controls">
+        <div class="touch-dpad">
+          <button class="touch-btn up" data-key="ArrowUp">▲</button>
+          <button class="touch-btn left" data-key="ArrowLeft">◀</button>
+          <button class="touch-btn right" data-key="ArrowRight">▶</button>
+          <button class="touch-btn down" data-key="ArrowDown">▼</button>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-btn action" data-key="Enter">Fire / OK</button>
+          <button class="touch-btn action alt" data-key="ShiftRight">Special</button>
+          <button class="touch-btn small" data-key="Escape">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="command-deck" class="command-deck">
+      <nav class="deck-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="codex" role="tab" aria-selected="true">Pale Drift Codex</button>
+        <button class="tab-btn" data-tab="display" role="tab" aria-selected="false">Display &amp; Audio</button>
+        <button class="tab-btn" data-tab="saves" role="tab" aria-selected="false">Saves &amp; Offline</button>
+        <button class="tab-btn" data-tab="controls" role="tab" aria-selected="false">Flight Controls</button>
+      </nav>
+
+      <!-- TAB 1: PALE DRIFT CODEX -->
+      <div id="tab-codex" class="tab-panel active">
+        <div class="codex-intro">
+          <div>
+            <h3>Mission Briefing · Pale Drift 2.0 (Year 2159)</h3>
+            <p>
+              Dock at <strong>The Lantern of Falayalaralfali</strong> orbiting the unshielded sapphire world
+              <strong>Lantern Prime</strong> to receive Caretaker Laleel's briefing and name your coalition.
+              Your flagship <strong>Vanguard</strong> starts on Day 1 with the <strong>Pale Door Key</strong>
+              (3 fuel to jump straight into QuasiSpace and ride 15 anchored portals across the Drift!),
+              4 Fusion Thrusters, 4 Turning Jets, full fuel, 2 Landers, 4,000 RU, and <strong>2 Arilou Skiff escorts</strong>.
+              Watch the dark <strong>Stillness Sphere</strong> expanding on your StarMap — every Harmonic Anchor you restore
+              physically pushes the Bleed back!
+            </p>
+          </div>
+          <div class="anchors-card">
+            <h4>The Five Reworked Harmonic Anchors</h4>
+            <ol class="anchors-list">
+              <li><strong>The Great Chime</strong> — Buy the Chime Sphere on Korrak Prime for <strong>2,500 RU</strong> (no crew sold!), find the Spindle &amp; Helix, and mend the Veshari's Chime.</li>
+              <li><strong>QuasiSpace Eddy &amp; Flare Stabilizer</strong> — Ride your Day-1 Pale Door Key to Falayalaralfali with an Anchor Core to tune your Key to <strong>1 fuel/jump</strong> and gain the Flare Stabilizer.</li>
+              <li><strong>The Echo Shuttle &amp; Vault</strong> — Help Archivist Vance's Androsynth Echoes unseal the Stabilizer Vault directly (no Mycon trap needed!).</li>
+              <li><strong>The Lattice Architects</strong> — Activate the Flare Stabilizer above the Lattice Forge to awaken the Architects and fuse the Harmonic Core into your Vanguard.</li>
+              <li><strong>Oath of the Anchor &amp; Threshold</strong> — Present your Anchor relics to ally the Iron Penitents honorably, breach the Void-Shard screen, and seal the Voice of Below forever.</li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="section-heading">The Lantern &amp; All 11 Pale Drift Factions</h3>
+        <div class="dossier-grid">
+          <article class="dossier-card">
+            <img src="/img/lantern-station.jpg" alt="The Lantern of Falayalaralfali orbiting sapphire Lantern Prime" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Home Sanctuary · 6 Alien Worlds</span>
+              <h4>The Lantern Waystation</h4>
+              <p>An Arilou crystal-and-silver waystation orbiting sapphire Lantern Prime (with Scout Clench marooned out on Quiet Rim). Refit your Vanguard and build allied Drift escorts here.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/laleel.jpg" alt="Caretaker Laleel aboard the Lantern Waystation" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Hub · Caretaker</span>
+              <h4>Caretaker Laleel</h4>
+              <p>Keeper of the Lantern Waystation. Installs your Day-1 prototype Pale Door Key and confesses the Arilou brought humanity here because chaotic human static resists the Numbness.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/arilou.jpg" alt="The Arilou Watchers of Falayalaralfali" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">QuasiSpace · Falayalaralfali</span>
+              <h4>The Arilou Watchers</h4>
+              <p>Torn between Watchers and Numb Sleepers inside QuasiSpace. Deliver an Anchor Core to stabilize their eddy, cut Pale Door Key jumps to 1 fuel, and claim the Flare Stabilizer.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/veshari.jpg" alt="The Veshari Crystalline Bell-Maker" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Bell-Spire · Resonators</span>
+              <h4>The Veshari</h4>
+              <p>Crystalline bell-makers whose shattered Great Chime left their borders vulnerable to expanding Still Zones. Restore their Chime to shrink the Stillness and claim the Harmonic Core.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/korrak.jpg" alt="Korrak Syndicate Scrap-Lord" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Korrak Prime · Dredgers</span>
+              <h4>The Korrak Syndicate</h4>
+              <p>Boisterous scrap-lords who keep the Stillness away with roaring furnaces and salvage auctions. Sell the Veshari Chime Sphere cleanly for 2,500 RU.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/mycelid.jpg" alt="The Mycelid Chorus" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Spore-Heart · Spore-Pods</span>
+              <h4>The Mycelid Chorus</h4>
+              <p>Fungal archivists whose underground memory-forest preserves vanished Drift civilizations, guards the Cracked Chime, and remembers the Precursor tuning rhyme.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/androsynth.jpg" alt="Archivist Vance of the Androsynth Echoes" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Echo Vault · Echoes</span>
+              <h4>Archivist Vance &amp; Androsynth Echoes</h4>
+              <p>Survivors of the Orz purge who escaped 40,000 light-years through QuasiSpace into lead-lined bunkers. Unlock the Stabilizer Vault with their Echo Shuttle to rally their fleet.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/architect.jpg" alt="The Lattice Architects of the Harmonic Forge" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Lattice Forge · Conduits</span>
+              <h4>The Lattice Architects</h4>
+              <p>Dormant crystalline Precursor caretakers sealed in stasis. Awaken them with the Flare Stabilizer to unlock Architect Conduits and fuse the Harmonic Core into the Vanguard.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/penitent.jpg" alt="Iron Penitent Ur-Quan Commander" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Threshold Cordon · Anchorites</span>
+              <h4>The Iron Penitents</h4>
+              <p>A lost Ur-Quan splinter following a Third Doctrine — the <em>Path of the Anchor</em>. Present Anchor proof to swear the Oath of the Anchor, ally their fleet, and lift their cordon.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/krell.jpg" alt="Trader Krell of the Melnorme Bridge-Ship" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Roaming · Bridge-Ship</span>
+              <h4>Trader Krell (Melnorme)</h4>
+              <p>A stranded Melnorme Bridge-Trader tossed into the Drift alongside you. Trades Precursor ship tech, star charts, and Eleventh Rainbow World lore for bio-scans and beacons.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/clench.jpg" alt="Scout Clench the Spathi Stowaway" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Quiet Rim · Stowaway</span>
+              <h4>Scout Clench &amp; Spathi Refuge</h4>
+              <p>A terrified Spathi lookout accidentally sucked through the Pale Door in your wake and stranded on Quiet Rim — eager to hide behind your armored Precursor hull.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/orz.jpg" alt="Orz Unmasked at the Smiling Reef" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Smiling Reef · Nemesis</span>
+              <h4>Orz Unmasked</h4>
+              <p>Dimensional "fingers" poking up from Below at the Smiling Reef — oddly eager to keep the Drift noisy because the Stillness ("Quiet Neighbor") ruins their party. Point toward the Stillness Ward.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/stillness.jpg" alt="The Stillness — Voice of Below" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">The Threshold · Void-Shards</span>
+              <h4>The Stillness (Voice of Below)</h4>
+              <p>Not a conquering empire, but a serene cosmic erasure drinking memory and curiosity from QuasiSpace. Its live Stillness Sphere expands across the StarMap until your Anchors push it back.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 2: DISPLAY & AUDIO -->
+      <div id="tab-display" class="tab-panel">
+        <div class="settings-grid">
+          <div class="settings-group">
+            <h4>Video &amp; Interface</h4>
+            <label class="field">
+              <span>Canvas Resolution</span>
+              <select id="opt-resolution">
+                <option value="640x480" selected>640 × 480 (2× Crisp Standard)</option>
+                <option value="320x240">320 × 240 (1× Classic Retro)</option>
+                <option value="960x720">960 × 720 (3× Sharp)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Pixel Scaler</span>
+              <select id="opt-scaler">
+                <option value="none" selected>None (Sharpest)</option>
+                <option value="bilinear">Bilinear Smooth</option>
+                <option value="biadapt">BiAdapt</option>
+                <option value="hq">HQx</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Combat Zoom</span>
+              <select id="opt-meleezoom">
+                <option value="smooth" selected>Smooth (3DO)</option>
+                <option value="step">Stepped (PC)</option>
+              </select>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-keepaspect" checked />
+              <span>Preserve 4:3 Aspect Ratio</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-scanlines" />
+              <span>Subtle CRT Scanlines</span>
+            </label>
+          </div>
+
+          <div class="settings-group">
+            <h4>Pale Drift Features</h4>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-subtitles" checked />
+              <span>Dialogue Subtitles (Required for Pale Door story)</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-skipintro" />
+              <span>Skip Opening Story Crawl on Boot</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-nebulae" checked />
+              <span>Pale Drift Starmap Nebulae</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-orbits" checked />
+              <span>Orbiting Planets &amp; Textured Worlds</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-smartap" checked />
+              <span>Smart Auto-Pilot &amp; Visited Star Markers</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="opt-stereosfx" checked />
+              <span>Directional Stereo Sound Effects</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="music-dropzone" id="addon-dropzone">
+          <div>
+            <strong>Optional Soundtrack Import (.uqm)</strong>
+            <p>Have a local <code>mm-0.8.5-3domusic.uqm</code> or <code>mm-0.8.5-remix.uqm</code>? Drop it here to cache it privately in your browser alongside <em>Beyond the Pale Door</em>.</p>
+            <div id="extra-addons-list" class="extra-addons-list"></div>
+          </div>
+          <label class="btn-secondary file-btn">
+            Import .uqm
+            <input type="file" id="custom-addon-input" accept=".uqm,.zip" multiple hidden />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: SAVES & OFFLINE -->
+      <div id="tab-saves" class="tab-panel">
+        <div class="saves-header">
+          <div>
+            <h3>Browser Savegames &amp; Offline Cache</h3>
+            <p class="muted">Saves are stored privately in your browser's IndexedDB (isolated from classic UQM MegaMod saves) and never overwrite anyone else's progress.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-refresh-saves" class="btn-secondary">Refresh</button>
+            <button id="btn-export-saves" class="btn-secondary">Export Backup (.json)</button>
+            <button id="btn-import-saves" class="btn-secondary">Import Backup</button>
+            <input type="file" id="import-saves-input" accept=".json" hidden />
+            <button id="btn-reset-config" class="btn-danger">Reset Settings</button>
+          </div>
+        </div>
+
+        <div id="storage-summary" class="storage-summary">Inspecting browser storage...</div>
+
+        <div class="table-wrap">
+          <table class="saves-table">
+            <thead>
+              <tr>
+                <th>Slot / File</th>
+                <th>Size</th>
+                <th>Last Saved</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="saves-tbody">
+              <tr><td colspan="4" class="muted">No saved expeditions yet. Press F10 or use Settings inside the game to save.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: CONTROLS -->
+      <div id="tab-controls" class="tab-panel">
+        <div class="controls-grid">
+          <div class="controls-card">
+            <h4>Flight &amp; Combat</h4>
+            <ul>
+              <li><kbd>↑</kbd> / <kbd>W</kbd> — Thrust Forward</li>
+              <li><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> — Rotate Ship</li>
+              <li><kbd>Enter</kbd> / <kbd>Space</kbd> — Primary Weapon / Confirm</li>
+              <li><kbd>Right Shift</kbd> / <kbd>E</kbd> — Special Ability</li>
+              <li><kbd>Esc</kbd> — Command Menu / Cancel</li>
+            </ul>
+          </div>
+          <div class="controls-card">
+            <h4>Expedition &amp; Starmap</h4>
+            <ul>
+              <li><kbd>Esc</kbd> in Space — Starmap, Devices, Roster, Cargo, Save</li>
+              <li><kbd>Space</kbd> / <kbd>Enter</kbd> — Advance Dialogue / Dock</li>
+              <li><kbd>F10</kbd> — Quick Exit / Settings Menu</li>
+              <li><kbd>Alt</kbd> + <kbd>Enter</kbd> — Fullscreen Toggle</li>
+            </ul>
+            <p class="gamepad-line" id="gamepad-status">No gamepad detected yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="log-drawer" class="log-drawer hidden">
+      <div class="log-header">
+        <span>Engine Telemetry Log</span>
+        <button id="btn-clear-log" class="btn-ghost small">Clear</button>
+      </div>
+      <pre id="log-output" class="log-output"></pre>
+    </aside>
+
+    <footer class="site-footer" aria-label="Credits and Open-Source Licenses">
+      <div class="footer-left">
+        <strong>Unofficial Non-Commercial Fan Total Conversion</strong> · Based on <em>The Ur-Quan Masters</em> (Fred Ford &amp; Paul Reiche III / Toys for Bob) &amp; <em>UQM MegaMod 0.8.5</em>.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/marcskaplan/uqm-pale-door" target="_blank" rel="noopener noreferrer">Source Code (GPL v2+)</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/marcskaplan/uqm-pale-door/blob/main/COPYING-UQM" target="_blank" rel="noopener noreferrer">Content License (CC BY-NC-SA 2.5)</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/JHGuitarFreak/UQM-MegaMod" target="_blank" rel="noopener noreferrer">UQM MegaMod</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="controls-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Flight Controls — Beyond the Pale Door</h3>
+        <button id="btn-close-modal" class="btn-ghost small">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Click the game canvas</strong> once if keyboard input is unfocused.</p>
+        <ul>
+          <li><strong>Arrows</strong>: Steer flagship, navigate menus, move planet lander</li>
+          <li><strong>Enter / Space</strong>: Fire weapon, confirm selection, advance dialogue</li>
+          <li><strong>Right Shift</strong>: Special ability / return to orbit</li>
+          <li><strong>Escape</strong>: Open StarMap, Devices, Cargo, Manifest, and Save menu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

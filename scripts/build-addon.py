@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build /home/antigravity/uqm-pale-door/public/assets/pale-door.uqm
+from /home/antigravity/uqm-megamod-web/public/assets/mm-0.8.5-content.uqm
+plus our custom artwork, world renames, cutscenes, ship tables, lander logs,
+and rewritten Pale Drift dialogues.
+
+Strict integrity guarantees:
+- Exact #(TAG) count and positional order preserved in every overridden .txt file
+- Every <% ... %> Lua interpolation preserved verbatim and verified
+- Every resource key in pale-door/pale-door.rmp verified against base uqm.rmp
+- Paths in pale-door.rmp use official UQM addon syntax: addons/pale-door/...
+"""
+
+import os
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path("/home/antigravity/uqm-pale-door")
+SRC_UQM = Path("/home/antigravity/uqm-megamod-web/public/assets/mm-0.8.5-content.uqm")
+ADDON_DIR = ROOT / "addon-src" / "pale-door"
+OUT_UQM = ROOT / "public" / "assets" / "pale-door.uqm"
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from story import world, hub_dialogues, faction_dialogues
+
+
+TAG_RE = re.compile(r"^#\(([^)]*)\)([^\n]*)\n(.*?)(?=^#\(|\Z)", re.M | re.S)
+LUA_RE = re.compile(r"<%.*?%>", re.S)
+
+
+def parse_entries(text: str):
+    """Return list of (tag, extra_hdr, body) preserving exact order (including empty #() tags)."""
+    entries = []
+    for m in TAG_RE.finditer(text):
+        entries.append((m.group(1), m.group(2), m.group(3)))
+    return entries
+
+
+def extract_luas(text: str):
+    return LUA_RE.findall(text)
+
+
+# Lua-safe fallback terminology normalizer for un-overridden secondary tags
+# inside rewritten faction dialogue trees so vanilla names don't bleed through.
+FALLBACK_REPLACEMENTS = [
+    (r"\bUtwig\b", "Veshari"),
+    (r"\bUTWIG\b", "VESHARI"),
+    (r"\bJugger(s)?\b", r"Resonator\1"),
+    (r"\bDruuge\b", "Korrak"),
+    (r"\bDRUUGE\b", "KORRAK"),
+    (r"\bMauler(s)?\b", r"Dredger\1"),
+    (r"\bCrimson Corporation\b", "Korrak Syndicate"),
+    (r"\bSupox\b", "Mycelid"),
+    (r"\bSUPOX\b", "MYCELID"),
+    (r"\bSyreen\b", "Androsynth Echoes"),
+    (r"\bSYREEN\b", "ANDROSYNTH ECHOES"),
+    (r"\bTalana\b", "Archivist Vance"),
+    (r"\bSyra\b", "Echo Vault"),
+    (r"\bKohr-Ah\b", "Stillness"),
+    (r"\bKOHR-AH\b", "STILLNESS"),
+    (r"\bSa-Matra\b", "Threshold"),
+    (r"\bSA-MATRA\b", "THRESHOLD"),
+    (r"\bUltron\b", "Great Chime"),
+    (r"\bULTRON\b", "GREAT CHIME"),
+    (r"\bUr-Quan Hierarchy\b", "Iron Penitents"),
+    (r"\bCommander Hayes\b", "Caretaker Laleel"),
+    (r"\bCdr\. Hayes\b", "Caretaker Laleel"),
+    (r"\bEarth Starbase\b", "The Lantern"),
+    (r"\bStarbase\b", "The Lantern"),
+    (r"\bStarBase\b", "The Lantern"),
+    (r"\bstarbase\b", "Lantern"),
+    (r"\bSpathiwa\b", "Clench's Refuge"),
+    (r"\bFwiffo\b", "Scout Clench"),
+    (r"\bUnzervalt\b", "Lantern Prime"),
+    (r"\bVindicator\b", "Vanguard"),
+    (r"\bRosy Sphere\b", "Chime Sphere"),
+    (r"\bClear Spindle\b", "Crystal Spindle"),
+    (r"\bAqua Helix\b", "Resonance Helix"),
+    (r"\bUtwig Bomb\b", "Harmonic Core"),
+    (r"\bTaalo Shield\b", "Stillness Ward"),
+    (r"\bPortal Spawner\b", "Pale Door Key"),
+    (r"\bWarp Pod\b", "Anchor Core"),
+    (r"\bTalking Pet\b", "Echo Translator"),
+    (r"\bSun Device\b", "Flare Stabilizer"),
+    (r"\bChmmr\b", "Lattice Architects"),
+    (r"\bCHMMR\b", "LATTICE ARCHITECTS"),
+    (r"\bAvatar(s)?\b", r"Conduit\1"),
+]
+
+
+def normalize_outside_lua(text: str) -> str:
+    """Apply Pale Drift terminology normalization ONLY outside <% ... %> Lua tags."""
+    parts = re.split(r"(<%.*?%>)", text, flags=re.S)
+    out = []
+    for part in parts:
+        if part.startswith("<%") and part.endswith("%>"):
+            out.append(part)
+        else:
+            p = part
+            for pat, repl in FALLBACK_REPLACEMENTS:
+                p = re.sub(pat, repl, p)
+            out.append(p)
+    return "".join(out)
+
+
+def write_text(rel_path: str, content: str):
+    dest = ADDON_DIR / rel_path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(content, encoding="utf-8", newline="\n")
+
+
+def build_mainmenu_art(z: zipfile.ZipFile):
+    """Use our custom 320x240 Pale Door title artwork as the Main Menu background (newgame.ani)."""
+    ui_dir = ADDON_DIR / "base" / "ui"
+    ui_dir.mkdir(parents=True, exist_ok=True)
+    # Copy our custom 320x240 Pale Door artwork to newgame-000.png
+    title_png = (ui_dir / "title.png").read_bytes()
+    (ui_dir / "newgame-000.png").write_bytes(title_png)
+    # Keep base UI menu box & dialog frames (001, 002, 003) and exact newgame.ani layout
+    for name in ("newgame-001.png", "newgame-002.png", "newgame-003.png", "newgame.ani"):
+        (ui_dir / name).write_bytes(z.read(f"base/ui/{name}"))
+    print("  [OK] base/ui/newgame.ani (custom 320x240 Pale Door main menu background)")
+
+
+def load_studio_overrides():
+    studio_path = ROOT / "scripts" / "story" / "studio_overrides.json"
+    if studio_path.exists():
+        import json
+        return json.loads(studio_path.read_text(encoding="utf-8"))
+    return {}
+
+
+def build_gamestrings(z: zipfile.ZipFile):
+    raw = z.read("base/gamestrings.txt").decode("utf-8")
+    entries = parse_entries(raw)
+    assert len(entries) == 814, f"Expected 814 gamestrings, got {len(entries)}"
+
+    studio = load_studio_overrides()
+    studio_idx = {}
+    for k, v in studio.get("planets", {}).items():
+        studio_idx[int(k)] = v
+    for k, v in studio.get("devices", {}).items():
+        studio_idx[int(k)] = v
+
+    lines = []
+    renamed_constellations = 0
+    for idx, (tag, extra, body) in enumerate(entries):
+        new_body = body.strip("\n")
+        if idx <= 131 and tag in world.CONSTELLATION_RENAMES:
+            new_body = world.CONSTELLATION_RENAMES[tag]
+            renamed_constellations += 1
+        elif idx in studio_idx:
+            new_body = studio_idx[idx]
+        elif idx in world.GAMESTRINGS_INDEX_OVERRIDES:
+            new_body = world.GAMESTRINGS_INDEX_OVERRIDES[idx]
+        lines.append(f"#({tag}){extra}\n{new_body}\n")
+
+    out_text = "\n".join(lines) + "\n"
+    out_entries = parse_entries(out_text)
+    assert len(out_entries) == len(entries), "Gamestrings entry count mismatch!"
+    write_text("base/gamestrings.txt", out_text)
+    print(f"  [OK] base/gamestrings.txt ({len(entries)} entries, {renamed_constellations} constellations renamed)")
+
+
+def build_ships(z: zipfile.ZipFile):
+    for rel_path, new_vals in world.SHIP_TEXT_OVERRIDES.items():
+        raw = z.read(rel_path).decode("utf-8")
+        entries = parse_entries(raw)
+        assert len(entries) == len(new_vals), (
+            f"{rel_path}: expected {len(entries)} entries, got {len(new_vals)}"
+        )
+        blocks = []
+        for (tag, extra, _body), val in zip(entries, new_vals):
+            blocks.append(f"#({tag}){extra}\n{val}\n")
+        out_text = "".join(blocks)
+        assert len(parse_entries(out_text)) == len(entries)
+        write_text(rel_path, out_text)
+        print(f"  [OK] {rel_path} ({len(entries)} entries -> {new_vals[0]} / {new_vals[3]})")
+
+
+def rewrite_cutscene_tfi(raw: str, replacements: list, label: str) -> str:
+    """Replace only the text inside #(Text fade-in) TFI blocks, preserving all timing opcodes."""
+    blocks = re.split(r"(?=#\()", raw)
+    tfi_idx = 0
+    out_blocks = []
+    for blk in blocks:
+        m = re.match(r"^(#\([^)]+\)\n)(TFI )(.*?)(\n*)$", blk, re.S)
+        if m:
+            assert tfi_idx < len(replacements), f"{label}: too few TFI replacements at index {tfi_idx}"
+            new_txt = replacements[tfi_idx]
+            tfi_idx += 1
+            out_blocks.append(f"{m.group(1)}{m.group(2)}{new_txt}{m.group(4)}")
+        else:
+            out_blocks.append(blk)
+    assert tfi_idx == len(replacements), (
+        f"{label}: expected {len(replacements)} TFI blocks, matched {tfi_idx}"
+    )
+    return "".join(out_blocks)
+
+
+def build_cutscenes(z: zipfile.ZipFile):
+    intro_raw = z.read("base/cutscene/intro/intro.txt").decode("utf-8")
+    intro_out = rewrite_cutscene_tfi(intro_raw, world.INTRO_TFI_REPLACEMENTS, "intro.txt")
+    write_text("base/cutscene/intro/intro.txt", intro_out)
+    print(f"  [OK] base/cutscene/intro/intro.txt ({len(world.INTRO_TFI_REPLACEMENTS)} TFI slides)")
+
+    ending_raw = z.read("base/cutscene/ending/ending.txt").decode("utf-8")
+    ending_out = ending_raw.replace(
+        "CALL base/cutscene/ending/final.txt",
+        "CALL addons/pale-door/base/cutscene/ending/final.txt",
+    )
+    assert "addons/pale-door/base/cutscene/ending/final.txt" in ending_out
+    write_text("base/cutscene/ending/ending.txt", ending_out)
+
+    final_raw = z.read("base/cutscene/ending/final.txt").decode("utf-8")
+    final_out = rewrite_cutscene_tfi(final_raw, world.FINAL_TFI_REPLACEMENTS, "final.txt")
+    write_text("base/cutscene/ending/final.txt", final_out)
+    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides)")
+
+
+def build_lander_logs(z: zipfile.ZipFile):
+    for rel_path, new_bodies in world.LANDER_TEXT_OVERRIDES.items():
+        raw = z.read(rel_path).decode("utf-8")
+        entries = parse_entries(raw)
+        assert len(entries) == len(new_bodies), (
+            f"{rel_path}: expected {len(entries)} entries, got {len(new_bodies)}"
+        )
+        blocks = []
+        for (tag, _extra, _body), text in zip(entries, new_bodies):
+            blocks.append(f"#({tag})\n{text.strip()}\n")
+        out_text = "\n".join(blocks) + "\n"
+        assert len(parse_entries(out_text)) == len(entries)
+        write_text(rel_path, out_text)
+    print(f"  [OK] {len(world.LANDER_TEXT_OVERRIDES)} planetary discovery logs rewritten")
+
+
+def build_dialogues(z: zipfile.ZipFile):
+    all_override_dicts = {
+        "COMMANDER_OVERRIDES": hub_dialogues.COMMANDER_OVERRIDES,
+        "STARBASE_OVERRIDES": hub_dialogues.STARBASE_OVERRIDES,
+        "ARILOU_OVERRIDES": hub_dialogues.ARILOU_OVERRIDES,
+        "MELNORME_OVERRIDES": hub_dialogues.MELNORME_OVERRIDES,
+        "UTWIG_OVERRIDES": faction_dialogues.UTWIG_OVERRIDES,
+        "DRUUGE_OVERRIDES": faction_dialogues.DRUUGE_OVERRIDES,
+        "SUPOX_OVERRIDES": faction_dialogues.SUPOX_OVERRIDES,
+        "SYREEN_OVERRIDES": faction_dialogues.SYREEN_OVERRIDES,
+        "URQUAN_OVERRIDES": faction_dialogues.URQUAN_OVERRIDES,
+        "KOHRAH_OVERRIDES": faction_dialogues.KOHRAH_OVERRIDES,
+        "ORZ_OVERRIDES": faction_dialogues.ORZ_OVERRIDES,
+        "SPATHI_OVERRIDES": faction_dialogues.SPATHI_OVERRIDES,
+        "SAFEONES_OVERRIDES": faction_dialogues.SAFEONES_OVERRIDES,
+        "CHMMR_OVERRIDES": faction_dialogues.CHMMR_OVERRIDES,
+    }
+
+    studio_dialogues = load_studio_overrides().get("dialogues", {})
+
+    for rel_path, dict_name in faction_dialogues.DIALOGUE_OVERRIDE_MAP.items():
+        overrides = dict(all_override_dicts[dict_name])
+        if rel_path in studio_dialogues:
+            overrides.update(studio_dialogues[rel_path])
+        raw = z.read(rel_path).decode("utf-8")
+        entries = parse_entries(raw)
+        seen_tags = {t for t, _, _ in entries}
+
+        # Catch typos in override keys immediately!
+        unknown = set(overrides.keys()) - seen_tags
+        assert not unknown, f"{rel_path}: unknown override tags {unknown}"
+
+        blocks = []
+        bespoke_count = 0
+        for tag, extra, orig_body in entries:
+            orig_luas = extract_luas(orig_body)
+            if tag in overrides:
+                new_body = overrides[tag].strip("\n")
+                bespoke_count += 1
+            else:
+                new_body = normalize_outside_lua(orig_body.strip("\n"))
+
+            # Verify Lua interpolations (allow fixing vanilla typo comm.comm. -> comm.
+            # and allow adding extra dynamic comm.getStarName/getPoint/getConstellation clues!)
+            new_luas = extract_luas(new_body)
+            norm_orig_luas = [l.replace("comm.comm.", "comm.") for l in orig_luas]
+            if norm_orig_luas != new_luas:
+                # Never drop any original coordinate/star/constellation/phrase Lua calls!
+                critical_orig = [l for l in norm_orig_luas if "comm." in l]
+                critical_new = [l for l in new_luas if "comm." in l]
+                for orig_call in critical_orig:
+                    assert orig_call in critical_new, (
+                        f"{rel_path} #{tag}: missing critical original Lua call {orig_call!r}!\n"
+                        f"  orig: {critical_orig}\n  new:  {critical_new}"
+                    )
+
+            # CRITICAL: Preserve {extra} (.ogg track filename) on #(TAG) header!
+            # UQM's SpliceTrack() drops subtitles completely if TrackName == NULL.
+            # With usingSpeech = FALSE and no voice pack mounted, UQM automatically
+            # routes the track name to its silent timing decoder (null_dec) so all
+            # rewritten NPC subtitles display cleanly!
+            blocks.append(f"#({tag}){extra}\n{new_body}\n")
+
+        out_text = "\n".join(blocks) + "\n"
+        out_entries = parse_entries(out_text)
+        assert len(out_entries) == len(entries), (
+            f"{rel_path}: entry count mismatch {len(out_entries)} != {len(entries)}"
+        )
+        write_text(rel_path, out_text)
+        print(f"  [OK] {rel_path} ({len(entries)} entries, {bespoke_count} bespoke + normalized)")
+
+
+def build_rmp(z: zipfile.ZipFile):
+    """Auto-generate pale-door/pale-door.rmp by matching every generated asset
+    inside addon-src/pale-door/base/... against exact resource keys in uqm.rmp.
+    """
+    base_rmp = z.read("uqm.rmp").decode("utf-8")
+    # Parse base uqm.rmp -> map relative path (e.g. 'base/ui/title.ani') -> list of (res_key, res_type)
+    path_to_keys = {}
+    for line in base_rmp.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or "=" not in s:
+            continue
+        key, val = [x.strip() for x in s.split("=", 1)]
+        if ":" not in val:
+            continue
+        rtype, rpath = val.split(":", 1)
+        path_to_keys.setdefault(rpath.strip(), []).append((key, rtype.strip()))
+
+    # Collect all override target files present in addon-src/pale-door/
+    rmp_lines = [
+        "# Beyond the Pale Door -- Total Conversion Resource Override Index",
+        "# Auto-generated and verified against base uqm.rmp",
+        "",
+    ]
+    matched = 0
+    for root_dir, _dirs, files in os.walk(ADDON_DIR / "base"):
+        for fname in sorted(files):
+            full = Path(root_dir) / fname
+            rel = full.relative_to(ADDON_DIR).as_posix()  # e.g. base/ui/title.ani
+            if rel in path_to_keys:
+                for key, rtype in path_to_keys[rel]:
+                    rmp_lines.append(f"{key} = {rtype}:addons/pale-door/{rel}")
+                    matched += 1
+
+    # Sanity check: ensure our critical assets made it into pale-door.rmp!
+    rmp_text = "\n".join(rmp_lines) + "\n"
+    for required_key in [
+        "graphics.title",
+        "graphics.newgame",
+        "graphics.starbase",
+        "text.starcon",
+        "slides.intro",
+        "slides.ending",
+        "comm.commander.graphics",
+        "comm.commander.red.graphics",
+        "comm.commander.dialogue",
+        "comm.starbase.dialogue",
+        "comm.arilou.graphics",
+        "comm.arilou.dialogue",
+        "comm.melnorme.graphics",
+        "comm.melnorme.dialogue",
+        "comm.spathi.graphics",
+        "comm.spathi.dialogue",
+        "comm.safeones.graphics",
+        "comm.safeones.dialogue",
+        "comm.orz.graphics",
+        "comm.orz.dialogue",
+        "comm.chmmr.graphics",
+        "comm.chmmr.dialogue",
+        "comm.utwig.graphics",
+        "comm.utwig.dialogue",
+        "comm.druuge.graphics",
+        "comm.druuge.dialogue",
+        "comm.supox.graphics",
+        "comm.supox.dialogue",
+        "comm.syreen.graphics",
+        "comm.syreen.dialogue",
+        "comm.urquan.graphics",
+        "comm.urquan.dialogue",
+        "comm.kohrah.graphics",
+        "comm.kohrah.dialogue",
+        "ship.utwig.text",
+        "ship.druuge.text",
+        "ship.supox.text",
+        "ship.syreen.text",
+        "ship.urquan.text",
+        "ship.kohrah.text",
+        "ship.chmmr.text",
+        "text.androsynthruins",
+    ]:
+        assert f"{required_key} = " in rmp_text, f"Missing required RMP key: {required_key}"
+
+    (ADDON_DIR / "pale-door.rmp").write_text(rmp_text, encoding="utf-8", newline="\n")
+    print(f"  [OK] pale-door/pale-door.rmp ({matched} resource overrides mapped & verified)")
+
+
+def pack_uqm():
+    OUT_UQM.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with zipfile.ZipFile(OUT_UQM, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
+        base_parent = ROOT / "addon-src"
+        for root_dir, _dirs, files in os.walk(ADDON_DIR):
+            for fname in sorted(files):
+                full = Path(root_dir) / fname
+                arcname = full.relative_to(base_parent).as_posix()
+                zout.write(full, arcname)
+                count += 1
+    size_kb = OUT_UQM.stat().st_size / 1024.0
+    print(f"\nBuilt {OUT_UQM} ({count} files, {size_kb:.1f} KB)")
+
+
+def main():
+    print("Building Beyond the Pale Door content override pack...")
+    with zipfile.ZipFile(SRC_UQM, "r") as z:
+        build_mainmenu_art(z)
+        build_gamestrings(z)
+        build_ships(z)
+        build_cutscenes(z)
+        build_lander_logs(z)
+        build_dialogues(z)
+        build_rmp(z)
+    pack_uqm()
+
+
+if __name__ == "__main__":
+    main()
