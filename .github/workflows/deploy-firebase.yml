@@ -1,0 +1,34 @@
+name: Deploy Beyond the Pale Door to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache base UQM 0.8.5 archive
+        id: cache-base
+        uses: actions/cache@v4
+        with:
+          path: public/assets/mm-0.8.5-content.uqm
+          key: uqm-mm-0.8.5-content-v1
+
+      - name: Fetch base UQM 0.8.5 archive (cached after first run)
+        if: steps.cache-base.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p public/assets
+          curl -fSL -o public/assets/mm-0.8.5-content.uqm https://uqm-web.app/assets/mm-0.8.5-content.uqm
+
+      - name: Deploy to Firebase Hosting (uqm-web-new)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UQM_WEB_NEW }}
+          channelId: live
+          projectId: uqm-web-new
