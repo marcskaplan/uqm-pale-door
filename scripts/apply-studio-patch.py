@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Apply a visual Story Patch (.json) exported from the Pale Door Story Studio
-web harness directly to /home/antigravity/uqm-pale-door and rebuild pale-door.uqm!
+web harness directly to this repository and rebuild pale-door.uqm!
 
 Usage:
     python3 scripts/apply-studio-patch.py path/to/pale-door-story-patch.json
@@ -12,7 +12,8 @@ What it applies automatically:
 2. Any edited NPC dialogue lines (merged safely into scripts/story/studio_overrides.json
    which build-addon.py can layer on top, or applied cleanly via build-addon.py).
 3. Any renamed planets, devices, or faction descriptions.
-4. Rebuilds public/assets/pale-door.uqm automatically with full Lua/subtitle validation!
+4. Rebuilds public/assets/pale-door.uqm automatically with full Lua/subtitle validation
+   (auto-downloading public/assets/mm-0.8.5-content.uqm if not cached locally).
 """
 
 import base64
@@ -23,7 +24,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageEnhance
 
-ROOT = Path("/home/antigravity/uqm-pale-door")
+ROOT = Path(__file__).resolve().parent.parent
 ADDON_BASE = ROOT / "addon-src" / "pale-door" / "base"
 PUBLIC_IMG = ROOT / "public" / "img"
 STUDIO_OVERRIDES_PATH = ROOT / "scripts" / "story" / "studio_overrides.json"
@@ -72,6 +73,7 @@ def install_portrait(faction_id: str, data_url: str):
     im = decode_data_url(data_url)
 
     # Save web Codex thumbnail (640x360)
+    PUBLIC_IMG.mkdir(parents=True, exist_ok=True)
     web_thumb = center_crop_resize(im, 640, 360)
     web_thumb.save(PUBLIC_IMG / web_jpg, "JPEG", quality=88)
 
@@ -113,11 +115,12 @@ def main():
         "devices": patch.get("deviceEdits", {}),
         "notes": patch.get("sceneLayout", {}),
     }
+    STUDIO_OVERRIDES_PATH.parent.mkdir(parents=True, exist_ok=True)
     STUDIO_OVERRIDES_PATH.write_text(json.dumps(overrides, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"  [DATA] Saved Studio edits -> {STUDIO_OVERRIDES_PATH}")
 
     # 3) Rebuild pale-door.uqm automatically
-    subprocess.run(["python3", str(ROOT / "scripts" / "build-addon.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build-addon.py")], check=True)
     print("\nDone! Updated public/assets/pale-door.uqm is ready to deploy.")
 
 

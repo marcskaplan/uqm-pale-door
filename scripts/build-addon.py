@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build /home/antigravity/uqm-pale-door/public/assets/pale-door.uqm
-from /home/antigravity/uqm-megamod-web/public/assets/mm-0.8.5-content.uqm
+"""Build public/assets/pale-door.uqm from public/assets/mm-0.8.5-content.uqm
 plus our custom artwork, world renames, cutscenes, ship tables, lander logs,
 and rewritten Pale Drift dialogues.
 
@@ -14,17 +13,51 @@ Strict integrity guarantees:
 
 import os
 import re
+import shutil
 import sys
+import urllib.request
 import zipfile
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/uqm-pale-door")
-SRC_UQM = Path("/home/antigravity/uqm-megamod-web/public/assets/mm-0.8.5-content.uqm")
+ROOT = Path(__file__).resolve().parent.parent
+SRC_UQM = ROOT / "public" / "assets" / "mm-0.8.5-content.uqm"
+BASE_UQM_URL = os.environ.get(
+    "UQM_BASE_ARCHIVE_URL",
+    "https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm",
+)
 ADDON_DIR = ROOT / "addon-src" / "pale-door"
 OUT_UQM = ROOT / "public" / "assets" / "pale-door.uqm"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from story import world, hub_dialogues, faction_dialogues
+
+
+def ensure_base_uqm() -> Path:
+    """Ensure public/assets/mm-0.8.5-content.uqm is cached locally, downloading it if missing."""
+    if SRC_UQM.is_file() and SRC_UQM.stat().st_size > 0 and zipfile.is_zipfile(SRC_UQM):
+        return SRC_UQM
+
+    SRC_UQM.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = SRC_UQM.with_suffix(".uqm.part")
+    print(f"Base UQM archive not cached locally; downloading from {BASE_UQM_URL}...")
+    req = urllib.request.Request(
+        BASE_UQM_URL,
+        headers={"User-Agent": "uqm-pale-door-builder/2.1"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp, tmp_path.open("wb") as out:
+            shutil.copyfileobj(resp, out, length=1024 * 256)
+        if not zipfile.is_zipfile(tmp_path):
+            raise RuntimeError(f"Downloaded file from {BASE_UQM_URL} is not a valid zip/.uqm archive")
+        tmp_path.replace(SRC_UQM)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
+
+    size_mb = SRC_UQM.stat().st_size / (1024.0 * 1024.0)
+    print(f"  [OK] Cached {SRC_UQM.relative_to(ROOT)} ({size_mb:.1f} MB)")
+    return SRC_UQM
 
 
 TAG_RE = re.compile(r"^#\(([^)]*)\)([^\n]*)\n(.*?)(?=^#\(|\Z)", re.M | re.S)
@@ -333,7 +366,8 @@ def build_rmp(z: zipfile.ZipFile):
         "",
     ]
     matched = 0
-    for root_dir, _dirs, files in os.walk(ADDON_DIR / "base"):
+    for root_dir, dirs, files in os.walk(ADDON_DIR / "base"):
+        dirs.sort()
         for fname in sorted(files):
             full = Path(root_dir) / fname
             rel = full.relative_to(ADDON_DIR).as_posix()  # e.g. base/ui/title.ani
@@ -399,7 +433,8 @@ def pack_uqm():
     count = 0
     with zipfile.ZipFile(OUT_UQM, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
         base_parent = ROOT / "addon-src"
-        for root_dir, _dirs, files in os.walk(ADDON_DIR):
+        for root_dir, dirs, files in os.walk(ADDON_DIR):
+            dirs.sort()
             for fname in sorted(files):
                 full = Path(root_dir) / fname
                 arcname = full.relative_to(base_parent).as_posix()
@@ -411,7 +446,8 @@ def pack_uqm():
 
 def main():
     print("Building Beyond the Pale Door content override pack...")
-    with zipfile.ZipFile(SRC_UQM, "r") as z:
+    src_uqm = ensure_base_uqm()
+    with zipfile.ZipFile(src_uqm, "r") as z:
         build_mainmenu_art(z)
         build_gamestrings(z)
         build_ships(z)
