@@ -22,48 +22,57 @@
 
 #include "uqm/globdata.h"
 
-// Core characteristics
-#define MAX_CREW MAX_CREW_SIZE
+// Core characteristics (Stillness Void-Shard: sleeker, faster obsidian predator)
+#define MAX_CREW 36
 #define MAX_ENERGY MAX_ENERGY_SIZE
 #define ENERGY_REGENERATION 1
-#define ENERGY_WAIT 4
-#define MAX_THRUST 30
-#define THRUST_INCREMENT 6
-#define TURN_WAIT 4
-#define THRUST_WAIT 6
-#define SHIP_MASS 10
+#define ENERGY_WAIT 3
+#define MAX_THRUST 34
+#define THRUST_INCREMENT 8
+#define TURN_WAIT 3
+#define THRUST_WAIT 5
+#define SHIP_MASS 8
 
-// Buzzsaw
+// Rift-Saw (spinning void-blade + 6-bolt micro plasma detonation on hit or fuse)
 #define WEAPON_ENERGY_COST 6
 #define WEAPON_WAIT 6
 #define MISSILE_OFFSET RES_SCALE (9)
-#define KOHR_AH_OFFSET RES_SCALE (28)
-#define MISSILE_SPEED RES_SCALE (64)
-#define MISSILE_LIFE 64
-		/* actually, it's as long as you hold the button down.*/
-#define MISSILE_HITS 10
-#define MISSILE_DAMAGE 4
+#define KOHR_AH_OFFSET RES_SCALE (26)
+#define MISSILE_SPEED RES_SCALE (70)
+#define MISSILE_LIFE 56
+#define RIFT_MINE_LIFE 36
+#define MISSILE_HITS 8
+#define MISSILE_DAMAGE 3
 #define SAW_RATE 0
-#define MAX_SAWS 8
-#define ACTIVATE_RANGE RES_SCALE (224)
-		/* Originally SPACE_WIDTH - the distance within which
-		 * stationary sawblades will home */
-#define TRACK_WAIT 4
+#define MAX_SAWS 6
+#define ACTIVATE_RANGE RES_SCALE (240)
+		/* Distance within which braked rift-saws home before detonating */
+#define TRACK_WAIT 3
 #define FRAGMENT_SPEED MISSILE_SPEED
 #define FRAGMENT_LIFE 10
 #define FRAGMENT_RANGE (FRAGMENT_LIFE * FRAGMENT_SPEED)
 
-// F.R.I.E.D.
-#define SPECIAL_ENERGY_COST (MAX_ENERGY_SIZE / 2)
+// Micro Void-Plasma Burst (spawned when a Rift-Saw hits or times out)
+#define MINI_PLASMA_CLOUDS 6
+#define MINI_PLASMA_SPEED RES_SCALE (20)
+#define MINI_PLASMA_DAMAGE 2
+#define MINI_PLASMA_ALT_DAMAGE 14
+#define MINI_PLASMA_HITS 20
+#define MINI_PLASMA_RATE 1
+#define MINI_PLASMA_START_FRAME 2
+
+// Hush-Nova (tactical void-plasma pulse ring)
+#define SPECIAL_ENERGY_COST 16
 #define SPECIAL_WAIT 9
 #define GAS_OFFSET RES_SCALE (2)
-#define GAS_SPEED RES_SCALE (16)
-#define GAS_RATE 2 /* Controls animation of the gas cloud decay - the decay
-                    * animation advances one frame every GAS_RATE frames. */
+#define GAS_SPEED RES_SCALE (22)
+#define GAS_RATE 2 /* Controls animation of the plasma cloud decay */
 #define GAS_HITS 100
 #define GAS_DAMAGE 3
 #define GAS_ALT_DAMAGE 50
-#define NUM_GAS_CLOUDS 16
+#define NUM_GAS_CLOUDS 12
+
+static void spawn_rift_plasma_burst (ELEMENT *ElementPtr);
 
 static RACE_DESC black_urquan_desc =
 {
@@ -139,6 +148,32 @@ static RACE_DESC black_urquan_desc =
 };
 
 static void
+splinter_preprocess (ELEMENT *ElementPtr)
+{
+	ElementPtr->next.image.frame =
+			IncFrameIndex (ElementPtr->current.image.frame);
+	ElementPtr->state_flags |= CHANGING;
+}
+
+static void
+detonate_rift_saw (ELEMENT *ElementPtr)
+{
+	if (ElementPtr->state_flags & NONSOLID)
+		return;
+
+	spawn_rift_plasma_burst (ElementPtr);
+
+	ElementPtr->state_flags &= ~DISAPPEARING;
+	ElementPtr->state_flags |= NONSOLID | CHANGING;
+	ElementPtr->hit_points = 0;
+	ElementPtr->life_span = 5;
+	ElementPtr->next.image.frame =
+			SetAbsFrameIndex (ElementPtr->current.image.frame, 2);
+	ZeroVelocityComponents (&ElementPtr->velocity);
+	ElementPtr->preprocess_func = splinter_preprocess;
+}
+
+static void
 spin_preprocess (ELEMENT *ElementPtr)
 {
 	ELEMENT *ShipPtr;
@@ -146,15 +181,16 @@ spin_preprocess (ELEMENT *ElementPtr)
 
 	GetElementStarShip (ElementPtr, &StarShipPtr);
 	LockElement (StarShipPtr->hShip, &ShipPtr);
-	if (ShipPtr->crew_level
+	if ((ShipPtr->crew_level
 			&& ++StarShipPtr->RaceDescPtr->characteristics.special_wait > MAX_SAWS)
+			|| ElementPtr->life_span <= 1)
 	{
-		ElementPtr->life_span = 1;
-		ElementPtr->state_flags |= DISAPPEARING;
+		UnlockElement (StarShipPtr->hShip);
+		detonate_rift_saw (ElementPtr);
+		return;
 	}
 	else
 	{
-		++ElementPtr->life_span;
 		if (ElementPtr->turn_wait)
 			--ElementPtr->turn_wait;
 		else
@@ -225,7 +261,7 @@ buzztrack_preprocess (ELEMENT *ElementPtr)
 			{
 				ElementPtr->thrust_wait = TRACK_WAIT;
 				SetVelocityVector (&ElementPtr->velocity,
-						DISPLAY_TO_WORLD (RES_SCALE (2)), facing);
+						DISPLAY_TO_WORLD (RES_SCALE (3)), facing);
 			}
 		}
 	}
@@ -251,14 +287,6 @@ decelerate_preprocess (ELEMENT *ElementPtr)
 }
 
 static void
-splinter_preprocess (ELEMENT *ElementPtr)
-{
-	ElementPtr->next.image.frame =
-			IncFrameIndex (ElementPtr->current.image.frame);
-	ElementPtr->state_flags |= CHANGING;
-}
-
-static void
 buzzsaw_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 		ELEMENT *ElementPtr1, POINT *pPt1)
 {
@@ -266,13 +294,7 @@ buzzsaw_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 
 	if (ElementPtr0->state_flags & DISAPPEARING)
 	{
-		ElementPtr0->state_flags &= ~DISAPPEARING;
-		ElementPtr0->state_flags |= NONSOLID | CHANGING;
-		ElementPtr0->life_span = 5;
-		ElementPtr0->next.image.frame =
-				SetAbsFrameIndex (ElementPtr0->current.image.frame, 2);
-
-		ElementPtr0->preprocess_func = splinter_preprocess;
+		detonate_rift_saw (ElementPtr0);
 	}
 }
 
@@ -284,7 +306,8 @@ buzzsaw_preprocess (ELEMENT *ElementPtr)
 	GetElementStarShip (ElementPtr, &StarShipPtr);
 	if (!(StarShipPtr->cur_status_flags & WEAPON))
 	{
-		ElementPtr->life_span >>= 1;
+		if (ElementPtr->life_span > RIFT_MINE_LIFE)
+			ElementPtr->life_span = RIFT_MINE_LIFE;
 		ElementPtr->preprocess_func = decelerate_preprocess;
 	}
 
@@ -409,8 +432,6 @@ black_urquan_intelligence (ELEMENT *ShipPtr, EVALUATE_DESC *ObjectsOfConcern,
 					&& elementsOfSamePlayer (BuzzSawPtr, ShipPtr))
 			{
 				{
-					//COUNT which_turn;
-
 					if (!PlotIntercept (BuzzSawPtr,
 							lpEvalDesc->ObjectPtr, BuzzSawPtr->life_span,
 							FRAGMENT_RANGE / 2))
@@ -461,6 +482,21 @@ gas_cloud_preprocess (ELEMENT *ElementPtr)
 }
 
 static void
+mini_plasma_preprocess (ELEMENT *ElementPtr)
+{
+	if (ElementPtr->turn_wait)
+		--ElementPtr->turn_wait;
+	else
+	{
+		ElementPtr->next.image.frame =
+				IncFrameIndex (ElementPtr->current.image.frame);
+		ElementPtr->state_flags |= CHANGING;
+
+		ElementPtr->turn_wait = MINI_PLASMA_RATE;
+	}
+}
+
+static void
 gas_cloud_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 		ELEMENT *ElementPtr1, POINT *pPt1)
 {
@@ -473,11 +509,74 @@ gas_cloud_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 }
 
 static void
+mini_plasma_collision (ELEMENT *ElementPtr0, POINT *pPt0,
+		ELEMENT *ElementPtr1, POINT *pPt1)
+{
+	if (ElementPtr1->state_flags & PLAYER_SHIP)
+		ElementPtr0->mass_points = MINI_PLASMA_DAMAGE;
+	else
+		ElementPtr0->mass_points = MINI_PLASMA_ALT_DAMAGE;
+
+	weapon_collision (ElementPtr0, pPt0, ElementPtr1, pPt1);
+}
+
+static void
+spawn_rift_plasma_burst (ELEMENT *ElementPtr)
+{
+	STARSHIP *StarShipPtr;
+	MISSILE_BLOCK MissileBlock;
+	COUNT i, frameCount;
+
+	GetElementStarShip (ElementPtr, &StarShipPtr);
+	if (!StarShipPtr || !StarShipPtr->RaceDescPtr)
+		return;
+
+	MissileBlock.cx = ElementPtr->current.location.x;
+	MissileBlock.cy = ElementPtr->current.location.y;
+	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.special;
+	frameCount = GetFrameCount (MissileBlock.farray[0]);
+	MissileBlock.index = (MINI_PLASMA_START_FRAME < frameCount)
+			? MINI_PLASMA_START_FRAME : 0;
+	MissileBlock.sender = ElementPtr->playerNr;
+	MissileBlock.flags = IGNORE_SIMILAR;
+	MissileBlock.pixoffs = RES_SCALE (8);
+	MissileBlock.speed = MINI_PLASMA_SPEED;
+	MissileBlock.hit_points = MINI_PLASMA_HITS;
+	MissileBlock.damage = MINI_PLASMA_DAMAGE;
+	MissileBlock.life =
+			(frameCount - MissileBlock.index) * (MINI_PLASMA_RATE + 1) - 1;
+	MissileBlock.preprocess_func = mini_plasma_preprocess;
+	MissileBlock.blast_offs = GAS_OFFSET;
+
+	for (i = 0; i < MINI_PLASMA_CLOUDS; ++i)
+	{
+		HELEMENT hBolt;
+
+		MissileBlock.face = NORMALIZE_FACING (
+				(i * ANGLE_TO_FACING (FULL_CIRCLE)) / MINI_PLASMA_CLOUDS);
+		hBolt = initialize_missile (&MissileBlock);
+		if (hBolt)
+		{
+			ELEMENT *BoltPtr;
+
+			LockElement (hBolt, &BoltPtr);
+			SetElementStarShip (BoltPtr, StarShipPtr);
+			BoltPtr->hTarget = 0;
+			BoltPtr->turn_wait = MINI_PLASMA_RATE;
+			BoltPtr->collision_func = mini_plasma_collision;
+			UnlockElement (hBolt);
+			PutElement (hBolt);
+		}
+	}
+}
+
+static void
 spawn_gas_cloud (ELEMENT *ElementPtr)
 {
 	SDWORD dx, dy;
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK MissileBlock;
+	COUNT i;
 
 	GetElementStarShip (ElementPtr, &StarShipPtr);
 	MissileBlock.cx = ElementPtr->next.location.x;
@@ -496,13 +595,12 @@ spawn_gas_cloud (ELEMENT *ElementPtr)
 	MissileBlock.blast_offs = GAS_OFFSET;
 
 	GetCurrentVelocityComponentsSdword (&ElementPtr->velocity, &dx, &dy);
-	for (MissileBlock.face = 0;
-			MissileBlock.face < ANGLE_TO_FACING (FULL_CIRCLE);
-			MissileBlock.face +=
-			(ANGLE_TO_FACING (FULL_CIRCLE) / NUM_GAS_CLOUDS))
+	for (i = 0; i < NUM_GAS_CLOUDS; ++i)
 	{
 		HELEMENT hGasCloud;
 
+		MissileBlock.face = NORMALIZE_FACING (
+				(i * ANGLE_TO_FACING (FULL_CIRCLE)) / NUM_GAS_CLOUDS);
 		hGasCloud = initialize_missile (&MissileBlock);
 		if (hGasCloud)
 		{

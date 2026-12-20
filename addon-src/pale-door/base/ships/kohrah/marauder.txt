@@ -45,5 +45,5 @@ STILLNESS
 #(MARAUDER)
 V-SHARD
 #(Desc)
-Herald of Below.
-Spinning rift-blades & hush-nova.
+Obsidian herald of Below.
+Plasma-burst saws & hush-nova.
