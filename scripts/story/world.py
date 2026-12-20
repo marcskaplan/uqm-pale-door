@@ -517,3 +517,8 @@ LANDER_TEXT_OVERRIDES = {
         "no one finished when the Stillness drifted through and took their names.",
     ],
 }
+
+from .wave1_landers import LANDER_WAVE1_OVERRIDES
+
+LANDER_TEXT_OVERRIDES.update(LANDER_WAVE1_OVERRIDES)
+

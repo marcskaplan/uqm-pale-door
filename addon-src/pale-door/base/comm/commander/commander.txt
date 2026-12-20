@@ -1,14 +1,13 @@
 #(GLAD_WHEN_YOU_COME_BACK) commander-000.ogg
-Hurry back, Captain.
+Return quickly, Captain -- the Lantern's beacon will hold steady for you.
 
 #(GIVE_FUEL) commander-001.ogg
-We do have a small amount of Starship fuel which is of no use to our power systems.
-We will now transport 5 units to your vessel.
+Our coronal siphon still has a reserve of refined HyperSpace propellant.
+Transferring 5 emergency fuel units to the Vanguard now.
 
 #(GIVE_FUEL_AGAIN) commander-002.ogg
-We are almost out of fuel now, but we do have a BIT more.
-You will have to be more careful with this supply.
-Transporting fuel now.
+That nearly drains our auxiliary tanks, Captain -- fly carefully until the main siphon stabilizes!
+Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
 Easy, Captain -- hold your thrusters steady! You made it through the fatigue-storm!
@@ -18,45 +17,32 @@ Sensors confirm we are no longer anywhere near the Orion Arm.
 We have been flung forty thousand light-years from Sol into an uncharted star cluster.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
-Did you find any radioactive elements for our power cores?
+Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
 
 #(HERE_IS_ANOTHER_LANDER) commander-005.ogg
-What!!!
-You lost another lander!?
-We'll build another, but DON'T LOSE THIS ONE, OKAY!
+Another lander lost to the Drift?!
+Our fabricators are printing a replacement now -- please bring this one back intact, Captain!
 
 #(THE_WHAT_FROM_WHERE) commander-006.ogg
-The starship what?
-Never mind -- look, we won't last much longer. Here is our situation
-According to our Oath of Fealty to the Ur-Quan, we must maintain this Lantern
-but, we have no space vessels of our own
-and the shield prevents us from contacting Earth
-so we are totally dependent on the Ur-Quan supply vessels for everything we need up here.
-We know there is a Hierarchy base on the surface of the moon, but we can't contact them.
-The Ur-Quan were supposed to resupply the base at regular, five year intervals
-but we haven't received anything in almost eight years!
-What we don't recycle we can usually synthesize
-but to do so, we need replacement radioactives for our generator energy cores.
-If you could bring us some radioactive elements, we can fabricate the cores ourselves.
-Are you willing to help us!?
+Thank the stars -- your Precursor hull survived the QuasiSpace shear intact!
+Listen quickly, Captain: our Waystation -- The Lantern -- took heavy harmonic damage
+during the fatigue-storm. Our primary tether cores are flickering, and without fresh
+radioactive elements from this system we cannot stabilize our QuasiSpace anchor.
+Will you help us get the Lantern's cores back into the green?
 
 #(ABOUT_TIME) commander-007.ogg
-Well, it's about damn time!
-In the Fealty agreement the Ur-Quan promised that this station would be resupplied
-at least every five years, and its been over eight since we saw you!
-If you had arrived a few weeks later, there wouldn't have been anyone alive on this station
-never mind...just begin your transfer of materials immediately, starting with the radioactives.
+By the Watchers, you made it! Our harmonic tether was minutes from slipping into the Bleed!
+Begin transferring any radioactive ore you've salvaged immediately so we can lock Lantern Prime's orbit!
 
 #(MESSAGE_GARBLED_1) commander-008.ogg
-I'm sorry, Captain, your message was garbled. Our receivers have very little power.
+Say again, Captain -- Bleed static clipped your transmission.
 
 #(MESSAGE_GARBLED_2) commander-009.ogg
-I couldn't quite make it out, Captain. Could you please repeat?
+Still breaking up through the mist, Captain. Repeat on tight-beam!
 
 #(HERE_IS_A_NEW_LANDER) commander-010.ogg
-Manufacturing a new lander for you will use most of what little resources we have left
-but I suppose we have no choice.
-We will transport the new lander vehicle immediately.
+Fabricating a fresh planetary lander strains our reserve alloys, yet we cannot survey
+the Pale Drift without one. Deploying replacement lander to your hangar now.
 
 #(THIS_MAY_SEEM_SILLY) commander-011.ogg
 Before you cast off into the Pale Drift, Captain, our beacon needs a banner to broadcast
@@ -76,49 +62,35 @@ The Resonance Fleet. Let the Voice of Below hear us singing all the way to the T
 The Drift of <% state.sis.getCaptainName() %>! Bold, noisy, and impossible to forget. That will certainly rattle the Stillness.
 
 #(FUEL_UP0) commander-016.ogg
-We are initiating transfer of radioactives, Captain.
-Now, as soon as our engineers can refit the energy cores...
+Receiving radioactive isotopes now, Captain. Routing directly into the Lantern's harmonic core...
 
 #(FUEL_UP1) commander-017.ogg
-...there, that's much better. Power ratings are climbing, life support is coming back into the green.
-Deep radar systems and sensors are now online and I can scan your vessel.
-!!!? -- WHAT THE HELL KIND OF SHIP IS THAT!?
-Just who ARE you, Captain?
+...Anchor lock achieved! Power climbing into the green, Mist-screens holding!
+Our long-range array is finally online -- and look at that hull signature!
+That genuine Precursor alloy carried you forty thousand light-years without cracking!
 
 #(WHAT_KIND_OF_IDIOT) commander-018.ogg
-WHAT!
-What kind of idiot sent you out here without replacements for our energy cores!?
-It's amazing that we've kept the generators online for as long as we have!
-Look, you had better get those radioactives right away
-or all the other supplies are pretty damn pointless, since we'll all be too dead to use them!
+Hold on -- your cargo bay is dry of radioactives! Without fuel-grade isotopes to stabilize
+our tether, the Lantern will drift right into a Still Zone! Please mine some from the inner worlds!
 
 #(DONT_KNOW_WHO_YOU_ARE) commander-019.ogg
-Look, I don't know who you are or why you're here
-but right now the only thing I'm worried about
-is saving the lives of the 1900 men and women aboard this Lantern
-and right now you're our only hope.
-I can't keep the transmitter on too much longer -- we need the power for heat and air
-so if you don't have any radioactives on board your vessel
-please get some and bring them back here before it's too late.
+We have hundreds of Arilou technicians and Earth liaison officers counting on this Waystation,
+Captain. Mine radioactive ore from the inner planets of Lantern Prime and hurry back!
 
 #(THATS_IMPOSSIBLE) commander-020.ogg
-Star Control science mission, eh?
-Captain, I served as a Star Control officer during the war, aboard several cruisers in the Coreward Front
-and if there had been any `scientific mission' to <% comm.getStarName("Vela", "start colony") %>...
-...I would have heard about it.
+A routine Star Control patrol near <% comm.getStarName("Vela", "start colony") %>?
+Captain, I know every ship that answered our midnight summons through the Pale Door --
+you are the hero of the Vanguard, and fate flung us here together.
 
 #(ASK_AWAY) commander-021.ogg
-Okay, what do you want to know?
+Our archives are open, Captain. Ask whatever you need to know about the Pale Drift.
 
 #(RADIOS_ON_MERCURY) commander-022.ogg
-The fastest way to get radioactives in this system would be to land on Mercury
-and scour the surface for deposits of radioactive elements.
-But be careful. Mercury is a pretty inhospitable place!
-Watch out for earthquakes and those high-temperature areas!
+Scan the innermost molten world of Lantern Prime -- it is rich in heavy radioactive veins.
+Watch out for thermal hotspots and quakes when you drop your lander!
 
 #(THANKS_FOR_HELPING) commander-023.ogg
-Thanks! I'll make sure to mention this the next time I talk with our masters
-I'm sure they will reward you.
+Every gram counts, Captain -- the Watchers will remember this when the Bleed rises.
 
 #(STARBASE_IS) commander-024.ogg
 This Arilou Waystation -- The Lantern -- orbits the sapphire sanctuary world Lantern Prime.
@@ -143,104 +115,70 @@ To seal the Bleed -- and reopen the Long Door Home to Sol -- follow three clear 
 to begin restoring the Five Harmonic Anchors! Tell me, Captain -- how do we answer this darkness?
 
 #(BASE_ON_MOON) commander-027.ogg
-Ahh...fight the Ur-Quan! Win back our freedom!
-I remember having such thoughts myself...once, a long time ago.
-But that was in the first years after the defeat, when it was still terrifying to look up
-and see the bloody glow of the pulsating slave shield overhead.
-Through day and night we gazed up at the impenetrable wall
-as though the sheer power of our hatred would pull it down.
-But over the years, I spent so much of my time struggling
-down on the surface under the shield and then later up here, trying to keep this station alive
-that I'd forgotten what it means to be free... to hate our Ur-Quan Masters! 
-And now, here you are, in an alien ship of unknown power,
-offering me your assistance to fight against the Hierarchy again, after all these years.
-Captain, your offer is intriguing.
-It's tempting to think that with your advanced Precursor technology
-we can somehow crack Earth's slave shield
-and reassemble the Alliance to attack the Hierarchy, and THIS time win the damn war!
-But... consider the consequences if we should fail.
-The Ur-Quan won't just punish us here on the station.
-They will exact a gruesome retribution on the surface below as well.
-Before I commit this station to helping you attack the Ur-Quan
-and accepting the risk of annihilation if we are defeated
-I have to make sure that you and your ship have what it takes to oppose the Hierarchy.
-I'll make you a deal.
-If you can eliminate the alien base on the moon, and get rid of that threat, at least
-I will seriously consider your offer.
+To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.
+Yet look down at Lantern Tether -- our lunar relay moon. Since the fatigue-storm struck,
+strange static broadcasts have been echoing off the Tether pylon, and our Watchers fear
+a Stillness scout or rogue signal may be homing in on our beacon.
+Check Lantern Tether and confirm our perimeter is clear, and the Lantern's full dockyard
+and Precursor refit cradles are yours!
 
 #(ACKNOWLEDGE_SECRET) commander-028.ogg
-Hmmm... you know, come to think of it
-there were some rumors that Corridor Nine, the special operations division of Star Control
-was directing some hush-hush operation near Androsynth space.
-The <% comm.getStarName("Vela", "start colony") %> star system... yes, that would be the right direction
-So, Captain... if you say it's true
-how do you explain that huge, alien starship you're flying
-and why are you here? What do you want from us?
+Yes -- even before the summons, our Watchers tracked the Vanguard's Precursor core
+all the way from <% comm.getStarName("Vela", "start colony") %> to Sol.
+Now tell me straight, Captain: are you ready to stand with the Lantern against the Stillness?
 
 #(ABOUT_BASE) commander-029.ogg
-After the Ur-Quan erected the slave shield around Earth, and established this space station
-they decided to leave a contingent of combat ships close to the Earth
-to keep watch on our planet and confirm that we were obeying the Ur-Quan slave laws.
-I'm certain they're still out there on the surface of the moon
-because we can pick up a constant stream of alien broadcasts.
+Lantern Tether carries an automated Arilou-Precursor signal relay designed to keep
+our Waystation anchored to QuasiSpace. Ever since the storm threw us into the Pale Drift,
+anomalous transmissions have been bouncing off its surface.
 
 #(GOOD_LUCK_WITH_BASE) commander-030.ogg
-Be careful, Captain.
-There are probably a dozen Spathi Eluders and Ilwrath Avengers down there on the lunar surface.
-I don't know why they haven't come after you yet
-but when they do, you'd better have your weapons armed, and your thrusters burning hot.
+Fly sharp out to Lantern Tether, Captain. Keep your point-defense ready in case
+a Void-Shard patrol or rogue Relay Drone followed our wake through the Door.
 
 #(DEALT_WITH_BASE_YET) commander-031.ogg
-Have you dealt with the base yet?
+Have you checked the signal pylon on Lantern Tether yet, Captain?
 
 #(HERE_COMES_ILWRATH) commander-032.ogg
-Captain, listen closely!
-Long range sensors show a ship closing on this station, fast!
-Our computer identifies it as Ilwrath, Avenger-class.
-I think you've got a fight on your hands, Captain.
-Your best bet is to wait until you have point bl-nk r-nge
-C-pt-in! It's ja-min- ou- s-gn-l!...
+Captain, red alert!! High-speed contact closing fast on the Lantern!
+Harmonic sensors read hostile intrusion -- watch your shields and engage at close r-ng--
+C-pt-in! Bleed st-tic is j-mming our --
 
 #(VERY_IMPRESSIVE) commander-033.ogg
 Magnificent flying, Captain! The Lantern's harmonic array is locked in and ready.
 Now tell me -- how do we take the fight to the Stillness?
 
 #(IT_WAS_ABANDONED) commander-034.ogg
-I'll be darned!
-All these years we've been listening to their incoherent broadcasts, and we never even guessed.
+Only an automated Tether pylon and Scout Clench's panicked chatter?
+Thank goodness -- that means Lantern Prime's orbit is still hidden from the Stillness!
 
 #(YOU_REALLY_FOUGHT_BASE) commander-035.ogg
-You fought them, Captain!?  I hope you didn't suffer serious casualties?
+You engaged hostiles out near the Tether?! Is your crew intact, Captain?
 
 #(IM_GLAD_YOU_WON) commander-036.ogg
-I'm delighted to hear it, Captain.  I wish I could have been there.
+Outstanding flying, Captain! Your human static burns brighter than any Void-Shard!
 
 #(IM_SURE_IT_WAS_DIFFICULT) commander-037.ogg
-I'm sure the experience was disturbing
+I know the Drift takes a heavy toll, Captain -- you held steady.
 
 #(THAT_WAS_PROBE) commander-038.ogg
-That was the Ur-Quan Security Drone. It keeps an eye on us.
-Captain, what happened to the spy drone!?
+That red streak in orbit was an Iron Penitent Cordon Probe scanning for unshielded signals!
+Tell me, Captain -- did you stop it before it jumped back into HyperSpace?
 
 #(DEEP_TROUBLE) commander-039.ogg
-Oh no. Right now it's probably cruising through HyperSpace
-heading right towards the closest Hierarchy outpost.
-When the Ur-Quan find out that you are here, they will send a combat fleet instantly!
+Uh-oh... if that Cordon Probe reached HyperSpace, the Iron Penitents now know an
+unauthorized ship is operating near Lantern Prime! Keep your cannons sharp!
 
 #(GOOD_NEWS) commander-040.ogg
-Whew!  That was a close one.  If that probe had gotten away -- up into HyperSpace
-we'd be up to our ears in Dreadnoughts in no time.
-What a relief!
+Brilliant interception, Captain! With that Cordon Probe silenced, the Lantern stays
+off the Iron Penitents' quarantine charts while we gather the Five Anchors.
 
 #(SURE_HOPE) commander-041.ogg
-If that probe gets back to the Ur-Quan, Captain, we are BOTH in deep trouble!
+Let's pray that Probe didn't broadcast our coordinates before you cleared orbit, Captain!
 
 #(ABOUT_BASE_AGAIN) commander-042.ogg
-As I said before, after the Ur-Quan erected the slave shield around the Earth and assembled this space station
-they decided to leave a contingent of Spathi and Ilwrath ships stationed on the moon.
-We have looked at the moonbase through our telescopes and can confirm that there is still substantial activity down there
-but we have never been able to make contact with the base using either HyperWave 'Caster
-or traditional radio signals.
+Check Lantern Tether, the moon orbiting Lantern Prime, and confirm whether those
+strange broadcasts are just our automated Rift Relay or a hostile scout.
 
 #(COOK_BUTTS) commander-043.ogg
 Ha! That right there -- that reckless human static -- is exactly why the Watchers bet everything on you!
@@ -254,7 +192,7 @@ a careful Captain uses QuasiSpace wisely and keeps both crew and mind intact.
 Spoken like the hero who broke the Sa-Matra. The Lantern's dockyards and refit bays are yours, Captain.
 
 #(GOOD_LUCK_AGAIN) commander-046.ogg
-Hurry back, Captain.
+Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
 The Lantern's shipyard, outfitters, and mineral smelters are open now -- no need to redock!
@@ -271,88 +209,88 @@ We unite the lost races of the Pale Drift, forge a fleet worthy of the Precursor
 Forty thousand light-years from home? Fine -- let's light up the Drift and kick the Stillness back Below!
 
 #(where_get_radios)
-Where can we acquire radioactives?
+Where in the Lantern system can we mine radioactive ore quickly?
 
 #(well_go_get_them_now)
-We will leave now and bring back the elements you require.
+Understood, Laleel -- we're dropping landers for radioactives now.
 
 #(we_will_transfer_now)
-We are ready to transfer radioactives.
+Transferring the radioactive ore to the Lantern's cores now.
 
 #(what_will_you_give_us)
-What will you give us in exchange for radioactives?
+Once we stabilize the Lantern, what support can you offer the Vanguard?
 
 #(before_radios_we_need_info)
-Before we help you, we require certain information.
+Before we start mining, tell me exactly where the storm threw us.
 
 #(no_but_well_help)
-No, this is the starship <% state.sis.getShipName() %>, but we stand ready to assist you.
+This is the Precursor flagship <% state.sis.getShipName() %> -- and we're here to help!
 
 #(yes_this_is_supply_ship)
-Uh.. yes, this IS the resupply vessel. What do you need resupplied?
+Consider us your emergency relief crew, Laleel -- what do you need?
 
 #(what_slave_planet)
-`Slave planet!' `Hierarchy resupply vessel!'  What is going on here?
+Hold on -- forty thousand light-years from Sol?! What happened to the Pale Door?
 
 #(i_lied)
-Actually I lied, this isn't the resupply vessel. Sorry.
+All right, we're not an official Arilou supply ship -- just stranded humans trying to get home.
 
 #(plumb_out)
-Er..., oh dang!  Wouldn't you know it; we're plumb out of those.
+Bad news -- our holds are empty of radioactives right now.
 
 #(we_are_vindicator)
-I am Captain <% state.sis.getCaptainName() %> of the starship <% state.sis.getShipName() %>. We are the survivors of a Star Control science research team to the <% comm.getStarName("Vela", "start colony") %> star system.
+I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %> -- we answered your summons after our voyage from <% comm.getStarName("Vela", "start colony") %>.
 
 #(first_give_info)
-I need you to explain a few things.
+I need a full briefing on the Pale Drift first, Laleel.
 
 #(we_must_go_now)
-We must leave now. I shall tell you more when we return.
+We're undocking now -- we'll check back in shortly.
 
 #(where_can_i_get_radios)
-Where can we find the radioactive elements you need?
+Which world in this system holds radioactive veins?
 
 #(ok_i_will_get_radios)
-We will leave now to find the elements you require.
+Copy that -- heading to the inner planet for radioactives now.
 
 #(whats_this_starbase)
-To begin with, what is the purpose of this Lantern?
+What is this Waystation -- and who else came through the Pale Door with us?
 
 #(what_about_earth)
-What is that strange red glow around Earth?
+Wait -- why did the Arilou really bring humanity through the Pale Door?
 
 #(where_are_urquan)
-Where are the Ur-Quan now?
+Where do we even start looking for a way to seal the Bleed and get home?
 
 #(our_mission_was_secret)
-The mission was highly secret.
+Our link to the Precursor flagship was never ordinary, Laleel.
 
 #(we_are_here_to_help)
-We have returned to Earth to give you the technological secrets of the Precursors, and to help you fight the Hierarchy.
+We brought our Precursor flagship to seal the Bleed and reopen the Long Door Home.
 
 #(tell_me_about_base)
-What details can you give us about the base on the moon?
+What are you picking up from Lantern Tether?
 
 #(we_will_take_care_of_base)
-We shall go now and neutralize the base.
+We'll fly out to Lantern Tether and check the relay now.
 
 #(tell_me_again)
-Could you tell me again about the Hierarchy base on the moon?
+Remind me what we're looking for on Lantern Tether.
 
 #(base_was_abandoned)
-We found the base, but it was abandoned years ago.
+Just our automated Rift Relay humming green -- no hostiles on the Tether.
 
 #(we_fought_them)
-We, uh... attacked the moonbase, and completely destroyed the enemy!
+We swept the Tether perimeter and cleared the threat, Laleel!
 
 #(oh_yes_big_fight)
-Er... oh, yes! It was a very vicious fight.
+Oh, plenty of sparks out there -- nothing the Vanguard couldn't handle.
 
 #(i_lied_it_was_abandoned)
-Actually I lied. We found it abandoned.
+Okay, truth: it was just an automated beacon and a panicked Spathi stowaway.
 
 #(i_cant_talk_about_it)
-It was too horrible for words. I just can't talk about it right now.
+Let's just say the Pale Drift is weirder than we expected and leave it there.
 
 #(name_1)
 The Pale Watch!
@@ -367,34 +305,34 @@ The Resonance Fleet!
 The Drift of <% state.sis.getCaptainName() %>!
 
 #(i_lost_my_lander)
-Due to circumstances beyond our control, our only landing vehicle was destroyed.  Can you replace it?
+We lost our planetary lander out in the Drift -- can the Lantern fabricate another?
 
 #(i_lost_another_lander)
-Um... er... well... We lost another lander.
+Er... we lost another lander, Laleel. Can you spare one more?
 
 #(need_fuel_mercury)
-We are unable to land on Mercury and retrieve radioactives due to an unforeseen fuel shortage.
+We're running too dry on fuel to reach the inner planet -- spare a splash?
 
 #(need_fuel_luna)
-We are unable to land on the moon and neutralize the base due to an unforeseen fuel shortage.
+We need a few units of fuel to swing out to Lantern Tether.
 
 #(need_fuel_again)
-Boy, mileage sure does vary. Could you spare us some more fuel?
+Fuel burns fast in the Pale Drift -- could you top us up once more?
 
 #(what_was_red_thing)
-Commander, what was that red, fast-moving object in orbit around Earth?
+Laleel, what was that fast crimson probe orbiting Lantern Prime?
 
 #(it_went_away)
-When we approached, it transmitted a warning and warped into HyperSpace.
+It broadcast a Third Doctrine quarantine warning and jumped to HyperSpace.
 
 #(we_destroyed_it)
-Er... we destroyed it! Yessiree, blew it to bits.
+Don't worry -- we intercepted and destroyed the probe before it jumped!
 
 #(what_probe)
-Uh, I meant a different red thing. Never mind.
+Never mind -- must have been a QuasiSpace sensor ghost.
 
 #(take_care_of_base_again)
-Now we're ready to take care of the moon base, Commander. Goodbye.
+Heading back out to secure the Tether perimeter now, Laleel.
 
 #(goodbye_commander)
 Farewell, Caretaker Laleel.

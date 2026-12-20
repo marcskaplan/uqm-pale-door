@@ -1,0 +1,8 @@
+#(DRUTRANS 1)
+---- SALVAGE LOG -- KORRAK DECOY BEACON ----
+A jury-rigged HyperWave amplifier bolted directly into this moon's bedrock,
+stamped with Korrak Syndicate smelter serial numbers! Its transmitter has
+been screaming high-band static straight toward the Threshold -- deliberately
+drawing Void-Shard patrols away from Korrak Prime and onto the innocent
+world below. We dismantled the HyperWave Caster and brought it aboard.
+

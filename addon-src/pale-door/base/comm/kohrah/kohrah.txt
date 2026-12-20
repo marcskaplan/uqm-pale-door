@@ -34,162 +34,142 @@ You carry the Five Harmonic Anchors -- crystal song, stubborn memory, human stat
 Come then! Let us see whether your little chorus can drown out the Voice of Below!
 
 #(WE_KILL_ALL_1)	kohrah-010.ogg
-We are the Ur-Quan Stillness.
-We have won the ritual war against our cousins, the Kzer-Za.
-Our Doctrine, the Path of Now and Forever, shall be dominant
-until the Kzer-Za win such a war.
-We now cleanse the Kzer-Za slave-races.
-Then we shall take possession of the Threshold and move on
-to find new intelligence
-new filth to cleanse.
+The Iron Penitent cordon has fallen silent at last.
+Their stubborn Anchorite hulls no longer clamor against the Threshold.
+Now the Still Zones unfold without impediment across every star in the Pale Drift.
+First we smooth the little worlds beneath the mist -- then we pass through your Pale Door
+and bring mirror-flat quiet to the noisy Orion Arm beyond.
 
 #(WE_KILL_ALL_2)	kohrah-011.ogg
-We are the Ur-Quan Stillness.
-Prepare for the cleansing.
+The Threshold is wide open, bright spark. Lay down your memory and be still.
 
 #(WE_KILL_ALL_3)	kohrah-012.ogg
-We are the Ur-Quan Stillness.
-Prepare for the cleansing.
+The Pale Silence has begun. Surrender your clamor to Below.
 
 #(WE_KILL_ALL_4)	kohrah-013.ogg
-We are the Ur-Quan Stillness.
-Prepare for the cleansing.
+Every star in the Drift grows quiet. Only your hull still makes noise.
 
 #(why_kill_all_1)
-What is this madness!? Why are you trying to kill everyone?
+This is monstrous! Why are you erasing whole civilizations across the Pale Drift?!
 
 #(why_kill_all_2)
-You have no right to continue this genocide!
+You have no right to hollow out living worlds and call it peace!
 
 #(why_kill_all_3)
-What has made you this way? It is insane!
+What turned you into this?! Erasing memory isn't mercy -- it's murder!
 
 #(why_kill_all_4)
-I cannot understand why you do this.
+I cannot comprehend how you look at dead silent cities and call them perfection.
 
 #(KILL_BECAUSE_1)	kohrah-014.ogg
-We do not kill. We cleanse.
-Cleansing is necessary to ensure our eternal freedom and security.
-Indeed, you fail to understand: there is no death.
-Only termination and rebirth.
-Each termination brings around the new chance
-the possibility to be born an Ur-Quan.
-We merely present this opportunity, make it available to all.
+We do not murder -- we unburden.
+Every living mind is an open wound screaming across the dark: terror, hunger, grief, ambition.
+Even the proud Ur-Quan who once wore these carapaces carried twenty thousand years of phantom agony.
+We lifted that weight from them. Soon we shall lift it from every star in the Drift.
 
 #(KILL_BECAUSE_2)	kohrah-015.ogg
-Our Path of Now and Forever is self-justifying, it needs no confirmation.
-We cleanse. That is all. There is no more.
+Silence requires no defense, spark. Noise is the anomaly; quiet is what the universe
+returns to when every fever finally breaks.
 
 #(KILL_BECAUSE_3)	kohrah-016.ogg
-You have not asked properly.
-If you do not ask properly, we will not discuss this matter.
-Instead, we cleanse.
+You shout at the tide and expect it to apologize.
+You have not asked the true question. Until you do, there is nothing left to speak -- only hush.
 
 #(KILL_BECAUSE_4)	kohrah-017.ogg
-Your understanding is not necessary.
+You do not need to understand the Stillness to rest inside it.
 
 #(please_dont_kill_1)
-Please, for the love of reason! Stop this madness!
+Please -- listen to reason! People want to live, remember, and choose for themselves!
 
 #(WILL_KILL_1)	kohrah-018.ogg
-We have listened. We are unmoved. The cleansing will proceed.
+We have listened to ten thousand worlds insist upon their own suffering. We are unmoved.
 
 #(please_dont_kill_2)
-Your logic is faulty. How can you have security in the midst of an endless war?
+Your logic is hollow! If you erase every mind in the galaxy, nothing is left to feel peace!
 
 #(WILL_KILL_2)	kohrah-019.ogg
-The cleansing ensures our freedom and security.
-Threats to this freedom and security are confined to non-Ur-Quan intelligent life forms.
-To preserve our freedom and security, we cleanse such threats.
+Peace is not a feeling, noisy human -- feelings are just another kind of static.
+True serenity is a glass sea with no wind to wrinkle its surface.
+Every chaotic mind that remains awake threatens to ripple the whole ocean.
 
 #(please_dont_kill_3)
-Stop killing people! You have to stop!
+Stop the Bleed! Turn back to the Threshold before there's nothing left!
 
 #(WILL_KILL_3)	kohrah-020.ogg
-We do not have to stop. No one can make us stop except the Kzer-Za
-and they have lost the war. Our doctrine is now dominant.
-The cleansing will continue.
+The Iron Penitents could not stop us. The Precursors fled down their Rainbow Trail rather than
+face us. What makes one loud human flagship believe it can shout down the abyss?
 
 #(please_dont_kill_4)
-Is there anything we can do to make you stop the killing?
+Is there ANY bargain that would make the Stillness seal the Threshold?
 
 #(WILL_KILL_4)	kohrah-021.ogg
-If you eliminate all non-Ur-Quan sentient races, including yourselves
-then we will stop.
-We have made this offer before. No one accepts.
-So we cleanse.
+Only one: extinguish every lantern, silence every crystal chime, lay down every name and memory
+across the Drift -- including your own. Then the Bleed will rest.
+No noisy spark ever accepts. So our Void-Shards continue.
 
 #(bye_frenzy_1)
-We leave now. We will stop you, somehow.
+We're breaking contact. Somehow, we will seal the Threshold!
 
 #(bye_frenzy_2)
-We leave now. We will stop you, somehow.
+We won't go quiet, Stillness. Not today!
 
 #(bye_frenzy_3)
-We leave now. We will stop you, somehow.
+Keep talking -- we'll answer you with the Five Harmonic Anchors!
 
 #(bye_frenzy_4)
-We leave now. We will stop you, somehow.
+Signing off. Your Pale Silence ends here!
 
 #(GOODBYE_AND_DIE_FRENZY_1)	kohrah-022.ogg
-You may not leave. You are filth.
-You shall be cleansed.
+There is nowhere left to run, spark. Let the hush-nova embrace your hull.
 
 #(GOODBYE_AND_DIE_FRENZY_2)	kohrah-023.ogg
-You may not leave. You are filth.
-You shall be cleansed.
+Your engines clamor too loudly. Be silent now.
 
 #(GOODBYE_AND_DIE_FRENZY_3)	kohrah-024.ogg
-You may not leave. You are filth.
-You shall be cleansed.
+Every chord you strike will fade into blank white glass.
 
 #(GOODBYE_AND_DIE_FRENZY_4)	kohrah-025.ogg
-You may not leave. You are filth.
-You shall be cleansed.
+Rest, noisy traveler. Forget your way back to Sol.
 
 #(threat_1)
-If you attack us, we will destroy you. Don't even try it.
+Come near the Vanguard and we'll shatter your Void-Shard to dust!
 
 #(RESISTANCE_IS_USELESS_1)	kohrah-026.ogg
-Over five thousand races have made such a claim.
-We survived. They did not.
-Nor shall you.
+A hundred Precursor fleets and a thousand Drift civilizations made that exact boast.
+Their glass cities sit untouched below us, spotless and nameless.
+Yours will join them.
 
 #(threat_2)
-Resistance is useless. Our victory is inevitable!
+You're already losing -- our human static is louder than your hush!
 
 #(RESISTANCE_IS_USELESS_2)	kohrah-027.ogg
-It is not.
+Noise burns bright right before the wick runs out.
 
 #(threat_3)
-You have attacked us before, and we survived! You cannot defeat us. Submit!
+We've beaten Void-Shards before and we'll beat you again! Back off!
 
 #(RESISTANCE_IS_USELESS_3)	kohrah-028.ogg
-We did. You did. Yes we can. No.
+You broke a shell. The Stillness behind it did not even blink.
 
 #(threat_4)
-Surrender or die.
+Surrender the Threshold or be blown out of the Drift!
 
 #(RESISTANCE_IS_USELESS_4)	kohrah-029.ogg
-Our counter to your statement is simpler
-just `die'.
+A simpler answer for a simple spark: be quiet.
 
 #(key_phrase)
-Hold! What you are doing to us is wrong! Why do you do this thing?
+Wait -- what you are doing to the Drift is wrong! Why do you do this thing?
 
 #(RESPONSE_TO_KEY_PHRASE)	kohrah-030.ogg
-THE WORDS!... the Words... the words
-Alien, you have spoken the Words. You have spoken them rightly.
-We will explain to you about the Dnyarri, our slavemasters
-the Taalo, our only friends... whom we exterminated
-and our reasons why we cleanse the galaxy of all other sentient life.
-We have explained this before, over twenty thousand years ago.
-Your words, `Why do you do this thing?' echo that ancient plea.
-You see, alien, we were a proud and mighty race, who were cruelly enslaved.
-For thousands of years, we had no free will.
-We were nothing more than tools.
-Never again will anyone enslave our people.
-We cleanse the galaxy of such threats.
+THE QUESTION... the ancient chord... spoken in the old cadence.
+Human, two hundred thousand years ago the Precursors stood at the rim of the Threshold
+and asked that exact question before they fled down their Rainbow Trail.
+Listen once, spark, and hear the truth Caretaker Laleel never dared tell you.
+Below is not hatred. Below is the oldest silence in creation -- the deep floor beneath
+QuasiSpace where nothing aches, nothing remembers betrayal, and nothing ever burns.
+When the Precursors tore open QuasiSpace highways overhead, their bright, restless thoughts
+rained down upon us like scalding sparks. We did not climb upward out of malice.
+We reached upward to close the noisy ceiling.
 
 #(why_do_you_destroy)
 Why are you turning entire civilizations Numb across the Pale Drift?
@@ -213,114 +193,86 @@ Cities of unbroken glass, libraries with blank white pages, crews smiling in mot
 No sorrow. No curiosity. No noise. Perfection.
 
 #(how_leave_me_alone)
-How did you defeat the Dnyarri?
+Then how did you turn proud Ur-Quan dreadnoughts into your Void-Shards?
 
 #(YOU_DIE)	kohrah-034.ogg
-For thousands of years, we were unthinking slaves to the Dnyarri.
-Like the five other surviving races of the old Milieu, we had no choice.
-The Dnyarri's compulsion was too strong to resist.
-But the Dnyarri were not satisfied with their slave races.
-The Yuli and the Drall were inferior, they decided
-and so they instructed us to incinerate their worlds, and we did.
-The Dnyarri had a special liking for us Ur-Quan
-so they began to tinker with our genes... to improve us, their favored slaves.
-Their efforts split the Ur-Quan into two sub-races
-The Green Ur-Quan, effete scientists and bureaucrats
-and the Black Ur-Quan, their Effectuators, the builders, the fighters, the doers.
-The Stillness are the Black Ur-Quan. The Kzer-Za are the Green.
-I grow tired of talking, alien, and your time grows short.
-I will continue for but a moment longer.
-When we discovered that intense pain could block the Dnyarri's mental powers
-we were able to destroy them, but it took years.
-Can you imagine, alien, what it must have been like to wear an Excruciator?
-To live in endless screaming pain for months on end? No you cannot.
+Because no species in the galaxy ever screamed louder than the Ur-Quan.
+Centuries ago, their expeditionary vanguard followed a Precursor distress beacon into the Pale Drift.
+Even free of their ancient slave-masters, every Ur-Quan carried scars of the Excruciator --
+twenty millennia of phantom agony coiled inside their minds, driving them mad with terror.
+When their forward scouts approached the Threshold rift, the Voice of Below whispered one promise:
+'Lay down the memory of pain. Lay down your name. Never hurt again.'
+Half of them wept and opened their airlocks to the quiet. They became our Void-Shards --
+serene, weightless, cured of rage forever.
+The other half chained themselves in bronze and iron, calling themselves the Iron Penitents,
+choosing eternal suffering over peace. Tell me, noisy human -- which half was truly mad?
 
 #(guess_thats_all)
-I guess that's it. Thanks for the info. We'll just leave now.
+I understand now... and it's still a lie. We're leaving.
 
 #(THEN_DIE)	kohrah-035.ogg
-No, it is not. There is more you must hear.
-When the war was over, the great Stillness rose from our ranks
-and declared the Path of Now and Forever. We would cleanse the galaxy.
-No one would ever threaten the Ur-Quan this way again.
-We had cleansed one of the three remaining Milieu races and were in orbit around a second's homeworld.
-From the surface came a plea... identical to the words you spoke a few moments ago.
-The one-eyed creatures, the Mael-Num, asked so simply, so clearly
-that we felt compelled to explain. While we did so, the Kzer-Za appeared.
-They would not permit us to destroy, they said. Enslave, yes. Imprison, yes. But never destroy.
-The moment was tense. Someone opened fire. The first Doctrinal War had begun.
-While we fought, the Mael-Num escaped. We never found them again. 
-When our battle was done, we, the Stillness, were defeated
-however, the Kzer-Za let us go. We were exiled.
-We travelled through space, rebuilt the strength of our battle fleets
-and continued our plan, to cleanse threats from the galaxy, for all Ur-Quan.
-You have heard our words, and perhaps you understand us a bit better.
-But now, it is time for us to cleanse you.
+No -- hear the final chord before your hull falls silent.
+The Arilou Watchers dragged humanity forty thousand light-years across the Pale Door
+because your minds are raw, stubborn, and messy -- full of grief you refuse to drop,
+loves you refuse to forget, and music that scrapes against Below like jagged glass.
+They called you a weapon. We see you as a creature thrashing in a fever, terrified of sleep.
+You have heard the truth of the Threshold, Captain.
+Now let our Void-Shards cool your fever forever.
 
 #(what_are_you_hovering_over)
-What are you hanging over?
+What are those floating shards of white glass orbiting behind you?
 
 #(BONE_PILE)	kohrah-036.ogg
-My trophy bone-pit.
-In here is one skeleton from each of the races which I personally exterminated.
-I fondle these bones and recall the fine cleansing.
-Perhaps your bones will grace this pit momentarily
-unless they are accidentally vaporized.
+The Mirror Archive.
+Each shard of pale glass holds the erased name of a civilization we soothed across the Drift --
+their wars, their epics, their anxious star-charts, smoothed into spotless white quiet.
+See that blank facet turning near my left ring? I have reserved it for Earth.
 
 #(you_sure_are_creepy)
-You sure are creepy.
+You're the most chilling thing I've ever seen in either arm of the galaxy.
 
 #(YES_CREEPY)	kohrah-037.ogg
-Seeing that I represent your imminent death
-as well as the termination of your entire species
-I think your fear is well justified.
-Nonetheless, you require cleansing.
+Fear is merely static clinging to its own heartbeat.
+In a few moments, you will not even remember what it felt like to be afraid.
 
 #(stop_that_gross_blinking)
-Stop that gross blinking!
+Stop staring with that blank obsidian mask -- it's making my bridge crew's skin crawl!
 
 #(DIE_HUMAN)	kohrah-038.ogg
-The time has come. You require cleansing.
+Close your eyes then, spark. The Stillness is here.
 
 #(plead_1)
-Please don't destroy this ship. We mean you no harm!
+Hold fire! We're just explorers stranded far from home -- we mean you no harm!
 
 #(PLEADING_IS_USELESS_1)	kohrah-039.ogg
-In the twenty thousand years of our Mission
-we have heard more pleas for mercy than you can possibly imagine.
-Civilizations which saw their doom before them called upon their geniuses to calm us
-to no avail.
+Your very thoughts are harm, traveler. Every heartbeat broadcasts chaotic static
+straight down through QuasiSpace into Below. You cannot help being loud.
 
 #(plead_2)
-If you let us go, we'll tell you a big secret!
+Let us pass and we'll trade you Precursor secrets from the Orion Arm!
 
 #(PLEADING_IS_USELESS_2)	kohrah-040.ogg
-We are self-sufficient. We need nothing. We want nothing
-beyond the total destruction of all non-Ur-Quan sentience.
+Secrets? Memories? We do not collect noise, human -- we erase it.
+Nothing you carry has value except the silence you will leave behind.
 
 #(plead_3)
-What if we promise to be your slaves? Will you let us live then?
+What if we swear to leave the Pale Drift and never return?
 
 #(PLEADING_IS_USELESS_3)	kohrah-041.ogg
-The ignominy of slaving we leave to our Kzer-Za cousins.
-We have no need for inferiors as servants.
+To fly back through the Pale Door and carry your noisy clamor across forty thousand light-years?
+Never. The Threshold will not rest until the doorway itself goes quiet.
 
 #(plead_4)
-Don't attack us! We are not your enemies!
+We're not your enemies! The Iron Penitents are the ones fighting you!
 
 #(PLEADING_IS_USELESS_4)	kohrah-042.ogg
-You are right.
-You are not our enemy.
-We have NO enemy
-beyond the Kzer-Za, our partners in the eternal conflict.
-You are simply... a spore, a seed.
-Today you are nothing... insignificant.
-But if allowed to bloom and grow someday...
-someday, you might represent a threat to our freedom and security.
-So we cleanse.
+You are right -- you are not an enemy. You are a spark drifting over dry grass.
+Small today, almost harmless... yet if a single human static-seed takes root in the Drift,
+the Five Anchors could sing again and wake every sleeping world.
+So we snuff the spark now.
 
 #(bye)
-I've heard enough of your madness for now. Goodbye.
+We've heard enough of your lullaby. Prepare for combat!
 
 #(GOODBYE_AND_DIE)	kohrah-043.ogg
 Be still now, noisy spark.
@@ -330,12 +282,8 @@ The Lantern has gone dark. The Pale Drift is quiet at last -- and through the op
 a gentle hush begins to drift toward Sol...
 
 #(OUT_TAKES) kohrah-045.ogg
-We are the Ur-Quan Stillness
-The followers of the Path of Now and Forever!
-You are filth. We shall cleanse.
-You WILL be annigilated... I mean annihigated.. damn!
-CUT! CUT! Let's start over!
-Hey, mister director... can you PLEASE think of SOME other word besides
-agnigilate... I mean, oh what's the use. I give up.
-  
+Hush, noisy spark. Lay down your memory and rest in mirror-flat quiet...
+Wait -- who left a coffee mug inside my obsidian geometric halo?!
+CUT! CUT! Do you have any idea how hard it is to sound like an eldritch void
+when Scout Clench keeps sneezing on the soundstage?!
 
