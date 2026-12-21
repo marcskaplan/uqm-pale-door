@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v12';
+const CACHE_VERSION = 'uqm-pale-door-v13';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -8,6 +8,7 @@ const SHELL_ASSETS = [
   '/style.css',
   '/app.js',
   '/addons.json',
+  '/story-reader-data.json',
   '/manifest.webmanifest',
   '/img/hero-pale-door.jpg',
   '/img/lantern-station.jpg',

@@ -35,6 +35,22 @@ const state = {
   syncInFlight: false,
   persistRequested: false,
   swReady: false,
+  storyData: null,
+  storyLoadPromise: null,
+  reader: {
+    view: 'factions',
+    factionId: 'commander',
+    search: '',
+    bespokeOnly: true,
+    speaker: 'all',
+    stepMode: false,
+    stepIndex: 0,
+    landerSearch: '',
+    landerCat: 'all',
+    cutsceneId: 'intro',
+    cutsceneSlide: 0,
+    cutsceneShowAll: false,
+  },
 };
 
 const els = {
@@ -67,6 +83,10 @@ const els = {
   btnLaunchMain: document.getElementById('btn-launch-main'),
   btnLaunchMelee: document.getElementById('btn-launch-melee'),
   btnLaunchLoad: document.getElementById('btn-launch-load'),
+  btnHeroReader: document.getElementById('btn-hero-reader'),
+  btnHeroWarpGuide: document.getElementById('btn-hero-warp-guide'),
+  btnWarpGuide: document.getElementById('btn-warp-guide'),
+  btnOpenReader: document.getElementById('btn-open-reader'),
   btnAudio: document.getElementById('btn-audio'),
   btnTouch: document.getElementById('btn-touch'),
   btnRenderMode: document.getElementById('btn-render-mode'),
@@ -81,6 +101,48 @@ const els = {
   btnImportSaves: document.getElementById('btn-import-saves'),
   importSavesInput: document.getElementById('import-saves-input'),
   btnResetConfig: document.getElementById('btn-reset-config'),
+
+  explorerStrip: document.getElementById('explorer-strip'),
+  explorerPill: document.getElementById('explorer-pill'),
+  optStoryExplorerHero: document.getElementById('opt-story-explorer-hero'),
+  optStoryExplorer: document.getElementById('opt-story-explorer'),
+
+  warpDrawer: document.getElementById('warp-drawer'),
+  btnCloseWarp: document.getElementById('btn-close-warp'),
+  warpDrawerStatus: document.getElementById('warp-drawer-status'),
+  warpGuideList: document.getElementById('warp-guide-list'),
+
+  readerLoading: document.getElementById('reader-loading'),
+  readerSubtitle: document.getElementById('reader-subtitle'),
+  countFactions: document.getElementById('count-factions'),
+  countLanders: document.getElementById('count-landers'),
+  countCutscenes: document.getElementById('count-cutscenes'),
+  readerViewFactions: document.getElementById('reader-view-factions'),
+  readerViewLanders: document.getElementById('reader-view-landers'),
+  readerViewCutscenes: document.getElementById('reader-view-cutscenes'),
+  readerFactionList: document.getElementById('reader-faction-list'),
+  commBridgeHeader: document.getElementById('comm-bridge-header'),
+  readerSearch: document.getElementById('reader-search'),
+  readerBespokeOnly: document.getElementById('reader-bespoke-only'),
+  readerSpeakerFilter: document.getElementById('reader-speaker-filter'),
+  btnReaderStepMode: document.getElementById('btn-reader-step-mode'),
+  readerHighlights: document.getElementById('reader-highlights'),
+  readerStepBar: document.getElementById('reader-step-bar'),
+  btnStepPrev: document.getElementById('btn-step-prev'),
+  btnStepNext: document.getElementById('btn-step-next'),
+  readerStepCounter: document.getElementById('reader-step-counter'),
+  readerDialogueList: document.getElementById('reader-dialogue-list'),
+  readerLanderSearch: document.getElementById('reader-lander-search'),
+  readerLanderCat: document.getElementById('reader-lander-cat'),
+  readerLanderCount: document.getElementById('reader-lander-count'),
+  readerLanderGrid: document.getElementById('reader-lander-grid'),
+  readerCutsceneTabs: document.getElementById('reader-cutscene-tabs'),
+  cutsceneTitle: document.getElementById('cutscene-title'),
+  cutsceneMeta: document.getElementById('cutscene-meta'),
+  btnCutsceneAll: document.getElementById('btn-cutscene-all'),
+  btnCutscenePrev: document.getElementById('btn-cutscene-prev'),
+  btnCutsceneNext: document.getElementById('btn-cutscene-next'),
+  cutsceneSlidesBody: document.getElementById('cutscene-slides-body'),
 
   optResolution: document.getElementById('opt-resolution'),
   optScaler: document.getElementById('opt-scaler'),
@@ -345,7 +407,22 @@ function getSettingsFromUI() {
     orbits: els.optOrbits.checked,
     smartap: els.optSmartAp.checked,
     stereosfx: els.optStereoSfx.checked,
+    storyExplorer: els.optStoryExplorer.checked,
   };
+}
+
+function syncExplorerUI(enabled) {
+  const on = Boolean(enabled);
+  if (els.optStoryExplorerHero) els.optStoryExplorerHero.checked = on;
+  if (els.optStoryExplorer) els.optStoryExplorer.checked = on;
+  if (els.explorerStrip) els.explorerStrip.classList.toggle('active', on);
+  if (els.explorerPill) els.explorerPill.textContent = on ? 'ON' : 'OFF';
+  if (els.warpDrawerStatus) {
+    els.warpDrawerStatus.className = `warp-drawer-status ${on ? 'on' : 'off'}`;
+    els.warpDrawerStatus.textContent = on
+      ? 'Story Explorer Mode: ON — Bubble Warp, God Mode, Infinite Fuel/RU/Credits & Stillness Paused will activate on launch.'
+      : 'Story Explorer Mode: OFF — toggle it ON in the launcher before launching to activate instant Bubble Warp.';
+  }
 }
 
 function saveSettings() {
@@ -359,7 +436,10 @@ function saveSettings() {
 function loadSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return;
+    if (!raw) {
+      syncExplorerUI(false);
+      return;
+    }
     const s = JSON.parse(raw);
     if (s.resolution) els.optResolution.value = s.resolution;
     if (s.scaler) els.optScaler.value = s.scaler;
@@ -372,8 +452,9 @@ function loadSettings() {
     if (typeof s.orbits === 'boolean') els.optOrbits.checked = s.orbits;
     if (typeof s.smartap === 'boolean') els.optSmartAp.checked = s.smartap;
     if (typeof s.stereosfx === 'boolean') els.optStereoSfx.checked = s.stereosfx;
+    syncExplorerUI(Boolean(s.storyExplorer));
   } catch {
-    // Ignore
+    syncExplorerUI(false);
   }
 }
 
@@ -630,6 +711,48 @@ function patchUqmConfig(FS, settings) {
   FS.writeFile(cfgPath, updated.join('\n') + '\n');
 }
 
+function patchCheatsConfig(FS, settings) {
+  const cfgPath = `${CONFIG_DIR}/cheats.cfg`;
+  let lines = [];
+  try {
+    if (FS.analyzePath(cfgPath).exists) {
+      const existing = FS.readFile(cfgPath, { encoding: 'utf8' });
+      lines = existing.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    }
+  } catch {
+    lines = [];
+  }
+
+  // Note: UQM MegaMod loads cheats.cfg with LoadResourceIndex(configDir, "cheats.cfg", "cheat."),
+  // so keys inside cheats.cfg MUST be unprefixed (e.g. bubbleWarp, godModes).
+  const on = Boolean(settings.storyExplorer);
+  const overrides = new Map([
+    ['bubbleWarp', `BOOLEAN:${on ? 'true' : 'false'}`],
+    ['godModes', `INT32:${on ? 3 : 0}`],
+    ['infiniteFuel', `BOOLEAN:${on ? 'true' : 'false'}`],
+    ['infiniteRU', `BOOLEAN:${on ? 'true' : 'false'}`],
+    ['infiniteCredits', `BOOLEAN:${on ? 'true' : 'false'}`],
+    ['kohrStahp', `BOOLEAN:${on ? 'true' : 'false'}`],
+    ['unlockShips', `BOOLEAN:${on ? 'true' : 'false'}`],
+  ]);
+
+  const seen = new Set();
+  const updated = lines.map((line) => {
+    const eq = line.indexOf('=');
+    if (eq === -1) return line;
+    const key = line.slice(0, eq).trim();
+    if (overrides.has(key)) {
+      seen.add(key);
+      return `${key} = ${overrides.get(key)}`;
+    }
+    return line;
+  });
+  for (const [k, v] of overrides.entries()) {
+    if (!seen.has(k)) updated.push(`${k} = ${v}`);
+  }
+  FS.writeFile(cfgPath, updated.join('\n') + '\n');
+}
+
 /* ==================== WASM Engine Boot Sequence ==================== */
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -669,7 +792,9 @@ function setupIdbfsSyncHook(FS) {
         setStatus('running', 'Saved to Browser');
         refreshSavesUI();
         setTimeout(() => {
-          if (state.running) setStatus('running', 'Pale Door Active');
+          if (state.running) {
+            setStatus('running', els.optStoryExplorer.checked ? 'Story Explorer Active' : 'Pale Door Active');
+          }
         }, 2000);
       }
       if (state.syncPending) runSync();
@@ -775,6 +900,10 @@ async function launchGame(mode = 'main') {
 
     const settings = getSettingsFromUI();
     patchUqmConfig(FS, settings);
+    patchCheatsConfig(FS, settings);
+    if (settings.storyExplorer) {
+      appendLog('Story Explorer Mode ENABLED: Bubble Warp, Full God Mode, Infinite Fuel/RU/Credits, Stillness Paused, All Ships Unlocked.');
+    }
 
     showLoading('Crossing the Pale Door', 'Entering Lantern Point (Year 2159)...', 98);
 
@@ -785,9 +914,10 @@ async function launchGame(mode = 'main') {
     els.btnRenderMode.classList.remove('hidden');
     els.btnFullscreen.classList.remove('hidden');
     els.btnReboot.classList.remove('hidden');
+    els.btnOpenReader?.classList.add('hidden');
     els.commandDeck.classList.add('hidden');
     hideLoading();
-    setStatus('running', 'Pale Door Active');
+    setStatus('running', settings.storyExplorer ? 'Story Explorer Active' : 'Pale Door Active');
 
     const args = buildLaunchArgs(mode);
     appendLog(`Launching Beyond the Pale Door: ${args.join(' ')}`);
@@ -872,7 +1002,42 @@ function setupTouchControls() {
 window.addEventListener(
   'keydown',
   (e) => {
-    if (!state.running) return;
+    const warpOpen = els.warpDrawer && !els.warpDrawer.classList.contains('hidden');
+    if (warpOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeWarpDrawer();
+      }
+      return;
+    }
+
+    if (!state.running) {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const readerActive = document.getElementById('tab-reader')?.classList.contains('active');
+      if (readerActive && state.storyData) {
+        if (state.reader.view === 'factions' && state.reader.stepMode) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepDialogue(1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepDialogue(-1);
+          }
+        } else if (state.reader.view === 'cutscenes' && !state.reader.cutsceneShowAll) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepCutscene(1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepCutscene(-1);
+          }
+        }
+      }
+      return;
+    }
+
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
       e.preventDefault();
     }
@@ -991,20 +1156,413 @@ async function importSavesBackup(file) {
   await refreshSavesUI();
 }
 
+/* ==================== Warp Guide & Interactive Story Reader ==================== */
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function waveClass(wave) {
+  const w = String(wave || '').toLowerCase();
+  if (w.includes('wave 2')) return 'wave2';
+  if (w.includes('wave 1')) return 'wave1';
+  return '';
+}
+
+function formatTagLabel(tag) {
+  return String(tag || '')
+    .replace(/_/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+async function loadStoryData() {
+  if (state.storyData) return state.storyData;
+  if (!state.storyLoadPromise) {
+    state.storyLoadPromise = fetch('/story-reader-data.json')
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.json();
+      })
+      .then((data) => {
+        state.storyData = data;
+        return data;
+      })
+      .catch((err) => {
+        state.storyLoadPromise = null;
+        throw err;
+      });
+  }
+  return state.storyLoadPromise;
+}
+
+function renderWarpGuide(stops) {
+  if (!els.warpGuideList) return;
+  els.warpGuideList.innerHTML = stops
+    .map(
+      (s) => `
+      <article class="warp-card">
+        <div class="warp-card-top">
+          <span class="warp-step-badge">${escapeHtml(s.step)}</span>
+          <span class="wave-badge ${waveClass(s.wave)}">${escapeHtml(s.wave)}</span>
+        </div>
+        <h4>${escapeHtml(s.name)}</h4>
+        <div class="warp-coords-row">
+          <span class="coord-chip">★ ${escapeHtml(s.star)} (${escapeHtml(s.coords)})</span>
+          <span class="coord-chip qs">QS: ${escapeHtml(s.qs)}</span>
+        </div>
+        <p>${escapeHtml(s.note)}</p>
+      </article>`
+    )
+    .join('');
+}
+
+async function openWarpDrawer() {
+  syncExplorerUI(els.optStoryExplorer.checked);
+  els.warpDrawer.classList.remove('hidden');
+  try {
+    const data = await loadStoryData();
+    renderWarpGuide(data.warpGuide || []);
+  } catch (err) {
+    els.warpGuideList.innerHTML = `<p class="muted">Failed to load warp atlas: ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function closeWarpDrawer() {
+  els.warpDrawer.classList.add('hidden');
+  if (state.running) {
+    els.gameCanvas.focus();
+  }
+}
+
+function getActiveFaction() {
+  if (!state.storyData?.factions?.length) return null;
+  return (
+    state.storyData.factions.find((f) => f.id === state.reader.factionId) ||
+    state.storyData.factions[0]
+  );
+}
+
+function getFilteredDialogueEntries(faction) {
+  if (!faction) return [];
+  const q = state.reader.search.trim().toLowerCase();
+  return faction.entries.filter((e) => {
+    if (state.reader.bespokeOnly && !e.bespoke) return false;
+    if (state.reader.speaker !== 'all' && e.kind !== state.reader.speaker) return false;
+    if (q) {
+      const hay = `${e.tag} ${e.text}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderDialogueCardHtml(entry, factionName, idx) {
+  const speakerLabel = entry.kind === 'player' ? '> CAPTAIN PROMPT' : factionName;
+  const bespokeTag = entry.bespoke ? '<span class="bespoke-dot">Bespoke</span>' : '';
+  return `
+    <article class="dialogue-card ${entry.kind}" data-tag="${escapeHtml(entry.tag)}" data-idx="${idx}">
+      <div class="dialogue-card-meta">
+        <span class="speaker-pill">${escapeHtml(speakerLabel)}</span>
+        <span>${bespokeTag} <code class="tag-code">#(${escapeHtml(entry.tag)})</code></span>
+      </div>
+      <p class="dialogue-text">${escapeHtml(entry.text)}</p>
+    </article>
+  `;
+}
+
+function renderFactionList() {
+  if (!state.storyData) return;
+  els.readerFactionList.innerHTML = state.storyData.factions
+    .map((f) => {
+      const active = f.id === state.reader.factionId ? 'active' : '';
+      return `
+        <button type="button" class="reader-faction-item ${active}" data-faction-id="${escapeHtml(f.id)}">
+          <img class="reader-faction-thumb" src="${escapeHtml(f.portrait)}" alt="${escapeHtml(f.name)}" loading="lazy" />
+          <div class="reader-faction-meta">
+            <span class="reader-faction-name">${escapeHtml(f.name)}</span>
+            <span class="reader-faction-sub">
+              <span class="wave-badge ${waveClass(f.wave)}">${escapeHtml(f.wave)}</span>
+              <span>${f.bespokeCount}/${f.totalCount}</span>
+            </span>
+          </div>
+        </button>`;
+    })
+    .join('');
+
+  els.readerFactionList.querySelectorAll('.reader-faction-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.reader.factionId = btn.dataset.factionId;
+      state.reader.stepIndex = 0;
+      renderFactionList();
+      renderFactionCommPane();
+    });
+  });
+}
+
+function renderFactionCommPane() {
+  const faction = getActiveFaction();
+  if (!faction) return;
+
+  const pct = faction.totalCount > 0 ? Math.round((faction.bespokeCount / faction.totalCount) * 100) : 100;
+  els.commBridgeHeader.innerHTML = `
+    <img class="comm-bridge-portrait" src="${escapeHtml(faction.portrait)}" alt="${escapeHtml(faction.name)}" />
+    <div class="comm-bridge-info">
+      <h4>${escapeHtml(faction.name)}</h4>
+      <div class="comm-bridge-tags">
+        <span class="wave-badge ${waveClass(faction.wave)}">${escapeHtml(faction.wave)}</span>
+        <span>★ ${escapeHtml(faction.star)}</span>
+        <span>${faction.bespokeCount}/${faction.totalCount} bespoke (${pct}%)</span>
+      </div>
+      <p>${escapeHtml(faction.summary)}</p>
+    </div>
+  `;
+
+  // Key Moment jump pills
+  if (faction.highlights?.length) {
+    els.readerHighlights.innerHTML =
+      '<span class="highlights-label">Key Moments:</span>' +
+      faction.highlights
+        .map(
+          (tag) =>
+            `<button type="button" class="highlight-chip" data-jump-tag="${escapeHtml(tag)}">${escapeHtml(formatTagLabel(tag))}</button>`
+        )
+        .join('');
+    els.readerHighlights.querySelectorAll('.highlight-chip').forEach((chip) => {
+      chip.addEventListener('click', () => jumpToDialogueTag(chip.dataset.jumpTag));
+    });
+  } else {
+    els.readerHighlights.innerHTML = '';
+  }
+
+  const filtered = getFilteredDialogueEntries(faction);
+  els.btnReaderStepMode.textContent = state.reader.stepMode ? 'Step-Through: On' : 'Step-Through: Off';
+
+  if (filtered.length === 0) {
+    els.readerStepBar.classList.add('hidden');
+    els.readerDialogueList.innerHTML =
+      '<p class="muted" style="padding:14px;">No dialogue lines match your current search/filter. Try clearing search or toggling Bespoke Only.</p>';
+    return;
+  }
+
+  if (state.reader.stepMode) {
+    state.reader.stepIndex = Math.max(0, Math.min(state.reader.stepIndex, filtered.length - 1));
+    els.readerStepBar.classList.remove('hidden');
+    els.readerStepCounter.textContent = `Line ${state.reader.stepIndex + 1} / ${filtered.length}`;
+    els.btnStepPrev.disabled = state.reader.stepIndex <= 0;
+    els.btnStepNext.disabled = state.reader.stepIndex >= filtered.length - 1;
+    els.readerDialogueList.innerHTML = renderDialogueCardHtml(
+      filtered[state.reader.stepIndex],
+      faction.name,
+      state.reader.stepIndex
+    );
+  } else {
+    els.readerStepBar.classList.add('hidden');
+    els.readerDialogueList.innerHTML = filtered
+      .map((entry, idx) => renderDialogueCardHtml(entry, faction.name, idx))
+      .join('');
+  }
+}
+
+function jumpToDialogueTag(tag) {
+  const faction = getActiveFaction();
+  if (!faction) return;
+
+  let filtered = getFilteredDialogueEntries(faction);
+  let targetIdx = filtered.findIndex((e) => e.tag === tag);
+  if (targetIdx === -1) {
+    // Relax filters so the Key Moment jump always succeeds
+    state.reader.search = '';
+    els.readerSearch.value = '';
+    state.reader.speaker = 'all';
+    els.readerSpeakerFilter.value = 'all';
+    const rawEntry = faction.entries.find((e) => e.tag === tag);
+    if (rawEntry && !rawEntry.bespoke) {
+      state.reader.bespokeOnly = false;
+      els.readerBespokeOnly.checked = false;
+    }
+    filtered = getFilteredDialogueEntries(faction);
+    targetIdx = filtered.findIndex((e) => e.tag === tag);
+  }
+  if (targetIdx === -1) return;
+
+  if (state.reader.stepMode) {
+    state.reader.stepIndex = targetIdx;
+    renderFactionCommPane();
+    return;
+  }
+
+  renderFactionCommPane();
+  const card = els.readerDialogueList.querySelector(`[data-tag="${CSS.escape(tag)}"]`);
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('pulse');
+    setTimeout(() => card.classList.remove('pulse'), 1400);
+  }
+}
+
+function stepDialogue(delta) {
+  const faction = getActiveFaction();
+  if (!faction) return;
+  const filtered = getFilteredDialogueEntries(faction);
+  if (filtered.length === 0) return;
+  state.reader.stepIndex = Math.max(0, Math.min(filtered.length - 1, state.reader.stepIndex + delta));
+  renderFactionCommPane();
+}
+
+function renderLandersView() {
+  if (!state.storyData) return;
+  const q = state.reader.landerSearch.trim().toLowerCase();
+  const cat = state.reader.landerCat;
+  const matched = state.storyData.landers.filter((l) => {
+    if (cat !== 'all' && l.category !== cat) return false;
+    if (q) {
+      const hay = `${l.id} ${l.title} ${l.logs.join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  els.readerLanderCount.textContent = `Showing ${matched.length} of ${state.storyData.landers.length} planetary logs`;
+  if (matched.length === 0) {
+    els.readerLanderGrid.innerHTML = '<p class="muted">No planetary discovery logs match that search.</p>';
+    return;
+  }
+
+  els.readerLanderGrid.innerHTML = matched
+    .map(
+      (l) => `
+      <article class="lander-card">
+        <div class="lander-card-head">
+          <span class="wave-badge ${l.category === 'Energy' ? 'wave1' : 'wave2'}">${escapeHtml(l.category)}</span>
+          <code class="tag-code">${escapeHtml(l.id)}</code>
+        </div>
+        <h4>${escapeHtml(l.title)}</h4>
+        ${l.logs.map((entry) => `<p class="lander-log-entry">${escapeHtml(entry)}</p>`).join('')}
+      </article>`
+    )
+    .join('');
+}
+
+function renderCutscenesView() {
+  if (!state.storyData?.cutscenes?.length) return;
+  const cutscenes = state.storyData.cutscenes;
+  const active = cutscenes.find((c) => c.id === state.reader.cutsceneId) || cutscenes[0];
+
+  els.readerCutsceneTabs.innerHTML = cutscenes
+    .map(
+      (c) => `
+      <button type="button" class="cutscene-tab ${c.id === active.id ? 'active' : ''}" data-cutscene-id="${escapeHtml(c.id)}">
+        <span>${escapeHtml(c.title)}</span>
+        <span class="wave-badge ${waveClass(c.wave)}">${c.slides.length}</span>
+      </button>`
+    )
+    .join('');
+
+  els.readerCutsceneTabs.querySelectorAll('.cutscene-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.reader.cutsceneId = btn.dataset.cutsceneId;
+      state.reader.cutsceneSlide = 0;
+      renderCutscenesView();
+    });
+  });
+
+  const total = active.slides.length;
+  state.reader.cutsceneSlide = Math.max(0, Math.min(state.reader.cutsceneSlide, Math.max(0, total - 1)));
+  els.cutsceneTitle.textContent = active.title;
+  els.cutsceneMeta.textContent = state.reader.cutsceneShowAll
+    ? `${active.wave} · Showing all ${total} slides (${active.file})`
+    : `${active.wave} · Slide ${state.reader.cutsceneSlide + 1} of ${total} (${active.file})`;
+
+  els.btnCutsceneAll.textContent = state.reader.cutsceneShowAll ? 'Single-Slide View' : 'Show All Slides';
+  els.btnCutscenePrev.disabled = state.reader.cutsceneShowAll || state.reader.cutsceneSlide <= 0;
+  els.btnCutsceneNext.disabled = state.reader.cutsceneShowAll || state.reader.cutsceneSlide >= total - 1;
+
+  if (state.reader.cutsceneShowAll) {
+    els.cutsceneSlidesBody.innerHTML = active.slides
+      .map(
+        (txt, i) => `
+        <div class="cutscene-slide">
+          <span class="cutscene-slide-num">Slide ${i + 1} / ${total}</span>
+          <p>${escapeHtml(txt)}</p>
+        </div>`
+      )
+      .join('');
+  } else {
+    const txt = active.slides[state.reader.cutsceneSlide] || '';
+    els.cutsceneSlidesBody.innerHTML = `
+      <div class="cutscene-slide">
+        <span class="cutscene-slide-num">Slide ${state.reader.cutsceneSlide + 1} / ${total}</span>
+        <p>${escapeHtml(txt)}</p>
+      </div>`;
+  }
+}
+
+function stepCutscene(delta) {
+  if (!state.storyData?.cutscenes?.length) return;
+  const active = state.storyData.cutscenes.find((c) => c.id === state.reader.cutsceneId) || state.storyData.cutscenes[0];
+  state.reader.cutsceneSlide = Math.max(0, Math.min(active.slides.length - 1, state.reader.cutsceneSlide + delta));
+  renderCutscenesView();
+}
+
+function setReaderView(view) {
+  state.reader.view = view;
+  document.querySelectorAll('.reader-subtab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.readerView === view);
+  });
+  els.readerViewFactions.classList.toggle('hidden', view !== 'factions');
+  els.readerViewLanders.classList.toggle('hidden', view !== 'landers');
+  els.readerViewCutscenes.classList.toggle('hidden', view !== 'cutscenes');
+
+  if (view === 'factions') {
+    renderFactionList();
+    renderFactionCommPane();
+  } else if (view === 'landers') {
+    renderLandersView();
+  } else if (view === 'cutscenes') {
+    renderCutscenesView();
+  }
+}
+
+async function ensureStoryReaderReady() {
+  if (!els.readerLoading) return;
+  try {
+    const data = await loadStoryData();
+    els.readerLoading.classList.add('hidden');
+    const totalBespoke = data.factions.reduce((acc, f) => acc + f.bespokeCount, 0);
+    els.countFactions.textContent = String(data.factions.length);
+    els.countLanders.textContent = String(data.landers.length);
+    els.countCutscenes.textContent = String(data.cutscenes.length);
+    els.readerSubtitle.textContent = `Live archive compiled from pale-door.uqm: ${data.factions.length} comm trees (${totalBespoke.toLocaleString()} bespoke lines), ${data.landers.length} planetary discovery logs, and ${data.cutscenes.length} cutscenes.`;
+    setReaderView(state.reader.view);
+  } catch (err) {
+    els.readerLoading.classList.remove('hidden');
+    els.readerLoading.textContent = `Could not load Story Reader archive: ${err.message}`;
+  }
+}
+
+function activateTab(target) {
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    const active = b.dataset.tab === target;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('.tab-panel').forEach((p) => {
+    p.classList.toggle('active', p.id === `tab-${target}`);
+  });
+  if (target === 'reader') {
+    ensureStoryReaderReady();
+  }
+}
+
 /* ==================== Events & Boot ==================== */
 function setupEventHandlers() {
   document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        const active = b.dataset.tab === target;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.tab-panel').forEach((p) => {
-        p.classList.toggle('active', p.id === `tab-${target}`);
-      });
-    });
+    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
   });
 
   [
@@ -1013,6 +1571,75 @@ function setupEventHandlers() {
     els.optSkipIntro, els.optNebulae, els.optOrbits,
     els.optSmartAp, els.optStereoSfx,
   ].forEach((el) => el.addEventListener('change', saveSettings));
+
+  // Sync Story Explorer Mode between Hero strip and Display & Audio tab
+  els.optStoryExplorerHero?.addEventListener('change', () => {
+    syncExplorerUI(els.optStoryExplorerHero.checked);
+    saveSettings();
+  });
+  els.optStoryExplorer?.addEventListener('change', () => {
+    syncExplorerUI(els.optStoryExplorer.checked);
+    saveSettings();
+  });
+
+  // Warp Guide drawer triggers
+  els.btnWarpGuide?.addEventListener('click', openWarpDrawer);
+  els.btnHeroWarpGuide?.addEventListener('click', openWarpDrawer);
+  els.btnCloseWarp?.addEventListener('click', closeWarpDrawer);
+  els.warpDrawer?.addEventListener('click', (e) => {
+    if (e.target === els.warpDrawer) closeWarpDrawer();
+  });
+
+  // Story Reader shortcut buttons (topbar + hero)
+  const openStoryReader = () => {
+    activateTab('reader');
+    els.commandDeck?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  els.btnOpenReader?.addEventListener('click', openStoryReader);
+  els.btnHeroReader?.addEventListener('click', openStoryReader);
+
+  // Story Reader internal controls
+  document.querySelectorAll('.reader-subtab').forEach((btn) => {
+    btn.addEventListener('click', () => setReaderView(btn.dataset.readerView));
+  });
+  els.readerSearch?.addEventListener('input', () => {
+    state.reader.search = els.readerSearch.value;
+    state.reader.stepIndex = 0;
+    renderFactionCommPane();
+  });
+  els.readerBespokeOnly?.addEventListener('change', () => {
+    state.reader.bespokeOnly = els.readerBespokeOnly.checked;
+    state.reader.stepIndex = 0;
+    renderFactionCommPane();
+  });
+  els.readerSpeakerFilter?.addEventListener('change', () => {
+    state.reader.speaker = els.readerSpeakerFilter.value;
+    state.reader.stepIndex = 0;
+    renderFactionCommPane();
+  });
+  els.btnReaderStepMode?.addEventListener('click', () => {
+    state.reader.stepMode = !state.reader.stepMode;
+    state.reader.stepIndex = 0;
+    renderFactionCommPane();
+  });
+  els.btnStepPrev?.addEventListener('click', () => stepDialogue(-1));
+  els.btnStepNext?.addEventListener('click', () => stepDialogue(1));
+
+  els.readerLanderSearch?.addEventListener('input', () => {
+    state.reader.landerSearch = els.readerLanderSearch.value;
+    renderLandersView();
+  });
+  els.readerLanderCat?.addEventListener('change', () => {
+    state.reader.landerCat = els.readerLanderCat.value;
+    renderLandersView();
+  });
+
+  els.btnCutsceneAll?.addEventListener('click', () => {
+    state.reader.cutsceneShowAll = !state.reader.cutsceneShowAll;
+    renderCutscenesView();
+  });
+  els.btnCutscenePrev?.addEventListener('click', () => stepCutscene(-1));
+  els.btnCutsceneNext?.addEventListener('click', () => stepCutscene(1));
 
   els.btnLaunchMain.addEventListener('click', () => launchGame('main'));
   els.btnLaunchLoad.addEventListener('click', () => launchGame('load'));
@@ -1082,9 +1709,10 @@ function setupEventHandlers() {
   });
 
   els.btnResetConfig.addEventListener('click', async () => {
-    if (!confirm('Reset Pale Door display settings and uqm.cfg? Your savegames will NOT be deleted.')) return;
+    if (!confirm('Reset Pale Door display settings, Story Explorer mode, and uqm.cfg? Your savegames will NOT be deleted.')) return;
     localStorage.removeItem(SETTINGS_KEY);
     await deleteIdbfsFile(`${CONFIG_DIR}/uqm.cfg`);
+    await deleteIdbfsFile(`${CONFIG_DIR}/cheats.cfg`);
     window.location.reload();
   });
 
