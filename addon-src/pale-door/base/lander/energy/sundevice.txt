@@ -1,6 +1,9 @@
 #(SUNDEVIC 1)
+--- REPORT FROM SURFACE ---
+
 FLARE STABILIZER RECOVERED:
-A Precursor solar-modulation engine capable of bending coronal plasma
-into a blinding harmonic flare. In the Pale Drift, such bursts shatter
-the sensory hush of Stillness patrols and awaken dormant Mycelid groves.
+
+A PRECURSOR SOLAR-MODULATION ENGINE CAPABLE OF BENDING CORONAL PLASMA INTO A BLINDING HARMONIC FLARE. IN THE PALE DRIFT, SUCH BURSTS SHATTER THE SENSORY HUSH OF STILLNESS PATROLS AND AWAKEN DORMANT MYCELID GROVES.
+
+---- END OF REPORT ----
 

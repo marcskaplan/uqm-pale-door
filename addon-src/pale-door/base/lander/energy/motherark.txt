@@ -1,11 +1,18 @@
 #(MOTHER_ARK 1)
+--- REPORT FROM SURFACE ---
+
 ANDROSYNTH ECHO ARK:
-A colossal lead-clad sleeper vessel wedged into the canyon floor.
-Thousands of preserved Androsynth consciousness-cores wait inside,
-shielded from the Bleed by humming magnetic cages.
+
+A COLOSSAL LEAD-CLAD SLEEPER VESSEL WEDGED INTO THE CANYON FLOOR. THOUSANDS OF PRESERVED ANDROSYNTH CONSCIOUSNESS-CORES WAIT INSIDE, SHIELDED FROM THE BLEED BY HUMMING MAGNETIC CAGES.
+
+---- END OF REPORT ----
 
 #(MOTHER_ARK 2)
+--- REPORT FROM SURFACE ---
+
 ARK NAVIGATION LOG:
-'Only an Echo Shuttle piloted by Archivist Vance's crew can wake the
-dormant cores safely without drawing the attention of the Stillness.'
+
+'ONLY AN ECHO SHUTTLE PILOTED BY ARCHIVIST VANCE'S CREW CAN WAKE THE DORMANT CORES SAFELY WITHOUT DRAWING THE ATTENTION OF THE STILLNESS.'
+
+---- END OF REPORT ----
 

@@ -1,7 +1,9 @@
 #(EXCAVATION 1)
+--- REPORT FROM SURFACE ---
+
 PRECURSOR ANCHOR EXCAVATION:
-Immense crystalline pylons jut from the bedrock, etched with the same
-harmonic wave-math found aboard the Vanguard. This site was an ancient
-Anchor Foundry -- part of a Precursor evacuation ring leading past
-the Pale Drift toward an uncharted Eleventh Rainbow World.
+
+IMMENSE CRYSTALLINE PYLONS JUT FROM THE BEDROCK, ETCHED WITH THE SAME HARMONIC WAVE-MATH FOUND ABOARD THE VANGUARD. THIS SITE WAS AN ANCIENT ANCHOR FOUNDRY -- PART OF A PRECURSOR EVACUATION RING LEADING PAST THE PALE DRIFT TOWARD AN UNCHARTED ELEVENTH RAINBOW WORLD.
+
+---- END OF REPORT ----
 

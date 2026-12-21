@@ -1,18 +1,27 @@
 #(ANDRUINS 1)
+--- REPORT FROM SURFACE ---
+
 LOG FRAGMENT -- ANDROSYNTH ECHO BUNKER 01:
-Lead-lined domes half-buried in ash. Unlike the dead ruins back in Orion,
-these consoles still hum with warm reactor power. A scratched warning reads:
-'DO NOT OPEN THE BLUE CHANNELS. BELOW LISTENS THROUGH CURIOSITY.'
+
+LEAD-LINED DOMES HALF-BURIED IN ASH. UNLIKE THE DEAD RUINS BACK IN ORION, THESE CONSOLES STILL HUM WITH WARM REACTOR POWER. A SCRATCHED WARNING READS: 'DO NOT OPEN THE BLUE CHANNELS. BELOW LISTENS THROUGH CURIOSITY.'
+
+---- END OF REPORT ----
 
 #(ANDRUINS 2)
+--- REPORT FROM SURFACE ---
+
 LOG FRAGMENT -- ARCHIVIST VANCE'S RECORD:
-'When the Orz came for our colonies, twenty-four ships jumped blindly into
-a QuasiSpace tear. We emerged here, forty thousand light-years from Sol.
-We learned why the Bleed spared us: we wrapped our minds in static.'
+
+'WHEN THE ORZ CAME FOR OUR COLONIES, TWENTY-FOUR SHIPS JUMPED BLINDLY INTO A QUASISPACE TEAR. WE EMERGED HERE, FORTY THOUSAND LIGHT-YEARS FROM SOL. WE LEARNED WHY THE BLEED SPARED US: WE WRAPPED OUR MINDS IN STATIC.'
+
+---- END OF REPORT ----
 
 #(ANDRUINS 3)
+--- REPORT FROM SURFACE ---
+
 LOG FRAGMENT -- FINAL TRANSMISSION:
-'If any human ship ever crosses the Pale Door, look for our Echo Vault
-in the Echohold constellation. Bring resonance shielding. The Stillness
-is already turning the Arilou quiet.'
+
+'IF ANY HUMAN SHIP EVER CROSSES THE PALE DOOR, LOOK FOR OUR ECHO VAULT IN THE ECHOHOLD CONSTELLATION. BRING RESONANCE SHIELDING. THE STILLNESS IS ALREADY TURNING THE ARILOU QUIET.'
+
+---- END OF REPORT ----
 

@@ -1,16 +1,27 @@
 #(SYRVAULT 1)
+--- REPORT FROM SURFACE ---
+
 IRON PENITENT STABILIZER VAULT:
-Massive blast doors stamped with the crossed-anchor sigil of the Third
-Doctrine seal this subterranean hangar. Inside wait dozens of pristine
-warships and the Anchor Stabilizer Matrix.
+
+MASSIVE BLAST DOORS STAMPED WITH THE CROSSED-ANCHOR SIGIL OF THE THIRD DOCTRINE SEAL THIS SUBTERRANEAN HANGAR. INSIDE WAIT DOZENS OF PRISTINE WARSHIPS AND THE ANCHOR STABILIZER MATRIX.
+
+---- END OF REPORT ----
 
 #(SYRVAULT 2)
+--- REPORT FROM SURFACE ---
+
 VAULT ACCESS DENIED:
-The Warden seals will not yield to brute force. Only the Androsynth
-Echo Shuttle -- or an Oath of the Anchor -- can unlock the bay.
+
+THE WARDEN SEALS WILL NOT YIELD TO BRUTE FORCE. ONLY THE ANDROSYNTH ECHO SHUTTLE -- OR AN OATH OF THE ANCHOR -- CAN UNLOCK THE BAY.
+
+---- END OF REPORT ----
 
 #(SYRVAULT 3)
+--- REPORT FROM SURFACE ---
+
 VAULT UNSEALED:
-The blast doors part with a deep resonant chime. The dormant fleet's
-reactors ignite in pale cyan light, ready to stand against the Bleed!
+
+THE BLAST DOORS PART WITH A DEEP RESONANT CHIME. THE DORMANT FLEET'S REACTORS IGNITE IN PALE CYAN LIGHT, READY TO STAND AGAINST THE BLEED!
+
+---- END OF REPORT ----
 

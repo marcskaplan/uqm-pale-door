@@ -1,6 +1,5 @@
 #(DESTROYED BASE 1)
----- AUTOMATED LANTERN PERIMETER WARNING ----
-Unidentified vessel: you are entering Lantern Prime quarantine airspace.
-Transmit your Vanguard harmonic cipher immediately or clear the Waystation
-tether before automated defenses lock on.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 

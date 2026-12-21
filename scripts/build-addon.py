@@ -285,6 +285,69 @@ def build_cutscenes(z: zipfile.ZipFile):
     print(f"  [OK] {len(world.GAMEOVER_TFI_OVERRIDES)} Game Over cutscenes rewritten (+ custom Pale Drift art & OGG)")
 
 
+LANDER_ALLOWED_CHARS = set(" !\"#'()*+,-.0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]`\n")
+
+
+def format_lander_report(text: str, rel_path: str) -> str:
+    """Format a planetary discovery log for UQM's LanderFont & report.c:
+    - Uppercase all non-Lua text (LanderFont only has uppercase ASCII glyphs!)
+    - Replace unsupported glyphs ('/', '_', '&', '%') cleanly
+    - Unwrap hard mid-paragraph newlines so report.c wraps cleanly to screen width
+    - Wrap with short centered header (<=29 chars) & footer (<=29 chars)
+    """
+    parts = re.split(r"(<%.*?%>)", text.strip(), flags=re.S)
+    sanitized = []
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            sanitized.append(part)  # Preserve Lua <% ... %> verbatim
+        else:
+            p = part
+            p = p.replace("\u2014", "--").replace("\u2013", "-")
+            p = p.replace("\u2018", "'").replace("\u2019", "'")
+            p = p.replace("\u201c", '"').replace("\u201d", '"')
+            p = p.replace("&", " AND ").replace("%", " PCT")
+            p = p.replace("/", "-").replace("_", "-")
+            p = p.upper()
+            sanitized.append(p)
+    full = "".join(sanitized).strip()
+
+    # Split into paragraphs (blank lines), unwrap single newlines inside paragraphs
+    raw_paras = re.split(r"\n\s*\n", full)
+    paras = []
+    for rp in raw_paras:
+        lines = [ln.strip() for ln in rp.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        # Keep short banner title line separate if first line ends with ':' or '!!!!'
+        if len(lines) > 1 and (lines[0].endswith(":") or lines[0].startswith("!!!!")):
+            paras.append(lines[0])
+            paras.append(" ".join(lines[1:]))
+        else:
+            paras.append(" ".join(lines))
+
+    # Strip any overly long custom MAYDAY banner that exceeds NUM_CELL_COLS (30)
+    is_mayday = "fwiffo" in rel_path or (paras and "MAYDAY" in paras[0])
+    if paras and paras[0].startswith("!!!!") and len(paras[0]) > 29:
+        paras = paras[1:]
+    if paras and paras[0].startswith("----") and len(paras[0]) > 29:
+        paras = paras[1:]
+    if paras and paras[-1].startswith("----"):
+        paras = paras[:-1]
+
+    header = "!!! MAYDAY FROM SURFACE !!!" if is_mayday else "--- REPORT FROM SURFACE ---"
+    footer = "-- END OF TRANSMISSION --" if is_mayday else "---- END OF REPORT ----"
+    body = "\n\n".join([header] + paras + [footer])
+
+    # Strict validation against lander.fon glyphs & report.c centering bounds (PC=30 cols, 3DO=35 cols)
+    plain_check = re.sub(r"<%.*?%>", "STARNAME", body, flags=re.S)
+    bad_chars = sorted(set(plain_check) - LANDER_ALLOWED_CHARS)
+    assert not bad_chars, f"{rel_path}: unsupported LanderFont chars {bad_chars!r}"
+    out_lines = plain_check.splitlines()
+    assert len(out_lines[0]) <= 28, f"{rel_path}: first line too long ({len(out_lines[0])}): {out_lines[0]!r}"
+    assert len(out_lines[-1]) <= 28, f"{rel_path}: last line too long ({len(out_lines[-1])}): {out_lines[-1]!r}"
+    return body
+
+
 def build_lander_logs(z: zipfile.ZipFile):
     for rel_path, new_bodies in world.LANDER_TEXT_OVERRIDES.items():
         raw = z.read(rel_path).decode("utf-8")
@@ -294,11 +357,12 @@ def build_lander_logs(z: zipfile.ZipFile):
         )
         blocks = []
         for (tag, _extra, _body), text in zip(entries, new_bodies):
-            blocks.append(f"#({tag})\n{text.strip()}\n")
+            formatted = format_lander_report(text, rel_path)
+            blocks.append(f"#({tag})\n{formatted}\n")
         out_text = "\n".join(blocks) + "\n"
         assert len(parse_entries(out_text)) == len(entries)
         write_text(rel_path, out_text)
-    print(f"  [OK] {len(world.LANDER_TEXT_OVERRIDES)} planetary discovery logs rewritten")
+    print(f"  [OK] {len(world.LANDER_TEXT_OVERRIDES)} planetary discovery logs rewritten & LanderFont-validated")
 
 
 def build_dialogues(z: zipfile.ZipFile):

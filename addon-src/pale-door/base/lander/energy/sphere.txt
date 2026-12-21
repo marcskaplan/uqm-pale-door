@@ -1,10 +1,18 @@
 #(SPHERE 1)
+--- REPORT FROM SURFACE ---
+
 CHIME SPHERE DETECTED:
-A flawless five-centimeter orb of singing rose-quartz, vibrating at
-precisely the harmonic interval missing from the Veshari Great Chime.
+
+A FLAWLESS FIVE-CENTIMETER ORB OF SINGING ROSE-QUARTZ, VIBRATING AT PRECISELY THE HARMONIC INTERVAL MISSING FROM THE VESHARI GREAT CHIME.
+
+---- END OF REPORT ----
 
 #(SPHERE 2)
+--- REPORT FROM SURFACE ---
+
 CHIME SPHERE SECURED:
-Lander telemetry confirms the sphere harmonizes cleanly with the
-Vanguard's Precursor hull plating.
+
+LANDER TELEMETRY CONFIRMS THE SPHERE HARMONIZES CLEANLY WITH THE VANGUARD'S PRECURSOR HULL PLATING.
+
+---- END OF REPORT ----
 

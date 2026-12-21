@@ -190,7 +190,13 @@ def build_reader_json():
         for lpath in sorted(cdir.glob("*.txt")):
             raw = lpath.read_text(encoding="utf-8")
             logs = [m.group(3).strip() for m in TAG_RE.finditer(raw) if m.group(3).strip()]
-            first_line = logs[0].splitlines()[0].strip("-! ") if logs else lpath.stem
+            first_line = lpath.stem
+            if logs:
+                for ln in logs[0].splitlines():
+                    cleaned = ln.strip("-! ")
+                    if cleaned and cleaned not in ("REPORT FROM SURFACE", "MAYDAY FROM SURFACE", "END OF REPORT", "END OF TRANSMISSION"):
+                        first_line = cleaned
+                        break
             landers.append({
                 "id": lpath.stem,
                 "file": f"base/lander/{cat}/{lpath.name}",

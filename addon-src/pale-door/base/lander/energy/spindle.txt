@@ -1,9 +1,18 @@
 #(SPINDLE 1)
+--- REPORT FROM SURFACE ---
+
 CRYSTAL SPINDLE DETECTED:
-A spiraling prism of clear Precursor quartz. When held near the hull,
-it bends faint QuasiSpace light into a spectrum of eleven bands.
+
+A SPIRALING PRISM OF CLEAR PRECURSOR QUARTZ. WHEN HELD NEAR THE HULL, IT BENDS FAINT QUASISPACE LIGHT INTO A SPECTRUM OF ELEVEN BANDS.
+
+---- END OF REPORT ----
 
 #(SPINDLE 2)
+--- REPORT FROM SURFACE ---
+
 CRYSTAL SPINDLE SECURED:
-One of the three lost resonators needed to mend the Veshari Great Chime.
+
+ONE OF THE THREE LOST RESONATORS NEEDED TO MEND THE VESHARI GREAT CHIME.
+
+---- END OF REPORT ----
 

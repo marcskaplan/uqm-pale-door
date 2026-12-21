@@ -1,9 +1,5 @@
 #(ALGOLITES 1)
----- DRIFT SURVEY LOG -- ALGOLITE SILENT RUINS ----
-We found crystalline domes belonging to an extinct Drift people called the
-Algolites -- standing intact on an airless rock. Their last archived record
-stops abruptly the day a panicked Spathi scout fleet landed to 'recalibrate
-the planetary thermostat' against approaching Still Zones. Their weather
-engines malfunctioned, venting the entire atmosphere in six hours.
-Note: Trader Krell still uses this disaster as a punchline.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 

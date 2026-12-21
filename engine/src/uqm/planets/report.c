@@ -185,11 +185,14 @@ MakeReport (SOUND ReadOutSounds, UNICODE *pStr, COUNT StrLen)
 		}
 		if (total_lines >= 0)
 		{
-			if (curr_line == 0)
+			if (curr_line == 0 && first_line_length < NUM_CELL_COLS)
 				col_cells = (NUM_CELL_COLS - first_line_length) >> 1;
 
-			if (curr_line == total_lines)
-				col_cells = ((NUM_CELL_COLS - (StrLen - 2)) >> 1) - 2;
+			if (curr_line == total_lines && StrLen > 2 && (StrLen - 2) < NUM_CELL_COLS)
+			{
+				COUNT pad = (NUM_CELL_COLS - (StrLen - 2)) >> 1;
+				col_cells = (pad > 2) ? (pad - 2) : 0;
+			}
 		}
 
 		t.baseline.x = startx + (col_cells *
@@ -207,11 +210,17 @@ MakeReport (SOUND ReadOutSounds, UNICODE *pStr, COUNT StrLen)
 				pStr = pNextStr;
 
 			word_chars = (COUNT)utf8StringCountN (t.pStr, pStr);
+			if (col_cells == 0 && word_chars > NUM_CELL_COLS)
+				word_chars = NUM_CELL_COLS;
 			if ((col_cells += word_chars) <= NUM_CELL_COLS)
 			{
 				TimeCount TimeOut;
 
-				if (StrLen -= word_chars)
+				if (StrLen >= word_chars)
+					StrLen -= word_chars;
+				else
+					StrLen = 0;
+				if (StrLen)
 					--StrLen;
 				TimeOut = GetTimeCounter ();
 				while (word_chars--)
@@ -350,7 +359,33 @@ DoDiscoveryReport (SOUND ReadOutSounds)
 			allocated = TRUE;
 			StrPtr = luaUqm_comm_stringInterpolate (StrPtr);
 		}
-		MakeReport (ReadOutSounds, StrPtr, (COUNT)strlen (StrPtr));
+		{
+			/* LanderFont only provides uppercase ASCII glyphs (no a-z or '/');
+			 * normalize a copy so even Lua-interpolated star names render cleanly. */
+			size_t len = strlen (StrPtr);
+			char *UpperBuf = HMalloc (len + 1);
+			if (UpperBuf)
+			{
+				size_t i;
+				for (i = 0; i < len; ++i)
+				{
+					unsigned char ch = (unsigned char)StrPtr[i];
+					if (ch >= 'a' && ch <= 'z')
+						UpperBuf[i] = (char)(ch - 'a' + 'A');
+					else if (ch == '/')
+						UpperBuf[i] = '-';
+					else
+						UpperBuf[i] = (char)ch;
+				}
+				UpperBuf[len] = '\0';
+				MakeReport (ReadOutSounds, UpperBuf, (COUNT)len);
+				HFree (UpperBuf);
+			}
+			else
+			{
+				MakeReport (ReadOutSounds, StrPtr, (COUNT)len);
+			}
+		}
 		
 		luaUqm_comm_uninit ();
 		if (allocated)

@@ -1,8 +1,5 @@
 #(CHMMRBAS 1)
----- ORBITAL LOG -- LATTICE ARCHITECT RELAY ----
-An ancient Precursor-crystal orbital dock silently circling the stasis-locked
-Forge below. Automated crystalline drones still maintain the hull, blocking
-salvage attempts. Decoded station logs reveal the Lattice Architects sealed
-themselves beneath a thermal stasis shell ten millennia ago -- waiting for
-a vessel carrying genuine Precursor alloy and a solar Flare Stabilizer.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 

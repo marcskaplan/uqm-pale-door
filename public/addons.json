@@ -13,9 +13,9 @@
     "id": "pale-door",
     "name": "Beyond the Pale Door 3.0 Grand Overhaul Pack",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=10",
-    "packVersion": 10,
-    "sizeBytes": 9646985,
+    "url": "/assets/pale-door.uqm?v=11",
+    "packVersion": 11,
+    "sizeBytes": 9643017,
     "required": true
   },
   "addons": [

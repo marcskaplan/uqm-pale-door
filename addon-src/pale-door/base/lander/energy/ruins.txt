@@ -1,6 +1,9 @@
 #(RUINS 1)
+--- REPORT FROM SURFACE ---
+
 PALE DRIFT RUINS:
-Weathered spires of pale glass stand silent beneath an alien sky.
-There are no scorch marks, no signs of war -- only tables set for meals
-no one finished when the Stillness drifted through and took their names.
+
+WEATHERED SPIRES OF PALE GLASS STAND SILENT BENEATH AN ALIEN SKY. THERE ARE NO SCORCH MARKS, NO SIGNS OF WAR -- ONLY TABLES SET FOR MEALS NO ONE FINISHED WHEN THE STILLNESS DRIFTED THROUGH AND TOOK THEIR NAMES.
+
+---- END OF REPORT ----
 
