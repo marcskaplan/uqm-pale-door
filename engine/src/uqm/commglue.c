@@ -196,7 +196,7 @@ NPCPhrase_cb (int index, CallbackFunction cb)
 	pTimeStamp = GetStringTimeStamp (
 			SetAbsStringTableIndex (CommData.ConversationPhrases, index - 1));
 
-	if (!StarSeed)
+	if (!StarSeed || (pClip && strncmp (pClip, "addons/pale-door-voices/", 24) == 0))
 	{
 		if (luaUqm_comm_stringNeedsInterpolate (pStr))
 		{

@@ -200,6 +200,7 @@ const els = {
   optMeleeZoom: document.getElementById('opt-meleezoom'),
   optKeepAspect: document.getElementById('opt-keepaspect'),
   optScanlines: document.getElementById('opt-scanlines'),
+  optAiVoices: document.getElementById('opt-ai-voices'),
   optSubtitles: document.getElementById('opt-subtitles'),
   optSkipIntro: document.getElementById('opt-skipintro'),
   optNebulae: document.getElementById('opt-nebulae'),
@@ -452,6 +453,7 @@ function getSettingsFromUI() {
     meleezoom: els.optMeleeZoom.value,
     keepaspect: els.optKeepAspect.checked,
     scanlines: els.optScanlines.checked,
+    aiVoices: els.optAiVoices ? els.optAiVoices.checked : true,
     subtitles: els.optSubtitles.checked,
     skipintro: els.optSkipIntro.checked,
     nebulae: els.optNebulae.checked,
@@ -497,6 +499,7 @@ function loadSettings() {
     if (s.meleezoom) els.optMeleeZoom.value = s.meleezoom;
     if (typeof s.keepaspect === 'boolean') els.optKeepAspect.checked = s.keepaspect;
     if (typeof s.scanlines === 'boolean') els.optScanlines.checked = s.scanlines;
+    if (typeof s.aiVoices === 'boolean' && els.optAiVoices) els.optAiVoices.checked = s.aiVoices;
     if (typeof s.subtitles === 'boolean') els.optSubtitles.checked = s.subtitles;
     if (typeof s.skipintro === 'boolean') els.optSkipIntro.checked = s.skipintro;
     if (typeof s.nebulae === 'boolean') els.optNebulae.checked = s.nebulae;
@@ -740,6 +743,8 @@ function patchUqmConfig(FS, settings) {
     ['config.loresBlowupScale', `INT32:${blowup}`],
     ['config.audiodriver', 'STRING:openal'],
     ['config.fullscreen', 'INT32:0'],
+    ['config.speech', `BOOLEAN:${settings.aiVoices ? 'true' : 'false'}`],
+    ['config.speechvol', 'INT32:100'],
     ['config.subtitles', `BOOLEAN:${settings.subtitles ? 'true' : 'false'}`],
     ['config.seedType', 'INT32:3'],
     ['config.customSeed', 'INT32:215908'],
@@ -883,9 +888,10 @@ async function launchGame(mode = 'main') {
   showLoading('Preparing Beyond the Pale Door', 'Loading base engine archive...', 6);
 
   try {
+    const preSettings = getSettingsFromUI();
     const basePkg = state.catalog.baseContent;
     const baseData = await ensurePackageInCache(basePkg, (loaded, total, fromCache) => {
-      const pct = total > 0 ? 6 + Math.round((loaded / total) * 44) : 25;
+      const pct = total > 0 ? 6 + Math.round((loaded / total) * 34) : 20;
       showLoading(
         fromCache ? 'Loading Cached Base Archive' : 'Downloading Base Archive (First Boot)',
         `${basePkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
@@ -895,7 +901,7 @@ async function launchGame(mode = 'main') {
 
     const palePkg = state.catalog.paleDoorPack;
     const paleData = await ensurePackageInCache(palePkg, (loaded, total, fromCache) => {
-      const pct = total > 0 ? 52 + Math.round((loaded / total) * 18) : 60;
+      const pct = total > 0 ? 40 + Math.round((loaded / total) * 16) : 48;
       showLoading(
         fromCache ? 'Loading Pale Door Story Pack' : 'Downloading Beyond the Pale Door Pack',
         `${palePkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
@@ -903,13 +909,27 @@ async function launchGame(mode = 'main') {
       );
     });
 
+    let voicesPkg = null;
+    let voicesData = null;
+    if (preSettings.aiVoices && state.catalog.paleDoorVoicesPack) {
+      voicesPkg = state.catalog.paleDoorVoicesPack;
+      voicesData = await ensurePackageInCache(voicesPkg, (loaded, total, fromCache) => {
+        const pct = total > 0 ? 56 + Math.round((loaded / total) * 20) : 66;
+        showLoading(
+          fromCache ? 'Loading 17-Race Neural AI Voices' : 'Downloading 17-Race Neural AI Voice Pack',
+          `${voicesPkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
+          pct
+        );
+      });
+    }
+
     const extraFiles = [];
     for (const filename of state.extraAddons) {
       const data = await getCachedPackageData(filename);
       if (data) extraFiles.push({ filename, data: new Uint8Array(data) });
     }
 
-    showLoading('Compiling WebAssembly Engine', 'Booting Pale Door WASM runtime...', 76);
+    showLoading('Compiling WebAssembly Engine', 'Booting Pale Door WASM runtime...', 80);
     const createUqmModule = await loadEmscriptenScript();
 
     const moduleInstance = await createUqmModule({
@@ -931,13 +951,16 @@ async function launchGame(mode = 'main') {
     state.module = moduleInstance;
     const FS = moduleInstance.FS;
 
-    showLoading('Mounting Virtual Filesystem', 'Activating Pale Drift overrides and IndexedDB saves...', 88);
+    showLoading('Mounting Virtual Filesystem', 'Activating Pale Drift overrides, AI Voices & IndexedDB saves...', 90);
 
     FS.mkdirTree(`${CONTENT_DIR}/packages`);
     FS.mkdirTree(`${CONTENT_DIR}/addons`);
     FS.writeFile(`${CONTENT_DIR}/version`, '0.8.5\n');
     FS.writeFile(`${CONTENT_DIR}/packages/${basePkg.filename}`, baseData);
     FS.writeFile(`${CONTENT_DIR}/addons/${palePkg.filename}`, paleData);
+    if (voicesPkg && voicesData) {
+      FS.writeFile(`${CONTENT_DIR}/addons/${voicesPkg.filename}`, voicesData);
+    }
 
     for (const addon of extraFiles) {
       FS.writeFile(`${CONTENT_DIR}/addons/${addon.filename}`, addon.data);
@@ -1703,10 +1726,10 @@ function setupEventHandlers() {
 
   [
     els.optResolution, els.optScaler, els.optMeleeZoom,
-    els.optKeepAspect, els.optScanlines, els.optSubtitles,
+    els.optKeepAspect, els.optScanlines, els.optAiVoices, els.optSubtitles,
     els.optSkipIntro, els.optNebulae, els.optOrbits,
     els.optSmartAp, els.optStereoSfx,
-  ].forEach((el) => el.addEventListener('change', saveSettings));
+  ].filter(Boolean).forEach((el) => el.addEventListener('change', saveSettings));
 
   // Sync Story Explorer Mode between Hero strip and Display & Audio tab
   els.optStoryExplorerHero?.addEventListener('change', () => {

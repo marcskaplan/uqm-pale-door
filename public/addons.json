@@ -18,6 +18,15 @@
     "sizeBytes": 11455246,
     "required": true
   },
+  "paleDoorVoicesPack": {
+    "id": "pale-door-voices",
+    "name": "Beyond the Pale Door 5.0 — 17-Race Neural AI Spoken Voice Pack",
+    "filename": "pale-door-voices.uqm",
+    "url": "/assets/pale-door-voices.uqm?v=1",
+    "packVersion": 1,
+    "sizeBytes": 40590819,
+    "required": false
+  },
   "addons": [
     {
       "id": "3do-music",

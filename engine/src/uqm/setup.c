@@ -194,6 +194,13 @@ LoadKernel (int argc, char *argv[])
 	if (loadAddon ("pale-door"))
 		SpaceMusicOK = TRUE;
 
+	/* Beyond the Pale Door 5.0: Full 17-Faction Neural AI Spoken Voice Pack */
+	if (optSpeech && loadAddon ("pale-door-voices"))
+	{
+		usingSpeech = TRUE;
+		log_add (log_Info, "Pale Door 5.0: Neural AI Spoken Voice Pack active (17 races)");
+	}
+
 	loadAddon ("ProfanePkunk");
 	loadAddon ("GlaDOS");
 

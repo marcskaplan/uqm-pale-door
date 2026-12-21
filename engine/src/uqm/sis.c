@@ -297,10 +297,13 @@ DrawSISMessageEx (const UNICODE *pStr, SIZE CurPos, SIZE ExPos,
 							LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x)),
 							LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y)));
 
-					pStr = GAME_STRING (NAVIGATION_STRING_BASE + 1);
-							// "QuasiSpace"
+					pStr = PD5_HAS (PD5_IN_UNDERSPACE)
+							? "UNDER-SPACE (BELOW)"
+							: GAME_STRING (NAVIGATION_STRING_BASE + 1);
+							// "QuasiSpace" or "UNDER-SPACE (BELOW)"
 
-					if (GET_GAME_STATE (ARILOU_HOME_VISITS)
+					if (!PD5_HAS (PD5_IN_UNDERSPACE)
+						&& GET_GAME_STATE (ARILOU_HOME_VISITS)
 						&& (Log.x == ARILOU_HOME_X
 						&& Log.y == ARILOU_HOME_Y))
 					{
