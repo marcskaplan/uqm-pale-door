@@ -447,6 +447,13 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
     ogg_count = 0
     ogg_bytes = 0
 
+    def writestr_reg(zout_handle, arcname: str, data: bytes):
+        zi = zipfile.ZipInfo(arcname)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.create_system = 3  # Unix
+        zi.external_attr = 0o100644 << 16  # S_IFREG | 0644 (required by UQM UIO!)
+        zout_handle.writestr(zi, data)
+
     with zipfile.ZipFile(tmp_uqm, "w") as zout:
         for race in sorted(VOICE_CAST.keys()):
             if race not in race_entries:
@@ -466,7 +473,7 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
 
             ts_text = "\n".join(ts_lines) + "\n"
             ts_arc = f"pale-door-voices/base/comm/{race}/{race}.ts"
-            zout.writestr(ts_arc, ts_text.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+            writestr_reg(zout, ts_arc, ts_text.encode("utf-8"))
 
             # Write every OGG clip with ZIP_STORED for instant zero-CPU seek in WASM UIO!
             seen_clips = set()
@@ -489,10 +496,10 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
             )
 
         rmp_text = "\n".join(rmp_lines) + "\n"
-        zout.writestr(
+        writestr_reg(
+            zout,
             "pale-door-voices/pale-door-voices.rmp",
             rmp_text.encode("utf-8"),
-            compress_type=zipfile.ZIP_DEFLATED,
         )
 
     tmp_uqm.replace(OUT_UQM)

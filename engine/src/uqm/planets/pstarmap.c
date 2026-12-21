@@ -1834,8 +1834,11 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		BYTE whichPortal = BestSDPtr->Postfix - 133;
 
 		// A star is near the cursor:
-		// Snap cursor onto star
-		cursorLoc = BestSDPtr->star_pt;
+		// Snap cursor onto star (skip magnetic pull in Under-Space so cursor never gets trapped)
+		if (!PD5_HAS (PD5_IN_UNDERSPACE)
+				|| (UNIVERSE_TO_DISPX (BestSDPtr->star_pt.x) == pt.x
+				&& UNIVERSE_TO_DISPY (BestSDPtr->star_pt.y) == pt.y))
+			cursorLoc = BestSDPtr->star_pt;
 		
 		if (PD5_HAS (PD5_IN_UNDERSPACE))
 		{
