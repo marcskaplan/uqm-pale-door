@@ -1,0 +1,10 @@
+#(DESTROYED_URQUAN_STARBASE)
+---- ORBITAL LOG -- FALLEN ANCHORITE BASTION ----
+This Iron Penitent watch-station has been shattered in orbit -- its bronze
+anchor seals snapped clean through. The Threshold cordon is weakening.
+
+#(DESTROYED_KOHRAH_STARBASE)
+---- ORBITAL LOG -- SHATTERED VOID-SHARD RELAY ----
+The obsidian Stillness spire orbiting this world lies broken and dark.
+For the first time in centuries, the planetary airwaves carry noise again.
+

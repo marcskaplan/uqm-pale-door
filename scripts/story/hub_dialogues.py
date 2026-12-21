@@ -799,3 +799,10 @@ MELNORME_OVERRIDES = {
         "lies the corrupted containment spire. Unite the Five Anchors and fuse the Harmonic Core to seal Below forever!"
     ),
 }
+
+from .wave1_krell import KRELL_WAVE1_OVERRIDES
+from .wave1_vance_clench_laleel import COMMANDER_WAVE1_OVERRIDES
+
+MELNORME_OVERRIDES.update(KRELL_WAVE1_OVERRIDES)
+COMMANDER_OVERRIDES.update(COMMANDER_WAVE1_OVERRIDES)
+

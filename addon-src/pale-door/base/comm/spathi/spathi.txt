@@ -13,144 +13,128 @@ for safety hazards back near Sol when the Arilou opened that glowing Pale Door a
 Forty thousand light-years from my favorite bunker!! Do you have ANY idea how terrifying Still Zones are?!
 
 #(hi_there)
-Hi there friend! We come in peace and mean you no harm.
+Relax, little ship -- we're human! We came through the Pale Door with you!
 
 #(ARE_YOU_SURE)	spathi-002.ogg
-Are you sure?
-Because your statement is often just a more polite way of saying
-`Attention alien vessel: Identify yourself or be destroyed.'
-In any event, I am Spathi Captain Scout Clench of the voidship StarRunner
-placed here in this planetary system as part of the powerful Earthguard star force
-which our masters the Ur-Quan established here to make sure the Earthlings don't do anything tricky.
+Are you *absolutely* sure you're not a Void-Shard wearing a very convincing human costume?!
+Because out here in the Pale Drift, 'we come in peace' usually translates to
+'stand still while we erase your favorite memories!'
+I am Scout Clench, Third-Class Rear-Guard Stowaway of the proud Spathi escape-pod *Nope-One*,
+currently hiding behind this rock on Quiet Rim because EVERYTHING in this star cluster is terrifying!
 
 #(dont_kill)
-Don't kill us!
+Whoa, hold fire -- we aren't going to hurt you!
 
 #(we_fight_1)
-You attacked our lander -- killed our crew! Prepare to die.
+You panicked and took a shot at our lander! Explain yourself!
 
 #(we_fight_2)
-Enough of your slimy yammering. We fight!
+Stop hyperventilating and raise shields -- we're taking your pod!
 
 #(OK_WONT)	spathi-003.ogg
-Uh, okay... sure, we won't!
-Just remember though -- this offer may be revoked at any time.
+Oh thank the Great Clam! I promise not to shoot either!
+(Unless you move suddenly, blink weirdly, or turn off your lights!)
 
 #(do_cultural)
-We suggest you immediately perform whatever cultural practices are customary to your species preceding death.
+Before we blow your escape pod to scrap, perform your last Spathi rites!
 
 #(WEZZY_WEZZAH)	spathi-004.ogg
-Certainly, most gracious destroyer, as is well known, before departing this mortal helix
-all Spathi must complete the short, poignant ritual of Wezzy-Wezzah to be assured of a secure afterlife
-and by allowing us to fulfill this requirement, you too shall be granted immortality in our beautiful afterworld
-which is absolutely guaranteed to be free of similarly immortal monsters who would otherwise eat the both of us.
+Ah! A cultured destroyer! Naturally, before any Spathi may perish in an uncharted exile,
+he must complete the sacred, deeply calming ritual of Wezzy-Wezzah --
+which guarantees BOTH of us an afterlife completely free of Still Zones, Void-Shards,
+and overly enthusiastic Orz!
 
 #(die_slugboy)
-Die slugboy!
+Enough stalling, Clench -- prepare to be vaporized!
 
 #(begin_ritual)
-You may begin your ritual, and if I might make a small suggestion: be done in less than 2 minutes.
+Fine -- do your ritual, and make it quick.
 
 #(MUST_DO_RITUAL_AT_HOME)	spathi-005.ogg
-Grief and woe -- certainly a destroyer of innocents as well-travelled as yourself
-must know that the formalities of Wezzy-Wezzah are invalid unless
-performed on the large moon orbiting our homeworld, Clench's Refuge
-which is only 143 light years distant, and, if I remember correctly,
-is especially beautiful this time of year.
-Shall we go now there?
+Alas and alack! Every scholar knows Wezzy-Wezzah is totally invalid unless performed
+inside a triple-bolted panic bunker at Clench's Refuge -- which is safely across the Drift!
+Shall we fly over there right now so I can lock the door behind me?
 
 #(you_wont_die_yet)
-Because I am compassionate, you will not die until you have exhausted your usefulness.
+You live as long as you give us useful intel on the Pale Drift.
 
 #(ETERNAL_GRATITUDE)	spathi-006.ogg
-My eternal gratitude is yours, oh devastator of helpless beings.
-It's times like these that I am forced to feel almost, though not quite, sorry
-that the Ur-Quan so thoroughly defeated and humiliated your species.
+Oh, boundless gratitude, mighty Captain of the Scary Precursor Ship!
+I am literally trembling with helpfulness -- ask me anything before I pass out!
 
 #(we_fight)
-We fight!
+Enough talk -- battle stations!
 
 #(pay_for_crimes)
-Now you must pay for the crimes of your craven masters, the evil Ur-Quan.
+Stowaways don't get a free ride through QuasiSpace, Clench!
 
 #(CLUTCH_MAVEN)	spathi-007.ogg
-In this difficult situation I am reminded of what my clutch maven once said to me before my first molting.
-`Sometimes the enemy is so swift and the path so treacherous that you can run no further.
-It is then that you must turn and resolve to fight
-and in all likelihood die horribly
-but you never know when you are going to get lucky, so go for it!'
+My clutch maven warned me about days like this before I even grew my eye-stalks:
+'Clench,' she said, 'if you get flung forty thousand light-years from home and cornered
+by a giant Precursor dreadnought, slam the panic button, launch ALL the rear torpedoes,
+and pray you get lucky!'
 
 #(you_may_live)
-I find myself moved by your deep commitment to your rituals and ancestral ways. You may live.
+Relax, Clench -- we're not monsters. You can live.
 
 #(HONEST_AND_FRIENDLY)	spathi-008.ogg
-That settles it, for now I am certain that you are an honest and friendly being
-who is forced entirely through unfortunate circumstance - the unreasonable hostility of the Universe
-to travel the galaxy in a ship which, according to my sensors
-is best suited to conducting planetary-scale genocide.
+Whew!! I KNEW you were a kind, sensible, deeply non-homicidal Captain who just happens
+to pilot an enormous warship packed with Precursor death-rays!
 
 #(what_are_coordinates)
-We'd be delighted to accompany you to your homeworld. What are its HyperSpace coordinates?
+Where did the rest of your Spathi stowaways hide out in the Drift?
 
 #(COORDINATES_ARE)	spathi-009.ogg
 Look for a cozy <% comm.getColor("orange", "spathi") %> star where my fellow stowaways dug a bunker!
 
 #(tell_me_coordinates)
-Just tell me the coordinates, alien dog-slime!
+Give me your bunker's star coordinates right now, Clench!
 
 #(FAKE_COORDINATES)	spathi-010.ogg
 Er... definitely check <% comm.getPoint("(570.4, 979.5)", "vux beast") %>! Totally safe! No monsters at all!
 
 #(TOO_SCARY)	spathi-011.ogg
-You've got so many ships in your fleet, that instead of joining you
-I think I'll just run away.
+Whoa -- look at the size of your escort fleet! That many cannons makes my helmet fog up!
+I think I'll just... hide behind that asteroid instead!
 
 #(youve_got_me_all_wrong)
-No, no, no! You've got me all wrong. I promise I'll be nice.
+Come on, Clench -- we're on the same side! Tell me where your refuge is.
 
 #(SORRY_NO_COORDS)	spathi-012.ogg
-Er... I just don't know.
-I want to believe you, I really do, but the risk to my people is just too great.
-Anyway I think I just forgot the coordinates -- let me see if I can remember them
-nope!
-I'm afraid they're gone forever, so torturing me would just be a waste of your time.
+I'd love to tell you, Captain, I really would -- except my cowardly survival instincts
+just deleted the coordinates from my own brain! Nope, totally blank! Not even the Stillness
+could find them now!
 
 #(what_doing_on_pluto_1)
-What are you doing here on Pluto?
+Wait -- how on earth did you end up stranded out here on Quiet Rim?
 
 #(ABOUT_20_YEARS_AGO)	spathi-013.ogg
-About 20 years ago, this region of space was dominated by a loose confederation known as the Alliance of Free Stars,
-which was composed of the aliens native to these parts who didn't want to be enslaved.
-They made a valiant effort against the superior Ur-Quan forces
-and it even looked like they might miraculously defeat the combined Ur-Quan armada
-right up to the point at which the Ur-Quan totally defeated - indeed, annihilated them.
+Well, right after you broke the Sa-Matra back in Orion, everybody was cheering about 'peace'
+and 'rebuilding' -- which every sensible Spathi knows is just the quiet five minutes before
+the NEXT cosmic apocalypse shows up!
+So naturally, I was conducting an authorized panic-inspection of your flagship's escape pods...
 
 #(what_doing_on_pluto_2)
-So, what ARE you doing here on Pluto?
+So you literally stowed away on the Vanguard and crashed on Quiet Rim?
 
 #(WHEN_URQUAN_ARRIVED)	spathi-014.ogg
-When the Ur-Quan armada entered this system to subjugate formally the Earthlings,
-the Ur-Quan presented the humans with the standard slave options:
-join the Hierarchy as combat thralls, and retain some autonomy, including the right to travel through space
-or become a `fallow' species and return to pre-atomic savagery on the surface of their homeworld
-encased for all time beneath an impenetrable force shield.
-The Humans chose the latter option, and so were swiftly imprisoned on the surface of Earth
-but the Ur-Quan didn't trust them to obey the restrictions...so
-they chose a small group of Hierarchy combat starships from the Ilwrath and Spathi fleets
-to create the so-called Earthguard, and stationed them at a base on Earth's moon.
+I prefer the term 'unscheduled tactical hitchhiking,' Captain!
+One minute I was sampling Earth's surprisingly delicious emergency ration bars in Bay Four;
+the next minute the Arilou ripped open that glowing Pale Door, a QuasiSpace fatigue-storm
+shook the hull like a maraca, and my Eluder pod popped out of the hangar straight into
+this freezing sixth planet!
 
 #(where_are_urquan)
-Where are the Ur-Quan now?
+Have you seen any Ur-Quan or Void-Shards out here in the Drift?
 
 #(URQUAN_LEFT)	spathi-015.ogg
-Our masters don't really keep us very well informed about their goings on
-so all that we know is that immediately after the subjugation of the last Alliance race
-the Yehat, I think
-the Ur-Quan gathered their dreadnoughts and departed towards the edge of the galaxy
-commanding us to obey the slave laws or face their wrath when they returned.
+OH YES, AND I WISH I HADN'T!! There are TWO kinds out here, Captain!
+Giant bronze-armored 'Iron Penitents' patrolling like angry statues, AND creepy silver-black
+Void-Shards that don't even yell when they shoot -- they just whisper about 'peace and quiet'!
+Give me loud screaming monsters any day -- quiet monsters are WAY worse!
 
 #(what_about_other_races)
-Do you know anything about other alien races?
+What else have your long-range coward-sensors picked up across the Drift?
 
 #(ABOUT_OTHER_RACES)	spathi-016.ogg
 This whole Pale Drift is a nightmare! Giant crystal bells, angry scrap-lords, whispering darkness,
@@ -158,484 +142,366 @@ and rumor has it lead-bunker humans hiding out past <% comm.getConstellation("Bu
 I just want to curl up in a cargo bay with twelve locking bulkheads!
 
 #(what_doing_on_pluto_3)
-TELL ME what you are doing on Pluto, NOW!
+Seriously, Clench -- why didn't you just dock at the Lantern Waystation?!
 
 #(what_about_yourself)
-What about yourself, Scout Clench?
+Tell me about yourself, Scout Clench.
 
 #(ABOUT_MYSELF)	spathi-017.ogg
-Me? You mean me, personally? How nice of you to ask!
-I was born a poor, green encrustling, the youngest child of a family of 18,487.
-My male parent had to work hard to support us, very hard
-but each of my brothers and sisters and I tried to help out to make ends meet.
-The female parent was kind and sweet to all of us.
-Why, she once even called me by NAME; she said
-`Scout Clench! Scout Clench darling! Would you please answer the door? I think someone's there.'
-What a treat! A golden memory.
-I swiftly matured into a fine example of my species, and with my parents' assistance, achieved independence.
-Specifically, they pried me from the doorjamb, and rolled me into the street.
-Thus prepared, I set out to make my fortune.
-I had great dreams in those days, yes, great dreams!
-I knew that someday I would be vastly rich, wealthy enough to afford a large, well-fortified mansion.
-Surrounding my mansion would be vast tracts of land, through which I could slide at any time I wished!
-Of course, one can never be too sure that there aren't monsters hiding just behind the next bush
-so I would plant trees to climb at regular, easy to reach intervals.
-And being a Spathi of the World, I would know that some monsters climb trees, though often not well
-so I would have my servants place in each tree a basket of perfect stones
-not too heavy, not too light -- just the right size for throwing at monsters.
-I was thinking about what color the stones would be painted (aqua, mauve or magenta)
-when a vegetable cart came careening down the street outside my house, and knocked me unconscious.
-When I awoke, I was aboard the voidship StarRunner, headed for Earth.
-Apparently I had been out of my head for quite some time after the accident
-and with the assistance of some kind strangers
-had been relieved of my funds and convinced to join the navy
-where I have been unpleasantly employed for the last 25 years.
+Me? Oh, how terribly thoughtful! I was born the 14,209th sibling of a deeply anxious clutch,
+voted 'Most Likely to Lock Himself in a Supply Closet' three moltings in a row!
+All I ever dreamed of was a quiet subterranean estate with six panic rooms, a periscope,
+and a polite sign on the lawn reading 'NOBODY HOME, ESPECIALLY NOT DELICIOUS SPATHI.'
+Instead, I got dragged across the Orion War, sucked forty thousand light-years through
+a glowing Arilou doorway, and dumped into a star cluster haunted by memory-eating fog!
+Honestly, Captain, I need a vacation inside a vault.
 
 #(STATIONED_ON_EARTH_MOON)	spathi-018.ogg
-Originally, we were stationed on Earth's moon, which made us Spathi a bit uneasy
-because with each passing day we grew more and more worried about the sneaky Earthlings making a surprise attack
-though the Ilwrath kept telling us that was impossible
-since the Earthlings had no ships or weapons whatsoever.
-That made us feel a bit better, but when the Ilwrath left, again we grew fearful
-and decided to make a strategic redeployment to Mars.
-Later on we decided it would be prudent to relocate to Jupiter's moon, Ganymede
-then later Saturn's moon, Titan
-and finally here to Pluto.
+At first I tried drifting near Lantern Prime, right behind Caretaker Laleel's big Waystation,
+because Arilou shields looked sturdy. Then I realized the Stillness was *watching* the Lantern!
+So I prudently crept out to the third orbit, then the fourth, then the fifth --
+and finally parked right here behind Quiet Rim where nobody ever looks!
 
 #(what_blaze_of_glory)
-What do you mean, `blaze of glory'? What happened to the Shofixti?
+Wait -- what did you hear about the old worlds out past the rim?
 
 #(BLAZE_IS)	spathi-019.ogg
-The Shofixti were half feral, as you know, having been uplifted by the Yehat
-just a few decades before the start of the war.
-Given their habit of detonating those suicidal, so-called `Glory Devices' in combat
-it came as no particular surprise to me when, upon the arrival of the Ur-Quan primary task force at their homeworld
-the Shofixti caused their sun to explode in a colossal supernova
-destroying the entire planetary system, and not incidentally dozens of Ur-Quan Dreadnoughts!
-(Snork-snork-snork!)
+My scanners caught echoes of a garrison out at Delta Gorno that blew up their OWN sun
+just to singe an approaching Stillness armada! Can you imagine?!
+Blowing up your own star instead of running away at maximum warp?! Pure lunacy! (Snork!)
 
 #(what_about_moonbase)
-What is happening at the base on Luna then?
+Did you check out that glowing Rift Relay on Lantern Tether?
 
 #(SET_UP_BASE)	spathi-020.ogg
-We decided that if the Earthlings figured out we had abandoned the base on Luna
-they would be more likely to try something sneaky.
-So we rigged up some old service androids and ordered them to drive around on the lunar surface in bulldozers,
-endlessly pushing around the same piles of dirt.
-In addition, we connected the base's local radio transmitter to an audio Melnorme FunRom
-called `Winky's Happy Night', hoping that they would think we were still there.
+I zoomed past Lantern Tether at full throttle! Just an automated Arilou-Precursor pylon
+humming green and broadcasting 'STILLNESS MARGIN STABLE' on loop.
+Zero monsters, zero explosions -- honestly my second-favorite moon in the whole Drift!
 
 #(what_about_ilwrath)
-What happened to the Ilwrath stationed in this system?
+Are any other Orion species stranded out here with us?
 
 #(ABOUT_ILWRATH)	spathi-021.ogg
-The Ilwrath contingent were supposed to be the toughest ridge-crest, er
-the most rigid flipper, no
-ah yes - the BACKBONE of the Earthguard force; but they departed the system en masse
-not long after the last Ur-Quan Dreadnought vanished from this region of space.
-They claimed to have received a direct order from their Gods of Evil and Darkness,
-who had grown dissatisfied with the Ilwraths' passivity
-and wanted them to kill or at least torture someone soon.
-Personally, I believe they just got bored and went off to have some fun.
+Besides you, Caretaker Laleel, Trader Krell's overpriced Bridge-Ship, and my panicking cousins?
+Well, the Orz are poking their creepy happy tentacles up through Below at the Smiling Reef,
+AND I swear I picked up genuine human radio static hiding in lead bunkers out past Betelgeuse!
 
 #(what_about_other_spathi)
-What happened to the other Spathi ships?
+Wait -- how did OTHER Spathi end up in the Pale Drift with you?!
 
 #(really_thousands)
-Hundreds? Come on.
+Come on, Clench -- how many ships actually made it through?
 
 #(SPATHI_ARE)	spathi-022.ogg
-Over the past years, it became necessary to redeploy strategically some of our Earthguard forces
-to our homeworld in case of a sudden surprise attack by a vicious, unrelenting alien race which we Spathi call
-The Ultimate Evil!
+An entire Spathi Rapid-Retreat Flotilla happened to be fleeing an entirely unrelated rumor
+near Falayalaralfali when the Pale Door snapped open and vacuumed half a convoy straight in!
+Now they're all hiding from what the High Council officially calls: THE ULTIMATE QUIET!
 
 #(what_enemy)
-Who or what is this `Ultimate Evil'?
+You mean the Stillness? That's what you're calling 'The Ultimate Quiet'?
 
 #(ENEMY_IS)	spathi-023.ogg
-As yet, the Ultimate Evil remains largely unmanifest, and its powers and exact intentions are still a bit obscure
-since it lurks just outside the range of even the most sensitive, long-range detectors
-which we feel gives conclusive evidence as to The Ultimate Evil's nefarious intent.
+EXACTLY!! Think about it, Captain: an enemy so terrifying you can't even remember why
+you're supposed to run away from it!! For a Spathi, forgetting how to panic is a fate
+literally worse than extinction!
 
 #(when_ilwrath)
-When do you expect the Ilwrath to return?
+When do your cousins plan on coming out of their bunker?
 
 #(THEN_ILWRATH)	spathi-024.ogg
-Well, when they were pushing up into HyperSpace 18 years ago, we asked them that very question
-and I think they said something to the effect of
-`Real Soon'.
+Right after YOU seal the Threshold, defeat every Void-Shard, and send them a notarized
+certificate guaranteeing zero monsters within five hundred light-years!
 
 #(why_you_here)
-Why are you still here, Captain Scout Clench?
+Why didn't you fly straight to Clench's Refuge to join your cousins?
 
 #(DREW_SHORT_STRAW)	spathi-025.ogg
-Since it was our most powerful and unforgiving masters, the Ur-Quan, who stationed us here
-we knew it would be grossly stupid to disobey them completely
-but we decided that it would be okay to send just one ship home.
-We used one of our most ancient and solemn rituals, Puun-Taffy, to pick the lucky ship.
-Then... some months later, we decided that it wouldn't REALLY hurt if we sent one more ship home
-and then later we sent another, and then another... well, you get the idea.
-Alas, as fate would have it, when the final ritual was performed
-I, Scout Clench, was left here alone, for as even the most immature encrustling knows
-there must always be one Spathi who picks the short Ta Puun stick.
+Because my HyperSpace coil cracked when I bounced off Quiet Rim's ring!
+And when I radioed my cousins for a tow, they held an emergency solemn vote of Puun-Taffy
+and unanimously decided that leaving ME out here as an early-warning tripwire was
+'a noble sacrifice they were fully willing to make!'
 
 #(how_many_crew)
-How many crew do you have aboard?
+How many Spathi are actually crammed inside that Eluder?
 
 #(JUST_ME)	spathi-026.ogg
-I am undone! You are far too clever for a poor Spathi like me
-and now I must submit to your superior, alien intellect.
-I guess I am not revealing any truly important secrets if I tell you
-that each of my species' Eluder-class Voidships typically holds 30 Spathi crewmen
-though at present my vessel, the StarRunner, is not up to full complement
-due to the needs of my homeworld in their resistance against the Ultimate Evil
-and in fact my vessel is somewhat understaffed right now
-seeing as how I am the only Spathi on board, which is a bit frightening as I am sure you can understand.
+All right, all right, you caught me! My tactical bluff has collapsed!
+Normally an Eluder carries a full nervous crew, yet right now it's just me, my twin
+forward blasters, my double rear homing torpedoes, and three crates of emergency comfort-kelp!
+Being all alone in the Pale Drift is deeply bad for my blood pressure, Captain!
 
 #(THOUSANDS)	spathi-027.ogg
-Dozens -- that is to say, scores and perhaps even hundreds of my brethren stride through the corridors
-of this specially modified, super-efficient, mass-destruction-oriented starship
-which could lay siege to an entire planetary system should we choose to do so
-which, fortunately for you, we have decided not to do, today.
+Dozens -- nay, HUNDREDS of elite, battle-hardened Spathi commandos pacing these corridors,
+all waiting for my word to unleash twin blasters and double rear torpedoes!
+(Please don't run a bioscan, Captain...)
 
 #(full_of_monsters)
-The galaxy teems with threatening monsters. Are you happy here -- alone and vulnerable?
+The Pale Drift is full of Void-Shards and Still Zones. Aren't you terrified sitting here alone?
 
 #(HOW_TRUE)	spathi-028.ogg
-How true, Captain, how true!
-In truth, just between us, during the past seven years, I have been quite ill at ease
-and yet now I find myself enjoying your company, this witty dialog
-and the presence of your huge, powerful, death-dealing starship which being my friend
-you would certainly feel compelled to use in order to save me from any hostile lifeforms
-who threatened me with death.
+TERRIFIED doesn't even scratch the surface, Captain! Every time a meteorite taps my hull
+I nearly eject my own life-support pod!
+Whereas flying right behind YOUR enormous, heavily armed Precursor flagship...
+now THAT sounds statistically survivable!
 
 #(join_us)
-I'm sure you'd feel a lot safer if you were with us. Come on, Scout Clench, join our fleet!
+Come on, Clench -- fly escort with the Vanguard. You'll be way safer with us!
 
 #(WILL_JOIN)	spathi-029.ogg
 Wait -- you'll let me fly behind your big armored Precursor hull where the Stillness can't reach me?!
 DEAL!! Scout Clench reporting for ultra-cautious escort duty, Captain!
 
 #(WONT_JOIN_1)	spathi-030.ogg
-Well... I really want to
-but I am just not sure that under the present circumstances
-joining you in your exciting and also dangerous space-adventures would be the best course of action right now
-because the Ur-Quan could return at any minute and the punishment they would bestow on me for such treason
-would make any other horrible death seem like big fun by comparison.
-Thanks for the offer, though.
+Tempting, Captain, truly tempting -- except you're clearly planning to fly straight INTO
+the Threshold where the Stillness lives! My instinct is yelling 'DANGER!' at maximum volume!
 
 #(give_ship_or_die)
-Give us your ship or you will be destroyed!
+Join my fleet right now or we blast your pod off this moon!
 
 #(WONT_JOIN_2)	spathi-031.ogg
-You build a strong case, Captain.
-Here I am, alone and undefended on the surface of a hostile alien world.
-Above me you hover in orbit, encrusted with beam guns, missile launchers and other, more dreadful weapons.
-So I think to myself: Scout Clench, is it prudent to remain here, as vulnerable as a moltling on a skillet?
-`NO', I answer myself, `JOIN THE HUMAN - HE IS KIND AND GOOD!'
-But then a wicked voice whispers:
-`beware... the human is tricking you! If you join him, you will die alone, in the cold of space.'
-And for reasons beyond my understanding, Captain, this voice overwhelms the other
-and so I must remain here...largely against my will.
+Ooh, tough bargaining! On one claw, staying on Quiet Rim means getting eaten by the Stillness.
+On the other claw, flying with YOU means charging into Void-Shard broadsides!
+Hold on, let my panic glands argue this out for another second...
 
 #(WONT_JOIN_3)	spathi-032.ogg
-Twice before you have asked this question, Captain. Will the third time be the charm?
-Alas, I fear not.
+Twice you've tried to recruit me into heroics, Captain -- my cowardice is still winning!
 
 #(GEE_THANKS)	spathi-033.ogg
-Gee, thanks.
+Gee, thanks for the vote of confidence, Captain.
 
 #(changed_mind)
-I've changed my mind. We'll attack you.
+Changed my mind -- power up weapons!
 
 #(youre_forgiven)
-We understand that sometimes these tragic misunderstandings happen. We grieve, but are not bitter.
+Relax, Clench -- no hard feelings about the itchy trigger finger.
 
 #(THANKS_FOR_FORGIVENESS)	spathi-034.ogg
-Whew, thanks! For a minute there, I thought you were going to kill me!
+Oh WHEW!! My eye-stalks almost retracted all the way into my boots!
 
 #(HATE_YOU_FOREVER_SPACE)	spathi-035.ogg
-I fear to face you in combat, but I know if I do not, you will just grow stronger with each passing week.
-Therefore I must face you now.
-I set the thrusters to maximum, close my eye, and begin pressing the fire stud wildly.
+You're even scarier than the Stillness, Captain!! Engaging maximum thrusters,
+closing BOTH eyes, and spamming every single rear homing torpedo I have!!
 
 #(INIT_ANGRY_HELLO_SPACE)	spathi-036.ogg
-You are mean, cruel and deceitful. I suspect you are an Ilwrath in ape's clothing.
-What do you want?
+YIKES!! It's the trigger-happy human from the Vanguard!! Why are you shooting at US
+when there are actual eldritch Void-Shards out there?!
 
 #(SUBSEQUENT_ANGRY_HELLO_SPACE)	spathi-037.ogg
-Ah, Mister Nasty is back. I wonder what he wants today? Peace, Happiness, Joy for all?
-No, I fear, death and unmitigated destruction is his traditional fare.
-Am I correct?
+Oh no, Captain Scary is back! Please tell me you're here to apologize and NOT to test
+your shiny new Hellbore cannons on our escape pods!
 
 #(INIT_NEUTRAL_HELLO_SPACE)	spathi-038.ogg
-Surprise and Terror!
-I am greeted by the smooth and hostile face of our old enemy, the Hootmans
-no... the Huge-glands, no, I remember, the Hunams!
+AAAH!! Surprise and Mild Cardiac Arrest! It's the loud human flagship from the Lantern!
+Please keep your weapons pointed strictly at the Stillness, Captain!
 
 #(SUBSEQUENT_NEUTRAL_HELLO_SPACE)	spathi-039.ogg
-Hello, Hunam, what would you like to threaten me about today?
+Hello again, loud human! Seen any terrifying Void-Shards we should avoid today?
 
 #(INIT_FRIENDLY_HELLO_SPACE)	spathi-040.ogg
-Hello friend Hunam! How nice to see you again. Kill anyone today?
+Hello, brave human shield -- er, friend! Keeping the Stillness busy for us?
 
 #(SUBSEQUENT_FRIENDLY_HELLO_SPACE)	spathi-041.ogg
-...No! No! Weapons Officer, don't fire! It's the Hunam again, you idiot!
-What! The viewscreen? What are you...oh.
-Hello Friend Hunam! How are you? We are just fine, real swell.
-No problems at all! Just fine. No problems at all!
+...NO! Don't hit the Panic Button, you idiot, it's our human friend from the Vanguard!!
+Oh -- is the comm live?! Hello Captain! Everything's totally calm and brave over here!
 
 #(INIT_ALLIED_HELLO_SPACE)	spathi-042.ogg
-Hello Captain Ally Hunam! We are here in this place at this time
-just like you -- how wonderful.
+Greetings, Captain Ally of the Lantern Accord! Reporting for brave, long-range,
+preferably behind-an-asteroid escort duty!
 
 #(SUBSEQUENT_ALLIED_HELLO_SPACE)	spathi-043.ogg
-Ah, Hunam! I was just wondering... is Tuffa-Yuf still alive?
-Have you seen him, is he well?
-He was sent to your The Lantern a while ago
-to captain an Eluder vessel as part of our mutual assistance pact.
-Rest assured, he will be an excellent addition to your elite force.
-Those weeks of intense training always result in an officer of the highest caliber.
-If you see him, please let him know
-that I still consider his debt valid, and expect prompt payment.
-Thank you.
+Hey Captain! Did Cousin Clench make it back to the Lantern Dockyard in one piece?
+If you see him in the mess hall, tell him he still owes me forty Bridge Credits
+for that lucky lead-lined anti-Stillness hat!
 
 #(give_info_space)
-Spathi - though we are not on the best of terms, would you please give me some information?
+Wait -- before you run away, got any news from the Pale Drift?
 
 #(HERES_SOME_INFO)	spathi-044.ogg
-Gladly, and here it is - now listen carefully for I will only say it once.
-Do not ask favors of people you routinely ambush and murder.
+Here's a priceless piece of Drift survival wisdom: don't shoot at the jumpy Spathi
+and then expect them to draw you a treasure map!
 
 #(we_sorry_space)
-Hey, look. We've made mistakes, I admit it! But we'll just be friends, hmmm?
+Hey, sorry about the rough start -- let's call a truce against the Stillness!
 
 #(APOLOGIZE_AT_HOMEWORLD)	spathi-045.ogg
-My soul is warmed by your sincere and heartfelt words.
-It is decided -- we shall be friends forever.
-However, I soon must go about my duties, and sadly we may never see each other again.
-I will remember you forever, Captain.
-And as your new friend, I can confide that should you decide to make a more general plea to the Spathi
-say for your past deeds of thuggery
-you would be well advised to seek the High Ruling Council at Clench's Refuge.
-Goodbye...friend.
+A truce?! Music to my trembling ears! Tell you what -- if you want an official pact
+with the whole refugee fleet, swing by Clench's Refuge and bring snacks!
+Now if you'll excuse me, I have to go hide behind a nebula. Bye!
 
 #(we_fight_again_space)
-This battle stuff is fun! Let's do some more of it!
+Less talking, more dogfighting -- raise shields!
 
 #(OK_FIGHT_AGAIN_SPACE)	spathi-046.ogg
-Aghk! You are twisted and perverse! You deserve to die.
+AIEEEE!! You're completely unhinged! Launching rear torpedoes!!
 
 #(bye_angry_space)
-Don't go away mad, Spathi. Just go away.
+Go hide in your bunker, Clench.
 
 #(GOODBYE_ANGRY_SPACE)	spathi-047.ogg
-I would like to suggest a new plan for you, Hunam:
-depart this region of space, and never return.
+Gladly!! Maximum reverse thrust!!
 
 #(look_weird)
-Man! You look weird -- all those claws and your gooey eyeball. Yuck!
+You know, seeing you panic inside that brass fishbowl helmet is pretty hilarious.
 
 #(YOU_LOOK_WEIRD)	spathi-048.ogg
-Beauty is in the eye of the beholder.
+Hey! This brass fishbowl keeps out BOTH vacuum AND Stillness whispers!
 
 #(no_look_really_weird)
-No, it's not. You are plain, dog ugly.
+Seriously though, your eye-stalks are fogging up the glass.
 
 #(NO_YOU_LOOK_REALLY_WEIRD)	spathi-049.ogg
-Oh yeah? Oh YEAH!?
-Well...
-You are too.
+Well... well your flat pink face isn't winning any pageants either, Captain!
 
 #(come_in_peace)
-We are on a peaceful mission through the Cosmos.
+Relax -- we're on a peaceful mission to save the Pale Drift.
 
 #(AGAINST_NATURE)	spathi-050.ogg
-Two aspects of your last statement defy the course of nature as I know it.
-First
-`Peace' as you call it, is an illusion.
-If you have `Peace', you simply haven't yet seen the thing that's trying to kill you.
-Second
-Peaceful missions through the Cosmos rarely require weapons large enough to punch holes through a small moon.
+Two tiny flaws in that claim, Captain!
+First: 'peace' in the Pale Drift just means the Void-Shard hasn't drifted out of the mist yet.
+Second: peaceful diplomats rarely fly a Precursor dreadnought with twin fusion cannons!
 
 #(prepare_to_die)
-Are you prepared to die today, Spathi?
+Prepare to meet your doom, Clench!
 
 #(ALWAYS_PREPARED)	spathi-051.ogg
-We Spathi are always prepared to die, we know just what to do.
-It goes something like this
-AIEEEE! No! Please be merciful! Not my claw! Please, no! I beg of you! The Pain! NO!
+Oh, we Spathi practice our doom speech every morning! It goes:
+AIEEEE!! NOT THE HELMET!! PLEASE, I HAVE FOURTEEN THOUSAND COUSINS!! MERCY!!
 
 #(since_friendly_give_stuff)
-Since we are now friends, it is customary for you to give us things.
+Since we're both stranded from Orion, care to share supplies?
 
 #(GIVE_ADVICE)	spathi-052.ogg
-Certainly, perhaps beginning with some advice.
-Don't presume we are stupid.
+Happily! Here's some free advice: never bet your lunch money against Trader Krell.
 
 #(whats_up_space_1)
-Friend Spathi, what important facts can you relate?
+Heard any strange rumors across the Drift lately?
 
 #(GENERAL_INFO_SPACE_1)	spathi-053.ogg
-I guess the only event of importance I know about concerns the low and stupid Umgah
-whose pranks we must suffer on a regular basis.
-At least we have removed one source of their annoying jokes -- an unusually strong HyperWave 'Caster
-which they used on several occasions to impersonate such frightening characters as
-the Grand Master Planet Eaters
-Jud the Ineffable Vug
-and Killmaster 18.
-Needless to say, we did not fall for any of their high jinks.
-In fact, we succeeded in taking from the Umgah their precious 'Caster,
-thus ending their attempts at sick levity.
+Listen to this! Our sensors caught creepy prankster signals broadcasting fake voices
+out near the static ruins -- pretending to be ancient Precursor gods and 'Planet Eaters'!
+Classic static-cult nonsense. Still scared the slime out of my navigator, though!
 
 #(bye_friendly_space)
-Goodbye, Spathi, I hope you remain well.
+Stay safe out there, Clench. Watch for Still Zones.
 
 #(GOODBYE_FRIENDLY_SPACE)	spathi-054.ogg
-Goodbye, Hunam, I hope you aren't eaten by monsters.
+Bye, Captain! Don't let the Voice of Below eat your name!
 
 #(looking_for_a_few_good_squids)
-Let me be frank. We seek allies.
+We're building a coalition to seal the Threshold. Join us!
 
 #(URQUAN_SLAVES)	spathi-055.ogg
-In case you have not forgotten, we are bonded to the Ur-Quan as slaves.
-The punishment for the plan you propose can be described as `Death'.
+Fight the Stillness Void-Shards AND the Threshold?!
+Captain, our official Spathi survival handbook files that right under 'Immediate Vaporization!'
 
 #(why_slaves)
-That brings up a good point. If you are such cowards, why do you fight for the Ur-Quan?
+If you're so terrified of the Drift, how did your ships survive out here at all?
 
 #(UMGAH_TRICK)	spathi-056.ogg
-This is a sad tale, so do not even try to contain your tears.
-After the Ur-Quan demolished the Ilwrath, they turned the force of their Armada against us Spathi.
-The term `rapidly subjugated' would best describe what happened next.
-When the Ur-Quan arrived at Clench's Refuge, there was a great ceremony.
-Part of that ceremony involved blasting portions of our planet's surface into radioactive dust
-and this part we did not enjoy.
-But the worst was yet to come.
-Our leaders were called into the command chamber of Ur-Quan Lord 1's dreadnought
-where they were read a long and complicated document explaining the choices given new slaves.
-When our leaders heard the term `forever encased' and `impenetrable shield'
-they grew over-excited, I'm afraid, and made a fatal error.
-The decision was to be transmitted to the Ur-Quan via one of two rods, one colored black, the other white.
-Our leader handed the white rod to one of the Ur-Quan's servants, signifying `Fallow Slavery',
-but the servant somehow exchanged rods and handed the Ur-Quan Lord a black rod
-indicating our desire to become fighting slaves!
-By the time we learned of the switch, it was too late -- the Ur-Quan would not permit a change in status.
-Following that most tragic day, we were forced to assume the role of an Ur-Quan star-thug.
-We tried to avoid combat, but the Ur-Quan gave us three warnings, each more strident than the last.
-When we learned that there would be no fourth warning, simply annihilation
-we attended to our new role with improved vigor.
-Oh, and perhaps you have already guessed -- the Ur-Quan's servant who made the switch
-was an Umgah.
+Pure, weaponized cowardice, Captain!
+When the fatigue-storm dumped our convoy into the Pale Drift, our High Council immediately
+upgraded our Eluders with twin blasters and DOUBLE rear homing torpedoes --
+so we can sprint away at 50 thrust while blowing up anything rude enough to chase us!
+Plus we never, EVER answer creepy whispers from Below. Works like a charm!
 
 #(tell_us_about_you)
-What can you tell us of your species?
+How are the Spathi holding up forty thousand light-years from Spathiwa?
 
 #(ABOUT_US)	spathi-057.ogg
-We can best be described as `Meta-Mollusks'
-possessing the best qualities of both the clam and the Dravatz, which is not native to your world.
-We are intelligent and clever, though you would never call us cunning.
-Each day when we awaken we call forth the traditional Spathi prayer
-`Oh God...Please don't let me die today! Tomorrow would be so much better!'
+Surprisingly well, once we bolted twelve extra locks onto our airlocks!
+Every morning we recite the Pale Drift Spathi Prayer:
+'Please don't let the Stillness erase me today -- erase someone brave and loud instead!'
 
 #(what_you_really_want)
-But what do you really want out of this great mystery called `Life'?
+Be honest, Clench -- what do you really want out of this whole exile?
 
 #(WANT_THIS)	spathi-058.ogg
-I want to live forever, with no pain whatsoever, owning vast personal property plus a company of nubiles.
-If this is in your power to give, I beg of you to do so.
+I want YOU to seal the Threshold, reopen the Long Door Home, drop me off on a warm
+beach back on Spathiwa, and never mention QuasiSpace in my hearing ever again!
 
 #(how_about_alliance)
-Under the circumstances, I think it would be best if you allied with Earth immediately.
+Come on -- ally with the Lantern Accord right now!
 
 #(SURE)	spathi-059.ogg
-Sure, consider it done. Allies to the bitter end.
-NOT!
+Sure! Right behind you into the jaws of cosmic oblivion! ...NOT!!
 
 #(part_in_peace)
-We leave as we came, in peace.
+All right, we'll leave you in peace.
 
 #(KEEP_IT_SECRET)	spathi-060.ogg
-Look, can we keep this as a secret between the two of us?
-It's really rather embarrassing.
+Psst -- don't tell the Korrak or the Penitents where our Refuge is, okay?
 
 #(heard_youre_cowards)
-We have heard that you are a race of cowards. Is this true?
+Even in a brand-new star cluster, Spathi are still professional cowards, huh?
 
 #(DARN_TOOTIN)	spathi-061.ogg
-Yes, absolutely, and with no qualifications.
-This system has kept us alive for millennia, and we see no reason to change it now.
+Darn tootin'! Look around the Pale Drift, Captain: half the brave heroic civilizations
+went Numb, while the panicking Spathi are still kicking and fully caffeinated!
 
 #(wanna_fight)
-Wanna fight?
+Want to test those new double rear torpedoes against us?
 
 #(YES_WE_DO)	spathi-062.ogg
-Er... Yeah, we do.
+Er... sure! Totally fearless! Ready to rumble!
 
 #(so_lets_fight)
-So let us fight.
+Great -- weapons hot!
 
 #(OK_LETS_FIGHT)	spathi-063.ogg
-Okay, let's fight. Here we go. We're rarin' to fight.
+Yeah! Right after I finish polishing my panic button! Any second now!
 
 #(so_lets_fight_already)
-So let's fight, already!
+Come on, stop stalling and fight!
 
 #(DONT_REALLY_WANT_TO_FIGHT)	spathi-064.ogg
-Oh! Um... we changed our minds. We don't want to. Sorry.
-(Pwappy, you idiot! I told you that wouldn't work!)
+Okay, we changed our minds! Nobody wants to fight a Precursor flagship!
+(I told you the tough-guy act wouldn't fool them!)
 
 #(attack_you_now)
-Evil squid -- Prepare to Die!
+Enough games, Clench -- open fire!
 
 #(YIPES)	spathi-065.ogg
-I can't believe this!
-Not only is the Hunam alien unreasonably hostile but he doesn't even know his biological analogs!
-We are much more closely related to Earth clams and
-what was that, Weapons Officer? His ship approaches with shields up and weapons armed...
-Yipes!
+YIPES!! Shields up, thrusters to MAXIMUM, drop BOTH rear torpedoes!!
+I knew we should have stayed inside the bunker!!
 
 #(whats_up_space_2)
-Hi folks, what's new?
+Hey Clench -- any fresh QuasiSpace or Drift rumors?
 
 #(GENERAL_INFO_SPACE_2)	spathi-066.ogg
 Psst! My long-range coward-sensors picked up the natural Arilou Pale Door <% comm.swapIfSeeded("between the ", "by the ") %><% comm.getConstellation("Circini and Chandrasekhar", "arilou") %><% comm.swapIfSeeded(" star clusters", " star system") %>!
 Opens for 8 whole days every month starting the 14th -- or just fire your Pale Door Key!
 
 #(give_us_info_from_space)
-Allies, grant us the boon of your wisdom.
+Any new intel from the Spathi coward-network?
 
 #(GET_INFO_FROM_SPATHIWA)	spathi-067.ogg
-Stuck as we are, here out in deep space, we learn little of interest.
-I suggest you consult the more interesting folk at Clench's Refuge.
+Out here on patrol we mostly just stare at radar shadows and panic.
+Swing by Clench's Refuge if you want the High Council's official gossip!
 
 #(give_us_resources_space)
-Please share your mineral wealth with us, as allies.
+Got any spare Drift ore to share with the Lantern Accord?
 
 #(GET_RESOURCES_FROM_SPATHIWA)	spathi-068.ogg
-As you wish. Our waste recycling unit is at your disposal.
-There you will find quantities of methane, sulfurous gas, and some interesting organic compounds.
-Feel free, take all you want.
+Certainly! Please help yourself to the contents of our panic-induced waste recycling tank --
+rich in methane and existential dread!
 
 #(what_do_for_fun)
-What do you guys do for fun out here in deep space?
+What do Spathi even do for fun while hiding in the Pale Drift?
 
 #(DO_THIS_FOR_FUN)	spathi-069.ogg
-We used to be bored, but then we bought this cool entertainment product.
-It simulated a grand adventure through a thousand parsecs of hostile space
-where we met interesting aliens, uncovered the secrets of a long-lost superior race
-and eventually, to save our world from destruction, we had to face the dread...
-never mind, I can tell you aren't really interested.
+We found this amazing old Precursor sim-game aboard a wreck! You fly a modular starship
+across an uncharted cluster, befriend crystal bell-makers and mushroom archivists,
+and try to seal a cosmic tear called the Pale Door... wait, why are you staring at me like that?
 
 #(bye_ally_space)
-Goodbye, Friend Spathi. I hope your journey is a safe one.
+Keep those rear torpedoes handy, Clench. See you around the Drift!
 
 #(GOODBYE_ALLY_SPACE)	spathi-070.ogg
-Same to you.
+Fly brave, Captain -- we'll cheer loudly from three sectors back!
 
 #(OK_WE_FIGHT_AT_PLUTO)	spathi-071.ogg
 AAAH!! Fine! If you must know, my cousins hid near an <% comm.getColor("Orange", "spathi") %> star! Now let me run away!
 
 #(join_us_nomad)
-I'm sure you'd feel a lot safer if you were with us. Come on, join our fleet!
+You're way safer flying wing with the Vanguard -- join our fleet, Clench!
 

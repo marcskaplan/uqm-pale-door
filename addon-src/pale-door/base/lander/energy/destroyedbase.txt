@@ -1,0 +1,14 @@
+#(DESTROYED BASE 1)
+---- ORBITAL FORENSICS -- STRIPPED WAYSTATION ----
+This Drift waystation is a hollow shell. Its reactor ran dry years ago and
+its escape pods vanished into the mist. Stranger still: every alloy rib and
+conduit has been cleanly arc-cut and stripped down to bare bulkheads.
+High-voltage scoring across the airlocks matches runaway Relay Drones
+harvesting raw mass across the silent rim.
+
+#(DESTROYED BASE 2)
+---- ORBITAL FORENSICS -- SILENT HULK ----
+Another abandoned Pale Drift station picked clean down to the framing.
+No bodies, no distress logs -- only arc-welder scorch marks left behind
+by self-replicating salvage drones feeding on dead metal.
+

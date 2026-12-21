@@ -37,67 +37,57 @@ lost Precursor evacuation trail leading past ten Rainbow Worlds to an Eleventh B
 We just landed right in its backyard.
 
 #(what_factors)
-What are these `unavoidable factors'?
+What are these 'unavoidable Guild factors' you keep hinting at, Krell?
 
 #(FACTORS_ARE)	melnorme-006.ogg
-First and foremost among these factors
-is our unwillingness to GIVE away information
-about our history, psychology and mental powers,
-our unique physiology,
-the exact locations of homeworlds,
-or our potentially ominous, long-range plans.
-However, these important and relevant pieces of information
-ARE available, for a nominal sum of Credits.
+First and foremost among them is the Melnorme Guild's sacred aversion to GIVING away
+charts of forty-thousand-light-year exiles, Precursor Anchor schematics, private dossiers
+on who truly cracked QuasiSpace, or our own quietly lucrative plans for the Eleventh Beacon.
+Naturally, every single one of those revelations is available for a modest sum of Bridge Credits.
 
 #(what_about_universe)
-Do you have any information which might be useful to us?
+Do you have intelligence on the Pale Drift that could actually keep us alive?
 
 #(NO_FREE_LUNCH)	melnorme-007.ogg
-Absolutely.
-Our primary trade good IS information.
-Why, right here on my display screen, I have something
-which I am certain would be of incalculable value to you!
-We can discuss the details of this VERY significant information
-later, when we have established normal trading procedures
-at which time we shall also discuss the nature of our fees.
+Oh, Captain -- I have a ledger here that would make Caretaker Laleel's eyelids twitch!
+Star coordinates, buried Anchor relics, what the Stillness actually feeds on, and why
+the Arilou didn't tell you the whole truth about the fatigue-storm.
+Establish a Bridge Credit account first, and we shall turn curiosity into survival.
 
 #(giving_is_good_1)
-Fees! Surely your culture is far beyond such pettiness as money?
+Credits?! We're both stranded forty thousand light-years from Sol -- shouldn't we help each other?
 
 #(GIVING_IS_BAD_1)	melnorme-008.ogg
-You are of course correct.
-We long ago abandoned currency,
-and now only deal with commodities that have intrinsic value, such as valuable information.
+Sentimental nonsense, Captain! Panic causes inflation; disciplined trade keeps civilizations sane.
+Look around the Pale Drift -- half these worlds forgot their own names, yet my Bridge Credits
+remain backed by pure Precursor telemetry and indisputable value.
 
 #(giving_is_good_2)
-But our cause is just! Isn't altruism the highest pinnacle of morality?
+If the Stillness swallows the Drift, your Bridge Credits won't buy you a cup of tea!
 
 #(GIVING_IS_BAD_2)	melnorme-009.ogg
-No, it is not.
-In fact, in our culture, `giving'
-with no fair exchange of goods or services,
-is considered vulgar and inappropriate.
-Please do not mention this subject again.
+On the contrary, Captain: if I gave you everything free, you'd rush blind into a Void-Shard
+and waste my finest customer. Fair exchange sharpens the mind -- and in the Pale Drift,
+a sharp mind is the only thing keeping Below from smoothing you flat. Now drop the charity talk.
 
 #(get_on_with_business)
-Shall we begin trading now?
+Fine, Krell. Open the Bridge ledger -- let's trade.
 
 #(trade_is_for_the_weak)
-`Trade' is for the weak.  We TAKE what we want!
+Forget your ledger, Krell. Out here, we take what we need!
 
 #(WERE_NOT_AFRAID)	melnorme-010.ogg
-We reel with inchoate fear, and are thrown into a sudden panic.
-Being peaceful by nature
-we would no doubt be unprepared for your sudden hostility
-were it not for the excellent weapon system we bought from the Keel-Verezy just last month.
-A weapon system which is fully locked on your command bridge, by the way.
+Oh dear -- my knees are practically rattling in my gold-trimmed boots!
+Stranded in the Pale Drift I may be, Captain, yet I spent the last six months tuning my
+Bridge-Ship's plasma capacitor and EMP disruptor on stray Void-Shards.
+Both barrels are currently locked onto your Vanguard's forward bridge, by the way.
 
 #(no_trade_now)
-We cannot continue this conversation. Goodbye.
+Not right now, Krell. Keep the Bridge-Ship warm.
 
 #(OK_NO_TRADE_NOW_BYE)	melnorme-011.ogg
-When you wish to trade with us, seek any supergiant star system.
-We shall be there.
+Whenever you need fuel, Precursor blueprints, or uncomfortable truths about the Pale Drift,
+look for my Bridge-Ship orbiting any giant star.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_1)	melnorme-012.ogg
 Welcome back to Krell's Bridge-Ship! Ready to trade Drift data for Precursor tech?
@@ -115,193 +105,157 @@ Trader Krell at your service! Still collecting biological scans and Rainbow Beac
 Well met in the mist, Captain! Let us balance our Bridge Credit ledgers.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_6)	melnorme-017.ogg
-Your arrival was predicted by our Tzo crystal's vibrations.
-We already know why you are here and what you need from us; however
-etiquette requires that we act as though we are ignorant of your desires.
+My crystal ledger hummed three minutes before you dropped out of HyperSpace, Captain.
+Etiquette demands I pretend to be surprised -- though we both know your cargo bay is itching
+to offload fresh Drift biology.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_7)	melnorme-018.ogg
-This very morning, I was just saying to subordinate Ochre
-`Fe-Fi-Fo-Fum! I smell the feet of a Hu-Hu-Man!'
-We laughed and laughed. What a synchronicity!
+I was just brewing a pot of genuine Orion amber-leaf when your Vanguard's loud human static
+rattled my teacup! Refreshing, honestly -- the rest of the Pale Drift is getting far too quiet.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_8)	melnorme-019.ogg
-I must warn you, Captain
-this is the time of the month we Melnorme drive exceptionally hard bargains.
-Beware!
+Fair warning, Captain: the Stillness brushed my outer hull this morning, which puts me in a
+decidedly unsentimental mood for haggling. Bring your best scans.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_9)	melnorme-020.ogg
-LOOK OUT!
-Hoy! What a close call!
-Captain, why did you try to run down that Keel-Verezy vessel!?
-You almost smashed it into flinders!
-What!? You didn't see it? Surely you -- oh
-Never mind.
+WHOA -- watch your port thrusters, Captain! You nearly clipped a passing QuasiSpace eddy!
+You didn't see it? Ah, right... human eyes only register three dimensions. Never mind -- let's trade!
 
 #(HELLO_AND_DOWN_TO_BUSINESS_10) melnorme-021.ogg
-Welcome back, Captain! You are our favorite customer.
+Welcome back, Captain! Still the loudest, most profitable human within forty thousand light-years.
 
 #(whats_my_credit)
-What's my Credit balance, if you please?
+Check my Bridge Credit balance, Krell.
 
 #(HELLO_SLIGHTLY_ANGRY_1)	melnorme-022.ogg
-So, the violent one has returned.
-Have you come back to seek our forgiveness
-or to attack our defenseless vessel once more?
+Ah. The trigger-happy savior of the Pale Drift returns.
+Have you come to apologize for scorching my Bridge-Ship's paint, or to try your luck again?
 
 #(HELLO_SLIGHTLY_ANGRY_2)	melnorme-023.ogg
-You have disappointed us
-though to be truthful
-we had some hints that our relationship would be difficult at first
-due to your species' emotional immaturity.
+Disappointing, Captain -- truly disappointing. The Arilou boasted that human static was
+resilient, yet they neglected to mention it came paired with impulse-control issues.
 
 #(HELLO_SLIGHTLY_ANGRY_3)	melnorme-024.ogg
-We require a formal apology.
+We do not reopen the Bridge ledger without a formal apology, Captain.
 
 #(explore_relationship)
-Can we discuss establishing an alliance?
+Can we put that skirmish behind us and talk alliance?
 
 #(EXAMPLE_OF_RELATIONSHIP)	melnorme-025.ogg
-Your question reveals a certain lack of understanding
-about the nature of friendly, inter-species relationships. 
-We shall clarify the situation. 
-If you wish to be friends with someone
-never, EVER
-shoot wads of super-heated plasma at them. 
-Is this clear?
+Let me explain a foundational principle of Melnorme diplomacy, Captain.
+When you are stranded in an uncharted abyss with the ONE merchant who owns Precursor charts,
+you do NOT fire fusion bolts at his bridge. Is that sufficiently clear?
 
 #(excuse_1)
-Look, mistakes happen.  Don't get so bent out of shape!
+Come on, Krell -- the Pale Drift has everyone on edge. Accidents happen!
 
 #(NO_EXCUSE_1)	melnorme-026.ogg
-The Spathi once used a similar excuse
-after an unfortunate incident at their base on <% comm.getStarName("Algol", "algolites") %> IV.
-They didn't like the climate there
-so they decided to make `just a few minor, climatic adjustments.'
-Their equipment went haywire, they panicked and fled
-and the entire atmosphere was stripped off the planet
-much to the native Algolites sincere,
-though short-lived, regret.
+A charming excuse! Scout Clench's cousins tried a very similar one after they accidentally
+stripped the entire atmosphere off <% comm.getStarName("Algol", "algolites") %> IV while
+'adjusting the thermostat.' The native Algolites found the apology rather thin.
 
 #(excuse_2)
-Let's just forget our battle ever happened, ok?
+Let's just forget we ever traded fire, all right?
 
 #(NO_EXCUSE_2)	melnorme-027.ogg
-No.
+The Stillness forgets, Captain. Trader Krell keeps triple-redundant ledgers. No.
 
 #(excuse_3)
-What do you want from me, a formal apology?
+All right, what will it take to reopen trade -- a formal apology?
 
 #(NO_EXCUSE_3)	melnorme-028.ogg
-There is a small possibility that an apology would set things right.
-But it would have to be genuine.
+A genuine, humble, unambiguous apology might soften my accounting subroutines.
+Try saying it like you actually want to survive the Pale Drift.
 
 #(we_apologize)
-I apologize. I'm sorry. Please forgive me, I beg you.
+You're right, Krell. I apologize -- sincerely. Let's put the guns away.
 
 #(APOLOGY_ACCEPTED) melnorme-029.ogg
-Well, since you put it so nicely
-you seem so genuinely repentant
-we'll give you another chance to become trading partners with us.
-But don't ever attack us again
-Or the next time we won't be such nice guys.
+Now THAT sounded almost civilized! Very well, Captain -- your Bridge Credit account is restored.
+Just remember: try shooting my Bridge-Ship a second time, and my EMP coils won't be half so forgiving.
 
 #(so_we_can_attack)
-This seems like a great opportunity to attack you again.
+Actually, I just wanted you to drop your shields so we can finish this!
 
 #(DECEITFUL_HUMAN) melnorme-030.ogg
-Deceitful human!
+Treacherous little static-spark! Charging plasma capacitors!
 
 #(bye_melnorme_slightly_angry)
-I'm leaving now.  Goodbye.
+Fine. I'll leave you to your ledgers.
 
 #(MELNORME_SLIGHTLY_ANGRY_GOODBYE) melnorme-031.ogg
-Farewell, violent human.
+Fly carefully, violent human. The Drift remembers.
 
 #(HELLO_HATE_YOU_1) melnorme-032.ogg
-We thought you were a nice guy.
-Boy, were we wrong!
-Now go away and leave us alone.
+I genuinely thought you had the sense to save this cluster, Captain.
+Clearly I overestimated humanity. Get out of my sensor range.
 
 #(HELLO_HATE_YOU_2) melnorme-033.ogg
-So, the jerk is back.
-What do you want from us this time?
-Never mind, we don't want to know.
+Oh, look -- the pirate of the Pale Drift is back.
+Save your breath. My ledgers are permanently sealed to you.
 
 #(HELLO_HATE_YOU_3) melnorme-034.ogg
-We will hate you forever.
-It is no use coming back here in the hopes that we will ever change our minds.
-We won't!
+Not for ten million Rainbow Worlds would I sell you a single drop of fuel now, Captain.
+Take your chaos somewhere else.
 
 #(well_if_thats_the_way_you_feel)
-Die, eye-freak.
+Suit yourself, Krell. Battle stations!
 
 #(you_hate_us_so_we_go_away)
-Goodbye.
+Understood. Signing off.
 
 #(HATE_YOU_GOODBYE) melnorme-035.ogg
-Don't ever come back!
+Stay out of my orbit!
 
 #(WE_FIGHT_AGAIN) melnorme-036.ogg
-This time you shall pay for your transgressions!
+Then let my plasma cannon balance this account permanently!
 
 #(RESCUE_EXPLANATION) melnorme-037.ogg
-According to our scanners and other sensitive devices
-you are immobile in HyperSpace with no fuel reserves.
-This is a serious situation.
-Without fuel you shall drift here until your batteries exhaust themselves
-then your life-support will fail
-and you will expire
-unless, of course
-a hostile alien vessel finds you here helpless
-and annihilates you mercilessly.
-This has been known to happen.
+Oh dear, oh dear! My long-range gauges show the mighty Vanguard adrift in HyperSpace
+with bone-dry fuel tanks -- forty thousand light-years from Earth's tow-ships!
+Left here, your batteries will die, the Stillness will creep through your hull,
+and a passing Void-Shard will finish the quiet work for free.
 
-However
-as a gesture of good will, and in the spirit of friendship, we offer our assistance!
-For a nominal fee.
+Fortunately, Trader Krell believes in customer retention! I can pump emergency fuel
+straight into your tanks -- for a purely reasonable salvage fee.
 
 #(RESCUE_AGAIN_1) melnorme-038.ogg
-Once more we find ourselves in a position to help you.
-How wonderful.
+Stranded in the mist again, Captain? Good thing my Bridge-Ship tracks your beacon!
 
 #(RESCUE_AGAIN_2) melnorme-039.ogg
-Have you ever considered buying more fuel tanks?
-Just a friendly suggestion, Captain.
+Have you considered investing in High-Capacity Fuel Tanks, Captain? Just a thought!
 
 #(RESCUE_AGAIN_3) melnorme-040.ogg
-We have come to help you once more, Captain.
+Trader Krell's Drift Roadside Assistance, at your service once more.
 
 #(RESCUE_AGAIN_4) melnorme-041.ogg
-We MUST stop meeting like this, Captain!
-Ha, ha, ha!
+We really MUST stop meeting with empty gauges, Captain! Ha!
 
 #(RESCUE_AGAIN_5) melnorme-042.ogg
-Out of fuel again, eh, Captain?
+Out of fuel in the middle of the Pale Drift again? Let us consult the fee schedule.
 
 #(CHANGED_MIND)	melnorme-043.ogg
-Have you changed your mind
-and decided to accept our offer of assistance?
+Come to your senses before the Stillness drifts in, Captain? Ready for my tow offer?
 
 #(no_changed_mind)
-No thanks, I don't need your help right now.
+No thanks, Krell. I'll wait.
 
 #(yes_changed_mind)
-Perhaps I was hasty in refusing your offer. What was it again?
+All right, Krell -- tell me your rescue terms again.
 
 #(SHOULD_WE_HELP_YOU) melnorme-044.ogg
-Would you like us to help you at this time?
+Shall I hook up the fuel lines now, Captain?
 
 #(yes_help)
-Yes, I would appreciate your assistance. What is your fee?
+Yes -- pump the fuel. What's the damage?
 
 #(no_help)
-I don't need your help at this time. Maybe later, though.
+Hold off for now, Krell.
 
 #(RESCUE_OFFER)	melnorme-045.ogg
-You have no Credit balance in our mercantile computer
-and our scanners show that you possess no useful trade goods
-but, perhaps we can work out a special deal.
-In exchange for our giving you enough fuel to
+Your Bridge Credit account is empty and your biological banks hold nothing fresh,
+so we shall settle this in starship hardware.
+In exchange for pumping enough HyperSpace fuel to
 
 #(RESCUE_TANKS)	melnorme-046.ogg
 fill your tanks, we will take:
@@ -310,143 +264,122 @@ fill your tanks, we will take:
 get you home, we will take:
 
 #(take_it)
-I find I have no choice. I accept your offer... grudgingly.
+Highway robbery forty thousand light-years from Sol... fine. Take it.
 
 #(leave_it)
-This offer is absurd! I refuse.
+Not a chance, Krell. Keep your fuel.
 
 #(HAPPY_TO_HAVE_RESCUED) melnorme-048.ogg
-The exchange of fuel for equipment is complete.
-As always, it is a pleasure doing business with you.
-Goodbye, Captain.
+Fuel lines clear and hardware smoothly transferred to my hold.
+Remember: keep an eye on your orange gauge -- and try not to drift into a Still Zone!
 
 #(MAYBE_SEE_YOU_LATER)	melnorme-049.ogg
-Well then, we bid you farewell.
-We hope to see you again
-though with you sitting here, dead in space
-vulnerable and alone
-we won't hold our breath.
+Your choice, Captain. I'll keep my comm channel open in case the quiet out here
+changes your mind.
 
 #(GOODBYE_AND_GOODLUCK)	melnorme-050.ogg
-Good luck, Captain.
+Keep your tanks topped up, Captain.
 
 #(GOODBYE_AND_GOODLUCK_AGAIN)	melnorme-051.ogg
-Until we meet again, Captain.
+Until our orbits cross again, Captain.
 
 #(HELLO_PISSED_OFF_1)	melnorme-052.ogg
-The Human has returned.
-He hopes to either convince us of his sorrow over his past wrong-doings
-or he intends to compel us to give/render unreasonable bargains by force.
+Look who drifted back into plasma range. Have you finally come to pay reparations
+for assaulting the only neutral trader in the Pale Drift?
 
 #(HELLO_PISSED_OFF_2) melnorme-053.ogg
-Ahhh-YING!! Ahhh-YING! Ahhh-YING! Ahhh-Y
-Oh sorry, Captain. I was just meditating on the sorry state of your consciousness.
-Do you perceive any improvement?
+Hmph. I was just meditating on how peaceful the Drift might be without trigger-happy captains.
+Are you ready to make amends, or should I warm the EMP emitter?
 
 #(HELLO_PISSED_OFF_3)	melnorme-054.ogg
-Perhaps I can be of some assistance to you in this time of confusion and travail
-either make a sincere apology to us, or depart.
+Apologize and pay your debt, Captain, or leave my orbit immediately.
 
 #(beg_forgiveness)
-We beg your forgiveness for our unwarranted aggression.
+We were wrong to attack you, Krell. We want to make reparations.
 
 #(LOTS_TO_MAKE_UP_FOR)	melnorme-055.ogg
-Even if we were to accept your words as truth
-you have a lot to make up for.
+Words are cheap in a galaxy that forgets them, Captain. You owe my hull a great deal of repair work.
 
 #(you_are_so_right)
-We stand prepared to make reparations for our previous conduct.
+Name your reparations, Krell -- we need you on our side.
 
 #(ONE_LAST_CHANCE)	melnorme-056.ogg
-Hmm
-hmm... hmm... hmm.
-Oh, very well then.
-We will give you a single opportunity to compensate us
-for the damages you have inflicted upon our mercantile fleet
-with your unreasonable attacks in the past.
-We will not make this offer a second time.
-You will give us all non-essential hardware from your vessel
-immediately!
-Do you accept?
+Hmm... very well. One chance -- and only one -- to wipe your crimson ledger clean.
+Surrender all non-essential modules from your Vanguard as hull-damage compensation,
+and I will reopen my entire Pale Drift archive to you.
+Do we have a binding Guild contract?
 
 #(ok_strip_me)
-Ok, it's a deal, but ONLY the non-essentials!
+Deal -- take the non-essential modules and let's get back to work.
 
 #(no_strip_now)
-What kind of sucker do you think I am? Forget it!
+Strip my flagship?! Forget it, Krell!
 
 #(NOT_WORTH_STRIPPING)	melnorme-057.ogg
-It's not worth stripping.
+Wait -- you barely have anything bolted to that hull! Not even worth my tow drones.
 
 #(FAIR_JUSTICE)	melnorme-058.ogg
-Removal of non-essential equipment is complete.
-We are satisfied with the exchange, and believe that we can now pursue
-a productive business relationship.
-We shall forget the mistakes you made in the past. Mostly.
+Modules logged and ledger balanced. We are officially back in business, Captain.
+Consider the past forgiven -- mostly.
 
 #(bye_melnorme_pissed_off)
-Goodbye.
+We're leaving, Krell.
 
 #(MELNORME_PISSED_OFF_GOODBYE)	melnorme-059.ogg
 Good riddance.
 
 #(fight_some_more)
-Prepare to be destroyed.
+Enough talk -- let's settle this with cannons!
 
 #(OK_FIGHT_SOME_MORE)	melnorme-060.ogg
-No, YOU prepare to be destroyed!
+With pleasure! Charging plasma core!
 
 #(why_blue_light)
-Why did your bridge just turn blue?
+Why did your bridge lighting just shift to cold blue, Krell?
 
 #(BLUE_IS_MAD)	melnorme-061.ogg
-To us, blue ambience signifies a response to an unexpected threat
-it shows that we are under emotional distress
-and not incidentally
-it also lets us see our weapon consoles more clearly.
+Melnorme bridge lighting reflects tactical mood, Captain.
+Cold blue signals acute annoyance, elevated adrenaline -- and optimal contrast
+on my targeting consoles.
 
 #(we_strong_1)
-We have no fear of you, Melnorme!
+Your little merchant ship doesn't scare the Vanguard, Krell.
 
 #(YOU_NOT_STRONG_1) melnorme-062.ogg
-Oh, you should.
-Once the Dramya thought they could steal from us.
-You don't see too many Dramya around these days, do you?
+Confidence is lovely, Captain, until an EMP bolt scrambles your helm
+and a full-charge plasma orb peels your armor. Ask the last raiders who tried me.
 
 #(we_strong_2)
-We have the most powerful ship in this part of the galaxy.
+This is a Precursor flagship -- nothing in the Drift outguns us.
 
 #(YOU_NOT_STRONG_2) melnorme-063.ogg
-Perhaps that is true, but you have only one ship.
+Impressive hull, certainly -- yet even Precursor ships only have one captain.
 
 #(we_strong_3)
-Why shouldn't we just take what we want from you by force?
+What's stopping us from simply taking your charts by force?
 
 #(YOU_NOT_STRONG_3)	melnorme-064.ogg
-Because it's against the law, and besides
-if you steal from us, the other Melnorme ships will have to raise their prices
-and other innocent space aliens will have to pay for your wrong-doing.
-Now that's not fair, is it?
+Besides my fully charged plasma coils? Simple economics: my archives wipe themselves
+on hull breach, and you'd wander forty thousand light-years blind until the Stillness eats you.
 
 #(just_testing)
-Look, we were just testing your intentions.  We're actually peaceful and friendly.
+Easy, Krell -- I was just testing your defenses. We come in peace.
 
 #(REALLY_TESTING)	melnorme-065.ogg
-You have an odd way of making friends, Captain.
-Are you certain that you aren't just tricking us
-so that you can attack us the moment our back is turned?
+A delightfully human stress-test! Tell me honestly, Captain:
+are you genuinely done brandishing weapons at your sole Drift quartermaster?
 
 #(yes_really_testing)
-I promise, we won't do anything sneaky like that.
+Scout's honor, Krell. No shooting -- just trade.
 
 #(TEST_RESULTS)	melnorme-066.ogg
-We believe you.
+Splendid. Returning bridge illumination to civilized amber.
 
 #(youre_on)
-Let's just test out that weapon system, shall we?... IN COMBAT!
+Let's test those plasma coils for real!
 
 #(YOU_GIVE_US_NO_CHOICE) melnorme-067.ogg
-You give us no choice.
+Very well, Captain. Balance due in plasma!
 
 #(TRADING_INFO)	melnorme-068.ogg
 I buy Pale Drift lifeform scans and Precursor Beacon (Rainbow World) coordinates for Bridge Credits.
@@ -457,32 +390,32 @@ for all Five Harmonic Anchors, the Lattice Architects, and the Threshold!
 Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?
 
 #(goodbye)
-Goodbye, Trade Master.
+Fair skies, Trader Krell.
 
 #(why_turned_purple)
-Why did your bridge turn purple?
+Wait -- why did your bridge lighting just turn violet-purple?
 
 #(buy)
-I would like to make some purchases.
+Show me what tech, fuel, and Drift intel you're selling.
 
 #(sell)
-I have some items I would like to sell.
+I have Drift bio-scans and Rainbow Beacon coordinates to sell.
 
 #(TURNED_PURPLE_BECAUSE)	melnorme-070.ogg
-That's a good question with a very interesting answer!
-The fee for this information is 12,000,000 Credits.
+Ah -- you noticed! That happens to be a deeply classified Melnorme Guild secret.
+I'd gladly explain it for a flat fee of twelve million Bridge Credits.
 
 #(NOTHING_TO_SELL)	melnorme-071.ogg
-We appreciate your intentions, but you have nothing we wish to buy.
+My scanners show your bio-banks and Beacon logs are empty, Captain. Bring me fresh Drift discoveries!
 
 #(WHAT_TO_SELL)	melnorme-072.ogg
-What would you like to sell, Captain?
+What discoveries from the Pale Drift are you offering today, Captain?
 
 #(OK_DONE_SELLING) melnorme-073.ogg
-As you wish.
+Ledger updated.
 
 #(sell_life_data)
-I have some data on alien lifeforms.
+Download our Pale Drift biological specimen scans.
 
 #(SOLD_LIFE_DATA1)	melnorme-074.ogg
 The 
@@ -494,7 +427,7 @@ The
  Credits.
 
 #(sell_rainbow_locations)
-I wish to sell you Rainbow world locations.
+Upload our Precursor Rainbow Beacon coordinates.
 
 #(SOLD_RAINBOW_LOCATIONS1)	melnorme-075.ogg
 Your ship's log indicates that you discovered the whereabouts of 
@@ -507,7 +440,7 @@ In exchange, we will give you
  Credits.
 
 #(sell_precursor_find)
-We found a Precursor artifact. Do you want it?
+We recovered a Precursor relic -- interested?
 
 #(SOLD_PRECURSOR_FIND)	melnorme-076.ogg
 Always! Absolutely!
@@ -515,44 +448,42 @@ In exchange we will give you
 N Credits
 
 #(changed_mind_no_sell)
-On second thought, I don't think I want to sell anything.
+Hold off -- I'll keep my data for now.
 
 #(done_selling)
-I am done selling, for now.
+That's everything I'm selling for now.
 
 #(NEED_CREDIT)	melnorme-077.ogg
-You need Credits to purchase our trade items.
-To earn Credits you must sell us the items we desire, which are:
-biological data on alien lifeforms
-and the coordinates of certain strange worlds whose radiant energies defy all scanners
-producing a rainbow-like image.
+You have zero Bridge Credits, Captain! To earn Credits in the Pale Drift,
+stun and collect planetary lifeforms on uncharted worlds -- or chart the shimmering
+Precursor Rainbow Beacons scattered across the cluster and sell their coordinates to me!
 
 #(WHAT_TO_BUY)	melnorme-078.ogg
-What trade items would you like to buy today?
+How shall we invest your Bridge Credits today, Captain?
 
 #(WHAT_MORE_TO_BUY) melnorme-079.ogg
-Would you like to purchase anything else?
+Anything else from the Bridge-Ship vault?
 
 #(OK_DONE_BUYING) melnorme-080.ogg
-Very well then.
+A pleasure as always, Captain.
 
 #(buy_fuel)
-I'd like to buy some fuel.
+I need HyperSpace fuel.
 
 #(done_buying)
-I am done buying, for now.
+That's all for now, Krell.
 
 #(be_leaving_now)
-I shall be leaving now.
+Time to cast off. Safe trading, Krell.
 
 #(HOW_MUCH_FUEL)	melnorme-081.ogg
-How much fuel do you wish to purchase?
+How many units of HyperSpace fuel shall I pump across?
 
 #(buy_1_fuel)
 1 unit of fuel.
 
 #(GOT_FUEL)	melnorme-082.ogg
-Fuel transferred to your vessel.
+Fuel transferred cleanly to your tanks.
 
 #(buy_5_fuel)
 5 units of fuel.
@@ -564,7 +495,7 @@ Fuel transferred to your vessel.
 25 units of fuel.
 
 #(done_buying_fuel)
-I am done buying fuel.
+That's enough fuel.
 
 #(FRIENDLY_GOODBYE)	melnorme-083.ogg
 Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!
@@ -582,49 +513,46 @@ Unfortunately this purchase requires
  additional Credits.
 
 #(BUY_FUEL_INTRO)	melnorme-085.ogg
-As you know, we carry a large supply of fuel on board which is compatible with your engine system.
-We will be happy to sell this substance to you at a cost of 1 Credit per fuel unit.
+My Bridge-Ship carries surplus refined HyperSpace propellant compatible with your Vanguard.
+Standard Pale Drift rate: 1 Bridge Credit per unit of fuel.
 
 #(NO_ROOM_FOR_FUEL)	melnorme-086.ogg
-Your ship's capacity is insufficient to hold that much fuel.
+Your fuel tanks are already topped off to capacity, Captain!
 
 #(buy_info)
-I wish to buy information.
+Sell me Pale Drift intelligence and coordinates.
 
 #(buy_technology)
-I am interested in purchasing new technology.
+Show me your Precursor & Guild ship blueprints.
 
 #(buy_current_events)
-I wish to buy information about current events.
+Current Drift intelligence & Anchor coordinates.
 
 #(buy_alien_races)
-I will pay for useful data on alien races.
+Dossiers on the Pale Drift's factions and silent ruins.
 
 #(buy_history)
-Please sell us historical information.
+Deep history: the Precursors, Below, and the Pale Door.
 
 #(done_buying_info)
-I am done buying information.
+That's enough intelligence for now.
 
 #(no_buy_info)
-I do not wish to buy information at this time.
+Never mind -- no intel right now.
 
 #(BUY_INFO_INTRO)	melnorme-087.ogg
-As you know, in our many centuries of star-trading
-we Melnorme have come to learn much about what happens in our galaxy
-both now and in the ancient past.
-We have also kept records on the diverse alien races in your region of space.
-We will share this crucial knowledge with you for a fee of 75 Credits per informative fact.
-No refunds.
+My Precursor archives survived the fatigue-storm intact, and my probe drones have been
+mapping the Pale Drift nonstop since we arrived.
+75 Bridge Credits per verified dossier, star coordinate, or ancient history file. No refunds!
 
 #(OK_BUY_INFO)	melnorme-088.ogg
-How wonderful, Captain!
+A wise captain always buys the map before sailing into fog!
 
 #(OK_NO_BUY_INFO)	melnorme-089.ogg
-What else would you like to buy?
+What else catches your eye, Captain?
 
 #(OK_DONE_BUYING_INFO)	melnorme-090.ogg
-What else would you like to buy?
+What else from the ledger?
 
 #(OK_BUY_EVENT_1)	melnorme-091.ogg
 ANCHOR INTEL -- GREAT CHIME CRYSTALS: While <% comm.getStarName("Delta Gorno", "shofixti") %> and <% comm.getStarName("Alpha Cerenkov", "maidens") %> went silent under the Stillness,
@@ -665,113 +593,83 @@ verify the Iron Penitent Stabilizer Vault at <% comm.getStarName("Epsilon Camelo
 and return with her Echo Shuttle to unseal it -- while the Veshari at <% comm.getConstellation("Aquarii", "utwig") %> rally your fleet!
 
 #(OK_BUY_ALIEN_RACE_1)	melnorme-099.ogg
-The Zoq-Fot-Pik are a friendly co-op of three alien species all native to the same world.
-They are presently suffering severe collateral damage
-from the ritual combat between the Ur-Quan and the Stillness.
-While this is unfortunate for the Zoq-Fot-Pik -- they have been forced to abandon many of their worlds
-this close proximity to the inter-Ur-Quan war will give them insights into the conflict
-which will be of great use to you.
-In addition, the Zoq-Fot-Pik met the Chenjesu early on in the war, and are eager to make allies
-who can protect them from their enemies. 
-In case you are interested, the Zoq-Fot-Pik homeworld is at coordinates <% comm.getPoint("400.0:543.7", "zoqfot") %>, planet I.
+THE SILENT SECTOR (OLD OUTPOSTS): Before the fatigue-storm threw us here, an alliance of
+minor Drift scouts held listening posts around <% comm.getPoint("400.0:543.7", "zoqfot") %>.
+When the Stillness first expanded from the Threshold, their outer stations went dark overnight --
+leaving intact Precursor telemetry logs waiting for anyone bold enough to land.
 
 #(OK_BUY_ALIEN_RACE_2)	melnorme-100.ogg
-The Ilwrath are presently attacking the Pkunk in the <% comm.getConstellation("Lacaille and Krueger", "pkunk") %><% comm.swapIfSeeded(" constellations", " constellation") %>.
-These beings have slavish devotion to their dark gods Dogar and Kazon
-which in the past few years has been used against them by the Umgah.
-If you need to manipulate the Ilwrath, we suggest you discover the Umgah's technique
-and duplicate it.
+THE STILLNESS CULTS & FALSE VOICES: Beware the dark corridors near the
+<% comm.getConstellation("Lacaille and Krueger", "pkunk") %><% comm.swapIfSeeded(" constellations", " constellation") %>.
+Before the Bleed deepened, zealots out there worshipped distorted subspace broadcasts
+faked by prankster signal-scavengers -- proving that in the Pale Drift, you must always
+check who is really holding the microphone!
 
 #(OK_BUY_ALIEN_RACE_3)	melnorme-101.ogg
-The Pkunk are a mystical off-shoot of the Yehat species
-who left their bird-brothers long ago to found a peaceful enclave in the <% comm.getConstellation("Krueger and Giclas", "pkunk") %> stars.
-At the present time, the Pkunk are defending themselves against the Ilwrath
-who have been commanded to attack the happy birds by Dogar and Kazon. 
-The Pkunk may be unwilling to make a formal alliance with you
-but we have confidence that if you explain yourself honestly
-they will help your efforts against the Ur-Quan.
+THE CRYSTAL SPINDLE TRAIL: Long ago, nomadic mystics drifted through the
+<% comm.getConstellation("Krueger and Giclas", "pkunk") %> stars, singing harmonic chants
+to ward off the Numbness. Their settlements have since gone quiet, yet they left behind
+one of the three lost resonators of the Veshari Great Chime: the Crystal Spindle!
 
 #(OK_BUY_ALIEN_RACE_4)	melnorme-102.ogg
-The creatures presently fighting the Ur-Quan are called the Stillness.
-They are an Ur-Quan sub-species who split off from the main species many thousands of years ago.
-Their present fight is a ritual reenacting of a major difference of opinion
-between two, rival Ur-Quan leaders after the Ur-Quan overwhelmed their slave-masters, the Dnyarri.
-The Stillness are immune to reason, having long ago lost the ability to see their situation objectively.
-They live in a self-maintained paradox: to ensure their safety and security
-the Stillness fight an endless battle against all other sentient species.
+THE STILLNESS VOID-SHARDS: Do not mistake those obsidian warships for ordinary Ur-Quan.
+Yes, their carapaces were once proud dreadnought hulls -- vessels that sailed too close to
+the Threshold rift centuries ago. The Voice of Below emptied their rage, hollowed out their
+memories, and turned them into serene, merciless reapers that smooth noisy worlds into glass.
 
 #(OK_BUY_ALIEN_RACE_5)	melnorme-103.ogg
 KORRAK SYNDICATE: Loud scrap-lords at <% comm.getStarName("Zeta Persei", "druuge") %>.
 They hold the Veshari Chime Sphere and will sell it cleanly for 2,500 RU -- zero crew lost!
 
 #(OK_BUY_ALIEN_RACE_6)	melnorme-104.ogg
-The Burvixese race evolved on the planet <% comm.getStarName("Arcturus", "burvixese") %> I.
-They lived there in a relatively benevolent manner
-until the Stillness came and destroyed them during the course of 2 or 3 unfortunate days.
-The Korrak were largely responsible for the Stillness finding the Burvixese.
-You see, the Burvixese were in long-distance HyperWave contact
-with a race known simply as the Gg.
-For decades the Gg and the Burvixese traded much valuable information
-until the Gg came under attack by an invading race who you may know as the Stillness.
-The Gg warned the Burvixese that the Stillness located races by their HyperWave transmissions
-and that they had already discovered the radiations from the Korrak.
-When the Burvixese were kind enough to warn the Korrak that a hostile alien race
-was homing in on their HyperWave radiations, the Korrak shut down all their transmitters
-and erected a powerful HyperWave beacon on the surface of the Burvixese moon.
-The Stillness changed course, attacked the poor Burvixese and sadly, destroyed them all.
+THE FALL OF <% comm.getStarName("Arcturus", "burvixese") %> I: Here is a grim lesson in
+Korrak Syndicate ethics! Decades ago, a gentle listening-post species on
+<% comm.getStarName("Arcturus", "burvixese") %> I warned the Korrak that Stillness Void-Shards
+were homing in on loud HyperWave traffic. How did the Korrak thank them? They silenced their
+own relays and planted a screaming decoy beacon on their neighbor's moon -- sacrificing a whole
+world to buy themselves a decade of scrap profits.
 
 #(OK_BUY_ALIEN_RACE_7)	melnorme-105.ogg
-The Thraddash are an arrogant, stubborn, and thick-skinned species
-who reside in the <% comm.getConstellation("Draconis and Apodis", "thraddash") %> star systems.
-They have little or no respect for anything but force, which they admire greatly.
-To make the Thraddash your friends, you should consider killing most, but not all of them.
-In addition, they guard some kind of sacred relic at the star system <% comm.getStarName("Zeta Draconis", "aqua helix") %>...
-...though we do not know the true nature of this artifact.
-The Thraddash homeworld is at <% comm.getStarName("Delta Draconis", "thraddash") %>.
+THE DRACONIS RUINS & RESONANCE HELIX: Out across the
+<% comm.getConstellation("Draconis and Apodis", "thraddash") %> stars, a proud warrior clan
+near <% comm.getStarName("Delta Draconis", "thraddash") %> once guarded a glowing Precursor
+cylinder at <% comm.getStarName("Zeta Draconis", "aqua helix") %> without ever grasping its song.
+That relic is the Resonance Helix -- the final crystal key to mending the Veshari Great Chime!
 
 #(OK_BUY_ALIEN_RACE_8)	melnorme-106.ogg
 LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers at <% comm.getStarName("Procyon", "chmmr") %>.
 Awaken them with the Arilou's Flare Stabilizer so they can fuse the Harmonic Core into your Vanguard!
 
 #(OK_BUY_ALIEN_RACE_9)	melnorme-107.ogg
-The Mycon are using this time while the Ur-Quan have their attention elsewhere
-to expand their sphere of influence as fast as possible.
-The Mycon colonize planets by launching tough spore-pods from orbit
-and injecting them under the planet's surface.
-Months later, after the spores have grown hundreds of thick, fibrous tendrils under the planet's crust
-the tendrils suddenly thrust up out of the planet and create huge calderas
-not incidentally filling the planet's atmosphere with the Mycon's preferred gases
-clouds of super-heated steam and sulphuric acid.
+MYCELID CHORUS vs. THE ASH-SPORES: The gentle Mycelid archivists you meet in the Drift
+root their shared memories in living fungal networks so the Stillness cannot erase them.
+Yet beware corrupted deep-crust spore colonies near volcanic worlds -- warped by Below's
+radiation into rabid terraformers that crack planetary crusts into boiling acid calderas.
 
 #(OK_BUY_ALIEN_RACE_10)	melnorme-108.ogg
-Following the end of the War, the Androsynth began experimenting with Inter-Dimensional Fatigue
-a process which is related to your faster-than-light drive
-but involves dimensions far more alien than HyperSpace.
-They had just made a major breakthrough when they were suddenly wiped out by a race called the Orz
-who appeared seemingly out of nowhere.
-Actually, we don't know what the Orz did to the Androsynth -- they're just all gone.
+THE ANDROSYNTH EXILE & THE ORZ: Back in the Orion Arm, the Androsynth invented Dimensional
+Fatigue drives -- pushing past HyperSpace into the thin membrane above Below.
+Everyone thought the Orz erased them to the last soul. Not so! Twenty-four Androsynth ships
+tore blindly through QuasiSpace and crash-landed right here in the Pale Drift.
+Archivist Vance knows far more about what the Orz really are than she admits on open channels.
 
 #(OK_BUY_ALIEN_RACE_11)	melnorme-109.ogg
 ARILOU WATCHERS: Their TrueSpace sanctuary Falayalaralfali lies inside QuasiSpace (natural door near <% comm.getConstellation("Columbae", "arilou") %>).
 Bring them the Anchor Core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> for 1-fuel jumps and the Flare Stabilizer!
 
 #(OK_BUY_ALIEN_RACE_12)	melnorme-110.ogg
-Just under 20 years ago, the brave and suicidal Shofixti annihilated their species
-by exploding a Precursor device -- some kind of bomb -- in the interior of their sun.
-The resulting storm of solar flares cooked the life off the Shofixti homeworld
-and incinerated over a hundred Ur-Quan Dreadnoughts
-which had just entered the system to conquer the Shofixti.
-In actuality, there are still at least a dozen Shofixti left alive in the galaxy.
-One or two are at <% comm.getStarName("Delta Gorno", "shofixti") %>, guarding the dead hulk of their once beautiful world.
-Others can be found in VUX space.
+THE ASHES OF <% comm.getStarName("Delta Gorno", "shofixti") %>: Long before our arrival,
+a fiercely loyal garrison at <% comm.getStarName("Delta Gorno", "shofixti") %> tried to stop
+an advancing Stillness armada by triggering a Precursor flare inside their own sun.
+They burned a hundred Void-Shards to ash -- and proved that stellar-scale harmonic flares
+can shatter the Bleed's grip.
 
 #(OK_BUY_ALIEN_RACE_13)	melnorme-111.ogg
-The Slylandro are a mostly non-solid, sentient race who live in a gas giant at <% comm.getStarName("Beta Corvi", "slylandro") %>.
-We recently sold them a self-replicating exploration probe
-which has somehow turned hostile and attacks everything it detects.
-If such encounters have angered you, Captain, please do NOT address your concerns to us.
-We possess a formal Waiver of Damages, authorized by a Slylandro Speaker
-and are in no way responsible for the situation.
+THE RUNAWAY RELAY DRONES: Ah... an awkward footnote in my Guild ledger.
+Gas-giant dwellers near <% comm.getStarName("Beta Corvi", "slylandro") %> once purchased
+self-replicating survey drones to map the expanding Still Zones.
+Unfortunately, Bleed static flipped their replication priority to maximum -- turning them
+into aggressive salvage-hunters across the Drift. I hold a signed waiver of liability, naturally!
 
 #(OK_BUY_ALIEN_RACE_14)	melnorme-112.ogg
 SCOUT CLENCH'S REFUGE: The nervous Spathi stowaways holed up near <% comm.getStarName("Epsilon Gruis", "spathi") %> (and Scout Clench himself crashed on Quiet Rim in the Lantern system!).
@@ -781,15 +679,11 @@ ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName("Bete
 They hold the Echo Shuttle to unseal the Stabilizer Vault at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
 
 #(OK_BUY_ALIEN_RACE_16)	melnorme-114.ogg
-When the Ur-Quan entered <% comm.getStarName("Gamma Serpentis", "yehat") %> -- the home star of the Yehat
-their Queen made a sudden change of allegiance and allied with the Iron Penitents.
-They became Ur-Quan combat thralls.
-This act was viewed by most Yehat starship officers as ultimately dishonorable
-the desperate act of a corrupt regent to maintain her throne.
-The Yehat's shame was greatly magnified by the Shofixti's show of courage
-when they destroyed their own star system to slow down the Ur-Quan Armada.
-Captain, you have heard all that we have to say about aliens indigenous to this region.
-Should we learn more in the near future, we shall be certain to sell it to you.
+THE SILENT THRONE OF <% comm.getStarName("Gamma Serpentis", "yehat") %>: Out at
+<% comm.getStarName("Gamma Serpentis", "yehat") %>, a proud winged fleet tore itself in two
+over whether to bow to the encroaching Stillness or die resisting.
+That concludes my current Pale Drift faction dossiers, Captain! Should new voices break through
+the mist, I shall gladly price them fairly.
 
 #(OK_BUY_HISTORY_1)	melnorme-115.ogg
 PRECURSOR EVACUATION TRAIL: Two hundred thousand years ago, the Precursors did not vanish by whim.
@@ -812,265 +706,191 @@ crafted a neural-static torus that renders starship crews immune to Below's ment
 and proves your Oath to the Iron Penitents and Lattice Architects!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
-In the Dnyarri's new empire, the Ur-Quan were the favored slaves.
-This is probably because the Ur-Quan were the most psychically sensitive, the most easily compelled.
-As the centuries of Dnyarri dominance passed, what was once the Sentient Milieu
-deteriorated and degenerated into a great galactic gulag.
-Alien races which did not serve with the efficiency and speed demanded by the Dnyarri
-were ruthlessly burned from the faces of their worlds.
-The agents of this genocide were inevitably the Dnyarri's favored pet, the Ur-Quan.
-After almost twenty-five hundred years of unrelenting Dnyarri control
-there were only four living member races of the once-great Sentient Milieu.
-By this point, the Dnyarri had used genetic manipulation to split the Ur-Quan into two sub-species:
-the Green Ur-Quan -- scientists, technicians, and administrators
-who were responsible for maintaining the limited infrastructure of the Dnyarri civilization
-and the Black Ur-Quan, who filled the ranks of basic laborer and combat soldier.
-Then, a chance discovery by an Ur-Quan named Kzer-Za
-led to the violent overthrow of the Dnyarri Slave Empire.
+THE FIRST CRACK IN QUASISPACE: Long before humanity ever left Sol, the Precursors built
+QuasiSpace as a silent shortcut between the spiral arms -- threading fifteen Anchor Portals
+through the membrane between universes. For a million years the corridors held.
+Then something *Below* noticed the warm resonance of Precursor minds crossing overhead,
+and pressed a single pale finger against the glass. That hairline crack became the Threshold.
 
 #(OK_BUY_HISTORY_6)	melnorme-120.ogg
-The Ur-Quan named Kzer-Za was a Green, a researcher specializing in repairing the mental damage
-inflicted by long-term exposure to the Dnyarri's psychic compulsion.
-By this point in history, the Dnyarri had grown lax in their dominance
-and on occasion accidentally permitted their slaves moments of self-direction.
-Kzer-Za was able to use those few scattered minutes to compose a theory.
-From its observations, Kzer-Za realized that when a slave died
-the Dnyarri `disconnected' from the slave's mind, lest it too be dragged down to death.
-Further, the Ur-Quan scientist uncovered the fact that when a slave underwent great pain
-the Dnyarri temporarily disconnected -- but that the degree of pain had to be extreme, nearly lethal.
-Kzer-Za chose its moment carefully -- it waited until it was near an open transmission unit.
-Then, in a short moment of mental freedom, the Ur-Quan injected itself with a dose of acidic poison
-sending incredible waves of pain through its long body.
-In the few moments before its death, Kzer-Za was able to wrest control of the transmitter
-to send word of its discovery across the planet, and into space as well.
-Before the Dnyarri knew what was happening
-Ur-Quan everywhere were hacking at their own bodies with chunks of glass, burning themselves horribly
-doing anything that would give them the few seconds of freedom necessary to find the nearest Dnyarri
-and crush the bleating creature.
-As they gained longer and longer periods of control, the Ur-Quan developed new tools and weapons
-to destroy their evil masters. The most gruesome of these devices was the Excruciator
-a mechanism which was inserted directly into the brain, and generated a constant stream of agony.
-The Dnyarri could not bring themselves to make the necessary mental connection with these tortured Ur-Quan.
-They were slaughtered by the thousands.
-The Ur-Quan Slave revolt was won.
+THE FIVE HARMONIC ANCHORS: To stop the Bleed from draining TrueSpace dry, the Precursors
+forged Five Harmonic Anchors -- crystal chimes, neural-static wards, solar flare modulators,
+and a central Harmonic Core tuned to chaotic living thought.
+Yet even Precursor minds were too orderly, too mathematically pure: the Stillness began
+learning their chords. Rather than go Numb, the Precursors seeded ten Rainbow Beacons as an
+evacuation breadcrumb trail -- and left the Lattice Architects asleep at the Forge to wait for
+a louder, messier heir.
 
 #(OK_BUY_HISTORY_7)	melnorme-121.ogg
-When the last Ur-Quan was free of psychic compulsion -- when the last free Dnyarri was dead
-the combined might of the Ur-Quan star fleets met in orbit above the Dnyarri homeworld.
-They had come together to make two important decisions.
-First -- how to punish the few frightened Dnyarri left below on the planet's surface.
-Second -- how to ensure that never again would the Ur-Quan be made slaves.
-The first decision was made swiftly. The Dnyarri would not be allowed to die;
-ah, that was too kind a fate.
-Instead, the creatures would be genetically modified into sub-sentience
-they would become dumb animals.
-These low creatures would be further debased by serving the Ur-Quan for all eternity
-in the most demeaning way the Ur-Quan could imagine
-acting as translators, making physical contact with other species
-whom the Ur-Quan now considered grossly inferior to themselves and revolting.
-The second decision -- how to ensure their freedom permanently -- caused great turmoil.
+THE ARILOU SCHISM: When the Precursors vanished down the Rainbow Trail, the Arilou Lalee'lay
+inherited their QuasiSpace sanctuary of Falayalaralfali -- and immediately split in two.
+The *Sleepers* argued they should dim their minds and hide in silence so Below would pass over.
+The *Watchers* -- Caretaker Laleel's faction -- secretly spent millennia nudging a stubborn,
+chaotic young species on Earth, praying human mental static could one day shatter the Stillness.
 
 #(OK_BUY_HISTORY_8)	melnorme-122.ogg
-Following the successful Ur-Quan slave revolt
-the Ur-Quan met to decide how to ensure their freedom.
-The Green Ur-Quan, who called themselves the Kzer-Za in honor of the Ur-Quan who triggered the revolt
-wished to establish the `Path of Now and Forever'
-which required that all other sentient species must become slaves of the Ur-Quan
-or be forever imprisoned beneath an impenetrable force shield.
-Leading the opposition to this plan was Stillness, a charismatic fleet officer.
-Stillness proposed a simpler alternative, the `Eternal Doctrine.'
-Simply put, this scheme called for the systematic eradication of all sentient life in the universe
-aside from the Ur-Quan.
-Captain, if these positions seem to you extreme or unwarranted
-you must remember that the Ur-Quan had been unwilling slaves for millennia
-and that each of them had to remain in agony for years in order to defeat the Dnyarri.
-The followers of Kzer-Za and Stillness were all on the brink of madness
-but neither side would submit, and so they fought a bloody civil war.
+THE ELEVENTH RAINBOW WORLD: Every Melnorme Guild Master knows there are ten Rainbow Worlds
+charted in the Orion Arm -- Precursor beacons humming on an undeciphered harmonic scale.
+Yet my Bridge-Ship's encrypted chart reveals an eleventh frequency pointing *beyond* the far rim
+of the Pale Drift. Seal the Threshold, Captain, and we won't merely reopen the Long Door to Sol --
+we may finally learn where the Precursors went.
 
 #(OK_BUY_HISTORY_9)	melnorme-123.ogg
 THE THRESHOLD: Inside <% comm.getConstellation("Crateris", "samatra") %> (<% comm.getStarName("Delta Crateris", "samatra") %>)
 lies the corrupted containment spire. Unite the Five Anchors and fuse the Harmonic Core to seal Below forever!
 
 #(INFO_ALL_GONE)	melnorme-124.ogg
-We regret to say that you have exhausted our supply of genuinely valuable information.
-However we DO have many thousands of useless facts and that we will gladly sell you
-at a substantial discount. Are you interested?
-Hmm, we thought not.
+Remarkable! You have purchased every verified secret in my Pale Drift vault, Captain.
+I do still possess four thousand speculative rumors about Scout Clench's laundry habits,
+at a steep discount -- no? Pity.
 
 #(buy_new_tech)
-I would like to buy the technology you described.
+Upload the blueprint -- I'll buy it.
 
 #(no_buy_new_tech)
-I do not want to purchase any more technology.
+Skip that blueprint for now.
 
 #(done_buying_new_tech)
-I do not want to purchase any more technology.
+No more tech upgrades right now.
 
 #(fill_me_up)
-Fill all my fuel tanks to maximum capacity.
+Top off all my fuel tanks to maximum.
 
 #(OK_FILL_YOU_UP)	melnorme-125.ogg
-Yes sir, fill 'er up, right away!
+Pumping pure Bridge-grade propellant -- every tank brimming!
 
 #(BUY_NEW_TECH_INTRO)	melnorme-126.ogg
-Investment! Ah yes, you are so right.
-These technological breakthroughs don't cost you Credit
-they EARN you Credit!
-Of course... there is an initial charge
-but each technological system item is GUARANTEED
-to be useful for something important
-somewhere in the galaxy
-at some point in the future.
-All technologies cost 150 Credits.
+Ah, investing in survival! Wise captains know the Pale Drift eats under-equipped ships alive.
+Each Precursor or Guild blueprint unlocks permanently at the Lantern Dockyard -- or installs
+directly onto your landers -- for a flat 150 Bridge Credits.
 
 #(OK_BUY_NEW_TECH)	melnorme-127.ogg
-Right now we are offering 
+Currently unlocked in my Bridge-Ship engineering bay:
 
 #(OK_NO_BUY_NEW_TECH)	melnorme-128.ogg
-What else would you like to buy?
+What else from the Bridge inventory?
 
 #(OK_DONE_BUYING_NEW_TECH) melnorme-129.ogg
-Would you like to purchase anything else?
+Anything else before you return to the mist?
 
 #(OK_DONE_BUYING_FUEL)	melnorme-130.ogg
-Would you like to purchase anything else?
+Anything else on your shopping list, Captain?
 
 #(NEW_TECH_1)	melnorme-131.ogg
-The technology we are now offering includes plans for building
-blaster weapons twice as powerful as your ion-bolt guns.
+Blueprint: Fusion Blasters -- twice the punch of your standard ion-bolt guns,
+tuned to crack Stillness Void-Shard plating.
 
 #(NEW_TECH_2)	melnorme-132.ogg
-The technology we are now offering includes specifications for constructing
-modifications to your planet landers which will double their speed.
+Lander Retrofit: High-Output Thruster Pack -- doubles your planetary landers' surface speed
+so you can outrun Drift storms and snatch exotic ore.
 
 #(NEW_TECH_3)	melnorme-133.ogg
-The technology we are now offering includes details on how to add
-`point-defense' laser defense systems for your flagship.
+Blueprint: Point-Defense Laser Array -- automated short-range interceptors for your Vanguard,
+invaluable for shredding incoming fighters, spores, and void-projectiles.
 
 #(NEW_TECH_4)	melnorme-134.ogg
-The technology we are now offering includes plans for building
-improvements to your planet landers which make them resistant to hostile alien lifeforms.
+Lander Retrofit: Bio-Repellent Hull Plating -- hardens your landers against aggressive
+Pale Drift wildlife while your crew collects specimens for my ledger.
 
 #(NEW_TECH_5)	melnorme-135.ogg
-The technology we are now offering includes blueprints
-which show how to increase your lander's cargo space
-to double its present volume.
+Lander Retrofit: Expanded Ore Hopper -- doubles every lander's cargo hold so you haul
+twice as much Drift metal per drop.
 
 #(NEW_TECH_6)	melnorme-136.ogg
-The technology we are now offering includes blueprints which show how to add
-double-capacity fuel tanks.
+Blueprint: High-Capacity Fuel Tanks -- doubles fuel storage per module slot,
+essential for crossing the widest Still Zones.
 
 #(NEW_TECH_7)	melnorme-137.ogg
-The technology we are now offering includes plans for improving the rate of fire
-on your lander's stunray bolt-beamer gun.
+Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner
+fire rate for bagging fast Pale Drift fauna.
 
 #(NEW_TECH_8)	melnorme-138.ogg
-The technology we are now offering includes details for building
-modifications to your planet landers which make them resistant to earthquakes.
+Lander Retrofit: Seismic Dampener Struts -- shields your landers against tectonic quakes
+on unstable Rift worlds.
 
 #(NEW_TECH_9)	melnorme-139.ogg
-The technology we are now offering includes plans for adding
-auto-tracking modules which improve the aim of all your weapons.
+Blueprint: Precursor Auto-Tracking Matrix -- bends your Vanguard's fire straight onto
+evasive targets like Void-Shards and Clench Eluders.
 
 #(NEW_TECH_10)	melnorme-140.ogg
-The technology we are now offering includes plans for adding
-improvements to your planet landers which make them resistant to inclement planet weather.
+Lander Retrofit: Faraday Storm Coating -- grounds violent atmospheric lightning strikes
+on high-value storm worlds.
 
 #(NEW_TECH_11)	melnorme-141.ogg
-The technology we are now offering is everything you need to know to assemble
-modifications to your planet landers which make them resistant to planetary hot-spots.
+Lander Retrofit: Ablative Thermal Shielding -- protects your landing crew across volcanic
+and molten-crust worlds.
 
 #(NEW_TECH_12)	melnorme-142.ogg
-The technology we are now offering is plans for building
-`Hellbore Cannons', a weapon much more destructive than a simple blaster.
+Blueprint: Hellbore Cannons -- devastating heavy Precursor ordinance capable of punching
+straight through Penitent Anchorite and Void-Shard hulls!
 
 #(NEW_TECH_13)	melnorme-143.ogg
-The technology we are now offering includes details on how to develop
-Shiva Furnace modules which generate energy for your combat batteries
-twice as fast as your standard dynamos.
+Blueprint: Shiva Furnace Dynamos -- doubles your Vanguard's combat battery recharge rate
+so your heavy cannons never run dry mid-dogfight.
 
 #(OK_BUY_NEW_TECH_1)	melnorme-144.ogg
-Please remember that these weapons consume energy from your combat batteries
-faster than your familiar ion-bolt guns.
-You may wish to compensate for this by building additional dynamo modules for your flagship.
+Blaster blueprints transmitted to the Lantern! Fair warning: they drink battery energy
+twice as fast as ion bolts, so pair them with extra Dynamos.
 
 #(OK_BUY_NEW_TECH_2)	melnorme-145.ogg
-Ah yes, speed! An excellent choice for the relentless hunter
-and craven coward as well.
-These modifications are simple enough to be put in place immediately.
-Your landers should be properly equipped in no time.
+Lander thrusters tuned to perfection! Ideal for brisk prospecting -- or heroic retreats.
 
 #(OK_BUY_NEW_TECH_3)	melnorme-146.ogg
-These little babies are great for defense, but because of their limited range
-they may not make a good offensive weapon.
-However, the more you build for your vessel the more damage each laser strike will do.
+Point-defense schematics uploaded! Short range, yes, yet stacking two or three turns your
+Vanguard into a fortress against drones and mines.
 
 #(OK_BUY_NEW_TECH_4)	melnorme-147.ogg
-Our reinforcement procedures on your landers are complete.
-Now, provided your crew will stop putting their hands out the windows
-they will be much better protected against hostile lifeforms.
+Bio-armor riveted onto your landers! Just remind your ensigns not to pet the glowing
+Pale Drift flora.
 
 #(OK_BUY_NEW_TECH_5)	melnorme-148.ogg
-I hope this makes your resource gathering more cost-effective, Captain.
+Double cargo hoppers installed! Bring back mountains of exotic ore -- and don't forget my bio-scans.
 
 #(OK_BUY_NEW_TECH_6)	melnorme-149.ogg
-We hope that these improved tanks will make more module slots available on your flagship
-which you can fill with other, more useful equipment.
+High-capacity tank blueprints delivered to Caretaker Laleel's dockyard! Free up those hull
+slots for real firepower.
 
 #(OK_BUY_NEW_TECH_7)	melnorme-150.ogg
-After some wild game, hmmm? Well, the changes we made should really make a difference!
-Unless of course that wiring went in backwards
-in which case you won't be able to shoot at all, or take off for that matter.
-Don't worry, Captain. We stand behind our work. If something goes wrong
-just bring it back to us, and we'll fix it pronto!
+Rapid-cycle stunners calibrated! Your landers will bag evasive Drift wildlife before it
+can even blink -- and my Credit vault awaits the data!
 
 #(OK_BUY_NEW_TECH_8)	melnorme-151.ogg
-With the addition of these safety belts and heavy-duty shock absorbers
-your lander occupants should be much safer when an untimely earthquake strikes.
-The job is complete. Your landers are ready.
+Seismic dampeners locked in! Your landers can now ride out tectonic tremors without
+scrambling your crew's lunch.
 
 #(OK_BUY_NEW_TECH_9)	melnorme-152.ogg
-You are preparing for a mighty battle, eh?
-Well, let me give you some advice.
-You should consider using multiple Tracking modules, since this will greatly improve your aim
-however, never add more than three to your ship. Any more would be useless.
+Auto-tracking schematics sent! Guild tip: three Tracking modules give near-perfect lock;
+installing a fourth is pure vanity.
 
 #(OK_BUY_NEW_TECH_10)	melnorme-153.ogg
-A little superconductive spray-paint and Presto!
-Your lander can sustain a direct hit by a lightning bolt
-without crisping the passengers inside... usually.
-Since the job is so easy that a nymph could do it
-I expect all your landers will be treated in less than an hour.
+Superconductive Faraday glaze applied to every lander! Lightning strikes should now bounce
+harmlessly off the hull... ninety-eight percent of the time.
 
 #(OK_BUY_NEW_TECH_11)	melnorme-154.ogg
-With these new ablative-plasma heat shields, your crew will be substantially safer on hot worlds
-but like all our lander modifications, this protection is not perfect, so remain cautious.
-Since the changes to your landers are straightforward
-your landers should be fitted with the heat shields by the time you return to your ship.
+Ablative thermal tiles cured! Those molten exotic-rich worlds in the outer Drift are now
+open for business -- though don't park directly inside a lava geyser.
 
 #(OK_BUY_NEW_TECH_12)	melnorme-155.ogg
-Captain, just a suggestion!
-Hellbore Cannon are energy gulpers, so unless you want to have a long delay between shots
-I would suggest you add Dynamos or even Shiva Furnaces to your ship.
+Hellbore blueprints transmitted! Those beauties melt Void-Shard armor, Captain --
+just be sure to back them with Shiva Furnaces so you can keep firing!
 
 #(OK_BUY_NEW_TECH_13)	melnorme-156.ogg
-I am certain you will appreciate this new module, Captain!
-With it you should be able to destroy and devastate twice as fast as before.
+Shiva Furnace blueprints uploaded to the Lantern! Your Vanguard's reactors will sing
+twice as loud -- the Stillness is going to hate it.
 
 #(CHARITY)	melnorme-157.ogg
-Since you have no useful, easily removable equipment on your vessel
-we have decided to provide you with fuel at no cost.
-Please do not make the mistake of thinking of this as a `gift' or act of altruism
-we are merely investing in our relationship with you, the customer.
-We are certain that in the long run, this will prove to be a most profitable investment.
+My scanners show your hull is stripped bare -- nothing left even worth salvaging.
+Very well: I am pumping emergency fuel gratis. Do NOT insult me by calling it charity!
+Consider it a long-term venture investment in keeping the one human who can reopen
+my trade route to Sol alive.
 
 #(NEW_TECH_ALL_GONE)	melnorme-158.ogg
-Commander, that is the limit of the new technology we can offer you.
-If I may say so, you have been an excellent customer.
-Thank you!
+That empties my entire Precursor and Guild blueprint vault, Captain!
+Your Vanguard is now better outfitted than half the fleets that fought the Orion War.
+Go seal that Threshold -- and send my regards to the Eleventh Rainbow World!
 
 #(we_are_from_alliance)
-We come in peace, representing <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>
+We hail in peace, representing <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>.
 
 #(STRIP_HEAD)	melnorme-159.ogg
 We will take 
