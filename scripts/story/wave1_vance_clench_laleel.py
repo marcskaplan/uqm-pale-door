@@ -515,7 +515,7 @@ SPATHI_WAVE1_OVERRIDES = {
     "we_sorry_space": "Hey, sorry about the rough start -- let's call a truce against the Stillness!",
     "APOLOGIZE_AT_HOMEWORLD": (
         "A truce?! Music to my trembling ears! Tell you what -- if you want an official pact\n"
-        "with the whole refugee fleet, swing by Clench's Refuge and bring snacks!\n"
+        "with the old Retreat Flotilla, swing by Spathi Refuge and bring snacks!\n"
         "Now if you'll excuse me, I have to go hide behind a nebula. Bye!"
     ),
     "we_fight_again_space": "Less talking, more dogfighting -- raise shields!",
@@ -555,9 +555,9 @@ SPATHI_WAVE1_OVERRIDES = {
     "why_slaves": "If you're so terrified of the Drift, how did your ships survive out here at all?",
     "UMGAH_TRICK": (
         "Pure, weaponized cowardice, Captain!\n"
-        "When the fatigue-storm dumped our convoy into the Pale Drift, our High Council immediately\n"
-        "upgraded our Eluders with twin blasters and DOUBLE rear homing torpedoes --\n"
-        "so we can sprint away at 50 thrust while blowing up anything rude enough to chase us!\n"
+        "Years ago when the Ultimate Retreat Flotilla tumbled into the Pale Drift, our High Council immediately\n"
+        "upgraded their Eluders with twin blasters and DOUBLE rear homing torpedoes --\n"
+        "and cranked their orbital warning buoys to 400 percent power to fake a huge territory circle!\n"
         "Plus we never, EVER answer creepy whispers from Below. Works like a charm!"
     ),
     "tell_us_about_you": "How are the Spathi holding up forty thousand light-years from Spathiwa?",
@@ -574,7 +574,7 @@ SPATHI_WAVE1_OVERRIDES = {
     "how_about_alliance": "Come on -- ally with the Lantern Accord right now!",
     "SURE": "Sure! Right behind you into the jaws of cosmic oblivion! ...NOT!!",
     "part_in_peace": "All right, we'll leave you in peace.",
-    "KEEP_IT_SECRET": "Psst -- don't tell the Korrak or the Penitents where our Refuge is, okay?",
+    "KEEP_IT_SECRET": "Psst -- don't tell the Korrak or the Penitents where Spathi Refuge is, okay?",
     "heard_youre_cowards": "Even in a brand-new star cluster, Spathi are still professional cowards, huh?",
     "DARN_TOOTIN": (
         "Darn tootin'! Look around the Pale Drift, Captain: half the brave heroic civilizations\n"
@@ -598,7 +598,7 @@ SPATHI_WAVE1_OVERRIDES = {
     "give_us_info_from_space": "Any new intel from the Spathi coward-network?",
     "GET_INFO_FROM_SPATHIWA": (
         "Out here on patrol we mostly just stare at radar shadows and panic.\n"
-        "Swing by Clench's Refuge if you want the High Council's official gossip!"
+        "Swing by Spathi Refuge if you want the High Council's official gossip!"
     ),
     "give_us_resources_space": "Got any spare Drift ore to share with the Lantern Accord?",
     "GET_RESOURCES_FROM_SPATHIWA": (

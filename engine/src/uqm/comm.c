@@ -129,6 +129,71 @@ static BOOLEAN next_page = FALSE;
 static TEXT SubtitleText;
 static const UNICODE *last_subtitle;
 
+/* Beyond the Pale Door 4.0: Harmonic Alien Speech Voices (17 factions x 3 clips).
+ * Plays non-blocking expressive vocalizations synced to subtitle page advances
+ * while leaving UQM's null_dec subtitle timing 100% intact. */
+static SOUND PaleDoorVoices = NULL;
+static BOOLEAN PaleDoorVoicesTried = FALSE;
+static COUNT PaleDoorVoiceCycle = 0;
+
+static int
+GetPaleDoorVoiceBank (const char *res)
+{
+	if (!res)
+		return 0;
+	if (strstr (res, "commander"))  return 0;
+	if (strstr (res, "starbase"))   return 1;
+	if (strstr (res, "arilou"))     return 2;
+	if (strstr (res, "utwig"))      return 3;
+	if (strstr (res, "supox"))      return 4;
+	if (strstr (res, "druuge"))     return 5;
+	if (strstr (res, "syreen"))     return 6;
+	if (strstr (res, "urquan"))     return 7;
+	if (strstr (res, "kohrah"))     return 8;
+	if (strstr (res, "chmmr"))      return 9;
+	if (strstr (res, "melnorme"))   return 10;
+	if (strstr (res, "orz"))        return 11;
+	if (strstr (res, "spathi"))     return 12;
+	if (strstr (res, "safeones"))   return 13;
+	if (strstr (res, "talkingpet")) return 14;
+	if (strstr (res, "umgah"))      return 15;
+	if (strstr (res, "probe"))      return 16;
+	/* Fallback for minor/side races */
+	if (strstr (res, "slylandro"))  return 16;
+	if (strstr (res, "mycon") || strstr (res, "ilwrath")) return 8;
+	if (strstr (res, "thraddash") || strstr (res, "yehat")) return 5;
+	if (strstr (res, "pkunk") || strstr (res, "shofixti")) return 12;
+	if (strstr (res, "zoqfotpik"))  return 4;
+	if (strstr (res, "vux"))        return 15;
+	return 0;
+}
+
+static void
+PlayPaleDoorVoice (void)
+{
+	int bank;
+	COUNT idx;
+
+	if (usingSpeech)
+		return;
+
+	if (!PaleDoorVoicesTried)
+	{
+		PaleDoorVoicesTried = TRUE;
+		PaleDoorVoices = CaptureSound (LoadSound ("comm.paledoor.voices"));
+		if (PaleDoorVoices)
+			log_add (log_Info, "Pale Door: Loaded harmonic alien voice bank (51 clips)");
+	}
+
+	if (!PaleDoorVoices)
+		return;
+
+	bank = GetPaleDoorVoiceBank (CommData.ConversationPhrasesRes);
+	idx = (COUNT)(bank * 3 + (PaleDoorVoiceCycle++ % 3));
+	PlaySound (SetAbsSoundIndex (PaleDoorVoices, idx),
+			NotPositional (), NULL, GAME_SOUND_PRIORITY);
+}
+
 static CONTEXT TextCacheContext;
 static FRAME TextCacheFrame;
 
@@ -2313,7 +2378,11 @@ CheckSubtitles (BOOLEAN really)
 		SubtitleText.pStr = pStr;
 		// may have been cleared too
 		if (pStr)
+		{
 			SubtitleText.CharCount = (COUNT)~0;
+			if (pStr[0] != '\0')
+				PlayPaleDoorVoice ();
+		}
 		else
 			SubtitleText.CharCount = 0;
 	}

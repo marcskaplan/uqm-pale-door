@@ -95,7 +95,21 @@
                 <span class="explorer-desc">Auto-enables Bubble Warp (instant StarMap teleport), God Mode, Infinite Fuel/RU/Credits &amp; paused Stillness timer so you can tour every faction in minutes.</span>
               </span>
             </label>
-            <button type="button" id="btn-hero-warp-guide" class="btn-ghost small">View Warp Guide →</button>
+            <button type="button" id="btn-hero-warp-guide" class="btn-ghost small">Warp &amp; Anchors →</button>
+          </div>
+
+          <div class="chapter-strip" id="chapter-strip" aria-label="Chapter Select">
+            <div class="chapter-strip-head">
+              <span class="chapter-eyebrow">Master Edition · 1-Click Chapter Select</span>
+              <span class="chapter-active-summary" id="chapter-active-summary">Act I · Lantern Arrival (Day 1 at Lantern Prime)</span>
+            </div>
+            <div class="chapter-pills" id="chapter-pills" role="radiogroup" aria-label="Starting Chapter">
+              <button type="button" class="chapter-pill active" data-chapter="1">Ch 1 · Lantern Arrival</button>
+              <button type="button" class="chapter-pill" data-chapter="2">Ch 2 · Great Chime</button>
+              <button type="button" class="chapter-pill" data-chapter="3">Ch 3 · Archivist Vance</button>
+              <button type="button" class="chapter-pill" data-chapter="4">Ch 4 · Lattice Forge</button>
+              <button type="button" class="chapter-pill finale" data-chapter="5">Ch 5 · The Threshold</button>
+            </div>
           </div>
         </div>
       </div>
@@ -256,9 +270,9 @@
           <article class="dossier-card">
             <img src="/img/clench.jpg" alt="Scout Clench the Spathi Stowaway" loading="lazy" />
             <div class="dossier-body">
-              <span class="dossier-role">Quiet Rim · Stowaway</span>
+              <span class="dossier-role">Quiet Rim &amp; Refuge · Spathi</span>
               <h4>Scout Clench &amp; Spathi Refuge</h4>
-              <p>A terrified Spathi lookout accidentally sucked through the Pale Door in your wake and stranded on Quiet Rim — eager to hide behind your armored Precursor hull.</p>
+              <p>Brand-new 2159 stowaway Scout Clench crashed on Quiet Rim — and discovers an older Spathi Retreat Flotilla already hid on a Drift moon, cranking their orbital warning buoys to 400% to bluff a giant territory circle.</p>
             </div>
           </article>
 
@@ -592,6 +606,20 @@
       </div>
 
       <div class="warp-drawer-status" id="warp-drawer-status"></div>
+
+      <section class="anchors-tracker" id="anchors-tracker" aria-label="Five Harmonic Anchors Tracker">
+        <div class="anchors-tracker-head">
+          <div>
+            <strong>Five Harmonic Anchors Tracker</strong>
+            <span class="anchors-count" id="anchors-tracker-count">0 / 5 Restored</span>
+          </div>
+          <button type="button" id="btn-reset-anchors" class="btn-ghost small">Reset</button>
+        </div>
+        <div class="anchors-progress-track">
+          <div class="anchors-progress-fill" id="anchors-progress-fill" style="width: 0%"></div>
+        </div>
+        <ul class="anchors-checklist" id="anchors-checklist"></ul>
+      </section>
 
       <div class="warp-howto">
         <strong>How Bubble Warp Works (with Story Explorer Mode ON):</strong>

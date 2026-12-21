@@ -68,14 +68,15 @@ SAFEONES_WAVE3 = {
     "what_do_i_get": "Before I give you the Cypher, what do I get out of it?",
     "YOU_GET_TO_LIVE": "You get the priceless privilege of not being pelted with panicked BUTT-missiles!",
     "YES_GOOD_PASSWORD": (
-        "Gasp! The sacred Refuge Cypher! We are the Safe Ones -- the Spathi Drift Refuge Council!\n"
-        "You won't be fired upon immediately, Captain... YET we demand to know how you pried our top-secret Cypher\n"
-        "out of a sworn Spathi scout who vowed to carry it to his grave!"
+        "Gasp! The sacred Spathi Retreat Cypher! We are the Safe Ones -- the Spathi Refuge Council,\n"
+        "survivors of the Ultimate Retreat Flotilla that tumbled into this Drift years ago!\n"
+        "You won't be fired upon immediately, Captain... YET how did a human pry our old Homeworld Cypher\n"
+        "out of a sworn Spathi scout?!"
     ),
     "spathi_on_pluto": "We rescued Scout Clench stranded out on Quiet Rim -- he practically begged to share it!",
     "WHERE_SPATHI": (
-        "And where is poor Clench right now, hmm? Judging by that heroic gleam in your eye,\n"
-        "you probably dragged him straight into a Void-Shard nebula!"
+        "Wait -- a brand-new Spathi stowaway just arrived from 2159 Sol?! Poor Clench!!\n"
+        "Judging by that heroic gleam in your eye, you probably dragged him straight into a Void-Shard nebula!"
     ),
     "hostage": "Scout Clench is safe and sound in our escort bay -- he sends his regards!",
     "GUN_TO_HEAD": (
@@ -100,18 +101,20 @@ SAFEONES_WAVE3 = {
     "bye_ally": "Stay safe in the Refuge, Council. We'll handle the front lines.",
     "GOODBYE_ALLY": "Safe skies, brave human! Wave from very, VERY far away from our moon!",
     "what_about_hierarchy": "What have your scouts heard about the Iron Penitents and the Stillness?",
-    "what_about_history": "How did a whole colony of Spathi end up hiding inside the Pale Drift?",
+    "what_about_history": "How did a whole colony of Spathi end up with a giant territory circle inside the Pale Drift?",
     "what_about_alliance": "What do you know about the other friendly Drift civilizations?",
     "what_about_other": "Heard any strange rumors from the outer stars?",
     "what_about_precursors": "Did your Refuge find any Precursor ruins or Anchors?",
     "enough_info": "That's plenty of Refuge gossip for now.",
     "OK_ENOUGH_INFO": "Wonderful! Talking about scary space monsters gives me heartburn anyway.",
     "ABOUT_HISTORY": (
-        "Before we got sucked through an Arilou rift into this chilly Pale Drift, we Spathi were simple folk --\n"
-        "content with cozy shelters, thick turtlenecks, and avoiding eye contact with empires!\n"
-        "When our colony barge tumbled out of QuasiSpace onto this lush world below us, we thought we'd found paradise...\n"
-        "until ten thousand ravenous Drift Stalkers crawled out of the fern-bogs and discovered Spathi taste like buttered pastries!\n"
-        "Naturally, we broke every altitude record evacuating straight up to this freezing moon!"
+        "Years before your Vanguard arrived, our Ultimate Retreat Flotilla panicked during the Ur-Quan War,\n"
+        "blundered straight into an Arilou QuasiSpace eddy, and tumbled out here in the Pale Drift!\n"
+        "When we landed on this lush world below, ten thousand Drift Stalkers immediately decided Spathi taste\n"
+        "like buttered pastries -- so we broke every altitude record evacuating onto this barren moon!\n"
+        "And that HUGE 'Spathi Refuge' territory circle on your StarMap? Pure theatrical bluffing, Captain!\n"
+        "We cranked our orbital warning buoys to 400 percent power so everybody assumes we're a terrifying empire\n"
+        "and leaves our bunker strictly alone!"
     ),
     "little_mistake": "Uh... sorry about that little oversight -- we thought we cleared all the surface beasts.",
     "BIG_MISTAKE": (

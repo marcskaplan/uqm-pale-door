@@ -69,7 +69,7 @@ FACTION_META = [
      ["HWLD_PRE_ZOMBIE_HELLO_1", "UNKNOWN_ZOMBIE_HELLO_1", "GIVE_LIFEDATA", "TRICK_URQUAN", "FUNNY_IDEA"]),
     ("probe",      "Corrupted Relay Drones",      "/img/relay-drone.jpg",     "Wave 2", "Roaming HyperSpace (Pale Drift)",     "Runaway survey drones leaking Drift black-box fragments",
      ["WE_COME_IN_PEACE_7", "NOMINAL_FUNCTION_2", "THIS_IS_PROBE_1", "PEACEFUL_MISSION_1", "HOSTILE"]),
-    ("safeones",   "Clench's Spathi Refuge",      "/img/clench.jpg",          "Wave 3", "Spathi Drift Refuge",                 "100% bespoke triple-bolted stowaway bunker & Stillness key-question hint",
+    ("safeones",   "Spathi Refuge Council",       "/img/clench.jpg",          "Wave 3", "Spathi Refuge",                       "100% bespoke Retreat Flotilla moon bunker, 400% bluffing warning buoys & Stillness key-question hint",
      ["YES_GOOD_PASSWORD", "ABOUT_HISTORY", "GENERAL_INFO_3", "HELLO_ALLIES_1", "ABOUT_PRECURSORS"]),
 ]
 

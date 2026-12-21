@@ -41,11 +41,13 @@
 #include "comm.h"
 #include "gameopt.h"
 #include "sounds.h"
+#include "libs/reslib.h"
 
 #include <time.h>//required to use 'srand(time(NULL))'
 
 #define OOPS_ALL 0 // Set a plot ID to stamp it to all empty starsystems
 static void CreateRadar (void);
+extern void PushBackStillness (SIZE amount);
 
 CONTEXT RadarContext;
 FRAME PlayFrame;
@@ -701,6 +703,195 @@ InitGameStructures (void)
 	CurStarDescPtr = 0;
 	GLOBAL (autopilot.x) = ~0;
 	GLOBAL (autopilot.y) = ~0;
+
+	/* Beyond the Pale Door 4.0: Native Chapter Select (Acts 1-5) via cheats.cfg */
+	if (res_IsInteger ("cheat.paleDoorChapter"))
+	{
+		int chap = res_GetInteger ("cheat.paleDoorChapter");
+		int k;
+		if (chap >= 2 && chap <= 5)
+		{
+			log_add (log_Info, "Pale Door: Initializing Chapter %d preset", chap);
+			SET_GAME_STATE (STARBASE_AVAILABLE, 1);
+			SET_GAME_STATE (STARBASE_VISITS, 1);
+
+			if (chap == 2)
+			{
+				/* Ch 2: Mending the Great Chime — arrive at Veshari Bell-Spire with Restored Chime */
+				for (k = 2; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
+				for (k = 0; k < 6; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
+				GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
+				GLOBAL_SIS (ModuleSlots[3]) = FUEL_TANK;
+				GLOBAL_SIS (ModuleSlots[2]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[4]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[9]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[12]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[13]) = TRACKING_SYSTEM;
+				GLOBAL_SIS (ModuleSlots[14]) = BLASTER_WEAPON;
+				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
+				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (ResUnits) = 12000;
+				GLOBAL_SIS (NumLanders) = 3;
+
+				SET_GAME_STATE (ROSY_SPHERE, 1);
+				SET_GAME_STATE (CLEAR_SPINDLE, 1);
+				SET_GAME_STATE (AQUA_HELIX, 1);
+				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				SetRaceAllied (SPATHI_SHIP, TRUE);
+				AddEscortShips (SPATHI_SHIP, 2);
+
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[UTWIG_DEFINED].star_pt.x);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[UTWIG_DEFINED].star_pt.y);
+			}
+			else if (chap == 3)
+			{
+				/* Ch 3: Archivist Vance & Faraday Chamber Zero — arrive at Echo Vault with Proof & Shuttle */
+				for (k = 1; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
+				for (k = 0; k < 6; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
+				GLOBAL_SIS (ModuleSlots[0]) = FUEL_TANK;
+				GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
+				GLOBAL_SIS (ModuleSlots[2]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[3]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[4]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[9]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[11]) = SHIVA_FURNACE;
+				GLOBAL_SIS (ModuleSlots[12]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[13]) = TRACKING_SYSTEM;
+				GLOBAL_SIS (ModuleSlots[14]) = CANNON_WEAPON;
+				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 3;
+				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (ResUnits) = 22000;
+				GLOBAL_SIS (NumLanders) = 3;
+
+				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
+				SET_GAME_STATE (UTWIG_BOMB, 1);
+				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 1);
+				SET_GAME_STATE (EGG_CASE0_ON_SHIP, 1);
+				SET_GAME_STATE (SYREEN_SHUTTLE, 1);
+				SET_GAME_STATE (SYREEN_SHUTTLE_ON_SHIP, 1);
+				SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+				SetRaceAllied (UTWIG_SHIP, TRUE);
+				SetRaceAllied (SUPOX_SHIP, TRUE);
+				AddEscortShips (UTWIG_SHIP, 2);
+				AddEscortShips (SUPOX_SHIP, 2);
+				PushBackStillness (120);
+
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SYREEN_DEFINED].star_pt.x);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SYREEN_DEFINED].star_pt.y);
+			}
+			else if (chap == 4)
+			{
+				/* Ch 4: Awakening the Lattice Architects — arrive at Procyon Forge with Flare Stabilizer & Core */
+				for (k = 0; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
+				for (k = 0; k < 7; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
+				GLOBAL_SIS (ModuleSlots[0]) = HIGHEFF_FUELSYS;
+				GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
+				GLOBAL_SIS (ModuleSlots[2]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[3]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[4]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[5]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[10]) = SHIVA_FURNACE;
+				GLOBAL_SIS (ModuleSlots[11]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[12]) = TRACKING_SYSTEM;
+				GLOBAL_SIS (ModuleSlots[13]) = CANNON_WEAPON;
+				GLOBAL_SIS (ModuleSlots[14]) = CANNON_WEAPON;
+				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 4;
+				GLOBAL_SIS (FuelOnBoard) = 150 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (ResUnits) = 35000;
+				GLOBAL_SIS (NumLanders) = 4;
+
+				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
+				SET_GAME_STATE (UTWIG_BOMB, 1);
+				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 1);
+				SET_GAME_STATE (SUN_DEVICE, 1);
+				SET_GAME_STATE (SUN_DEVICE_ON_SHIP, 1);
+				SET_GAME_STATE (PORTAL_KEY, 1);
+				SET_GAME_STATE (PORTAL_KEY_ON_SHIP, 1);
+				SET_GAME_STATE (TAALO_PROTECTOR, 1);
+				SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
+				SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+				SetRaceAllied (UTWIG_SHIP, TRUE);
+				SetRaceAllied (SUPOX_SHIP, TRUE);
+				SetRaceAllied (SYREEN_SHIP, TRUE);
+				SetRaceAllied (ORZ_SHIP, TRUE);
+				AddEscortShips (UTWIG_SHIP, 2);
+				AddEscortShips (SUPOX_SHIP, 2);
+				AddEscortShips (SYREEN_SHIP, 2);
+				AddEscortShips (ORZ_SHIP, 2);
+				PushBackStillness (220);
+
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[CHMMR_DEFINED].star_pt.x);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[CHMMR_DEFINED].star_pt.y);
+			}
+			else if (chap == 5)
+			{
+				/* Ch 5: Final Assault on The Threshold — maxed Fused-Core Vanguard + full 12-ship coalition! */
+				for (k = 0; k < NUM_DRIVE_SLOTS; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
+				for (k = 0; k < NUM_JET_SLOTS; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
+				/* Exact Chmmr Fused Harmonic Core layout (slots 0..9) */
+				GLOBAL_SIS (ModuleSlots[0]) = BOMB_MODULE_4;
+				GLOBAL_SIS (ModuleSlots[1]) = BOMB_MODULE_5;
+				GLOBAL_SIS (ModuleSlots[2]) = BOMB_MODULE_3;
+				GLOBAL_SIS (ModuleSlots[3]) = BOMB_MODULE_1;
+				GLOBAL_SIS (ModuleSlots[4]) = BOMB_MODULE_0;
+				GLOBAL_SIS (ModuleSlots[5]) = BOMB_MODULE_1;
+				GLOBAL_SIS (ModuleSlots[6]) = BOMB_MODULE_3;
+				GLOBAL_SIS (ModuleSlots[7]) = BOMB_MODULE_4;
+				GLOBAL_SIS (ModuleSlots[8]) = BOMB_MODULE_5;
+				GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
+				/* High-end endgame combat bays (slots 10..15) */
+				GLOBAL_SIS (ModuleSlots[10]) = HIGHEFF_FUELSYS;
+				GLOBAL_SIS (ModuleSlots[11]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[12]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[13]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[14]) = TRACKING_SYSTEM;
+				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
+				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (ResUnits) = 50000;
+				GLOBAL_SIS (NumLanders) = 4;
+
+				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
+				SET_GAME_STATE (UTWIG_BOMB, 1);
+				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 0);
+				SET_GAME_STATE (CHMMR_EMERGING, 1);
+				SET_GAME_STATE (CHMMR_BOMB_STATE, 3);
+				SET_GAME_STATE (PORTAL_KEY, 1);
+				SET_GAME_STATE (PORTAL_KEY_ON_SHIP, 1);
+				SET_GAME_STATE (TAALO_PROTECTOR, 1);
+				SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
+				SET_GAME_STATE (TALKING_PET, 1);
+				SET_GAME_STATE (TALKING_PET_ON_SHIP, 1);
+				SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
+				SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+
+				SetRaceAllied (CHMMR_SHIP, TRUE);
+				SetRaceAllied (UTWIG_SHIP, TRUE);
+				SetRaceAllied (SUPOX_SHIP, TRUE);
+				SetRaceAllied (SYREEN_SHIP, TRUE);
+				SetRaceAllied (ORZ_SHIP, TRUE);
+				AddEscortShips (CHMMR_SHIP, 2);
+				AddEscortShips (UTWIG_SHIP, 2);
+				AddEscortShips (SYREEN_SHIP, 2);
+				AddEscortShips (ORZ_SHIP, 2);
+				AddEscortShips (SUPOX_SHIP, 2);
+				StartSphereTracking (CHMMR_SHIP);
+				PushBackStillness (340);
+
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SAMATRA_DEFINED].star_pt.x);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SAMATRA_DEFINED].star_pt.y);
+			}
+		}
+	}
 
 	ZeroLastLoc ();
 	ZeroAdvancedAutoPilot ();
