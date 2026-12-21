@@ -380,12 +380,12 @@ def render_title_card(portraits, stats, t_sec, dur_sec, closing=False):
     draw = ImageDraw.Draw(img)
 
     if not closing:
-        tag = f"BEYOND THE PALE DOOR  •  PACK v{stats['pack_version']}  •  STORY WAVE 1 + FULL FLEET REWORK"
+        tag = f"BEYOND THE PALE DOOR  •  PACK v{stats['pack_version']}  •  STORY WAVES 1 & 2 + FULL FLEET REWORK"
         draw.text((54, 342), tag, font=FONTS["hero_tag"], fill=CYAN)
         draw.text((54, 374), "The Ur-Quan Masters:", font=FONTS["hero_title"], fill=(255, 255, 255))
         draw.text((54, 432), "Beyond the Pale Door", font=FONTS["hero_title"], fill=CYAN)
         draw.text((56, 502),
-                  "40,000 Light-Years From Sol  •  10 Reworked Ships & Animated Combat Captains  •  Deep Mystery Rewrite",
+                  "40,000 Light-Years From Sol  •  10 Reworked Ships & Captains  •  Zero Vanilla Stragglers",
                   font=FONTS["hero_sub"], fill=TEXT_MAIN)
 
         badges = [
@@ -403,18 +403,18 @@ def render_title_card(portraits, stats, t_sec, dur_sec, closing=False):
             bx += bw + 12
         draw.text((56, 620), "Play live in your browser:  https://uqm-web-new.web.app", font=FONTS["mono"], fill=TEXT_MUTED)
     else:
-        draw.text((56, 260), "THE LONG DOOR HOME AWAITS", font=FONTS["hero_tag"], fill=GOLD)
-        draw.text((56, 294), "Beyond the Pale Door", font=FONTS["hero_title"], fill=(255, 255, 255))
-        draw.text((56, 356), f"Live Release  •  Pack v{stats['pack_version']}  •  Story Wave 1 + Full 10-Ship Rework",
+        draw.text((56, 250), "THE LONG DOOR HOME AWAITS", font=FONTS["hero_tag"], fill=GOLD)
+        draw.text((56, 284), "Beyond the Pale Door", font=FONTS["hero_title"], fill=(255, 255, 255))
+        draw.text((56, 346), f"Live Release  •  Pack v{stats['pack_version']}  •  Story Waves 1 & 2 + Full 10-Ship Rework",
                   font=FONTS["hero_sub"], fill=CYAN)
 
         summary = [
-            f"• All 10 Pale Drift ships rebuilt (custom hulls, weapons & combat mechanics; Arilou classic)",
-            f"• All 10 animated 55x30 combat captains synced to turn, thrust, fire & special triggers",
+            f"• All 10 Pale Drift ships & animated 55x30 combat captains rebuilt (Arilou classic)",
             f"• Story Wave 1: 100% bespoke Krell, Stillness, Penitents, Vance, Clench, Laleel & 33/33 ruins",
-            f"• Play Super Melee or Full Campaign right now — zero install required",
+            f"• Story Wave 2: Custom art & dialogue for Echo Translator, Static Cultists & Relay Drones",
+            f"• All 4 Game Over sequences rewritten (including 'The Pale Silence' Stillness victory)",
         ]
-        yy = 414
+        yy = 404
         for s in summary:
             draw.text((58, yy), s, font=FONTS["body"], fill=TEXT_MAIN)
             yy += 28
@@ -564,6 +564,83 @@ def render_fleet_showcase(ship_assets, stats, t_sec, dur_sec, global_frame):
     return img
 
 
+def render_wave2_showcase(portraits, stats, t_sec, dur_sec, global_frame):
+    """3-column Story Wave 2 showcase featuring the brand-new painted portraits
+    for Echo Translator, Static Cultists, and Corrupted Relay Drones + Game Over rewrites."""
+    img = Image.new("RGB", (W, H), BG_DEEP)
+    draw_starfield_bg(img, seed_offset=global_frame * 0.28)
+    draw = ImageDraw.Draw(img)
+
+    draw_header_bar(draw, "STORY WAVE 2 — NEW FACTIONS & GAME OVER ENDINGS", 6)
+
+    cards = [
+        (
+            "echo-translator",
+            "ECHO TRANSLATOR",
+            "talkingpet.txt • 112/112 Bespoke",
+            "Fractured Precursor-era psychic relic in a brass containment ring. Argues from cargo bay 3 & shatters the Threshold cordon!",
+            "\"CAPTAIN!! YOU'RE LEAVING MY RING BOLTED TO THE BOMB?!\"",
+            GOLD,
+        ),
+        (
+            "static-cultist",
+            "STATIC CULTISTS",
+            "umgah.txt • 85/85 Bespoke",
+            "Signal scavengers in copper antenna crowns & oscilloscope goggles who wired the Echo Translator into a 50MW dish!",
+            "\"FREE SKULL-ANTENNA SURGERY!! THE ULTIMATE GIFT!!\"",
+            GREEN,
+        ),
+        (
+            "relay-drone",
+            "CORRUPTED RELAY DRONES",
+            "probe.txt • 100% Dialogue + Art",
+            "Bleed-warped Melnorme survey probes that leak eerie black-box fragments of vanished Drift worlds while chasing you!",
+            "\"WE COME IN PEACE. [REPLICATION: 999% OVERFLOW]\"",
+            CYAN,
+        ),
+    ]
+
+    pad = 18
+    cw = (W - 44 - 2 * pad) // 3
+    y0, y1 = 66, 562
+    active = int((t_sec / max(0.1, dur_sec)) * 3) % 3
+
+    for i, (pkey, title, sub, desc, quote, accent) in enumerate(cards):
+        x0 = 22 + i * (cw + pad)
+        x1 = x0 + cw
+        is_hi = (i == active)
+        draw_rounded_box(draw, (x0, y0, x1, y1), fill=PANEL_BG,
+                         outline=accent if is_hi else BORDER_TEAL, width=2 if is_hi else 1, radius=7)
+        if pkey in portraits:
+            port = portraits[pkey].resize((cw - 20, 210), Image.Resampling.LANCZOS)
+            img.paste(port, (x0 + 10, y0 + 12))
+            draw.rectangle([x0 + 10, y0 + 12, x1 - 10, y0 + 222], outline=accent if is_hi else BORDER_BRIGHT, width=2)
+
+        draw.text((x0 + 14, y0 + 234), title, font=FONTS["hdr"], fill=accent)
+        draw.text((x0 + 14, y0 + 258), sub, font=FONTS["tiny"], fill=TEXT_MUTED)
+
+        yy = y0 + 284
+        for ln in textwrap.wrap(desc, width=42)[:4]:
+            draw.text((x0 + 14, yy), ln, font=FONTS["body"], fill=TEXT_MAIN)
+            yy += 22
+
+        draw_rounded_box(draw, (x0 + 12, y1 - 92, x1 - 12, y1 - 12), fill=(9, 17, 26), outline=BORDER_TEAL, radius=5)
+        qy = y1 - 80
+        for ln in textwrap.wrap(quote, width=38)[:3]:
+            draw.text((x0 + 20, qy), ln, font=FONTS["mono"], fill=GOLD)
+            qy += 20
+
+    # Bottom banner for the 4 rewritten Game Over sequences
+    draw_rounded_box(draw, (22, 574, W - 22, 646), fill=(16, 20, 32), outline=PURPLE, width=1, radius=6)
+    draw.text((38, 586), "ALL 4 GAME OVER SEQUENCES REWRITTEN (ZERO VANILLA KOHR-AH TEXT):", font=FONTS["label"], fill=PURPLE)
+    draw.text((38, 610),
+              "• The Pale Silence (deathmarch.txt, 9 slides)   • Vanguard Lost (defeated.txt)   • Unanchored Core (suicide.txt)   • Cordon Quarantine (surrendered.txt)",
+              font=FONTS["mono"], fill=TEXT_MAIN)
+
+    draw_bottom_anchor_bar(draw, 5, f"PACK v{stats['pack_version']} • STORY WAVE 2")
+    return img
+
+
 SCENES = [
     {
         "type": "title",
@@ -617,11 +694,11 @@ SCENES = [
     },
     {
         "type": "fleet",
-        "dur": 11.5,
+        "dur": 11.0,
     },
     {
         "type": "tactical",
-        "dur": 9.5,
+        "dur": 9.0,
         "header": "ANCHORS 1–2 — ARILOU, ORZ & STILLNESS WARD",
         "pill_idx": 3,
         "portrait": "orz",
@@ -644,7 +721,7 @@ SCENES = [
     },
     {
         "type": "tactical",
-        "dur": 9.5,
+        "dur": 9.0,
         "header": "ANCHOR 3 — ARCHIVIST VANCE & FARADAY CHAMBER ZERO",
         "pill_idx": 4,
         "portrait": "androsynth",
@@ -667,7 +744,7 @@ SCENES = [
     },
     {
         "type": "tactical",
-        "dur": 9.5,
+        "dur": 9.0,
         "header": "ANCHOR 4 — MYCELIDS, KORRAK & GREAT CHIME",
         "pill_idx": 5,
         "portrait": "veshari",
@@ -690,7 +767,7 @@ SCENES = [
     },
     {
         "type": "tactical",
-        "dur": 10.5,
+        "dur": 9.5,
         "header": "FINALE — ARCHITECTS, PENITENTS & THE STILLNESS",
         "pill_idx": 6,
         "portrait": "stillness",
@@ -710,6 +787,10 @@ SCENES = [
         "unlock_text": "Amplified Vanguard + Architect Conduits + Penitent Anchorites -> Long Door Home!",
         "new_badge": "100% bespoke Stillness & Penitent philosophy + Void-Shard plasma disk rework!",
         "anchors_done": 5,
+    },
+    {
+        "type": "wave2",
+        "dur": 9.5,
     },
     {
         "type": "closing",
@@ -777,6 +858,8 @@ def build_video(out_path: Path):
                     frame = render_title_card(portraits, stats, t_sec, scene["dur"], closing=True)
                 elif stype == "fleet":
                     frame = render_fleet_showcase(ship_assets, stats, t_sec, scene["dur"], global_frame)
+                elif stype == "wave2":
+                    frame = render_wave2_showcase(portraits, stats, t_sec, scene["dur"], global_frame)
                 else:
                     frame = render_tactical_scene(scene, portraits, ship_assets, stats, t_sec, scene["dur"], global_frame)
                 proc.stdin.write(frame.tobytes())

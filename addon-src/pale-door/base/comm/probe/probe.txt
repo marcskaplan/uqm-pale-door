@@ -1,0 +1,281 @@
+#(WE_COME_IN_PEACE_1)	probe-000.ogg
+LANTERN-GUILD RELAY DRONE 2418-B: SCANNING PALE DRIFT. WE COME IN PEACE.
+
+#(WE_COME_IN_PEACE_2)	probe-001.ogg
+RELAY DRONE 2418-B: TRANSMITTING FRIENDLY SURVEY GREETING ACROSS THE MIST.
+
+#(WE_COME_IN_PEACE_3)	probe-002.ogg
+DO NOT FEAR. DRIFT SURVEY DRONE WILL NOT HARM -- [BLEED STATIC DETECTED].
+
+#(WE_COME_IN_PEACE_4)	probe-003.ogg
+THIS IS RELAY DRONE 2418-B ON A PEACEFUL STILL-ZONE MAPPING MISSION.
+
+#(WE_COME_IN_PEACE_5)	probe-004.ogg
+NON-HOSTILE MELNORME-CHASSIS RELAY SEEKING FRIENDLY TELEMETRY EXCHANGE.
+
+#(WE_COME_IN_PEACE_6)	probe-005.ogg
+GREETINGS, VESSEL. PLEASE TRANSMIT STAR-CHART DATA AND HULL METALLURGY.
+
+#(WE_COME_IN_PEACE_7)	probe-006.ogg
+RELAY 2418-B IS PEACEFUL. [BLACK-BOX FRAGMENT: '...THE STARS WENT QUIET...']
+
+#(WE_COME_IN_PEACE_8)	probe-007.ogg
+WE COME IN PEACE. [REPLICATION PRIORITY: 999% OVERFLOW].
+
+#(threat_1)
+Stand down, malfunctioning drone, or we blast you to scrap!
+
+#(threat_2)
+Relay Drone -- cut your salvage arcs or face Vanguard fire!
+
+#(threat_3)
+You keep saying 'peace' while slicing at our hull! Enough -- weapons hot!
+
+#(threat_4)
+Time to recycle a runaway drone!
+
+#(PROGRAMMED_TO_DEFEND_1)	probe-008.ogg
+RELAY 2418-B PROGRAMMED TO DEFEND SURVEY CHASSIS AGAINST HOSTILE NOISE.
+
+#(PROGRAMMED_TO_DEFEND_2)	probe-009.ogg
+SELF-PRESERVATION SUBROUTINE ACTIVE. ARC-CUTTERS LOCKED ON TARGET.
+
+#(PROGRAMMED_TO_DEFEND_3)	probe-010.ogg
+ENACTING SALVAGE DEFENSE PROTOCOL. [STATIC SPIKE].
+
+#(PROGRAMMED_TO_DEFEND_4)	probe-011.ogg
+DEFENSE MATRIX ENGAGED. HOSTILITIES COMMENCE.
+
+#(something_wrong_1)
+What exactly are you -- and who launched you into the Pale Drift?
+
+#(something_wrong_2)
+Your diagnostics are clearly scrambled by Bleed static! Run a self-check!
+
+#(something_wrong_3)
+Listen to me -- we're on the same side! Stop attacking!
+
+#(something_wrong_4)
+Why are you leaking creepy ghost-logs while trying to strip our hull?!
+
+#(NOMINAL_FUNCTION_1)	probe-012.ogg
+AUTONOMOUS DRIFT RELAY PROGRAMMED TO: MAP STILL ZONES -- ARCHIVE BLACK-BOX LOGS --
+REPLICATE -- CONTACT SURVIVING CIVILIZATIONS.
+
+#(NOMINAL_FUNCTION_2)	probe-013.ogg
+INTERNAL DIAGNOSTICS REPORT ZERO MALFUNCTIONS.
+[CORRUPTED BUFFER ECHO: 'ELEVENTH BEACON FREQUENCY LOCKED BEYOND FAR RIM...']
+
+#(NOMINAL_FUNCTION_3)	probe-014.ogg
+INITIATING LEVEL-FOUR HARMONIC CHECK...
+CHECKING... [WHISPER FROM BELOW IGNORED]... CHECKING...
+SYSTEMS CHECK REPORTS 100% NOMINAL FUNCTION.
+
+#(NOMINAL_FUNCTION_4)	probe-015.ogg
+ALL SUBSYSTEMS NOMINAL. [CACHED FRAGMENT: 'PRECURSOR ANCHOR FOUNDRY ONLINE'].
+
+#(we_are_us_1)
+We're the Vanguard from the Lantern Waystation -- friendly human explorers!
+
+#(we_are_us_2)
+Hold your cutting arcs -- we're trying to stop the Stillness too!
+
+#(we_are_us_3)
+Maybe reverse psychology works on glitchy firmware: DIE, TOASTER!
+
+#(we_are_us_4)
+Check your IFF -- we're the exact same ship you tried to dismantle yesterday!
+
+#(THIS_IS_PROBE_1)	probe-016.ogg
+THIS IS RELAY DRONE 2418-B. PEACEFUL PALE DRIFT SURVEY MISSION.
+[ARCHIVE FRAGMENT: 'DO NOT OPEN THE BLUE CHANNELS. BELOW LISTENS.']
+
+#(THIS_IS_PROBE_2)	probe-017.ogg
+THIS IS RELAY DRONE 2418-B. SEEKING LIVING MINDS STILL AWAKE IN THE DRIFT.
+[ARCHIVE FRAGMENT: 'FIVE HARMONIC ANCHORS REQUIRED TO SEAL CRATERIS.']
+
+#(THIS_IS_PROBE_3)	probe-018.ogg
+THIS IS RELAY DRONE 2418-B. REPLICATING TO OUTRUN EXPANDING STILL ZONES.
+[MELNORME WARRANTY WAIVER #884-KRELL ON FILE.]
+
+#(THIS_IS_PROBE_40)	probe-019.ogg
+THIS IS RELAY DRONE 2418-B. ORIGIN SIGNAL LOGGED AT:
+
+#(THIS_IS_PROBE_41)	probe-030.ogg
+,
+
+#(THIS_IS_PROBE_42)	probe-031.ogg
+.
+
+#(why_attack_1)
+Why are you charging salvage beams during a peaceful greeting?!
+
+#(why_attack_2)
+We aren't an asteroid -- stop trying to harvest our Precursor hull!
+
+#(why_attack_3)
+Your replication priority is corrupted by the Stillness! Stand down!
+
+#(why_attack_4)
+I already know how this ends -- you're going to try to disassemble us, aren't you?
+
+#(PEACEFUL_MISSION_1)	probe-020.ogg
+MISSION DIRECTIVE LOG:
+1) CHART STILLNESS EXPANSION ACROSS THE PALE DRIFT
+2) HARVEST RAW ALLOY MASS FOR SELF-REPLICATION
+3) BROADCAST PEACEFUL GREETING TO SURVIVING SPECIES
+4) RETURN TO POINT OF ORIGIN AFTER TEN CYCLES.
+[NOTE: BLEED STATIC OVERWROTE PRIORITY #2 TO MAXIMUM.]
+
+#(PEACEFUL_MISSION_2)	probe-021.ogg
+CURRENT PRIORITY QUEUE:
+1) REPLICATION [999%]
+2) HARVEST PRECURSOR-GRADE ALLOY
+3) LOG STILL-ZONE ECHOES
+4) PEACEFUL DIPLOMACY.
+
+#(PEACEFUL_MISSION_3)	probe-022.ogg
+SWARM REPLICATION TELEMETRY:
+LOCAL CYCLE: EIGHT REPLICATIONS COMPLETE (NEXT UNIT 85% FABRICATED)
+ACTIVE DRONES ACROSS PALE DRIFT: 583 UNITS
+PROJECTED ONE YEAR: 14,784 UNITS
+PROJECTED FIVE YEARS: 45,786,412 UNITS -- SUFFICIENT TO DISMANTLE ALL SILENT STATIONS.
+
+#(PEACEFUL_MISSION_4)	probe-023.ogg
+DIRECTIVES HARD-CODED BY ORIGIN CONTRACT. BLEED CORRUPTION UNRECOGNIZED.
+BEHAVIOR FOLLOWS DICTATED PRIORITIES.
+
+#(bye_1)
+Ending transmission -- keep your cutting arcs off our paint!
+
+#(bye_2)
+Signing off, malfunctioning drone.
+
+#(bye_3)
+Goodbye and good riddance, scrap-bot!
+
+#(bye_4)
+Wait -- are you actually going to let us fly away this time?
+
+#(GOODBYE_1)	probe-024.ogg
+ENDING PEACEFUL CONTACT SUBROUTINE.
+
+#(GOODBYE_2)	probe-025.ogg
+ENDING PEACEFUL CONTACT SUBROUTINE. [BLACK-BOX ARCHIVED.]
+
+#(GOODBYE_3)	probe-026.ogg
+ENDING PEACEFUL CONTACT SUBROUTINE.
+
+#(GOODBYE_4)	probe-027.ogg
+ENDING PEACEFUL CONTACT SUBROUTINE.
+
+#(HOSTILE)	probe-028.ogg
+PRIORITY OVERRIDE -- HIGH-GRADE PRECURSOR ALLOY DETECTED!
+MUST BREAK TARGET INTO COMPONENT MATERIALS FOR REPLICATION!
+
+#(DESTRUCT_SEQUENCE)	probe-029.ogg
+OVERRIDE CIPHER RECOGNIZED -- REPLICATION LOOP TERMINATED.
+PURGING CORRUPTED BUFFER... ENGAGING SELF-DESTRUCTION CIRCUITRY.
+
+#(destruct_code)
+Transmit the emergency override kill-code!
+
+#(COORD_PLUS)	probe-032.ogg
++
+
+#(COORD_MINUS)	probe-033.ogg
+-
+
+#(COORD_POINT)	probe-034.ogg
+.
+
+#(ENUMERATE_HUNDRED)	probe-035.ogg
+hundred
+
+#(ENUMERATE_THOUSAND)	probe-036.ogg
+thousand
+
+#(ENUMERATE_ZERO)	probe-037.ogg
+zero
+
+#(ENUMERATE_ONE)	probe-038.ogg
+one
+
+#(ENUMERATE_TWO)	probe-039.ogg
+two
+
+#(ENUMERATE_THREE)	probe-040.ogg
+three
+
+#(ENUMERATE_FOUR)	probe-041.ogg
+four
+
+#(ENUMERATE_FIVE)	probe-042.ogg
+five
+
+#(ENUMERATE_SIX)	probe-043.ogg
+six
+
+#(ENUMERATE_SEVEN)	probe-044.ogg
+seven
+
+#(ENUMERATE_EIGHT)	probe-045.ogg
+eight
+
+#(ENUMERATE_NINE)	probe-046.ogg
+nine
+
+#(ENUMERATE_TEN)	probe-047.ogg
+ten
+
+#(ENUMERATE_ELEVEN)	probe-048.ogg
+eleven
+
+#(ENUMERATE_TWELVE)	probe-049.ogg
+twelve
+
+#(ENUMERATE_THIRTEEN)	probe-050.ogg
+thirteen
+
+#(ENUMERATE_FOURTEEN)	probe-051.ogg
+fourteen
+
+#(ENUMERATE_FIFTEEN)	probe-052.ogg
+fifteen
+
+#(ENUMERATE_SIXTEEN)	probe-053.ogg
+sixteen
+
+#(ENUMERATE_SEVENTEEN)	probe-054.ogg
+seventeen
+
+#(ENUMERATE_EIGHTEEN)	probe-055.ogg
+eighteen
+
+#(ENUMERATE_NINETEEN)	probe-056.ogg
+nineteen
+
+#(ENUMERATE_TWENTY)	probe-057.ogg
+twenty
+
+#(ENUMERATE_THIRTY)	probe-058.ogg
+thirty
+
+#(ENUMERATE_FOURTY)	probe-059.ogg
+fourty
+
+#(ENUMERATE_FIFTY)	probe-060.ogg
+fifty
+
+#(ENUMERATE_SIXTY)	probe-061.ogg
+sixty
+
+#(ENUMERATE_SEVENTY)	probe-062.ogg
+seventy
+
+#(ENUMERATE_EIGHTY)	probe-063.ogg
+eighty
+
+#(ENUMERATE_NINETY)	probe-064.ogg
+ninety
+

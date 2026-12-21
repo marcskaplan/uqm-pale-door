@@ -253,6 +253,12 @@ def build_cutscenes(z: zipfile.ZipFile):
     write_text("base/cutscene/ending/final.txt", final_out)
     print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides)")
 
+    for rel_path, repls in world.GAMEOVER_TFI_OVERRIDES.items():
+        go_raw = z.read(rel_path).decode("utf-8")
+        go_out = rewrite_cutscene_tfi(go_raw, repls, rel_path)
+        write_text(rel_path, go_out)
+    print(f"  [OK] {len(world.GAMEOVER_TFI_OVERRIDES)} Game Over cutscenes rewritten")
+
 
 def build_lander_logs(z: zipfile.ZipFile):
     for rel_path, new_bodies in world.LANDER_TEXT_OVERRIDES.items():
@@ -286,6 +292,9 @@ def build_dialogues(z: zipfile.ZipFile):
         "SPATHI_OVERRIDES": faction_dialogues.SPATHI_OVERRIDES,
         "SAFEONES_OVERRIDES": faction_dialogues.SAFEONES_OVERRIDES,
         "CHMMR_OVERRIDES": faction_dialogues.CHMMR_OVERRIDES,
+        "TALKINGPET_OVERRIDES": faction_dialogues.TALKINGPET_OVERRIDES,
+        "UMGAH_OVERRIDES": faction_dialogues.UMGAH_OVERRIDES,
+        "PROBE_OVERRIDES": faction_dialogues.PROBE_OVERRIDES,
     }
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
@@ -385,6 +394,10 @@ def build_rmp(z: zipfile.ZipFile):
         "text.starcon",
         "slides.intro",
         "slides.ending",
+        "slides.deathmarch",
+        "slides.defeated",
+        "slides.suicide",
+        "slides.surrendered",
         "comm.commander.graphics",
         "comm.commander.red.graphics",
         "comm.commander.dialogue",
@@ -413,6 +426,12 @@ def build_rmp(z: zipfile.ZipFile):
         "comm.urquan.dialogue",
         "comm.kohrah.graphics",
         "comm.kohrah.dialogue",
+        "comm.talkingpet.graphics",
+        "comm.talkingpet.dialogue",
+        "comm.umgah.graphics",
+        "comm.umgah.dialogue",
+        "comm.probe.graphics",
+        "comm.probe.dialogue",
         "ship.utwig.text",
         "ship.druuge.text",
         "ship.supox.text",

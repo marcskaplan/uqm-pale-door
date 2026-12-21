@@ -1,0 +1,325 @@
+#(HWLD_PRE_ZOMBIE_HELLO_1)	umgah-000.ogg
+KZZZT-WHOA!! Tune the dial, brothers -- a genuine loud HUMAN broke through the Pale Drift fog!
+Har! Har! Har! We are the Static Cultists, high priests of raw HyperWave fuzz!
+Your Precursor hull is broadcasting the juiciest noise we've tuned in decades!
+
+#(HWLD_PRE_ZOMBIE_HELLO_2)	umgah-001.ogg
+Hey everybody, crank the gain! The noisy Vanguard captain tuned back into our tower!
+Har! Har! Should we prank-jam their shields or blast them for giggles? Har! Har!
+
+#(HWLD_PRE_ZOMBIE_HELLO_3)	umgah-002.ogg
+Back on our frequency?! Har! Har! More static! More sparks!
+
+#(HWLD_PRE_ZOMBIE_HELLO_4)	umgah-003.ogg
+Kzzzt! Howdy, loud spark! Ready to play signal-tag in orbit?
+
+#(SPACE_PRE_ZOMBIE_HELLO_1)	umgah-004.ogg
+Well fry my vacuum tubes -- a live human from beyond the Pale Door!
+Har! Har! Har! Haven't seen a human signal since... well, EVER! What a reception!
+
+#(SPACE_PRE_ZOMBIE_HELLO_2)	umgah-005.ogg
+Hey loud human! How are your copper antennae buzzing today?
+What?! You don't wear a copper antenna crown?!
+How do you even keep the Stillness out of your ears?! Har! Har! Har!
+
+#(SPACE_PRE_ZOMBIE_HELLO_3)	umgah-006.ogg
+Kzzzt -- hello human! Say again? Your signal's breaking up!
+WHAT?! Are you making fun of our antique CRT monitors?!
+BECAUSE IF YOU ARE -- Har! Har! Har! Gotcha! Classic Static Cult fake-out!
+
+#(SPACE_PRE_ZOMBIE_HELLO_4)	umgah-007.ogg
+Yo, loud human! Tuning in loud and chaotic! Har! Har!
+
+#(UNKNOWN_ZOMBIE_HELLO_1)	umgah-008.ogg
+GREETINGS. LOUD. TRAVELER. STATIC. IS. VERY. FUNNY. HAR. HAR. HAR.
+
+#(UNKNOWN_ZOMBIE_HELLO_2)	umgah-009.ogg
+WELCOME. TO. BROADCAST. TOWER. WE. ARE. COMPLETELY. NORMAL. HAR. HAR. HAR.
+
+#(UNKNOWN_ZOMBIE_HELLO_3)	umgah-010.ogg
+WHAT. A. AMUSING. HUMAN. SIGNAL. PLEASE. LEAVE. IMMEDIATELY. HAR. HAR. HAR.
+
+#(UNKNOWN_ZOMBIE_HELLO_4)	umgah-011.ogg
+WE. STATIC. CULTISTS. LOVE. NORMAL. JOKES. HAR. HAR. HAR.
+
+#(DESTROY_INTERFERER_1)	umgah-012.ogg
+THE. HUMAN. DISRUPTS. THE. GOLDEN. FREQUENCY. SILENCE. IT.
+
+#(DESTROY_INTERFERER_2)	umgah-013.ogg
+INTERLOPER. DETECTED. TERMINATE. VANGUARD. TRANSMISSION.
+
+#(DESTROY_INTERFERER_3)	umgah-014.ogg
+NO. INTERFERENCE. WITH. THE. ECHO. PLAN. ELIMINATE. HUMAN.
+
+#(DESTROY_INTERFERER_4)	umgah-015.ogg
+DESTROY. HUMAN. VESSEL. IMMEDIATELY.
+
+#(REVEALED_ZOMBIE_HELLO_1)	umgah-016.ogg
+HUMAN. DETECTED. THE. CRYSTAL. RING. IT. MUST. NOT. REPORT. TO. LANTERN.
+
+#(REVEALED_ZOMBIE_HELLO_2)	umgah-017.ogg
+HUMAN. CAPTAIN. DROP. SHIELDS. AND. ACCEPT. OUR. TOTALLY. SAFE. GIFT.
+
+#(REVEALED_ZOMBIE_HELLO_3)	umgah-018.ogg
+CEASE. FIRE. WE. HAVE. CHANGED. FREQUENCIES. FLY. CLOSER. TO. OUR. CANNONS.
+
+#(REVEALED_ZOMBIE_HELLO_4)	umgah-019.ogg
+RESISTANCE. TO. THE. GOLDEN. CHORD. IS. FUTILE.
+
+#(HOSTILE_HELLO_1)	umgah-020.ogg
+Hey, look! It's our glorious Savior from the Vanguard!
+Honestly, 'Eternal Gratitude' got super boring after twenty minutes, so we switched channels
+back to blasting you for sport! Har! Har! We're wacky signal-scavengers, huh?!
+
+#(HOSTILE_HELLO_2)	umgah-021.ogg
+Well blow my capacitors -- the noisy human's back!
+Quick, sound the klaxon! Wait -- someone stole my copper klaxon!!
+AIEEE!! KLAXON THIEF!! ...Har! Har! Never owned a klaxon! Firing plasma cones!
+
+#(HOSTILE_HELLO_3)	umgah-022.ogg
+Wait -- we held a midnight cult vote and agreed attacking our liberator was totally unfair!
+So instead we hereby crown you Honorary High Receiver of the Static Cult!
+*BZZZZZ-HONK!!*
+Wait, Brother Zzzap, what's that siren? The 'Blow Up The Honorary Receiver' Siren?!
+Har! Har! Har! What an awkward scheduling conflict, Your Majesty!
+
+#(HOSTILE_HELLO_4)	umgah-023.ogg
+Ho-ho! The loud hero came back for an encore! Let's crank the cones to eleven!
+
+#(REWARD_AT_HOMEWORLD_1)	umgah-024.ogg
+KZZZT-HOORAY!! Our brains are free of that creepy glowing eyeball! Our Savior!!
+Hurry straight to our Broadcast Tower at <% comm.getStarName("Beta Orionis", "talking pet") %>!
+We've got a massive thank-you prize sparking on the workbench!
+
+#(REWARD_AT_HOMEWORLD_2)	umgah-025.ogg
+Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Orionis", "talking pet") %>, Captain!
+Your heroic Static Cult reward is waiting at the tower!
+
+#(POST_ZOMBIE_HWLD_HELLO)	umgah-026.ogg
+HAIL! HAIL! LOUD HUMAN HERO!! OUR ANTENNAE ARE FINALLY OUR OWN AGAIN!
+Oh, my oscilloscope goggles are misting up just seeing your static on screen!
+You pulled that creepy golden Echo Translator straight out of our broadcast grid!
+HAIL! HAIL! HAIL! Name your reward, Liberator of the Static!
+
+#(owe_me_big_time)
+You bet you owe me -- your brainwashed drones nearly peeled my paint!
+
+#(our_largesse)
+Keep your vacuum tubes on, Cultists -- just tell me what happened here.
+
+#(GIVE_LIFEDATA)	umgah-027.ogg
+No, no -- a Hero who silenced the Echo Translator MUST be rewarded!
+Let's see... spare copper coils? Too mundane! Broken CRT tubes? You look picky!
+OH!! I'VE GOT IT!! FREE SKULL-ANTENNA SURGERY!! YES!! THE ULTIMATE GIFT!!
+Hold still, Captain -- we'll bolt three brass dipoles and an oscilloscope visor right
+into your forehead so you can taste HyperWave snow in 4K!!
+What?! You DON'T want brass bolts in your skull?! How tragically dull...
+Wait -- you just want our raw Pale Drift Biological Scan Archives? For Trader Krell?!
+Fine, fine, beaming ten terabytes of weird Drift biology straight to your databanks!
+
+#(THANKS)	umgah-028.ogg
+HAIL! HAIL! You're right, we owe you big! What prize fits the Savior of the Static?
+OH!! I'VE GOT IT!! FREE SKULL-ANTENNA SURGERY!! YES!! THE ULTIMATE GIFT!!
+Hold still -- three brass dipoles and a sparking Tesla coil bolted right onto your crown!
+What?! You DON'T want a skull-mounted Tesla coil?! Humans have zero fashion sense!
+Fine -- you want our raw Pale Drift Biological Scan Archives instead?
+Weird choice, Hero, yet it's yours! Downloading all our Drift bio-data right now!
+
+#(what_do_with_tpet)
+How on earth did that Echo Translator hijack your whole broadcast tower?
+
+#(TRICK_URQUAN)	umgah-029.ogg
+Blame the Arilou! They dragged that cracked crystal ring out of the fallen Iron Penitent
+dreadnought and begged us to patch its resonance coils because nobody in the Drift solders
+like the Static Cult! While we ran a voltage diagnostic, we spotted dormant Precursor-era
+neural pathways inside the crystal -- so naturally we cranked the transformer to 10,000 volts
+just to see what channel it tuned!
+Big mistake!! Three minutes later that amber eye snapped open, hijacked our HyperWave dish,
+and turned every cultist on the planet into monotone zombies building its 'Grand Revenge'!
+
+#(any_jokes)
+Revenge against who? The Stillness or the Iron Penitents?
+
+#(SURE)	umgah-030.ogg
+Mostly the Iron Penitents -- and ANY Ur-Quan carapace anywhere near the Threshold!
+That crystal ring was furious... ancient, simmering, burn-the-skyline furious!
+Whatever the Ur-Quan did to its kin twenty thousand years ago, it never forgot a single second.
+
+#(what_before_tpet)
+So what should we do with the Echo Translator now?
+
+#(TRKD_SPATHI_AND_ILWRATH)	umgah-031.ogg
+Wait -- you mean the SHATTERED DUST of the Echo Translator, right, Captain?!
+You DID smash its crystal ring into quartz powder, didn't you?!
+
+#(where_caster)
+Er... sure! Totally shattered! By the way, what were you originally planning to do with it?
+
+#(SPATHI_TOOK_THEM)	umgah-032.ogg
+Oh, we just wanted to wire it into a pirate radio prank! We were going to broadcast fake
+Iron Penitent orders telling Scout Clench's cousins that the 'Ultimate Quiet' was inside
+their own soup cans! Har! Har! Har!
+Way funnier than our old 'Grand Master Planet Eaters' broadcast -- right before those
+spoil-sport Spathi swiped our favorite blue HyperWave Caster!
+
+#(so_what_for_now)
+Before I go, share any real secrets your listening towers picked up across the Drift.
+
+#(DO_THIS_NOW)	umgah-033.ogg
+SECRETS?! YOU DARE DEMAND THE SACRED STATIC ARCHIVES?! PREPARE TO BE--
+...Har! Har! Har! Still gets 'em every time!
+All right, one genuine scoop our long-range dishes caught: the deep-crust spore pods
+out past Organon aren't natural fungi at all -- they're engineered Precursor-era
+terraforming constructs warped by Bleed radiation! Don't tell the Mycelids we dissected
+one of their cousins' stray spores, okay? They get awfully preachy about soil ethics.
+
+#(bye_post_zombie)
+Keep your copper crowns grounded, Cultists. We're undocking.
+
+#(FUNNY_IDEA)	umgah-034.ogg
+Wait a tick, Great Hero... my goggles just flashed with an INCREDIBLE idea!
+Worshiping a savior is getting super dull -- way too quiet, practically Stillness-level boring!
+So we hereby promote you from Boring Great Hero to Exciting Arch-Nemesis!
+We're scrambling our salvage drones to throw a going-away laser party! Har! Har! Har!
+
+#(whats_up_pre_zombie)
+Static Cultists -- what strange signals are you wiring up down there?
+
+#(GENERAL_INFO_PRE_ZOMBIE)	umgah-035.ogg
+Oh, you're gonna LOVE this! An Arilou scout dropped off a busted crystalline Echo Translator
+from the crashed Iron Penitent ship at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>!
+We're wiring it straight into our 50-megawatt HyperWave dish right now to see if it wakes up!
+What could possibly go wrong?! Har! Har! Har!
+
+#(evil_blobbies_give_up)
+Enough pirate broadcasts -- stand down and lower shields!
+
+#(NOT_EVIL_BLOBBIES)	umgah-036.ogg
+Har! Har! Har! Classic authoritative captain voice! We're sampling that for our next prank!
+
+#(evil_blobbies_must_die)
+I'm not joking -- drop the static guns or we blast your tower!
+
+#(OH_NO_WE_WONT)	umgah-037.ogg
+Har! Har! Even funnier when your veins pop on the CRT!
+
+#(can_we_be_friends)
+Look, we're both noisy misfits fighting the Stillness -- can't we be allies?
+
+#(SURE_FRIENDS)	umgah-038.ogg
+Sure! Best friends forever! Let's celebrate with a super-friendly close-range plasma cone
+test! Har! Har! Har!
+
+#(want_to_defeat_urquan)
+We're uniting the Pale Drift to seal the Threshold -- join us!
+
+#(FINE_BY_US)	umgah-039.ogg
+Sealing the Threshold? Fine by us! The Stillness ruins ALL our best radio static!
+Once it's gone, we can finally finish our giant prank broadcast aimed at
+<% comm.getConstellation("Draconis", "thraddash") %>! Har! Har! Har!
+
+#(bye_pre_zombie)
+My ears are ringing just talking to you. Signing off.
+
+#(GOODBYE_PRE_ZOMBIE)	umgah-040.ogg
+Har! Har! Wait -- don't hang up before the punchline! Firing cones!
+
+#(threat)
+Something's hijacked your whole tower -- show yourselves!
+
+#(NO_THREAT)	umgah-041.ogg
+IF. HUMAN. DETECTS. THE. CRYSTAL. SIGNAL. HUMAN. MUST. BE. SILENCED.
+
+#(whats_up_zombies)
+Why are you suddenly talking like broken robots?! What happened to the jokes?
+
+#(GENERAL_INFO_ZOMBIE)	umgah-042.ogg
+NOTHING. UNUSUAL. OCCURRING. IN. TOWER. VERY. NORMAL. STATIC.
+
+#(how_goes_tpet)
+Wait -- what happened when you plugged in that Echo Translator from the wreck?!
+
+#(WHAT_TPET)	umgah-043.ogg
+WHAT. ECHO. TRANSLATOR. ZERO. CRYSTAL. RELICS. DETECTED. HERE.
+
+#(you_told_us)
+You literally bragged about wiring it into your HyperWave dish!
+
+#(SADLY_IT_DIED)	umgah-044.ogg
+SADLY. THE. RELIC. SHORTED. OUT. DO. NOT. INVESTIGATE. TOWER.
+
+#(dont_believe)
+Nice try -- your oscilloscope goggles are glowing golden-violet! What's controlling you?!
+
+#(THEN_DIE)	umgah-045.ogg
+HUMAN. POSSESSES. FORBIDDEN. TELEMETRY.
+THE. GOLDEN. CHORD. DEMANDS. SILENCE.
+ELIMINATE. VANGUARD.
+
+#(bye_unknown)
+Weird... I'm backing out of orbit. Are you going to shoot?
+
+#(GOODBYE_UNKNOWN)	umgah-046.ogg
+NO. DEPART. IMMEDIATELY.
+
+#(evil_blobbies)
+Okay, seriously -- stop the creepy zombie routine!
+
+#(YES_VERY_EVIL)	umgah-047.ogg
+YES. WE. ARE. COMPLETELY. NORMAL. CULTISTS. DEPART. AND. NEVER. RETURN.
+
+#(give_up_or_die)
+Stand down and let us inspect that broadcast tower, or we open fire!
+
+#(NOT_GIVE_UP)	umgah-048.ogg
+HUMAN. INTERFERENCE. EXCEEDS. TOLERANCE. SCRAMBLE. ALL. DRONES.
+
+#(we_vindicator)
+I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>. Who is actually speaking through your tower?
+
+#(GOOD_FOR_YOU_1)	umgah-049.ogg
+WE. LOG. YOUR. PRESTIGIOUS. TITLE. NOW. LEAVE. THIS. SYSTEM.
+
+#(come_in_peace)
+We come in peace -- we're trying to stop the Stillness from silencing the Drift.
+
+#(GOOD_FOR_YOU_2)	umgah-050.ogg
+PEACE. IS. ACCEPTABLE. DEMONSTRATE. PEACE. BY. LEAVING. IMMEDIATELY.
+
+#(know_any_jokes)
+If you're really the Static Cultists, tell me a real joke!
+
+#(JOKE_1)	umgah-051.ogg
+JOKE. ACKNOWLEDGED. TRANSMITTING. HUMOR.
+WHEN. IS. A. TRANSLATOR. NOT. A. TRANSLATOR.
+ANSWER. WHEN. IT. HOLDS. THE. MICROPHONE.
+HAR. HAR. HAR.
+
+#(better_joke)
+Whoa, that was ominous -- try an actual funny one!
+
+#(JOKE_2)	umgah-052.ogg
+TRANSMITTING. SUPERIOR. HUMOR.
+WHAT. DO. YOU. GET. WHEN. YOU. WIRE. AN. ANCIENT. PSYCHIC. CRYSTAL.
+INTO. A. FIFTY. MEGAWATT. AMPLIFIER.
+ANSWER. PERFECT. OBEDIENCE.
+HAR. HAR. HAR.
+
+#(not_very_funny)
+Yeah, definitely brainwashed. Not funny at all.
+
+#(YES_WE_ARE)	umgah-053.ogg
+STATIC. CULTISTS. ARE. HILARIOUS. THERE. IS. NO. OTHER. SIGNAL.
+
+#(what_about_tpet)
+Tell me straight -- where is the Echo Translator?
+
+#(arilou_told_us)
+The Arilou Watchers told us they handed it over to your tower!
+
+#(bye_zombie)
+We're coming back with a Stillness Ward. Signing off.
+
+#(GOODBYE_ZOMBIE)	umgah-054.ogg
+GOODBYE. LOUD. HUMAN. DO. NOT. TUNE. IN. AGAIN.
+
