@@ -745,10 +745,14 @@ DIALOGUE_OVERRIDE_MAP = {
     "base/comm/spathi/spathi.txt": "SPATHI_OVERRIDES",
     "base/comm/safeones/safeones.txt": "SAFEONES_OVERRIDES",
     "base/comm/chmmr/chmmr.txt": "CHMMR_OVERRIDES",
+    "base/comm/talkingpet/talkingpet.txt": "TALKINGPET_OVERRIDES",
+    "base/comm/umgah/umgah.txt": "UMGAH_OVERRIDES",
+    "base/comm/probe/probe.txt": "PROBE_OVERRIDES",
 }
 
 from .wave1_stillness_penitents import KOHRAH_WAVE1_OVERRIDES, URQUAN_WAVE1_OVERRIDES
 from .wave1_vance_clench_laleel import SYREEN_WAVE1_OVERRIDES, SPATHI_WAVE1_OVERRIDES
+from .wave2_stragglers import TALKINGPET_OVERRIDES, UMGAH_OVERRIDES, PROBE_OVERRIDES
 
 KOHRAH_OVERRIDES.update(KOHRAH_WAVE1_OVERRIDES)
 URQUAN_OVERRIDES.update(URQUAN_WAVE1_OVERRIDES)

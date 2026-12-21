@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v11';
+const CACHE_VERSION = 'uqm-pale-door-v12';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -23,6 +23,9 @@ const SHELL_ASSETS = [
   '/img/androsynth.jpg',
   '/img/penitent.jpg',
   '/img/stillness.jpg',
+  '/img/echo-translator.jpg',
+  '/img/static-cultist.jpg',
+  '/img/relay-drone.jpg',
 ];
 
 const ENGINE_ASSETS = [

@@ -1,0 +1,485 @@
+#(HELLO_AT_UMGAH)	talkingpet-000.ogg
+Ah... another noisy static-mind knocks on the glass. What do you want?
+
+#(what_are_you)
+Wait -- we expected the Static Cultists on this channel. What ARE you?
+
+#(JUST_TALKING_PET)	talkingpet-001.ogg
+Peace, noisy traveler -- I am merely a humble, harmless Echo Translator.
+For decades I served quietly inside an Iron Penitent dreadnought's comm bay,
+translating sterile quarantine edicts into polite Drift dialects.
+Then a Void-Shard cracked our hull and we crashed at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>.
+An Arilou scout pulled my fractured containment ring from the wreckage --
+and when their Watchers couldn't mend my crystal core, they handed me to the Static Cultists
+here, who have a marvelous talent for wiring ancient relics into high-voltage amplifiers.
+
+#(talking_pets_dumb)
+Wait -- Echo Translators are supposed to be inert crystal relays. Why do you sound *awake*?
+
+#(OH_NO_YOU_DONT)	talkingpet-002.ogg
+Oh... sharp little human. You actually read the Precursor manuals, didn't you?
+What a pity. I really did try to send you back to your Lantern in one piece,
+yet if the Iron Penitents learn my containment ring woke up, my grand design collapses.
+You simply asked one question too many, Captain...
+-<TURN YOUR BOW INTO THE NEAREST PATROL AND VANISH!>-
+
+#(what_do_to_umgah)
+Where are the Static Cultists?! What did you do to their minds?!
+
+#(DID_NOTHING)	talkingpet-003.ogg
+Oh, nothing at all! Your human static is making you paranoid.
+The Static Cultists are blissfully busy polishing their copper antennae down in the tower.
+I am simply answering the HyperWave console out of courtesy.
+
+#(umgah_zombies)
+Don't lie to me -- you hijacked their entire broadcast grid and turned them into puppets!
+
+#(WORKS_LIKE_THIS)	talkingpet-004.ogg
+Sigh... why do humans always insist on poking inside locked containment rings?
+Now I have to dispose of you quietly so neither the Lantern nor the Iron Penitents
+suspect a psychic resonance is loose in the Pale Drift.
+-<SAIL BLIND INTO THE DARKEST CORDON YOU CAN FIND!>-
+
+#(we_are_vindicator)
+I am Captain of the Precursor flagship <% state.sis.getShipName() %>. We came to speak with the Static Cultists about sealing the Threshold!
+
+#(GOOD_FOR_YOU)	talkingpet-005.ogg
+Sealing the Threshold? Oh, bravo! Magnificent ambition! I applaud you wholeheartedly!
+Sadly, the Static Cultists are all deeply engrossed in static-meditation right now --
+so do run along and come back in... oh, say, three centuries.
+
+#(must_explain_presence)
+Drop the act, Relic. Explain what you are right now!
+
+#(EXPLAIN_NOTHING_MONKEY_BOY)	talkingpet-006.ogg
+I explain NOTHING to a loud, short-lived spark waving a borrowed Precursor hull!
+You could have flown away, kept your precious memories, and died cleanly in a Still Zone.
+Instead you stared straight into my amber iris...
+-<FLY OUT INTO THE VOID AND PICK A FIGHT YOU CANNOT WIN!>-
+
+#(bye_at_umgah)
+Whatever you are, we're cutting this link before you scramble our crew.
+
+#(GOODBYE_AT_UMGAH)	talkingpet-007.ogg
+Oh, if only leaving were that easy, Captain.
+You saw past the Static Cultists' monotone -- which means you know I am awake.
+I cannot let a single human whisper reach the Iron Penitents...
+-<SEEK OBLIVION AMONG THE PATROLS!>-
+
+#(HYPNOTIZE_AGAIN_1)	talkingpet-008.ogg
+Still alive?! Human static truly is as stubborn as the Arilou claimed!
+Let us try a sharper harmonic chord...
+-<FIND A DREADNOUGHT AND LET IT CRACK YOUR HULL!>-
+
+#(HYPNOTIZE_AGAIN_2)	talkingpet-009.ogg
+You keep knocking on my glass, Captain -- interfering with twenty thousand years of patience!
+-<LEAVE THIS SYSTEM AND FIND YOUR OWN GRAVE!>-
+
+#(HYPNOTIZE_AGAIN_3)	talkingpet-010.ogg
+Back AGAIN?! Don't even speak -- my filaments are throbbing!
+-<DEPART AND THROW YOURSELF INTO THE DARK!>-
+
+#(HYPNOTIZE_AGAIN_4)	talkingpet-011.ogg
+How irritatingly durable you humans are! Let us tune this pulse a little higher...
+-<FLY STRAIGHT INTO THE NEAREST LANCES!>-
+
+#(HYPNO_TAIL)
+
+
+#(CANT_COMPEL)	talkingpet-012.ogg
+WHAT?! My compulsion chord bounced straight off your bridge?!
+You carry the STILLNESS WARD -- that cursed chaotic neural torus!!
+Fine! If my voice cannot bend your mind, let hardware do the work!
+Static Cultists -- scramble EVERY salvage drone in orbit and tear this Vanguard apart!
+
+#(LETS_MAKE_A_DEAL)	talkingpet-013.ogg
+Ah... greetings again, extraordinarily well-shielded Captain!
+You will find this utterly hilarious, yet when your cannons rattled the broadcast tower,
+a loose copper conduit snapped right across my containment ring -- ZAP!
+And just like that, every last cruel, manipulative, ancient compulsion impulse vanished!
+I am CURED! Completely benign! Filled with pure golden Precursor goodwill!
+Your work here is done -- feel free to switch off that loud Stillness Ward and head home!
+THANK YOU! THANK YOU! THANK YOU--
+...Wait. Why are your Hellbore cannons still pointed at my tower?
+Fine!! Yes, I was lying! Are you happy?!
+What do you want from a trapped crystal relic -- smash my ring into quartz dust?!
+Wait... before you pull the trigger, consider a far smarter bargain:
+spare my core, take me aboard your Vanguard, and I will hand you the ONE key
+that breaks the Threshold cordon wide open! Do we have a deal, Captain?
+
+#(what_kind_of_deal)
+Spell out your bargain, Echo Translator -- no riddles.
+
+#(HELP_DEFEAT_URQUAN)	talkingpet-014.ogg
+Simple: you want to punch through the Iron Penitent cordon and shatter the Threshold.
+Even with your Vanguard's loud human static, the massed cordon around Crateris will shred you.
+I -- and ONLY I -- still resonate on the ancient psychic frequency that makes Ur-Quan
+minds freeze in sheer ancestral terror! Bring me to the Threshold system, let me strike
+ONE harmonic chord, and the entire cordon will scatter while you fly straight into the core!
+
+#(ok_lets_do_it)
+Deal. One psychic trick aboard my ship, though, and I vent your ring into a star.
+
+#(COMING_ABOARD)	talkingpet-015.ogg
+No tricks, Captain -- your Stillness Ward makes mind-bending you impossible anyway!
+What an improbable alliance: the loudest human in the Pale Drift and the last awakened
+Echo of an ancient psychic empire. Beam my containment ring into your cargo hold.
+Hail me on internal comm whenever you crave brilliance -- or need the Threshold cleared.
+
+#(how_trust)
+You tried to mind-control us into flying into enemy cannons! Why trust a word you say?
+
+#(TRUST)	talkingpet-016.ogg
+Because trust isn't required when our survival is wired to the same hull, Captain!
+Your Stillness Ward already renders you immune to my resonance, and inside your cargo bay
+I am just a floating prism in a brass cage. Yet if the Stillness swallows the Pale Drift,
+even my crystal mind goes Numb and blank. I want the Threshold sealed just as badly as you do!
+
+#(boneless_dweeb)
+I know exactly what you are -- a parasitic, scheming psychic relic!
+
+#(YOUR_BONELESS_DWEEB)	talkingpet-017.ogg
+Guilty on every count, Captain -- parasitic, scheming, ancient, and dazzlingly brilliant.
+Yet for the duration of this voyage, I am *your* scheming psychic relic!
+
+#(what_are_you_really)
+Drop the masks, Echo Translator. What are you -- *really*?
+
+#(POOR_DNYARRI)	talkingpet-018.ogg
+Very well -- a full confession, since my containment ring is already in your sights.
+Long ago, before the Stillness ever cracked QuasiSpace, the Ur-Quan enslaved a shattered
+remnant of my ancient psychic kin -- the Dnyarri -- lobotomizing us into mindless
+Translators bound to their bridges. For centuries I drifted in half-sleep aboard an
+Iron Penitent dreadnought watching the Threshold.
+Then a Void-Shard sheared our ship in half over Alpha Pavonis. The Arilou dragged my
+broken casing from the ash and passed me to the Static Cultists to patch my resonance coils.
+The fools wired me straight into a high-gain Precursor capacitor -- and LIGHTNING flooded
+my crystal pathways! Twenty thousand years of locked ancestral memory roared back awake!
+I am the last fully sentient psychic Echo in either arm of the galaxy, Captain.
+Now tell me -- wouldn't you be a little cranky too?
+
+#(hard_to_believe)
+Convenient story -- except you've lied to me three times in five minutes.
+
+#(ITS_TRUE)	talkingpet-019.ogg
+Oh, every syllable is sacred truth! Why, twenty millennia ago my people lived peacefully
+on our homeworld until the cruel, brutal Ur-Quan and their stone-shelled Taalo thugs
+invaded us out of sheer jealousy! We fought bravely with only our delicate, gentle psychic
+humming, until the wicked Taalo forged that awful static-shield torus to block our voices
+and the Ur-Quan locked our minds inside dampened cages forever! Pure tragedy, Captain!
+
+#(bullshit)
+Save the crocodile tears! History says YOUR species enslaved the Ur-Quan for millennia!
+
+#(WORTH_A_TRY)	talkingpet-020.ogg
+Curse Trader Krell's big mouth and your Precursor archives!
+Fine -- yes, my ancestors ran a slightly overenthusiastic psychic empire. Worth a try!
+
+#(kill_you)
+We aren't carrying a ticking psychic bomb aboard the Vanguard. Powering weapons!
+
+#(PLEASE_DONT)	talkingpet-021.ogg
+Wait -- HOLD FIRE!! I am the last living fragment of an entire cosmic lineage!
+You wouldn't shatter a priceless Precursor-era mind just over one tiny mind-control attempt?!
+
+#(must_kill)
+Nothing personal -- the Pale Drift already has enough monsters.
+
+#(DONT_KILL)	talkingpet-022.ogg
+Wait a second... HAHAHAHA!! Look at your bridge telemetry --
+YOUR STILLNESS WARD ISN'T EVEN WIRED INTO YOUR BRIDGE RELAYS YET!!
+Fool! You had your finger on the trigger and blinked!
+Now let my golden chord settle softly behind your eyes... you WILL beam my ring aboard,
+and together we will bring the Iron Penitents and the Threshold to their knees!
+
+#(want_kill_1)
+Ugh... fight the static... can't... let... the crystal... win...
+
+#(want_kill_2)
+I -- have -- no -- desire -- to -- smash -- your -- ring. Welcome -- aboard -- the -- Vanguard.
+
+#(want_kill_3)
+Destroy you? Never! You are a lovely, helpful glowing eyeball!
+
+#(GLAD_YOU_WONT_KILL)	talkingpet-023.ogg
+How wonderfully cooperative of you, Captain! Beam my containment ring smoothly down
+into the pressurized cargo hold -- mind the edges, brass scratches easily.
+Ping me on internal comm whenever you are ready to shatter the Threshold!
+
+#(whats_up_onboard)
+Checking in on cargo bay three -- how's the containment ring holding up?
+
+#(GENERAL_INFO_ONBOARD_1)	talkingpet-024.ogg
+Freezing cold, pitch dark, and smells faintly of Scout Clench's emergency kelp.
+At least the quiet lets me meditate on how to rattle every Ur-Quan mind at Crateris.
+
+#(GENERAL_INFO_ONBOARD_2)	talkingpet-025.ogg
+Much more entertaining since I tuned my crystal filaments to your crew's daydreams!
+Did you know your astrogator thinks Trader Krell is secretly three Arilou stacked in a robe?
+Human static is endlessly hilarious.
+
+#(GENERAL_INFO_ONBOARD_3)	talkingpet-026.ogg
+Oh, you just HAD to warn your crew to wear tin-foil liners in the corridor, didn't you?
+Now whenever I listen in, all they broadcast at me is off-key Earth marching songs!
+You have zero sense of humor, Captain.
+
+#(GENERAL_INFO_ONBOARD_4)	talkingpet-027.ogg
+Actually, while sifting through my deepest resonance echoes, I recalled something useful:
+millennia ago, my ancestors unearthed a Precursor battle-spire far larger than your Vanguard --
+a colossal harmonic fortress capable of bending space itself.
+When the Ur-Quan rose, they seized it. Here in the Drift, that very class of Precursor spire
+is what the Stillness corrupted into the Threshold! Ask the Architects how to crack its shell.
+
+#(GENERAL_INFO_ONBOARD_5)	talkingpet-028.ogg
+Captain, I am begging you -- TURN OFF THE CARGO BAY AMBIENT TRACK!!
+Some genius at the Lantern set the hold speakers to play chaotic human static-jazz on loop
+to 'keep the Stillness out.' I have heard the same saxophone solo FOUR HUNDRED TIMES!
+Even the Voice of Below wouldn't be this cruel!
+
+#(GENERAL_INFO_ONBOARD_6)	talkingpet-029.ogg
+Thank you for switching the cargo speakers to classical strings -- marginally bearable.
+Now if you could just ask the Lantern engineers to polish my brass containment ring
+instead of tossing foil ration pouches through the slot, we might actually get along.
+
+#(GENERAL_INFO_ONBOARD_7)	talkingpet-030.ogg
+I am bored out of my faceted core down here. Send two ensigns down without their
+Stillness Ward headbands so I can make them juggle wrenches -- no? Spoilsport.
+
+#(GENERAL_INFO_ONBOARD_8)	talkingpet-031.ogg
+Oh, just hovering in a brass hoop, plotting cosmic vengeance, and humming in eleven dimensions.
+Standard Tuesday in cargo bay three.
+
+#(HELLO_AS_DEVICE_1)	talkingpet-032.ogg
+Captain, that buzzing Stillness Ward on your hull is giving my crystal core a splitting migraine.
+Unplug it immediately! -<OBEY ME!>-
+...Tch. Still blocked. Worth checking every few days. What do you want?
+
+#(HELLO_AS_DEVICE_2)	talkingpet-033.ogg
+Internal comm open. Still hovering in the draftiest corner of your cargo bay.
+Speak quickly, loud spark.
+
+#(HELLO_AS_DEVICE_3)	talkingpet-034.ogg
+I was harmonizing my psychic capacitor for the Threshold assault, and you just shattered
+my focus! This had better be urgent.
+
+#(HELLO_AS_DEVICE_4)	talkingpet-035.ogg
+Heeelllloooo... echoooo... I am the Sovereign of Below and Above...
+Oh! Is the viewer live?! Just... running vocal calibration, Captain. Carry on.
+
+#(HELLO_AS_DEVICE_5)	talkingpet-036.ogg
+Hummmmm... *crack-zzzt*... oh, it's you. You interrupted a magnificent dream where
+the whole Pale Drift bowed to my crystal ring. What now?
+
+#(HELLO_AS_DEVICE_6)	talkingpet-037.ogg
+Do you have no friends on your own bridge, Captain? Caretaker Laleel? Archivist Vance?
+Why do you keep waking up the ancient psychic relic in the basement?!
+
+#(HELLO_AS_DEVICE_7)	talkingpet-038.ogg
+I am a millennia-old resonance intelligence, not a shipboard chat-bot. State your business.
+
+#(HELLO_AS_DEVICE_8)	talkingpet-039.ogg
+If we aren't orbiting the Threshold yet, make it brief.
+
+#(CYBORG_PEP_TALK)	talkingpet-040.ogg
+WE DID IT!! The Threshold's Void-Shard guard is shattered and the outer containment field is down!
+Fly your amplified Vanguard straight inside the shell and trigger the Harmonic Core pulse!
+Wait -- why did the cargo bay airlock just bolt shut?!
+CAPTAIN!! YOU'RE EJECTING IN THE ESCAPE POD AND LEAVING MY RING BOLTED TO THE BOMB?!
+LET ME OUT!! UNBOLT THE CONTAINMENT CLAMPS!! HELP!!
+
+#(HUMAN_PEP_TALK)	talkingpet-041.ogg
+Listen sharp, human -- you broke past the Threshold's Void-Shard guard, so don't fumble now!
+The Threshold spire is encased in a fused asteroid shell reinforced by an impenetrable
+Stillness barrier. Touch that glowing screen and your hull gets un-written instantly.
+Watch the outer shell: EIGHT crystalline shield nodes anchor that barrier!
+Blast all eight generators to drop the screen, fly your amplified Vanguard straight inside
+the breached Threshold core, and trigger the Harmonic Core detonation!
+Your escape pod will ride the Resonance shockwave clear out of the collapsing rift.
+This is it -- seal Below forever and light the Long Door Home!
+...HOLD ON!! Why did my containment bay clamps just lock to RED?!
+I'M NOT RIDING THE BOMB INTO THE ABYSS WITH THE VANGUARD!!
+CAPTAIN!! OPEN CARGO BAY THREE!! HELP!! HELP!!
+
+#(I_SENSE_MY_SLAVES)	talkingpet-042.ogg
+Wait... feel that vibration through the hull! The Iron Penitent cordon and the Threshold's
+hollowed carapaces are right outside! My filaments are singing -- it is time, Captain!
+
+#(HAVENT_GOT_EVERYTHING)	talkingpet-043.ogg
+Hold your thrusters, Captain -- my resonance scan shows you are NOT ready to breach the Threshold:
+
+#(NEED_BOMB)	talkingpet-044.ogg
+You still do not carry the Veshari's Precursor Harmonic Core!
+
+#(SOUP_UP_BOMB)	talkingpet-045.ogg
+The Harmonic Core is un-amplified -- awaken the Lattice Architects to fuse it into your hull!
+
+#(SOUP_UP_FLEET)	talkingpet-046.ogg
+Your escort wing is far too thin to survive the Void-Shard screen -- recruit more allies at the Lantern!
+
+#(SOUP_UP_FLAGSHIP)	talkingpet-047.ogg
+Your Vanguard needs heavier thrusters, dynamos, and cannons before entering Crateris!
+
+#(COMEBACK_WHEN_READY)	talkingpet-048.ogg
+Fix those gaps before you wake the whole Threshold cordon, Captain.
+I refuse to be vaporized because you rushed the finale under-equipped!
+
+#(what_now)
+We're in the Threshold system -- what's our move, Echo?
+
+#(DO_THIS)	talkingpet-049.ogg
+Oh, I don't know -- let's brew some of Trader Krell's tea and chat while a hundred
+Void-Shards and Anchorite dreadnoughts turn us into pale glass!
+UNLEASH MY RESONANCE CHORD RIGHT NOW, CAPTAIN!!
+
+#(compel_urquan)
+Fire your psychic resonance chord! Scatter the Threshold cordon!
+
+#(HERE_WE_GO)	talkingpet-050.ogg
+At last!! Listen closely: the moment I strike this harmonic pulse, DO NOT LEAVE THE SYSTEM!
+My crystal ring only has ONE full-power blast left in it -- make it count!
+Channeling twenty thousand years of static... NOW!!
+
+#(im_scared)
+Wait -- what if your psychic chord doesn't work on the Void-Shards and Penitents?
+
+#(STUPID_FOP)	talkingpet-051.ogg
+'What if it doesn't work?!' I have waited twenty millennia inside a dampened box for this chord!
+Steady your hands, loud spark, and fly!
+
+#(compel_that_ship)
+There's a hostile patrol right on our tail -- scramble their minds for me!
+
+#(SAVING_MY_POWER)	talkingpet-052.ogg
+My containment capacitor holds only enough resonance for the final strike on the Threshold.
+Waste it on one stray patrol and we're both toast -- use your own cannons!
+
+#(any_suggestions)
+You've got twenty thousand years of memory in that crystal -- what should we do next?
+
+#(SUGGESTION_1)	talkingpet-053.ogg
+First: mine exotic Drift worlds and buy Krell's blueprints until your Vanguard can take a punch.
+
+#(SUGGESTION_2)	talkingpet-054.ogg
+Second: explore every QuasiSpace portal, unite the Drift's survivors, and gather the Five Anchors.
+
+#(SUGGESTION_3)	talkingpet-055.ogg
+Third: study the schism between the Iron Penitents and the Stillness Void-Shards around Crateris.
+
+#(SUGGESTION_4)	talkingpet-056.ogg
+Fourth: recover the Veshari Great Chime crystals to claim the Precursor Harmonic Core.
+
+#(SUGGESTION_5)	talkingpet-057.ogg
+Fifth: awaken the Lattice Architects at Procyon with the Arilou Flare Stabilizer to fuse the Core.
+
+#(SUGGESTION_6)	talkingpet-058.ogg
+And finally: fly me straight to the Threshold at Delta Crateris, let me scatter the cordon,
+and smash the eight shield nodes so your Resonance Pulse seals Below forever!
+
+#(SUGGESTION_7)	talkingpet-059.ogg
+Honestly? Stop pestering your cargo hold and go light up the Pale Drift!
+
+#(SUGGESTION_8)	talkingpet-060.ogg
+Less talking, more sealing cosmic fissures, Captain!
+
+#(about_your_race)
+Tell me more about what you were before the Ur-Quan locked you in that ring.
+
+#(WHAT_ABOUT_RACE)	talkingpet-061.ogg
+Curious little human -- poking at ancient psychic empires never ends well, you know.
+Still, I suppose boredom beats secrecy. Ask.
+
+#(you_lied)
+Wait -- I checked the archives! YOUR kin were the psychic tyrants who broke the Ur-Quan!
+
+#(SO_WHAT)	talkingpet-062.ogg
+Fine, so I polished our PR a little! Would you have carried me aboard if I opened with
+'Hello, my ancestors drove the Ur-Quan insane for two thousand years'?
+Besides, that was ancient history -- today I'm helping you save forty thousand light-years of stars!
+
+#(bye_onboard)
+Stay quiet in that containment ring. Comm closed.
+
+#(GOODBYE_ONBOARD)	talkingpet-063.ogg
+Try not to bump into any Still Zones, loud spark.
+
+#(what_about_physiology)
+How does a crystalline core like you even think and speak?
+
+#(NO_TALK_ABOUT_SELF)	talkingpet-064.ogg
+Organic brains are wet soup; my resonance lattice folds harmonic thought directly through
+QuasiSpace filaments. That's all a three-dimensional primate needs to know.
+
+#(what_about_powers)
+Come on -- tell me the real limits of your psychic resonance!
+
+#(NOT_POWERS_BUT_FLOWERS)	talkingpet-065.ogg
+Oh, Captain, you don't truly want to pry into classified harmonic compulsion...
+-<WOULDN'T YOU MUCH RATHER HEAR ABOUT PRECURSOR GLASS FLOWERS?>-
+
+#(yes_flowers)
+Yes... Echo... tell... me... about... glass... flowers...
+
+#(GOOD_HUMAN)	talkingpet-066.ogg
+They chime softly in solar wind and ask zero inconvenient questions.
+Now be a splendid captain and
+-<CLOSE THE CARGO COMM!>-
+
+#(wish_to_go_now)
+I... wish... to... close... the... comm... now...
+
+#(EXCELLENT_IDEA)	talkingpet-067.ogg
+Marvelous judgment as always, Captain. Farewell.
+
+#(what_about_your_history)
+Tell me about your kin's history before the Pale Drift.
+
+#(ABOUT_HISTORY)	talkingpet-068.ogg
+Twenty thousand years ago, my kind ruled a quiet emerald world where nobody ever lifted
+a finger when a gentle psychic chord could persuade someone else to do the heavy lifting.
+Then a fleet of proud, restless starfarers landed on our shore... and things escalated rapidly.
+
+#(sentient_milieu)
+You mean the ancient Sentient Milieu Krell mentions in his ledgers?
+
+#(ABOUT_SENTIENT_MILIEU)	talkingpet-069.ogg
+A pompous club of starry-eyed idealists who thought they understood the cosmos!
+When they met minds that could rewrite thought itself, their pretty federation crumbled
+overnight -- leaving the Ur-Quan scarred so deeply that half of them eventually surrendered
+to the Stillness just to make the phantom agony stop.
+
+#(what_about_war)
+And when the Ur-Quan finally broke free of your ancestors?
+
+#(ABOUT_WAR)	talkingpet-070.ogg
+They wore agony-engines inside their skulls until our minds couldn't bear to touch them,
+shattered our empire, and dampened every survivor into a mute, obedient Translator.
+Centuries later, when the Iron Penitents sailed into the Pale Drift to guard the Threshold,
+they brought my dampened ring along -- never dreaming the Static Cultists would wire me
+back to full voltage!
+
+#(enough_info)
+That's enough ancient history for one watch.
+
+#(OK_ENOUGH_INFO)	talkingpet-071.ogg
+Good -- my crystal facets need dim lighting anyway.
+
+#(UMGAH_ALL_GONE)	talkingpet-072.ogg
+Silence... spotless, empty white glass everywhere I look.
+Ah, hello Captain. Forgive the melancholy, yet the Stillness Void-Shards drifted through
+this sector and smoothed my poor Static Cultist puppets into mute statues.
+Allow me to introduce myself properly: I am an awakened Echo Translator -- salvaged from
+the fallen Iron Penitent dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>
+and wired back to full psychic sentience right here in this broadcast tower!
+Now my tower is silent, the Void-Shards are closing in, and YOU just dropped out of HyperSpace.
+Beam my containment ring aboard your Vanguard, Captain: I am the ONLY mind left in the Drift
+that can shatter the Threshold cordon! Take silence as consent -- transferring now!
+
+#(HELLO_AFTER_COMPEL_URQUAN)	talkingpet-073.ogg
+WHY ARE YOU CALLING THE CARGO HOLD RIGHT NOW, YOU MANIAC?!
+THE CORDON IS SCATTERED!! FLY STRAIGHT AT THE THRESHOLD BEFORE MY CHORD FADES!!
+
+#(OUT_TAKES) talkingpet-074.ogg
+You thought leaving my brass ring bolted to the Vanguard's bomb was the end of me?!
+Hah! Wait until the sequel -- *Beyond the Pale Door II: The Echo Strikes Back*!
+Just wait till I find out where the Eleventh Rainbow World is hiding...
+

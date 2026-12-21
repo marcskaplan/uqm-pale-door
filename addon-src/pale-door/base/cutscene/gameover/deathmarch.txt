@@ -1,0 +1,216 @@
+#(=========== This is the PC intro script =========================)
+
+#( !!!WARNING!!! Do not mess with the timing of this script starting )
+#( from SYNC in Slide 1. The music is synchronized to the slides. If )
+#( you MUST change timing of a subtitle, make sure this change is    )
+#( balanced off by another subtitle within the same slide!           )
+
+#(Clear entire screen first; set size...)
+DIMS 320 240
+
+#(... and clear)
+CLS
+
+#(Set sequence dimensions; param1=width; param2=height)
+DIMS 320 200
+#(Everything is drawn within the clipping rect defined by DIMS, from 0, 0)
+
+#(Fade all to black; param1=fade time)
+FTB 0
+
+#(Set text fore color; 0xRRGGBB)
+TC FFFFFF
+#(Set text back color; 0xRRGGBB)
+TBC 000000
+#(Set text effect; Traced, None, others when added)
+TE TRACED
+
+#(Load font to use later)
+FONT1X 0 base/fonts/starcon.fon
+#(Load font to use later)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load font to use later)
+FONT4X 0 addons/mm-hd/fonts/player.fon
+#(Load font to use later)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(************ Title Screen ******************************************)
+
+#(+++++++++++ Title 1 +++++++++++++++++++++++++++++++++)
+
+#(Set font to use)
+FONT 0
+
+#(Set ANIM to draw slides from)
+ANI1X base/cutscene/gameover/gameover.ani
+
+#(Set ANIM to draw slides from)
+ANI4X addons/mm-hd/cutscene/gameover/gameover.ani
+
+#(Set text fade in/out color; 0xRRGGBB)
+TFC 880000
+
+#(Set text vertical position; can be T=top, B=bottom, M=middle)
+TVA B
+
+#(Play music)
+MUSIC base/cutscene/gameover/deathmarch.ogg
+
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Fade-in a slide; param1=fade time)
+FTC 1500
+#(Wait)
+WAIT 2000
+#(Fade slide to black; param1=fade time)
+FTB 2000
+
+#(++++++++++++ Title 2 +++++++++++++++++++++++++++++++++++)
+
+
+#(Move sync point to current time index)
+RESYNC
+
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Fade-in a slide; param1=fade time)
+FTC 3000
+#(Synchronize)
+SYNC 3000
+#(Text fade-in)
+TFI At the Threshold spire, the last Iron Penitent
+shield flickers out, and the Void-Shards
+open the pale curtain wide.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 500
+#(Text fade-in)
+TFI This is it.
+
+The Pale Silence begins.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 500
+#(Text fade-in)
+TFI Not only the Lantern goes dark --
+not only the Pale Drift forgets its own name.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 500
+#(Text fade-in)
+TFI The Five Harmonic Anchors lie broken.
+The Vanguard can no longer shout back
+against the Voice of Below.
+#(Wait)
+WAIT 9000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 500
+#(Text fade-in)
+TFI One by one the Veshari chimes crack,
+the Mycelid groves turn to white chalk,
+and Archivist Vance's bunkers fall quiet.
+#(Wait)
+WAIT 9000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 200
+#(Text fade-in)
+TFI Across forty thousand light-years,
+the Pale Door stands unsealed behind you --
+and a gentle, mirror-flat hush drifts toward Sol.
+#(Wait)
+WAIT 9000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 200
+#(Text fade-in)
+TFI No war. No grief. No memory.
+Only blank glass where living stars once sang.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+
+#(Wait)
+WAIT 200
+#(Text fade-in)
+TFI They would not understand.
+
+Everything must be still.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Fade slide to black; param1=fade time)
+FTB 2000
+
+#(Set text vertical position; can be T=top, B=bottom, M=middle)
+TVA M
+#(Set font to use)
+FONT 1
+#(Set text fade in/out color; 0xRRGGBB)
+TFC 000000
+
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Fade-in a slide; param1=fade time)
+FTC 1500
+#(Text fade-in)
+TFI Forever.
+#(Wait)
+WAIT 5000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Fade slide to black; param1=fade time)
+FTB 2000
+
+
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Fade-in a slide; param1=fade time)
+FTC 3000
+#(Wait)
+WAIT 5000
+
+#(Fade slide to black; param1=fade time)
+FTB 5000
+
+#(***************************** The End ********************************)
