@@ -66,3 +66,16 @@ cp UrQuanMasters.js UrQuanMasters.wasm ../public/wasm/
 ```
 
 When shipping a new WASM binary or `pale-door.uqm`, bump `CACHE_VERSION` in `public/sw.js` (and `packVersion` in `public/addons.json` for `.uqm` pack changes) so returning browsers refresh cached assets.
+
+## Regenerate & Upload Walkthrough Video
+
+**Standing habit:** Whenever a major feature PR is merged to `main` (new ships, captain animations, story waves, or major UI/engine milestones), generate a fresh dated/versioned walkthrough video and upload it as a new file to the shared Google Drive folder **`Public-UQM`** (`1XgjKatjgQn4K4JbsEWkO9LPaoFb_K-ol`, `https://drive.google.com/drive/folders/1XgjKatjgQn4K4JbsEWkO9LPaoFb_K-ol`) — **do not** commit `.mp4` binaries into Git.
+
+```bash
+# Requires ffmpeg + Pillow
+python3 scripts/generate-walkthrough-video.py --out /tmp/Pale_Door_v<PACK_VERSION>_<YYYY-MM-DD>.mp4
+gdrive mutate upload /tmp/Pale_Door_v<PACK_VERSION>_<YYYY-MM-DD>.mp4 --parent 1XgjKatjgQn4K4JbsEWkO9LPaoFb_K-ol
+```
+
+`scripts/generate-walkthrough-video.py` automatically reads the latest `packVersion`, RMP overrides, bespoke story counts, rotating ship sprites, animated `55x30` combat captains, and portraits from the repo.
+
