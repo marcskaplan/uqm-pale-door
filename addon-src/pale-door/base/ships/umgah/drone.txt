@@ -1,0 +1,49 @@
+#(Umgah)
+Static Cult
+#(Umgah)
+Static Cult
+#(Umgah)
+Cult
+#(Drone)
+Broadcaster
+#(Drone)
+Broadcast.
+#(Julg'ka)
+Carrier-1
+#(Gibj'o)
+Hiss
+#(Baguk'i)
+Crackle
+#(O'guk'e)
+Vox-7
+#(Gwap'he)
+Tuner
+#(Chez'ef)
+Relay-B
+#(Znork'i)
+Squelch
+#(Bob)
+Subband
+#(Kwik'ow)
+Aether
+#(Ei'Ei'o)
+Buzz
+#(Brewz'k)
+Noise-9
+#(Pruk'u)
+Antenna
+#(O'bargy)
+Chirp
+#(Kterbi'a)
+Pulse
+#(Chup'he)
+Static
+#(I'buba)
+Feedback
+#(UMGAH)
+|-2|STATIC
+#(DRONE)
+|-2|DRONE
+#(Desc)
+Signal dish-craft. Jagged
+static cone & phase-blink.

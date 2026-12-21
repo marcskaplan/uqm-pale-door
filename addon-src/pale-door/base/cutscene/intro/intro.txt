@@ -43,10 +43,10 @@ FONT4X 1 addons/mm-hd/fonts/slides.fon
 FONT 0
 
 #(Set ANIM to draw slides from)
-ANI1X base/cutscene/intro/title.ani
+ANI1X addons/pale-door/base/cutscene/intro/title.ani
 
 #(Set ANIM to draw slides from)
-ANI4X addons/mm-hd/cutscene/intro/title.ani
+ANI4X addons/pale-door/base/cutscene/intro/title.ani
 
 #(Set text fade in/out color; 0xRRGGBB)
 TFC 000000
@@ -68,7 +68,7 @@ WAIT 500
 #(++++++++++++ Title 2 +++++++++++++++++++++++++++++++++++)
 
 #(Play music)
-MUSIC base/cutscene/intro/introx.mod
+MUSIC addons/pale-door/base/cutscene/intro/introx.ogg
 
 #(Move sync point to current time index)
 RESYNC
@@ -113,10 +113,10 @@ FTB 3000
 FONT 1
 
 #(Set ANIM to draw slides from)
-ANI base/cutscene/intro/intro.ani
+ANI addons/pale-door/base/cutscene/intro/intro.ani
 
 #(Set ANIM to draw slides from)
-ANI4X addons/mm-hd/cutscene/intro/intro.ani
+ANI4X addons/pale-door/base/cutscene/intro/intro.ani
 
 #(Set text vertical position; can be T=top, B=bottom, M=middle)
 TVA T

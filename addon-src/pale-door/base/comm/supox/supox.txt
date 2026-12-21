@@ -13,16 +13,13 @@ of the Pale Drift -- though the Bleed is poisoning our outer roots.
 Tread gently over our canopy, friend. Our roots are aching for the song of the Veshari Great Chime.
 
 #(HOSTILE_SPACE_HELLO_1)	supox-004.ogg
-So it is you, the blockers of the warm <% comm.getColor("green", "supox") %> sunlight
-the water poisoners
-the heinous uprooters of flowering shrubbery.
-Begone before our wrath overcomes our peaceful nature.
+So it is you -- the ash-bringers who darken our warm <% comm.getColor("green", "supox") %> canopy,
+the root-scorchers, the allies of the Bleed!
+Turn away before our peaceful Spore-Pods unleash a storm of thorns!
 
 #(HOSTILE_SPACE_HELLO_2)	supox-005.ogg
-You diandrous malefic vegetarians!
-Your visage darkens our skies.
-May your rotting bodies provide our nutrients for kinder generations.
-We ignore you, as we ignore the pale, tasteless light of your wan home star.
+Cold, metallic weed-pullers! Your shadow chills our memory-forest.
+Leave our star-lanes before our mycelium turns your hull into rich, educational compost!
 
 #(ALLIED_HOMEWORLD_HELLO_1)	supox-006.ogg
 The Great Chime rings again! Our memory-forest is blooming in turquoise light, Captain!
@@ -55,20 +52,19 @@ We represent <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") +
 A bright banner against the quiet dark! We welcome your accord!
 
 #(are_you_copying)
-You're from Earth??? Hey! Are you just copying whatever I say?
+Wait -- you said your homeworld is also called 'Earth'? Are you mirroring our speech?
 
 #(YEAH_SORRY)	supox-013.ogg
-Oh yes, we apologize for the confusion, our homeworld is also called `Earth',
-or more properly `Vlik', which means `Perfectly Good and Nutritious Dirt'.
-`Earth' is pretty close, is it not?
+Oh, pardon our roots! In our chemical tongue, Spore-Heart translates literally as 'Good Living Soil' --
+and when we sampled your radio static, 'Earth' sounded delightfully identical!
+Isn't convergent vocabulary marvelous?
 
 #(why_copy)
-Why do you copy our speech and mannerisms?
+Why do you borrow human phrases and idioms when you hail us?
 
 #(SYMBIOTS)	supox-014.ogg
-We learn and we adapt. We are symbionts.
-Our first step in making friends is always to copy them.
-This is our idiom.
+Because we are memory-symbionts, Captain! Our roots learn every star-faring voice they touch.
+Borrowing a neighbor's idioms is how the Mycelid Chorus says 'your story is safe in our soil.'
 
 #(tell_us_of_your_species)
 Tell us about the Mycelid Chorus and your memory-forest.
@@ -79,39 +75,37 @@ the living memories of every extinct race the Stillness erased. As long as our r
 the Pale Drift is not truly forgotten.
 
 #(plants_arent_intelligent)
-C'mon, plants can't be intelligent! Our top scientists and science fiction writers have proven it!
+Wait -- you're a planetary fungal network flying starships? Our xenobiologists back home would faint!
 
 #(PROVES_WERE_SPECIAL)	supox-016.ogg
-Yes. This has been confirmed by our people as well. Strange, is it not?
-Many of our people regard this inconsistency as proof of our divine origin.
+Haha! Tell your xenobiologists that animals always think thoughts need bones to hold them up!
+Down here in the Drift, our memory-roots remember civilizations that turned to dust ten thousand years ago.
 
 #(anyone_around_here)
-So this is your neighborhood, huh? Any other sentients nearby?
+Who else lives in this corner of the Pale Drift?
 
 #(UTWIG_NEARBY)	supox-017.ogg
 Our dearest partners are the Veshari bell-makers at <% comm.getStarName("Beta Aquarii", "utwig") %>!
 Their crystal bells vibrate through our soil, keeping the Numbness out of our spore-beds.
 
 #(what_relation_to_utwig)
-Are the Veshari friends of yours?
+How close are the Mycelid Chorus and the Veshari bell-makers?
 
 #(UTWIG_ALLIES)	supox-018.ogg
-Oh yes, we have a strong cultural bond with the Veshari.
-They have been the foundation around which we have grown our starfaring culture.
-We are not only allies, but we are also friends.
-You should go meet with them. They could use some excitement.
-You see, they are a little depressed and morose right now.
-Usually they are most festive and fun.
+Oh, our roots and their crystal spires have grown together for ages!
+When the Veshari ring their bells, our whole canopy vibrates in turquoise harmony.
+You really should visit Bell-Spire -- our dear friends are terribly muted right now
+ever since their Great Chime was cracked. Normally they throw the loudest crystal festivals in the Drift!
 
 #(whats_wrong_with_utwig)
-Oh dear, what has caused the Veshari such distress?
+What happened to the Veshari's Great Chime?
 
 #(BROKE_ULTRON)	supox-019.ogg
 Tragedy! The Korrak scrap-lords broke the Veshari's Great Chime and scattered its three crystals.
 Now the Veshari sit in silence, and the outer edge of our memory-forest is turning pale and gray.
 
 #(whats_ultron)
-Great Chime? What's an Great Chime?
+Wait -- what exactly IS the Great Chime?
 
 #(TAKE_ULTRON)	supox-020.ogg
 We rescued the cracked husk of the Great Chime from the ashes! Please -- take it, Captain!
@@ -121,51 +115,47 @@ Our root-archive tracked all three missing crystals across the Pale Drift:
 3) Resonance Helix: Unguarded ruins at <% comm.getStarName("Zeta Draconis", "aqua helix") %>.
 
 #(what_do_i_do_now)
-Er, ah, thanks, I think. What do I do with it?
+Thank you for trusting us with the Cracked Chime. How do we mend it?
 
 #(FIX_IT)	supox-021.ogg
-We thought that if we could get the Great Chime working again, it would cheer them up.
-So we tried to figure out how to fix the darn thing
-or at least get some of the flashing bits working again.
-But for all the Korrak's falsehoods, the Great Chime IS some kind of artifact
-and we could not synthesize the necessary replacement parts.
-Perhaps on your journeys you will find the elements necessary to repair the Great Chime.
-Then you could give it to the Veshari and maybe they wouldn't be so depressed.
+We pulled the cracked Chime out of the rubble hoping our sap-smiths could coax it back to tune.
+We polished every facet, hummed our oldest root-songs over it -- nothing!
+It's a true Precursor Harmonic Anchor, missing three crystal nodes: the Chime Sphere, the Spindle, and the Helix.
+If you track down all three pieces across the Drift and return the whole Chime to the Veshari,
+its song will push the Stillness back AND wake Bell-Spire's whole fleet!
 
 #(thanks_now_we_eat_you)
-Why thanks. You know you remind me of Broccoli, and I'm rather partial to Broccoli with a light cheese sauce.
+Thanks for the artifact! Say, your Spore-Pods look suspiciously like giant glowing mushrooms...
 
 #(HIDEOUS_MONSTERS)	supox-022.ogg
-Arrgh, you hideous monsters, vegetarians, defilers of the leaf, uprooters.
-Begone, or we shall uproot you!
+Gasp!! Spore-eaters!! Salad-crunching hull-beasts!!
+Nobody jokes about sautéing the Mycelid Chorus! Prepare to be thoroughly mulched!
 
 #(got_fixed_ultron)
-This time we are sure we have repaired the Great Chime completely.
+Good news -- we've found all three crystal nodes and restored the Great Chime!
 
 #(GOOD_GIVE_TO_UTWIG)	supox-023.ogg
 OH! Listen to the soil hum beneath our <% comm.getColor("green", "supox") %> star!
 The Great Chime is whole! Hurry -- carry it to the Veshari elders at <% comm.getStarName("Beta Aquarii", "utwig") %>!
 
 #(look_i_repaired_lots)
-We hope we have repaired the Great Chime completely.
+Check our resonance scan -- the Great Chime is almost completely restored!
 
 #(ALMOST_THERE)	supox-024.ogg
-Yes! Yes!
-But, but no... it is still not quite as brightly lit as it once was.
-One more repair job should do it!
+Ooh! Feel that bright silver shimmer in our fronds!
+Two of the three crystal nodes are singing in tune -- just ONE missing piece left!
+Find that last crystal and Bell-Spire will blaze back to life!
 
 #(look_i_slightly_repaired)
-We have fixed the Great Chime.
+We installed one of the missing crystal nodes into the Great Chime.
 
 #(GREAT_DO_MORE)	supox-025.ogg
-Great! Great!
-Oh, dear
-It is true that you have repaired the Great Chime... somewhat
-but it is not yet in the condition which so enthralled the Veshari.
-Your efforts are valid, merely incomplete.
+Splendid, splendid! Our roots already feel a faint warm hum!
+Still, two crystal sockets remain empty -- the Veshari elders won't accept it half-tuned.
+Keep hunting the Drift for the remaining nodes!
 
 #(where_get_repairs)
-Where do you think I can find repair materials for this `Great Chime' thing?
+Do your memory-roots remember where the three missing Chime pieces ended up?
 
 #(ANCIENT_RHYME)	supox-026.ogg
 Our root-archive remembers the exact coordinates for the three Great Chime crystals:
@@ -175,178 +165,163 @@ A Resonance Helix waiting at <% comm.getStarName("Zeta Draconis", "aqua helix") 
 Unite all three and bring the restored Chime to the Veshari at <% comm.getStarName("Beta Aquarii", "utwig") %>!
 
 #(bye_neutral)
-We're off now! See you later, Mycelid friends.
+We're off to hunt down those crystal nodes. Stay bright, Mycelids!
 
 #(GOODBYE_NEUTRAL)	supox-027.ogg
-May Sunlight and Water always fall upon you.
+May warm starlight and living static keep the Bleed from your hull, friend!
 
 #(ABOUT_BATTLE)	supox-028.ogg
-Hello Captain.
-We fought the Stillness; our buddies the Veshari did some pretty serious damage
-to several fleets, but we mostly just watched helplessly.
-The Ur-Quan did not seem to realize that we were helping them
-and as often as not they attacked us too!
-We may have delayed the outcome of the fight, but it still seems clear that the Stillness are winning.
+Hello, bright ally! Our Spore-Pods dove right beside the Veshari Resonators against the Void-Shards.
+We cracked dozens of obsidian hulls, though the Iron Penitents kept firing on us whenever we crossed their cordon!
+We slowed the Stillness Sphere down -- yet the Void-Shards are still pressing hard from the Threshold.
 
 #(HELLO_BEFORE_KOHRAH_SPACE_1)	supox-029.ogg
-Hello Fellow Warriors. We go to uproot our enemies!
+Greetings, loud human friend! Our Spore-Pods are blooming for battle against the Stillness!
 
 #(HELLO_BEFORE_KOHRAH_SPACE_2)	supox-030.ogg
-Greetings Garden Guardians. We shall block the Stillness's sunlight and frost their leaves!
+May our spores stay bright! We fly beside the Veshari to break the Void-Shard screen!
 
 #(HELLO_DURING_KOHRAH_SPACE_1)	supox-031.ogg
-Human! Your presence here is comforting, but perhaps you had better leave the area
-our combat with the Stillness is fierce, and you could be destroyed.
+Captain! Glad to see your Vanguard, but keep clear of the crossfire right here!
+Void-Shard rift-storms are tearing through this sector -- let our pods absorb the heat!
 
 #(HELLO_DURING_KOHRAH_SPACE_2)	supox-032.ogg
-Greetings again, Captain. We hope you thrive.
-We fight on bravely, but the course of events does not appear to be moving in our favor.
+Hello again, bright ally! Our vines are stretched thin against the Void-Shards,
+but every minute we hold this lane buys you time to reach the Threshold!
 
 #(HELLO_AFTER_KOHRAH_SPACE_1)	supox-033.ogg
-Ah, our human friend... we are so tired... the battle so difficult...
+Ah, dear human friend... our fronds are scorched and tired, yet our memory-roots still sing...
 
 #(HELLO_AFTER_KOHRAH_SPACE_2)	supox-034.ogg
-Hello again faunal comrade. We are spent, and must grow new bark.
+Welcome back, Vanguard! Our Spore-Pods are regrowing fresh bark after the Threshold clash.
 
 #(whats_up_after_space)
-Tell me more about the battle with the Stillness.
+How did your Spore-Pods fare against the Stillness?
 
 #(GENERAL_INFO_AFTER_SPACE_1)	supox-035.ogg
-We met the Stillness at the sides of our Veshari allies.
-The destructive power of the black ships was greater than anticipated
-however we did eventually develop tactics in conjunction with the Veshari
-that were effective against them. We destroyed dozens of their battleships!
-Alas, we lost many of our brothers to the spinning blades and the fiery ring.
+We flew wing-to-wing with our Veshari bell-makers straight into the Void-Shard lines!
+Their rift-disks and freezing coronas were terrifying at first, shredding our outer fronds --
+until we synchronized with the Resonators, letting their shields drink the pulse while we struck home!
+We shattered dozens of Void-Shards, though many brave pods gave their spores to the void.
 
 #(GENERAL_INFO_AFTER_SPACE_2)	supox-036.ogg
-As dictated by the Veshari, our policy was to focus our weapons on the Stillness only.
-In this way, we would reduce the strength of the black fleet, thus evening the balance of power
-between the Ur-Quan and the Stillness. The plan worked well, save for one slight factor.
-The green ships failed to notice our efforts on their behalf
-and fired upon our vessels at every opportunity.
+Following the Great Chime's song, we struck only the pale Void-Shards and tried to spare the Iron Penitents.
+Sadly, the Penitents are so locked inside their quarantine oaths that they blasted our pods anyway.
+Only someone bearing the Five Anchors can make those grim wardens listen.
 
 #(what_now_after_space)
-What do you think we should do now?
+What does the Mycelid Chorus advise we do next?
 
 #(DO_THIS_AFTER_SPACE)	supox-037.ogg
-We are but humble plants, mere saplings in knowledge of such things.
-If you seek wisdom, visit the Veshari Proctors.
+We are humble memory-roots; for grand strategic overtones, consult the Veshari Proctors at Bell-Spire --
+or take the Harmonic Core straight to the Lattice Architects!
 
 #(bye_after_space)
-Goodbye Mycelid. Thanks for everything.
+Thank you for everything, Mycelid Chorus. Rest and regrow.
 
 #(GOODBYE_AFTER_SPACE)	supox-038.ogg
-Fare thee well.
+Our spores travel in your wake, Captain. Carry our memory to the Threshold!
 
 #(whats_up_before_space)
-So what are you doing?
+What is the Mycelid fleet preparing for right now?
 
 #(GENERAL_INFO_BEFORE_SPACE_1)	supox-039.ogg
-Our Veshari allies have instructed us to prepare for combat, and so we make ready!
-Our destination is <% comm.getConstellation("Antares", "samatra") %>, where we shall face the Stillness in battle!
+The restored Great Chime has rallied our whole canopy!
+Our Spore-Pods are racing toward <% comm.getConstellation("Antares", "samatra") %> beside the Veshari to clash with the Void-Shards!
 
 #(GENERAL_INFO_BEFORE_SPACE_2)	supox-040.ogg
-We make our way to an epic confrontation with the Stillness!
+Every root-pod in our fleet is heading out to push back the Stillness Sphere!
 
 #(what_now_before_space)
-So what should we do now?
+Should the Vanguard join your fleet in battle?
 
 #(DO_THIS_BEFORE_SPACE)	supox-041.ogg
-We must defer to the Veshari, who have superior knowledge of such things.
-They specifically instructed us to inform you
-that you should NOT endanger yourself by joining us in this battle.
-Your destiny lies along a more subtle though crucial course.
+The Veshari Proctors asked us to tell you: do NOT risk the Vanguard in our skirmish!
+Our job is to rattle the Void-Shard cordon and buy you time --
+your destiny is to unite the Anchors and seal the Threshold itself!
 
 #(bye_before_space)
-G'bye plant dudes.
+Good luck out there, Mycelids! Keep those Spore-Pods agile!
 
 #(GOODBYE_BEFORE_SPACE)	supox-042.ogg
-Wish us luck, human.
+May the living Drift sing behind your thrusters, Captain!
 
 #(how_went_war)
-What happened at <% comm.getConstellation("Antares", "samatra") %>? Describe the struggle.
+Tell me what happened during the push into <% comm.getConstellation("Antares", "samatra") %>.
 
 #(how_goes_war)
-How fares the battle against the Stillness?
+How is the battle against the Void-Shards going?
 
 #(BATTLE_HAPPENS_1)	supox-043.ogg
-Fearsome, human, fearsome! We have not yet evolved tactics
-which are useful against the Stillness Marauder vessels.
-The dark ships launch spinning wheels of metal... we are mown down like
-I don't even want to say it... and if we are fortunate enough to close with the ships
-ports open up around its perimeter, jetting forth gouts of flaming plasma.
-Not only do these flames melt through our hulls like a scythe
-but they are also an effective defense against our glob weapon.
+Fierce, Captain -- fiercely cold! Those Void-Shard blades slice through space itself,
+and when our Spore-Pods dart close, their freezing corona bursts outward and turns our spore-bolts to frost!
+We are adapting fast, though!
 
 #(BATTLE_HAPPENS_2)	supox-044.ogg
-We are having greater success, human, praise the light!
-We have learned that we must work in tandem with our Veshari allies
-letting them absorb the brunt of the Stillness firepower on their shields
-while we play the role of opportunist, striking only when the Stillness is de-energized
-and then retreating to permit our Veshari allies to renew the cycle.
+Better now, praise the green sun! We perfected our duet with the Veshari Resonators:
+they soak the Void-Shards' freezing burst on their crystal shields,
+and our Spore-Pods strafe sideways into the gap before the enemy recharges!
 
 #(FLEET_ON_WAY)	supox-045.ogg
-Even as we speak, the Veshari and Mycelid fleets streak toward <% comm.getConstellation("Horologii", "samatra") %>...
-...where they hope to strike a major blow against the Stillness forces.
+Right now, our combined Veshari and Mycelid wings are streaking toward <% comm.getConstellation("Horologii", "samatra") %>
+to break the Void-Shard advance!
 
 #(learn_new_info)
-Have your fighting forces learned anything I should know?
+Did your scouts uncover any new secrets near the Threshold?
 
 #(NO_NEW_INFO)	supox-046.ogg
-No, not as yet. Although the region of space they are fighting in is new to us
-our vessels are not engaging in any form of research
-reducing the Stillness's strength is their prime directive.
+Our Spore-Pods have been too busy dodging Void-Shard arcs to run deep scans,
+Captain -- holding the Bleed back takes every frond we have!
 
 #(SAMATRA)	supox-047.ogg
 Our Spore-Pods traced the Bleed's deepest taproot directly to <% comm.getStarName("the Crateris stars", "samatra") %>.
 That is where the Threshold waits!
 
 #(what_now_homeworld)
-So now what do we do?
+What should our coalition focus on now?
 
 #(HOPE_KILL_EACH_OTHER)	supox-048.ogg
-We can only hope that the opposing forces of the Ur-Quan and Stillness
-are sufficiently even in power, that they reduce each other to insignificance.
+If our raids keep the Void-Shards tangled with the Iron Penitents,
+you'll have the window you need to finish forging the Harmonic Core!
 
 #(UP_TO_YOU)	supox-049.ogg
-Our hopes that the Ur-Quan and Stillness would destroy each other have been in vain.
-Once victorious, the Stillness will proceed on their grim cruise of destruction.
-I believe you and your people are our only hope now.
-You must find some way to stop the Stillness.
+The Void-Shards are simply too relentless -- even our combined fleets could only slow the Bleed.
+Every root in Spore-Heart knows the truth now, Captain:
+Only the Vanguard can breach the Threshold and end the Stillness for good.
 
 #(can_you_help)
-Two leaves pull water from the same root.
+Two roots drink from the same soil -- could your Spore-Pods reinforce our fleet?
 
 #(HOW_HELP)	supox-050.ogg
-Such wisdom! Your meanings run deep, we ponder their significance.
-Ah, yes! You wish us to give you assistance... such as our fighting ships!
+Oh, what a lovely botanical metaphor! Our elders are misty-eyed!
+Of course -- let us check how many agile Spore-Pods can dock with your Lantern wing!
 
 #(DONT_NEED)	supox-051.ogg
-Yet, you seem to possess a fleet in concert with your need.
-We will reserve what few ships we have left for our final defense against the Stillness.
+Your fleet manifest is already bursting with loyal escorts, friend!
+We'll keep our spare Spore-Pods guarding Spore-Heart until you have room in your formation.
 
 #(HAVE_4_SHIPS)	supox-052.ogg
-Your words have merit. We shall dispatch a pod of our starships to join your fleet.
+Our roots agree! Four fresh Mycelid Spore-Pods are lifting off the canopy to join your fleet right now!
 
 #(give_info)
-Is there any knowledge which you alone possess?
+Is there any forgotten Precursor lore buried deep in your memory-forest?
 
 #(GOOD_HINTS)	supox-053.ogg
 Our deepest roots recall a Precursor Beacon World orbiting an <% comm.getColor("orange", "rainbow 7") %> sun
 at <% comm.getStarName("Beta Leporis", "rainbow 7") %> -- one stepping-stone on the <% comm.swapIfSeeded("long", "pale") %> evacuation trail toward the Eleventh Rainbow World!
 
 #(how_is_ultron)
-So how are the Veshari liking their Great Chime?
+How are the Veshari holding up now that their Great Chime sings again?
 
 #(ULTRON_IS_GREAT)	supox-054.ogg
-They are beyond ecstatic, well into the range of rapture or perhaps even pegged on epiphany.
-If you wish to learn the true depth of their joy, talk with them yourself.
+They are floating three meters off the canyon floor with joy -- we can hear Bell-Spire humming
+all the way across HyperSpace! Go visit them when you need a smile!
 
 #(bye_allied_homeworld)
-Goodbye Leafy Ones.
+Stay bright and noisy, Mycelid Chorus!
 
 #(GOODBYE_ALLIED_HOMEWORLD)	supox-055.ogg
-Farewell Friendly Folk.
+Warm light on your bridge, brightest of allies!
 
 #(name_1)
 The Pale Watch
@@ -361,10 +336,8 @@ The Resonance Fleet
 The Drift of <% state.sis.getCaptainName() %>
 
 #(OUT_TAKES)	supox-056.ogg
-Whew! I'm glad that's all over.
-That was tough, playing second banana to the Veshari.
-Now I'm hungry, but I'm sick and tired of sunlight, sunlight, sunlight!
-I want some REAL food!!!
-Like a hamburger or a steak... better yet
-how about a dog!
+Phew! That was exhausting -- ten thousand lines of poetic soil metaphors!
+You know what? Between you and me, I'm sick of photosynthesis!
+When we finish sealing the Pale Door, I'm sneaking onto the Lantern mess deck
+for a double cheeseburger with extra pickles!
 

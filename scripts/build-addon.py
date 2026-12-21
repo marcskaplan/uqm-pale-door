@@ -234,11 +234,34 @@ def rewrite_cutscene_tfi(raw: str, replacements: list, label: str) -> str:
     return "".join(out_blocks)
 
 
+def rewrite_cutscene_assets(text: str) -> str:
+    """Point cutscene ANI/ANI1X/ANI4X slides and MUSIC lines to custom Pale Drift assets."""
+    replacements = [
+        ("base/cutscene/intro/title.ani", "addons/pale-door/base/cutscene/intro/title.ani"),
+        ("addons/mm-hd/cutscene/intro/title.ani", "addons/pale-door/base/cutscene/intro/title.ani"),
+        ("base/cutscene/intro/intro.ani", "addons/pale-door/base/cutscene/intro/intro.ani"),
+        ("addons/mm-hd/cutscene/intro/intro.ani", "addons/pale-door/base/cutscene/intro/intro.ani"),
+        ("base/cutscene/intro/introx.mod", "addons/pale-door/base/cutscene/intro/introx.ogg"),
+        ("base/cutscene/ending/ending.ani", "addons/pale-door/base/cutscene/ending/ending.ani"),
+        ("addons/mm-hd/cutscene/ending/ending.ani", "addons/pale-door/base/cutscene/ending/ending.ani"),
+        ("base/cutscene/ending/victoryf.mod", "addons/pale-door/base/cutscene/ending/victoryf.ogg"),
+        ("base/cutscene/gameover/gameover.ani", "addons/pale-door/base/cutscene/gameover/gameover.ani"),
+        ("addons/mm-hd/cutscene/gameover/gameover.ani", "addons/pale-door/base/cutscene/gameover/gameover.ani"),
+        ("base/cutscene/gameover/deathmarch.ogg", "addons/pale-door/base/cutscene/gameover/deathmarch.ogg"),
+        ("base/ships/urquan/dreadnought.mod", "addons/pale-door/base/comm/urquan/urquan.ogg"),
+    ]
+    for old, new in replacements:
+        text = text.replace(old, new)
+    return text
+
+
 def build_cutscenes(z: zipfile.ZipFile):
     intro_raw = z.read("base/cutscene/intro/intro.txt").decode("utf-8")
-    intro_out = rewrite_cutscene_tfi(intro_raw, world.INTRO_TFI_REPLACEMENTS, "intro.txt")
+    intro_out = rewrite_cutscene_assets(
+        rewrite_cutscene_tfi(intro_raw, world.INTRO_TFI_REPLACEMENTS, "intro.txt")
+    )
     write_text("base/cutscene/intro/intro.txt", intro_out)
-    print(f"  [OK] base/cutscene/intro/intro.txt ({len(world.INTRO_TFI_REPLACEMENTS)} TFI slides)")
+    print(f"  [OK] base/cutscene/intro/intro.txt ({len(world.INTRO_TFI_REPLACEMENTS)} TFI slides + custom Pale Drift art & OGG)")
 
     ending_raw = z.read("base/cutscene/ending/ending.txt").decode("utf-8")
     ending_out = ending_raw.replace(
@@ -249,15 +272,17 @@ def build_cutscenes(z: zipfile.ZipFile):
     write_text("base/cutscene/ending/ending.txt", ending_out)
 
     final_raw = z.read("base/cutscene/ending/final.txt").decode("utf-8")
-    final_out = rewrite_cutscene_tfi(final_raw, world.FINAL_TFI_REPLACEMENTS, "final.txt")
+    final_out = rewrite_cutscene_assets(
+        rewrite_cutscene_tfi(final_raw, world.FINAL_TFI_REPLACEMENTS, "final.txt")
+    )
     write_text("base/cutscene/ending/final.txt", final_out)
-    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides)")
+    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides + custom Pale Drift art & OGG)")
 
     for rel_path, repls in world.GAMEOVER_TFI_OVERRIDES.items():
         go_raw = z.read(rel_path).decode("utf-8")
-        go_out = rewrite_cutscene_tfi(go_raw, repls, rel_path)
+        go_out = rewrite_cutscene_assets(rewrite_cutscene_tfi(go_raw, repls, rel_path))
         write_text(rel_path, go_out)
-    print(f"  [OK] {len(world.GAMEOVER_TFI_OVERRIDES)} Game Over cutscenes rewritten")
+    print(f"  [OK] {len(world.GAMEOVER_TFI_OVERRIDES)} Game Over cutscenes rewritten (+ custom Pale Drift art & OGG)")
 
 
 def build_lander_logs(z: zipfile.ZipFile):
@@ -374,6 +399,7 @@ def build_rmp(z: zipfile.ZipFile):
         "# Auto-generated and verified against base uqm.rmp",
         "",
     ]
+    emitted_keys = set()
     matched = 0
     for root_dir, dirs, files in os.walk(ADDON_DIR / "base"):
         dirs.sort()
@@ -382,8 +408,51 @@ def build_rmp(z: zipfile.ZipFile):
             rel = full.relative_to(ADDON_DIR).as_posix()  # e.g. base/ui/title.ani
             if rel in path_to_keys:
                 for key, rtype in path_to_keys[rel]:
-                    rmp_lines.append(f"{key} = {rtype}:addons/pale-door/{rel}")
-                    matched += 1
+                    if key not in emitted_keys:
+                        rmp_lines.append(f"{key} = {rtype}:addons/pale-door/{rel}")
+                        emitted_keys.add(key)
+                        matched += 1
+
+    # Explicit MUSICRES .ogg overrides (replacing base .mod keys with original Pale Drift OGG Vorbis themes)
+    music_overrides = [
+        ("music.mainmenu1", "base/ui/mainmenu1.ogg"),
+        ("music.mainmenu2", "base/ui/mainmenu1.ogg"),
+        ("music.mainmenu3", "base/ui/mainmenu1.ogg"),
+        ("music.hyperspace", "base/nav/hyper.ogg"),
+        ("music.quasispace", "base/nav/quasispace.ogg"),
+        ("music.starbase", "base/ui/starbase.ogg"),
+        ("music.outfit", "base/ui/starbase.ogg"),
+        ("music.shipyard", "base/ui/starbase.ogg"),
+        ("music.orbit1", "base/nav/orbit.ogg"),
+        ("music.orbit2", "base/nav/orbit.ogg"),
+        ("music.orbit3", "base/nav/orbit.ogg"),
+        ("music.orbit4", "base/nav/orbit.ogg"),
+        ("music.orbit5", "base/nav/orbit.ogg"),
+        ("music.space", "base/nav/orbit.ogg"),
+        ("music.battle", "base/battle/battle.ogg"),
+        ("music.meleemenu", "base/battle/battle.ogg"),
+        ("music.credits", "base/cutscene/ending/victoryf.ogg"),
+        ("comm.commander.music", "base/ui/starbase.ogg"),
+        ("comm.arilou.music", "base/comm/arilou/arilou.ogg"),
+        ("comm.melnorme.music", "base/comm/melnorme/melnorme.ogg"),
+        ("comm.utwig.music", "base/comm/utwig/utwig.ogg"),
+        ("comm.druuge.music", "base/comm/druuge/druuge.ogg"),
+        ("comm.supox.music", "base/comm/supox/supox.ogg"),
+        ("comm.syreen.music", "base/comm/syreen/syreen.ogg"),
+        ("comm.urquan.music", "base/comm/urquan/urquan.ogg"),
+        ("comm.kohrah.music", "base/comm/kohrah/kohrah.ogg"),
+        ("comm.orz.music", "base/comm/orz/orz.ogg"),
+        ("comm.spathi.music", "base/comm/spathi/spathi.ogg"),
+        ("comm.chmmr.music", "base/comm/chmmr/chmmr.ogg"),
+        ("comm.talkingpet.music", "base/comm/talkingpet/talkingpet.ogg"),
+        ("comm.umgah.music", "base/comm/umgah/umgah.ogg"),
+        ("comm.probe.music", "base/comm/probe/probe.ogg"),
+    ]
+    for key, rel in music_overrides:
+        if key not in emitted_keys and (ADDON_DIR / rel).exists():
+            rmp_lines.append(f"{key} = MUSICRES:addons/pale-door/{rel}")
+            emitted_keys.add(key)
+            matched += 1
 
     # Sanity check: ensure our critical assets made it into pale-door.rmp!
     rmp_text = "\n".join(rmp_lines) + "\n"
@@ -432,6 +501,15 @@ def build_rmp(z: zipfile.ZipFile):
         "comm.umgah.dialogue",
         "comm.probe.graphics",
         "comm.probe.dialogue",
+        "ship.flagship.graphics.flagship.large",
+        "ship.flagship.graphics.hyperspace",
+        "ship.flagship.graphics.captain",
+        "ship.umgah.graphics.drone.large",
+        "ship.umgah.graphics.captain",
+        "ship.umgah.text",
+        "ship.slylandro.graphics.probe.large",
+        "ship.slylandro.graphics.captain",
+        "ship.slylandro.text",
         "ship.utwig.text",
         "ship.druuge.text",
         "ship.supox.text",
@@ -439,6 +517,12 @@ def build_rmp(z: zipfile.ZipFile):
         "ship.urquan.text",
         "ship.kohrah.text",
         "ship.chmmr.text",
+        "music.mainmenu1",
+        "music.hyperspace",
+        "music.quasispace",
+        "music.starbase",
+        "music.battle",
+        "comm.kohrah.music",
         "text.androsynthruins",
     ]:
         assert f"{required_key} = " in rmp_text, f"Missing required RMP key: {required_key}"

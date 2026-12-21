@@ -22,15 +22,14 @@ We stand vigil over the Harmonic Core even as our own spirits dim.
 Speak softly, outsider, and state your business.
 
 #(HOSTILE_BOMB_HELLO_1)	utwig-006.ogg
-Oh, woe! We find your presence here disconcerting.
-In order to deal with the situation in such a way that we maintain some semblance of authority
-we are forced to deploy our forces against your armada.
-Prepare yourselves for battle.
+Oh, dissonant fate! Your hostile shadow falls across the Harmonic Core vault.
+Even with our Great Chime shattered, our oath of guardianship still rings.
+Raise your shields -- the Veshari Resonators deploy to defend this relic.
 
 #(HOSTILE_BOMB_HELLO_2)	utwig-007.ogg
-In a fit of depression I find it necessary to vent my irreconcilable frustration on you.
-I normally do not engage in such fervent activities
-but I now find myself inspired to do my best to annihilate you with expediency.
+A strange relief! Grief had nearly turned our bell-towers to mute glass,
+yet your trespass strikes a fierce, clear note in our veins.
+Come, then -- let our resonators break your hull or break our silence!
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	utwig-008.ogg
 Welcome to Bell-Spire, outsider -- though the great crystal towers have not sung
@@ -46,18 +45,16 @@ You carry a strange, noisy vibration in your ship, traveler. Almost... like musi
 Our Great Chime is broken. Soon the Numbness will take Bell-Spire as it took so many worlds.
 
 #(HOSTILE_HOMEWORLD_HELLO_1)	utwig-012.ogg
-You have angered the spirit of the Veshari.
-Although depressed almost to the point of an inability to perform any actions whatsoever
-we find within ourselves the verve required to engage you in a duel to the death.
-Indeed, we will find satisfaction in your demise or in our release from our mortal burden.
+You have cracked the peace of Bell-Spire.
+Though the Numbness creeps at our borders and our hearts hang heavy,
+we still possess enough resonance to meet you in a duel of crystal and fire.
+Either you fall, or we escape the coming Stillness with honor.
 
 #(HOSTILE_HOMEWORLD_HELLO_2)	utwig-013.ogg
-Attention offending vessel! Your presence here is deeply appreciated!
-You have stirred us from our depression-induced apathy
-to the point where our desire actually registers as a sensation!
-We look forward to either finding personal release in the netherworld
-or obliterating you successfully.
-We thank you for this opportunity!
+Attention, dissonant flagship! Strangely, we thank you!
+Your hostility cuts straight through the fog of mourning that has paralyzed Bell-Spire.
+To feel anything sharply again -- even righteous fury -- is a gift.
+Sound the war-gongs!
 
 #(why_you_here)
 Why are Veshari Resonators guarding this barren world?
@@ -74,20 +71,19 @@ Ancient Precursor builders left the Harmonic Core here before they walked the Ra
 Without our Great Chime to rally the Veshari choir, we dare not release such power to strangers.
 
 #(give_us_bomb_or_die)
-We have an urgent need for this device. Give us the Bomb.
+The Stillness is closing in. We need the Harmonic Core right now -- hand it over.
 
 #(GUARDS_WARN)	utwig-016.ogg
-We cannot relinquish control of this instrument of power!
-You cannot have the Bomb.
-Any attempt on your part to change this current arrangement
-will be met with fearsome Veshari resistance!
+Never! The Precursor Harmonic Core rests under Veshari seal!
+Without the Great Chime to verify your resonance, we will not yield a single shard of it.
+Press closer and our Resonators will meet you in full harmonic array!
 
 #(demand_bomb)
-We will now take the Bomb. Give it to us.
+Stand aside, Bell-Makers. The Vanguard is claiming the Harmonic Core by force.
 
 #(GUARDS_FIGHT)	utwig-017.ogg
-Our anguish serves only to fuel our resolve concerning the jurisdiction of this device.
-We stand ready!
+Our grief tempers our shields like kiln-fired quartz.
+Strike if you dare -- the vault holds!
 
 #(may_we_have_bomb)
 We need the Harmonic Core to seal the Bleed at the Threshold!
@@ -97,62 +93,53 @@ Noble words, stranger, yet our hearts are mute without the Great Chime.
 Return our song -- restore the Chime -- and the Harmonic Core will be yours.
 
 #(please)
-Oh, please can't we have it? It would make us really happy!
+Please -- without the Harmonic Core, the Stillness will swallow every world in the Drift!
 
 #(SORRY_NO_BOMB)	utwig-019.ogg
-No, we are sorry. You cannot have the Bomb.
-Besides being against our orders, imagine what would happen if for some reason
-our Proctors decide to use it to destroy our civilization.
-How would we explain its absence?
+We hear the sincerity in your static, Captain, yet our answer remains no.
+The elders sealed the Harmonic Core against despair itself --
+if our Great Chime cannot be mended, the vault must stay shut until the end.
 
 #(whats_up_bomb)
-Tell us about the Bomb. What's the scoop?
+Where did the Veshari find this Precursor Harmonic Core?
 
 #(GENERAL_INFO_BOMB_1)	utwig-020.ogg
-During standard exploration procedures we came across what appeared to be
-an ancient Precursor supply base.
-It had been dismantled and appeared to be empty.
-In the staging area there was a collection of what appeared to be refuse.
-During the cataloging of these various items, this device was discovered in a damaged container.
-From what our scientists can tell, it appears to be a planeteering tool
-capable of reducing moon-sized objects to particulate dust clouds.
-We believe that it was either accidentally forgotten
-or simply left because of a lack of room on the departing vessel.
+Long before the Stillness crept across the Drift, our bell-scouts surveyed a hollow Precursor vault on this world.
+Its racks were mostly stripped clean, as if the Precursors departed in haste through the Pale Door.
+Yet inside the deepest tuning cradle lay this singing crystalline sphere --
+a Harmonic Core engineered to shatter dimensional resonance locks.
+Our acousticians realized a single untuned discharge would crack this moon into shimmering dust.
 
 #(GENERAL_INFO_BOMB_2)	utwig-021.ogg
-The Bomb may have been left here by mistake.
-We suspect that if activated, it will turn this entire planet
-into nothing more than an expanding mass of tiny dirt clods.
-The Veshari have considered carefully that perhaps it would be best to use this device
-to put us out of our collective misery.
-Although this may sound extreme, I will point out that our mishandling of the Great Chime
-is a disaster of epic proportions.
+The Precursors either left the Harmonic Core behind as an emergency wedge against Below,
+or feared carrying something so volatile through the Pale Door.
+When the Korrak broke our Great Chime, some of our elders even whispered of triggering the Core
+just to go out in one deafening chord rather than fade into the Numbness.
+Only our oath to the Lattice Architects keeps the detonator sealed.
 
 #(bye_bomb)
-This Bomb is pretty dangerous and you guys are crazy. I'm getting out of here!
+That Core is way too volatile to argue over right now. Pulling back to safe orbit.
 
 #(GOODBYE_BOMB)	utwig-022.ogg
-Ha ha, don't worry. Hey! I laughed! How could I do that?
-Now I sink into a depression that leaves me speechless.
+Ha! Even a stranger recognizes how close we are to snapping -- wait, did I just laugh?!
+Unforgivable levity while the Great Chime lies muted. Forgive me... I must return to silence.
 
 #(hey_wait_got_ultron)
 Hold everything! We have the restored Veshari Great Chime right here!
 
 #(TAUNT_US_BUT_WE_LOOK)	utwig-023.ogg
-Taunting us buys you nothing except to steel our resolve to end your existence.
-In fact, we will humor you in your little game.
-You have seconds to show us whatever bric-a-brac you possess.
-We will then commence with the cessation of your existence.
+Mockery only sharpens our tuning forks.
+Still, etiquette demands we inspect whatever relic you claim to hold.
+Show it in three heartbeats -- and then prepare for judgment.
 
 #(TRICKED_US_1)	utwig-024.ogg
-I expected no less.
-You hold before us nothing more than a reminder of a past mistake that offends us to no end.
-We now commence your termination.
+Just as I feared -- a cruel hoax waved before a grieving choir.
+Resonators, lock onto their drive core!
 
 #(TRICKED_US_2)	utwig-025.ogg
-I am speechless with rage... and yet, I must speak!
-How dare you flaunt the collective embarrassment of the Veshari?!
-You will now pay for your severe breach of etiquette!
+My mask nearly cracked from sheer outrage!
+You dangle a broken shard of our sacred Anchor as a parlor trick?
+Such dissonance demands immediate silencing!
 
 #(we_are_vindicator)
 I am Captain <% state.sis.getCaptainName() %> of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>. We came through the Pale Door to stop the Stillness.
@@ -177,71 +164,46 @@ One of the Five Harmonic Anchors! When intact, its crystal pulse rings across li
 shattering the hush of Below and keeping every Veshari mind awake and luminous.
 
 #(dont_be_babies)
-Just because you busted your Ultra-thingy, don't be a bunch of cry-babies!
+Pull yourselves together! The galaxy is going Numb and you're sulking over one broken chime!
 
 #(MOCK_OUR_PAIN)	utwig-029.ogg
-Gah! Now you've really done it!
-Your blatant transgressions have me hopping mad!
-Hop hop hop! Okay, that's it! Put up your dukes! Nobody makes fun of the Great Chime!
+OH! Now you have struck the forbidden flat note!
+Nobody insults the Great Chime of Bell-Spire and flies away with intact shields!
+Raise your blasters, noisy outsider!
 
 #(real_sorry_about_ultron)
-Sniff. That reminds me when my pet dog Splib ran in front of a... rock chipper!
+I'm truly sorry. Losing the Great Chime must feel like losing your voice in the dark.
 
 #(APPRECIATE_SYMPATHY)	utwig-030.ogg
-You are kind. If we could wield the Great Chime to resurrect your Splib, we would.
-But I suddenly am overcome with waves of depression.
-I must retire now to perform rituals of anguish.
-Waves of trauma wash across my being even now. I must go.
+You... actually understand. Most wanderers hear only crystal noise, never the silence beneath it.
+If the Great Chime still sang, we would weave a harmony in your honor.
+Forgive me -- the hush in our towers grows heavy again. I must step away from the console.
 
 #(what_about_you_1)
-A truly unique set of events put you in your current state. Am I right?
+Tell me about the Veshari -- how did your masks and the Great Chime shape your people?
 
 #(ABOUT_US_1)	utwig-031.ogg
-Hah, to say the least!
-Our past is one of a glorious and proud people coupled with a cataclysm that rocks the Universe
-to its very core!
-It all began when the Chimt rose from the Murky Bog and the Veshari emerged as well.
-In these primitive times we cavorted about our world oblivious to any sort of higher purpose
-we took everything at face value.
-Meanwhile, the tendrils of the Chimt infiltrated the vast sky canopies of Fahz and then the veils fell!
-Suddenly, the Veshari were stunned by a collective realization!
-All immediately and urgently donned veils of every description! Hides, leaves, shells, rocks
-even living drells were donned in the early days.
-You see, the face is the mechanism that expresses many of the primitive qualities that hinder sentience.
-Now rid of constant reminders of greed, rage, hatred, and lust
-the wisdom of the Veshari was no longer hampered by constant reminders of the primitive urge.
-Over many generations mask etiquette was refined to a rock-solid foundation of our society.
-Sure, the Morality Riots were expensive, both in lives and infrastructure
-but the result was better mask regulation; specification from your basic Mask of Gruelling but Neccessary Activity
-to the most highly decorated Countenance of Stellar Representation. These were clearly defined.
-Recognizing the importance of flexibility, clear-cut and efficient procedures for revision and redesign
-dealt with the few anomalies.  From that moment when we covered the source of our intellectual oppression
-we knew that it was a grand purpose that defined our destiny.
-Are you still listening?!
-Our entire development as a sentient species was coordinated to coincide with the appearance of a remarkable device
-the Great Chime!
-We were oblivious to its tragic implication.
+Ah, a traveler with patience for true history!
+Ages ago, our ancestors lived in the echoing glass-canyons of Bell-Spire,
+where every shout bounced off quartz walls and magnified rage, panic, and greed into riots.
+Then our first Bell-Makers discovered the Resonance Veils -- tuned crystal masks.
+Behind a carved mask, raw animal panic softened into deliberate melody!
+Every emotion earned its own acoustic crest: the Mask of Patient Tuning, the Mask of Quiet Vigil,
+the Grand Visor of Stellar Accord. Our whole civilization harmonized around sound and restraint.
+And when we unearthed the Great Chime -- one of the Precursors' Five Harmonic Anchors --
+we knew why our canyons had been built like a cathedral: to keep the Pale Drift singing!
 
 #(what_about_you_2)
-Yow! Absolutely fascinating. But what exactly do you mean by tragic?
+If the Great Chime gave you so much purpose, how did it end in tragedy?
 
 #(ABOUT_US_2)	utwig-032.ogg
-In order for you to truly understand the situation, you need to know more about the Great Chime
-and its unique capabilities.
-You see, when the Korrak discovered the Great Chime they knew that it was ours.
-The Korrak were compelled by intrinsic universal direction to take it to where it has always belonged.
-They brought it to us.
-Oh, the Great Chime!
-It assured total and complete meaning of life for All -- the Universal!
-With the Great Chime in hand I could sense not only your motivations and desires, but your purpose.
-I could act upon these things in ways that would most likely seem mysterious if not, well, daft.
-Years later, you would herald our participation in your development as the turning point for your species.
-The Korrak were only one of the few to benefit in this way.
-Even now, they are puzzled by the way we rewarded them for the delivery of the Great Chime to its correct place.
-In twenty-four years, two months and three days they will all dance the dance of Jubilation.
-Indeed, the Great Chime has allowed us to fundamentally change the Korrak forever!
-The Mycelid too received many benefits from our use of the Great Chime.
-They can testify to its power!
+Because the Great Chime was more than a bell, Captain -- it was a living Harmonic Anchor.
+While it rang above Bell-Spire, its overtones held back the creeping Stillness for a hundred light-years!
+More than that, its crystal pulse let us hear the hidden intentions of every star-faring neighbor.
+When the Korrak Syndicate first hauled the Chime out of a derelict vault and traded it to us,
+we repaid them in strange Precursor slag-formulas they still haven't figured out.
+Our Mycelid partners bloomed beneath its notes for three glorious centuries...
+until Korrak thieves pried loose its three crystal nodes and cracked the Anchor mute!
 
 #(what_about_you_3)
 Who are your closest allies in the Pale Drift?
@@ -268,40 +230,34 @@ Wherever their hush spreads, stars grow dim and people forget their own children
 Wait -- we found and restored your Great Chime! Listen to it sing!
 
 #(DONT_WANT_TO_LOOK)	utwig-036.ogg
-Gaaah! Should I set my gaze upon such a sight I might suffer sleepless nights for years on end!
-It is a symbol of the collective Veshari failure.
-It is our ultimate tragedy!
+Gaaah! Turn your camera away! Looking at the cracked husk of the Great Chime
+sends a jagged shriek straight down every crystal spire on our world!
+Do not bring it before us until all three missing nodes are restored!
 
 #(SICK_TRICK_1)	utwig-037.ogg
-Why do you flaunt the husk which once was the Great Chime?
-Can't you see how much we suffer? Is this not enough?
-This thing you possess... this husk of lost destiny, it is the symbol of the Ultimate Veshari Anguish!
-Do - Not - Tor - ment - Me - So!
+Why do you wave the mute, broken husk of the Great Chime across our viewscreen?!
+It is still missing its crystal nodes -- its silence cuts worse than any Void-Shard blade!
+Please... take it out of our sight until it sings again!
 
 #(SICK_TRICK_2)	utwig-038.ogg
-AAAHHH!! Stop! I know that I deserve it but I cannot bear it.
-Stop, please! To view this thing... I would rather bare my face
-and work all of its parts in a grotesque display of self-degradation! Leave now!
+AAAHHH!! Spare us! To gaze on the unmended Chime is agony --
+I would sooner shatter my own Resonance Mask than endure another second of its flat hum!
+Find its missing Sphere, Spindle, and Helix first!
 
 #(bye_neutral)
-We now terminate communication in a civil, yet efficient manner.
+We'll leave you in peace for now -- and we'll look for the missing Chime pieces.
 
 #(GOODBYE_NEUTRAL)	utwig-039.ogg
-As do we. Go now with neither malice nor joy.
+May your hull stay loud against the Bleed, Captain. Farewell.
 
 #(TOO_LATE)	utwig-040.ogg
-BUT WAIT!!
-The Great Chime moans and hums! Matters of significance are being relayed to our brains.
-It has been so long since we communicated with the Ultimate in such a manner
-but slowly, the truth is revealed!!...
-Something dire is afoot in the galaxy
-The Stillness, the dark cousins of the Ur-Quan, have won their Doctrinal Conflict
-and are even now moving through the stars on a mission of universal genocide.
-The Great Chime reveals that our participation is required to stop the Stillness
-before they destroy all life in this part of the galaxy.
-We will grant you the boon of our nigh invincible Resonator starship designs
-as well as a supply of trained starship commanders.
-If our allies, the Mycelid, are still alive, I am certain they will give you the same assistance.
+WAIT!! HOLD YOUR THRUSTERS!!
+The restored Great Chime is ringing an urgent dark-red overtone across every spire!
+Its harmonic vision pierces straight through the Pale Drift to the Threshold:
+The Stillness has already broken the Iron Penitents' cordon! Void-Shard fleets are sweeping outward
+to hush every living star in the cluster!
+The Chime commands us to act at once -- take our Veshari Resonator blueprints and our finest pilots!
+If our Mycelid partners still stand, they will pledge their Spore-Pods beside you too!
 
 #(name_1)
 The Pale Watch
@@ -322,176 +278,138 @@ The Stillness Sphere is retreating! Captain, claim the Precursor Harmonic Core a
 then carry it to the Lattice Architects at <% comm.getStarName("Procyon", "chmmr") %> for final fusion!
 
 #(OK_ATTACK_KOHRAH)	utwig-042.ogg
-BUT WAIT!!
-The Great Chime throbs and whistles! Matters of significance are being relayed to our brains.
-It has been so long since we communicated with the ultimate in such a manner
-but slowly, the truth is revealed... our destiny!!
-We have been directed to join with our Mycelid allies and attack...
-YOU!...
-...no wait, that's wrong. Sorry.
-We attack... YOUR ENEMIES... the Ur-Quan and the Stillness!...
-...no, that's not quite right either... what? Oh, okay.
-We must strike ONLY the black ships... only the Stillness!
-IN ADDITION! We will grant you the boon of our Resonator starship designs
-as well as a supply of trained starship commanders.
-Our Resonators are nigh invincible!
-I can also say with certainty that our allies, the Mycelid, will give you the same assistance.
-Together, we shall defeat the Stillness!... or at least provide you with a few more months
-to find a more permanent solution.
-Now, Captain, we must leave to prepare our battle fleets. Wish us luck!
+WAIT!! LISTEN TO THAT CHORD!!
+The mended Great Chime is singing in full Precursor clarity -- our minds are flooded with harmonic sight!
+It shows us the balance at the Threshold!
+The Great Chime commands the Veshari and Mycelid fleets to strike immediately against...
+YOU!... wait, no, sorry, wrong overtone!
+Against BOTH the Iron Penitents AND the Void-Shards!... no, wait -- listen closer!
+Only the pale obsidian ships -- ONLY THE STILLNESS VOID-SHARDS!
+Take our Veshari Resonator ship designs and our trained crews for your Lantern shipyard!
+Our harmonic shields will drink the Void-Shards' freezing pulses while the Mycelid Spore-Pods strike!
+We launch at once to push the Stillness Sphere back and buy you precious months to seal the Threshold!
 
 #(whats_up_after_space)
-Tell us what events have transpired since we last met.
+How did the Veshari-Mycelid offensive against the Stillness go?
 
 #(GENERAL_INFO_AFTER_SPACE_1)	utwig-043.ogg
-We have met the Stillness in battle, and... well, let me explain.
-Initially, when our forces swept to the <% comm.getConstellation("Horologii", "samatra") %> stars
-they proved effective against the armaments of the Stillness.
-With our shield-absorption technology we were able to sweep clear the Stillness's spinning blades
-and absorb the brunt of their fiery corona, allowing our Mycelid allies to concentrate on the vessels themselves.
-However, the costs were high... very high.
-I should don the facial effigy of Remorse For Lost Comrades.
+Our combined fleets swept into <% comm.getConstellation("Horologii", "samatra") %> with bells blazing!
+Our Resonator shields absorbed the Void-Shards' jagged rift-disks and freezing stasis coronas,
+opening lanes for the Mycelid Spore-Pods to dart inside and shatter dozens of obsidian hulls.
+We pushed the Stillness back across the sector -- yet the price was steep.
+Every bell-tower on Bell-Spire rings low tonight in the Mask of Fallen Choirs.
 
 #(GENERAL_INFO_AFTER_SPACE_2)	utwig-044.ogg
-As you know, we were forced to withdraw from the Stillness offensive.
-Although we were able to make good account of ourselves, our casualties were high.
-In our attempt to balance the Doctrinal Conflict between the Stillness and the Ur-Quan
-we avoided the Ur-Quan; however, they continued to engage us whenever possible.
-We had no choice but to take whatever losses were handed to us.
-I can think of no mask that properly expresses how I feel concerning this situation.
+We had to pull our battered Resonators back from the Threshold cordon to regroup.
+Our orders from the Great Chime were to strike only the Void-Shards and spare the Iron Penitents --
+yet the grim Penitent dreadnoughts still fired on any ship crossing their quarantine line.
+No mask in our archives captures the ache of fighting beside allies who cannot hear us.
 
 #(what_now_after_space)
-Given what you have learned, what do you think we should do now?
+With your fleets battered, what does the Great Chime tell us to do now?
 
 #(DO_THIS_AFTER_SPACE)	utwig-045.ogg
-We have done all that we can. There are no others capable of significant intervention.
-Certain doom grows imminent for all of us. We lament.
-But wait!...listen closely! The Great Chime intervenes! There is a solution!
-YOU are the solution!
-Only YOU may halt the Stillness's seemingly inevitable advance upon life.
-They CAN be defeated and you MUST do it!
-Oh, my spirit is lifted! If only my mask of Confident and Lofty Posture had not been burned
-I would don it with rash impudence ignoring all etiquette and procedures!
+Our choir has spent every spare hull holding the Void-Shards back from the inner Drift.
+Wait -- feel that golden overtone pulsing through the Chime right now!
+The Anchor points straight at the Vanguard: YOU are the final tuning key!
+With the Harmonic Core fused by the Lattice Architects, only YOUR flagship can breach the Threshold
+and silence the Voice of Below forever! Carry our chorus into the Rift, Captain!
 
 #(bye_after_space)
-We thank you for your aid. We go now to address the matters at hand.
+Thank you for holding the line, Veshari. We'll finish this at the Threshold.
 
 #(GOODBYE_AFTER_SPACE)	utwig-046.ogg
-Excellent! The Great Chime's coruscations indicate that your future actions are laced with great potential!
-Proceed with our heartiest endorsement!
+The Great Chime rings pure gold behind your stern! Go with our deepest resonance!
 
 #(whats_up_before_space)
-We are pleased that we were of assistance in the recovery of your Great Chime.
+Glad to see Bell-Spire singing again! What's your fleet doing next?
 
 #(GENERAL_INFO_BEFORE_SPACE_1)	utwig-047.ogg
-Indeed! We are in the process of reacclimating our brains to its metawave gyrations.
-Even now we are compelled to implement a plan of interference, thwarting the goals of the Stillness.
-We sense through the influence of the Great Chime that these creatures of evil
-have goals which are mutually exclusive with our existence, and your own.
-Even now, aided by the intangible guidance of the Great Chime, we formulate a plan
-that will serve to preserve the diversity in the galaxy.
-We prepare an armada composed of the collective might of both the Veshari and Mycelid forces
-that will pursue the invaders with the intent of foiling their plan of doom.
+Every spire on Bell-Spire vibrates with renewed clarity!
+The Great Chime's restored resonance reveals how fast the Stillness Sphere is spreading from the Threshold.
+We are mustering a grand Veshari and Mycelid harmony-armada to strike the Void-Shard patrols directly
+and keep the Drift loud and alive while you gather the remaining Harmonic Anchors!
 
 #(GENERAL_INFO_BEFORE_SPACE_2)	utwig-048.ogg
-We have determined that the Stillness are engaging in battle with the species you call Ur-Quan.
-We are unable to determine the cause of this conflict.
-Even meticulous employment of the Great Chime in this matter has yielded only minimal insight.
-In any case, after interpreting the direction provided by the Great Chime
-we must let the two species cancel each other out via attrition through combat.
+Through the Chime's long-range hum, we hear the Iron Penitents clashing constantly with the Void-Shards.
+The Penitents are losing ground -- their Third Doctrine cannot hold Below alone.
+Our fleet will tip the balance just long enough for you to assemble the coalition.
 
 #(what_now_before_space)
-Does the remarkable device suggest to us a potential course of action?
+Does the Great Chime point to our next step?
 
 #(DO_THIS_BEFORE_SPACE)	utwig-049.ogg
 Claim the Harmonic Core from <% comm.getStarName("Zeta Hyades", "bomb") %> while our Resonators
 and the Mycelid Chorus strike the Void-Shard patrols guarding the Threshold!
 
 #(bye_before_space)
-We anticipate an era of glory for the Veshari! Farewell!
+Good hunting, Veshari! Keep the Great Chime ringing!
 
 #(GOODBYE_BEFORE_SPACE)	utwig-050.ogg
-There is much for us to do. May the Great Chime be with you!
+Our fleets weigh anchor now. May the Five Anchors sing in tune with you!
 
 #(how_went_war)
-What were the results of your actions against the Ur-Quan and Stillness?
+Tell me everything about the clash at the Threshold cordon.
 
 #(ABOUT_BATTLE)	utwig-051.ogg
-Ah Captain! The battle against the Stillness was fearsome.
-As we and our allied Mycelid approached the main force
-we found that the Stillness and the species you call the Ur-Quan
-were engaged in a conflict of fundamental doctrine in which the Stillness thesis seemed superior.
-Acting under the guidance of the Great Chime, we engaged the Stillness in an effort to balance the battle.
-We met with some success. We would sweep the mines clear and deplete the energy reserves of the Stillness vessels.
-Then, the brave Mycelid would dart in and direct their weapons against the black ships.
-Timing was critical. Our losses were high.
-Battered in the extreme, we were forced to withdraw.
+Oh, Captain, it was a symphony of crystal and void-fire!
+When our Veshari Resonators and Mycelid Spore-Pods dove into the Stillness lines,
+we saw the Void-Shards crushing the Iron Penitents' quarantine line.
+Our Resonators drank their rift-discs into our harmonic shields to starve their energy banks,
+and the brave Mycelids darted through the gaps to crack their obsidian shells.
+We bought the Pale Drift precious cycles -- though we returned with half our bells fractured.
 
 #(how_goes_war)
-How is your engagement with the Stillness and Ur-Quan going?
+How is your offensive against the Void-Shards holding up?
 
 #(BATTLE_HAPPENS_1)	utwig-052.ogg
-Even as I speak, brave Veshari and noble Mycelid launch themselves against the merciless arsenal of the Stillness.
-We continue to refine our tactics.
-Alas, the Stillness are winning their war with the Ur-Quan.
-We grow uncomfortable with the success that the Stillness are currently enjoying,
-so we fight only the Stillness in hopes of weakening their stand against the Ur-Quan.
-The Ur-Quan complicate matters by blasting our vessels with fusion bolts
-thus we have made it a policy to avoid Ur-Quan ships whenever possible.
+Right this moment, Veshari Resonators and Mycelid Spore-Pods are trading chords with the Void-Shards!
+The Stillness is relentlessly pushing the Iron Penitents back toward the inner stars.
+We strike only the pale obsidian ships, dodging Penitent plasma salvos as best we can,
+straining every crystal shield to keep the Bleed from swallowing the Drift!
 
 #(BATTLE_HAPPENS_2)	utwig-053.ogg
-We have discovered that the Stillness, in addition to their formidable battle vessels
-will soon possess an immense ship capable of inflicting destruction on a vast scale.
-I do not need to examine the pulsations of the Great Chime to know that they will use this instrument
-to implement their stated objective: the elimination of all intelligent life besides their own.
+Our listening spires have locked onto a colossal anomaly at the heart of the Stillness cordon --
+a rift-engine pulsing straight from Below. If the Void-Shards stabilize it completely,
+the Pale Silence will sweep across every star in the cluster in one breath.
 
 #(FLEET_ON_WAY)	utwig-054.ogg
 Our Veshari Resonators are already sweeping toward <% comm.getConstellation("Horologii", "samatra") %>
 to lure the Void-Shards away from the Threshold!
 
 #(learn_new_info)
-I'm glad things are looking up. Anything in the way of new developments?
+Has the restored Great Chime revealed any new Drift clues?
 
 #(NO_NEW_INFO)	utwig-055.ogg
-Even now we acclimate to the great power of the Great Chime
-but are overwhelmed with the resources that the Great Chime offers
-in effect, we have grown rusty in its use.
-As soon as we regain our proficiency, we will be able to accommodate all your requests.
+Our Bell-Makers are still re-tuning our ears to the Chime's upper harmonics.
+Once the spire resonance settles completely, we will share every new overtone we hear.
 
 #(SAMATRA)	utwig-056.ogg
 Our scouts confirm the Threshold rift pulses at <% comm.getStarName("Delta Crateris", "samatra") %>
 in the heart of <% comm.getConstellation("Crateris", "samatra") %>. Strike true with the Harmonic Core!
 
 #(what_now_homeworld)
-What course of action does the Great Chime, your powerful attribute amplifier, recommend for us now?
+What does the Great Chime advise we do next?
 
 #(HOPE_KILL_EACH_OTHER)	utwig-057.ogg
-We can only hope that our efforts to balance the forces of the Ur-Quan and the Stillness
-will permit them to mutually annihilate each other.
+While our Resonators keep the Void-Shards tangled with the Iron Penitents,
+use the breathing room to unite the remaining Harmonic Anchors and awaken the Lattice Architects!
 
 #(how_is_ultron)
-It seems that you are making good use of the Great Chime. Is this so?
+How is Bell-Spire holding up now that the Great Chime is whole again?
 
 #(ULTRON_IS_GREAT)	utwig-058.ogg
-You ask a question that I hesitate to answer. You see, normally at this point
-I would don the mask of Rampant Jubilation and Jumping With Ecstatic Glee.
-This mask is seldom worn, for few events merit its complexity.
-Since I do not currently possess this mask
-let me just say that the Great Chime is everything it could ever possibly be and MORE!
-Even now I sense that your curiosity is piqued to an extreme.
-You wish to ask more questions.
-However, these questions are probably best left unasked.
-It is through the potent yet harmonious force of the Great Chime
-that I will now cause you to drop the subject altogether.
+If etiquette permitted, I would strap on the Mask of Unrestrained Crystal Cartwheels right now!
+The Great Chime has pushed the Numbness completely off our atmosphere --
+children are singing in the quartz canyons again, and the Mycelids say our overtones reach all the way to Spore-Heart!
+Every bell on this world rings your name, Captain.
 
 #(bye_allied_homeworld)
-We acknowledge the celestial Great Chime and your assistance. We will now be on our way.
+Keep the towers singing, Veshari. We'll be back soon.
 
 #(GOODBYE_ALLIED_HOMEWORLD)	utwig-059.ogg
-It is as the Great Chime wills. So be it. We bid you the very best luck.
-Although it is true that all possibilities can be realized through proper utilization of the Great Chime
-we are, as yet, deficient operators of this grand device.
-We will, however, make a best attempt to help you from afar.
+The Great Chime chimes a bright farewell chord!
+Remember: every Resonator in our dockyard answers your call at the Lantern Waystation.
 
 #(ALLIED_HOMEWORLD_HELLO_1)	utwig-060.ogg
 Bell-Spire rings in glory! Welcome back, harmonic savior of the Veshari!
@@ -506,86 +424,60 @@ The Great Chime holds the Stillness back! How can the Veshari choir aid you?
 Resonance and light to you, Captain of the Vanguard!
 
 #(HELLO_BEFORE_KOHRAH_SPACE_1)	utwig-064.ogg
-Suddenly I am overcome with embarrassment!
-I possess the distinguished honor of addressing the legendary Earth Captain!
-Please excuse my lack of proper facial appliance.
-This occasion ideally calls for me to don the Expression of Ultimate Gratitude.
-Eegh! I am compelled by the forceful Emanations of the Great Chime to describe the appearance of the mask.
-Its foundation is composed entirely of a matrix of beetle secretions and Trooba Fern
-in an intricate and complex texture.
-The process is extremely time-consuming since even the best-trained beetle colonies
-will build a thousand rejects for every successful foundation.
-Alas, it will be many years before any of the Veshari will be able to wear such a mask.
+Oh! Forgive my trembling mask -- it is the Harmonic Savior of Bell-Spire!
+Wait until you see the ceremonial Mask of Eternal Accord our artisans are carving for your Vanguard's bridge!
+Made from spun singing quartz and Mycelid silver-moss -- it will take years to polish,
+but we already practice saluting it every morning!
 
 #(HELLO_BEFORE_KOHRAH_SPACE_2)	utwig-065.ogg
-Do my eyes deceive me? Am I a victim of a glorious vision?
-I believe that I see before me the legendary Earth Captain!
-We have conducted a complete survey of the Veshari
-and we have convened the committee that will guide the formation of your Saintly Facade.
-We eagerly anticipate the delivery of an appliance!
-Imagine, when development is completed in perhaps less than ten years
-you may esthetically conceal the constant reminder of your bestial aspects
-and walk with pride amongst those of sophisticated intellect!
+Look at those scopes -- the Vanguard itself!
+Every Veshari Resonator in this wing dips its wings in harmonic salute, Captain!
+Because you mended the Great Chime, our voices will never go Numb again.
 
 #(HELLO_DURING_KOHRAH_SPACE_1)	utwig-066.ogg
-The Great Chime indicates that you must leave the area immediately! You are in extreme danger!
-This area is currently controlled by either the Ur-Quan or the Stillness, we are not sure.
-We are currently engaging the Stillness in an attempt to balance the conflict. Stay clear!
+The Great Chime warns you to keep clear of this hot zone, Captain!
+Void-Shards and Iron Penitents are trading heavy fire across this whole sector.
+Let our Resonators hold the front while you finish assembling the Anchors!
 
 #(HELLO_DURING_KOHRAH_SPACE_2)	utwig-067.ogg
-Battle rages in the immediate area. Beware!
-The Ur-Quan and the Stillness are engaged in a conflict of doctrinal extremes.
-The Ur-Quan argument seems inferior.
-You must clear the area before you become a victim of either the Ur-Quan or Stillness.
-Leave now! We shall remain in an attempt to balance the conflict
-so that the two forces of evil might more effectively negate each other.
+Heavy rift-fire ahead, Captain! Our Veshari-Mycelid wing is pinning down the Void-Shard advance right here.
+We're doing everything we can to stall the Stillness -- get your flagship to the Lattice Forge!
 
 #(HELLO_AFTER_KOHRAH_SPACE_1)	utwig-068.ogg
-We extend our sincere greetings to the remarkable being
-that returned to the Veshari the meaning for our continued existence.
-We have returned from a conflict of a grand scale with our fleet battered
-but our masks of Valor and Derring-Do held high!
+Greetings, friend of the Great Chime!
+Our Resonators limped home from the Threshold front with scorched quartz and ringing ears,
+yet our Masks of Unbroken Song remain intact! How may we serve the coalition?
 
 #(HELLO_AFTER_KOHRAH_SPACE_2)	utwig-069.ogg
-Ah, it is the most recently appointed Great Chime Saint -- the Captain from Earth!
-We flick our facial appliances collectively in a smart salute indicating both respect and gratitude.
-How can we assist you?
+Ah, the Champion of Bell-Spire! Our whole squadron flicks its acoustic crests in salute.
+Every surviving Veshari bell-ship stands with the Vanguard.
 
 #(UP_TO_YOU)	utwig-070.ogg
-The prognosticating harmonics of the Great Chime reveal a truth.
-We Veshari have done all that CAN be done to aid you.
-Our tasks must now be confined to directing the many channels of causation.
-Feel confident that we are using the Great Chime to this end.
+The Great Chime's final overtone is unmistakable, Captain:
+We have given every ship and chord we possess to hold back the Bleed.
+Now the Threshold awaits the Vanguard alone -- carry our song into the dark!
 
 #(can_you_help)
-Material aid from you would tilt the balance in the favor of Good.
+We could use Veshari Resonator escorts to reinforce our fleet.
 
 #(HOW_HELP)	utwig-071.ogg
-Hmm... a reasonable request. Give us a second while we consult the Ultimate.
+A worthy request! Let us listen to the Chime's chime-ledger for a moment...
 
 #(DONT_NEED)	utwig-072.ogg
-The Great Chime confirms the evidence of our ocularities
-you are strong, smart and capable.
-Your fleet is at maximum strength and your ethics are sound.
-Further assistance would be redundant.
+The Chime's sensors show your task force is already at full escort capacity!
+Fly with confidence -- if you ever lose a wingman, return to Bell-Spire and we will reinforce you.
 
 #(HAVE_4_SHIPS)	utwig-073.ogg
-Just so. The Great Chime has hummed its assent.
-Take possession of four of our Resonator craft this instant!
+The Great Chime rings four clear notes of assent!
+Four Veshari Resonators are breaking orbit right now to join your escort wing!
 
 #(NO_ULTRON_AT_BOMB)	utwig-074.ogg
 Do not bring the Great Chime here -- take it straight to our elders at <% comm.getStarName("Beta Aquarii", "utwig") %> so Bell-Spire can sing again!
 
 #(OUT_TAKES)	utwig-075.ogg
-Hello again, heroic humanoid!
-Ever since you returned the Great Chime to us
-everything has been WONDERFUL... just perfect!
-Within just two days our factories will begin churning out
-appropriate facial appliances, and I have already picked out my first mask
-the Domino of Unrivaled Merriment!
-Yes, we are all ecstatic... even the High Proctor gambols
-as she performs the Exultant Caper of Revelation!
-Look how she leaps with the Great Chime held high!
-How she twists, how she twirls, how she slips and tosses the Great Chime into the air... OH NOOooooo!!!
-(CRASH!!)
+Hello again, bright savior of Bell-Spire!
+Since you restored the Great Chime, our mask-smiths have been working triple shifts!
+Even the High Bell-Keeper is dancing on the balcony holding the newly polished Great Chime aloft!
+Look at her spin -- look at her leap -- wait, watch that wet crystal tile -- OH NOOOOO!!
+(SHATTERING CRYSTAL CRASH!!)
 

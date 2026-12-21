@@ -56,14 +56,14 @@ guarded by the veshari bell-makers, bring it to us once we are awakened so we ca
 into your flagship's spine, and secure passage past the iron penitent cordon.
 
 #(what_about_tpet)
-I seem to have acquired a Dnyarri. What do you make of it?
+We recovered an awakened Echo Translator from the Static Cultists -- it carries ancient Dnyarri resonance.
 
 #(SCARY_BUT_USEFUL)	chmmr-010.ogg
-we know the dnyarri only from legend
-where they are described as the embodiment of evil and cruelty
-if ever there was a devil, captain, it was the dnyarri
-however, if in fact the creature you possess is one of this ancient breed
-its mental power may be useful to help confuse the ur-quan.
+OUR ARCHIVES REMEMBER THE DNYARRI ONLY AS A BLACK FREQUENCY --
+A PARASITE CHORD THAT ENSLAVED ENTIRE CLUSTERS BEFORE THE UR-QUAN SHATTERED IT.
+KEEP THAT ECHO TRANSLATOR LOCKED BEHIND FARADAY SHIELDING, CAPTAIN.
+YET ITS HARMONIC OVERRIDE IS REAL: AIMED AT THE THRESHOLD'S CORDON,
+IT MAY CRACK THE STILLNESS'S SILENCE WHERE RAW FIREPOWER CANNOT.
 
 #(what_about_bomb)
 We have the Precursor Harmonic Core from the Veshari! Can it seal the Threshold?

@@ -43,10 +43,10 @@ FONT4X 1 addons/mm-hd/fonts/slides.fon
 FONT 0
 
 #(Set ANIM to draw slides from)
-ANI1X base/cutscene/gameover/gameover.ani
+ANI1X addons/pale-door/base/cutscene/gameover/gameover.ani
 
 #(Set ANIM to draw slides from)
-ANI4X addons/mm-hd/cutscene/gameover/gameover.ani
+ANI4X addons/pale-door/base/cutscene/gameover/gameover.ani
 
 #(Set text fade in/out color; 0xRRGGBB)
 TFC 880000
@@ -55,7 +55,7 @@ TFC 880000
 TVA B
 
 #(Play music)
-MUSIC base/ships/urquan/dreadnought.mod
+MUSIC addons/pale-door/base/comm/urquan/urquan.ogg
 
 #(Draw slide; param1=ANI index)
 DRAW 0

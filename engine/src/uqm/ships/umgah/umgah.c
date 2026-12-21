@@ -22,18 +22,18 @@
 
 #include "libs/mathlib.h"
 
-// Core characteristics
-#define MAX_CREW 10
-#define MAX_ENERGY 30
+// Core characteristics (Reworked for Pale Drift Static Cultist Broadcaster)
+#define MAX_CREW 12
+#define MAX_ENERGY 32
 #define ENERGY_REGENERATION MAX_ENERGY
-#define ENERGY_WAIT 150
-#define MAX_THRUST /* DISPLAY_TO_WORLD (5) */ 18
-#define THRUST_INCREMENT /* DISPLAY_TO_WORLD (2) */ 6
-#define THRUST_WAIT 3
-#define TURN_WAIT 4
+#define ENERGY_WAIT 110
+#define MAX_THRUST /* DISPLAY_TO_WORLD (6) */ 24
+#define THRUST_INCREMENT /* DISPLAY_TO_WORLD (2) */ 8
+#define THRUST_WAIT 2
+#define TURN_WAIT 3
 #define SHIP_MASS 1
 
-// Antimatter cone
+// Static wave emitter cone
 #define WEAPON_ENERGY_COST 0
 #define WEAPON_WAIT 0
 #define UMGAH_OFFSET 0
@@ -43,10 +43,10 @@
 #define CONE_DAMAGE 1
 #define CONE_LIFE 1
 
-// Retropropulsion
+// Phase-blink retropropulsion
 #define SPECIAL_ENERGY_COST 1
 #define SPECIAL_WAIT 2
-#define JUMP_DIST DISPLAY_TO_WORLD (RES_SCALE (40))
+#define JUMP_DIST DISPLAY_TO_WORLD (RES_SCALE (52))
 
 static RACE_DESC umgah_desc =
 {

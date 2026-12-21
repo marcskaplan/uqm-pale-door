@@ -99,20 +99,20 @@ We are stitching tears in the skin between HyperSpace and QuasiSpace.
 Every fatigue-eddy we stabilize buys Falayalaralfali -- and the Lantern -- another month of life.
 
 #(what_things)
-What are you exploring for in these `easy places'?
+What are you actually hunting inside these QuasiSpace eddies?
 
 #(THESE_THINGS)	arilou-017.ogg
-We seek to trap *Nnngn*, but they dart and leap.
-YOU cannot trap *Nnngn*... do not even try.
-I do not think you can even touch them; you are not quite solid enough.
+We net *Nnngn* -- folded sparks of un-remembered time that skip across the Bleed.
+YOU cannot net *Nnngn*... do not even try.
+Your hull is far too loud, too dense, too deliciously real to hold a spark that thin.
 
 #(why_do_it)
-Okay, you trap these nungy things. Then what?
+So you catch these time-sparks. Then what do you do with them?
 
 #(DO_IT_BECAUSE)	arilou-018.ogg
-Why we let them go, of course! *Nnngn* do not like to be confined!
-Captain, these things we talk about... they are unimportant to you... they are as dreams.
-Our words should address your universe... not ours.
+We release them, of course! *Nnngn* curdle into Stillness if kept in a jar!
+Captain, the games we play inside the folds are mere tide-pools to you.
+Let our words stay anchored to the Pale Drift... while there is still a Drift to anchor.
 
 #(give_me_info_1)
 Can the Arilou Watchers upgrade our Pale Door Key and help us reach the Threshold?
@@ -151,168 +151,155 @@ Bring it through QuasiSpace to Falayalaralfali and we will tune your Key and gra
 Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>?
 
 #(INIT_ANGRY_HWLD_HELLO)	arilou-026.ogg
-You have found our world. We did not see this
-and now it is too late to adjust without damage
-but perhaps the situation can be resolved in another way.
-The answer lies within your next statement.
+You have crossed the Pale Door uninvited and bruised our Sanctuary.
+The folds around Falayalaralfali are already frayed by the Stillness -- we cannot afford a scar here.
+Yet every frayed strand can still be knotted cleanly.
+The knot lies inside your next sentence.
 
 #(invaders_from_mars)
-You guys are like... invaders from Mars! Weird evil monsters!
+You pulled humanity 40,000 light-years out of Sol like lab mice! You're no better than invaders!
 
 #(HAD_OUR_REASONS)	arilou-027.ogg
-No. We seek not to invade, but to pervade. There is a difference.
-Your stories of evil creatures... these are just... side effects.
-Pay them no heed.
+No. Empires invade; Watchers *interpose*. There is an ocean between the two.
+Your old tales of silver saucers and missing hours were merely the wake of our shields.
+Judge us by the cage we kept off Earth, not by the static it left on your radios.
 
 #(bug_eyed_fruitcakes)
-No-no-no-no-no! I'll stop you! You bug-eyed fruitcakes have mutilated your last cow!
+Enough riddles! You silver-eyed meddlers dragged my crew across the galaxy for the last time!
 
 #(WE_NEVER_FRIENDS)	arilou-028.ogg
-We have sought amiable companionship with you, Captain
-when we just as easily could have performed such experiments on you.
-We shall not fight with our children. Goodbye.
+We reached across forty thousand light-years for a partner, Captain,
+when we could have left humanity asleep beneath a quiet sky until the Bleed reached Sol.
+We will not fire upon our own wards. Depart our eddy.
 
 #(ok_lets_be_friends)
-Look, I'm sorry. I made some mistakes. We need you as allies, not as enemies.
+Wait -- I lost my temper. We're stranded out here together. We need the Watchers as allies.
 
 #(NO_ALLY_BUT_MUCH_GIVE)	arilou-029.ogg
-We have never been your enemy, though your people may once have thought so.
-But we are also not your ally. That would require a degree of involvement in this *time*
-which is not presently permissible.
-For now, we are simply your friends... who have much to give.
+We have never been your enemy, even when our silence felt cruel.
+Yet we cannot march in your formation -- half our chorus is already fighting the Numbness inside this pocket.
+Count us instead as your keepers of the Door... who still have decisive gifts to place in your hands.
 
 #(why_should_i_trust)
-Why should I trust you? You did funny things to that horror writer a while ago, right?
+Why should I trust you? You hid this entire Drift from humanity for centuries!
 
 #(TRUST_BECAUSE)	arilou-030.ogg
-We do many things, few of them funny... at least by our standards.
-You do not, CANNOT understand some of what we do, or why.
-Therefore, it may be best if you simply consider us... quirky.
+We kept many lanterns shuttered, Captain -- few of them for amusement.
+You cannot yet see the shapes that listen whenever a young species shouts into QuasiSpace.
+Until the Threshold is sealed, it is safer to call us... cautious.
 
 #(what_about_interference)
-What gives your people the right to interfere with mine?
+What gives the Arilou Watchers the right to rewrite humanity's destiny?
 
 #(INTERFERENCE_NECESSARY)	arilou-031.ogg
-What gives you the right to move, the right to fall?
-Some acts are motivated, others are automatic.
-Do not presume that you can decide which is which for anyone but yourself
-or you will be... disappointed.
+What gives a lighthouse the right to interrupt a shipwreck?
+Some choices are weighed in council; others happen the instant the ice cracks.
+Do not mistake our secrecy for arrogance, Captain, or you will miss the hand pulling you clear.
 
 #(i_just_like_to_leave)
-Ok, fine, whatever. Just let me leave now, okay?
+Forget it. Open the fold and let the Vanguard leave.
 
 #(SORRY_NO_LEAVE)	arilou-032.ogg
-This matter must be resolved, or many event strands will grow... more complicated.
-Your presence is required.
+Leave this fracture unmended and the eddy behind your stern will collapse into the Bleed.
+Speak plainly before you break orbit.
 
 #(what_about_war)
-So what DID happen at the end of the War?
+Tell me straight -- what really happened to the Pale Drift after the Precursors left?
 
 #(ABOUT_WAR)	arilou-033.ogg
 While you fought for Sol, the first Still Zones were already dimming stars near <% comm.getStarName("Delta Gorno", "shofixti") %>. When the fatigue-storm struck,
 we seized the only moment we had to pull your Precursor flagship through the Door.
 
 #(what_about_urquan)
-Well what about the Ur-Quan? What are they up to?
+What do you know about the Iron Penitents and the Stillness?
 
 #(ABOUT_URQUAN)	arilou-034.ogg
 The Iron Penitents guard the old vaults near <% comm.getStarName("Betelgeuse", "syreen") %> and patrol the edge of the Threshold. Their fallen dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> holds an intact Anchor Core.
 
 #(best_if_i_killed_you)
-I think it would be best if I killed you now.
+Maybe the safest way home is through your hull.
 
 #(WICKED_HUMAN)	arilou-035.ogg
-Instinct. Instinct. Instinct. Always the instinct.
+Sparks and flint. Sparks and flint. Always the bright, reckless spark.
 
 #(what_did_on_earth)
-What, exactly, have you been doing on Earth?
+Caretaker Laleel hinted you shaped humanity back on Earth. What did you actually do to us?
 
 #(DID_THIS)	arilou-036.ogg
-You desire honesty. It is given.
-We have visited your world for many thousands of years into your species' past.
-We have changed things... made modifications.
+You ask for the unvarnished record. You have earned it.
+For ten thousand years our skiffs drifted through Earth's upper atmosphere.
+We tuned your minds... subtle harmonics woven beneath your dreams.
 
 #(why_did_this)
-What did you change and modify on Earth, AND WHY?!
+You tampered with human minds?! What did you change -- and WHY?!
 
 #(IDF_PARASITES)	arilou-037.ogg
-Our motives are multiple, our desires complex.
-Part of what we do on Earth is for your own protection.
-There are parasites. Creatures who dwell Beyond.
-They have names, but you do not know them. They would like to find you
-but they are blind to your presence... unless you show yourselves.
-The Androsynth showed themselves, and something noticed them.
-There are no more Androsynth now. Only Orz.
+To build a storm-wall no predator could hear.
+Beyond the bright star-lanes dwell two hungers: the things that poke upward from Below,
+and the Quiet that drinks memory until nothing aches anymore.
+Both hunt by listening for orderly, crystalline minds.
+The Androsynth polished their thoughts into pure geometry -- and *something* Below looked straight at them.
+We tuned humanity to be messy, stubborn, loud with contradiction. Unreadable to the Numbness.
 
 #(tell_more)
-This sounds creepy. Please go on.
+That's terrifying. Tell me everything about what lives Below.
 
 #(NOT_NOW)	arilou-038.ogg
-No. In a way, ignorance is your armor, your best protection.
-They cannot see you now. They cannot smell you.
-Much of our work with your people involved making you invisible... changing your smell.
-If I tell you more, you will look where you could never look before
-and while you are looking you can and will be seen.
-You do not want to be seen.
+No. Attention is a two-way corridor in QuasiSpace, Captain.
+Right now the hunters Below hear your crew as mere weather -- static, laughter, grief, static.
+Name their true geometry too clearly and your own mind builds the lens they look back through.
+Seal the Threshold first. Ask the deeper names only when the Door is bolted shut.
 
 #(umgah_acting_weird) 
-We have met the Umgah, and they are acting extremely weird, like zombie-blobbies!
+We found the Static Cultists at their relay tower -- they're in some kind of psychic trance!
 
 #(learned_about_umgah) 
-Have you learned anything about the Umgah yet?
+Have your Watchers learned what hijacked the Static Cultists' tower?
 
 #(WELL_GO_CHECK)	arilou-039.ogg
-Hmmm... this is disturbing news. They are normally rambunctious to an extreme.
-We will send ships to Umgah space to investigate.
-We should have some answers in a few days time.
+Hmmm... that is deeply troubling. The Static Cultists normally drown entire sectors in jagged white noise.
+If their tower has gone eerily obedient, something far older is riding their carrier wave.
+We will slip two Watcher skiffs through the eddy to listen. Ask us again in a few cycles.
 
 #(NO_NEWS_YET)	arilou-040.ogg
-Our exploration skiffs have not returned. We are concerned.
-Perhaps if you ask later, we will know then.
+Our listening skiffs have not surfaced from the Cultists' static cloud.
+Give them a few more days to slip clear of the tower's beam.
 
 #(UMGAH_UNDER_COMPULSION)	arilou-041.ogg
 Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName("Beta Orionis", "talking pet") %>,
 though only silent glass ruins remain there now.
 
 #(what_do_now)
-So what can we do about the psychically zombified blobbies?
+So how do we break the psychic hold over the Static Cultists?
 
 #(GO_FIND_OUT)	arilou-042.ogg
 Do not waste fuel on dead ruins near <% comm.getStarName("Beta Orionis", "talking pet") %>, Captain!
 Focus on the Five Harmonic Anchors -- every Anchor restored physically shrinks the Bleed!
 
 #(tell_arilou_about_tpet)
-The source of the Umgah's compulsion is the Echo Translator you gave the Umgah,
-but now it is intelligent and exhibits strange powers.
+The source of the Cultists' trance is the Precursor Echo Translator you traded them --
+it woke up and started broadcasting a full harmonic override!
 
 #(BAD_NEWS_ABOUT_TPET)	arilou-043.ogg
-That is very bad news. This creature, a super-intelligent, psychically coercive creature
-is very similar to a race of beings which was thought to have vanished over 20,000 years ago.
-They were called the Dnyarri, and history tells that they ruled a wide region of this galaxy
-for many thousands of years. The Dnyarri were cruel and devious
-and when they were finally overthrown by one of their slave-races
-they were supposedly exterminated.
-Perhaps this Echo Translator is the degenerate product of the Dnyarri.
+Oh, bright stars... that is grave news indeed.
+That relic was never a harmless translation crystal. Its core carries an imprint from the Dnyarri --
+the ancient psychic tyrants who once bent half the known spiral to their whim twenty thousand years ago.
+When the Ur-Quan broke their leash, the Precursors sealed the last resonant Echoes inside dormant relays.
+Exposure to the Pale Drift's Bleed must have stripped the damper right off its mind!
 
 #(what_do_about_tpet)
-So what should we do about this Dnyarri creature?
+What should we do with an awakened Echo Translator carrying Dnyarri resonance?
 
 #(DANGEROUS_BUT_USEFUL)	arilou-044.ogg
-The Dnyarri were the most inimical race this galaxy has known.
-In other dimensions, other *times*, there are far, far worse beings
-but they do not threaten you at the present time.
-During their reign, the Dnyarri possessed absolute power over all intelligent species in this region.
-They used their slaves for all menial tasks and many forms of depraved entertainment.
-If the Echo Translator we gave to the Umgah has attained the coercive abilities of its ancestors
-we must assume that other Talking Pets can do likewise.
-Therefore the creature must be considered the most dangerous being in the galaxy.
-Its destruction is necessary... unless
-you can find some way to gain control over the creature!
-If you could do this you would have a powerful weapon against the Ur-Quan.
-Of course, if you made one mistake, you would be the Dnyarri's slave forever.
+In normal space, a Dnyarri mind is poison -- a parasite that hollows out free will.
+Yet inside the Pale Drift, where the Stillness erases minds through silence,
+a relic that *forces* psychic resonance could crack the Iron Penitents' trance AND pierce the Threshold's hush!
+Do NOT let it speak unshielded to your crew -- bind it with a Precursor Harmonic Dampener or keep it on a tight leash.
+Master the Echo Translator and you hold a master-key to the Threshold.
+Slip once, and Cargo Bay 3 will give the orders on your bridge.
 
 #(what_give_me)
-You said you had much to give my people. Can you be more specific?
+You said the Watchers still have gifts for our expedition. What are they?
 
 #(ABOUT_PORTAL)	arilou-045.ogg
 Your prototype Pale Door Key works, Captain, yet it burns 3 fuel per jump and Falayalaralfali is still
@@ -321,14 +308,14 @@ drifting! Salvage the intact Precursor Anchor Core from the fallen Penitent drea
 We will stabilize our eddy, tune your Key to 1 fuel per jump, and grant you the Flare Stabilizer!
 
 #(what_about_tpet)
-You mentioned a Echo Translator. How did you find one?
+Wait -- you mentioned an Echo Translator relic. Where did you find it?
 
 #(ABOUT_TPET)	arilou-046.ogg
 Forget old Orion tricks near <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> -- salvage the Anchor Core there instead,
 and win the Iron Penitents honorably with Anchor proof and the Oath of the Anchor!
 
 #(about_portal_again)
-Can you tell me about that Pale Door Key thing again?
+Could you brief me again on tuning the Pale Door Key and QuasiSpace portals?
 
 #(PORTAL_AGAIN)	arilou-047.ogg
 Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>,
@@ -354,38 +341,37 @@ We will seal the Bleed, Watchers. Farewell.
 May the Lantern guide you through the mist, Captain.
 
 #(HOSTILE_GOODBYE_1)	arilou-051.ogg
-We have said all there is to be said.
-We would prefer your immediate departure, but are prepared for your attack.
+Our words are spent.
+Turn your prow back toward the Lantern eddy before our shields have to answer your guns.
 
 #(HOSTILE_GOODBYE_2)	arilou-052.ogg
-Your behavior is clearly inimical. We resist discorporation.
-Further contact between ourselves is pointless.
+Your static has turned jagged and cruel. We refuse to shatter on your hull.
+This frequency is closed.
 
 #(HOSTILE_GOODBYE_3)	arilou-053.ogg
-Seek death in other corners. Leave us.
+Carry your anger to quieter stars, Captain. Leave Falayalaralfali.
 
 #(HOSTILE_GOODBYE_4)	arilou-054.ogg
-Seek death in other corners. Leave us.
+Carry your anger to quieter stars, Captain. Leave Falayalaralfali.
 
 #(ANGRY_SPACE_HELLO_1)	arilou-055.ogg
-We cannot fathom your reason, therefore you must be acting upon simple instinct.
-Perhaps this is our fault. We have always loved instinct
-even though we possess none ourselves.
-Do you have too much instinct, human? Does your species? We shall see.
+We cannot read the fear behind your weapons lock, so we must assume raw human instinct.
+Perhaps we tuned your stubbornness a fraction too bright.
+Will you really fire on the ones who opened the Pale Door for you?
 
 #(ANGRY_SPACE_HELLO_2)	arilou-056.ogg
-Human. You flail at the wind. Cease your violence.
-Would you hurt your pet? Your child? Your beast?
-Please... rethink your posture.
+Captain. You are swinging a torch inside a crystal lantern.
+Lower your blasters before you shatter the only eddy holding the Bleed back.
+Please... breathe and reconsider.
 
 #(lets_fight)
-C'mon, let's fight... Freak Face!
+Save the poetry -- let's see how fast a Watcher skiff really dodges!
 
 #(NO_FIGHT)	arilou-057.ogg
-We will never choose to fight you, child.
+We will never raise our lasers against the crew of the Vanguard, child.
 
 #(im_sorry)
-Aughhh! I am sorry! WHAT WAS I THINKING?!!
+Stand down, weapons! I'm sorry -- the Drift static got to my head.
 
 #(APOLOGIZE_AT_HOMEWORLD)	arilou-058.ogg
 Even when you strike in confusion, we remember why we brought you here.
@@ -393,16 +379,15 @@ Come speak with us peacefully at Falayalaralfali -- enter through your Pale Door
 Pale Door at <% comm.getPoint("43.8 : 637.2", "arilou") %> (open 8 days every month starting the 14th!).
 
 #(bye_angry_space)
-G'bye.
+Breaking channel. Clear skies, Watchers.
 
 #(GOODBYE_ANGRY_SPACE)	arilou-059.ogg
-When you have resolved your conflict, we shall speak again.
+When the static clears from your bridge, our eddy will answer you again.
 
 #(OUT_TAKES) arilou-060.ogg
-Do you really believe Project Bluebook revealed EVERYTHING the Army Air Corps knew?
-Do you know what REALLY happened at Roswell, New Mexico in the late 1940's?
-Have you even heard about the Men in Black?
-Do you have any friends who have `missing days'?
-Do you sleep with your window unlocked?
-Be seeing you...
+Did you truly think every silver gleam over Earth in 1947 was a weather balloon?
+Or that the strange hum in your headphones at 3 AM was just bad shielding?
+We have been tuning your static for a very long time, Captain.
+Keep the Lantern burning... and never let the galaxy go quiet.
+See you through the Pale Door...
 

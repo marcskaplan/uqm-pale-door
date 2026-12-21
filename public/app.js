@@ -1168,6 +1168,7 @@ function escapeHtml(str) {
 
 function waveClass(wave) {
   const w = String(wave || '').toLowerCase();
+  if (w.includes('wave 3')) return 'wave3';
   if (w.includes('wave 2')) return 'wave2';
   if (w.includes('wave 1')) return 'wave1';
   return '';
@@ -1482,19 +1483,27 @@ function renderCutscenesView() {
   els.btnCutscenePrev.disabled = state.reader.cutsceneShowAll || state.reader.cutsceneSlide <= 0;
   els.btnCutsceneNext.disabled = state.reader.cutsceneShowAll || state.reader.cutsceneSlide >= total - 1;
 
+  const bannerHtml = active.image
+    ? `<img class="cutscene-banner" src="${escapeHtml(active.image)}" alt="${escapeHtml(active.title)}" />`
+    : '';
+
   if (state.reader.cutsceneShowAll) {
-    els.cutsceneSlidesBody.innerHTML = active.slides
-      .map(
-        (txt, i) => `
-        <div class="cutscene-slide">
-          <span class="cutscene-slide-num">Slide ${i + 1} / ${total}</span>
-          <p>${escapeHtml(txt)}</p>
-        </div>`
-      )
-      .join('');
+    els.cutsceneSlidesBody.innerHTML =
+      bannerHtml +
+      active.slides
+        .map(
+          (txt, i) => `
+          <div class="cutscene-slide">
+            <span class="cutscene-slide-num">Slide ${i + 1} / ${total}</span>
+            <p>${escapeHtml(txt)}</p>
+          </div>`
+        )
+        .join('');
   } else {
     const txt = active.slides[state.reader.cutsceneSlide] || '';
-    els.cutsceneSlidesBody.innerHTML = `
+    els.cutsceneSlidesBody.innerHTML =
+      bannerHtml +
+      `
       <div class="cutscene-slide">
         <span class="cutscene-slide-num">Slide ${state.reader.cutsceneSlide + 1} / ${total}</span>
         <p>${escapeHtml(txt)}</p>
