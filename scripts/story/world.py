@@ -212,7 +212,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     439: "Rift Relay",
     440: "Spire-Home",
     441: "The Source",
-    442: "Clench's Refuge",
+    442: "Spathi Refuge",
     443: "Bell-Spire",
     444: "Spore-Heart",
     445: "Korrak Prime",

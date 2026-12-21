@@ -1,8 +1,8 @@
 #(SORRY_ABOUT_THAT)	spathi-000.ogg
 YIKES!! Don't shoot!! Please don't shoot, Captain!!
-It's me -- Scout Clench!! I accidentally stowed away in your wake during the fatigue-storm!
-My navigation console blew out and threw my pod straight into Quiet Rim -- wait, if you need
-my fellow Spathi refugees, they panicked and hid around <% comm.getPoint("241.6, 368.7", "spathi") %>!
+It's me -- Scout Clench!! I accidentally stowed away in your wake during the 2159 fatigue-storm!
+My navigation console blew out and threw my pod straight into Quiet Rim -- wait, my long-range
+panic-beacon just picked up an OLDER lost Spathi colony hiding around <% comm.getPoint("241.6, 368.7", "spathi") %>!
 
 #(identify)
 Hold on -- who are you and how did a Spathi get into the Pale Drift?!
@@ -10,7 +10,8 @@ Hold on -- who are you and how did a Spathi get into the Pale Drift?!
 #(I_FWIFFO)	spathi-001.ogg
 I am Scout Clench, Third-Class Rear-Guard Lookout! I was merely inspecting your landing bay
 for safety hazards back near Sol when the Arilou opened that glowing Pale Door and SUCKED US ALL IN!
-Forty thousand light-years from my favorite bunker!! Do you have ANY idea how terrifying Still Zones are?!
+Forty thousand light-years from Spathiwa -- though apparently our missing Ultimate Retreat Flotilla
+got pulled into this exact cluster years ago and already built a triple-bolted moon bunker!
 
 #(hi_there)
 Relax, little ship -- we're human! We came through the Pale Door with you!
@@ -85,7 +86,7 @@ to pilot an enormous warship packed with Precursor death-rays!
 Where did the rest of your Spathi stowaways hide out in the Drift?
 
 #(COORDINATES_ARE)	spathi-009.ogg
-Look for a cozy <% comm.getColor("orange", "spathi") %> star where my fellow stowaways dug a bunker!
+Look for a cozy <% comm.getColor("orange", "spathi") %> star where our vanished Ultimate Retreat Flotilla dug a bunker!
 
 #(tell_me_coordinates)
 Give me your bunker's star coordinates right now, Clench!
@@ -325,7 +326,7 @@ Hey, sorry about the rough start -- let's call a truce against the Stillness!
 
 #(APOLOGIZE_AT_HOMEWORLD)	spathi-045.ogg
 A truce?! Music to my trembling ears! Tell you what -- if you want an official pact
-with the whole refugee fleet, swing by Clench's Refuge and bring snacks!
+with the old Retreat Flotilla, swing by Spathi Refuge and bring snacks!
 Now if you'll excuse me, I have to go hide behind a nebula. Bye!
 
 #(we_fight_again_space)
@@ -399,9 +400,9 @@ If you're so terrified of the Drift, how did your ships survive out here at all?
 
 #(UMGAH_TRICK)	spathi-056.ogg
 Pure, weaponized cowardice, Captain!
-When the fatigue-storm dumped our convoy into the Pale Drift, our High Council immediately
-upgraded our Eluders with twin blasters and DOUBLE rear homing torpedoes --
-so we can sprint away at 50 thrust while blowing up anything rude enough to chase us!
+Years ago when the Ultimate Retreat Flotilla tumbled into the Pale Drift, our High Council immediately
+upgraded their Eluders with twin blasters and DOUBLE rear homing torpedoes --
+and cranked their orbital warning buoys to 400 percent power to fake a huge territory circle!
 Plus we never, EVER answer creepy whispers from Below. Works like a charm!
 
 #(tell_us_about_you)
@@ -429,7 +430,7 @@ Sure! Right behind you into the jaws of cosmic oblivion! ...NOT!!
 All right, we'll leave you in peace.
 
 #(KEEP_IT_SECRET)	spathi-060.ogg
-Psst -- don't tell the Korrak or the Penitents where our Refuge is, okay?
+Psst -- don't tell the Korrak or the Penitents where Spathi Refuge is, okay?
 
 #(heard_youre_cowards)
 Even in a brand-new star cluster, Spathi are still professional cowards, huh?
@@ -476,7 +477,7 @@ Any new intel from the Spathi coward-network?
 
 #(GET_INFO_FROM_SPATHIWA)	spathi-067.ogg
 Out here on patrol we mostly just stare at radar shadows and panic.
-Swing by Clench's Refuge if you want the High Council's official gossip!
+Swing by Spathi Refuge if you want the High Council's official gossip!
 
 #(give_us_resources_space)
 Got any spare Drift ore to share with the Lantern Accord?
@@ -500,7 +501,7 @@ Keep those rear torpedoes handy, Clench. See you around the Drift!
 Fly brave, Captain -- we'll cheer loudly from three sectors back!
 
 #(OK_WE_FIGHT_AT_PLUTO)	spathi-071.ogg
-AAAH!! Fine! If you must know, my cousins hid near an <% comm.getColor("Orange", "spathi") %> star! Now let me run away!
+AAAH!! Fine! If you must know, my vanished cousins hid near an <% comm.getColor("Orange", "spathi") %> star! Now let me run away!
 
 #(join_us_nomad)
 You're way safer flying wing with the Vanguard -- join our fleet, Clench!

@@ -105,7 +105,7 @@ FALLBACK_REPLACEMENTS = [
     (r"\bStarbase\b", "The Lantern"),
     (r"\bStarBase\b", "The Lantern"),
     (r"\bstarbase\b", "Lantern"),
-    (r"\bSpathiwa\b", "Clench's Refuge"),
+    (r"\bSpathiwa\b", "Spathi Refuge"),
     (r"\bFwiffo\b", "Scout Clench"),
     (r"\bUnzervalt\b", "Lantern Prime"),
     (r"\bVindicator\b", "Vanguard"),
@@ -511,6 +511,35 @@ def build_rmp(z: zipfile.ZipFile):
         ("comm.talkingpet.music", "base/comm/talkingpet/talkingpet.ogg"),
         ("comm.umgah.music", "base/comm/umgah/umgah.ogg"),
         ("comm.probe.music", "base/comm/probe/probe.ogg"),
+        # Pale Drift 4.0: Red Alert + 100% original ship victory fanfares (zero vanilla .mod left)
+        ("music.redalert", "base/music/redalert.ogg"),
+        ("ship.flagship.ditty", "base/music/ditty-flagship.ogg"),
+        ("ship.arilou.ditty", "base/music/ditty-arilou.ogg"),
+        ("ship.chmmr.ditty", "base/music/ditty-chmmr.ogg"),
+        ("ship.druuge.ditty", "base/music/ditty-druuge.ogg"),
+        ("ship.earthling.ditty", "base/music/ditty-human.ogg"),
+        ("ship.kohrah.ditty", "base/music/ditty-kohrah.ogg"),
+        ("ship.melnorme.ditty", "base/music/ditty-melnorme.ogg"),
+        ("ship.orz.ditty", "base/music/ditty-orz.ogg"),
+        ("ship.slylandro.ditty", "base/music/ditty-slylandro.ogg"),
+        ("ship.spathi.ditty", "base/music/ditty-spathi.ogg"),
+        ("ship.supox.ditty", "base/music/ditty-supox.ogg"),
+        ("ship.syreen.ditty", "base/music/ditty-syreen.ogg"),
+        ("ship.umgah.ditty", "base/music/ditty-umgah.ogg"),
+        ("ship.urquan.ditty", "base/music/ditty-urquan.ogg"),
+        ("ship.utwig.ditty", "base/music/ditty-utwig.ogg"),
+        # Classic Super Melee extra ships mapped to matching Pale Drift OGG fanfares
+        ("ship.androsynth.ditty", "base/music/ditty-syreen.ogg"),
+        ("ship.chenjesu.ditty", "base/music/ditty-chmmr.ogg"),
+        ("ship.ilwrath.ditty", "base/music/ditty-kohrah.ogg"),
+        ("ship.mmrnmhrm.ditty", "base/music/ditty-flagship.ogg"),
+        ("ship.mycon.ditty", "base/music/ditty-kohrah.ogg"),
+        ("ship.pkunk.ditty", "base/music/ditty-arilou.ogg"),
+        ("ship.shofixti.ditty", "base/music/ditty-human.ogg"),
+        ("ship.thraddash.ditty", "base/music/ditty-druuge.ogg"),
+        ("ship.vux.ditty", "base/music/ditty-umgah.ogg"),
+        ("ship.yehat.ditty", "base/music/ditty-urquan.ogg"),
+        ("ship.zoqfotpik.ditty", "base/music/ditty-supox.ogg"),
     ]
     for key, rel in music_overrides:
         if key not in emitted_keys and (ADDON_DIR / rel).exists():
@@ -518,12 +547,35 @@ def build_rmp(z: zipfile.ZipFile):
             emitted_keys.add(key)
             matched += 1
 
+    # Custom Pale Drift 4.0 Harmonic Alien Speech Sound Bank (17 factions x 3 clips)
+    voices_rel = "base/comm/voices/voices.snd"
+    if (ADDON_DIR / voices_rel).exists():
+        rmp_lines.append(f"comm.paledoor.voices = SNDRES:addons/pale-door/{voices_rel}")
+        emitted_keys.add("comm.paledoor.voices")
+        matched += 1
+
     # Sanity check: ensure our critical assets made it into pale-door.rmp!
     rmp_text = "\n".join(rmp_lines) + "\n"
     for required_key in [
         "graphics.title",
         "graphics.newgame",
         "graphics.starbase",
+        "graphics.flagshipstatus",
+        "graphics.outfit",
+        "graphics.shipyard",
+        "graphics.lander",
+        "graphics.lander.pc",
+        "graphics.asteroid.large",
+        "graphics.boom.large",
+        "graphics.blast.large",
+        "graphics.stars",
+        "credits.background",
+        "credits.credits",
+        "ship.samatra.graphics.samatra.large",
+        "ship.samatra.graphics.generator.large",
+        "ship.samatra.graphics.sentinel.large",
+        "ship.samatra.graphics.captain",
+        "planet.samatra.final",
         "text.starcon",
         "slides.intro",
         "slides.ending",
@@ -586,7 +638,12 @@ def build_rmp(z: zipfile.ZipFile):
         "music.quasispace",
         "music.starbase",
         "music.battle",
+        "music.redalert",
+        "ship.flagship.ditty",
+        "ship.utwig.ditty",
+        "ship.kohrah.ditty",
         "comm.kohrah.music",
+        "comm.paledoor.voices",
         "text.androsynthruins",
     ]:
         assert f"{required_key} = " in rmp_text, f"Missing required RMP key: {required_key}"

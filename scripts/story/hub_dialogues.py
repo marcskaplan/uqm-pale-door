@@ -767,8 +767,9 @@ MELNORME_OVERRIDES = {
         "Bring them the Anchor Core from <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> for 1-fuel jumps and the Flare Stabilizer!"
     ),
     "OK_BUY_ALIEN_RACE_14": (
-        "SCOUT CLENCH'S REFUGE: The nervous Spathi stowaways holed up near "
-        "<% comm.getStarName(\"Epsilon Gruis\", \"spathi\") %> (and Scout Clench himself crashed on Quiet Rim in the Lantern system!)."
+        "SPATHI REFUGE: An older Spathi Retreat Flotilla holed up on a moon near "
+        "<% comm.getStarName(\"Epsilon Gruis\", \"spathi\") %>, broadcasting fake max-power warning buoys -- "
+        "and brand-new 2159 stowaway Scout Clench crashed on Quiet Rim!"
     ),
     "OK_BUY_ALIEN_RACE_15": (
         "ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>.\n"

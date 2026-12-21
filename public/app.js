@@ -21,11 +21,55 @@ const CONTENT_DB_NAME = 'UqmPaleDoorContentCache';
 const CONTENT_STORE = 'packages';
 const SETTINGS_KEY = 'uqm_pale_door_settings_v1';
 const EXTRA_ADDONS_KEY = 'uqm_pale_door_extra_addons_v1';
+const ANCHORS_KEY = 'uqm_pale_door_anchors_v1';
+
+const CHAPTER_PRESETS = {
+  1: {
+    label: 'Act I · Lantern Arrival',
+    summary: 'Day 1 at Lantern Prime · Starter Vanguard, Pale Door Key & 2 Arilou Skiffs',
+    cta: 'Launch Expedition',
+    anchorsCompleted: [],
+  },
+  2: {
+    label: 'Act II · Mending the Great Chime',
+    summary: 'Starts inside Veshari Bell-Spire with Restored Great Chime, 12,000 RU & upgraded Vanguard',
+    cta: 'Launch Chapter 2',
+    anchorsCompleted: ['chime'],
+  },
+  3: {
+    label: 'Act III · Archivist Vance & Faraday Chamber Zero',
+    summary: 'Starts at Androsynth Echo Vault with First Haven Proof, Echo Shuttle, Harmonic Core & 6 escorts',
+    cta: 'Launch Chapter 3',
+    anchorsCompleted: ['chime', 'vault'],
+  },
+  4: {
+    label: 'Act IV · Awakening the Lattice Architects',
+    summary: 'Starts at Procyon Forge with Flare Stabilizer, Harmonic Core, 1-Fuel Key & 10 allied escorts',
+    cta: 'Launch Chapter 4',
+    anchorsCompleted: ['chime', 'vault', 'flare'],
+  },
+  5: {
+    label: 'Act V · Final Assault on The Threshold',
+    summary: 'Starts at The Threshold with Fused-Core Vanguard, Echo Translator, Stillness Ward & full 12-ship coalition!',
+    cta: 'Launch Finale (Ch 5)',
+    anchorsCompleted: ['chime', 'vault', 'flare', 'lattice'],
+  },
+};
+
+const HARMONIC_ANCHORS = [
+  { id: 'chime', title: '1. Mend the Great Chime', sub: 'Buy Chime Sphere (2,500 RU) at Korrak Prime -> deliver to Veshari Bell-Spire' },
+  { id: 'vault', title: '2. Unlock Archivist Vance & Echo Vault', sub: 'Bring Deep-Crust Proof to Echo Vault -> open Stabilizer Vault & Faraday Chamber Zero' },
+  { id: 'flare', title: '3. Forge the 1-Fuel Key & Flare Stabilizer', sub: 'Salvage Anchor Core -> deliver to Arilou at Falayalaralfali (QuasiSpace)' },
+  { id: 'lattice', title: '4. Awaken the Lattice Architects', sub: 'Bring Flare Stabilizer + Harmonic Core to Procyon Forge to fuse the Vanguard spine' },
+  { id: 'threshold', title: '5. Break the Stillness at The Threshold', sub: 'Bring Echo Translator + Stillness Ward + Fused Vanguard to Planet IV-a at The Threshold' },
+];
 
 const state = {
   catalog: null,
   cachedPackages: new Map(),
   extraAddons: new Set(),
+  selectedChapter: 1,
+  anchorsDone: new Set(),
   module: null,
   running: false,
   audioMuted: false,
@@ -106,6 +150,13 @@ const els = {
   explorerPill: document.getElementById('explorer-pill'),
   optStoryExplorerHero: document.getElementById('opt-story-explorer-hero'),
   optStoryExplorer: document.getElementById('opt-story-explorer'),
+
+  chapterPills: document.getElementById('chapter-pills'),
+  chapterActiveSummary: document.getElementById('chapter-active-summary'),
+  anchorsTrackerCount: document.getElementById('anchors-tracker-count'),
+  anchorsProgressFill: document.getElementById('anchors-progress-fill'),
+  anchorsChecklist: document.getElementById('anchors-checklist'),
+  btnResetAnchors: document.getElementById('btn-reset-anchors'),
 
   warpDrawer: document.getElementById('warp-drawer'),
   btnCloseWarp: document.getElementById('btn-close-warp'),
@@ -648,7 +699,7 @@ function buildLaunchArgs(mode) {
   if (s.scanlines) args.push('--scanlines');
   if (!s.subtitles) args.push('--nosubtitles');
   if (s.stereosfx) args.push('--stereosfx');
-  if (s.skipintro) args.push('--skipintro');
+  if (s.skipintro || state.selectedChapter > 1) args.push('--skipintro');
   if (s.nebulae) args.push('--nebulae');
   if (s.orbits) {
     args.push('--orbitingplanets', '--texturedplanets');
@@ -724,8 +775,9 @@ function patchCheatsConfig(FS, settings) {
   }
 
   // Note: UQM MegaMod loads cheats.cfg with LoadResourceIndex(configDir, "cheats.cfg", "cheat."),
-  // so keys inside cheats.cfg MUST be unprefixed (e.g. bubbleWarp, godModes).
+  // so keys inside cheats.cfg MUST be unprefixed (e.g. bubbleWarp, godModes, paleDoorChapter).
   const on = Boolean(settings.storyExplorer);
+  const chap = Number(state.selectedChapter) || 1;
   const overrides = new Map([
     ['bubbleWarp', `BOOLEAN:${on ? 'true' : 'false'}`],
     ['godModes', `INT32:${on ? 3 : 0}`],
@@ -734,6 +786,7 @@ function patchCheatsConfig(FS, settings) {
     ['infiniteCredits', `BOOLEAN:${on ? 'true' : 'false'}`],
     ['kohrStahp', `BOOLEAN:${on ? 'true' : 'false'}`],
     ['unlockShips', `BOOLEAN:${on ? 'true' : 'false'}`],
+    ['paleDoorChapter', `INT32:${chap}`],
   ]);
 
   const seen = new Set();
@@ -1222,8 +1275,82 @@ function renderWarpGuide(stops) {
     .join('');
 }
 
+function loadAnchors() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ANCHORS_KEY) || '[]');
+    state.anchorsDone = new Set(Array.isArray(raw) ? raw : []);
+  } catch {
+    state.anchorsDone = new Set();
+  }
+}
+
+function saveAnchors() {
+  try {
+    localStorage.setItem(ANCHORS_KEY, JSON.stringify([...state.anchorsDone]));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function renderAnchorsTracker() {
+  if (!els.anchorsChecklist) return;
+  const doneCount = HARMONIC_ANCHORS.filter((a) => state.anchorsDone.has(a.id)).length;
+  if (els.anchorsTrackerCount) {
+    els.anchorsTrackerCount.textContent = `${doneCount} / ${HARMONIC_ANCHORS.length} Restored`;
+  }
+  if (els.anchorsProgressFill) {
+    els.anchorsProgressFill.style.width = `${Math.round((doneCount / HARMONIC_ANCHORS.length) * 100)}%`;
+  }
+  els.anchorsChecklist.innerHTML = HARMONIC_ANCHORS.map((a) => {
+    const done = state.anchorsDone.has(a.id);
+    return `
+      <li>
+        <label class="anchor-item ${done ? 'done' : ''}">
+          <input type="checkbox" data-anchor-id="${escapeHtml(a.id)}" ${done ? 'checked' : ''} />
+          <span class="anchor-item-copy">
+            <span class="anchor-item-title">${escapeHtml(a.title)}</span>
+            <span class="anchor-item-sub">${escapeHtml(a.sub)}</span>
+          </span>
+        </label>
+      </li>`;
+  }).join('');
+
+  els.anchorsChecklist.querySelectorAll('input[data-anchor-id]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.anchorId;
+      if (cb.checked) state.anchorsDone.add(id);
+      else state.anchorsDone.delete(id);
+      saveAnchors();
+      renderAnchorsTracker();
+    });
+  });
+}
+
+function selectChapter(chapNum, syncAnchors = true) {
+  const chap = CHAPTER_PRESETS[chapNum] ? Number(chapNum) : 1;
+  state.selectedChapter = chap;
+  const preset = CHAPTER_PRESETS[chap];
+  if (els.chapterPills) {
+    els.chapterPills.querySelectorAll('.chapter-pill').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.chapter) === chap);
+    });
+  }
+  if (els.chapterActiveSummary) {
+    els.chapterActiveSummary.textContent = `${preset.label} — ${preset.summary}`;
+  }
+  if (els.btnLaunchMain) {
+    els.btnLaunchMain.textContent = preset.cta;
+  }
+  if (syncAnchors && chap > 1) {
+    for (const id of preset.anchorsCompleted) state.anchorsDone.add(id);
+    saveAnchors();
+    renderAnchorsTracker();
+  }
+}
+
 async function openWarpDrawer() {
   syncExplorerUI(els.optStoryExplorer.checked);
+  renderAnchorsTracker();
   els.warpDrawer.classList.remove('hidden');
   try {
     const data = await loadStoryData();
@@ -1654,6 +1781,19 @@ function setupEventHandlers() {
   els.btnLaunchLoad.addEventListener('click', () => launchGame('load'));
   els.btnLaunchMelee.addEventListener('click', () => launchGame('melee'));
 
+  els.chapterPills?.querySelectorAll('.chapter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chap = Number(btn.dataset.chapter) || 1;
+      selectChapter(chap, true);
+    });
+  });
+
+  els.btnResetAnchors?.addEventListener('click', () => {
+    state.anchorsDone.clear();
+    saveAnchors();
+    renderAnchorsTracker();
+  });
+
   els.btnAudio.addEventListener('click', () => {
     state.audioMuted = !state.audioMuted;
     els.btnAudio.textContent = state.audioMuted ? 'Sound: Off' : 'Sound: On';
@@ -1797,7 +1937,10 @@ async function init() {
 
   loadSettings();
   loadExtraAddons();
+  loadAnchors();
   setupEventHandlers();
+  selectChapter(1, false);
+  renderAnchorsTracker();
   setupTouchControls();
   startStarfield();
   updateGamepadStatus();

@@ -504,15 +504,16 @@ ORZ_OVERRIDES = {
 SPATHI_OVERRIDES = {
     "SORRY_ABOUT_THAT": (
         "YIKES!! Don't shoot!! Please don't shoot, Captain!!\n"
-        "It's me -- Scout Clench!! I accidentally stowed away in your wake during the fatigue-storm!\n"
-        "My navigation console blew out and threw my pod straight into Quiet Rim -- wait, if you need\n"
-        "my fellow Spathi refugees, they panicked and hid around <% comm.getPoint(\"241.6, 368.7\", \"spathi\") %>!"
+        "It's me -- Scout Clench!! I accidentally stowed away in your wake during the 2159 fatigue-storm!\n"
+        "My navigation console blew out and threw my pod straight into Quiet Rim -- wait, my long-range\n"
+        "panic-beacon just picked up an OLDER lost Spathi colony hiding around <% comm.getPoint(\"241.6, 368.7\", \"spathi\") %>!"
     ),
     "identify": "Hold on -- who are you and how did a Spathi get into the Pale Drift?!",
     "I_FWIFFO": (
         "I am Scout Clench, Third-Class Rear-Guard Lookout! I was merely inspecting your landing bay\n"
         "for safety hazards back near Sol when the Arilou opened that glowing Pale Door and SUCKED US ALL IN!\n"
-        "Forty thousand light-years from my favorite bunker!! Do you have ANY idea how terrifying Still Zones are?!"
+        "Forty thousand light-years from Spathiwa -- though apparently our missing Ultimate Retreat Flotilla\n"
+        "got pulled into this exact cluster years ago and already built a triple-bolted moon bunker!"
     ),
     "ABOUT_OTHER_RACES": (
         "This whole Pale Drift is a nightmare! Giant crystal bells, angry scrap-lords, whispering darkness,\n"
@@ -520,7 +521,7 @@ SPATHI_OVERRIDES = {
         "I just want to curl up in a cargo bay with twelve locking bulkheads!"
     ),
     "COORDINATES_ARE": (
-        "Look for a cozy <% comm.getColor(\"orange\", \"spathi\") %> star where my fellow stowaways dug a bunker!"
+        "Look for a cozy <% comm.getColor(\"orange\", \"spathi\") %> star where our vanished Ultimate Retreat Flotilla dug a bunker!"
     ),
     "FAKE_COORDINATES": (
         "Er... definitely check <% comm.getPoint(\"(570.4, 979.5)\", \"vux beast\") %>! Totally safe! No monsters at all!"
@@ -537,18 +538,18 @@ SPATHI_OVERRIDES = {
         "Opens for 8 whole days every month starting the 14th -- or just fire your Pale Door Key!"
     ),
     "OK_WE_FIGHT_AT_PLUTO": (
-        "AAAH!! Fine! If you must know, my cousins hid near an <% comm.getColor(\"Orange\", \"spathi\") %> star! Now let me run away!"
+        "AAAH!! Fine! If you must know, my vanished cousins hid near an <% comm.getColor(\"Orange\", \"spathi\") %> star! Now let me run away!"
     ),
 }
 
 SAFEONES_OVERRIDES = {
     "HELLO_ALLIES_1": (
-        "Welcome back to Clench's Refuge, Captain! Our bunker doors are triple-bolted against the Stillness!"
+        "Welcome back to Spathi Refuge, Captain! Our bunker doors are triple-bolted and our bluffing buoys are humming!"
     ),
     "HELLO_ALLIES_2": (
         "Greetings from the High Spathi Drift-Refuge Council! Please keep your voice down so Below doesn't hear us!"
     ),
-    "HELLO_ALLIES_3": "Hello Captain! Have you sealed the Pale Drift yet so we can all go home to Spathiwa?",
+    "HELLO_ALLIES_3": "Hello Captain! Have you sealed the Pale Drift yet so our whole Retreat Flotilla can go home to Spathiwa?",
     "ABOUT_HIERARCHY": (
         "The Iron Penitents near <% comm.getConstellation(\"Draconis\", \"thraddash\") %> are big and scary,\n"
         "though oddly polite compared to the old Ur-Quan. Still, we prefer watching them from three sectors away!"
