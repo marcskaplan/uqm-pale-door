@@ -74,26 +74,28 @@ FACTION_META = [
 ]
 
 WARP_GUIDE = [
-    {"step": "Start",    "name": "The Lantern & Quiet Rim",       "star": "Lantern",           "coords": "503.9 : 37.3",  "qs": "456.0 : 456.0", "wave": "Wave 1 & 3",
-     "note": "Dock at Lantern (Planet I Moon) for Laleel's briefing, then visit Planet VI (Quiet Rim) for Scout Clench."},
-    {"step": "Intel",    "name": "Trader Krell (Bridge-Ship)",    "star": "Alpha Braidstar",   "coords": "486.1 : 26.2",  "qs": "Near Lantern",  "wave": "Wave 1",
-     "note": "With Story Explorer Infinite Credits, buy ALL of Krell's History, Alien Dossiers, Current Events & 13 Tech blueprints!"},
-    {"step": "Anchor 1", "name": "Arilou Watchers Sanctuary",     "star": "Falayalaralfali",   "coords": "QS 613.4 : 590.0", "qs": "Use Pale Door Key", "wave": "Wave 3",
-     "note": "Activate Pale Door Key in HyperSpace, fly NE to Falayalaralfali; return Anchor Core here for 1-fuel Key + Flare Stabilizer."},
-    {"step": "Anchor 1", "name": "Fallen Penitent Wreck",         "star": "Epsilon Stingveil", "coords": "629.1 : 220.8", "qs": "496.0 : 468.0", "wave": "Wave 1",
-     "note": "Salvage the intact Anchor Core from the Penitent dreadnought wreck."},
-    {"step": "Anchor 2", "name": "Orz Smiling Reef",              "star": "Alpha Ephemeris",   "coords": "200.4 : 44.1",  "qs": "450.0 : 520.0", "wave": "Wave 3",
-     "note": "Speak with Orz Unmasked, then hop next door to Eta Ephemeris (174.0 : 42.3) for the Stillness Ward."},
-    {"step": "Anchor 3", "name": "Archivist Vance (Echo Vault)",  "star": "Threshold Key",     "coords": "74.2 : 226.8",  "qs": "488.0 : 482.0", "wave": "Wave 1",
-     "note": "Meet Vance, verify Stabilizer Vault at Beta Sailsong (92.6 : 397.2), return for Echo Shuttle & Faraday Chamber Zero!"},
-    {"step": "Anchor 4", "name": "Mycelids -> Korrak -> Veshari", "star": "Cunning / Korrak / Eta Longreach", "coords": "570.8:460.4 / 364.1:251.2 / 620.8:422.9", "qs": "528:506 / 530:528 / 472:506", "wave": "Wave 3",
-     "note": "Get Cracked Chime at Cunning, buy Chime Sphere at Beta Smiling Reef (2,500 RU), Spindle at Beta Coilreach (781.2:656.2), Helix at Iota Shifting (514.5:687.5), return to Eta Longreach -> Harmonic Core at Delta Longreach (627.0:383.3)."},
-    {"step": "Wave 2",   "name": "Corrupted Relay Drones",        "star": "Roaming HyperSpace", "coords": "Any outer sector", "qs": "Fly out from Lantern", "wave": "Wave 2",
-     "note": "Cruise HyperSpace for ~20s to meet our reworked hexagonal Relay Drone leaking Pale Drift black-box fragments!"},
-    {"step": "Anchor 5", "name": "Lattice Architects Forge",      "star": "Delta Lattice",     "coords": "725.0 : 458.3", "qs": "476.0 : 468.0", "wave": "Wave 3",
-     "note": "Activate Flare Stabilizer in orbit to wake the Architects and fuse the Harmonic Core into the Vanguard."},
-    {"step": "Finale",   "name": "The Threshold (Stillness)",     "star": "Alpha Plumbline",   "coords": "142.5 : 540.4", "qs": "508.0 : 454.0", "wave": "Wave 1 & 2",
-     "note": "Confront Iron Penitents (swear Oath of the Anchor) & The Stillness (ask 'Why do you do this thing?' for the Mirror Archive reveal!)."},
+    {"step": "Start",       "name": "The Lantern & Quiet Rim",         "star": "Lantern",              "coords": "503.9 : 37.3",    "qs": "456.0 : 456.0", "wave": "Pale Drift 5.0",
+     "note": "Dock at Lantern (Planet I Moon) for Laleel's 2155 Sa-Matra Scar briefing, then visit Quiet Rim (Planet VI) for Scout Clench."},
+    {"step": "Arc 1",       "name": "Dead Relay (Korrak Carrier Log)", "star": "Dead Relay (Burvix)",  "coords": "Burvix Moon",     "qs": "Arc 1 Start",   "wave": "Arc 1 · Siphon",
+     "note": "Recover the Korrak Carrier Log + Fatigue Black Box #2 implicating Factor Krag and the Static Cultists."},
+    {"step": "Arc 1",       "name": "Factor Krag (2-Path Choice!)",    "star": "Beta Smiling Reef",    "coords": "364.1 : 251.2",   "qs": "530.0 : 528.0", "wave": "Arc 1 · Siphon",
+     "note": "Confront Krag with the Carrier Log! Choose PEACE PATH (smash Beta Orionis Jammer) or MERCENARY DEAL (2,500 RU for Tuning Matrix + 2 Dredgers)."},
+    {"step": "Arc 1 Peace", "name": "Static Cultist Hijack Jammer",    "star": "Beta Orionis Eq.",     "coords": "Static Cult Tower", "qs": "Peace Path",  "wave": "Arc 1 · Siphon",
+     "note": "Defeat the 3 Static Cultist Relay Drones to shatter the Jammer, win the intact Tuning Matrix for free, and unite Korrak + Veshari + Mycelids!"},
+    {"step": "Arc 1 Core",  "name": "Veshari Bell-Spire (Harmonic Core)", "star": "Eta Longreach",     "coords": "620.8 : 422.9",   "qs": "472.0 : 506.0", "wave": "Arc 1 · Siphon",
+     "note": "Deliver the intact Veshari Tuning Matrix to Cantor Sola -> immediate Harmonic Core transfer aboard Vanguard!"},
+    {"step": "Arc 2 Key",   "name": "Orz Under-Space Door & Membrane", "star": "Eta Ephemeris",        "coords": "174.0 : 42.3",    "qs": "450.0 : 520.0", "wave": "Arc 2 · Below",
+     "note": "Defeat the 3-ship Iron Penitent Quarantine Patrol guarding the Orz Door to claim the Orz Phase Membrane & Orz alliance!"},
+    {"step": "Arc 2 Forge", "name": "Archivist Vance (Portal Spawner #2)", "star": "Threshold Key",    "coords": "74.2 : 226.8",    "qs": "488.0 : 482.0", "wave": "Arc 2 · Below",
+     "note": "Bring 2+ Fatigue Black Boxes (Frozen Ark / Dead Relay / Penitent Wreck 629.1:220.8) + Orz Phase Membrane -> Faraday Chamber Zero forges ABYSSAL SIPHON!"},
+    {"step": "Arc 3",       "name": "Twin Beacons -> Lattice Forge",   "star": "Delta Lattice",        "coords": "725.0 : 458.3",   "qs": "476.0 : 468.0", "wave": "Arc 3 · Lattice",
+     "note": "Orbit ANY 2 Precursor Rainbow Beacon Worlds -> Lattice Architects awaken automatically at Delta Lattice and fuse your Harmonic Core!"},
+    {"step": "Act IV",      "name": "Shadow Spire Projection Twist",   "star": "Alpha Plumbline",      "coords": "142.5 : 540.4",   "qs": "508.0 : 454.0", "wave": "Act IV · Twist",
+     "note": "Breach the HyperSpace Spire to discover it is a hollow projection — then activate PORTAL SPAWNER #2 (Abyssal Siphon) in HyperSpace!"},
+    {"step": "Under-Space", "name": "3 Abyssal Tethers (Below)",       "star": "Under-Space Realm",    "coords": "A 576:442 · B 424:448 · G 500:390", "qs": "Return 500:500", "wave": "Act V · Below",
+     "note": "Inside crimson-violet Under-Space: shatter Abyssal Tethers Alpha, Beta, and Gamma (each pushes back Stillness & awards 2,500 RU)."},
+    {"step": "Finale",      "name": "THE TRUE THRESHOLD HEART",        "star": "Under-Space Core",     "coords": "US 500.0 : 615.0", "qs": "Needs 3/3 Tethers", "wave": "Act V · Climax",
+     "note": "Once all 3 Abyssal Tethers are shattered, fly into 500.0 : 615.0 with your Fused Harmonic Core to seal the Scar of the Sa-Matra forever!"},
 ]
 
 
@@ -139,7 +141,7 @@ def parse_cutscene_slides(path: Path):
 
 def build_reader_json():
     sys.path.insert(0, str(ROOT / "scripts"))
-    from story import hub_dialogues, faction_dialogues
+    from story import hub_dialogues, faction_dialogues, wave5_scar_of_samatra
 
     dict_lookup = {
         "commander":  hub_dialogues.COMMANDER_OVERRIDES,
@@ -160,6 +162,17 @@ def build_reader_json():
         "umgah":      faction_dialogues.UMGAH_OVERRIDES,
         "probe":      faction_dialogues.PROBE_OVERRIDES,
     }
+    w5_map = {
+        "commander": "COMMANDER_OVERRIDES",
+        "starbase": "STARBASE_OVERRIDES",
+        "druuge": "DRUUGE_OVERRIDES",
+        "umgah": "UMGAH_OVERRIDES",
+        "utwig": "UTWIG_OVERRIDES",
+        "syreen": "SYREEN_OVERRIDES",
+        "orz": "ORZ_OVERRIDES",
+        "chmmr": "CHMMR_OVERRIDES",
+        "kohrah": "KOHRAH_OVERRIDES",
+    }
 
     factions = []
     for fid, name, portrait, wave, star, summary, highlights in FACTION_META:
@@ -167,6 +180,8 @@ def build_reader_json():
         if not fpath.exists():
             continue
         bkeys = set(dict_lookup.get(fid, {}).keys())
+        if fid in w5_map and w5_map[fid] in wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS:
+            bkeys |= set(wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS[w5_map[fid]].keys())
         entries = parse_dialogue_file(fpath, bkeys)
         bespoke_cnt = sum(1 for e in entries if e["bespoke"])
         factions.append({
@@ -206,12 +221,12 @@ def build_reader_json():
             })
 
     cutscene_specs = [
-        ("intro",       "Opening Story Crawl",                  "base/cutscene/intro/intro.txt",              "Wave 3 Art", "/img/cutscene-intro.jpg"),
-        ("final",       "Threshold Victory — Long Door Home",   "base/cutscene/ending/final.txt",             "Wave 3 Art", "/img/cutscene-final.jpg"),
-        ("deathmarch",  "Game Over — The Pale Silence",         "base/cutscene/gameover/deathmarch.txt",      "Wave 3 Art", "/img/cutscene-deathmarch.jpg"),
-        ("defeated",    "Game Over — Vanguard Lost",            "base/cutscene/gameover/defeated.txt",        "Wave 3 Art", "/img/cutscene-defeated.jpg"),
-        ("suicide",     "Game Over — Unanchored Core",          "base/cutscene/gameover/suicide.txt",         "Wave 3 Art", "/img/cutscene-suicide.jpg"),
-        ("surrendered", "Game Over — Cordon Quarantine",        "base/cutscene/gameover/surrendered.txt",     "Wave 3 Art", "/img/cutscene-surrendered.jpg"),
+        ("intro",       "Opening — The Scar of the Sa-Matra (2155–2159)", "base/cutscene/intro/intro.txt",              "Pale Drift 5.0", "/img/cutscene-intro-samatra.jpg"),
+        ("final",       "Victory — Under-Space Heart & Scar Sealed",      "base/cutscene/ending/final.txt",             "Pale Drift 5.0", "/img/cutscene-ending.jpg"),
+        ("deathmarch",  "Game Over — The Pale Silence",                   "base/cutscene/gameover/deathmarch.txt",      "Wave 3 Art",     "/img/cutscene-deathmarch.jpg"),
+        ("defeated",    "Game Over — Vanguard Lost",                      "base/cutscene/gameover/defeated.txt",        "Wave 3 Art",     "/img/cutscene-defeated.jpg"),
+        ("suicide",     "Game Over — Unanchored Core",                    "base/cutscene/gameover/suicide.txt",         "Wave 3 Art",     "/img/cutscene-suicide.jpg"),
+        ("surrendered", "Game Over — Cordon Quarantine",                  "base/cutscene/gameover/surrendered.txt",     "Wave 3 Art",     "/img/cutscene-surrendered.jpg"),
     ]
     cutscenes = []
     for cid, title, rel, wave, img in cutscene_specs:

@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door 4.0 Master Edition Pack",
+    "name": "Beyond the Pale Door 5.0 — The Scar of the Sa-Matra Pack",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=12",
-    "packVersion": 12,
-    "sizeBytes": 10484907,
+    "url": "/assets/pale-door.uqm?v=13",
+    "packVersion": 13,
+    "sizeBytes": 11455246,
     "required": true
   },
   "addons": [

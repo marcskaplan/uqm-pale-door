@@ -1,14 +1,25 @@
 #(BEFORE_WE_GO_ON_1) starbase-000.ogg
-Captain, the Lantern's listening array caught something urgent while you were out.
+Welcome back aboard The Lantern, Captain. Sensors confirm the Scar of the
+Sa-Matra is widening across three layers of space: TrueSpace, QuasiSpace,
+and the crimson-violet abyss beneath them -- Under-Space.
 
 #(BEFORE_WE_GO_ON_2) starbase-001.ogg
-Hold a moment, Captain -- a new signal just broke through the Pale Drift static.
+ARC 1 -- THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the
+Dead Relay, confront Factor Krag at Korrak Furnace, then choose: break the
+Static Cultist Hijack Jammer at Beta Orionis (Peace Path: unites Veshari,
+Mycelids, and Korrak!) OR pay Krag 2,500 RU for the Tuning Matrix.
 
 #(BEFORE_WE_GO_ON_3) starbase-002.ogg
-Before you refit, Captain, there is a Drift bulletin you need to hear.
+ARC 2 -- THE ANDROSYNTH SECRET & PORTAL SPAWNER #2: Recover at least two
+Fatigue Black Boxes from the Frozen Ark, Dead Relay, or Penitent Wreck,
+and clear the Iron Penitent patrol at Eta Ephemeris for the Orz Phase
+Membrane. Bring them to Archivist Vance at Echo Vault to forge the Abyssal Siphon!
 
 #(BEFORE_WE_GO_ON_4) starbase-003.ogg
-Wait a second, Captain. The Lantern's harmonic sensors logged a new development.
+ARC 3 -- TWIN BEACONS & THE SHADOW SPIRE: Orbit any TWO Precursor Rainbow
+Beacon Worlds to awaken the Lattice Architects automatically and fuse your
+Harmonic Core. Then inspect Alpha Plumbline -- and fire the Abyssal Siphon
+in HyperSpace to enter Under-Space, shatter 3 Abyssal Tethers, and strike the Heart!
 
 #(BEFORE_WE_GO_ON_5) starbase-004.ogg
 I have fresh intelligence from the outer Drift, Captain.
@@ -44,7 +55,9 @@ Good to see you in one piece, Captain <% state.sis.getCaptainName() %>.
 May the Resonance hold strong, Captain <% state.sis.getCaptainName() %>.
 
 #(RETURN_HELLO) starbase-015.ogg
-Yes, Captain? What does the Vanguard need?
+The Lantern docks are green, Captain. Three realms wait outside our shields:
+use your Pale Door Key for QuasiSpace, and once Vance forges the Abyssal
+Siphon, use Portal Spawner #2 to plunge directly into Under-Space!
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Keep your hull singing, Captain <% state.sis.getCaptainName() %>.

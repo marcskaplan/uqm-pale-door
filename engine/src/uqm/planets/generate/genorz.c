@@ -176,18 +176,21 @@ GenerateOrz_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 				CloneShipFragment (ORZ_SHIP,
 						&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
 				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
+				GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+				InitCommunication (ORZ_CONVERSATION);
 			}
 			else
 			{
-				for (i = 0; i < 14; ++i)
+				/* Pale Door 5.0 Arc 2: Iron Penitent Quarantine Patrol guarding the Orz Under-Space Door! */
+				for (i = 0; i < 3; ++i)
 				{
-					CloneShipFragment (ORZ_SHIP,
+					CloneShipFragment (URQUAN_SHIP,
 							&GLOBAL (npc_built_ship_q), 0);
 				}
 				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 6);
+				GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+				InitCommunication (URQUAN_CONVERSATION);
 			}
-			GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
-			InitCommunication (ORZ_CONVERSATION);
 
 			if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
 				return true;
@@ -293,7 +296,10 @@ GenerateOrz_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 
 		SET_GAME_STATE (TAALO_PROTECTOR, 1);
 		SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
-		PushBackStillness (30);
+		PD5_SET (PD5_ORZ_PROBE_SILENCED);
+		PD5_SET (PD5_PHASE_MEMBRANE);
+		SetRaceAllied (ORZ_SHIP, TRUE);
+		PushBackStillness (45);
 
 		return true; // picked up
 	}

@@ -458,7 +458,7 @@ Echo Translator
 Harmonic Core
 
 #(Sun Device)
-Flare Stabilizer
+Abyssal Siphon
 
 #(Rosy Sphere)
 Chime Sphere
@@ -470,16 +470,16 @@ Resonance Helix
 Crystal Spindle
 
 #(Broken Ultron)
-Cracked Chime
+Tuning Fragment
 
 #(Broken Ultron)
-Cracked Chime
+Tuning Fragment
 
 #(Broken Ultron)
-Cracked Chime
+Tuning Fragment
 
 #(Perfect Ultron)
-Great Chime
+Veshari Tuning Matrix
 
 #(Shofixti Maidens)
 Spore Pod
@@ -488,7 +488,7 @@ Spore Pod
 Static Beacon
 
 #(Burvix Caster)
-Signal Relay
+Korrak Carrier Log
 
 #(1 DataPlate)
 Anchor Log I
@@ -500,16 +500,16 @@ Anchor Log II
 Anchor Log III
 
 #(Taalo Shield)
-Stillness Ward
+Orz Phase Membrane
 
 #(Egg Case)
-Memory Spore
+Fatigue Black Box
 
 #(Egg Case)
-Memory Spore
+Fatigue Black Box
 
 #(Egg Case)
-Memory Spore
+Fatigue Black Box
 
 #(Syreen Shuttle)
 Echo Shuttle
@@ -1169,7 +1169,7 @@ Violet Gas Giant
 Yellow Gas Giant
 
 #(The Sa-Matra)
-The Threshold
+Shadow Spire
 
 #(Alpha) -- STAR_NUMBER_BASE
 Alpha

@@ -8,6 +8,7 @@
 #define AQUA_MASK_PMAP_ANIM "graphics.aquahelix"
 #define ARISPACE_MASK_PMAP_ANIM "graphics.quasispace"
 #define ARIANIM_MASK_PMAP_ANIM "graphics.quasispace.anim"
+#define UNDERSPACE_MASK_PMAP_ANIM "graphics.underspace"
 #define ASTEROID_BIG_MASK_PMAP_ANIM "graphics.asteroid.large"
 #define ASTEROID_MED_MASK_PMAP_ANIM "graphics.asteroid.medium"
 #define ASTEROID_SML_MASK_PMAP_ANIM "graphics.asteroid.small"

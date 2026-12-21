@@ -94,10 +94,10 @@ FALLBACK_REPLACEMENTS = [
     (r"\bSyra\b", "Echo Vault"),
     (r"\bKohr-Ah\b", "Stillness"),
     (r"\bKOHR-AH\b", "STILLNESS"),
-    (r"\bSa-Matra\b", "Threshold"),
-    (r"\bSA-MATRA\b", "THRESHOLD"),
-    (r"\bUltron\b", "Great Chime"),
-    (r"\bULTRON\b", "GREAT CHIME"),
+    (r"\bSa-Matra\b", "Threshold Heart"),
+    (r"\bSA-MATRA\b", "THRESHOLD HEART"),
+    (r"\bUltron\b", "Veshari Tuning Matrix"),
+    (r"\bULTRON\b", "VESHARI TUNING MATRIX"),
     (r"\bUr-Quan Hierarchy\b", "Iron Penitents"),
     (r"\bCommander Hayes\b", "Caretaker Laleel"),
     (r"\bCdr\. Hayes\b", "Caretaker Laleel"),
@@ -109,15 +109,15 @@ FALLBACK_REPLACEMENTS = [
     (r"\bFwiffo\b", "Scout Clench"),
     (r"\bUnzervalt\b", "Lantern Prime"),
     (r"\bVindicator\b", "Vanguard"),
-    (r"\bRosy Sphere\b", "Chime Sphere"),
+    (r"\bRosy Sphere\b", "Tuning Matrix"),
     (r"\bClear Spindle\b", "Crystal Spindle"),
     (r"\bAqua Helix\b", "Resonance Helix"),
     (r"\bUtwig Bomb\b", "Harmonic Core"),
-    (r"\bTaalo Shield\b", "Stillness Ward"),
+    (r"\bTaalo Shield\b", "Orz Phase Membrane"),
     (r"\bPortal Spawner\b", "Pale Door Key"),
     (r"\bWarp Pod\b", "Anchor Core"),
     (r"\bTalking Pet\b", "Echo Translator"),
-    (r"\bSun Device\b", "Flare Stabilizer"),
+    (r"\bSun Device\b", "Abyssal Siphon"),
     (r"\bChmmr\b", "Lattice Architects"),
     (r"\bCHMMR\b", "LATTICE ARCHITECTS"),
     (r"\bAvatar(s)?\b", r"Conduit\1"),
@@ -386,10 +386,14 @@ def build_dialogues(z: zipfile.ZipFile):
         "PROBE_OVERRIDES": faction_dialogues.PROBE_OVERRIDES,
     }
 
+    from story import wave5_scar_of_samatra
+
     studio_dialogues = load_studio_overrides().get("dialogues", {})
 
     for rel_path, dict_name in faction_dialogues.DIALOGUE_OVERRIDE_MAP.items():
         overrides = dict(all_override_dicts[dict_name])
+        if dict_name in wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS:
+            overrides.update(wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")
@@ -540,12 +544,47 @@ def build_rmp(z: zipfile.ZipFile):
         ("ship.vux.ditty", "base/music/ditty-umgah.ogg"),
         ("ship.yehat.ditty", "base/music/ditty-urquan.ogg"),
         ("ship.zoqfotpik.ditty", "base/music/ditty-supox.ogg"),
+        # Pale Drift 5.0: Under-Space Abyssal Theme + 6 Regional HyperSpace Sector Themes
+        ("music.underspace", "base/music/underspace.ogg"),
+        ("music.battle.samatra", "base/music/underspace.ogg"),
+        ("music.hyper.lantern", "base/music/hyper-lantern.ogg"),
+        ("music.hyper.chime", "base/music/hyper-chime.ogg"),
+        ("music.hyper.korrak", "base/music/hyper-korrak.ogg"),
+        ("music.hyper.echo", "base/music/hyper-echo.ogg"),
+        ("music.hyper.reef", "base/music/hyper-reef.ogg"),
+        ("music.hyper.stillzone", "base/music/hyper-stillzone.ogg"),
+        # Pale Drift 5.0: Regional Solar System Space Music (all 18 space.*.music keys)
+        ("space.arilou.music", "base/music/space-sanctuary.ogg"),
+        ("space.chmmr.music", "base/music/space-sanctuary.ogg"),
+        ("space.utwig.music", "base/music/space-sanctuary.ogg"),
+        ("space.supox.music", "base/music/space-sanctuary.ogg"),
+        ("space.syreen.music", "base/music/space-sanctuary.ogg"),
+        ("space.spathi.music", "base/music/space-sanctuary.ogg"),
+        ("space.pkunk.music", "base/music/space-sanctuary.ogg"),
+        ("space.zoqfotpik.music", "base/music/space-sanctuary.ogg"),
+        ("space.druuge.music", "base/music/space-frontier.ogg"),
+        ("space.thraddash.music", "base/music/space-frontier.ogg"),
+        ("space.yehat.music", "base/music/space-frontier.ogg"),
+        ("space.vux.music", "base/music/space-frontier.ogg"),
+        ("space.umgah.music", "base/music/space-frontier.ogg"),
+        ("space.ilwrath.music", "base/music/space-frontier.ogg"),
+        ("space.kohrah.music", "base/music/space-abyss.ogg"),
+        ("space.urquan.music", "base/music/space-abyss.ogg"),
+        ("space.orz.music", "base/music/space-abyss.ogg"),
+        ("space.mycon.music", "base/music/space-abyss.ogg"),
     ]
     for key, rel in music_overrides:
         if key not in emitted_keys and (ADDON_DIR / rel).exists():
             rmp_lines.append(f"{key} = MUSICRES:addons/pale-door/{rel}")
             emitted_keys.add(key)
             matched += 1
+
+    # Pale Drift 5.0: Crimson-Violet Under-Space Vortex Sprite Animation
+    underspace_rel = "base/nav/underspace.ani"
+    if (ADDON_DIR / underspace_rel).exists():
+        rmp_lines.append(f"graphics.underspace = GFXRES:addons/pale-door/{underspace_rel}")
+        emitted_keys.add("graphics.underspace")
+        matched += 1
 
     # Custom Pale Drift 4.0 Harmonic Alien Speech Sound Bank (17 factions x 3 clips)
     voices_rel = "base/comm/voices/voices.snd"
@@ -569,6 +608,7 @@ def build_rmp(z: zipfile.ZipFile):
         "graphics.boom.large",
         "graphics.blast.large",
         "graphics.stars",
+        "graphics.underspace",
         "credits.background",
         "credits.credits",
         "ship.samatra.graphics.samatra.large",
@@ -636,6 +676,16 @@ def build_rmp(z: zipfile.ZipFile):
         "music.mainmenu1",
         "music.hyperspace",
         "music.quasispace",
+        "music.underspace",
+        "music.hyper.lantern",
+        "music.hyper.chime",
+        "music.hyper.korrak",
+        "music.hyper.echo",
+        "music.hyper.reef",
+        "music.hyper.stillzone",
+        "space.arilou.music",
+        "space.druuge.music",
+        "space.kohrah.music",
         "music.starbase",
         "music.battle",
         "music.redalert",

@@ -201,6 +201,9 @@ GenerateAndrosynth_pickupEnergy (SOLARSYS_STATE *solarSys,
 		// Androsynth ruins have several lander reports which form a story
 		GenerateDefault_landerReportCycle (solarSys);
 
+		/* Pale Door 5.0 Arc 2: Recover Fatigue Black Box #1 from Frozen Ark ruins */
+		PD5_SET (PD5_FATIGUE_BOX_1);
+
 		// "Kill" the Androsynth once you learn they are gone
 		if (CheckAlliance (ANDROSYNTH_SHIP) != DEAD_GUY)
 			KillRace (ANDROSYNTH_SHIP);
@@ -212,6 +215,7 @@ GenerateAndrosynth_pickupEnergy (SOLARSYS_STATE *solarSys,
 		&& matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET)
 		&& EXTENDED)
 	{
+		PD5_SET (PD5_FATIGUE_BOX_2);
 		GenerateDefault_landerReportCycle (solarSys);
 
 		return false; // do not remove the node

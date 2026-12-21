@@ -339,18 +339,19 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 				}
 				else
 				{
-					if (DIF_HARD && (GET_GAME_STATE(HM_ENCOUNTERS)
-						& 1 << NO_HELP_FROM_PKUNK))
-						return true;
-
-					EncounterGroup = 0;
-					EncounterRace = -1;
-					GLOBAL (CurrentActivity) =
-							IN_LAST_BATTLE | START_ENCOUNTER;
-					if (GET_GAME_STATE (YEHAT_CIVIL_WAR)
-						&& StartSphereTracking (YEHAT_SHIP)
-						&& EscortFeasibilityStudy (YEHAT_REBEL_SHIP))
-						InitCommunication (YEHAT_REBEL_CONVERSATION);
+					/* Pale Door 5.0 Endgame Twist: The HyperSpace Spire at Alpha Plumbline
+					 * is only a dimensional projection! Mark PD5_SHADOW_SPIRE_SEEN and direct
+					 * the Captain to dive into UNDER-SPACE via Portal Spawner #2 (Abyssal Siphon)
+					 * to shatter the 3 Abyssal Tethers and destroy The True Threshold Heart! */
+					PD5_SET (PD5_SHADOW_SPIRE_SEEN);
+					LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
+					solarSys->SysInfo.PlanetInfo.DiscoveryString =
+							CaptureStringTable (LoadStringTable (URQUAN_BASE_STRTAB));
+					DoDiscoveryReport (MenuSounds);
+					DestroyStringTable (ReleaseStringTable (
+							solarSys->SysInfo.PlanetInfo.DiscoveryString));
+					solarSys->SysInfo.PlanetInfo.DiscoveryString = 0;
+					FreeLanderFont (&solarSys->SysInfo.PlanetInfo);
 				}
 			}
 			return true;

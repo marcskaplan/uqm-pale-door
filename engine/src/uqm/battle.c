@@ -242,6 +242,41 @@ DWORD BattleSeed;
 
 static MUSIC_REF BattleRef;
 BYTE inHSpace = 0;
+static int curHyperRegion = -1;
+
+static int
+GetPaleDoorHyperRegion (void)
+{
+	COORD ux = LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x));
+	COORD uy = LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y));
+
+	/* 6 distinct galactic sectors across the Pale Drift (Seed 215908) */
+	if (uy >= 4700)
+		return 5; /* Northern Still Zone / Threshold Rim */
+	if (ux < 2800 && uy < 2000)
+		return 3; /* Southwest Orz Smiling Reefs */
+	if (ux < 2900)
+		return 4; /* Western Echo Static Frontier */
+	if (ux >= 5500 && uy >= 2400)
+		return 1; /* Eastern Veshari / Mycelid Chime Reaches */
+	if (uy >= 1700 && ux >= 2900 && ux < 5500)
+		return 2; /* Central Korrak Foundry Rim */
+	return 0;     /* Lantern Twilight Core */
+}
+
+static const char *
+GetHyperRegionMusicKey (int region)
+{
+	switch (region)
+	{
+		case 1: return HYPER_CHIME_MUSIC;
+		case 2: return HYPER_KORRAK_MUSIC;
+		case 3: return HYPER_REEF_MUSIC;
+		case 4: return HYPER_ECHO_MUSIC;
+		case 5: return HYPER_STILLZONE_MUSIC;
+		default: return HYPER_LANTERN_MUSIC;
+	}
+}
 
 void
 BattleSong (BOOLEAN DoPlay)
@@ -250,16 +285,29 @@ BattleSong (BOOLEAN DoPlay)
 	{
 		if (inHyperSpace ())
 		{
-			BattleRef = LoadMusic (HYPERSPACE_MUSIC);
+			curHyperRegion = GetPaleDoorHyperRegion ();
+			BattleRef = LoadMusic (GetHyperRegionMusicKey (curHyperRegion));
+			if (BattleRef == 0)
+				BattleRef = LoadMusic (HYPERSPACE_MUSIC);
 			inHSpace = 1;
+		}
+		else if (inUnderSpace ())
+		{
+			curHyperRegion = -1;
+			BattleRef = LoadMusic (UNDERSPACE_MUSIC);
+			if (BattleRef == 0)
+				BattleRef = LoadMusic (QUASISPACE_MUSIC);
+			inHSpace = 3;
 		}
 		else if (inQuasiSpace ())
 		{
+			curHyperRegion = -1;
 			BattleRef = LoadMusic (QUASISPACE_MUSIC);
 			inHSpace = 2;
 		}
 		else
 		{
+			curHyperRegion = -1;
 			if (LOBYTE (GLOBAL (CurrentActivity)) == IN_LAST_BATTLE)
 			{
 				BattleRef = LoadMusic (BATTLE_MUSIC_SAMATRA);
@@ -281,10 +329,35 @@ BattleSong (BOOLEAN DoPlay)
 }
 
 void
+UpdateHyperRegionMusic (void)
+{
+	int nextRegion;
+	MUSIC_REF nextRef;
+
+	if (!inHyperSpace () || inHSpace != 1 || BattleRef == 0)
+		return;
+
+	nextRegion = GetPaleDoorHyperRegion ();
+	if (nextRegion == curHyperRegion)
+		return;
+
+	nextRef = LoadMusic (GetHyperRegionMusicKey (nextRegion));
+	if (!nextRef)
+		return;
+
+	StopMusic ();
+	DestroyMusic (BattleRef);
+	BattleRef = nextRef;
+	curHyperRegion = nextRegion;
+	PlayMusicResume (BattleRef, NORMAL_VOLUME);
+}
+
+void
 FreeBattleSong (void)
 {
 	DestroyMusic (BattleRef);
 	BattleRef = 0;
+	curHyperRegion = -1;
 }
 
 static BOOLEAN

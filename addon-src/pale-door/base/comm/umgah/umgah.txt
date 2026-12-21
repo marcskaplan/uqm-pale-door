@@ -31,10 +31,14 @@ BECAUSE IF YOU ARE -- Har! Har! Har! Gotcha! Classic Static Cult fake-out!
 Yo, loud human! Tuning in loud and chaotic! Har! Har!
 
 #(UNKNOWN_ZOMBIE_HELLO_1)	umgah-008.ogg
-GREETINGS. LOUD. TRAVELER. STATIC. IS. VERY. FUNNY. HAR. HAR. HAR.
+KZZZT-- WELCOME TO THE BETA ORIONIS HIJACK RELAY, MEAT-CAPTAIN!
+Factor Krag danced on our strings and siphoned the Veshari Tuning Matrix
+straight into our jammer! You want peace for the Drift? Break our three
+Relay Drones and take the Matrix from our smoking dish!
 
 #(UNKNOWN_ZOMBIE_HELLO_2)	umgah-009.ogg
-WELCOME. TO. BROADCAST. TOWER. WE. ARE. COMPLETELY. NORMAL. HAR. HAR. HAR.
+STATIC WORSHIPS THE SCAR OF THE SA-MATRA! Our Hijack Jammer keeps the
+Korrak blackmailed and the Veshari deaf. Fight us if you dare!
 
 #(UNKNOWN_ZOMBIE_HELLO_3)	umgah-010.ogg
 WHAT. A. AMUSING. HUMAN. SIGNAL. PLEASE. LEAVE. IMMEDIATELY. HAR. HAR. HAR.
@@ -43,7 +47,8 @@ WHAT. A. AMUSING. HUMAN. SIGNAL. PLEASE. LEAVE. IMMEDIATELY. HAR. HAR. HAR.
 WE. STATIC. CULTISTS. LOVE. NORMAL. JOKES. HAR. HAR. HAR.
 
 #(DESTROY_INTERFERER_1)	umgah-012.ogg
-THE. HUMAN. DISRUPTS. THE. GOLDEN. FREQUENCY. SILENCE. IT.
+JAMMER INTERFERENCE DETECTED! LAUNCH ALL THREE RELAY DRONES -- DO NOT
+LET THE VANGUARD RECOVER THE VESHARI TUNING MATRIX!
 
 #(DESTROY_INTERFERER_2)	umgah-013.ogg
 INTERLOPER. DETECTED. TERMINATE. VANGUARD. TRANSMISSION.
@@ -96,10 +101,10 @@ Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Orionis", "talking pet")
 Your heroic Static Cult reward is waiting at the tower!
 
 #(POST_ZOMBIE_HWLD_HELLO)	umgah-026.ogg
-HAIL! HAIL! LOUD HUMAN HERO!! OUR ANTENNAE ARE FINALLY OUR OWN AGAIN!
-Oh, my oscilloscope goggles are misting up just seeing your static on screen!
-You pulled that creepy golden Echo Translator straight out of our broadcast grid!
-HAIL! HAIL! HAIL! Name your reward, Liberator of the Static!
+KZZZ--! OUR HIJACK JAMMER JUST BLEW WIDE OPEN! The intact Veshari Tuning
+Matrix just ejected straight into your tractor beam, Captain! Factor Krag
+is free of our blackmail and pledges Korrak support -- now bring the
+Tuning Matrix to Cantor Sola at Bell-Spire to unite the Veshari AND Mycelids!
 
 #(owe_me_big_time)
 You bet you owe me -- your brainwashed drones nearly peeled my paint!

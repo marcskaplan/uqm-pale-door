@@ -142,7 +142,7 @@ ExitConversation (RESPONSE_REF R)
 			else
 			{
 				NPCPhrase (HAPPY_DAYS);
-				PushBackStillness (45);
+				PushBackStillness (90);
 				if (GET_GAME_STATE (KOHR_AH_FRENZY))
 					NPCPhrase (TOO_LATE);
 				else
@@ -154,6 +154,9 @@ ExitConversation (RESPONSE_REF R)
 
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
 				SET_GAME_STATE (ULTRON_CONDITION, 5);
+				/* Pale Door 5.0 Arc 1: Transfer the Harmonic Core directly to Vanguard! */
+				SET_GAME_STATE (UTWIG_BOMB, 1);
+				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 1);
 
 				SET_GAME_STATE (UTWIG_VISITS, 0);
 				SET_GAME_STATE (SUPOX_VISITS, 0);
@@ -169,7 +172,10 @@ ExitConversation (RESPONSE_REF R)
 				SET_GAME_STATE (UTWIG_HOSTILE, 0);
 
 				SetRaceAllied (UTWIG_SHIP, TRUE);
-				SetRaceAllied (SUPOX_SHIP, TRUE);
+				/* Consequence of Arc 1 choice: Peace Path unites Veshari + Mycelids + Korrak;
+				 * Mercenary Deal wins Veshari + Korrak while Mycelids stay independent! */
+				if (!PD5_HAS (PD5_KRAG_MERC_DEAL) || PD5_HAS (PD5_JAMMER_BROKEN))
+					SetRaceAllied (SUPOX_SHIP, TRUE);
 			}
 		}
 	}

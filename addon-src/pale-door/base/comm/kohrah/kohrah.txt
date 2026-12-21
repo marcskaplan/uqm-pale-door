@@ -2,16 +2,18 @@
 A psychic echo?! Useless! You cannot compel the Stillness -- there is no mind left here to bend!
 
 #(HELLO_AND_DIE_1)	kohrah-001.ogg
-Hush, noisy spark. Why do you carry so much grief, memory, and clamor across forty thousand light-years?
-We are the Stillness -- the Voice of Below. Lay down your thoughts, and rest in mirror-flat quiet.
+WE ARE THE STILLNESS -- BORN FROM THE SCAR OF THE SA-MATRA!
+When your flagship shattered that Precursor engine in 2155, you tore
+open our cellar door! Now Under-Space drinks your noisy universe dry.
 
 #(HELLO_AND_DIE_2)	kohrah-002.ogg
-Static. Clatter. Endless human questioning. How exhausting it must be to remain awake.
-Our Void-Shards will gently un-write your hull from memory.
+You dare enter UNDER-SPACE with a stolen Orz Phase Membrane?!
+Our THREE ABYSSAL TETHERS hold the True Threshold Heart sealed! You
+will never break Alpha, Beta, and Gamma before silence claims your hull!
 
 #(HELLO_AND_DIE_3)	kohrah-003.ogg
-The Arilou Sleepers already understand. The Precursors fled when they heard our lullaby.
-Soon your Lantern will dim, and the Pale Drift will be perfectly serene.
+AN ABYSSAL TETHER GUARDIAN STANDS BEFORE YOU! Destroy our Void-Shards
+if you can -- every Tether you shatter tears the Scar closer to sealing!
 
 #(HELLO_AND_DIE_4)	kohrah-004.ogg
 Do not struggle against the Bleed, Captain. Forgetting is not pain -- forgetting is peace.
@@ -29,9 +31,8 @@ Why fight to reopen a Long Door Home when silence waits right here?
 Step into the Still Zone, small noise. You will not even miss your name.
 
 #(HELLO_SAMATRA)	kohrah-009.ogg
-SO... THE LOUDEST SPARK IN THE GALAXY REACHES THE THRESHOLD ITSELF.
-You carry the Five Harmonic Anchors -- crystal song, stubborn memory, human static.
-Come then! Let us see whether your little chorus can drown out the Voice of Below!
+ALL THREE ABYSSAL TETHERS HAVE FALLEN! THE TRUE THRESHOLD HEART STANDS
+EXPOSED INSIDE UNDER-SPACE! FACE THE FINAL SILENCE, CAPTAIN OF VANGUARD!
 
 #(WE_KILL_ALL_1)	kohrah-010.ogg
 The Iron Penitent cordon has fallen silent at last.

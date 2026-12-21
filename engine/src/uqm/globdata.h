@@ -921,6 +921,9 @@ START_GAME_STATE
 	ADD_GAME_STATE (HM_ENCOUNTERS, 9)
 
 	ADD_GAME_STATE (RESERVED, 32)
+	/* Beyond the Pale Door 5.0 ("The Scar of the Sa-Matra"):
+	 * 32-bit persistent story & Under-Space flags packed into RESERVED
+	 * (100% compatible with existing MegaMod savegames). */
 
 	/* end rev 2, MegaMod v0.8.1 */
 	/* begin rev 3, MegaMod v0.8.2 */
@@ -1255,6 +1258,51 @@ SetHomeworldKnown (DWORD homeworld)
 	current |= 1 << homeworld;
 	SET_GAME_STATE (KNOW_HOMEWORLD, current);
 }
+
+extern void PushBackStillness (SIZE amount);
+
+/* Beyond the Pale Door 5.0: The Scar of the Sa-Matra (packed in RESERVED 32-bit state) */
+#define PD5_IN_UNDERSPACE         (1u << 0)  /* Flying inside Under-Space ("Below") */
+#define PD5_ENTERING_UNDERSPACE   (1u << 1)  /* Active player-spawned rift leads to Under-Space */
+#define PD5_CLUE_RELAY_LOG        (1u << 2)  /* Arc 1: Carrier Log recovered at Dead Relay */
+#define PD5_KRAG_BLACKMAIL        (1u << 3)  /* Arc 1: Factor Krag confessed Static Cultist blackmail */
+#define PD5_JAMMER_BROKEN         (1u << 4)  /* Arc 1: Static Cultist Hijack Jammer broken (Peace Path) */
+#define PD5_KRAG_MERC_DEAL        (1u << 5)  /* Arc 1: Mercenary deal cut with Krag (Mercenary Path) */
+#define PD5_FATIGUE_BOX_1         (1u << 6)  /* Arc 2: Fatigue Black Box #1 (Frozen Ark) */
+#define PD5_FATIGUE_BOX_2         (1u << 7)  /* Arc 2: Fatigue Black Box #2 (Surveyor Nine) */
+#define PD5_FATIGUE_BOX_3         (1u << 8)  /* Arc 2: Fatigue Black Box #3 (Penitent Wreck) */
+#define PD5_ORZ_PROBE_SILENCED    (1u << 9)  /* Arc 2: Silenced Penitent Quarantine Probe for Orz */
+#define PD5_PHASE_MEMBRANE        (1u << 10) /* Arc 2: Orz Phase Membrane installed for Under-Space */
+#define PD5_ABYSSAL_SIPHON        (1u << 11) /* Arc 2: Portal Spawner #2 (Abyssal Siphon) forged */
+#define PD5_BEACON_1_TUNED        (1u << 12) /* Arc 3: Precursor Beacon #1 Resonance captured */
+#define PD5_BEACON_2_TUNED        (1u << 13) /* Arc 3: Precursor Beacon #2 Resonance captured */
+#define PD5_SHADOW_SPIRE_SEEN     (1u << 14) /* Arc 3: HyperSpace Spire revealed as Projection */
+#define PD5_TETHER_ALPHA_BROKEN   (1u << 15) /* Endgame: Under-Space Abyssal Tether Alpha shattered */
+#define PD5_TETHER_BETA_BROKEN    (1u << 16) /* Endgame: Under-Space Abyssal Tether Beta shattered */
+#define PD5_TETHER_GAMMA_BROKEN   (1u << 17) /* Endgame: Under-Space Abyssal Tether Gamma shattered */
+#define PD5_TETHER_PENDING_SHIFT  18u        /* 3-bit transient code (0=none, 1..3=Tether, 4=Heart sealed) */
+#define PD5_TETHER_PENDING_MASK   (7u << PD5_TETHER_PENDING_SHIFT)
+
+#define PD5_HAS(flag)   ((GET_GAME_STATE (RESERVED) & (flag)) != 0)
+#define PD5_SET(flag)   SET_GAME_STATE (RESERVED, GET_GAME_STATE (RESERVED) | (flag))
+#define PD5_CLR(flag)   SET_GAME_STATE (RESERVED, GET_GAME_STATE (RESERVED) & ~(flag))
+#define PD5_GET_PENDING_TETHER() \
+		((GET_GAME_STATE (RESERVED) & PD5_TETHER_PENDING_MASK) >> PD5_TETHER_PENDING_SHIFT)
+#define PD5_SET_PENDING_TETHER(val) \
+		SET_GAME_STATE (RESERVED, (GET_GAME_STATE (RESERVED) & ~PD5_TETHER_PENDING_MASK) \
+				| (((DWORD)(val) & 7u) << PD5_TETHER_PENDING_SHIFT))
+#define PD5_TETHERS_COUNT() \
+		((PD5_HAS (PD5_TETHER_ALPHA_BROKEN) ? 1 : 0) + \
+		 (PD5_HAS (PD5_TETHER_BETA_BROKEN) ? 1 : 0) + \
+		 (PD5_HAS (PD5_TETHER_GAMMA_BROKEN) ? 1 : 0))
+#define PD5_FATIGUE_COUNT() \
+		((PD5_HAS (PD5_FATIGUE_BOX_1) ? 1 : 0) + \
+		 (PD5_HAS (PD5_FATIGUE_BOX_2) ? 1 : 0) + \
+		 (PD5_HAS (PD5_FATIGUE_BOX_3) ? 1 : 0))
+#define PD5_BEACONS_COUNT() \
+		((PD5_HAS (PD5_BEACON_1_TUNED) ? 1 : 0) + \
+		 (PD5_HAS (PD5_BEACON_2_TUNED) ? 1 : 0))
+#define inUnderSpace()  (inQuasiSpace () && PD5_HAS (PD5_IN_UNDERSPACE))
 
 extern void PushBackStillness (SIZE amount);
 

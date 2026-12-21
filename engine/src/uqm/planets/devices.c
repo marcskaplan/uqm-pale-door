@@ -334,36 +334,30 @@ InvokeDevice (BYTE which_device)
 		case GLOWING_ROD_DEVICE:
 			break;
 		case SUN_EFFICIENCY_DEVICE:
-			if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
-					&& playerInPlanetOrbit ())
+		{
+			/* Beyond the Pale Door 5.0: Portal Spawner #2 — The Abyssal Siphon (Below Key)!
+			 * Tears open a blood-violet rift directly into Under-Space ("Below") from HyperSpace
+			 * or QuasiSpace, or opens a return rift back out of Under-Space. */
+			DWORD abyssFuelCost = 2 * FUEL_TANK_SCALE;
+			if (inHQSpace () && (optInfiniteFuel || GLOBAL_SIS (FuelOnBoard) >= abyssFuelCost))
 			{
-				PlayMenuSound (MENU_SOUND_INVOKED);
-				SleepThreadUntil (FadeScreen (FadeAllToWhite, ONE_SECOND * 1)
-						+ (ONE_SECOND * 2));
-				if (CurStarDescPtr->Index != CHMMR_DEFINED
-						|| !matchWorld (pSolarSysState,
-								pSolarSysState->pOrbitalDesc,
-								MATCH_PBYTE, MATCH_PLANET))
+				if (!optInfiniteFuel)
+					GLOBAL_SIS (FuelOnBoard) -= abyssFuelCost;
+				if (inHyperSpace ())
 				{
-					FadeScreen (FadeAllToColor, ONE_SECOND * 2);
+					SaveLastLoc (MAKE_POINT (
+							LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x)),
+							LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y))));
 				}
+				if (inUnderSpace ())
+					PD5_CLR (PD5_ENTERING_UNDERSPACE); /* Return tear out of Under-Space */
 				else
-				{
-					SET_GAME_STATE (CHMMR_EMERGING, 1);
-
-					EncounterGroup = 0;
-					GLOBAL (CurrentActivity) |= START_ENCOUNTER;
-
-					PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
-					ReinitQueue (&GLOBAL (ip_group_q));
-					assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
-
-					CloneShipFragment (CHMMR_SHIP,
-							&GLOBAL (npc_built_ship_q), 0);
-				}
-				return DEVICE_SUCCESS_NO_SOUND;
+					PD5_SET (PD5_ENTERING_UNDERSPACE); /* Dive down into Under-Space! */
+				SET_GAME_STATE (PORTAL_COUNTER, 1);
+				return DEVICE_SUCCESS;
 			}
 			break;
+		}
 		case UTWIG_BOMB_DEVICE:
 			SET_GAME_STATE (UTWIG_BOMB, 0);
 			GLOBAL (CurrentActivity) &= ~IN_BATTLE;
@@ -455,16 +449,14 @@ InvokeDevice (BYTE which_device)
 			break;
 		case PORTAL_SPAWNER_DEVICE:
 		{
-			/* Beyond the Pale Door: Pale Door Key costs 3 fuel initially,
-			 * dropping to 1 fuel after stabilizing Falayalaralfali for the Watchers */
+			/* Beyond the Pale Door: Portal Spawner #1 — Pale Door Key (QuasiSpace).
+			 * Costs 3 fuel initially, dropping to 1 fuel after stabilizing Falayalaralfali. */
 			DWORD portalFuelCost = (GET_GAME_STATE (DISCUSSED_PORTAL_SPAWNER)
 					? 1 : 3) * FUEL_TANK_SCALE;
 			if ((inHyperSpace () || (EXTENDED && inHQSpace ()))
-					&& GLOBAL_SIS (FuelOnBoard) >= portalFuelCost)
+					&& (optInfiniteFuel || GLOBAL_SIS (FuelOnBoard) >= portalFuelCost))
 			{
-				if (!optInfiniteFuel
-						|| (EXTENDED && !optInfiniteFuel
-						&& inHyperSpace ()))
+				if (!optInfiniteFuel)
 					GLOBAL_SIS (FuelOnBoard) -= portalFuelCost;
 
 				if (EXTENDED && inHyperSpace ())
@@ -474,6 +466,7 @@ InvokeDevice (BYTE which_device)
 							LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y))));
 				}
 
+				PD5_CLR (PD5_ENTERING_UNDERSPACE);
 				SET_GAME_STATE (PORTAL_COUNTER, 1);
 				return DEVICE_SUCCESS;
 			}

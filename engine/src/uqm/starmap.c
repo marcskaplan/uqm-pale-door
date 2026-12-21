@@ -45,9 +45,28 @@ POINT *constel_array;
 // JSD Give my own starseed
 RandomContext *StarGenRNG;
 PORTAL_LOCATION portal_map[NUM_HYPER_VORTICES + 1] = {0};
-//PORTAL_LOCATION portal_map[NUM_HYPER_VORTICES+1] =
-//		{[0 ... (NUM_HYPER_VORTICES)] = {{0, 0}, {0, 0}, NULL}};
 
+/* Beyond the Pale Door 5.0: Under-Space ("Below") 7-node portal & endgame constellation.
+ * MUST remain strictly sorted by star_pt.y ascending for FindStar()'s binary search!
+ * Index meanings:
+ *   0 = Return Rift (back to HyperSpace)
+ *   1 = Abyssal Tether Alpha
+ *   2 = Abyssal Tether Beta
+ *   3 = Abyssal Tether Gamma
+ *   4 = Orz Smiling Gate (exits to Orz Smiling Reef)
+ *   5 = Stillness Hunting Gate (exits to Alpha Plumbline)
+ *   6 = THE TRUE THRESHOLD HEART (Final Boss Endgame!)
+ */
+STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1] = {
+	{{5000, 3900}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 3, 0, 0}, /* Tether Gamma */
+	{{5760, 4420}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 1, 0, 0}, /* Tether Alpha */
+	{{4240, 4480}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 2, 0, 0}, /* Tether Beta */
+	{{5000, 5000}, MAKE_STAR (DWARF_STAR,       WHITE_BODY,  -1), 0, 0, 0}, /* Return Rift */
+	{{5620, 5480}, MAKE_STAR (GIANT_STAR,       ORANGE_BODY, -1), 4, 0, 0}, /* Orz Smiling Gate */
+	{{4320, 5580}, MAKE_STAR (GIANT_STAR,       BLUE_BODY,   -1), 5, 0, 0}, /* Stillness Hunting Gate */
+	{{5000, 6150}, MAKE_STAR (SUPER_GIANT_STAR, RED_BODY,    -1), 6, 0, 0}, /* True Threshold Heart */
+	{{MAX_X_UNIVERSE + 1, MAX_Y_UNIVERSE + 1}, 0, 0, 0, 0},                 /* Sentinel */
+};
 
 STAR_DESC*
 FindStar (STAR_DESC *LastSDPtr, POINT *puniverse, SIZE xbounds,
@@ -61,6 +80,11 @@ FindStar (STAR_DESC *LastSDPtr, POINT *puniverse, SIZE xbounds,
 	{
 		BaseSDPtr = star_array;
 		hi = NUM_SOLAR_SYSTEMS - 1;
+	}
+	else if (PD5_HAS (PD5_IN_UNDERSPACE))
+	{
+		BaseSDPtr = underspace_array;
+		hi = NUM_UNDERSPACE_NODES - 1;
 	}
 	else
 	{
