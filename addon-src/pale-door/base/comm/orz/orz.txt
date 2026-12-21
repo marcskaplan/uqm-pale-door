@@ -1,6 +1,7 @@
 #(INIT_HELLO)	orz-000.ogg
-Oh! Oh! So *bright*!! New *campers* fell right through the *Pale Ceiling*!
-Happy day! We are *Orz*! Look how loud your *fuzzy thoughts* dance above *Below*!
+OH! *Happy campers* from the *bright above*! We are Orz -- and here in
+the Drift, our *fingers* do not hide! Four years ago, your *big boom*
+(the Sa-Matra!) cracked the glass between *Above* and *Below* -- Under-Space!
 
 #(who_you)
 Wait -- you're Orz! How are you forty thousand light-years out in the Pale Drift?
@@ -52,16 +53,18 @@ Watch out for *Still Zones*, silly friend -- too *flat*, not enough *party*!
 Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling Reef?
 
 #(GENERAL_INFO_ALLY_1)	orz-011.ogg
-The *Arilou* built tiny windows in *QuasiSpace* so *Quiet Neighbor* wouldn't notice.
-Oops! Window cracked! Now *Stillness* leaks out!
+The *heavy metal Wardens* -- Iron Penitents -- parked a three-ship
+quarantine patrol over our *Under-Space Door* at Eta Ephemeris! Clear
+those Wardens and grab our *Orz Phase Membrane* so you can *swim Below*!
 
 #(GENERAL_INFO_ALLY_2)	orz-012.ogg
 Listen closely, *noisy friend*! At <% comm.getPoint("372.1, 261.9", "taalo protector") %>
 sits a *Stillness Ward* -- makes *campers* too loud for *Quiet Neighbor* to hush!
 
 #(GENERAL_INFO_ALLY_3)	orz-013.ogg
-Look out for *Androsynth* hiding in *heavy boxes*! They were very rude to us earlier,
-always tearing *holes* without knocking!
+Inside *Under-Space*, watch for our *Smiling Gate* at 562.0 : 548.0!
+Do not touch the *Big Red Heart* at 500.0 : 615.0 until you break all
+three *Abyssal Tethers* -- Alpha, Beta, and Gamma!
 
 #(GENERAL_INFO_ALLY_4)	orz-014.ogg
 When you shut the *Threshold*, *Quiet Neighbor* goes back to sleep -- and *Orz* keep dancing!

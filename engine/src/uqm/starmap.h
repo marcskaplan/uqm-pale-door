@@ -108,6 +108,9 @@ extern BOOLEAN isStarMarked (const int star_index,
 		const char *marker_state);
 extern void setStarMarked (const int star_index, const char *marker_state);
 
+#define NUM_UNDERSPACE_NODES 7
+extern STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1];
+
 #if defined(__cplusplus)
 }
 #endif

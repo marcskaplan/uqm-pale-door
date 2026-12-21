@@ -10,11 +10,9 @@ That nearly drains our auxiliary tanks, Captain -- fly carefully until the main 
 Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
-Easy, Captain -- hold your thrusters steady! You made it through the fatigue-storm!
-I am Caretaker Laleel, keeper of the Lantern of Falayalaralfali.
-Our QuasiSpace tether snapped mid-transit when the storm hit.
-Sensors confirm we are no longer anywhere near the Orion Arm.
-We have been flung forty thousand light-years from Sol into an uncharted star cluster.
+Easy, Captain -- hold fire! This is Caretaker Laleel aboard The Lantern.
+Your Vanguard just tore clean through the Pale Door from forty thousand
+light-years away... pulled by the Scar of the Sa-Matra itself.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
 Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
@@ -101,18 +99,17 @@ for just 3 fuel to slip directly into QuasiSpace and ride our 15-portal web acro
 Two Arilou Skiffs are already flying your wing.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-I must be honest with you, Captain. Our summons was no accident, and the storm was no mere fluke.
-Something ancient -- something we call the Stillness, the Voice of Below -- is bleeding into QuasiSpace.
-Watch the dark Stillness Sphere expanding on your StarMap: whole civilizations inside it go Numb,
-losing memory and will. Every Harmonic Anchor you restore physically pushes the Stillness back!
-We brought humanity here because human minds carry a fierce, noisy static Below cannot erase.
+Four years ago, in 2155, you detonated the Ur-Quan Sa-Matra back in Orion.
+You saved Earth -- but that Precursor detonation cracked the dimensional
+floor beneath QuasiSpace. Over four silent years, the wound widened into
+a third spatial realm we call Under-Space... and dragged us here.
 
 #(URQUAN_LEFT) commander-026.ogg
-To seal the Bleed -- and reopen the Long Door Home to Sol -- follow three clear opening leads:
-1) Fire your Pale Door Key in HyperSpace (3 fuel) to visit the Arilou Watchers at Falayalaralfali in QuasiSpace.
-2) Trade wildlife scans with Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %> for tech and Drift charts.
-3) Seek the Mycelid Chorus at <% comm.getStarName("Beta Librae", "supox") %> and the Veshari at <% comm.getStarName("Beta Aquarii", "utwig") %>
-to begin restoring the Five Harmonic Anchors! Tell me, Captain -- how do we answer this darkness?
+Your classic Pale Door Key still opens silver QuasiSpace portals.
+To close the Scar of the Sa-Matra forever, however, we need THREE things:
+unravel the Siphon Conspiracy for the Harmonic Core, forge a SECOND Portal
+Spawner -- the Abyssal Siphon -- with the surviving Androsynth, and awaken
+the Lattice Architects via two Rainbow Beacons before diving into Under-Space!
 
 #(BASE_ON_MOON) commander-027.ogg
 To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.
@@ -195,9 +192,10 @@ Spoken like the hero who broke the Sa-Matra. The Lantern's dockyards and refit b
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-The Lantern's shipyard, outfitters, and mineral smelters are open now -- no need to redock!
-Remember: open Devices in HyperSpace to fire your Pale Door Key into QuasiSpace anytime (3 fuel),
-or check the 15 anchored portals on your chart. Return anytime to sell ore or refit the Vanguard!
+Dock at The Lantern whenever you need fuel, modules, or intel, Captain.
+Start with Arc 1: scan the Dead Relay Carrier Log, confront Factor Krag,
+and decide whether to smash the Static Cultists or buy your way through.
+Meanwhile, gather Fatigue Black Boxes for Archivist Vance at Echo Vault!
 
 #(overthrow_evil_aliens) 
 We will outthink the Bleed, Laleel. Ride QuasiSpace, gather the Five Anchors, and learn every secret this Drift hides.

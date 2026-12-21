@@ -253,6 +253,19 @@ Foreplay (RESPONSE_REF R)
 	
 		AlienTalkSegue ((COUNT)~0);
 		SET_GAME_STATE (PLAYER_HAVING_SEX, 1);
+		/* Pale Door 5.0 Arc 2: Inside Faraday Chamber Zero, Archivist Vance forges
+		 * Portal Spawner #2 (The Abyssal Siphon / Below Key) and rallies the Echoes! */
+		if (!PD5_HAS (PD5_ABYSSAL_SIPHON))
+		{
+			PD5_SET (PD5_ABYSSAL_SIPHON);
+			SET_GAME_STATE (SUN_DEVICE, 1);
+			SET_GAME_STATE (SUN_DEVICE_ON_SHIP, 1);
+			SET_GAME_STATE (SYREEN_KNOW_ABOUT_MYCON, 1);
+			SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+			SetRaceAllied (SYREEN_SHIP, TRUE);
+			AddEscortShips (SYREEN_SHIP, 2);
+			PushBackStillness (90);
+		}
 	}
 	else if (PLAYER_SAID (R, why_lights_off))
 	{
@@ -532,9 +545,16 @@ NormalSyreen (RESPONSE_REF R)
 		return;
 	}
 
-	/* Beyond the Pale Door: Archivist Vance directly offers the Iron Penitent
-	 * Stabilizer Vault & Echo Shuttle quest (no Mycon egg-case gate!) */
-	if (!GET_GAME_STATE (SYREEN_SHUTTLE) && !GET_GAME_STATE (SHIP_VAULT_UNLOCKED))
+	/* Pale Door 5.0 Arc 2: No molten-planet Mycon egg proof! Once the Captain brings
+	 * 2+ Fatigue Black Boxes + the Orz Phase Membrane, Archivist Vance immediately
+	 * opens Faraday Chamber Zero to forge Portal Spawner #2 (Abyssal Siphon)! */
+	if (!PD5_HAS (PD5_ABYSSAL_SIPHON)
+			&& PD5_FATIGUE_COUNT () >= 2
+			&& (PD5_HAS (PD5_PHASE_MEMBRANE) || GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)))
+	{
+		Response (whats_my_reward, Foreplay);
+	}
+	else if (!GET_GAME_STATE (SYREEN_SHUTTLE) && !GET_GAME_STATE (SHIP_VAULT_UNLOCKED))
 	{
 		Response (whats_next_step, SyreenShuttle);
 	}

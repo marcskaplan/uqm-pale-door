@@ -180,8 +180,19 @@ GenerateChmmr_generateOrbital (SOLARSYS_STATE *solarSys,
 			return true;
 		}
 
-		if (GET_GAME_STATE (CHMMR_UNLEASHED))
+		if (GET_GAME_STATE (CHMMR_UNLEASHED)
+				|| PD5_BEACONS_COUNT () >= 2
+				|| GET_GAME_STATE (UTWIG_BOMB_ON_SHIP))
 		{
+			/* Pale Door 5.0 Arc 3: Twin Precursor Beacon frequencies automatically
+			 * thaw the Lattice Architects — no vanilla Sun Device needed! */
+			if (!GET_GAME_STATE (CHMMR_UNLEASHED))
+			{
+				SET_GAME_STATE (CHMMR_EMERGING, 1);
+				SET_GAME_STATE (CHMMR_UNLEASHED, 1);
+				SetRaceAllied (CHMMR_SHIP, TRUE);
+				PushBackStillness (60);
+			}
 			SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
 			InitCommunication (CHMMR_CONVERSATION);
 
@@ -190,13 +201,6 @@ GenerateChmmr_generateOrbital (SOLARSYS_STATE *solarSys,
 				GLOBAL (CurrentActivity) |= END_INTERPLANETARY;
 			}
 
-			return true;
-		}
-		else if (GET_GAME_STATE (SUN_DEVICE_ON_SHIP))
-		{
-			/* Beyond the Pale Door: Flare Stabilizer awakens the Lattice Architects
-			 * cleanly without any classic Ilwrath ambush */
-			GenerateDefault_generateOrbital (solarSys, world);
 			return true;
 		}
 	}

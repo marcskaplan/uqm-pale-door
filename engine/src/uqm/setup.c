@@ -191,7 +191,8 @@ LoadKernel (int argc, char *argv[])
 		loadAddon ("3dovideo");
 
 	/* Load Beyond the Pale Door total conversion overrides last so they take precedence */
-	loadAddon ("pale-door");
+	if (loadAddon ("pale-door"))
+		SpaceMusicOK = TRUE;
 
 	loadAddon ("ProfanePkunk");
 	loadAddon ("GlaDOS");

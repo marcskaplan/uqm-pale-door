@@ -475,7 +475,6 @@ LoadFleetInfo (void)
 				case THRADDASH_SHIP:
 				case ILWRATH_SHIP:
 				case VUX_SHIP:
-				case UMGAH_SHIP:
 				case MYCON_SHIP:
 				case SLYLANDRO_SHIP:
 				case CHENJESU_SHIP:
@@ -483,6 +482,10 @@ LoadFleetInfo (void)
 				case ANDROSYNTH_SHIP:
 					FleetPtr->actual_strength = 0;
 					FleetPtr->allied_state = DEAD_GUY;
+					break;
+				case UMGAH_SHIP: /* Static Cultists: Hijack Jammer Relay (Arc 1) */
+					FleetPtr->actual_strength = 45;
+					FleetPtr->allied_state = BAD_GUY;
 					break;
 				case BLACK_URQUAN_SHIP: /* The Stillness: live expanding Still Zone */
 					FleetPtr->actual_strength = 280;
@@ -704,20 +707,23 @@ InitGameStructures (void)
 	GLOBAL (autopilot.x) = ~0;
 	GLOBAL (autopilot.y) = ~0;
 
-	/* Beyond the Pale Door 4.0: Native Chapter Select (Acts 1-5) via cheats.cfg */
+	/* Beyond the Pale Door 5.0: Static Cultist Hijack Jammer starts active at Beta Orionis */
+	SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 1);
+
+	/* Beyond the Pale Door 5.0: Native Chapter Select (Acts 1-5) via cheats.cfg */
 	if (res_IsInteger ("cheat.paleDoorChapter"))
 	{
 		int chap = res_GetInteger ("cheat.paleDoorChapter");
 		int k;
 		if (chap >= 2 && chap <= 5)
 		{
-			log_add (log_Info, "Pale Door: Initializing Chapter %d preset", chap);
+			log_add (log_Info, "Pale Door 5.0: Initializing Chapter %d preset", chap);
 			SET_GAME_STATE (STARBASE_AVAILABLE, 1);
 			SET_GAME_STATE (STARBASE_VISITS, 1);
 
 			if (chap == 2)
 			{
-				/* Ch 2: Mending the Great Chime — arrive at Veshari Bell-Spire with Restored Chime */
+				/* Ch 2: The Siphon Conspiracy — arrive at Korrak Furnace with Carrier Log to confront Krag! */
 				for (k = 2; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
 				for (k = 0; k < 6; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
 				GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
@@ -735,19 +741,19 @@ InitGameStructures (void)
 				GLOBAL_SIS (ResUnits) = 12000;
 				GLOBAL_SIS (NumLanders) = 3;
 
-				SET_GAME_STATE (ROSY_SPHERE, 1);
-				SET_GAME_STATE (CLEAR_SPINDLE, 1);
-				SET_GAME_STATE (AQUA_HELIX, 1);
-				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				PD5_SET (PD5_CLUE_RELAY_LOG);
+				SET_GAME_STATE (BURV_BROADCASTERS, 1);
+				SET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP, 1);
+				StartSphereTracking (UMGAH_SHIP);
 				SetRaceAllied (SPATHI_SHIP, TRUE);
 				AddEscortShips (SPATHI_SHIP, 2);
 
-				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[UTWIG_DEFINED].star_pt.x);
-				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[UTWIG_DEFINED].star_pt.y);
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[DRUUGE_DEFINED].star_pt.x);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[DRUUGE_DEFINED].star_pt.y);
 			}
 			else if (chap == 3)
 			{
-				/* Ch 3: Archivist Vance & Faraday Chamber Zero — arrive at Echo Vault with Proof & Shuttle */
+				/* Ch 3: The Androsynth Secret & Portal Spawner #2 — arrive at Echo Vault with Fatigue Boxes & Orz Phase Membrane! */
 				for (k = 1; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
 				for (k = 0; k < 6; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
 				GLOBAL_SIS (ModuleSlots[0]) = FUEL_TANK;
@@ -767,18 +773,26 @@ InitGameStructures (void)
 				GLOBAL_SIS (ResUnits) = 22000;
 				GLOBAL_SIS (NumLanders) = 3;
 
+				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
+						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
+						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE);
+				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
 				SET_GAME_STATE (UTWIG_BOMB, 1);
 				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 1);
+				SET_GAME_STATE (TAALO_PROTECTOR, 1);
+				SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
 				SET_GAME_STATE (EGG_CASE0_ON_SHIP, 1);
 				SET_GAME_STATE (SYREEN_SHUTTLE, 1);
 				SET_GAME_STATE (SYREEN_SHUTTLE_ON_SHIP, 1);
 				SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
 				SetRaceAllied (UTWIG_SHIP, TRUE);
 				SetRaceAllied (SUPOX_SHIP, TRUE);
+				SetRaceAllied (ORZ_SHIP, TRUE);
 				AddEscortShips (UTWIG_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
+				AddEscortShips (ORZ_SHIP, 2);
 				PushBackStillness (120);
 
 				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SYREEN_DEFINED].star_pt.x);
@@ -786,54 +800,70 @@ InitGameStructures (void)
 			}
 			else if (chap == 4)
 			{
-				/* Ch 4: Awakening the Lattice Architects — arrive at Procyon Forge with Flare Stabilizer & Core */
-				for (k = 0; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
-				for (k = 0; k < 7; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
-				GLOBAL_SIS (ModuleSlots[0]) = HIGHEFF_FUELSYS;
-				GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
-				GLOBAL_SIS (ModuleSlots[2]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[3]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[4]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[5]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
-				GLOBAL_SIS (ModuleSlots[10]) = SHIVA_FURNACE;
-				GLOBAL_SIS (ModuleSlots[11]) = DYNAMO_UNIT;
-				GLOBAL_SIS (ModuleSlots[12]) = TRACKING_SYSTEM;
-				GLOBAL_SIS (ModuleSlots[13]) = CANNON_WEAPON;
-				GLOBAL_SIS (ModuleSlots[14]) = CANNON_WEAPON;
+				/* Ch 4: Shadow Spire & First Dive into Under-Space — BOTH Portal Spawners + Fused Harmonic Core! */
+				for (k = 0; k < NUM_DRIVE_SLOTS; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
+				for (k = 0; k < NUM_JET_SLOTS; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
+				GLOBAL_SIS (ModuleSlots[0]) = BOMB_MODULE_4;
+				GLOBAL_SIS (ModuleSlots[1]) = BOMB_MODULE_5;
+				GLOBAL_SIS (ModuleSlots[2]) = BOMB_MODULE_3;
+				GLOBAL_SIS (ModuleSlots[3]) = BOMB_MODULE_1;
+				GLOBAL_SIS (ModuleSlots[4]) = BOMB_MODULE_0;
+				GLOBAL_SIS (ModuleSlots[5]) = BOMB_MODULE_1;
+				GLOBAL_SIS (ModuleSlots[6]) = BOMB_MODULE_3;
+				GLOBAL_SIS (ModuleSlots[7]) = BOMB_MODULE_4;
+				GLOBAL_SIS (ModuleSlots[8]) = BOMB_MODULE_5;
+				GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
+				GLOBAL_SIS (ModuleSlots[10]) = HIGHEFF_FUELSYS;
+				GLOBAL_SIS (ModuleSlots[11]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[12]) = CREW_POD;
+				GLOBAL_SIS (ModuleSlots[13]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[14]) = TRACKING_SYSTEM;
 				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
-				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 4;
-				GLOBAL_SIS (FuelOnBoard) = 150 * FUEL_TANK_SCALE;
-				GLOBAL_SIS (ResUnits) = 35000;
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
+				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (ResUnits) = 38000;
 				GLOBAL_SIS (NumLanders) = 4;
 
+				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
+						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
+						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE | PD5_ABYSSAL_SIPHON
+						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED);
+				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
 				SET_GAME_STATE (UTWIG_BOMB, 1);
-				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 1);
+				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 0);
+				SET_GAME_STATE (CHMMR_EMERGING, 1);
+				SET_GAME_STATE (CHMMR_BOMB_STATE, 3);
 				SET_GAME_STATE (SUN_DEVICE, 1);
-				SET_GAME_STATE (SUN_DEVICE_ON_SHIP, 1);
+				SET_GAME_STATE (SUN_DEVICE_ON_SHIP, 1); /* Portal Spawner #2: Abyssal Siphon! */
 				SET_GAME_STATE (PORTAL_KEY, 1);
 				SET_GAME_STATE (PORTAL_KEY_ON_SHIP, 1);
 				SET_GAME_STATE (TAALO_PROTECTOR, 1);
 				SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
 				SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+				SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
+				SetRaceAllied (CHMMR_SHIP, TRUE);
 				SetRaceAllied (UTWIG_SHIP, TRUE);
 				SetRaceAllied (SUPOX_SHIP, TRUE);
 				SetRaceAllied (SYREEN_SHIP, TRUE);
 				SetRaceAllied (ORZ_SHIP, TRUE);
+				AddEscortShips (CHMMR_SHIP, 2);
 				AddEscortShips (UTWIG_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
 				AddEscortShips (SYREEN_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
-				PushBackStillness (220);
+				StartSphereTracking (CHMMR_SHIP);
+				PushBackStillness (240);
 
-				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[CHMMR_DEFINED].star_pt.x);
-				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[CHMMR_DEFINED].star_pt.y);
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SAMATRA_DEFINED].star_pt.x);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SAMATRA_DEFINED].star_pt.y);
 			}
 			else if (chap == 5)
 			{
-				/* Ch 5: Final Assault on The Threshold — maxed Fused-Core Vanguard + full 12-ship coalition! */
+				/* Ch 5: Heart of Under-Space — spawns DIRECTLY INSIDE UNDER-SPACE ("BELOW")!
+				 * 2 of 3 Abyssal Tethers already shattered; Tether Gamma south at (500.0 : 390.0),
+				 * True Threshold Heart north at (500.0 : 615.0)! */
 				for (k = 0; k < NUM_DRIVE_SLOTS; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
 				for (k = 0; k < NUM_JET_SLOTS; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
 				/* Exact Chmmr Fused Harmonic Core layout (slots 0..9) */
@@ -859,12 +889,20 @@ InitGameStructures (void)
 				GLOBAL_SIS (ResUnits) = 50000;
 				GLOBAL_SIS (NumLanders) = 4;
 
+				PD5_SET (PD5_IN_UNDERSPACE | PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
+						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
+						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE | PD5_ABYSSAL_SIPHON
+						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED | PD5_SHADOW_SPIRE_SEEN
+						| PD5_TETHER_ALPHA_BROKEN | PD5_TETHER_BETA_BROKEN);
+				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
 				SET_GAME_STATE (UTWIG_BOMB, 1);
 				SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 0);
 				SET_GAME_STATE (CHMMR_EMERGING, 1);
 				SET_GAME_STATE (CHMMR_BOMB_STATE, 3);
+				SET_GAME_STATE (SUN_DEVICE, 1);
+				SET_GAME_STATE (SUN_DEVICE_ON_SHIP, 1); /* Portal Spawner #2: Abyssal Siphon */
 				SET_GAME_STATE (PORTAL_KEY, 1);
 				SET_GAME_STATE (PORTAL_KEY_ON_SHIP, 1);
 				SET_GAME_STATE (TAALO_PROTECTOR, 1);
@@ -873,6 +911,7 @@ InitGameStructures (void)
 				SET_GAME_STATE (TALKING_PET_ON_SHIP, 1);
 				SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
 				SET_GAME_STATE (SHIP_VAULT_UNLOCKED, 1);
+				SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
 
 				SetRaceAllied (CHMMR_SHIP, TRUE);
 				SetRaceAllied (UTWIG_SHIP, TRUE);
@@ -887,8 +926,12 @@ InitGameStructures (void)
 				StartSphereTracking (CHMMR_SHIP);
 				PushBackStillness (340);
 
-				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SAMATRA_DEFINED].star_pt.x);
-				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SAMATRA_DEFINED].star_pt.y);
+				/* Spawn directly inside Under-Space near Return Rift (500.0 : 482.0)! */
+				GLOBAL (CurrentActivity) = MAKE_WORD (IN_HYPERSPACE, 0);
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (5000);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (4820);
+				GLOBAL (ShipStamp.origin.x) = 5000;
+				GLOBAL (ShipStamp.origin.y) = 4820;
 			}
 		}
 	}

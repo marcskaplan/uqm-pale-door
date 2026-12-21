@@ -1095,6 +1095,12 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 				BUILD_COLOR (MAKE_RGB15 (0x00, 0x00, 0x07), 0x57));
 		SetContextBackGroundColor (BLACK_COLOR);
 	}
+	else if (PD5_HAS (PD5_IN_UNDERSPACE))
+	{
+		SDPtr = &underspace_array[0];
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5A, 0x16, 0x48, 0xFF));
+		SetContextBackGroundColor (BUILD_COLOR_RGBA (0x1C, 0x04, 0x16, 0xFF));
+	}
 	else
 	{
 		SDPtr = &star_array[NUM_SOLAR_SYSTEMS + 1];
@@ -1544,6 +1550,31 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 			++i;
 		}
+		else if (PD5_HAS (PD5_IN_UNDERSPACE))
+		{
+			BYTE nid = SDPtr->Index;
+			if (nid == 6)
+				s.frame = SetRelFrameIndex (star_frame,
+						SUPER_GIANT_STAR * NUM_STAR_COLORS + RED_BODY);
+			else if (nid == 0)
+				s.frame = SetRelFrameIndex (star_frame,
+						GIANT_STAR * NUM_STAR_COLORS + WHITE_BODY);
+			else if (nid == 4)
+				s.frame = SetRelFrameIndex (star_frame,
+						GIANT_STAR * NUM_STAR_COLORS + ORANGE_BODY);
+			else if (nid == 5)
+				s.frame = SetRelFrameIndex (star_frame,
+						GIANT_STAR * NUM_STAR_COLORS + BLUE_BODY);
+			else
+			{
+				DWORD bit = (nid == 1) ? PD5_TETHER_ALPHA_BROKEN
+						: (nid == 2) ? PD5_TETHER_BETA_BROKEN
+						: PD5_TETHER_GAMMA_BROKEN;
+				s.frame = SetRelFrameIndex (star_frame,
+						(PD5_HAS (bit) ? DWARF_STAR : GIANT_STAR) * NUM_STAR_COLORS
+						+ (PD5_HAS (bit) ? WHITE_BODY : RED_BODY));
+			}
+		}
 		else if (SDPtr->star_pt.x == ARILOU_HOME_X
 				&& SDPtr->star_pt.y == ARILOU_HOME_Y)
 			s.frame = SetRelFrameIndex (star_frame,
@@ -1557,7 +1588,7 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 	} while (SDPtr->star_pt.x <= MAX_X_UNIVERSE
 			&& SDPtr->star_pt.y <= MAX_Y_UNIVERSE);
 
-	if (GET_GAME_STATE (ARILOU_SPACE))
+	if (GET_GAME_STATE (ARILOU_SPACE) && !PD5_HAS (PD5_IN_UNDERSPACE))
 	{
 		if (which_space <= 1)
 		{
@@ -1801,7 +1832,50 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		// Snap cursor onto star
 		cursorLoc = BestSDPtr->star_pt;
 		
-		if (GET_GAME_STATE(ARILOU_SPACE_SIDE) >= 2
+		if (PD5_HAS (PD5_IN_UNDERSPACE))
+		{
+			switch (BestSDPtr->Index)
+			{
+				case 0:
+					utf8StringCopy (buf, sizeof (buf), "RETURN RIFT (TO HYPERSPACE)");
+					break;
+				case 1:
+					utf8StringCopy (buf, sizeof (buf),
+							PD5_HAS (PD5_TETHER_ALPHA_BROKEN)
+							? "TETHER ALPHA [SHATTERED]"
+							: "ABYSSAL TETHER ALPHA [ACTIVE]");
+					break;
+				case 2:
+					utf8StringCopy (buf, sizeof (buf),
+							PD5_HAS (PD5_TETHER_BETA_BROKEN)
+							? "TETHER BETA [SHATTERED]"
+							: "ABYSSAL TETHER BETA [ACTIVE]");
+					break;
+				case 3:
+					utf8StringCopy (buf, sizeof (buf),
+							PD5_HAS (PD5_TETHER_GAMMA_BROKEN)
+							? "TETHER GAMMA [SHATTERED]"
+							: "ABYSSAL TETHER GAMMA [ACTIVE]");
+					break;
+				case 4:
+					utf8StringCopy (buf, sizeof (buf), "ORZ SMILING GATE (TO REEF)");
+					break;
+				case 5:
+					utf8StringCopy (buf, sizeof (buf), "STILLNESS GATE (TO PLUMBLINE)");
+					break;
+				case 6:
+					if (GET_GAME_STATE (CHMMR_BOMB_STATE) == 3 && PD5_TETHERS_COUNT () >= 3)
+						utf8StringCopy (buf, sizeof (buf), "TRUE THRESHOLD HEART [OPEN!]");
+					else
+						snprintf (buf, sizeof (buf), "THRESHOLD HEART [%d/3 TETHERS]",
+								(int)PD5_TETHERS_COUNT ());
+					break;
+				default:
+					utf8StringCopy (buf, sizeof (buf), "UNDER-SPACE ANOMALY");
+					break;
+			}
+		}
+		else if (GET_GAME_STATE(ARILOU_SPACE_SIDE) >= 2
 				&& !(GET_GAME_STATE (KNOW_QS_PORTAL) & (1 << whichPortal)))
 			// "UNKNOWN" string
 			utf8StringCopy (buf, sizeof (buf),

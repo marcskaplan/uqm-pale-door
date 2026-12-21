@@ -17,6 +17,7 @@
  */
 
 #include "hyper.h"
+#include "battle.h"
 
 #include "build.h"
 #include "collide.h"
@@ -488,7 +489,8 @@ FreeHyperData (void)
 #define HYPERSPACE_MASK (ANIMATED_HYPERSPACE ? \
 						HYPERANIM_MASK_PMAP_ANIM : HYPERSTARS_MASK_PMAP_ANIM)
 #define HYPERSTARS_MASK (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1 ? \
-						HYPERSPACE_MASK : ARISPACE_MASK)
+						HYPERSPACE_MASK : \
+						(PD5_HAS (PD5_IN_UNDERSPACE) ? UNDERSPACE_MASK_PMAP_ANIM : ARISPACE_MASK))
 
 static void
 LoadHyperData (void)
@@ -499,6 +501,8 @@ LoadHyperData (void)
 				LoadGraphic (RADAR_MASK_PMAP_ANIM));
 		hyperstars[1] = CaptureDrawable (
 				LoadGraphic (HYPERSTARS_MASK));
+		if (hyperstars[1] == 0)
+			hyperstars[1] = CaptureDrawable (LoadGraphic (ARISPACE_MASK));
 		hyperstars[2] = CaptureDrawable (
 				LoadGraphic (AMBIENT_MASK_PMAP_ANIM));
 		hypercmap = CaptureColorMap (LoadColorMap (HYPER_COLOR_TAB));
@@ -508,6 +512,8 @@ LoadHyperData (void)
 		DestroyDrawable (ReleaseDrawable (hyperstars[1]));
 		hyperstars[1] = CaptureDrawable (
 				LoadGraphic (HYPERSTARS_MASK));
+		if (hyperstars[1] == 0)
+			hyperstars[1] = CaptureDrawable (LoadGraphic (ARISPACE_MASK));
 
 		if (IS_HD)
 		{
@@ -555,18 +561,29 @@ LoadHyperspace (void)
 		}
 	}
 	if (!(GLOBAL (autopilot.x) != ~0 && GLOBAL (autopilot.y) != ~0))
-		DrawSISMessage (NULL);
+	{
+		if (inUnderSpace ())
+			DrawSISMessage ("UNDER-SPACE (BELOW)");
+		else
+			DrawSISMessage (NULL);
+	}
 
 	SetColorMap (GetColorMapAddress (SetAbsColorMapIndex (
 			hypercmap, whichPalette)));
 
 	SetContext (RadarContext);
-	SetContextBackGroundColor (GetColorMapColor (0x35, 0xFD));
+	if (inUnderSpace ())
+		SetContextBackGroundColor (BUILD_COLOR_RGBA (0x18, 0x04, 0x16, 0xFF));
+	else
+		SetContextBackGroundColor (GetColorMapColor (0x35, 0xFD));
 
 	SetContext (SpaceContext);	
 
-	// Space color is in the last spot of hyper palette (index 53)
-	SetContextBackGroundColor (GetColorMapColor (0x35, 0xFF));
+	// Space color is in the last spot of hyper palette (index 53), or abyssal crimson-violet in Under-Space
+	if (inUnderSpace ())
+		SetContextBackGroundColor (BUILD_COLOR_RGBA (0x26, 0x05, 0x1E, 0xFF));
+	else
+		SetContextBackGroundColor (GetColorMapColor (0x35, 0xFF));
 
 	SET_GAME_STATE (USED_BROADCASTER, 0);
 	SET_GAME_STATE (BROADCASTER_RESPONSE, 0);
@@ -669,6 +686,79 @@ InterplanetaryTransition (ELEMENT *ElementPtr)
 		GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
 		SET_GAME_STATE (ESCAPE_COUNTER, 0);
 	}
+	else if (PD5_HAS (PD5_IN_UNDERSPACE))
+	{
+		/* Beyond the Pale Door 5.0: Under-Space ("Below") 7-node interaction! */
+		POINT pt;
+		BYTE node_id;
+
+		GLOBAL (autopilot.x) = ~0;
+		GLOBAL (autopilot.y) = ~0;
+
+		ElementToUniverse (ElementPtr, &pt);
+		CurStarDescPtr = FindStar (NULL, &pt, 12, 12);
+		node_id = CurStarDescPtr ? CurStarDescPtr->Index : 0;
+
+		if (node_id == 0)
+		{
+			/* Return Rift -> exit Under-Space back to saved HyperSpace coordinates */
+			POINT ret = LoadLastLoc ();
+			if (!ValidPoint (ret))
+				ret = plot_map[SOL_DEFINED].star_pt;
+			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (ret.x);
+			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (ret.y);
+			PD5_CLR (PD5_IN_UNDERSPACE);
+			SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+		}
+		else if (node_id == 4)
+		{
+			/* Orz Smiling Gate -> exit directly to Orz Smiling Reef in HyperSpace */
+			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[ORZ_DEFINED].star_pt.x);
+			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[ORZ_DEFINED].star_pt.y);
+			PD5_CLR (PD5_IN_UNDERSPACE);
+			SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+		}
+		else if (node_id == 5)
+		{
+			/* Stillness Hunting Gate -> exit directly to Alpha Plumbline in HyperSpace */
+			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SAMATRA_DEFINED].star_pt.x);
+			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SAMATRA_DEFINED].star_pt.y);
+			PD5_CLR (PD5_IN_UNDERSPACE);
+			SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+		}
+		else if (node_id >= 1 && node_id <= 3)
+		{
+			/* Abyssal Tether Alpha (1), Beta (2), or Gamma (3) */
+			DWORD bit = (node_id == 1) ? PD5_TETHER_ALPHA_BROKEN
+					: (node_id == 2) ? PD5_TETHER_BETA_BROKEN
+					: PD5_TETHER_GAMMA_BROKEN;
+			if (!PD5_HAS (bit))
+			{
+				PD5_SET_PENDING_TETHER (node_id);
+				GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+			}
+			/* Nudge slightly away from node center to prevent instant re-trigger */
+			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (pt.y + 180);
+		}
+		else if (node_id == 6)
+		{
+			/* THE TRUE THRESHOLD HEART — FINAL BOSS ENDGAME INSIDE UNDER-SPACE! */
+			if (GET_GAME_STATE (CHMMR_BOMB_STATE) == 3 && PD5_TETHERS_COUNT () >= 3)
+			{
+				log_add (log_Info, "Pale Door 5.0: Entering Final Battle at True Threshold Heart in Under-Space!");
+				EncounterGroup = 0;
+				EncounterRace = -1;
+				GLOBAL (CurrentActivity) = IN_LAST_BATTLE | START_ENCOUNTER;
+			}
+			else
+			{
+				/* Threshold barrier holds until Fused Core + all 3 Abyssal Tethers are shattered */
+				PD5_SET_PENDING_TETHER (4);
+				GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (5880);
+			}
+		}
+	}
 	else
 	{
 		POINT pt;
@@ -679,17 +769,6 @@ InterplanetaryTransition (ELEMENT *ElementPtr)
 
 		ElementToUniverse (ElementPtr, &pt);
 		CurStarDescPtr = FindStar (NULL, &pt, 5, 5);
-
-		// JMS: Debugging helpers
-		/*{
-			STAR_DESC *SDPtr, *SDPtr2;
-			SDPtr = CurStarDescPtr;
-			SDPtr2 = FindStar (NULL, &pt, 500, 500);
-			log_add(log_Debug, "SDPtr.x %d, SDPtr.y %d SDPtr2.x %d, "
-					"SDPtr2.y %d, pt.x %d pt.y %d", 
-					SDPtr->star_pt.x, SDPtr->star_pt.y, SDPtr2->star_pt.x,
-					SDPtr2->star_pt.y, pt.x, pt.y);
-		}*/
 
 		if (CurStarDescPtr->star_pt.x == ARILOU_HOME_X
 				&& CurStarDescPtr->star_pt.y == ARILOU_HOME_Y)
@@ -706,13 +785,8 @@ InterplanetaryTransition (ELEMENT *ElementPtr)
 			// Transition from QuasiSpace to HyperSpace through
 			// one of the permanent portals.
 			COUNT index;
-			// JSD - portal_map can be used to find the exit point
-			//const POINT portal_pt[] =
-			//		QUASISPACE_PORTALS_HYPERSPACE_ENDPOINTS;
 
 			index = CurStarDescPtr - &star_array[NUM_SOLAR_SYSTEMS + 1];
-			//GLOBAL_SIS(log_x) = UNIVERSE_TO_LOGX(portal_pt[index].x);
-			//GLOBAL_SIS(log_y) = UNIVERSE_TO_LOGY(portal_pt[index].y);
 			GLOBAL_SIS(log_x) = UNIVERSE_TO_LOGX(portal_map[index].star_pt.x);
 			GLOBAL_SIS(log_y) = UNIVERSE_TO_LOGY(portal_map[index].star_pt.y);
 
@@ -726,8 +800,8 @@ InterplanetaryTransition (ELEMENT *ElementPtr)
 	}
 }
 
-/* Enter QuasiSpace from HyperSpace by any portal, or HyperSpace from
- * QuasiSpace through the periodically opening portal.
+/* Enter QuasiSpace or Under-Space from HyperSpace by any portal, or return to
+ * HyperSpace from QuasiSpace / Under-Space.
  */
 static void
 ArilouSpaceTransition (void)
@@ -736,9 +810,25 @@ ArilouSpaceTransition (void)
 	SET_GAME_STATE (USED_BROADCASTER, 0);
 	GLOBAL (autopilot.x) = ~0;
 	GLOBAL (autopilot.y) = ~0;
+
+	/* Beyond the Pale Door 5.0: Portal Spawner #2 (Abyssal Siphon) diving into Under-Space! */
+	if (PD5_HAS (PD5_ENTERING_UNDERSPACE))
+	{
+		PD5_CLR (PD5_ENTERING_UNDERSPACE);
+		PD5_SET (PD5_IN_UNDERSPACE);
+		SET_GAME_STATE (PORTAL_COUNTER, 0);
+		SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
+		/* Spawn right near the Under-Space Return Rift (500.0 : 482.0) */
+		GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (5000);
+		GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (4820);
+		log_add (log_Info, "Pale Door 5.0: Entered UNDER-SPACE (Below) via Abyssal Siphon!");
+		return;
+	}
+
 	if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 	{
 		// From HyperSpace to QuasiSpace.
+		PD5_CLR (PD5_IN_UNDERSPACE);
 		GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (QUASI_SPACE_X);
 		GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (QUASI_SPACE_Y);
 		if (GET_GAME_STATE (PORTAL_COUNTER) == 0)
@@ -758,13 +848,11 @@ ArilouSpaceTransition (void)
 	}
 	else
 	{
-		// From QuasiSpace to HyperSpace through the periodically appearing
-		// portal.
+		// Exiting QuasiSpace or Under-Space back to HyperSpace.
+		PD5_CLR (PD5_IN_UNDERSPACE);
+		SET_GAME_STATE (PORTAL_COUNTER, 0);
 		if (!EXTENDED || (EXTENDED && !ValidPoint (LoadLastLoc ())))
 		{
-			// JSD Converting hard coded ARILOU portal to plot based
-			//GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (ARILOU_SPACE_X);
-			//GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (ARILOU_SPACE_Y);
 			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[ARILOU_DEFINED].star_pt.x);
 			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[ARILOU_DEFINED].star_pt.y);
 		}
@@ -1333,7 +1421,7 @@ AddEncounterElement (ENCOUNTER *EncounterPtr, POINT *puniverse)
 	HELEMENT hElement;
 	POINT enc_pt;
 	
-	if (GET_GAME_STATE (ARILOU_SPACE_SIDE) >= 2)
+	if (GET_GAME_STATE (ARILOU_SPACE_SIDE) >= 2 && !PD5_HAS (PD5_IN_UNDERSPACE))
 		return 0;
 
 	if (EncounterPtr->flags & ENCOUNTER_REFORMING)
@@ -1801,6 +1889,32 @@ SeedUniverse (void)
 	arilouSpaceCounter = GET_GAME_STATE (ARILOU_SPACE_COUNTER);
 	arilouSpaceSide = GET_GAME_STATE (ARILOU_SPACE_SIDE);
 
+	/* Beyond the Pale Door 5.0: Dynamic Regional HyperSpace Music + Under-Space Hunters */
+	if (arilouSpaceSide <= 1)
+	{
+		UpdateHyperRegionMusic ();
+	}
+	else if (PD5_HAS (PD5_IN_UNDERSPACE))
+	{
+		arilouSpaceCounter = 0; /* Hide Arilou's silver periodic portal inside Under-Space */
+		if (CountLinks (&GLOBAL (encounter_q)) < 2 && ((COUNT)TFB_Random () % 420) == 0)
+		{
+			HENCOUNTER hEnc = AllocEncounter ();
+			if (hEnc)
+			{
+				ENCOUNTER *EPtr;
+				LockEncounter (hEnc, &EPtr);
+				memset (EPtr, 0, sizeof (*EPtr));
+				EPtr->origin = universe;
+				EPtr->radius = 1200;
+				EPtr->flags = 0;
+				EPtr->race_id = ((TFB_Random () & 1) ? BLACK_URQUAN_SHIP : ORZ_SHIP);
+				UnlockEncounter (hEnc);
+				PutEncounter (hEnc);
+			}
+		}
+	}
+
 //	if (ox != ex || oy != ey)
 	{
 		DrawHyperGrid (universe.x, universe.y, ox, oy);
@@ -1973,7 +2087,26 @@ SeedUniverse (void)
 			lx = UNIVERSE_TO_LOGX (SDPtr->star_pt.x) - GLOBAL_SIS (log_x);
 			ly = UNIVERSE_TO_LOGY (SDPtr->star_pt.y) - GLOBAL_SIS (log_y);
 
-			if (ANIMATED_HYPERSPACE)
+			if (PD5_HAS (PD5_IN_UNDERSPACE))
+			{
+				/* 6-frame crimson-violet Under-Space reality tears (0..5) */
+				COUNT uf;
+				if (SDPtr->Index == 6)
+					uf = 5; /* Blazing True Threshold Heart */
+				else if (SDPtr->Index >= 1 && SDPtr->Index <= 3)
+				{
+					DWORD bit = (SDPtr->Index == 1) ? PD5_TETHER_ALPHA_BROKEN
+							: (SDPtr->Index == 2) ? PD5_TETHER_BETA_BROKEN
+							: PD5_TETHER_GAMMA_BROKEN;
+					uf = PD5_HAS (bit) ? 0 : 4;
+				}
+				else if (SDPtr->Index == 0)
+					uf = 2; /* Return Rift */
+				else
+					uf = 3; /* Orz / Stillness Gates */
+				star_frame = SetAbsFrameIndex (hyperstars[1], uf);
+			}
+			else if (ANIMATED_HYPERSPACE)
 			{/* animated */
 				if ((GET_GAME_STATE (ARILOU_SPACE_SIDE) > 1))
 				{/* QS */

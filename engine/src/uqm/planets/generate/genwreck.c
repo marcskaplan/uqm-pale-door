@@ -183,6 +183,8 @@ GenerateWreck_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 
 			SET_GAME_STATE (PORTAL_KEY, 1);
 			SET_GAME_STATE (PORTAL_KEY_ON_SHIP, 1);
+			/* Pale Door 5.0 Arc 2: Recover Fatigue Black Box #3 from Fallen Penitent Wreck */
+			PD5_SET (PD5_FATIGUE_BOX_3);
 		}
 
 		// The Wreck cannot be "picked up". It is always on the surface.

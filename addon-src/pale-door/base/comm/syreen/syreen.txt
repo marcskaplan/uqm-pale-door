@@ -1,11 +1,13 @@
 #(HELLO_BEFORE_AMBUSH_1)	syreen-000.ogg
-Hold fire! Scan that hull signature -- that's a human-crewed Precursor starship!
-Captain, this is Archivist Vance of the Androsynth Echoes, transmitting from Echo Vault.
-I never thought we would hear another voice from Sol after forty thousand light-years of exile.
+Archivist Vance of the Androsynth Echoes. You are looking at the survivors
+who fled into QuasiSpace before the Orz swallowed our Orion colonies.
+We saw the Scar of the Sa-Matra tear open from this side -- and we know
+how to build a SECOND Portal Spawner that can dive into Under-Space.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
-Archivist Vance here, on shielded lead-band frequency. Keep your subspace transmitters low --
-Below listens when minds get too curious.
+Bring me at least TWO Fatigue Black Boxes from the Frozen Ark, Dead Relay,
+or Penitent Wreck, PLUS an Orz Phase Membrane from Eta Ephemeris. Once
+you have both, I will open Faraday Chamber Zero and forge your Abyssal Siphon!
 
 #(HELLO_BEFORE_AMBUSH_3)	syreen-002.ogg
 Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.
@@ -280,12 +282,12 @@ Our lead-shielded Echo interceptors fly on randomized static frequencies -- they
 our ambush coming until twin plasma stilettos cut their hulls in half!
 
 #(whats_my_reward)
-Wait -- before I jump back into the mist, what was that classified archive you promised?
+We brought the Fatigue Black Boxes and Orz Phase Membrane! Open Faraday Chamber Zero!
 
 #(HERES_REWARD)	syreen-035.ogg
-Fair enough, Captain. We both know the assault on the Threshold might be a one-way flight.
-Step off open channels and meet me inside Faraday Chamber Zero -- there is something about
-Below and the Orz you need to see before you sail into Crateris...
+Every waveform matches, Captain! Two Fatigue Black Boxes and a live Orz
+Phase Membrane... Step inside Faraday Chamber Zero immediately. I am
+dropping the viewport shutters so Below cannot observe our frequency.
 
 #(bye_after_vault)
 Watch your flank out there, Archivist Vance.
@@ -406,30 +408,27 @@ Forty thousand light-years of exile is long enough, Captain.
 When the Long Door Home opens, the Androsynth Echoes will sail through it right beside the Vanguard.
 
 #(MORE_COMFORTABLE)	syreen-058.ogg
-Locking the three-foot lead bulkhead... cutting primary lamps and bridge telemetry.
-There, <% state.sis.getCaptainName() %> -- now we're completely invisible to QuasiSpace.
-Take off your comm headset; Below cannot hear unamplified voices inside Faraday Chamber Zero.
+Lead containment sealed. Acoustic dampeners at maximum. Stand clear of
+the coils -- I am splicing the Orz Phase Membrane straight into your
+Vanguard's rift projector to forge PORTAL SPAWNER #2: THE ABYSSAL SIPHON!
+Done! The Abyssal Siphon is now live in your Devices menu, and two Echo
+interceptors have joined your wing!
 
 #(in_the_spirit)
-All right, Vance -- we're off the grid. Show me what you hid in the dark.
+Lock the phase coils -- test the Abyssal Siphon telemetry!
 
 #(OK_SPIRIT)	syreen-059.ogg
-Booting the original Androsynth Dimension-Fatigue black box -- recovered from our flagship
-the night the Orion colonies fell.
-Watch the holographic wave-map closely...
-See that bright blue fold?
-And that dark seam beneath it?
-Look at what pressed up against our hull from Below...
+Telemetry is green! Whenever you activate the Abyssal Siphon from your
+Devices menu in HyperSpace, it will rip open a crimson-violet wormhole
+into Under-Space -- completely separate from your silver QuasiSpace key!
 
 #(what_in_mind)
-Wait -- what exactly is that hologram projecting?!
+Show me what waits on the far side of Under-Space.
 
 #(SOMETHING_LIKE_THIS)	syreen-060.ogg
-Look at the first resonance layer -- that's normal HyperSpace, where our engines ride.
-Drop one octave deeper: that silver lattice is QuasiSpace, where the Arilou hide.
-Now watch what happens when our Fatigue drive punched a third octave down...
-Everything *Below* isn't empty space at all -- it's a single vast ocean of *attention*!
-The Orz are its playful fingers... and the Stillness is what happens when it breathes *in*.
+Look at the holographic scan: seven crimson nodes suspended beneath
+reality. Three Abyssal Tethers -- Alpha, Beta, and Gamma -- anchor the
+True Threshold Heart at 500.0 : 615.0. Shatter all three Tethers first!
 
 #(hands_off)
 Hold on, Vance -- shut that projection down! That frequency is making my teeth ache!
@@ -442,14 +441,12 @@ And this echo here -- Falayalaralfali...
 And this faint golden line pointing past the far rim -- the Eleventh Rainbow World.
 
 #(why_lights_off)
-Why did we have to cut every single light in the chamber just to watch a recording?
+Why cut the lights inside Faraday Chamber Zero?
 
 #(LIGHTS_OFF_BECAUSE)	syreen-062.ogg
-Because even optical-band EM leakage carries harmonic ghosts into QuasiSpace, Captain.
-In the dark, Below can't read the replay...
-Can't trace the frequency of the Five Anchors...
-Can't hear the Precursor cipher we pulled off the Vanguard's hull...
-And can't stop me from handing you the real truth.
+Because the entities in Under-Space read optical telemetry as easily as
+hyperwave broadcasts! Inside two meters of dark lead, the Stillness
+cannot detect us forging a door straight into their sanctuary.
 
 #(evil_monster)
 Tell me straight, Vance -- the Orz didn't turn any of your survivors into *campers*, did they?
@@ -466,28 +463,31 @@ Not funny, Vance! Turn the deck lamps back on -- my skin is crawling.
 Steady, Captain. The Faraday cage is airtight -- just watch the final sixty seconds of the tape.
 
 #(what_happens_if_i_touch_this)
-Wait -- what's that secondary harmonic dial beside the Threshold spike?
+What happens when we fire the Abyssal Siphon in HyperSpace?
 
 #(THIS_HAPPENS)	syreen-065.ogg
-Careful, <% state.sis.getCaptainName() %> -- you just synced the Vanguard's Precursor ID!
-Look at the waveform lock in... every Anchor frequency just aligned in pure blue-white!
+A blood-violet rift blooms dead ahead of your prow. Fly straight in to
+enter Under-Space! To leave, use the central Return Rift at 500.0 : 500.0
+or fire either Portal Spawner again for an emergency jump back to HyperSpace.
 
 #(are_you_sure_this_is_ok)
-Are you sure playing this black box won't draw the Stillness right to Echo Vault?
+Will the Vanguard's hull survive Under-Space pressure?
 
 #(YES_SURE)	syreen-066.ogg
-Six feet of lead, double-grounded copper mesh, and zero subspace output.
-We have all the silence we need in here -- our own kind of silence, not Below's.
+With the Orz Phase Membrane braided into the Abyssal Siphon, yes! Without
+it, Under-Space would fold our ship inside out in three seconds. Now we
+can hunt the Stillness on their own home ground.
 
 #(boy_they_never_taught)
-They sure never showed us *this* layer of QuasiSpace back at the Academy!
+Star Control never charted a third spatial realm below QuasiSpace.
 
 #(THEN_LET_ME_TEACH)	syreen-067.ogg
-Nobody in Orion survived long enough to write the textbook, Captain.
-Let me walk you through the fundamental Resonance Harmonics of Below before you face the Threshold...
+TrueSpace is the house, QuasiSpace is the attic, and Under-Space is the
+cellar whose floor cracked when the Sa-Matra exploded in 2155. Now go
+orbit two Rainbow Beacons to wake the Lattice Architects, and seal the Scar!
 
 #(not_much_more_to_say)
-That explains everything -- the Arilou, the Orz, the Stillness, all of it.
+Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.
 
 #(THEN_STOP_TALKING)	syreen-068.ogg
 Copy the whole cipher onto your Vanguard's memory core right now --

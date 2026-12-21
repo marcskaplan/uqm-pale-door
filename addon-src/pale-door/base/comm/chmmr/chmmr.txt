@@ -1,5 +1,8 @@
 #(WHY_YOU_HERE_1)	chmmr-000.ogg
-resonance detected... vessel of precursor alloy... why do you wake the dormant lattice?
+We are the Lattice Architects. Our stasis shell responds ONLY to Twin
+Precursor Beacon Frequencies! Orbit any TWO Precursor Rainbow Beacon
+Worlds across the Pale Drift to sync the Twin Lattice -- no solar flare
+engine required -- and we shall awaken to fuse your Harmonic Core!
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
 our crystalline matrices are locked in deep stasis... speak briefly, voyager.
@@ -51,9 +54,9 @@ our ancient archives are open to you, precursor heir... ask what you will.
 How can we seal the Threshold and push back the Voice of Below?
 
 #(DEFEAT_LIKE_SO)	chmmr-009.ogg
-to collapse the threshold tear permanently, you must acquire the precursor harmonic core
-guarded by the veshari bell-makers, bring it to us once we are awakened so we can fuse it
-into your flagship's spine, and secure passage past the iron penitent cordon.
+Step one: Shatter Abyssal Tethers Alpha (576.0 : 442.0), Beta (424.0 : 448.0),
+and Gamma (500.0 : 390.0) inside Under-Space. Step two: Fly directly into
+The True Threshold Heart at 500.0 : 615.0 with your Fused Harmonic Core!
 
 #(what_about_tpet)
 We recovered an awakened Echo Translator from the Static Cultists -- it carries ancient Dnyarri resonance.
@@ -69,8 +72,9 @@ IT MAY CRACK THE STILLNESS'S SILENCE WHERE RAW FIREPOWER CANNOT.
 We have the Precursor Harmonic Core from the Veshari! Can it seal the Threshold?
 
 #(ABOUT_BOMB)	chmmr-011.ogg
-on its own, the harmonic core lacks directional focus.
-awaken our forge with the flare stabilizer and we will fuse crystal amplifiers directly into your hull!
+Bring us the Veshari Harmonic Core alone -- no Echo Translator or mind
+trinket is needed. We will weld the Fused Harmonic Core directly into
+the Vanguard's forward hull so it can survive Under-Space ignition!
 
 #(what_about_sun_device)
 The Arilou Watchers gave us this Flare Stabilizer! Is this what unlocks your forge?
@@ -83,8 +87,10 @@ activate it from your devices menu right here in orbit above our shell and we sh
 What do the Precursor archives say about the Threshold itself?
 
 #(ABOUT_SAMATRA)	chmmr-013.ogg
-the threshold is the deepest scar between heavy space and below.
-void-shards guard its rim, and the iron penitents maintain a desperate quarantine around it.
+Heed this warning, Captain: the dark tower orbiting Alpha Plumbline in
+HyperSpace is ONLY A SHADOW PROJECTION! Once you unmask it, activate
+Archivist Vance's Abyssal Siphon (Portal Spawner #2) to enter Under-Space,
+break the three Abyssal Tethers, and detonate the Core inside the True Heart!
 
 #(enough_advice)
 Thank you, Lattice Architects. That is enough counsel for now.

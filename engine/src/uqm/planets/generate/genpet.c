@@ -97,8 +97,12 @@ GenerateTalkingPet_generateOrbital (SOLARSYS_STATE *solarSys,
 		PLANET_DESC *world)
 {
 	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET)
+			&& !PD5_HAS (PD5_JAMMER_BROKEN)
 			&& StartSphereTracking (UMGAH_SHIP))
 	{
+		COUNT i;
+		BOOLEAN JammerSurvivors;
+
 		NotifyOthers (UMGAH_SHIP, IPNL_ALL_CLEAR);
 		PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
 		ReinitQueue (&GLOBAL (ip_group_q));
@@ -106,15 +110,34 @@ GenerateTalkingPet_generateOrbital (SOLARSYS_STATE *solarSys,
 
 		GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
 		SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
-		CloneShipFragment (UMGAH_SHIP,
-				&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
+		/* Pale Door 5.0 Arc 1 Peace Path: 3 Static Cultist Hijack Jammer drones */
+		for (i = 0; i < 3; ++i)
+		{
+			CloneShipFragment (UMGAH_SHIP,
+					&GLOBAL (npc_built_ship_q), 0);
+		}
 		InitCommunication (UMGAH_CONVERSATION);
 
 		if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
 		{
+			JammerSurvivors = (GetHeadLink (&GLOBAL (npc_built_ship_q)) != 0);
 			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
 			ReinitQueue (&GLOBAL (npc_built_ship_q));
 			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
+
+			if (!JammerSurvivors && !PD5_HAS (PD5_JAMMER_BROKEN))
+			{
+				PD5_SET (PD5_JAMMER_BROKEN);
+				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				SET_GAME_STATE (ROSY_SPHERE, 1);
+				SET_GAME_STATE (AQUA_HELIX, 1);
+				SET_GAME_STATE (CLEAR_SPINDLE, 1);
+				SET_GAME_STATE (TALKING_PET, 1);
+				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
+				SetRaceAllied (DRUUGE_SHIP, TRUE);
+				PushBackStillness (60);
+				DeltaSISGauges (0, 0, 1500);
+			}
 		}
 
 		return true;

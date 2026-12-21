@@ -26,42 +26,42 @@ const ANCHORS_KEY = 'uqm_pale_door_anchors_v1';
 const CHAPTER_PRESETS = {
   1: {
     label: 'Act I · Lantern Arrival',
-    summary: 'Day 1 at Lantern Prime · Starter Vanguard, Pale Door Key & 2 Arilou Skiffs',
+    summary: 'Day 1 at Lantern Prime · Starter Vanguard, Pale Door Key (QuasiSpace) & 2 Arilou Skiffs',
     cta: 'Launch Expedition',
     anchorsCompleted: [],
   },
   2: {
-    label: 'Act II · Mending the Great Chime',
-    summary: 'Starts inside Veshari Bell-Spire with Restored Great Chime, 12,000 RU & upgraded Vanguard',
+    label: 'Act II · The Siphon Conspiracy',
+    summary: 'Starts at Korrak Furnace with Dead Relay Carrier Log — confront Krag & choose Peace vs Mercenary Path!',
     cta: 'Launch Chapter 2',
-    anchorsCompleted: ['chime'],
+    anchorsCompleted: ['siphon'],
   },
   3: {
-    label: 'Act III · Archivist Vance & Faraday Chamber Zero',
-    summary: 'Starts at Androsynth Echo Vault with First Haven Proof, Echo Shuttle, Harmonic Core & 6 escorts',
+    label: 'Act III · Forging Portal Spawner #2 (Abyssal Siphon)',
+    summary: 'Starts at Echo Vault with 3 Fatigue Black Boxes + Orz Phase Membrane — enter Faraday Chamber Zero!',
     cta: 'Launch Chapter 3',
-    anchorsCompleted: ['chime', 'vault'],
+    anchorsCompleted: ['siphon', 'abyssal'],
   },
   4: {
-    label: 'Act IV · Awakening the Lattice Architects',
-    summary: 'Starts at Procyon Forge with Flare Stabilizer, Harmonic Core, 1-Fuel Key & 10 allied escorts',
+    label: 'Act IV · Shadow Spire & First Dive into Under-Space',
+    summary: 'Starts at Alpha Plumbline with BOTH Portal Spawners (Pale Door Key + Abyssal Siphon) & Fused Core!',
     cta: 'Launch Chapter 4',
-    anchorsCompleted: ['chime', 'vault', 'flare'],
+    anchorsCompleted: ['siphon', 'abyssal', 'beacons'],
   },
   5: {
-    label: 'Act V · Final Assault on The Threshold',
-    summary: 'Starts at The Threshold with Fused-Core Vanguard, Echo Translator, Stillness Ward & full 12-ship coalition!',
-    cta: 'Launch Finale (Ch 5)',
-    anchorsCompleted: ['chime', 'vault', 'flare', 'lattice'],
+    label: 'Act V · Heart of Under-Space ("Below")',
+    summary: 'Spawns DIRECTLY INSIDE UNDER-SPACE (500.0 : 482.0) — 1 Tether left before The True Threshold Heart!',
+    cta: 'Dive Into Under-Space (Ch 5)',
+    anchorsCompleted: ['siphon', 'abyssal', 'beacons', 'spire'],
   },
 };
 
 const HARMONIC_ANCHORS = [
-  { id: 'chime', title: '1. Mend the Great Chime', sub: 'Buy Chime Sphere (2,500 RU) at Korrak Prime -> deliver to Veshari Bell-Spire' },
-  { id: 'vault', title: '2. Unlock Archivist Vance & Echo Vault', sub: 'Bring Deep-Crust Proof to Echo Vault -> open Stabilizer Vault & Faraday Chamber Zero' },
-  { id: 'flare', title: '3. Forge the 1-Fuel Key & Flare Stabilizer', sub: 'Salvage Anchor Core -> deliver to Arilou at Falayalaralfali (QuasiSpace)' },
-  { id: 'lattice', title: '4. Awaken the Lattice Architects', sub: 'Bring Flare Stabilizer + Harmonic Core to Procyon Forge to fuse the Vanguard spine' },
-  { id: 'threshold', title: '5. Break the Stillness at The Threshold', sub: 'Bring Echo Translator + Stillness Ward + Fused Vanguard to Planet IV-a at The Threshold' },
+  { id: 'siphon', title: '1. Unravel the Siphon Conspiracy', sub: 'Dead Relay Carrier Log -> Factor Krag -> Break Static Cult Jammer (Peace) or 2,500 RU Deal -> Harmonic Core' },
+  { id: 'abyssal', title: '2. Forge Portal Spawner #2 (Abyssal Siphon)', sub: '2+ Fatigue Black Boxes + Eta Ephemeris Orz Phase Membrane -> Archivist Vance Faraday Chamber Zero' },
+  { id: 'beacons', title: '3. Sync Twin Precursor Rainbow Beacons', sub: 'Orbit any 2 Rainbow Beacon Worlds -> Lattice Architects awaken at Delta Lattice & fuse Harmonic Core' },
+  { id: 'spire', title: '4. Unmask the Shadow Spire Projection', sub: 'Breach Alpha Plumbline (142.5 : 540.4) -> Fire Abyssal Siphon in HyperSpace to tear into Under-Space' },
+  { id: 'underspace', title: '5. Shatter 3 Abyssal Tethers & True Heart', sub: 'Inside Under-Space: break Alpha (576:442), Beta (424:448), Gamma (500:390) -> True Heart (500:615)!' },
 ];
 
 const state = {

@@ -109,6 +109,23 @@ GenerateRainbowWorld_generateOrbital (SOLARSYS_STATE *solarSys,
 		rainbow_mask |= 1 << (CurStarDescPtr->Index - RAINBOW0_DEFINED);
 		SET_GAME_STATE (RAINBOW_WORLD0, LOBYTE (rainbow_mask));
 		SET_GAME_STATE (RAINBOW_WORLD1, HIBYTE (rainbow_mask));
+
+		/* Pale Door 5.0 Arc 3: Capturing 2 distinct Rainbow Beacon frequencies unlocks Lattice Forge! */
+		{
+			COUNT found = 0;
+			UWORD m = rainbow_mask;
+			while (m) { found += (m & 1); m >>= 1; }
+			if (found >= 1 && !PD5_HAS (PD5_BEACON_1_TUNED))
+			{
+				PD5_SET (PD5_BEACON_1_TUNED);
+				PushBackStillness (45);
+			}
+			if (found >= 2 && !PD5_HAS (PD5_BEACON_2_TUNED))
+			{
+				PD5_SET (PD5_BEACON_2_TUNED);
+				PushBackStillness (60);
+			}
+		}
 	}
 
 	GenerateDefault_generateOrbital (solarSys, world);

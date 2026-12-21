@@ -50,8 +50,8 @@ DRAW 0
 FTC 3000
 
 #(Text fade-in)
-TFI When the Resonance Pulse cleared,
-a silver light filled the bridge.
+TFI When the Fused Harmonic Core
+ignited inside Under-Space...
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -62,8 +62,8 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI I thought the Threshold had
-taken us at last.
+TFI A blinding chord of white-gold
+light split the crimson abyss.
 #(Wait)
 WAIT 2000
 #(Text fade-out)
@@ -74,8 +74,20 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
+TFI I thought the True Threshold
+Heart had swallowed us at last.
+#(Wait)
+WAIT 2500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
 TFI Then the hull groaned back to
-life, humming with crystal song.
+life, singing with Precursor fire...
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -87,7 +99,7 @@ WAIT 500
 
 #(Text fade-in)
 TFI ...and Caretaker Laleel's voice
-crackled over the comm.
+crackled across the bridge comm.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -110,8 +122,8 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Tell the crew to hold on,
-she said -- the Anchor held!
+TFI Hold on, Captain -- you sealed
+the Scar of the Sa-Matra!
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -123,8 +135,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI Our escape pod had ridden the
-harmonic shockwave clean out of
-the collapsing Still Zone.
+harmonic shockwave straight up
+out of collapsing Under-Space...
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -135,8 +147,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI We had been adrift in the
-Pale Wake for six quiet days...
+TFI ...breaking back through the
+Return Rift into warm TrueSpace
+after six quiet days adrift.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -147,21 +160,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI ...before a Veshari Resonator
-and an Androsynth Echo hauled
-us home.
-#(Wait)
-WAIT 2500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI The collapse of the Threshold
-spire had shattered the Bleed...
+TFI A Veshari Resonator and an
+Androsynth Echo hauled our
+battered pod home to Lantern.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -172,8 +173,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI ...sealing the tear where the
-Voice of Below drank the stars.
+TFI Shattering the three Abyssal
+Tethers had snapped the anchor
+chains of Below forever...
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -184,8 +186,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Across forty thousand light-years,
-the expanding Still Zones halted.
+TFI ...and the destruction of the
+True Threshold Heart stitched
+the 2155 Sa-Matra wound shut.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -196,8 +199,21 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI ...and the Numbness lifted from
-Falayalaralfali like morning fog.
+TFI Across forty thousand light-years,
+the crimson Still Zones halted...
+#(Wait)
+WAIT 3500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 0
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI ...and the Shadow Spire above
+Alpha Plumbline vanished like
+smoke in morning sunlight.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -209,19 +225,7 @@ WAIT 500
 
 #(Text fade-in)
 TFI Even the Iron Penitents lowered
-their shields in silent salute.
-#(Wait)
-WAIT 3500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Their two-century Path of the
-Anchor was finally fulfilled.
+their bronze shields in salute.
 #(Wait)
 WAIT 2000
 #(Text fade-out)
@@ -232,8 +236,8 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Laleel asked me to step onto
-the Lantern's observation deck.
+TFI Their two-century Oath of the
+Anchor was finally fulfilled.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -258,8 +262,8 @@ DRAW 1
 FTC 700
 
 #(Text fade-in)
-TFI There was something burning in
-the void she wanted me to see.
+TFI Laleel asked me to step onto
+the Lantern's observation deck.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -270,10 +274,22 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI I pulled myself up from Sick Bay
-and looked through the viewport.
+TFI There was something burning in
+the void she wanted me to see.
 #(Wait)
 WAIT 4000
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 1
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI I pulled myself up from Sick Bay
+and looked through the viewport...
+#(Wait)
+WAIT 3500
 #(Text fade-out)
 TFO
 #(Draw slide; param1=ANI index)
@@ -285,7 +301,7 @@ WAIT 500
 TFI ...beyond the docking rings of
 the Lantern Waystation...
 #(Wait)
-WAIT 3500
+WAIT 3000
 #(Text fade-out)
 TFO
 #(Draw slide; param1=ANI index)
@@ -294,8 +310,9 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI Where the dark rift had throbbed
-for a thousand empty centuries...
+TFI Where the Scar of the Sa-Matra
+had bled violet fire for four
+long years...
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -306,21 +323,9 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI Laleel smiled and told me the
-Five Harmonic Anchors were
-singing in perfect unison.
-#(Wait)
-WAIT 3000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI With the Precursor Core and the
-Mycelid star-maps aligned,
+TFI Laleel smiled and showed me the
+Three Realms humming in harmony:
+TrueSpace, QuasiSpace, and Below.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -345,6 +350,19 @@ DRAW 2
 FTC 1200
 
 #(Text fade-in)
+TFI With the Twin Beacon Lattice and
+Archivist Vance's Abyssal Siphon
+locked in counter-phase,
+#(Wait)
+WAIT 4500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 2
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
 TFI the Long Door Home was opening
 at last.
 #(Wait)
@@ -360,7 +378,7 @@ WAIT 500
 TFI With a flare of incandescent
 blue-white QuasiSpace fire...
 #(Wait)
-WAIT 4500
+WAIT 3000
 #(Text fade-out)
 TFO
 #(Draw slide; param1=ANI index)
@@ -372,7 +390,7 @@ WAIT 500
 TFI ...a stable, shimmering archway
 bloomed between the stars.
 #(Wait)
-WAIT 3000
+WAIT 4000
 #(Text fade-out)
 TFO
 #(Draw slide; param1=ANI index)
@@ -384,7 +402,7 @@ WAIT 500
 TFI ...and through it shone the warm,
 familiar constellations of Sol.
 #(Wait)
-WAIT 4000
+WAIT 3000
 #(Text fade-out)
 TFO
 #(Draw slide; param1=ANI index)
@@ -405,9 +423,9 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI Veshari bells, Korrak barges,
-Mycelid pods, and Androsynth
-survivors stood side by side.
+TFI Veshari bells, Mycelid pods,
+Androsynth Echoes, and smiling
+Orz cruisers formed an honor guard.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -418,20 +436,9 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI The Pale Drift was no longer
-a graveyard of forgotten worlds...
-#(Wait)
-WAIT 3000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 2
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI ...it was a bridge between two
-arms of the living galaxy.
+TFI Even Factor Krag sent a barrel
+of Korrak foundry cider aboard
+(and only billed us half price).
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -442,8 +449,8 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI We stayed at Lantern Prime long
-enough to refit the Vanguard...
+TFI The Pale Drift was no longer
+a wound left by the Sa-Matra...
 #(Wait)
 WAIT 2000
 #(Text fade-out)
@@ -454,8 +461,8 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI ...and share one last mug of
-Krell's overpriced Bridge tea...
+TFI ...it was a bridge uniting two
+arms of the living galaxy.
 #(Wait)
 WAIT 4500
 #(Text fade-out)
@@ -466,8 +473,8 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI ...while Archivist Vance logged
-the final Echoes of exile.
+TFI We stayed at Lantern Prime long
+enough to refit the Vanguard...
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -494,32 +501,32 @@ FTC 0
 WAIT 1000
 
 #(Text fade-in)
+TFI ...and share one last mug of
+Krell's overpriced Bridge tea...
+#(Wait)
+WAIT 2500
+#(Text fade-out)
+TFO
+#(Clear screen)
+CLS
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI ...while Archivist Vance archived
+the final charts of Under-Space.
+#(Wait)
+WAIT 2500
+#(Text fade-out)
+TFO
+#(Clear screen)
+CLS
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
 TFI ...until the day we crossed the
 Pale Door back toward Earth.
-#(Wait)
-WAIT 2500
-#(Text fade-out)
-TFO
-#(Clear screen)
-CLS
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI I will never forget that bright
-archway against the dark.
-#(Wait)
-WAIT 2500
-#(Text fade-out)
-TFO
-#(Clear screen)
-CLS
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Wait, Captain -- what happened
-to the Eleventh Rainbow World?
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -544,8 +551,8 @@ DRAW 3
 FTC 700
 
 #(Text fade-in)
-TFI Yeah! Did the Precursors really
-leave a trail past the Drift?
+TFI I will never forget that bright
+archway shining against the dark.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -556,10 +563,23 @@ DRAW 3
 WAIT 500
 
 #(Text fade-in)
-TFI And what did Scout Clench do
-when he saw Earth again?
+TFI Wait, Captain -- what did the
+Orz say sleeps even deeper than
+Under-Space?
 #(Wait)
 WAIT 2500
+#(Text fade-out)
+TFO
+#(Draw slide; param1=ANI index)
+DRAW 3
+#(Wait)
+WAIT 500
+
+#(Text fade-in)
+TFI Yeah! And where did the Eleventh
+Rainbow Beacon signal come from?
+#(Wait)
+WAIT 5000
 #(Text fade-out)
 TFO
 #(Draw slide; param1=ANI index)
@@ -571,19 +591,6 @@ WAIT 500
 TFI Well... we meant to fly straight
 home to Sol Station...
 #(Wait)
-WAIT 5000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI ...but Krell's beacon chart lit
-up with one last signal beyond
-the far rim...
-#(Wait)
 WAIT 4000
 #(Text fade-out)
 TFO
@@ -593,8 +600,9 @@ DRAW 3
 WAIT 500
 
 #(Text fade-in)
-TFI ...calling out from a star
-no human chart had ever named.
+TFI ...but both Portal Spawners just
+lit up with one new frequency
+past the outer rim...
 #(Wait)
 WAIT 3000
 #(Text fade-out)

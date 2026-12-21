@@ -174,13 +174,18 @@ Buy (RESPONSE_REF R)
 #define KORRAK_SPHERE_RU_COST 2500
 	else if (PLAYER_SAID (R, buy_rosy_sphere))
 	{
-		/* Beyond the Pale Door: Buy Chime Sphere cleanly with 2,500 RU salvage credit
-		 * (no forced human slave-trading!), or fall back to crew barter if short on RU */
+		/* Pale Door 5.0 Arc 1 — Mercenary Path: Buy the intact Veshari Tuning Matrix
+		 * & 2 Korrak Dredgers from Factor Krag for 2,500 RU (bypasses Static Cult jammer,
+		 * at the cost of Mycelid alliance!). */
 		if (GLOBAL_SIS (ResUnits) >= KORRAK_SPHERE_RU_COST)
 		{
 			DeltaSISGauges (0, 0, -KORRAK_SPHERE_RU_COST);
 			SET_GAME_STATE (ROSY_SPHERE_ON_SHIP, 1);
 			SET_GAME_STATE (ROSY_SPHERE, 1);
+			SET_GAME_STATE (ULTRON_CONDITION, 4); /* Complete Tuning Matrix — no 3-part fetch! */
+			PD5_SET (PD5_KRAG_MERC_DEAL);
+			SetRaceAllied (DRUUGE_SHIP, TRUE);
+			AddEscortShips (DRUUGE_SHIP, 2);
 
 			NPCPhrase (BOUGHT_SPHERE);
 		}
@@ -192,6 +197,8 @@ Buy (RESPONSE_REF R)
 			SlaveryCount += ARTIFACT_CREW_COST;
 			SET_GAME_STATE (ROSY_SPHERE_ON_SHIP, 1);
 			SET_GAME_STATE (ROSY_SPHERE, 1);
+			SET_GAME_STATE (ULTRON_CONDITION, 4);
+			PD5_SET (PD5_KRAG_MERC_DEAL);
 
 			NPCPhrase (BOUGHT_SPHERE);
 		}
@@ -725,11 +732,12 @@ Intro (void)
 				NPCPhrase (ENOUGH_FRAGMENTS);
 			SET_GAME_STATE (SCANNED_FRAGMENTS, 1);
 		}
-		if (GET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP)
+		if ((GET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP) || PD5_HAS (PD5_CLUE_RELAY_LOG))
 				&& !GET_GAME_STATE (SCANNED_CASTER))
 		{
 			NPCPhrase (SCAN_DRUUGE_CASTER);
 			SET_GAME_STATE (SCANNED_CASTER, 1);
+			PD5_SET (PD5_KRAG_BLACKMAIL);
 		}
 		if (GET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP)
 				&& !GET_GAME_STATE (SCANNED_SPAWNER))

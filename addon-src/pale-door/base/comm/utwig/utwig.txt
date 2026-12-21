@@ -145,16 +145,18 @@ Such dissonance demands immediate silencing!
 I am Captain <% state.sis.getCaptainName() %> of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>. We came through the Pale Door to stop the Stillness.
 
 #(WOULD_BE_HAPPY_BUT)	utwig-026.ogg
-Your voice crackles with living static! In brighter ages we would have rung every spire in welcome.
-Alas... our Great Chime lies broken, and despair has hollowed out our choir.
+We grieve, Captain! Someone siphoned our sacred Veshari Tuning Matrix
+out of Bell-Spire, silencing the counter-chord that holds the Stillness
+at bay. Trace the Korrak Carrier Log from the Dead Relay and uncover who
+stole it -- bring back an intact Tuning Matrix and the Harmonic Core is yours!
 
 #(why_sad)
 What happened to the Veshari Great Chime?
 
 #(ULTRON_BROKE)	utwig-027.ogg
-The Korrak scrap-lords tricked us in trade and pried three resonant crystals from our Great Chime!
-Our partners -- the Mycelid Chorus at <% comm.getStarName("Beta Librae", "supox") %> -- rescued the cracked husk
-and remember where all three missing crystals now lie. Speak with them, Captain!
+Not shattered into three trinkets this time -- our entire Tuning Matrix
+was siphoned off in one clean heist! Confront Factor Krag with the Dead
+Relay Carrier Log to learn who forced his hand.
 
 #(what_ultron)
 What exactly is the Great Chime?
@@ -272,10 +274,11 @@ The Resonance Fleet
 The Drift of <% state.sis.getCaptainName() %>
 
 #(HAPPY_DAYS)	utwig-041.ogg
-OH!! DO YOU HEAR THAT OVERTONE?!
-THE GREAT CHIME LIVES!! Every crystal spire on Bell-Spire is ringing in pure gold!
-The Stillness Sphere is retreating! Captain, claim the Precursor Harmonic Core at <% comm.getStarName("Zeta Hyades", "bomb") %> with our eternal blessing --
-then carry it to the Lattice Architects at <% comm.getStarName("Procyon", "chmmr") %> for final fusion!
+THE TUNING MATRIX SINGS AGAIN!! Listen to Bell-Spire ring across the Drift!
+As promised, Captain, we are transferring the Precursor HARMONIC CORE
+from our vault at <% comm.getStarName("Zeta Hyades", "bomb") %> directly
+into your Vanguard right now -- no wasted detours! Our Resonators rally
+to your banner, and the Stillness recoils from our song!
 
 #(OK_ATTACK_KOHRAH)	utwig-042.ogg
 WAIT!! LISTEN TO THAT CHORD!!

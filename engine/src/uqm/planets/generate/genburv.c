@@ -212,7 +212,8 @@ GenerateBurvixese_pickupEnergy (SOLARSYS_STATE *solarSys,
 {
 	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
 	{
-		// Standard ruins report
+		/* Pale Door 5.0 Arc 2: Recover Fatigue Black Box #2 from Relay ruins */
+		PD5_SET (PD5_FATIGUE_BOX_2);
 		GenerateDefault_landerReportCycle (solarSys);
 		return false;
 	}
@@ -224,6 +225,8 @@ GenerateBurvixese_pickupEnergy (SOLARSYS_STATE *solarSys,
 		GenerateDefault_landerReport (solarSys);
 		SetLanderTakeoff ();
 
+		/* Pale Door 5.0 Arc 1: Intercepted Carrier Log proves Korrak freighter stole Tuning Matrix */
+		PD5_SET (PD5_CLUE_RELAY_LOG);
 		SET_GAME_STATE (BURVIXESE_BROADCASTERS, 1);
 		SET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP, 1);
 

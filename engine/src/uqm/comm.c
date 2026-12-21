@@ -2197,7 +2197,58 @@ RaceCommunication (void)
 	else if (inHQSpace ())
 	{
 		ReinitQueue (&GLOBAL (npc_built_ship_q));
-		if (GET_GAME_STATE (ARILOU_SPACE_SIDE) >= 2)
+		if (inUnderSpace ())
+		{
+			COUNT tether = PD5_GET_PENDING_TETHER ();
+			if (tether >= 1 && tether <= 3)
+			{
+				PD5_SET_PENDING_TETHER (0);
+				CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				if (DIFFICULTY != EASY)
+					CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				CloneShipFragment (ORZ_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				SET_GAME_STATE (BATTLE_SEGUE, 1);
+				InitCommunication (BLACKURQ_CONVERSATION);
+				if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+						&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0
+						&& GetHeadLink (&GLOBAL (npc_built_ship_q)) == 0)
+				{
+					if (tether == 1) PD5_SET (PD5_TETHER_ALPHA_BROKEN);
+					else if (tether == 2) PD5_SET (PD5_TETHER_BETA_BROKEN);
+					else if (tether == 3) PD5_SET (PD5_TETHER_GAMMA_BROKEN);
+					PushBackStillness (120);
+					DeltaSISGauges (0, 0, 2500);
+					log_add (log_Info,
+							"Pale Door 5.0: Shattered Under-Space Abyssal Tether %u (%d/3)!",
+							tether, (int)PD5_TETHERS_COUNT ());
+				}
+				return;
+			}
+			else if (tether == 4)
+			{
+				PD5_SET_PENDING_TETHER (0);
+				CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				SET_GAME_STATE (BATTLE_SEGUE, 0);
+				InitCommunication (BLACKURQ_CONVERSATION);
+				return;
+			}
+			/* Random Under-Space hunter globe: fall through to HeadEncounter below */
+			{
+				ENCOUNTER *EncounterPtr;
+				hEncounter = GetHeadEncounter ();
+				if (!hEncounter)
+					return;
+				LockEncounter (hEncounter, &EncounterPtr);
+				for (i = 0; i < EncounterPtr->num_ships; ++i)
+				{
+					CloneShipFragment (EncounterPtr->race_id,
+							&GLOBAL (npc_built_ship_q),
+							EncounterPtr->ShipList[i].crew_level);
+				}
+				UnlockEncounter (hEncounter);
+			}
+		}
+		else if (GET_GAME_STATE (ARILOU_SPACE_SIDE) >= 2)
 		{
 			InitCommunication (ARILOU_CONVERSATION);
 			return;

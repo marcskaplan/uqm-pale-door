@@ -42,9 +42,10 @@ Hah! Smart captain! Never arm-wrestle a Korrak Dredger over prime salvage!
 Whoa there -- your escort bay is packed solid! Clear a slot before buying a Korrak Dredger!
 
 #(TRADE_FOR_SPHERE)	druuge-008.ogg
-Aha! Eyeing that singing rose-quartz Chime Sphere we liberated from the Veshari, are you?
-No need to sell your own crew, Captain -- the Korrak Syndicate respects clean metal!
-Pay us 2,500 Resource Units in refined salvage and the Chime Sphere is yours on the spot!
+Smart pragmatism, Captain. Hand over 2,500 RU salvage credit and I'll
+transfer the intact Veshari Tuning Matrix straight to your hold along
+with two Korrak Dredgers. No Static Cult dogfight -- though Root-Speaker
+Moss of the Mycelids won't forgive you for skipping the Jammer.
 
 #(no_way)
 Pass. Keep your furnace-deals for someone else.
@@ -64,8 +65,9 @@ One singing Chime Sphere, crated in asbestos foam, heading straight to your hold
 Remind me what makes that Chime Sphere worth 2,500 RU.
 
 #(SPHERE_IS)	druuge-011.ogg
-A flawless Precursor Chime Sphere -- humming right at the frequency the Veshari weep for.
-2,500 RU and it rides out in your Vanguard's hold.
+It's the complete Veshari Tuning Matrix -- no three-piece scavenger hunt
+required. Deliver it to Cantor Sola at Bell-Spire and they'll hand over
+the Harmonic Core on the spot.
 
 #(WE_SELL_FOR_CREW)	druuge-012.ogg
 For the Chime Sphere we take 2,500 RU straight from your Lantern ledger -- zero crew lost!
@@ -134,9 +136,9 @@ Hah! Careful where you point those three prongs, Captain --
 last apprentice who tapped it blew out every lightbulb on Deck 4! Enjoy your genuine Drift relic!
 
 #(BOUGHT_SPHERE)	druuge-025.ogg
-Watch me unclamp this beauty from its slag-cradle... listen to that crystal ring!
-The Veshari Chime Sphere is officially yours, Captain -- go wake Bell-Spire back up
-before the Stillness turns this whole neighborhood into a library!
+Pleasure doing mercenary business, Captain! The intact Veshari Tuning
+Matrix and two Korrak Dredgers are yours. Fly straight to Cantor Sola
+at Bell-Spire to claim your Harmonic Core!
 
 #(repeat_what_to_sell)
 Run down your Korrak salvage inventory one more time.
@@ -193,11 +195,9 @@ Claim-jumpers! Scrap-thieves! Sound the Foundry sirens and light 'em up!
 We remember what you pulled, pirate! Today your Precursor hull feeds the Korrak smelters!
 
 #(INITIAL_TRADE_WORLD_HELLO)	druuge-037.ogg
-Welcome to Korrak Prime -- loudest furnace in the Pale Drift!
-You know why the Stillness hasn't turned the Korrak Syndicate Numb, Captain?
-Because nothing stays quiet when forty thousand blast-furnaces and debt-auctions are roaring!
-We hoard the finest Precursor scrap in the cluster -- including the Veshari's Chime Sphere (2,500 RU).
-Care to make a deal?
+Factor Krag of the Korrak Syndicate, Captain. Put your cannons away.
+Everyone in the Drift blames me for draining the Veshari Tuning Matrix,
+yet nobody asks who put a gun to our furnaces. Got salvage or proof?
 
 #(SSQ_TRADE_WORLD_HELLO_1)	druuge-038.ogg
 Back at the Korrak Trade Spire! Every relic has a price -- what are you spending?
@@ -240,9 +240,14 @@ Hey now -- are those volatile Precursor core-shell fragments in your cargo bay?
 Our metallurgists would trade a shiny new Korrak Dredger for a sample!
 
 #(SCAN_DRUUGE_CASTER)	druuge-048.ogg
-Hold everything!! That's one of our vintage Korrak High-Output Signal Casters in your bay!
-Lost it years ago during the beacon-decoy stunt -- finders keepers by Syndicate law, sure,
-but hand it back and we'll fill every last fuel tank on the Vanguard to the brim!
+By the slag-pits -- that's our stolen Korrak Carrier Log! Fine, Captain,
+you caught me red-handed. The Static Cultists at Beta Orionis locked a
+Hijack Jammer onto our foundry network and blackmailed me into siphoning
+the Veshari Tuning Matrix! Now you have TWO choices: fly to Beta Orionis
+and smash their 3-drone Jammer to free us ALL (the Veshari, Mycelids, and
+Korrak will unite behind you!) -- OR buy my spare intact Tuning Matrix plus
+two Korrak Dredgers right now for 2,500 RU, and let the Mycelids fend for
+themselves. Your call, Captain!
 
 #(SCAN_ARILOU_SPAWNER)	druuge-049.ogg
 WAIT A SECOND -- is that an Arilou Pale Door Key humming on your deck?!
@@ -298,7 +303,7 @@ I'll take that Three-Pronged Harmonic Fork.
 Let's buy the Glowing Salvage Rod.
 
 #(buy_rosy_sphere)
-We want to buy the Veshari Chime Sphere (2,500 RU).
+Mercenary Deal: Buy the intact Veshari Tuning Matrix + 2 Dredgers (2,500 RU).
 
 #(done_buying)
 That's all we need to buy right now.
