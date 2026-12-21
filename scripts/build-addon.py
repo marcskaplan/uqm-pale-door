@@ -476,6 +476,15 @@ def main():
         build_rmp(z)
     pack_uqm()
 
+    # Keep the in-browser Story & Comm Reader JSON synced with compiled dialogue/cutscene text
+    import importlib.util
+    exporter_path = ROOT / "scripts" / "export-story-reader.py"
+    if exporter_path.exists():
+        spec = importlib.util.spec_from_file_location("export_story_reader", exporter_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.build_reader_json()
+
 
 if __name__ == "__main__":
     main()

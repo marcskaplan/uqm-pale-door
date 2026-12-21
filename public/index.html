@@ -28,6 +28,8 @@
       <button id="btn-audio" class="btn-ghost hidden" title="Toggle Audio">Sound: On</button>
       <button id="btn-render-mode" class="btn-ghost hidden" title="Toggle Crisp/Smooth Scaling">Crisp Pixels</button>
       <button id="btn-touch" class="btn-ghost hidden" title="Toggle On-Screen Controls">Touch Pad</button>
+      <button id="btn-warp-guide" class="btn-ghost btn-accent-ghost" title="Seed 215908 Bubble Warp Coordinates">Warp Guide</button>
+      <button id="btn-open-reader" class="btn-ghost" title="Read all 17 factions, 33 ruins & 6 cutscenes in-browser">Story Reader</button>
       <button id="btn-controls-modal" class="btn-ghost" title="Flight Controls">Controls</button>
       <button id="btn-console" class="btn-ghost" title="Toggle Engine Log">Log</button>
       <button id="btn-fullscreen" class="btn-ghost hidden" title="Fullscreen">Fullscreen</button>
@@ -65,6 +67,7 @@
               <button id="btn-launch-main" class="btn-primary">Launch Expedition</button>
               <button id="btn-launch-load" class="btn-secondary">Load Saved Drift</button>
               <button id="btn-launch-melee" class="btn-secondary">Super Melee</button>
+              <button id="btn-hero-reader" class="btn-secondary btn-reader-cta">Story Reader</button>
             </div>
 
             <div class="telemetry-strip">
@@ -81,6 +84,18 @@
                 <span class="telemetry-val" id="meta-offline-status">Preparing...</span>
               </div>
             </div>
+          </div>
+
+          <div class="explorer-strip" id="explorer-strip">
+            <label class="explorer-toggle" for="opt-story-explorer-hero">
+              <input type="checkbox" id="opt-story-explorer-hero" />
+              <span class="explorer-switch" aria-hidden="true"></span>
+              <span class="explorer-copy">
+                <strong>Story Explorer Mode <span class="explorer-pill" id="explorer-pill">OFF</span></strong>
+                <span class="explorer-desc">Auto-enables Bubble Warp (instant StarMap teleport), God Mode, Infinite Fuel/RU/Credits &amp; paused Stillness timer so you can tour every faction in minutes.</span>
+              </span>
+            </label>
+            <button type="button" id="btn-hero-warp-guide" class="btn-ghost small">View Warp Guide →</button>
           </div>
         </div>
       </div>
@@ -113,6 +128,7 @@
     <section id="command-deck" class="command-deck">
       <nav class="deck-tabs" role="tablist">
         <button class="tab-btn active" data-tab="codex" role="tab" aria-selected="true">Pale Drift Codex</button>
+        <button class="tab-btn" data-tab="reader" role="tab" aria-selected="false">Story &amp; Comm Reader</button>
         <button class="tab-btn" data-tab="display" role="tab" aria-selected="false">Display &amp; Audio</button>
         <button class="tab-btn" data-tab="saves" role="tab" aria-selected="false">Saves &amp; Offline</button>
         <button class="tab-btn" data-tab="controls" role="tab" aria-selected="false">Flight Controls</button>
@@ -145,7 +161,7 @@
           </div>
         </div>
 
-        <h3 class="section-heading">The Lantern &amp; All 11 Pale Drift Factions</h3>
+        <h3 class="section-heading">The Lantern &amp; All 14 Pale Drift Factions</h3>
         <div class="dossier-grid">
           <article class="dossier-card">
             <img src="/img/lantern-station.jpg" alt="The Lantern of Falayalaralfali orbiting sapphire Lantern Prime" loading="lazy" />
@@ -263,10 +279,122 @@
               <p>Not a conquering empire, but a serene cosmic erasure drinking memory and curiosity from QuasiSpace. Its live Stillness Sphere expands across the StarMap until your Anchors push it back.</p>
             </div>
           </article>
+
+          <article class="dossier-card">
+            <img src="/img/echo-translator.jpg" alt="Echo Translator — Precursor psychic relay relic" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Wave 2 · Cargo Bay 3</span>
+              <h4>Echo Translator</h4>
+              <p>An awakened Precursor-era psychic tuning relic recovered from the Static Cult Tower. Translates the Stillness's harmonic key and guides the Vanguard through the Threshold.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/static-cultist.jpg" alt="The Static Cultists — Signal scavengers" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Wave 2 · Static Cult Tower</span>
+              <h4>The Static Cultists</h4>
+              <p>Antenna-crowned signal scavengers broadcasting white-noise prayers to drown out the Bleed — until the Echo Translator hijacked their tower into an eerie trance.</p>
+            </div>
+          </article>
+
+          <article class="dossier-card">
+            <img src="/img/relay-drone.jpg" alt="Corrupted Relay Drones — Precursor survey beacons" loading="lazy" />
+            <div class="dossier-body">
+              <span class="dossier-role">Wave 2 · Roaming HyperSpace</span>
+              <h4>Corrupted Relay Drones</h4>
+              <p>Runaway hexagonal survey probes left over from the Drift's fall. Their scrambled hails leak fragmented Pale Drift black-box coordinates right before their defensive lasers fire.</p>
+            </div>
+          </article>
         </div>
       </div>
 
-      <!-- TAB 2: DISPLAY & AUDIO -->
+      <!-- TAB 2: INTERACTIVE STORY & COMM READER -->
+      <div id="tab-reader" class="tab-panel">
+        <div class="reader-top-bar">
+          <div>
+            <h3>Interactive Pale Drift Story &amp; Comm Reader</h3>
+            <p class="muted" id="reader-subtitle">Browse all 17 faction comm trees, 33 planetary discovery logs, and 6 cutscenes straight from the compiled Pale Door pack — no 20-hour flight required.</p>
+          </div>
+          <div class="reader-subtabs" role="tablist">
+            <button type="button" class="reader-subtab active" data-reader-view="factions">Factions &amp; Comms <span class="count-pill" id="count-factions">17</span></button>
+            <button type="button" class="reader-subtab" data-reader-view="landers">Planetary Ruins <span class="count-pill" id="count-landers">33</span></button>
+            <button type="button" class="reader-subtab" data-reader-view="cutscenes">Cutscenes &amp; Endings <span class="count-pill" id="count-cutscenes">6</span></button>
+          </div>
+        </div>
+
+        <div id="reader-loading" class="reader-loading">Loading Pale Drift dialogue archives...</div>
+
+        <!-- VIEW 1: FACTIONS & COMMS -->
+        <div id="reader-view-factions" class="reader-view hidden">
+          <div class="reader-factions-layout">
+            <aside class="reader-faction-list" id="reader-faction-list" aria-label="Pale Drift Factions"></aside>
+
+            <div class="reader-comm-pane">
+              <div class="comm-bridge-header" id="comm-bridge-header"></div>
+
+              <div class="comm-toolbar">
+                <input type="search" id="reader-search" class="reader-input" placeholder="Search dialogue text or #TAG..." aria-label="Search dialogue" />
+                <label class="toggle-row compact">
+                  <input type="checkbox" id="reader-bespoke-only" checked />
+                  <span>Bespoke Only</span>
+                </label>
+                <select id="reader-speaker-filter" class="reader-select" aria-label="Filter by speaker">
+                  <option value="all" selected>All Lines</option>
+                  <option value="npc">Alien / NPC Only</option>
+                  <option value="player">Captain Prompts Only</option>
+                </select>
+                <button type="button" id="btn-reader-step-mode" class="btn-ghost small" title="Switch between scrollable script and step-by-step comm simulator">Step-Through: Off</button>
+              </div>
+
+              <div class="reader-highlights" id="reader-highlights"></div>
+
+              <div id="reader-step-bar" class="reader-step-bar hidden">
+                <button type="button" id="btn-step-prev" class="btn-secondary small">◀ Prev Line</button>
+                <span id="reader-step-counter" class="step-counter">Line 1 / 1</span>
+                <button type="button" id="btn-step-next" class="btn-secondary small">Next Line ▶</button>
+              </div>
+
+              <div class="reader-dialogue-list" id="reader-dialogue-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: PLANETARY RUINS (33 LANDER LOGS) -->
+        <div id="reader-view-landers" class="reader-view hidden">
+          <div class="comm-toolbar">
+            <input type="search" id="reader-lander-search" class="reader-input" placeholder="Search 33 planetary discovery logs (e.g. Chime, Vance, Penitent, Stillness)..." aria-label="Search planetary logs" />
+            <select id="reader-lander-cat" class="reader-select" aria-label="Filter log category">
+              <option value="all" selected>All Categories (33)</option>
+              <option value="Energy">Energy Signatures</option>
+              <option value="Bio">Bio Signatures</option>
+            </select>
+            <span class="muted" id="reader-lander-count"></span>
+          </div>
+          <div class="lander-grid" id="reader-lander-grid"></div>
+        </div>
+
+        <!-- VIEW 3: CUTSCENES & ENDINGS (6) -->
+        <div id="reader-view-cutscenes" class="reader-view hidden">
+          <div class="cutscene-selector" id="reader-cutscene-tabs"></div>
+          <div class="cutscene-stage">
+            <div class="cutscene-stage-head">
+              <div>
+                <h4 id="cutscene-title">Opening Story Crawl</h4>
+                <span class="muted" id="cutscene-meta"></span>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-cutscene-all" class="btn-ghost small">Show All Slides</button>
+                <button type="button" id="btn-cutscene-prev" class="btn-secondary small">◀ Prev Slide</button>
+                <button type="button" id="btn-cutscene-next" class="btn-secondary small">Next Slide ▶</button>
+              </div>
+            </div>
+            <div id="cutscene-slides-body" class="cutscene-slides-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DISPLAY & AUDIO -->
       <div id="tab-display" class="tab-panel">
         <div class="settings-grid">
           <div class="settings-group">
@@ -307,6 +435,10 @@
 
           <div class="settings-group">
             <h4>Pale Drift Features</h4>
+            <label class="toggle-row highlight-toggle">
+              <input type="checkbox" id="opt-story-explorer" />
+              <span>Story Explorer Mode (Bubble Warp, God Mode, Infinite Fuel/RU/Credits, Stillness Paused)</span>
+            </label>
             <label class="toggle-row">
               <input type="checkbox" id="opt-subtitles" checked />
               <span>Dialogue Subtitles (Required for Pale Door story)</span>
@@ -447,6 +579,33 @@
         </ul>
       </div>
     </div>
+  </div>
+
+  <div id="warp-drawer" class="warp-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="warp-drawer-title">
+    <aside class="warp-drawer">
+      <div class="warp-drawer-header">
+        <div>
+          <span class="eyebrow">Seed 215908 · Story Explorer Atlas</span>
+          <h3 id="warp-drawer-title">Pale Drift Bubble Warp Guide</h3>
+        </div>
+        <button type="button" id="btn-close-warp" class="btn-ghost small">Close ✕</button>
+      </div>
+
+      <div class="warp-drawer-status" id="warp-drawer-status"></div>
+
+      <div class="warp-howto">
+        <strong>How Bubble Warp Works (with Story Explorer Mode ON):</strong>
+        <ol>
+          <li>Launch into HyperSpace and press <kbd>Esc</kbd> → <strong>StarMap</strong>.</li>
+          <li>Aim the cursor at any target coordinate below (or press <kbd>Enter</kbd> on a star).</li>
+          <li>Confirm to <strong>instant-teleport</strong> directly to that star — zero fuel, God Mode active, Infinite RU &amp; Melnorme Credits!</li>
+        </ol>
+      </div>
+
+      <div class="warp-list" id="warp-guide-list">
+        <p class="muted">Loading Seed 215908 star atlas...</p>
+      </div>
+    </aside>
   </div>
 
   <script src="/app.js"></script>
