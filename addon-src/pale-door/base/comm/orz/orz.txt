@@ -17,29 +17,24 @@ Oh no, no! *Stillness* is the *Quiet Neighbor* down *Below* -- very rude, eats a
 Orz like *dancing* and *noisy campers*! If *Quiet Neighbor* makes the Drift *flat*, nobody plays!
 
 #(ALLIED_HOMEWORLD_HELLO_1)	orz-003.ogg
-Hello to our *house*. Do you feel *better* yet?
-If you are *campers* you will enjoy *the change*, but maybe not yet.
-It is best if many happy Orz are coming to your *house*.
-Let's *spitting* the fun words for several *pieces* and then surprising things!!!
+Hello to Smiling Reef *house*! Do your *loud bubbles* feel *brighter* yet?
+Now that you are *campers* we keep the *Quiet Neighbor* off our *reef* together!
+Let us *spit* noisy words for several *pieces* and make the Stillness *frumple*!!
 
 #(ALLIED_HOMEWORLD_HELLO_2)	orz-004.ogg
-This is my *house*. Do you want to know a *secret*? Do not *think* it is *not campers*.
-You are so many *lonely* *juicy* *bubbles*. It is so sad.
-Now that you are *campers* you will have more *parties*...
-...and no more *sad* *lonely* *bubbles*.
-This is the *secret*.
+Welcome back to my *house*! Do you want a *secret* about *below*?
+Every star in this Drift is a *lonely juicy bubble* waiting for the *Quiet Neighbor* to drink it.
+Only *campers* who make *loud parties* stay un-drunk! That is the *secret*.
 
 #(ALLIED_HOMEWORLD_HELLO_3)	orz-005.ogg
-Happy to come to my *house* some more times. I am Orz.
-I do not have the name because I am Orz. Orz is the name.
-Do you want to *squirt*?
-If you want to, then you do. It is best, I know it.
+Happy to poke back into my *house*! I am Orz -- no little name, only *fingers*!
+Do you want to *squirt* bright static into the Pale Drift?
+It makes the *Quiet Neighbor* itch so nicely!
 
 #(ALLIED_HOMEWORLD_HELLO_4)	orz-006.ogg
-Happy to come to my *house* some more times. I am Orz.
-I do not have the name because I am Orz. Orz is the name.
-Do you want to *squirt*?
-If you want to, then you do. It is best, I know it.
+Happy to poke back into my *house*! I am Orz -- no little name, only *fingers*!
+Do you want to *squirt* bright static into the Pale Drift?
+It makes the *Quiet Neighbor* itch so nicely!
 
 #(ALLIED_SPACE_HELLO_1)	orz-007.ogg
 Hello *loud friend*! Still making *glorious static* against the *Quiet Neighbor*?
@@ -54,7 +49,7 @@ Your *Vanguard* hums like a *bright bell*! Even *Below* can hear it!
 Watch out for *Still Zones*, silly friend -- too *flat*, not enough *party*!
 
 #(whats_up_ally)
-Uh.....Hi there. Its good to see you again....I think.
+Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling Reef?
 
 #(GENERAL_INFO_ALLY_1)	orz-011.ogg
 The *Arilou* built tiny windows in *QuasiSpace* so *Quiet Neighbor* wouldn't notice.
@@ -72,54 +67,36 @@ always tearing *holes* without knocking!
 When you shut the *Threshold*, *Quiet Neighbor* goes back to sleep -- and *Orz* keep dancing!
 
 #(more_about_you)
-I'm afraid I'm still not exactly clear on who you are and where you're from.
+I'm still trying to wrap my head around what the Orz actually are and where you come from.
 
 #(ABOUT_US_1)	orz-015.ogg
-You are a *silly* *camper*. I am always Orz.
-If I was not Orz, then I would not be, but of course I am Orz.
-We are from the *outside*. Also the Arilou *quick babies* are from *outside*.
-It is the same, but not.
-Orz are from *below*, Arilou are from *above*.
-Orz does not like Arilou. Arilou are too much trouble.
-We can not have *parties* when Arilou always *jumping in front*.
-It makes Orz *frumple* so much.
-These are *fat* words. Do you want to play this some more?
+You are such a *sticky* *camper*! I am always Orz.
+We reach up from *below* the star-lanes; the Arilou *silver babies* drop down from *above*.
+Same *outside*, opposite sides of the *Pale Door*!
+Orz do not like Arilou -- always *shutting doors* and *jumping in front* of our *parties*!
+Even worse is the *Quiet Neighbor* leaking through the Threshold -- makes Orz so *frumple*!
 
 #(ABOUT_US_2)	orz-016.ogg
-I will tell again the many *pieces*. You do not know *special things*.
-Here is some. *Time* is not one but many.
-*Space* is many. *Colors* are many. You are so *sticky*.
-You cannot *slide* like Orz from *outside* to *inside* and *in between*.
-It is sad, but Orz can *pull* the *campers* after being *connected*.
-This is soon.
-Orz are trying to *pull* the Androsynth, but they are so *silly*, they do not want.
-Arilou can *slide*. Also Taalo. Many can *slide*, but Orz are better of course.
+Listen with your *heavy ears*: *time* is not one flat ribbon, *space* is not one cold room.
+You are glued inside *slow time*, while Orz *slide* between *above*, *below*, and *in between*.
+Once we tried to *pull* the Androsynth down for a *forever party* --
+but the clever *bubbles* slipped right through the Arilou *Pale Door* into this Drift!
+Arilou can *slide*. Precursors could *slide*. Even the *Quiet Neighbor* slides... badly.
 
 #(ABOUT_US_3)	orz-017.ogg
-Here is *good news*!
-Six or nine *pieces* ago, myself the Orz did not even *smell* your *level*.
-Can you believe? It is so silly! It is such a *happy town*.
-Then the Androsynth made some *slippery places* and then Orz can *smell* it.
-It *smells* so good Orz are surprised!
-I, myself pushed the *fingers* into the *new town* and there are so many *campers*.
-First the VUX, but they are such *silly cows*
-they ask so much about the Androsynth we must *dance* with them.
-Then we can *smell* the Arilou. Again they are *jumping in front*.
-It is always! Nnnnggaaahhhhh!
-There is *juice squeezing* and then we are not so *frumple*.
-Finally we find you, the *happy campers* and the Taalo *playground* for sliding through.
-Where are the Taalo? There they are. It is too much fun.
-We are too happy, in this *slow time* *heavy space*. It is a better *level* for games.
-This is the everything story. Now you know.
+Here is the *everything story* of the Smiling Reef!
+Six or nine *pieces* ago, Orz did not even *smell* this Pale Drift.
+Then the fleeing Androsynth punched a *slippery hole* through QuasiSpace and -- oh! -- it *smelled* delicious!
+I pushed my *fingers* up into this *new town* to find *campers*...
+and bumped straight into the *Quiet Neighbor* drinking all the colors off the stars!
+Nnnnggaaahhhhh! You cannot have a *party* in a *dead room*!
+Then you loud *Vanguard campers* tumbled through the Pale Door right onto the *Ward Playground*!
+So noisy! So bright! Better *level* for games!
 
 #(ABOUT_US_4)	orz-018.ogg
-I am already telling the everything story. It is too much.
-You do not asking about us the many.
-Next it is the *party* and you will *become*.
-It is best.
-After this you are so *happy* you do not ask the many questions.
-Do you anticipate? Yes! You do!
-I am too *tired* the *silly* word *game*.
+I already *spit* the whole *everything story*! Your *heavy head* is full!
+First we chase the *Quiet Neighbor* back down the Threshold.
+AFTER that... maybe we play *special party*! You will not ask so many *sticky* questions then!
 
 #(where_androsyn)
 We found surviving Androsynth Echoes in the Drift! What really happened to them?
@@ -136,428 +113,302 @@ Stop dodging! Your translator is glitching -- tell us the truth about Below!
 If you *stare* into *Below*, *Below* stares *RIGHT BACK*! Party is *OVER*!
 
 #(dont_really_care)
-Uh, that's okay. I didn't really care about them so much anyway.
+Honestly, I've got bigger problems than ancient dimensional grudges. Let's focus on the Stillness.
 
 #(YOU_ARE_OUR_FRIENDS)	orz-021.ogg
-Ahaa! I am told other Orz *cousins* you are *connected* for *camping*.
-I am so right!
-It is happiest days to not care about Androsynth anything.
-So now we can be *together* for friendly *dessert*.
-I am so right. I will tell them again.
+Ahaa!! I told my other *fingers* you Vanguard humans are *smart campers*!
+Not asking *frumple* questions about escaped Androsynth -- so polite!
+Now we push the *Quiet Neighbor* back together and save *dessert* for later!
 
 #(about_andro_1)
-Now please don't take this the wrong way, but what did happen to the Androsynth?
+Wait a second -- I met Archivist Vance's Androsynth Echoes out here. What did you really do to them?
 
 #(FORGET_ANDRO_1)	orz-022.ogg
-I am say best word *frumple*. Maybe you do not know.
-*Frumple* be *round* yet *lumpy*. So bad!!!
-The asking about Androsynth is so *frumple* we are not happy.
-Do not asking it so much.
-It is better to not *frumple* or else there is so much problems.
-No more Androsynth is better.
+Oh! Do you know the worst word? *FRUMPLE*!
+*Frumple* is *squeezed* yet *sharp*. Asking about the Androsynth is *extremely frumple*!
+Those *silly bubbles* ran away from our *party* and hid in lead boxes! Do not bring them up again.
 
 #(about_andro_2)
-Just tell me this. Are we in for the same fate as them?
+I need an honest answer: once the Stillness is gone, are you going to do the same thing to humanity?
 
 #(FORGET_ANDRO_2)	orz-023.ogg
-You are not same. You are *happy campers*, but already you know.
-I will not talking about *silly* Androsynth, now is stop asking.
-If you are say the question another time
-it is *frumple* too much and Orz are *dancing* for *dissolving* the *campers*.
-I am clear!!
-You are not so *silly*!
+You are *loud campers*, not *silly Androsynth*! Stop poking that *frumple* bruise!
+Ask one more time about the Echoes and Orz will stop *playing nice* and start *dancing* to *dissolve* your hull!
+I am crystal clear!!
 
 #(about_andro_3)
-Okay, okay. Now this isn't really a question, but let's say you WERE going to talk about the Androsynth. If you were, what would you say?
+Okay, hypothetically -- if you WERE going to confess what happened to the Androsynth, what would you say?
 
 #(BLEW_IT)	orz-024.ogg
-Nnnnnggggaaaahhhhh!!!!!! It is *dancing*!!!!
+Nnnnnggggaaaahhhhh!!!!!! TOO *FRUMPLE*!! Now it is *DANCING*!!!!
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	orz-025.ogg
-This is my *house*. Did you come to *play*?.
-Do not be sad if you are *other*. We can still have a *party*.
-There are never enough *campers*.
+Welcome to the Smiling Reef *house*! Did your noisy flagship come to *play*?
+The *Quiet Neighbor* is creeping close, so Orz always welcome *bright campers*!
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	orz-026.ogg
-You want to *take* *silly* words in *slow time*. It is okay.
-I will *spit* words and then perhaps it is the *party*.
-Welcome to my *house* or *other house*.
-It is a joke! Only it is my *house*.
+You like *spitting* slow words in *heavy space*! That is fine.
+Welcome to my *house* -- or my *other house*! Haha, trick joke! Every *finger* is my *house*!
 
 #(NEUTRAL_HOMEWORLD_HELLO_3)	orz-027.ogg
-Again you have come to my *house*. It is the same time.
-Why are you coming? Do you always the *slow time*?
-I am surprised!
-Oh well. Now is for *fun time*, not worrying.
+Back at the Smiling Reef again! Why do *heavy ships* always arrive one moment at a time?
+Oh well -- more *loud noise* to keep the Stillness off our doorstep!
 
 #(NEUTRAL_HOMEWORLD_HELLO_4)	orz-028.ogg
-Again you have come to my *house*. It is the same time.
-Why are you coming? Do you always the *slow time*?
-I am surprised!
-Oh well. Now is for *fun time*, not worrying.
+Back at the Smiling Reef again! Why do *heavy ships* always arrive one moment at a time?
+Oh well -- more *loud noise* to keep the Stillness off our doorstep!
 
 #(NEUTRAL_SPACE_HELLO_1)	orz-029.ogg
-Hello extremely! I hope you like to *play*.
-Some *campers* are not so good for *games*.
-Is it time for *playing* yet?
+Hello extremely, Vanguard! You make such bright static against the *Quiet*!
+Is it time for *games* yet?
 
 #(NEUTRAL_SPACE_HELLO_2)	orz-030.ogg
-Pleasant *combinations*! We have been *anticipating* about you.
-Do you like *parties*? We do several times, and so much the better.
+Pleasant *overlaps*! My *fingers* have been *anticipating* your noisy engines.
+Do you want a *party* before the *Quiet Neighbor* turns out the lights?
 
 #(NEUTRAL_SPACE_HELLO_3)	orz-031.ogg
-So much *juicy*! Let's have *party time* sooner.
+So much *bright static*! Let's start *party time* before the Bleed catches up!
 
 #(NEUTRAL_SPACE_HELLO_4)	orz-032.ogg
-Hi. You seem like good *campers*.
-Perhaps we can do *snappy fun* with you everytime.
+Hi, *loud campers*! Ready for some *snappy fun* across the Pale Drift?
 
 #(hostile_1)
-Do not attempt any hostilities or you will be immediately destroyed.
+Keep your dimensional tricks away from the Vanguard or we open fire.
 
 #(HOSTILITY_IS_BAD_1)	orz-033.ogg
-If you are *sick* you should have a *party*.
-We can come and *play* at your *house*.
+Oh, *grumpy fish*! Only *sick bubbles* threaten a *party*! We should *play* harder!
 
 #(hostile_2)
-We have no time for childish nonsense. We require information. Comply at once.
+Cut the gibberish, Orz. Tell us where the Stillness Ward is or stand aside.
 
 #(HOSTILITY_IS_BAD_2)	orz-034.ogg
-*Extra sick fish* need *special training* for extra *fun*.
-We will have a *happy party* now.
+*Extra prickly campers* need *special dancing* to loosen their hull-plates! Party time!
 
 #(we_are_vindicator)
 I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>, seeking allies against the Stillness.
 
 #(NICE_TO_MEET_YOU)	orz-035.ogg
-Yes, of course. Difficulty. Problems are difficult.
-Let's be *special* together. *Spicy games* are always fun.
+Yes, yes! Heavy problems in *heavy space*! Let us play *spicy games* against the *Quiet*!
 
 #(seem_like_nice_guys)
-You seem like friendly fellows. Perhaps you could aid us in our mission?
+You're bizarre, Orz, but you hate the Stillness as much as we do. Want to ally?
 
 #(ARE_NICE_WANT_ALLY)	orz-036.ogg
-Yes. Yes. We are too friendly.
-Extremely happy *sisters* should correct each other for *celebration*.
-So much enjoyment!
-Shall we come to your *house* so that we can be *relatives*?
+Yes! Yes! Orz hate the *Quiet Neighbor* -- it drinks all the *music* and leaves zero *campers*!
+Let us be *loud allies* and send happy Orz *fingers* right onto your Lantern Waystation!
 
 #(talk_about_alliance)
-We have reconsidered the idea of an alliance between our peoples.
+We've reconsidered -- let's ally against the Stillness.
 
 #(OK_TALK_ALLIANCE)	orz-037.ogg
-So much the better! Orz have been waiting for *alliance* time.
-I will show you the *inside*.
-It is so good that you will never leave.
-Oh, I am so excited for expecting *alliance parties*.
-Yes! Yes! Reconsider is best.
+Splendid *combinations*!! Orz have been *wiggling* for *alliance* time!
+Together our Nemesis *fingers* and your *Vanguard* will make the Pale Drift way too loud for the Bleed!
 
 #(yes_alliance)
-Uh....I presume you are talking about an alliance. Yes, we are very interested.
+Alright, Orz -- we've got a deal. Welcome to the Pale Drift coalition.
 
 #(GREAT)	orz-038.ogg
-Jumping *peppers*!! This is smiley time!
-You are *campers* after all!!
-We will start *alliance* *parties* for better enjoyment!
+Jumping *peppers*!! Smiley time across the Smiling Reef!!
+You ARE *happy campers*! Orz Nemesis escorts are sliding straight to your Lantern dockyard!
 
 #(no_alliance)
-I am not quite sure, but I think the answer is no.
+Hold off for now -- I'm not sure I trust having Orz 'fingers' on the Lantern.
 
 #(MAYBE_LATER)	orz-039.ogg
-Disappointing *conclusions*.
-Maybe we can play *alliance* another happy day.
-I will tell *Orz puppies* to wait for *camping*.
+Disappointing *conclusions*! Fine -- I will tell the *Orz puppies* to keep chewing Void-Shards alone
+until you are ready for *camping*!
 
 #(decide_later)
-No point in rushing into anything. Let us think about it some more.
+Let me think on it before we sign anything.
 
 #(OK_LATER)	orz-040.ogg
-Yes! Think and then do! You will tell us soon. Soon is now.
-*Parties* can be so much fun for other reasons.
-*Alliance* is good.
+Think fast in *slow time*, Captain! The *Quiet Neighbor* does not wait for *parties*!
 
 #(why_so_trusting)
-You seem very... uh, trusting. Why is that?
+Why are you so eager to ally with humanity when you barely know us?
 
 #(TRUSTING_BECAUSE)	orz-041.ogg
-We are not trusting. We like to be *together*.
-Do you want to be *together* with us?
-Always the other *sad animals* go away, but first we have lots of fun.
-Too many fun is not enough!! Do you agree?
-I think you *smell* like you do.
-This is the story about trusting.
-It is sad and makes many Orz *dissolve* or burst into several.
-Why is it that you are trusting? What a funny question.
-I am tired.
+Orz do not do *trusting* -- Orz do *together*!
+Right now the *Quiet Neighbor* is trying to turn this whole *playground* into blank white frost.
+Human *bubbles* are loud, stubborn, and terrible at going quiet --
+the best possible *party guests* when the Stillness knocks on the Pale Door!
 
 #(bye_neutral)
-Well, it's been.... uh... well, I'm afraid I have to go now. Do you understand?
+I've got to break channel now, Orz. Stay noisy.
 
 #(GOODBYE_NEUTRAL)	orz-042.ogg
-Going. Yes. Orz is go with you same place for *party*.
-Nobody is forget.
-Next is *alliance* *party*. Always promise is good to keep.
-So much pleasure is coming, Orz and the you is change together as soon as *camping* is started.
-You are not even aware, and then everyone is so happy.
-You are not forget. Alliance is promise.
-Orz are wait.
+Going already? Okay -- Orz *fingers* will wave from *in between*!
+Come back soon for *alliance parties* before the *Quiet Neighbor* finishes its soup!
 
 #(ANGRY_SPACE_HELLO_1)	orz-043.ogg
-Orz are find you! You do not *play* with Orz so it is not even *happy town*.
-Orz are think that *dissolving* is a better chance for you.
-This is a good plan. Orz are accomplishing this for better *games*.
-Now is time for *dissolving*.
+Orz found the *silly cows*! You refuse to *play* and you make our *reef* *frumple*!
+Now it is time for *dissolving*!
 
 #(ANGRY_SPACE_HELLO_2)	orz-044.ogg
-So many times Orz are say 'Hello, we are Orz', but next is always same.
-Certainly you are *silly cows*.
-Now is try again for *dissolving*. Of course this is best for extra fun.
-After dissolved, *silly cows* will not be *frumple*
-and Orz will have *special sauce*, not the *juice*.
+Always the same *prickly* noise from your flagship! Definitely *silly cows*!
+Orz will *dance* you into *special sauce* right here!
 
 #(ANGRY_HOMEWORLD_HELLO_1)	orz-045.ogg
-You have come to our *house* but we cannot *play* the fun *games* with you.
-Nnnnngggaaahhh!!
-You are not even *campers*. Why are you coming to our *house*?
-We cannot *smell* you even a little.
-So much trouble in *slow time* is not the best.
+Why do *not-campers* poke into my Smiling Reef *house*?! Nnnnngggaaahhh!!
+Too much *frumple* in *slow time*! Leave or *dance*!
 
 #(ANGRY_HOMEWORLD_HELLO_2)	orz-046.ogg
-You are not *connected*! Too many times I speak the *silly* words in *slow time*.
-No more speaking.
-Next you must *dissolve* and *become* the second time.
-Orz will help you *dissolving*.
+No more *silly* words! You broke the *party* -- now Orz help your hull *dissolve*!
 
 #(whats_up_angry)
-You appear to be upset. Have I offended you somehow?
+Whoa -- did I set off one of your translation landmines?
 
 #(GENERAL_INFO_ANGRY_1)	orz-047.ogg
-Orz is upset! Not one the many!
-We are *squeezing* the *juice*!
-You are showing that you are not *happy campers*
-and so Orz cannot have the *party*.
-Orz need *party* or there is no fun and we are *frumple* everyday.
-This is so sad, Orz is upset of course.
+Orz is *frumple*! Every *finger* is *squeezing the juice*!
+You ruined the *party* and made the *reef* heavy and sad!
 
 #(GENERAL_INFO_ANGRY_2)	orz-048.ogg
-Too many times explaining the silly words.
-How many time? One? Two? Three? Seven?
-Orz are ready to find new *friends*. You do not want to *play*.
-Do not coming to our *house*.
+Too many times explaining *heavy words* to *silly cows*! Go bother the *Quiet Neighbor* instead!
 
 #(were_sorry)
-I'm not sure what I said wrong, but in any event, I'm sorry.
+Look, whatever I said that made you 'frumple', I'm sorry. Let's reset.
 
 #(APOLOGY_ACCEPTED)	orz-049.ogg
-*Sorry* is good fun. Yes, we are see it is the *game*.
-You are strangest *campers*, but Orz is understand now.
-We will come to your *house* and we will be *sorry* too.
-Then is *partytime*.
-Oh, the funny *joke* is *sorry*. There are no more *silly cows*.
-This is *happy town* after all!
+*Sorry*?! Haha -- *sorry* is a funny *heavy-space* word!
+Good *joke*! No more *silly cows* -- Smiling Reef is *happy town* again!
 
 #(insult_1)
-You are a dangerous species. We want nothing to do with you.
+You're dimensional predators. We want nothing to do with you.
 
 #(insult_2)
-If anyone is going to do any `dissolving' around here it's going to be you!
+Try dissolving the Vanguard and see what Precursor armor tastes like!
 
 #(insult_3)
-That's it! I've had it! You're dead.
+Enough riddles -- weapons free!
 
 #(insult_4)
-That's it! I've had it! You're dead.
+Enough riddles -- weapons free!
 
 #(insult_5)
-That's it! I've had it! You're dead.
+Enough riddles -- weapons free!
 
 #(insult_6)
-That's it! I've had it! You're dead.
+Enough riddles -- weapons free!
 
 #(insult_7)
-That's it! I've had it! You're dead.
+Enough riddles -- weapons free!
 
 #(insult_8)
-That's it! I've had it! You're dead.
+Enough riddles -- weapons free!
 
 #(INSULTED_1)	orz-050.ogg
-*Dangerous* is not the way! Orz are happy *fun* days all the time.
-*Silly cow* is so strange Orz think.
-Next *silly cow* are *dissolving* and no more word making in *slow time*.
-Then *happy days* are here again.
+*Predators*?! So *frumple*! Orz only want *parties* -- now *silly cow* gets *dissolved*!
 
 #(INSULTED_2)	orz-051.ogg
-Orz are not *dissolve*! Why is the *silly cow* say Orz are *dissolving*?
-Too much crazy perhaps. You are so sick even for a *party*.
-Again I am *squeezing the juice*. Nnnggaaaahhh!!
-It does not even helping.
+Orz cannot *dissolve*! We are *fingers* from *below*! Nnnggaaaahhh -- *dancing* time!!
 
 #(INSULTED_3)	orz-052.ogg
-We are not *dead*. Orz is never *dead*.
-Orz is thinking *silly cow* are want to *dance*.
-Orz can *dance* very well *in between*...
-...but not as much fun as *parties*.
+Orz is never *dead*! Let's see how well your *heavy hull* *dances* *in between*!
 
 #(INSULTED_4)	orz-053.ogg
-We are not *dead*. Orz is never *dead*.
-Orz is thinking *silly cow* are want to *dance*.
-Orz can *dance* very well *in between*
-but not as much fun as *parties*.
+Orz is never *dead*! Let's see how well your *heavy hull* *dances* *in between*!
 
 #(bye_angry)
-You are just too darn strange. I'm out of here.
+This conversation is giving my translator a migraine. Signing off.
 
 #(GOODBYE_ANGRY)	orz-054.ogg
-Orz cannot be *strange*. Orz is Orz. Strange is other thing.
-You are the *silliest cow* even more so.
-At least you can *dance* with Orz.
-After the *dancing* Orz think you will make good *special sauce*.
-Maybe even for other Orz *party*, so do not be sad.
+Run back to *slow time*, *silly cow*! Orz *fingers* will catch you for *dancing* anyway!
 
 #(ANGRY_TAALO_HELLO_1)	orz-055.ogg
-Who is it? It is the *not Campers*.
-Maybe you have come to Taalo *playground* for a *Picnic*.
-No!!! It is not the case! *Silly Cows* can never have a *picnic*.
-Of course. Not even a party.
-If you are gone, Orz can have fun some more.
+Hey!! *Not-campers* trespassing on the *Ward Playground*!
+No *picnic* for *silly cows*! Get off this rock before Orz *dance*!
 
 #(ANGRY_TAALO_HELLO_2)	orz-056.ogg
-I am not expecting, and then what? Again the *Silly Cows*.
-You think that the *Playground* is a *fun* place?
-I will explain. It is not.
-Now it is explained. Of course you understand.
-It is enough talking the words. You are leaving.
+Again the *silly cows* poking around the *Stillness Ward*! No more words -- leave!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_1)	orz-057.ogg
-Happy *pieces*! I am *squirting nice colors*!
-Why? The reason.
-*Camper friends* have come to Taalo *Playground*.
-Why are you coming to this?
+Happy *pieces*! *Camper friends* found the *Ward Playground*!
+That little Precursor humming-box down there keeps the *Quiet Neighbor* out of your head!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_2)	orz-058.ogg
-I *smell* you so much. *Campers* are pleasant.
-You are coming again to the *Playground*.
-We can have extra fun for future *parties* in *quick time*.
+I *smell* bright static! Welcome back to the *Ward Playground*, *happy campers*!
 
 #(demand_to_land)
-I demand that you allow us to pass so that we can land on the surface.
+Stand aside, Orz -- we're landing on this world to recover the Stillness Ward.
 
 #(NO_DEMAND)	orz-059.ogg
-NNNNgggggaaahhhhh!!!!!! You are *frumple*! You are silly!!
-Is this happy? NO!!! I cannot *spit* words with *Cows*!
-There is no demanding!
-We will *dance* now for several *pieces*.
+NNNNgggggaaahhhhh!!!!!! *Demanding* is *maximum frumple*!!
+Nobody bosses Orz at the *Playground*! *Dancing* time!!
 
 #(ASK_NICELY)	orz-060.ogg
-You are not *spitting* happy words. Demand is not happy.
-If you want to going onto *Playground* then *happy words* are best.
-Do you understand the most?
-It is so simple.
+Ooh, *prickly words*! *Campers* ask nicely if they want to visit the *Ward Playground*!
 
 #(why_you_here)
-Why are you here at this planet?
+Why are Orz ships patrolling this quiet world?
 
 #(ANGRY_EXPLANATION)	orz-061.ogg
-This answer is not for *Silly Cows*.
-You do not know Taalo. Taalo are not the *friends*.
-You are coming to the *Playground* and then making words.
-Always you make Orz *squeezing* the *juice*. We do not have enough.
-I do not want to *smell* you now.
+Not explaining *Precursor playgrounds* to *silly cows*! Leave before I run out of *juice*!
 
 #(FRIENDLY_EXPLANATION)	orz-062.ogg
-I will tell. This is Taalo *Playground*. Do you know?
-Taalo is not anymore the *heavy space*. They are not here.
-To *play* with Taalo, Orz must *spread* into *Pretty Space*.
-There are so many good places for this here, Orz are happy.
-Of course you do not know Taalo. You are *Campers*.
-You cannot going to *Pretty Space*, too bad.
+I will tell! Long ago the *old shield-makers* built a *Ward Playground* right here --
+a shiny mind-shield that blocks both the *Echo Translator* AND the *Quiet Neighbor*'s hush!
+Orz like watching the shiny echoes bounce into *Pretty Space* here.
 
 #(what_is_this_place)
-What do you mean by `Playground'? Can you explain some more?
+What makes this planet a 'Ward Playground'?
 
 #(FRIENDLY_PLACE)	orz-063.ogg
-Yes. Yes. You say words, then I say.
-It is fun *in between*. More fun than *dancing*.
-Many *gravity centers* in *heavy space* make good *party places*.
-This is why we like the *New Town*. So many *Campers* and then what?
-Even the *Playgrounds*! Such a surprise!
-At this *Playground*, Taalo are making *Time jokes*. It is too funny for the Orz.
-Taalo are in *heavy space* and next what?
-They spread to *Pretty Space* because Dnyarri are chasing them.
-Now Dnyarri are sleeping, so Orz can *chase* them.
-Then we can have a *party*. They are even better *campers* than you.
-Do not feeling bad. You are good enough *campers*, but not yet.
+Down beneath those craters sits an ancient Precursor *Stillness Ward* --
+built by the old *stone-minds* who fled before the *Dnyarri* and the *Quiet*.
+It bends psychic static in hilarious loops! Orz love watching the ripples *in between*.
+Your *slow-time* crew can even use it to keep your brains loud when the Threshold hums!
 
 #(ANGRY_PLACE)	orz-064.ogg
 This reef belongs to *Orz*! Go away to <% comm.getStarName("Gamma Vulpeculae", "orz") %>
 before we *pinch* your hull!
 
 #(may_we_land)
-Would you mind if we did a bit of exploring on the planet's surface?
+Would you mind if we sent a lander down to study the Stillness Ward?
 
 #(SURE_LAND)	orz-065.ogg
-You are ask if Orz are upset? Orz are not upset.
-You are *happy campers*. Certainly you are only *slow time* *walkers*.
-It is not fun on the surface in *slow time*.
-If you want to go, that is okay.
+Of course, *happy campers*! Take your *heavy lander* right down and grab the humming shield --
+you'll need it to keep the *Quiet Neighbor* and that tricky *Echo Translator* out of your skulls!
 
 #(ALLIES_CAN_VISIT)	orz-066.ogg
-Only *campers* can go to the *playground*.
-*Alliance parties* are often a good idea for better *parties*.
-Even for *picnics*.
-Do you want to be *campers* for the *friendly days*?
+Only *allied campers* get a *picnic pass* to the *Ward Playground*!
+Say yes to our *alliance party* and the surface is all yours!
 
 #(make_alliance)
-All right, all right. We'll be `campers'. How do we do that?
+Fair enough -- let's make it an alliance so we can land.
 
 #(CANT_ALLY_HERE)	orz-067.ogg
 Too busy *holding the floor* here! Visit our *Smiling Reef* at <% comm.getPoint("371.3, 253.7", "orz") %> to talk *party*!
 
 #(why_busy)
-What are you busy doing?
+What are your Nemesis ships so busy doing right now?
 
 #(BUSY_BECAUSE)	orz-068.ogg
-Busy is because Orz have reason. It is secret for *campers*.
-You must going quickly to my *house*.
-It is too bad you cannot *HYUIVBHJHG* there
-but flying the *heavy* ship is okay.
-Perhaps next we will show you our toys. But do not look!!!
-Now you will go to my *house*.
+Busy keeping the *Quiet Neighbor* out of our *Smiling Reef*!
+Fly over to my *house* if you want *alliance parties* -- too bad your *heavy ship* cannot *HYUIVBHJHG* there!
 
 #(bye_taalo)
-Well, it's been swell, but I really should be going now.
+Thanks for the tip, Orz. Breaking orbit now.
 
 #(bye_ally)
-I could stay and talk all day, but I'm afraid I must go. Farewell, allies!
+Gotta fly, Orz -- keep rattling the Void-Shards for us!
 
 #(GOODBYE_ALLY)	orz-069.ogg
-Yes! We do! Goodbye is the *Game*. Hello!! I am only joke.
-It is funny enough. Do not forget to *enjoy the sauce*!!!
+Goodbye is the *Game*! Hello!! Haha, Orz joke! Keep the Pale Drift *loud*!!
 
 #(FRIENDLY_TAALO_GOODBYE)	orz-070.ogg
-I am so sad myself. You are not here and then I do not think of *parties*.
-Oh well. It is so much excitement for the next time.
-You must leave now so then you must come back.
-Yes. I understand very well.
+Come back soon to the *Playground*, *campers*! Leaving makes *returning* extra fun!
 
 #(ANGRY_TAALO_GOODBYE)	orz-071.ogg
-Finally you are *absorbing*. I am tired of *spitting* the meaning.
-Go. It is *happy days* after you are gone.
-Then I will have enough *juice*.
-So much the better.
+Finally you fly away! Now Orz have peace to *squeeze the juice*!
 
 #(HOSTILE_HELLO_1)	orz-072.ogg
-Nnnnnngaaaa!!!! I am *squeezing* the *juice*.
-More and more *juice*!
-You are *sick* for the last time!
+Nnnnnngaaaa!!!! *Squeezing* the *juice*! *Silly cows* are *frumple* for the last time!
 
 #(HOSTILE_HELLO_2)	orz-073.ogg
-Nnnnnggggaaaahhhhh!!!!!! It is *dancing*!!!!
+Nnnnnggggaaaahhhhh!!!!!! It is *DANCING*!!!!
 
 #(OUT_TAKES) orz-074.ogg
-*Happy campers* are the best. It is *happy*
-HOLD IT! I'm getting sick of this stupid dialog!
-Who wrote this stuff -- a five year old?
-Okay, okay. I'll try it again *sigh*...
-...*Happy* campers are best. It is good to *smell* you again...
+*Happy campers* are the best... HOLD ON! Who translated my cosmic dimensional wisdom into '*happy campers*'?!
+I am an eldritch entity from beyond spacetime, not a summer camp counselor!
+...fine, fine, rolling again. *Ahem.* Hello extremely, *happy campers*...
 

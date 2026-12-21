@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door 2.1 Total Conversion Pack",
+    "name": "Beyond the Pale Door 3.0 Grand Overhaul Pack",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=9",
-    "packVersion": 9,
-    "sizeBytes": 5496749,
+    "url": "/assets/pale-door.uqm?v=11",
+    "packVersion": 11,
+    "sizeBytes": 9643017,
     "required": true
   },
   "addons": [

@@ -234,11 +234,34 @@ def rewrite_cutscene_tfi(raw: str, replacements: list, label: str) -> str:
     return "".join(out_blocks)
 
 
+def rewrite_cutscene_assets(text: str) -> str:
+    """Point cutscene ANI/ANI1X/ANI4X slides and MUSIC lines to custom Pale Drift assets."""
+    replacements = [
+        ("base/cutscene/intro/title.ani", "addons/pale-door/base/cutscene/intro/title.ani"),
+        ("addons/mm-hd/cutscene/intro/title.ani", "addons/pale-door/base/cutscene/intro/title.ani"),
+        ("base/cutscene/intro/intro.ani", "addons/pale-door/base/cutscene/intro/intro.ani"),
+        ("addons/mm-hd/cutscene/intro/intro.ani", "addons/pale-door/base/cutscene/intro/intro.ani"),
+        ("base/cutscene/intro/introx.mod", "addons/pale-door/base/cutscene/intro/introx.ogg"),
+        ("base/cutscene/ending/ending.ani", "addons/pale-door/base/cutscene/ending/ending.ani"),
+        ("addons/mm-hd/cutscene/ending/ending.ani", "addons/pale-door/base/cutscene/ending/ending.ani"),
+        ("base/cutscene/ending/victoryf.mod", "addons/pale-door/base/cutscene/ending/victoryf.ogg"),
+        ("base/cutscene/gameover/gameover.ani", "addons/pale-door/base/cutscene/gameover/gameover.ani"),
+        ("addons/mm-hd/cutscene/gameover/gameover.ani", "addons/pale-door/base/cutscene/gameover/gameover.ani"),
+        ("base/cutscene/gameover/deathmarch.ogg", "addons/pale-door/base/cutscene/gameover/deathmarch.ogg"),
+        ("base/ships/urquan/dreadnought.mod", "addons/pale-door/base/comm/urquan/urquan.ogg"),
+    ]
+    for old, new in replacements:
+        text = text.replace(old, new)
+    return text
+
+
 def build_cutscenes(z: zipfile.ZipFile):
     intro_raw = z.read("base/cutscene/intro/intro.txt").decode("utf-8")
-    intro_out = rewrite_cutscene_tfi(intro_raw, world.INTRO_TFI_REPLACEMENTS, "intro.txt")
+    intro_out = rewrite_cutscene_assets(
+        rewrite_cutscene_tfi(intro_raw, world.INTRO_TFI_REPLACEMENTS, "intro.txt")
+    )
     write_text("base/cutscene/intro/intro.txt", intro_out)
-    print(f"  [OK] base/cutscene/intro/intro.txt ({len(world.INTRO_TFI_REPLACEMENTS)} TFI slides)")
+    print(f"  [OK] base/cutscene/intro/intro.txt ({len(world.INTRO_TFI_REPLACEMENTS)} TFI slides + custom Pale Drift art & OGG)")
 
     ending_raw = z.read("base/cutscene/ending/ending.txt").decode("utf-8")
     ending_out = ending_raw.replace(
@@ -249,15 +272,80 @@ def build_cutscenes(z: zipfile.ZipFile):
     write_text("base/cutscene/ending/ending.txt", ending_out)
 
     final_raw = z.read("base/cutscene/ending/final.txt").decode("utf-8")
-    final_out = rewrite_cutscene_tfi(final_raw, world.FINAL_TFI_REPLACEMENTS, "final.txt")
+    final_out = rewrite_cutscene_assets(
+        rewrite_cutscene_tfi(final_raw, world.FINAL_TFI_REPLACEMENTS, "final.txt")
+    )
     write_text("base/cutscene/ending/final.txt", final_out)
-    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides)")
+    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides + custom Pale Drift art & OGG)")
 
     for rel_path, repls in world.GAMEOVER_TFI_OVERRIDES.items():
         go_raw = z.read(rel_path).decode("utf-8")
-        go_out = rewrite_cutscene_tfi(go_raw, repls, rel_path)
+        go_out = rewrite_cutscene_assets(rewrite_cutscene_tfi(go_raw, repls, rel_path))
         write_text(rel_path, go_out)
-    print(f"  [OK] {len(world.GAMEOVER_TFI_OVERRIDES)} Game Over cutscenes rewritten")
+    print(f"  [OK] {len(world.GAMEOVER_TFI_OVERRIDES)} Game Over cutscenes rewritten (+ custom Pale Drift art & OGG)")
+
+
+LANDER_ALLOWED_CHARS = set(" !\"#'()*+,-.0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]`\n")
+
+
+def format_lander_report(text: str, rel_path: str) -> str:
+    """Format a planetary discovery log for UQM's LanderFont & report.c:
+    - Uppercase all non-Lua text (LanderFont only has uppercase ASCII glyphs!)
+    - Replace unsupported glyphs ('/', '_', '&', '%') cleanly
+    - Unwrap hard mid-paragraph newlines so report.c wraps cleanly to screen width
+    - Wrap with short centered header (<=29 chars) & footer (<=29 chars)
+    """
+    parts = re.split(r"(<%.*?%>)", text.strip(), flags=re.S)
+    sanitized = []
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            sanitized.append(part)  # Preserve Lua <% ... %> verbatim
+        else:
+            p = part
+            p = p.replace("\u2014", "--").replace("\u2013", "-")
+            p = p.replace("\u2018", "'").replace("\u2019", "'")
+            p = p.replace("\u201c", '"').replace("\u201d", '"')
+            p = p.replace("&", " AND ").replace("%", " PCT")
+            p = p.replace("/", "-").replace("_", "-")
+            p = p.upper()
+            sanitized.append(p)
+    full = "".join(sanitized).strip()
+
+    # Split into paragraphs (blank lines), unwrap single newlines inside paragraphs
+    raw_paras = re.split(r"\n\s*\n", full)
+    paras = []
+    for rp in raw_paras:
+        lines = [ln.strip() for ln in rp.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        # Keep short banner title line separate if first line ends with ':' or '!!!!'
+        if len(lines) > 1 and (lines[0].endswith(":") or lines[0].startswith("!!!!")):
+            paras.append(lines[0])
+            paras.append(" ".join(lines[1:]))
+        else:
+            paras.append(" ".join(lines))
+
+    # Strip any overly long custom MAYDAY banner that exceeds NUM_CELL_COLS (30)
+    is_mayday = "fwiffo" in rel_path or (paras and "MAYDAY" in paras[0])
+    if paras and paras[0].startswith("!!!!") and len(paras[0]) > 29:
+        paras = paras[1:]
+    if paras and paras[0].startswith("----") and len(paras[0]) > 29:
+        paras = paras[1:]
+    if paras and paras[-1].startswith("----"):
+        paras = paras[:-1]
+
+    header = "!!! MAYDAY FROM SURFACE !!!" if is_mayday else "--- REPORT FROM SURFACE ---"
+    footer = "-- END OF TRANSMISSION --" if is_mayday else "---- END OF REPORT ----"
+    body = "\n\n".join([header] + paras + [footer])
+
+    # Strict validation against lander.fon glyphs & report.c centering bounds (PC=30 cols, 3DO=35 cols)
+    plain_check = re.sub(r"<%.*?%>", "STARNAME", body, flags=re.S)
+    bad_chars = sorted(set(plain_check) - LANDER_ALLOWED_CHARS)
+    assert not bad_chars, f"{rel_path}: unsupported LanderFont chars {bad_chars!r}"
+    out_lines = plain_check.splitlines()
+    assert len(out_lines[0]) <= 28, f"{rel_path}: first line too long ({len(out_lines[0])}): {out_lines[0]!r}"
+    assert len(out_lines[-1]) <= 28, f"{rel_path}: last line too long ({len(out_lines[-1])}): {out_lines[-1]!r}"
+    return body
 
 
 def build_lander_logs(z: zipfile.ZipFile):
@@ -269,11 +357,12 @@ def build_lander_logs(z: zipfile.ZipFile):
         )
         blocks = []
         for (tag, _extra, _body), text in zip(entries, new_bodies):
-            blocks.append(f"#({tag})\n{text.strip()}\n")
+            formatted = format_lander_report(text, rel_path)
+            blocks.append(f"#({tag})\n{formatted}\n")
         out_text = "\n".join(blocks) + "\n"
         assert len(parse_entries(out_text)) == len(entries)
         write_text(rel_path, out_text)
-    print(f"  [OK] {len(world.LANDER_TEXT_OVERRIDES)} planetary discovery logs rewritten")
+    print(f"  [OK] {len(world.LANDER_TEXT_OVERRIDES)} planetary discovery logs rewritten & LanderFont-validated")
 
 
 def build_dialogues(z: zipfile.ZipFile):
@@ -374,6 +463,7 @@ def build_rmp(z: zipfile.ZipFile):
         "# Auto-generated and verified against base uqm.rmp",
         "",
     ]
+    emitted_keys = set()
     matched = 0
     for root_dir, dirs, files in os.walk(ADDON_DIR / "base"):
         dirs.sort()
@@ -382,8 +472,51 @@ def build_rmp(z: zipfile.ZipFile):
             rel = full.relative_to(ADDON_DIR).as_posix()  # e.g. base/ui/title.ani
             if rel in path_to_keys:
                 for key, rtype in path_to_keys[rel]:
-                    rmp_lines.append(f"{key} = {rtype}:addons/pale-door/{rel}")
-                    matched += 1
+                    if key not in emitted_keys:
+                        rmp_lines.append(f"{key} = {rtype}:addons/pale-door/{rel}")
+                        emitted_keys.add(key)
+                        matched += 1
+
+    # Explicit MUSICRES .ogg overrides (replacing base .mod keys with original Pale Drift OGG Vorbis themes)
+    music_overrides = [
+        ("music.mainmenu1", "base/ui/mainmenu1.ogg"),
+        ("music.mainmenu2", "base/ui/mainmenu1.ogg"),
+        ("music.mainmenu3", "base/ui/mainmenu1.ogg"),
+        ("music.hyperspace", "base/nav/hyper.ogg"),
+        ("music.quasispace", "base/nav/quasispace.ogg"),
+        ("music.starbase", "base/ui/starbase.ogg"),
+        ("music.outfit", "base/ui/starbase.ogg"),
+        ("music.shipyard", "base/ui/starbase.ogg"),
+        ("music.orbit1", "base/nav/orbit.ogg"),
+        ("music.orbit2", "base/nav/orbit.ogg"),
+        ("music.orbit3", "base/nav/orbit.ogg"),
+        ("music.orbit4", "base/nav/orbit.ogg"),
+        ("music.orbit5", "base/nav/orbit.ogg"),
+        ("music.space", "base/nav/orbit.ogg"),
+        ("music.battle", "base/battle/battle.ogg"),
+        ("music.meleemenu", "base/battle/battle.ogg"),
+        ("music.credits", "base/cutscene/ending/victoryf.ogg"),
+        ("comm.commander.music", "base/ui/starbase.ogg"),
+        ("comm.arilou.music", "base/comm/arilou/arilou.ogg"),
+        ("comm.melnorme.music", "base/comm/melnorme/melnorme.ogg"),
+        ("comm.utwig.music", "base/comm/utwig/utwig.ogg"),
+        ("comm.druuge.music", "base/comm/druuge/druuge.ogg"),
+        ("comm.supox.music", "base/comm/supox/supox.ogg"),
+        ("comm.syreen.music", "base/comm/syreen/syreen.ogg"),
+        ("comm.urquan.music", "base/comm/urquan/urquan.ogg"),
+        ("comm.kohrah.music", "base/comm/kohrah/kohrah.ogg"),
+        ("comm.orz.music", "base/comm/orz/orz.ogg"),
+        ("comm.spathi.music", "base/comm/spathi/spathi.ogg"),
+        ("comm.chmmr.music", "base/comm/chmmr/chmmr.ogg"),
+        ("comm.talkingpet.music", "base/comm/talkingpet/talkingpet.ogg"),
+        ("comm.umgah.music", "base/comm/umgah/umgah.ogg"),
+        ("comm.probe.music", "base/comm/probe/probe.ogg"),
+    ]
+    for key, rel in music_overrides:
+        if key not in emitted_keys and (ADDON_DIR / rel).exists():
+            rmp_lines.append(f"{key} = MUSICRES:addons/pale-door/{rel}")
+            emitted_keys.add(key)
+            matched += 1
 
     # Sanity check: ensure our critical assets made it into pale-door.rmp!
     rmp_text = "\n".join(rmp_lines) + "\n"
@@ -432,6 +565,15 @@ def build_rmp(z: zipfile.ZipFile):
         "comm.umgah.dialogue",
         "comm.probe.graphics",
         "comm.probe.dialogue",
+        "ship.flagship.graphics.flagship.large",
+        "ship.flagship.graphics.hyperspace",
+        "ship.flagship.graphics.captain",
+        "ship.umgah.graphics.drone.large",
+        "ship.umgah.graphics.captain",
+        "ship.umgah.text",
+        "ship.slylandro.graphics.probe.large",
+        "ship.slylandro.graphics.captain",
+        "ship.slylandro.text",
         "ship.utwig.text",
         "ship.druuge.text",
         "ship.supox.text",
@@ -439,6 +581,12 @@ def build_rmp(z: zipfile.ZipFile):
         "ship.urquan.text",
         "ship.kohrah.text",
         "ship.chmmr.text",
+        "music.mainmenu1",
+        "music.hyperspace",
+        "music.quasispace",
+        "music.starbase",
+        "music.battle",
+        "comm.kohrah.music",
         "text.androsynthruins",
     ]:
         assert f"{required_key} = " in rmp_text, f"Missing required RMP key: {required_key}"

@@ -1,7 +1,7 @@
 #(SPAPLUTO 1)
-!!!! LANDER MAYDAY -- QUIET RIM SURFACE !!!!
-Captain! A camouflaged Spathi Eluder pod just popped out from behind a ridge
-on Quiet Rim and opened fire in sheer panic! Whoever is inside is screaming
-'DON'T ERASE MY NAME, VOID-SHARD!!' over every open radio band!
-Our stunner bounced off their hull -- emergency launch initiated!
+!!! MAYDAY FROM SURFACE !!!
+
+CAPTAIN! A CAMOUFLAGED SPATHI ELUDER POD JUST POPPED OUT FROM BEHIND A RIDGE ON QUIET RIM AND OPENED FIRE IN SHEER PANIC! WHOEVER IS INSIDE IS SCREAMING 'DON'T ERASE MY NAME, VOID-SHARD!!' OVER EVERY OPEN RADIO BAND! OUR STUNNER BOUNCED OFF THEIR HULL -- EMERGENCY LAUNCH INITIATED!
+
+-- END OF TRANSMISSION --
 

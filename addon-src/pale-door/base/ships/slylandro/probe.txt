@@ -1,0 +1,49 @@
+#(Slylandro)
+Drift Relay
+#(Slylandro)
+Drift Relay
+#(Slylan.)
+Relay
+#(Probe)
+Relay Drone
+#(Probe)
+Drone
+#(2418-B)
+BEACON-01
+#(2418-B)
+BEACON-02
+#(2418-B)
+BEACON-03
+#(2418-B)
+BEACON-04
+#(2418-B)
+BEACON-05
+#(2418-B)
+BEACON-06
+#(2418-B)
+BEACON-07
+#(2418-B)
+BEACON-08
+#(2418-B)
+BEACON-09
+#(2418-B)
+BEACON-10
+#(2418-B)
+BEACON-11
+#(2418-B)
+BEACON-12
+#(2418-B)
+BEACON-13
+#(2418-B)
+BEACON-14
+#(2418-B)
+BEACON-15
+#(2418-B)
+BEACON-16
+#(SLYLANDRO)
+DRIFT
+#(PROBE)
+RELAY
+#(Desc)
+Hexagonal survey beacon.
+Arc-lightning & auto-pivot.

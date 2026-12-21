@@ -1,7 +1,5 @@
 #(MAIDENS 1)
----- SURFACE RESCUE LOG -- STASIS CRYOPODS ----
-Inside a heavily shielded menagerie vault we discovered intact stasis
-cryopods preserving a dozen surviving scouts from the vanished Delta Gorno
-garrison -- shielded from both the Stillness and the supernova that claimed
-their star! Cryopods loaded carefully aboard the lander.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 

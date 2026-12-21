@@ -1,7 +1,9 @@
 #(PRECURSOR STARBASE)
+--- REPORT FROM SURFACE ---
+
 PRECURSOR WAYFARER ARCHIVE:
-Rows of dormant star-charts illuminate as your lander approaches.
-The Precursors did not vanish by accident: they retreated through a
-chain of Rainbow Beacons when the first Stillness fissure cracked open
-deep below QuasiSpace. The Vanguard's hull shares their anchor-alloy.
+
+ROWS OF DORMANT STAR-CHARTS ILLUMINATE AS YOUR LANDER APPROACHES. THE PRECURSORS DID NOT VANISH BY ACCIDENT: THEY RETREATED THROUGH A CHAIN OF RAINBOW BEACONS WHEN THE FIRST STILLNESS FISSURE CRACKED OPEN DEEP BELOW QUASISPACE. THE VANGUARD'S HULL SHARES THEIR ANCHOR-ALLOY.
+
+---- END OF REPORT ----
 

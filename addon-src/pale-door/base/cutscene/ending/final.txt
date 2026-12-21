@@ -20,7 +20,7 @@ TBC 000000
 TE TRACED
 
 #(Play music)
-MUSIC base/cutscene/ending/victoryf.mod
+MUSIC addons/pale-door/base/cutscene/ending/victoryf.ogg
 
 #(************* Slides *********************************************)
 
@@ -31,10 +31,10 @@ FONT1X 0 base/fonts/slides.fon
 FONT4X 0 addons/mm-hd/fonts/slides.fon
 
 #(Set ANIM to draw animation frames from)
-ANI1X base/cutscene/ending/ending.ani
+ANI1X addons/pale-door/base/cutscene/ending/ending.ani
 
 #(Set ANIM to draw animation frames from)
-ANI4X addons/mm-hd/cutscene/ending/ending.ani
+ANI4X addons/pale-door/base/cutscene/ending/ending.ani
 
 #(Set text vertical position; can be T=top, B=bottom, M=middle)
 TVA T

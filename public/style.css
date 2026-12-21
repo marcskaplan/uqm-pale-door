@@ -1645,6 +1645,21 @@ kbd {
   white-space: pre-line;
 }
 
+.cutscene-banner {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 4px;
+}
+
+.wave-badge.wave3 {
+  background: rgba(168, 128, 255, 0.16);
+  border-color: rgba(168, 128, 255, 0.45);
+  color: #d6bcff;
+}
+
 @media (max-width: 900px) {
   .reader-factions-layout {
     grid-template-columns: 1fr;

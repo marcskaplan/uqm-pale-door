@@ -1,57 +1,45 @@
 #(AMBUSH_IS_FIRST_HELLO)	druuge-000.ogg
-We are the Korrak of the Korrak Syndicate. The planet you approach belongs to us.
-All other claims are hereby rendered invalid and uncontestable.
-Depart.
+Hold it right there, shiny Precursor hull! Korrak Syndicate salvage claim in effect!
+The Harmonic Core sitting on this rock belongs to our smelters by right of first grapple.
+Spin your thrusters around and scram!
 
 #(INIT_BOMB_WORLD_HELLO)	druuge-001.ogg
 Back off, shiny ship! The Veshari dropped their guard, so this Precursor Harmonic Core
 belongs to the Korrak Syndicate now! Finders keepers!
 
 #(SUBSEQ_BOMB_WORLD_HELLO)	druuge-002.ogg
-The treasure on this world is our property! It belongs to the Korrak Syndicate.
-Your presence here can only be interpreted
-as an attempt to deprive us of what is rightfully ours!
-Leave!.. And do not bother us again!...
-Or prepare to suffer the severe consequences.
+Back again?! That Precursor Harmonic Core down there is Korrak Syndicate property!
+We hauled scrap across half the Pale Drift to claim it --
+clear orbit before our Dredger cannons turn your flagship into furnace slag!
 
 #(whats_up_at_bomb_planet)
-Korrak starship captain. Justify your presence here.
+Korrak Dredger -- why are you trying to loot the Veshari's Harmonic Core vault?
 
 #(GEN_INFO_AT_BOMB_PLANET)	druuge-003.ogg
-We, the appointed representatives of the Korrak Syndicate 
-merely come to obtain the fair and reasonable payment for our goods!
-We travelled to this region of space years ago to sell the useless Great Chime device to the Veshari.
-We knew even then of the weapon on the surface below us -- this was to be our price!
-But the Veshari used a clever ploy to cheat us!
-I had convinced the morose Veshari fools that the Great Chime was the answer to all of their pitiful dreams.
-`Powers?', the Proctors whined. `Will it give us the powers we crave?' 
-I assured them that, yes, the Great Chime would give them the Second Sight
-the Great Chime would allow them to see into the past and the future
-the Great Chime would slowly imbue each of them with unique secret powers of great significance
-the Great Chime would ensure that their race's huge potential for greatness would be fulfilled.
-Then... then a mistake was made.
-Enough foolishness! We will take the Precursor device from the surface and then leave.
-Thereafter, I may see fit to bequeath the entire planet to you, Captain
-for your invaluable services in the past
-provided you leave now!
+Loot?! Wash your mouth out with coolant, Captain! We're collecting an overdue invoice!
+Years back we traded those masked Veshari bell-heads a genuine Precursor Great Chime
+with our eyes squarely on the glowing Harmonic Core buried right under our hulls!
+They swore up and down the Chime would bring us 'cosmic prosperity' -- and then tried to pay us in poetry!
+So sure, maybe our boys pried three shiny crystals off their bell to settle the interest.
+Now stand clear while we haul this Core back to Korrak Prime, and we'll call it square!
 
 #(we_get_bomb)
-This Precursor artifact does not belong to you. It is rightfully ours. Stand aside.
+That Harmonic Core is the only thing that can seal the Stillness. Step aside.
 
 #(NOT_GET_BOMB)	druuge-004.ogg
 Hand over a genuine Precursor Harmonic Core for free? You must think we've gone Numb!
 
 #(then_we_take_bomb)
-Regardless of your feelings in this matter,  we will now take the device.
+Not happening, Korrak. The Vanguard is securing that Core right now.
 
 #(FIGHT_FOR_BOMB)	druuge-005.ogg
 Then let our Dredgers pry it out of your wreckage!
 
 #(GOODBYE_FROM_BOMB_PLANET)	druuge-006.ogg
-Your appreciation of this difficult situation does you credit.
+Hah! Smart captain! Never arm-wrestle a Korrak Dredger over prime salvage!
 
 #(NOT_ENOUGH_ROOM)	druuge-007.ogg
-You don't have enough room in your fleet for the ships we want to give you.
+Whoa there -- your escort bay is packed solid! Clear a slot before buying a Korrak Dredger!
 
 #(TRADE_FOR_SPHERE)	druuge-008.ogg
 Aha! Eyeing that singing rose-quartz Chime Sphere we liberated from the Veshari, are you?
@@ -59,23 +47,21 @@ No need to sell your own crew, Captain -- the Korrak Syndicate respects clean me
 Pay us 2,500 Resource Units in refined salvage and the Chime Sphere is yours on the spot!
 
 #(no_way)
-Thanks, but no thanks.
+Pass. Keep your furnace-deals for someone else.
 
 #(OK_REGULAR_DEAL)	druuge-009.ogg
-Very well, we can understand your trepidation.
-We have been unfair in springing this offer on you so suddenly.
-Perhaps we can offer the deal again, in the future
-when you have had time to think about it.
+Fair enough, fair enough! No hard feelings on the Korrak trading floor.
+When you realize you need that singing rose-quartz Chime Sphere, our smelters never close!
 
 #(way)
-I accept this unusual offer.
+Deal! Wire the 2,500 RU from our Lantern ledger -- hand over the Chime Sphere.
 
 #(OK_HERES_SPHERE)	druuge-010.ogg
-Ha-ha! You are indeed a wise young human!
-The Chime Sphere is yours.
+BOOM!! Now THAT is how proper business gets done in the Pale Drift!
+One singing Chime Sphere, crated in asbestos foam, heading straight to your hold!
 
 #(whats_the_sphere_again)
-Tell me more about this Artifact, this Chime Sphere.
+Remind me what makes that Chime Sphere worth 2,500 RU.
 
 #(SPHERE_IS)	druuge-011.ogg
 A flawless Precursor Chime Sphere -- humming right at the frequency the Veshari weep for.
@@ -86,89 +72,74 @@ For the Chime Sphere we take 2,500 RU straight from your Lantern ledger -- zero 
 For extra Dredger hulls or furnace fuel, we still trade for tough hands if your RU bin is dry.
 
 #(i_will_never_trade_crew)
-I will never sell my crew to be your slaves.
+Not a single crew member gets traded to your furnaces. RU only -- take it or leave it.
 
 #(YOUR_LOSS)	druuge-013.ogg
-This a great loss for us both, but we will not make an exception in your case.
-However, please try to be receptive to what I am about to say.
-We have taken the liberty of entering your ships's computer system
-to investigate the agreement signed by the Earthling volunteers who serve aboard your vessel.
-As we expected, we found that they have promised to obey you, Captain, under every circumstance
-no exceptions.
-You are fully within your rights to deal with us in our required manner.
-Should you change your mind, we will always be ready to work with you, Captain.
+Easy, easy! Put the phasers away, Captain -- those old furnace-contract jokes are strictly vintage!
+Since the Lantern Waystation drifted in with crisp Precursor RU credits, our Foremen take hard currency!
+Bring 2,500 RU whenever you want the Chime Sphere -- zero crew harmed, Syndicate promise!
 
 #(isnt_this_slave_trading)
-Gee, isn't this kind of like... slave trading?
+Hold on -- I heard nasty rumors about how the Syndicate used to staff its furnaces.
 
 #(NO_SLAVE_TRADE)	druuge-014.ogg
-No, no, no, Captain! Slaves have no choice in their destiny, no freedom.
-We would never accept the permanent assignment of one of your people
-unless we knew that they had granted you the rights to make such a deal.
+Ancient slander spread by jealous Melnorme bean-counters!
+Every hand on Korrak Prime signs a loud, roaring salvage-share contract --
+and with your Coalition, we trade straight for Resource Units and salvage. Clean ledger!
 
 #(what_do_with_crew)
-Well, what would my crew members do here?
+If we ever buy fuel or a Dredger hull here, how do you actually handle the deal?
 
 #(HAVE_FUN)	druuge-015.ogg
-People as skilled as your flagship's crew will receive immediate posts in our starfleet.
-They will serve alongside our own Korrak starship personnel
-sharing every duty.
+Straight industrial logistics, Captain! Our dockyard cranes bolt on the hulls,
+our blast-furnaces roar loud enough to keep the Stillness ten light-years away,
+and everybody goes home smelling like ozone and honest profit!
 
 #(im_ready_to_buy)
-...I am ready to make purchases.
+Open the Korrak auction ledger -- let's see what's for sale.
 
 #(THIS_FOR_SALE)	druuge-016.ogg
-Excellent! Let us begin.
-Our inventory presently includes...
+Now you're talking! Fire up the floodlights -- here's today's hot Korrak salvage:
 
 #(HAVE_SPHERE)	druuge-017.ogg
-The Chime Sphere! An ancient Precursor artifact of unrivaled beauty and mystery.
-Yours for the amazing bargain of only 100 crew.
+The genuine Veshari Chime Sphere! Singing rose-quartz Precursor crystal!
+Yours cleanly for 2,500 RU -- no crew required!
 
 #(HAVE_ART_2)	druuge-018.ogg
-The Glowing Rod! What unearthly powers will you gain
-when you hold this coruscating staff high above your head and scream, `Kyeee! Lykeee-lieee!'
-And it can be yours for only 100 crew.
+The Glowing Salvage Rod! Found it humming inside a derelict relay buoy!
+Waves bright enough to blind a Void-Shard -- totally authentic Precursor curio!
 
 #(HAVE_ART_1)	druuge-019.ogg
-The Trident of Wimbli! Not just one, but fully THREE mystic prongs give this artifact
-its awesome capabilities. Are you strong enough to master its power? Or will it master you?
-Cost? 100 crew.
+The Three-Pronged Harmonic Fork of Korrak! Guaranteed to hum when you bang it on a bulkhead!
+Every serious Drift collector wants one on their bridge!
 
 #(SHIPS_AND_FUEL)	druuge-020.ogg
-As always, we also have an unlimited supply of exceptionally high-performance starship fuel
-at a cost of ten crew for ten units of fuel
-as well as a freshly assembled Dredger starship
-which we will trade for 100 of your crew.
+Plus we've got roaring high-octane furnace fuel on tap
+and freshly welded Korrak Dredger gunships ready to join your escort wing!
 
 #(BOUGHT_SHIP)	druuge-021.ogg
-Good choice. Your fleet swells with power!
-With the purchase of additional Dredger vessels, you would be nigh-invincible!
+Beauty of a hull, eh Captain?! Heavy plasma recoil cannon, reinforced slag-armor!
+Nothing rattles a Void-Shard like a Korrak Dredger rattling at full throttle!
 
 #(BOUGHT_FUEL)	druuge-022.ogg
-The fuel has been transferred to your vehicle.
-I expect you will notice the immediate benefits of our secret fuel additives.
+Tanks topped off with Korrak Double-Roast Plasma Fuel!
+Ignore the slight sparks from your exhaust manifold -- that means it's working!
 
 #(BOUGHT_ART_2)	druuge-023.ogg
-So fortunate for you! So sad for me. I fear this relic of the glorious past
-was all that kept me from ending my life to leave this vale of tears.
-Now what shall I do?
+Sold! Honestly, that Glowing Rod was keeping the night-shift awake with its humming.
+Pleasure doing business with a connoisseur!
 
 #(BOUGHT_ART_1)	druuge-024.ogg
-Ho-ho, Captain! Do not point the prongs at me in such a carefree manner!
-I might have been accidentally incinerated, or transported to a hostile dimension.
-You wield the Trident with authority, Captain.
-I can tell that already you are realizing the true scope of this artifact's powers.
+Hah! Careful where you point those three prongs, Captain --
+last apprentice who tapped it blew out every lightbulb on Deck 4! Enjoy your genuine Drift relic!
 
 #(BOUGHT_SPHERE)	druuge-025.ogg
-I stride to the Sphere's containment vessel and pull it slowly from its ancient cradle.
-The dust of centuries has made a gentle weld... there! It has come free.
-Now, into your hands I place the ancient sphere. Do you feel that, Captain?
-Has the warmth already penetrated the skin of your hands into your soul?
-Well it soon shall, Captain. Just keep trying.
+Watch me unclamp this beauty from its slag-cradle... listen to that crystal ring!
+The Veshari Chime Sphere is officially yours, Captain -- go wake Bell-Spire back up
+before the Stillness turns this whole neighborhood into a library!
 
 #(repeat_what_to_sell)
-Uh, could you repeat what you have to sell?
+Run down your Korrak salvage inventory one more time.
 
 #(INIT_SPACE_HELLO)	druuge-026.ogg
 Oi! Hold your thrusters, shiny hull! That's Precursor alloy you're flying!
@@ -179,66 +150,47 @@ If you want rare Precursor salvage, haul your cargo down to our smelter-hub at <
 Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime?
 
 #(whats_up_in_space)
-What can you tell us of your culture, your species?
+Tell me about the Korrak Syndicate -- how do you stay sane out here in the Bleed?
 
 #(GENERAL_INFO_IN_SPACE_1)	druuge-028.ogg
-More than a culture, Captain, we are an organization -- the Korrak Syndicate!
-Our corporation seeks only to improve our quality of life
-and does so via the `Dribble-Down' effect.
+Simple, Captain: NOISE and INDUSTRY!
+The Stillness eats quiet, tidy worlds first -- so the Korrak Syndicate runs ten thousand ore-crushers
+twenty-four hours a cycle! You can't go Numb when the floor is shaking!
 
 #(GENERAL_INFO_IN_SPACE_2)	druuge-029.ogg
-You wish to know more about us? Excellent! 
-After all, knowledge should be free, eh Captain?!
-Let's see... about us
-well, we ARE the Korrak Syndicate, and the Korrak Syndicate is us.
-When the Corporation's earnings are up, our quality of life soars, and our benefit packages improve.
-The further up the ladder you are, the more you profit individually.
-When times are hard, the Corporation must cut costs, usually by laying off employees.
-Since everything on our world is Corporation property
-this means any ex-employee is instantly trespassing and is guilty of stealing Corporation property
-such as air and sunlight. The only appropriate penalty for theft
-is to feed the furnace.
+You want the Syndicate charter? Here's the short version:
+Everybody on Korrak Prime is a shareholder in the Great Foundry.
+When salvage flows, bonuses fly and the furnace-choirs sing heavy metal across the smog.
+When quarters go slow, well... somebody has to shovel the hot slag until the next Precursor wreck turns up.
+That's why we're always thrilled to see a shiny new flagship with deep cargo bays!
 
 #(GENERAL_INFO_IN_SPACE_3)	druuge-030.ogg
-You know, Captain, we have heard that there is a race called the Melnorme
-which has recently entered this part of the galaxy.
-We understand that they sell fuel for gross profit
-charge fees for common knowledge
-and provide a `rescue service' which amounts to little more than piracy.
-How criminal.
-Just an aside, Captain. We thought you might like to know
-that the resources which can be salvaged from a Melnorme wreck are phenomenal.
+Word of warning, Captain: we've spotted that slick purple Melnorme Bridge-Ship -- Trader Krell --
+cruising the Drift charging outrageous 'Credits' for gossip and star-charts.
+Total racket! Between you and me, Korrak salvagers would pay top RU for genuine Precursor hardware,
+not fancy purple riddles!
 
 #(GENERAL_INFO_IN_SPACE_4)	druuge-031.ogg
-More information, Captain? You have learned so much about us already!
-Very well.
-You may be interested to know that we recently diverted the onslaught of a hostile alien race.
-We learned of its approach from our ex-clients, the Burvixese.
-The kind and philanthropic Burvixese informed us that a dark and sinister armada
-had detected our HyperWave emissions, and though still distant
-was inexorably homing in on our central trade world at <% comm.getStarName("Zeta Persei", "druuge") %>.
-We devised a brilliant plan, implemented it perfectly
-and were thus spared gruesome death at the hands of the aliens
-who we later learned call themselves the `Stillness'.
+Want to know why Korrak Prime hasn't been hushed by the Stillness yet?
+Years back, an old survey outpost warned us that pale Void-Shard scouts were zeroing in on our broadcast beacon
+right here at <% comm.getStarName("Zeta Persei", "druuge") %>.
+So we strapped our loudest relay transmitter onto a derelict ore-barge and launched it straight toward the rim!
+Bought our foundries decades of peace -- pure Korrak engineering!
 
 #(GOODBYE_FROM_SPACE)	druuge-032.ogg
-Until we meet again.
+Keep your furnaces loud and your cargo bays full, Captain!
 
 #(HSTL_TRADE_WORLD_HELLO_1)	druuge-033.ogg
-What, you wish to rob our Trade World, eh? Not today, boyo!
+Trying to jump the Korrak Trading Floor without paying?! Dredgers, melt their paint!
 
 #(HSTL_TRADE_WORLD_HELLO_2)	druuge-034.ogg
-You made a mistake returning here, Captain.
-We know your true colors. You are a blackheart.
+You crossed the Syndicate, Captain -- nobody stiffs the Foundry and flies away intact!
 
 #(HOSTILE_SPACE_HELLO_1)	druuge-035.ogg
-Villains! Pilferers! Crooks!
-Look to your souls. Make your peace.
-You are about to die.
+Claim-jumpers! Scrap-thieves! Sound the Foundry sirens and light 'em up!
 
 #(HOSTILE_SPACE_HELLO_2)	druuge-036.ogg
-Foul pirate! We know of your violence and thievery.
-You are undone, and must pay the price for your wretched deeds!
+We remember what you pulled, pirate! Today your Precursor hull feeds the Korrak smelters!
 
 #(INITIAL_TRADE_WORLD_HELLO)	druuge-037.ogg
 Welcome to Korrak Prime -- loudest furnace in the Pale Drift!
@@ -260,7 +212,7 @@ Mind the slag-vents and open your cargo manifest, Captain!
 Korrak Syndicate Trading Floor open! No Stillness allowed on the docks!
 
 #(whats_up_at_trade_world)
-What can you tell us about this trade world?
+What's the latest word on the Korrak Prime docks?
 
 #(GEN_INFO_AT_TRADE_WORLD_1)	druuge-042.ogg
 Word on the scrap-lanes: the Stillness is swallowing the outer constellations one by one.
@@ -280,195 +232,160 @@ Heard a rumor about surviving humans -- 'Androsynth Echoes' -- hiding in lead bu
 at <% comm.getStarName("Betelgeuse", "syreen") %>! Secrets like theirs fetch a fortune!
 
 #(SCAN_MAIDENS)	druuge-046.ogg
-It has come to our attention that you have female Shofixti creatures on board your ship.
-We have the means to fertilize these creatures artificially
-allowing us to produce a hybrid beast to attend our furnaces.
-We must have those females, Captain!
-We are prepared to offer you fully six of our devastating Dredger starships in exchange.
+Whoa -- our scanners just pinged rare stasis-pods in your hold!
+Bring those bio-capsules to our Syndicate lab and we'll trade you six brand-new Korrak Dredgers!
 
 #(SCAN_FRAGMENTS)	druuge-047.ogg
-We know that you have Mycon Deep Child egg case fragments aboard your vessel.
-Would you consider trading them to us for a shiny new Dredger starship?
+Hey now -- are those volatile Precursor core-shell fragments in your cargo bay?
+Our metallurgists would trade a shiny new Korrak Dredger for a sample!
 
 #(SCAN_DRUUGE_CASTER)	druuge-048.ogg
-Our sensors reveal that you have one of our more powerful HyperWave 'Casters on board your ship.
-Have no fear, Captain. It was abandoned on the Burvixese moon
-and by our law it belongs to you; however
-we are fond of the device and wish to regain it through trade.
-Give us the 'Caster, and we will give you all the fuel your ship can hold.
+Hold everything!! That's one of our vintage Korrak High-Output Signal Casters in your bay!
+Lost it years ago during the beacon-decoy stunt -- finders keepers by Syndicate law, sure,
+but hand it back and we'll fill every last fuel tank on the Vanguard to the brim!
 
 #(SCAN_ARILOU_SPAWNER)	druuge-049.ogg
-We note you possess a Vortex Spawner.
-In exchange for the simple device we will give you three Dredger starships
-and fill your fuel tanks, at no extra charge.
+WAIT A SECOND -- is that an Arilou Pale Door Key humming on your deck?!
+With that beauty we could salvage QuasiSpace itself! Trade it for three Dredgers and a full tank!
 
 #(ENOUGH_FRAGMENTS)	druuge-050.ogg
-We have scanned additional Mycon Egg cases on your ship
-however, we have a sufficient supply, and do not intend to make further purchases of this commodity.
+Our smelters already have plenty of those shell fragments, Captain --
+keep the rest for your own engineers!
 
 #(READY_TO_BUY)	druuge-051.ogg
-We are prepared to make a deal.
+Show me what salvage you've got -- Korrak Prime is buying!
 
 #(READY_TO_SELL)	druuge-052.ogg
-Excellent! Let us begin.
-Our inventory presently includes:
+Step right up to the Foundry counter! Today's specials:
 
 #(BYE_FROM_TRADE_WORLD_1)	druuge-053.ogg
-Return soon, Captain. Your patronage is appreciated.
+Come back anytime, Captain! Keep the Drift noisy!
 
 #(BYE_FROM_TRADE_WORLD_2)	druuge-054.ogg
-Until next time, captain.
+Safe flying, Captain -- watch out for Void-Shards on the outer lanes!
 
 #(NOT_ENOUGH_CREW)	druuge-055.ogg
-Unfortunately, Captain, you do not have enough crew to make this purchase.
+Whoa, check your ledger, Captain -- you don't have enough funds/reserves on hand for that item!
 
 #(EXCHANGE_MADE)	druuge-056.ogg
-The agreed-upon exchange is hereby enacted.
+Stamped, welded, and transferred! Pleasure trading with the Vanguard!
 
 #(OK_DONE_BUYING)	druuge-057.ogg
-Are you sure?... as you wish.
+Closing your tab already? Fair enough -- the cranes are always warm!
 
 #(OK_DONE_SELLING)	druuge-058.ogg
-Very well.
+Alright, keep your shiny salvage for now.
 
 #(bye)
-I will leave now.
+Wrapping up at Korrak Prime. Clear skies, Syndicate.
 
 #(want_to_sell)
-I would like to sell items.
+I've got some Drift salvage you might want to trade for.
 
 #(want_to_buy)
-I would like to make a purchase.
+Let's see what Korrak Prime has on the auction block.
 
 #(buy_druuge_ship)
 Sell us a Korrak Dredger.
 
 #(buy_fuel)
-I need fuel.
+Top off our tanks with Korrak furnace fuel.
 
 #(buy_art_1)
-I must have Wimbli's Trident.
+I'll take that Three-Pronged Harmonic Fork.
 
 #(buy_art_2)
-I require the Glowing Rod.
+Let's buy the Glowing Salvage Rod.
 
 #(buy_rosy_sphere)
 We want to buy the Veshari Chime Sphere (2,500 RU).
 
 #(done_buying)
-I am done buying for now.
+That's all we need to buy right now.
 
 #(done_selling)
-I do not wish to sell anything more.
+Nothing else to trade today.
 
 #(sell_maidens)
-I will sell the Shofixti Maidens to you.
+Let's trade the stasis-pods.
 
 #(sell_caster)
-I will sell the HyperWave 'Caster to you.
+You can have your old Signal Caster back for a full tank of fuel.
 
 #(sell_fragments)
-I will sell the Egg Case fragments to you.
+I'll trade these shell fragments.
 
 #(sell_spawner)
-I will sell the Pale Door Key to you.
+Are you crazy? Still -- let's see what you offer for the Pale Door Key.
 
 #(BOUGHT_MAIDENS)	druuge-059.ogg
-I will purchase the fertile Shofixti adolescents.
+Deal locked for the stasis-pods!
 
 #(BOUGHT_FRAGMENTS)	druuge-060.ogg
-I accept the deal for the Mycon Deep Child eggcase.
+Deal locked for the core-shell fragments!
 
 #(BOUGHT_CASTER)	druuge-061.ogg
-I will buy the HyperWave 'Caster.
+Our vintage Signal Caster, home at last! Hook up the fuel hoses!
 
 #(YOU_GET)	druuge-062.ogg
-In exchange, you shall receive 
+In trade, the Korrak Syndicate delivers
 
 #(YOU_ALSO_GET)	druuge-063.ogg
-In addition, as agreed, we will also give you 
+And as promised on the ledger, we're throwing in
 
 #(BOUGHT_SPAWNER)	druuge-064.ogg
-I will take the QuasiSpace Pale Door Key.
+Haha! The Pale Door Key is ours -- QuasiSpace salvage rights, here we come!
 
 #(SALVAGE_YOUR_SHIP_1)	druuge-065.ogg
-I note that your ship is unarmed and unescorted.
-Therefore, by Korrak law, your ship is deemed derelict, and is subject to the laws of salvage.
-While I would prefer to take your ship intact, alas, I suspect you will force me to sell it as scrap.
+Well, well -- look at that scope: an unescorted, unarmed flagship drifting through Korrak space!
+Under Syndicate Salvage Code 404, anything without active cannons counts as free scrap!
 
 #(SALVAGE_YOUR_SHIP_2)	druuge-066.ogg
-Under the authority of Korrak Statute 3429, subsection A86
-`Definition of Starship Derelicts'
-I hereby declare your undefended vessel as my salvaged property.
-You have five seconds to vacate the premises before I am forced to remove you by force
-Time's up!
+By authority of Korrak Foundry Bylaw 88, Section C: 'Unarmed Ships Are Ore.'
+You've got five seconds to bolt before our grapple-beams haul you into the crusher --
+time's up!
 
 #(DEAL_FOR_STATED_SHIPS)	druuge-067.ogg
-the agreed-upon number of ships.
+the full wing of Korrak Dredgers we shook on!
 
 #(DEAL_FOR_LESS_SHIPS)	druuge-068.ogg
-less than the number of ships I originally offered
-because you have no room for the the full amount in your fleet!
-Unfortunate for you, I'm afraid, but legal I assure you.
+fewer Dredgers than we promised, because your escort bays are already half-full!
+Read the fine print on the slag-sheet, Captain -- strictly legal!
 
 #(DEAL_FOR_NO_SHIPS)	druuge-069.ogg
-the number of ships which can be added to your fleet
-and according to my scan of your task force, that is none.
-A serious mistake on your part captain, I'm afraid, but a great boon for the Firm.
-With such a fine deal under my belt, perhaps I should take the rest of the day off.
+zero Dredgers -- because your fleet manifest has ZERO empty slots!
+Hahaha! Best trade of the fiscal cycle! The Foreman is gonna give me a corner smelter for this!
 
 #(FUEL0)	druuge-070.ogg
-All the fuel your ship can hold.
-We are now hooking up the fuel lines to fill your tanks.
-Hmm..
+Every single drop of fuel your tanks can swallow! Hooking up the pressurized lines now... wait...
 
 #(FUEL1)
- units of fuel.
+units of Korrak plasma fuel!
 
 #(HIDEOUS_DEAL)	druuge-071.ogg
-Aieee! I am ruined! You have sucked my full tanks until they are dry!
-Cruel Monster! Bloated Villain! Slicer of innocent throats!
-What shall I tell the Manager?! My spouse?!
-I shall certainly be assigned to tend the furnaces.
-I shall burn in the atomic fires!
-Aieee!
+AAARGH!! STOP THE PUMPS!! You bolted SIXTEEN extra fuel tanks onto that Precursor monster?!
+You just drained our entire moon's reserve for one beat-up Signal Caster!!
+The Foreman is going to weld me to the outer slag-vent! I'm ruined!!
 
 #(BAD_DEAL)	druuge-072.ogg
-This will look very bad on my record, Captain. You have hurt me deeply.
-I had expected an understanding between trading partners, between equals
-but NO! The moment my back is turned, you fill your bloated tanks far beyond a reasonable limit.
-I have learned an important lesson from you today
-One I shall never forget.
+Oof... that hurt, Captain. You sucked a whole lot more plasma out of our reserve than I budgeted for.
+Next time I inspect your tank manifest BEFORE shaking hands!
 
 #(FAIR_DEAL)	druuge-073.ogg
-You have received a fair exchange for your device, Captain.
-Perhaps more than fair for you.
-I will not be able to brag about this exchange, but then again
-I need not worry about feeding the furnace.
+Solid, square exchange, Captain. My numbers stay in the black, your tanks are topped off --
+nobody gets reassigned to the slag-shovels today.
 
 #(GOOD_DEAL)	druuge-074.ogg
-Well done, Captain. Quite a fair exchange. Good job.
-(hee-hee-hee).
+Nice, tidy trade, Captain! Everybody walks away happy! (heh-heh-heh...)
 
 #(FINE_DEAL)	druuge-075.ogg
-Ha-ha, yes! Yes! Yes! Yes! Yes! Yes!
-A fine deal, Captain. An excellent bargain... for me!
-Ho-ho-ho! When I offered you all the fuel you could hold, you could have drained every drop I had.
-Cold sweat dripped from my palms as I watched my workers begin the transfer.
-And then it was over... so soon! So gloriously soon!
-I shall be promoted at least three full steps! A new office! A benefits package!
-Fortune has smiled on me today!
-I feel so lucky, Captain, that you did not have the forethought to arrive here with a dozen empty tanks.
-Thank you! Thank you! Thank you!
+HAHAHA!! YES!! Look how tiny your fuel tanks were -- barely a sip out of our reserves!
+I get our vintage Signal Caster back AND I look like a trading genius to the Board!
+Promotion, here I come! Thank you, thank you, thank you, Captain!
 
 #(OUT_TAKES) druuge-076.ogg
-I hope you know that contract negotiations are going to be very rough
-for my role in the sequel... yes, rough indeed. To begin with
-I want ten percent of the royalties, creative control over my dialog
-and a fat cut of the toy licenses.
-What!? What did you say?! The sequel is going to be all about ME?
-How wonderful! What an honor! What a great chance to move up the ladder towards
-PRODUCER!
-Forget everything I said about license fees!
-It's an honor just to work with you!
+Listen, Director -- before we shoot the Pale Door sequel, my agent wants ten percent of the RU gross,
+a louder foundry theme, and my own line of Korrak Dredger action figures!
+Wait -- what? The sequel is called 'Korrak Prime: Furnace Boogaloo'?!
+Forget the royalties -- where do I sign?!
 

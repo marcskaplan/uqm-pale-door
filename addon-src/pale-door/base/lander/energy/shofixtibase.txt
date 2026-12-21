@@ -1,18 +1,15 @@
 #(SHOFIXTI 1)
----- OUTPOST LOG -- REKINDLED GARRISON ----
-The rescued Drift scouts have reactivated this orbital slipway to assemble
-nimble interceptor craft for the assault on the Threshold! Limited hull
-alloys restrict them to maintaining two escorts in your wing at a time.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 
 #(SHOFIXTI 2)
----- OUTPOST LOG -- REKINDLED GARRISON ----
-The orbital slipway stands ready to launch fresh escort craft, Captain,
-though your Vanguard's escort wing is currently at full capacity.
-Return whenever you have an open bay.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 
 #(SHOFIXTI 3)
----- OUTPOST LOG -- REKINDLED GARRISON ----
-Transferring fresh escort interceptors into your open wing slots now!
-Their engineers remind us that scarce Drift alloys limit them to two
-active escorts in your fleet at any one time.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 

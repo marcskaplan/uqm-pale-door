@@ -1,7 +1,5 @@
 #(SYREEN BASE 1)
----- ORBITAL LOG -- SHATTERED ECHO OUTPOST ----
-Lead-lined bulkheads sheared apart by Void-Shard plasma fire -- Echo Vault's
-orbital relay is gone. Yet telemetry shows several lead-clad emergency pods
-launched into deep silence seconds before hull breach. If anyone knows how
-to survive in the dark, it's Archivist Vance's people.
+--- REPORT FROM SURFACE ---
+
+---- END OF REPORT ----
 

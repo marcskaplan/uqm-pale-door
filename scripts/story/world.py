@@ -302,6 +302,26 @@ SHIP_TEXT_OVERRIDES = {
         "|-1|ARCHITECT", "|-1|CONDUIT",
         "Diamond lattice sentinel.\nPrism beam & 4 zap-nodes.",
     ],
+    "base/ships/umgah/drone.txt": [
+        "Static Cult", "Static Cult", "Cult",
+        "Broadcaster", "Broadcast.",
+        "Carrier-1", "Hiss", "Crackle", "Vox-7", "Tuner",
+        "Relay-B", "Squelch", "Subband", "Aether", "Buzz",
+        "Noise-9", "Antenna", "Chirp", "Pulse", "Static",
+        "Feedback",
+        "|-2|STATIC", "|-2|DRONE",
+        "Signal dish-craft. Jagged\nstatic cone & phase-blink.",
+    ],
+    "base/ships/slylandro/probe.txt": [
+        "Drift Relay", "Drift Relay", "Relay",
+        "Relay Drone", "Drone",
+        "BEACON-01", "BEACON-02", "BEACON-03", "BEACON-04", "BEACON-05",
+        "BEACON-06", "BEACON-07", "BEACON-08", "BEACON-09", "BEACON-10",
+        "BEACON-11", "BEACON-12", "BEACON-13", "BEACON-14", "BEACON-15",
+        "BEACON-16",
+        "DRIFT", "RELAY",
+        "Hexagonal survey beacon.\nArc-lightning & auto-pivot.",
+    ],
 }
 
 # Intro slideshow TFI replacements (exact 32 TFI blocks in base/cutscene/intro/intro.txt)

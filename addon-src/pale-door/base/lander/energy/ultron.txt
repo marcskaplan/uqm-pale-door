@@ -1,12 +1,18 @@
 #(ULTRON 1)
+--- REPORT FROM SURFACE ---
+
 THE CRACKED GREAT CHIME:
-Nestled inside a shattered glass reliquary lies the Veshari's sacred
-Harmonic Resonator -- the Great Chime. Its crystal lattice is fractured,
-silencing the counter-frequency that once kept Still Zones out of
-Veshari space. With three matching crystal components, it can sing again.
+
+NESTLED INSIDE A SHATTERED GLASS RELIQUARY LIES THE VESHARI'S SACRED HARMONIC RESONATOR -- THE GREAT CHIME. ITS CRYSTAL LATTICE IS FRACTURED, SILENCING THE COUNTER-FREQUENCY THAT ONCE KEPT STILL ZONES OUT OF VESHARI SPACE. WITH THREE MATCHING CRYSTAL COMPONENTS, IT CAN SING AGAIN.
+
+---- END OF REPORT ----
 
 #(ULTRON 2)
+--- REPORT FROM SURFACE ---
+
 RECOVERED ARTIFACT -- CRACKED CHIME:
-Even broken, the Great Chime emits a faint musical pulse that clears
-sensor fog and pushes back the eerie silence of the Pale Drift.
+
+EVEN BROKEN, THE GREAT CHIME EMITS A FAINT MUSICAL PULSE THAT CLEARS SENSOR FOG AND PUSHES BACK THE EERIE SILENCE OF THE PALE DRIFT.
+
+---- END OF REPORT ----
 

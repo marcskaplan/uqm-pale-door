@@ -1,6 +1,9 @@
 #(TAADEVIC 1)
+--- REPORT FROM SURFACE ---
+
 STILLNESS WARD RECOVERED:
-Built by an extinct Drift civilization that resisted the Numbness for
-three thousand years. Its spinning torus projects chaotic neural static
-across a starship's hull, rendering the crew immune to Below's whisper.
+
+BUILT BY AN EXTINCT DRIFT CIVILIZATION THAT RESISTED THE NUMBNESS FOR THREE THOUSAND YEARS. ITS SPINNING TORUS PROJECTS CHAOTIC NEURAL STATIC ACROSS A STARSHIP'S HULL, RENDERING THE CREW IMMUNE TO BELOW'S WHISPER.
+
+---- END OF REPORT ----
 
