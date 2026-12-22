@@ -23,6 +23,7 @@
 #include "../controls.h"
 #include "../gamestr.h"
 #include "../setup.h"
+#include "../pd5_testbridge.h"
 #include "../util.h"
 #include "../sounds.h"
 #include "../uqmdebug.h"
@@ -378,11 +379,13 @@ DoDiscoveryReport (SOUND ReadOutSounds)
 						UpperBuf[i] = (char)ch;
 				}
 				UpperBuf[len] = '\0';
+				pd5_test_record_report_text (UpperBuf);
 				MakeReport (ReadOutSounds, UpperBuf, (COUNT)len);
 				HFree (UpperBuf);
 			}
 			else
 			{
+				pd5_test_record_report_text (StrPtr);
 				MakeReport (ReadOutSounds, StrPtr, (COUNT)len);
 			}
 		}

@@ -58,17 +58,17 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/chmmrbase.txt": [
         (
-            "---- ORBITAL LOG -- LATTICE ARCHITECT RELAY ----\n"
-            "An ancient Precursor-crystal orbital dock silently circling the stasis-locked\n"
+            "LATTICE ARCHITECT RELAY:\n"
+            "An ancient Precursor-crystal orbital dock silently circling the dormant\n"
             "Forge below. Automated crystalline drones still maintain the hull, blocking\n"
-            "salvage attempts. Decoded station logs reveal the Lattice Architects sealed\n"
-            "themselves beneath a thermal stasis shell ten millennia ago -- waiting for\n"
-            "a vessel carrying genuine Precursor alloy and a solar Flare Stabilizer."
+            "salvage attempts. Decoded station logs reveal the Lattice Architects wait\n"
+            "in crystalline sleep until a vessel syncs TWO Precursor Rainbow Beacon\n"
+            "worlds and brings their resonant frequencies back to Delta Lattice."
         ),
     ],
     "base/lander/energy/chmmrhome.txt": [
         (
-            "---- SURFACE LOG -- SILENT FORGE ----\n"
+            "SURFACE LOG -- SILENT FORGE:\n"
             "The crystalline Forge below stands shattered and cold -- the Bleed claimed\n"
             "this lattice before we could seal the Threshold. Only whatever Architects\n"
             "already rallied to the Lantern Dockyard remain to fight beside us."
@@ -76,15 +76,15 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/destroyedbase.txt": [
         (
-            "---- ORBITAL FORENSICS -- STRIPPED WAYSTATION ----\n"
-            "This Drift waystation is a hollow shell. Its reactor ran dry years ago and\n"
-            "its escape pods vanished into the mist. Stranger still: every alloy rib and\n"
-            "conduit has been cleanly arc-cut and stripped down to bare bulkheads.\n"
+            "STRIPPED DRIFT WAYSTATION:\n"
+            "This Pale Drift waystation is a hollow shell. Its reactor ran dry years ago\n"
+            "and its escape pods vanished into the mist. Stranger still: every alloy rib\n"
+            "and conduit has been cleanly arc-cut and stripped down to bare bulkheads.\n"
             "High-voltage scoring across the airlocks matches runaway Relay Drones\n"
             "harvesting raw mass across the silent rim."
         ),
         (
-            "---- ORBITAL FORENSICS -- SILENT HULK ----\n"
+            "ABANDONED DRIFT HULK:\n"
             "Another abandoned Pale Drift station picked clean down to the framing.\n"
             "No bodies, no distress logs -- only arc-welder scorch marks left behind\n"
             "by self-replicating salvage drones feeding on dead metal."
@@ -92,7 +92,7 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/earthbase.txt": [
         (
-            "---- AUTOMATED LANTERN PERIMETER WARNING ----\n"
+            "LANTERN PERIMETER WARNING:\n"
             "Unidentified vessel: you are entering Lantern Prime quarantine airspace.\n"
             "Transmit your Vanguard harmonic cipher immediately or clear the Waystation\n"
             "tether before automated defenses lock on."
@@ -100,7 +100,7 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/eggcase.txt": [
         (
-            "---- SURFACE SAMPLE -- DEEP-CRUST SPORE CASING ----\n"
+            "DEEP-CRUST SPORE CASING:\n"
             "Wedged beside a roaring sulfuric caldera lies a charred, diamond-hard shell\n"
             "woven from engineered fungal filaments -- impervious to atmospheric entry\n"
             "and mantle magma alike. Isotope readings match the cataclysmic crust fracture\n"
@@ -119,28 +119,28 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/maidens.txt": [
         (
-            "---- SURFACE RESCUE LOG -- STASIS CRYOPODS ----\n"
-            "Inside a heavily shielded menagerie vault we discovered intact stasis\n"
-            "cryopods preserving a dozen surviving scouts from the vanished Delta Gorno\n"
-            "garrison -- shielded from both the Stillness and the supernova that claimed\n"
+            "STASIS CRYOPODS RECOVERED:\n"
+            "Inside a heavily armored menagerie vault we discovered intact stasis\n"
+            "cryopods preserving a dozen surviving scouts from the vanished Cinderfall\n"
+            "garrison -- shielded from both the Stillness and the nova that claimed\n"
             "their star! Cryopods loaded carefully aboard the lander."
         ),
     ],
     "base/lander/energy/shofixtibase.txt": [
         (
-            "---- OUTPOST LOG -- REKINDLED GARRISON ----\n"
+            "REKINDLED GARRISON SLIPWAY:\n"
             "The rescued Drift scouts have reactivated this orbital slipway to assemble\n"
             "nimble interceptor craft for the assault on the Threshold! Limited hull\n"
             "alloys restrict them to maintaining two escorts in your wing at a time."
         ),
         (
-            "---- OUTPOST LOG -- REKINDLED GARRISON ----\n"
+            "REKINDLED GARRISON SLIPWAY:\n"
             "The orbital slipway stands ready to launch fresh escort craft, Captain,\n"
             "though your Vanguard's escort wing is currently at full capacity.\n"
             "Return whenever you have an open bay."
         ),
         (
-            "---- OUTPOST LOG -- REKINDLED GARRISON ----\n"
+            "REKINDLED GARRISON SLIPWAY:\n"
             "Transferring fresh escort interceptors into your open wing slots now!\n"
             "Their engineers remind us that scarce Drift alloys limit them to two\n"
             "active escorts in your fleet at any one time."
@@ -148,7 +148,7 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/spathimonument.txt": [
         (
-            "---- SURFACE LOG -- ANCIENT ACCORD MONUMENT ----\n"
+            "ANCIENT ACCORD MONUMENT:\n"
             "Standing alone on an empty plateau is a weathered plinth etched in archaic\n"
             "Drift glyphs beside a surprisingly recent brass Spathi plaque:\n"
             "'DEDICATED TO PEACEFUL MUTUAL NON-AGGRESSION AND ALSO PLEASE DO NOT LOOK\n"
@@ -157,7 +157,7 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/syreenbase.txt": [
         (
-            "---- ORBITAL LOG -- SHATTERED ECHO OUTPOST ----\n"
+            "SHATTERED ECHO OUTPOST:\n"
             "Lead-lined bulkheads sheared apart by Void-Shard plasma fire -- Echo Vault's\n"
             "orbital relay is gone. Yet telemetry shows several lead-clad emergency pods\n"
             "launched into deep silence seconds before hull breach. If anyone knows how\n"
@@ -166,13 +166,12 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/umgahcaster.txt": [
         (
-            "---- SURFACE LOG -- CLENCH'S REFUGE NOTE & HYPERWAVE CASTER ----\n"
+            "CLENCH REFUGE NOTE:\n"
             "Captain! Beside a giant humming blue HyperWave Caster we found a waterproof\n"
             "note taped squarely to the chassis by the Spathi Drift-Refuge Council:\n\n"
             "  DEAR LOUD HUMANS OF THE VANGUARD,\n"
-            "  THANK YOU FOR SHOWING US HOW ANCHOR SHIELDS WORK! WE REPLICATED ONE\n"
-            "  AND BOLTED OUR ENTIRE PLANET BEHIND TWELVE LAYERS OF IMPENETRABLE\n"
-            "  STASIS GLASS SO THE STILLNESS CAN NEVER FIND US!\n"
+            "  WE HAVE SEALED OUR UNDERGROUND BUNKER HATCHES BEHIND TWELVE LAYERS OF\n"
+            "  SOUNDPROOF FOAM SO THE STILLNESS CAN NEVER FIND US!\n"
             "  SADLY THIS MEANS WE CANNOT SEND ANY MORE ESCORTS. GOOD LUCK SEALING\n"
             "  THE THRESHOLD! WE WILL CHEER VERY QUIETLY FROM UNDER OUR BLANKETS!\n"
             "  P.S. THIS BLUE MACHINE IS THE STATIC-CULT CASTER THAT KEPT PRANK-CALLING\n"
@@ -180,33 +179,33 @@ LANDER_WAVE1_OVERRIDES = {
             "                          -- THE HIGH SPATHI REFUGE COUNCIL"
         ),
         (
-            "---- SURFACE LOG -- ABANDONED HYPERWAVE CASTER ----\n"
+            "ABANDONED HYPERWAVE CASTER:\n"
             "We recovered a high-output blue HyperWave Caster bolted to a tripod,\n"
             "with a hastily scribbled Spathi note taped to its housing:\n\n"
             "  THIS IS THE STATIC-CULT CASTER THAT KEPT BROADCASTING FAKE MONSTER\n"
-            "  VOICES ACROSS THE DRIFT. WE ARE HIDING BEHIND OUR SHIELD NOW.\n"
+            "  VOICES ACROSS THE DRIFT. WE ARE HIDING DEEP UNDERGROUND NOW.\n"
             "  FINDERS KEEPERS!"
         ),
     ],
     "base/lander/energy/urquanbase.txt": [
         (
-            "---- ORBITAL LOG -- FALLEN ANCHORITE BASTION ----\n"
+            "FALLEN ANCHORITE BASTION:\n"
             "This Iron Penitent watch-station has been shattered in orbit -- its bronze\n"
             "anchor seals snapped clean through. The Threshold cordon is weakening."
         ),
         (
-            "---- ORBITAL LOG -- SHATTERED VOID-SHARD RELAY ----\n"
+            "SHATTERED VOID-SHARD RELAY:\n"
             "The obsidian Stillness spire orbiting this world lies broken and dark.\n"
             "For the first time in centuries, the planetary airwaves carry noise again."
         ),
     ],
     "base/lander/energy/zfpcolony.txt": [
         (
-            "---- SURFACE LOG -- SILENT OUTER OUTPOST ----\n"
+            "SILENT OUTER OUTPOST:\n"
             "Abandoned listening-post domes from an early Drift scout coalition.\n"
             "Unlike worlds bombed in war, every console sits powered down in perfect\n"
             "order, with one last entry left blinking on a screen:\n"
-            "'THE STARS PAST CRATERIS STOPPED ANSWERING. TODAY WE FORGOT WHAT WE WERE\n"
+            "'THE STARS PAST THRESHOLD STOPPED ANSWERING. TODAY WE FORGOT WHAT WE WERE\n"
             "LISTENING FOR. SHUTTING DOWN RECEIVERS.'"
         ),
     ],

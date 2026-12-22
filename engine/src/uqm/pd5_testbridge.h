@@ -25,6 +25,9 @@ enum
 	PD5_TCMD_TOGGLE_DYNAMO = 8,    /* mount or remove Dynamo Unit in slot 12 */
 	PD5_TCMD_WARP_STAR = 9,        /* a1 = ux10, a2 = uy10, a3 = realm (0=HS,1=QS,2=US) */
 	PD5_TCMD_UNLOCK_ALL_TECH = 10, /* unlock all Pale Drift modules at Lantern Outfit */
+	PD5_TCMD_PLAY_INTERLUDE = 11,  /* a1 = interlude 1..5 (instant in-engine preview) */
+	PD5_TCMD_ENTER_PLOT_STAR = 12, /* a1 = gendef plot index (0..NUM_PLOTS-1) */
+	PD5_TCMD_SET_PD5_FLAG = 13,    /* a1 = PD5_* bitmask, a2 = 1 set / 0 clr / 99 victory */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);
@@ -35,14 +38,17 @@ extern void pd5_test_on_input_frame (void);
 extern void pd5_test_record_sis_msg (const char *msg);
 extern void pd5_test_record_status_msg (const char *msg);
 extern void pd5_test_record_voice_clip (const char *clip);
+extern void pd5_test_record_report_text (const char *text);
 extern void pd5_test_set_in_cargo (BOOLEAN active);
 extern void pd5_test_set_in_starbase (BOOLEAN active);
+extern void pd5_test_set_interlude_state (int activeInterlude);
 extern void pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 		int numResponses, const char *const *responseTexts);
 
 /* Command polling hooks for specific game loops */
 extern BOOLEAN pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3);
 extern BOOLEAN pd5_test_poll_comm_choose (int *outIdx, char *outSubstr, int maxLen);
+extern BOOLEAN pd5_test_poll_interlude (int *outNum);
 extern void pd5_test_complete_command (void);
 
 #if defined(__cplusplus)

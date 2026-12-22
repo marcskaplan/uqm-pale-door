@@ -300,8 +300,53 @@ def run_suite(base_url: str, shots_dir: Path):
             page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 180)")
             time.sleep(0.35)
             page.screenshot(path=str(shots_dir / "05_ch1_outfit_vanguard_mk2.png"))
-            print("  [PASS] Test 1: Base Cargo Refinery + Caretaker Laleel Hub + Mineral Offload + Outfit Mk II!")
-            results.append(("Ch 1 Base Cargo Refinery + Laleel Offload + Outfit Mk II", True))
+
+            # Depart Lantern Waystation -> leave Lantern system into HyperSpace -> Interlude I triggers automatically!
+            print("  Departing The Lantern into HyperSpace to verify automatic Story Interlude I...")
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 3, 220)")
+            time.sleep(0.35)
+            # Inside Lantern Waystation menu (cursor on OUTFIT=1): DOWN x2 -> DEPART BASE (3) -> SELECT
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 2, 180)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 10000)")
+            time.sleep(0.3)
+            # Trigger clean exit from Lantern SolarSys into HyperSpace -> CheckPaleDoorInterludes plays Interlude I!
+            page.evaluate("() => window.__uqmTest.warpStar(5039, 373, 0)")
+            st_i1 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 1, 12000)")
+            time.sleep(1.5)
+            page.screenshot(path=str(shots_dir / "10_interlude1_stillness.png"))
+            print(f"  Interlude I triggered automatically! activeInterlude={st_i1['activeInterlude']} interludesSeen=0x{st_i1['interludesSeen']:x}")
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            st_hs = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 0 && s.inHyperspace, 12000)")
+            time.sleep(0.4)
+            page.screenshot(path=str(shots_dir / "10b_post_interlude1_hyperspace.png"))
+            assert (st_hs["interludesSeen"] & 1) != 0, f"Expected PD5_INTERLUDE_1 bit set, got {st_hs}"
+
+            # Also verify on-demand Interlude III (The Three Realms) with full screen backup/restore!
+            print("  Playing Interlude III (The Three Realms) on-demand with screen backup/restore...")
+            page.evaluate("() => window.__uqmTest.playInterlude(3)")
+            st_i3 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 3, 10000)")
+            time.sleep(1.5)
+            page.screenshot(path=str(shots_dir / "11_interlude3_three_realms.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            st_hs2 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 0 && s.inHyperspace, 12000)")
+            assert st_hs2["lastInterlude"] == 3, f"Expected lastInterlude=3, got {st_hs2}"
+
+            # Also jump to Beta Blueflash (DESTROYED_STARBASE_DEFINED=61) to guard against red Slave Shields & empty station logs!
+            print("  Jumping to Beta Blueflash (plot 61) to verify 0 red Slave Shields & full station report...")
+            page.evaluate("() => window.__uqmTest.enterPlotStar(61)")
+            st_bb = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0 && s.starName !== 'Lantern', 15000)")
+            assert st_bb["shieldedCount"] == 0, f"Found legacy red Slave Shield at {st_bb['starName']}!"
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb['plotPlanet']}, {st_bb['plotMoon']})")
+            st_rep = page.evaluate("() => window.__uqmTest.waitFor(s => s.lastReportText && s.lastReportText.length >= 40, 12000)")
+            assert "STRIPPED DRIFT WAYSTATION" in st_rep["lastReportText"], f"Unexpected station report: {st_rep['lastReportText']!r}"
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+            time.sleep(0.3)
+            page.screenshot(path=str(shots_dir / "11b_beta_blueflash_fixed.png"))
+            print(f"  Beta Blueflash verified: shieldedCount=0, reportLen={len(st_rep['lastReportText'])} chars!")
+
+            print("  [PASS] Test 1: Base Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash!")
+            results.append(("Ch 1 Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash", True))
 
             # ================================================================
             # TEST 2: Chapter 2 — Dynamo Refinery + Factor Krag [TRADE] Barter
@@ -355,22 +400,31 @@ def run_suite(base_url: str, shots_dir: Path):
             results.append(("Ch 2 Dynamo Refinery + Factor Krag [TRADE] Barter", True))
 
             # ================================================================
-            # TEST 3: Chapter 5 — Direct Under-Space Spawn + Endgame Arsenal
+            # TEST 3: Chapter 5 — Automatic Interlude V + Under-Space Spawn
             # ================================================================
-            print("\n=== TEST 3: Ch 5 Direct Under-Space Spawn + Hellfire/AM-Bomb Loadout ===")
+            print("\n=== TEST 3: Ch 5 Interlude V (Descent into Under-Space) + Endgame Arsenal ===")
             page.close()
             page = context.new_page()
             page.on("pageerror", lambda err: console_errors.append(str(err)))
             st5 = boot_chapter(page, base_url, chapter=5)
-            print(f"  Spawned Ch 5: inUnderSpace={st5['inUnderSpace']} banner='{st5['lastSISMessage']}' amBombs={st5['amBombCount']} weapons={st5['weapons']}")
+            # Interlude V triggers automatically on first entry into Under-Space!
+            st_i5 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 5 || (s.interludesSeen & 16) !== 0, 12000)")
+            if st_i5.get("activeInterlude") == 5:
+                time.sleep(1.5)
+                page.screenshot(path=str(shots_dir / "12_interlude5_underspace_intro.png"))
+                print(f"  Interlude V triggered automatically on Under-Space arrival! interludesSeen=0x{st_i5['interludesSeen']:x}")
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            st5 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 0 && s.inUnderSpace && s.lastSISMessage.includes('UNDER-SPACE'), 15000)")
+            print(f"  Spawned Ch 5: inUnderSpace={st5['inUnderSpace']} banner='{st5['lastSISMessage']}' amBombs={st5['amBombCount']} weapons={st5['weapons']} interludesSeen=0x{st5['interludesSeen']:x}")
             assert st5["inUnderSpace"], f"Expected inUnderSpace=True, got {st5}"
             assert "UNDER-SPACE" in st5["lastSISMessage"], f"Expected UNDER-SPACE banner, got {st5['lastSISMessage']}"
+            assert (st5["interludesSeen"] & 16) != 0, f"Expected Interlude V bit set, got {st5}"
             assert st5["amBombCount"] >= 1, "Expected Antimatter Bomb Thrower mounted in Ch 5"
             assert st5["weapons"][0] == 11, f"Expected Hellfire Plasma Cannon (11) in nose slot, got {st5['weapons']}"
             time.sleep(0.5)
             page.screenshot(path=str(shots_dir / "09_ch5_underspace_live.png"))
-            print("  [PASS] Test 3: Ch 5 Direct Under-Space + Hellfire Plasma + Antimatter Bomb Loadout!")
-            results.append(("Ch 5 Under-Space Direct Spawn + Endgame Arsenal", True))
+            print("  [PASS] Test 3: Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal!")
+            results.append(("Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal", True))
 
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 

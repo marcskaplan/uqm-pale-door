@@ -191,12 +191,7 @@ GenerateSaMatra_generatePlanets (SOLARSYS_STATE *solarSys)
 		pPlanet = &solarSys->PlanetDesc[pSunDesc->PlanetByte];
 
 		pPlanet->data_index = GenerateHabitableWorld ();
-
-		if (!GET_GAME_STATE (KOHR_AH_FRENZY)
-				&& (RaceDead (ARILOU_SHIP) || StarSeed))
-		{
-			pPlanet->data_index |= PLANET_SHIELDED;
-		}
+		/* Pale Door 5.0: No Ur-Quan red Slave Shields in the Pale Drift! */
 
 		if (!pPlanet->NumPlanets)
 			pPlanet->NumPlanets++;

@@ -104,12 +104,7 @@ GenerateSpathi_generatePlanets (SOLARSYS_STATE *solarSys)
 			pPlanet->data_index = GenerateHabitableWorld ();
 		}
 
-		if (GET_GAME_STATE (SPATHI_SHIELDED_SELVES)
-				&& !(EXTENDED && GET_GAME_STATE (KOHR_AH_FRENZY)
-				&& RaceDead (ORZ_SHIP)))
-		{
-			pPlanet->data_index |= PLANET_SHIELDED;
-		}
+		/* Pale Door 5.0: No red Ur-Quan Slave Shields in the Pale Drift */
 
 		return true;
 	}

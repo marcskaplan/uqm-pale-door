@@ -17,7 +17,9 @@
  */
 
 #include "fmv.h"
+#include "colors.h"
 #include "controls.h"
+#include "globdata.h"
 #include "hyper.h"
 #include "options.h"
 #include "master.h"
@@ -25,9 +27,12 @@
 #include "nameref.h"
 #include "settings.h"
 #include "setup.h"
+#include "sis.h"
+#include "pd5_testbridge.h"
 #include "libs/vidlib.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/inplib.h"
+#include "libs/log.h"
 #include "libs/sound/sound.h"
 #include "init.h"
 #include "gameopt.h"
@@ -236,3 +241,143 @@ AdvanceLoadProgress (void)
 		DrawFilledRectangle (&r);
 	}
 }
+
+BOOLEAN
+PlayPaleDoorInterlude (int interludeNum, BOOLEAN restoreScreen)
+{
+	char path[128];
+	CONTEXT OldContext;
+	RECT old_r;
+	BOOLEAN ok;
+	BOOLEAN freshStart = (!restoreScreen
+			&& (LOBYTE (LastActivity) == 0 || (LastActivity & CHECK_RESTART)));
+
+	if (interludeNum < 1 || interludeNum > 5)
+		return FALSE;
+
+	snprintf (path, sizeof (path),
+			"addons/pale-door/base/cutscene/interludes/interlude%d.txt",
+			interludeNum);
+
+	log_add (log_Info, "Pale Door 5.0: Playing Story Interlude %d (%s)",
+			interludeNum, path);
+
+	OldContext = SetContext (ScreenContext);
+	if (restoreScreen)
+		LoadIntoExtraScreen (NULL);
+
+	if (!freshStart)
+	{
+		StopMusic ();
+		SleepThreadUntil (FadeScreen (FadeAllToBlack, ONE_SECOND / 3));
+		FlushColorXForms ();
+	}
+
+	FlushInput ();
+	pd5_test_set_interlude_state (interludeNum);
+	ok = ShowPresentationFile (path);
+	pd5_test_set_interlude_state (0);
+
+	SleepThreadUntil (FadeScreen (FadeAllToBlack, ONE_SECOND / 3));
+	FlushColorXForms ();
+	FlushInput ();
+
+	SetContext (OldContext);
+	GetContextClipRect (&old_r);
+	SetContextClipRect (NULL);
+
+	if (restoreScreen)
+	{
+		DrawFromExtraScreen (NULL);
+		SetContextClipRect (&old_r);
+		SleepThreadUntil (FadeScreen (FadeAllToColor, ONE_SECOND / 3));
+		FlushColorXForms ();
+	}
+	else if (!freshStart)
+	{
+		SetContext (ScreenContext);
+		SetContextBackGroundColor (BLACK_COLOR);
+		ClearDrawable ();
+		DrawSISFrame ();
+		DrawSISMessage (NULL);
+		DrawStatusMessage (NULL);
+		SetContext (OldContext);
+		SetContextClipRect (&old_r);
+		FadeScreen (FadeAllToColor, 0);
+		FlushColorXForms ();
+	}
+	else
+	{
+		SetContextClipRect (&old_r);
+	}
+
+	return ok;
+}
+
+void
+CheckPaleDoorInterludes (void)
+{
+	int toPlay = 0;
+	DWORD flag = 0;
+	BOOLEAN enteringHyper = !(GLOBAL (CurrentActivity)
+			& (START_ENCOUNTER | START_INTERPLANETARY))
+			&& GET_GAME_STATE (CHMMR_BOMB_STATE) != 2;
+
+	if ((GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+			|| GLOBAL_SIS (CrewEnlisted) == (COUNT)~0)
+		return;
+
+	/* Interlude V: First plunge into Under-Space ("Below") */
+	if (PD5_HAS (PD5_IN_UNDERSPACE) && !PD5_HAS (PD5_INTERLUDE_5))
+	{
+		toPlay = 5;
+		flag = PD5_INTERLUDE_5;
+	}
+	/* Interlude IV: Shadow Spire mirage unmasked OR Lattice Core forged */
+	else if (!PD5_HAS (PD5_INTERLUDE_4)
+			&& (PD5_HAS (PD5_SHADOW_SPIRE_SEEN)
+					|| (!(LastActivity & CHECK_RESTART)
+							&& (PD5_BEACONS_COUNT () >= 2
+									|| GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2))))
+	{
+		toPlay = 4;
+		flag = PD5_INTERLUDE_4;
+	}
+	/* Interlude III: First QuasiSpace breach OR Abyssal Siphon forged (Three Realms twist!) */
+	else if (!PD5_HAS (PD5_INTERLUDE_3)
+			&& (PD5_HAS (PD5_ABYSSAL_SIPHON)
+					|| (GET_GAME_STATE (ARILOU_SPACE_SIDE) >= 2
+							&& !PD5_HAS (PD5_IN_UNDERSPACE))))
+	{
+		toPlay = 3;
+		flag = PD5_INTERLUDE_3;
+	}
+	/* Interlude II: Siphon Conspiracy uncovered (Dead Relay log or Krag/Jammer) */
+	else if (!PD5_HAS (PD5_INTERLUDE_2)
+			&& (PD5_HAS (PD5_KRAG_BLACKMAIL)
+					|| PD5_HAS (PD5_JAMMER_BROKEN)
+					|| PD5_HAS (PD5_KRAG_MERC_DEAL)
+					|| (PD5_HAS (PD5_CLUE_RELAY_LOG)
+							&& !(LastActivity & CHECK_RESTART))))
+	{
+		toPlay = 2;
+		flag = PD5_INTERLUDE_2;
+	}
+	/* Interlude I: First departure from The Lantern into HyperSpace after Laleel's briefing */
+	else if (!PD5_HAS (PD5_INTERLUDE_1)
+			&& enteringHyper
+			&& GET_GAME_STATE (STARBASE_AVAILABLE)
+			&& !PD5_HAS (PD5_IN_UNDERSPACE)
+			&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
+	{
+		toPlay = 1;
+		flag = PD5_INTERLUDE_1;
+	}
+
+	if (toPlay > 0)
+	{
+		PD5_SET (flag);
+		PlayPaleDoorInterlude (toPlay, FALSE);
+	}
+}
+

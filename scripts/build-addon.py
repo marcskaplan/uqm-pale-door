@@ -255,20 +255,111 @@ def rewrite_cutscene_assets(text: str) -> str:
     return text
 
 
-def build_cutscenes(z: zipfile.ZipFile):
-    intro_raw = z.read("base/cutscene/intro/intro.txt").decode("utf-8")
-    intro_out = rewrite_cutscene_assets(
-        rewrite_cutscene_tfi(intro_raw, world.INTRO_TFI_REPLACEMENTS, "intro.txt")
-    )
-    write_text("base/cutscene/intro/intro.txt", intro_out)
-    print(f"  [OK] base/cutscene/intro/intro.txt ({len(world.INTRO_TFI_REPLACEMENTS)} TFI slides + custom Pale Drift art & OGG)")
+def build_tight_intro_script() -> str:
+    """Emit a crisp ~42s opening intro presentation script with zero mid/late-game spoilers."""
+    parts = [
+        "#(Beyond the Pale Door 5.0 -- Tight Opening Intro)\n",
+        "#(Clear full screen)\nDIMS 320 240\n\n#(Clear)\nCLS\n\n",
+        "#(Sequence dimensions)\nDIMS 320 200\n\n#(Black out)\nFTB 0\n\n",
+        "#(Text colors and traced effect)\nTC FFFFFF\n\n#(Back)\nTBC 000000\n\n#(Effect)\nTE TRACED\n\n",
+        "#(Load fonts)\nFONT1X 0 base/fonts/starcon.fon\n\n#(Load slide font)\nFONT1X 1 base/fonts/slides.fon\n\n",
+        "#(Load HD fonts)\nFONT4X 0 addons/mm-hd/fonts/starcon.fon\n\n#(Load HD slide font)\nFONT4X 1 addons/mm-hd/fonts/slides.fon\n\n",
+        "#(Title card)\nFONT 0\n\n#(Title ani)\nANI1X addons/pale-door/base/cutscene/intro/title.ani\n\n",
+        "#(Title ani HD)\nANI4X addons/pale-door/base/cutscene/intro/title.ani\n\n",
+        "#(Title music)\nMUSIC addons/pale-door/base/cutscene/intro/introx.ogg\n\n",
+        "#(Title fade)\nTFC 000000\n\n#(Bottom align)\nTVA B\n\n",
+        "#(Draw title backdrop)\nDRAW 1\n\n#(Fade in)\nFTC 1400\n\n#(Pause)\nWAIT 400\n\n",
+    ]
+    for i, (txt, wait_ms) in enumerate(world.INTRO_TITLE_BEATS):
+        parts.append(f"#(Title beat {i + 1})\nTFI {txt}\n\n#(Wait)\nWAIT {wait_ms}\n\n#(Fade out text)\nTFO\n\n")
+        if i + 1 < len(world.INTRO_TITLE_BEATS):
+            parts.append("#(Redraw)\nDRAW 1\n\n#(Pause)\nWAIT 250\n\n")
+    parts.append("#(Fade title to black)\nFTB 1000\n\n")
 
-    ending_raw = z.read("base/cutscene/ending/ending.txt").decode("utf-8")
-    ending_out = ending_raw.replace(
-        "CALL base/cutscene/ending/final.txt",
+    parts.extend([
+        "#(Story slides)\nFONT 1\n\n",
+        "#(Intro art pack)\nANI addons/pale-door/base/cutscene/intro/intro.ani\n\n",
+        "#(Intro art pack HD)\nANI4X addons/pale-door/base/cutscene/intro/intro.ani\n\n",
+        "#(Top align)\nTVA T\n\n",
+    ])
+    for s_idx, scene in enumerate(world.INTRO_SCENES):
+        frame = scene["frame"]
+        tfc = scene["tfc"]
+        parts.append(f"#(Scene {s_idx + 1})\nTFC {tfc}\n\n#(Draw frame)\nDRAW {frame}\n\n#(Fade in)\nFTC 600\n\n")
+        for b_idx, (txt, wait_ms) in enumerate(scene["beats"]):
+            parts.append(f"#(Beat {b_idx + 1})\nTFI {txt}\n\n#(Wait)\nWAIT {wait_ms}\n\n#(Fade text)\nTFO\n\n")
+            parts.append(f"#(Clean frame)\nDRAW {frame}\n\n")
+            if b_idx + 1 < len(scene["beats"]):
+                parts.append("#(Gap)\nWAIT 350\n\n")
+        parts.append("#(Fade out scene)\nWAIT 350\n\n#(To black)\nFTB 650\n\n")
+    parts.append("#(End of tight intro)\n")
+    return "".join(parts)
+
+
+def build_interlude_script(interlude: dict) -> str:
+    """Emit a ~18-22s mid-game Story Interlude presentation script."""
+    parts = [
+        f"#(Beyond the Pale Door 5.0 -- Story Interlude {interlude['id']}: {interlude['title']})\n",
+        "#(Clear full screen)\nDIMS 320 240\n\n#(Clear)\nCLS\n\n",
+        "#(Sequence dimensions)\nDIMS 320 200\n\n#(Black out)\nFTB 0\n\n",
+        "#(Text colors)\nTC FFFFFF\n\n#(Back)\nTBC 000000\n\n#(Effect)\nTE TRACED\n\n",
+        "#(Load fonts)\nFONT1X 0 base/fonts/starcon.fon\n\n#(Load slide font)\nFONT1X 1 base/fonts/slides.fon\n\n",
+        "#(Load HD fonts)\nFONT4X 0 addons/mm-hd/fonts/starcon.fon\n\n#(Load HD slide font)\nFONT4X 1 addons/mm-hd/fonts/slides.fon\n\n",
+        f"#(Interlude music)\nMUSIC {interlude['music']}\n\n",
+        "#(Interlude art pack)\nANI addons/pale-door/base/cutscene/interludes/interludes.ani\n\n",
+        "#(Interlude art pack HD)\nANI4X addons/pale-door/base/cutscene/interludes/interludes.ani\n\n",
+    ]
+    for p_idx, panel in enumerate(interlude["panels"]):
+        frame = panel["frame"]
+        tfc = panel["tfc"]
+        parts.append(f"#(Panel {p_idx + 1})\nTFC {tfc}\n\n#(Draw frame)\nDRAW {frame}\n\n#(Fade in)\nFTC 650\n\n")
+        if panel.get("heading"):
+            parts.extend([
+                "#(Act heading font)\nFONT 0\n\n#(Center banner)\nTVA M\n\n",
+                f"#(Act heading)\nTFI {panel['heading']}\n\n#(Hold banner)\nWAIT 2200\n\n#(Fade banner)\nTFO\n\n",
+                f"#(Clean frame)\nDRAW {frame}\n\n#(Pause)\nWAIT 300\n\n",
+            ])
+        parts.append("#(Body font)\nFONT 1\n\n#(Top align)\nTVA T\n\n")
+        for b_idx, (txt, wait_ms) in enumerate(panel["beats"]):
+            parts.append(f"#(Beat {b_idx + 1})\nTFI {txt}\n\n#(Wait)\nWAIT {wait_ms}\n\n#(Fade text)\nTFO\n\n")
+            parts.append(f"#(Clean frame)\nDRAW {frame}\n\n")
+            if b_idx + 1 < len(panel["beats"]):
+                parts.append("#(Gap)\nWAIT 300\n\n")
+        parts.append("#(Hold)\nWAIT 300\n\n#(Fade panel)\nFTB 650\n\n")
+    parts.append("#(End of interlude)\n")
+    return "".join(parts)
+
+
+def build_cutscenes(z: zipfile.ZipFile):
+    intro_out = build_tight_intro_script()
+    write_text("base/cutscene/intro/intro.txt", intro_out)
+    print(f"  [OK] base/cutscene/intro/intro.txt (tight {len(world.INTRO_TFI_REPLACEMENTS)}-beat ~42s opening + custom Pale Drift art & OGG)")
+
+    for interlude in world.STORY_INTERLUDES:
+        rel_path = f"base/cutscene/interludes/{interlude['slug']}.txt"
+        write_text(rel_path, build_interlude_script(interlude))
+    print(f"  [OK] base/cutscene/interludes/interlude1..{len(world.STORY_INTERLUDES)}.txt ({len(world.STORY_INTERLUDES)} interspersed mid-game story cutscenes)")
+
+    ending_out = "\n".join([
+        "#(=========== Pale Door 5.0 Ending Sequence =========================)",
+        "",
+        "#(Clear entire screen first)",
+        "DIMS 320 240",
+        "",
+        "#(Clear)",
+        "CLS",
+        "",
+        "#(Set sequence dimensions)",
+        "DIMS 320 200",
+        "",
+        "#(Pale Door 5.0 Final Slide Show)",
         "CALL addons/pale-door/base/cutscene/ending/final.txt",
-    )
+        "",
+        "#(***************************** The End *****************************)",
+        "",
+    ])
     assert "addons/pale-door/base/cutscene/ending/final.txt" in ending_out
+    assert "victory1.txt" not in ending_out and "victory2.txt" not in ending_out
     write_text("base/cutscene/ending/ending.txt", ending_out)
 
     final_raw = z.read("base/cutscene/ending/final.txt").decode("utf-8")
@@ -318,24 +409,33 @@ def format_lander_report(text: str, rel_path: str) -> str:
         lines = [ln.strip() for ln in rp.splitlines() if ln.strip()]
         if not lines:
             continue
-        # Keep short banner title line separate if first line ends with ':' or '!!!!'
-        if len(lines) > 1 and (lines[0].endswith(":") or lines[0].startswith("!!!!")):
-            paras.append(lines[0])
+        # Keep short banner/header title line separate if first line ends with ':', starts with '!!!!', or starts with '----'
+        if len(lines) > 1 and (
+            lines[0].endswith(":")
+            or lines[0].startswith("!!!!")
+            or lines[0].startswith("----")
+        ):
+            hdr = lines[0].strip("-! ").strip()
+            if hdr and len(hdr) <= 28:
+                paras.append(hdr + ("" if hdr.endswith(":") else ":"))
             paras.append(" ".join(lines[1:]))
         else:
             paras.append(" ".join(lines))
 
-    # Strip any overly long custom MAYDAY banner that exceeds NUM_CELL_COLS (30)
+    # Strip any standalone overly long custom MAYDAY/dash banner that exceeds NUM_CELL_COLS (30)
     is_mayday = "fwiffo" in rel_path or (paras and "MAYDAY" in paras[0])
-    if paras and paras[0].startswith("!!!!") and len(paras[0]) > 29:
+    if len(paras) > 1 and paras[0].startswith("!!!!") and len(paras[0]) > 29:
         paras = paras[1:]
-    if paras and paras[0].startswith("----") and len(paras[0]) > 29:
+    if len(paras) > 1 and paras[0].startswith("----") and len(paras[0]) > 29:
         paras = paras[1:]
-    if paras and paras[-1].startswith("----"):
+    if len(paras) > 1 and paras[-1].startswith("----"):
         paras = paras[:-1]
 
     header = "!!! MAYDAY FROM SURFACE !!!" if is_mayday else "--- REPORT FROM SURFACE ---"
     footer = "-- END OF TRANSMISSION --" if is_mayday else "---- END OF REPORT ----"
+    assert paras and sum(len(p) for p in paras) >= 40, (
+        f"{rel_path}: formatted lander report is empty or too short: {paras!r}"
+    )
     body = "\n\n".join([header] + paras + [footer])
 
     # Strict validation against lander.fon glyphs & report.c centering bounds (PC=30 cols, 3DO=35 cols)

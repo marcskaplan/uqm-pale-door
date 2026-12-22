@@ -4,8 +4,10 @@
 #include "pd5_testbridge.h"
 
 #include "controls.h"
+#include "gendef.h"
 #include "globdata.h"
 #include "hyper.h"
+#include "save.h"
 #include "sis.h"
 #include "starmap.h"
 #include "planets/planets.h"
@@ -34,9 +36,12 @@ static int g_json_active = 0;
 static char g_last_sis_msg[128] = "";
 static char g_last_status_msg[128] = "";
 static char g_last_voice_clip[160] = "";
+static char g_last_report_text[256] = "";
 static BOOLEAN g_in_cargo = FALSE;
 static BOOLEAN g_in_starbase = FALSE;
 static BOOLEAN g_in_comm = FALSE;
+static int g_active_interlude = 0;
+static int g_last_interlude = 0;
 static int g_comm_race = -1;
 static int g_comm_num_resp = 0;
 static char g_comm_resps[10][160];
@@ -67,6 +72,9 @@ void
 pd5_test_init (void)
 {
 	g_enabled = -1;
+	g_active_interlude = 0;
+	g_last_interlude = 0;
+	g_last_report_text[0] = '\0';
 	if (pd5_test_is_enabled ())
 		log_add (log_Info, "Pale Door 5.0: Test-Only Automation Bridge ACTIVE (?autotest=1)");
 }
@@ -105,6 +113,17 @@ pd5_test_record_voice_clip (const char *clip)
 }
 
 void
+pd5_test_record_report_text (const char *text)
+{
+	if (!pd5_test_is_enabled ())
+		return;
+	if (!text)
+		text = "";
+	strncpy (g_last_report_text, text, sizeof (g_last_report_text) - 1);
+	g_last_report_text[sizeof (g_last_report_text) - 1] = '\0';
+}
+
+void
 pd5_test_set_in_cargo (BOOLEAN active)
 {
 	g_in_cargo = active;
@@ -114,6 +133,14 @@ void
 pd5_test_set_in_starbase (BOOLEAN active)
 {
 	g_in_starbase = active;
+}
+
+void
+pd5_test_set_interlude_state (int activeInterlude)
+{
+	g_active_interlude = activeInterlude;
+	if (activeInterlude > 0)
+		g_last_interlude = activeInterlude;
 }
 
 void
@@ -179,6 +206,9 @@ refresh_json_snapshot (void)
 	int starX = LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x));
 	int starY = LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y));
 	int numPlanets = 0;
+	int plotPlanet = 0;
+	int plotMoon = 0;
+	int shieldedCount = 0;
 	BOOLEAN inOrbit = FALSE;
 	int dynamoCount = (int)CountSISPieces (DYNAMO_UNIT);
 	int heFuelCount = (int)CountSISPieces (HIGHEFF_FUELSYS);
@@ -193,14 +223,23 @@ refresh_json_snapshot (void)
 	if (pSolarSysState)
 	{
 		numPlanets = (int)pSolarSysState->SunDesc[0].NumPlanets;
+		plotPlanet = (int)pSolarSysState->SunDesc[0].PlanetByte;
+		plotMoon = (int)pSolarSysState->SunDesc[0].MoonByte;
 		inOrbit = pSolarSysState->InOrbit;
+		for (i = 0; i < numPlanets && i < MAX_PLANETS; ++i)
+		{
+			if (pSolarSysState->PlanetDesc[i].data_index & PLANET_SHIELDED)
+				++shieldedCount;
+		}
 	}
 
 	pos += (size_t)snprintf (buf + pos, cap - pos,
 			"{\"enabled\":true,\"tick\":%u,\"cmdDone\":%d,\"activity\":%d,"
 			"\"inHyperspace\":%s,\"inQuasiSpace\":%s,\"inUnderSpace\":%s,"
 			"\"inStarbase\":%s,\"inOrbit\":%s,\"inComm\":%s,\"inCargo\":%s,"
+			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
+			"\"plotPlanet\":%d,\"plotMoon\":%d,\"shieldedCount\":%d,"
 			"\"fuel\":%u,\"fuelCap\":%u,\"ru\":%u,\"crew\":%u,"
 			"\"totalMass\":%u,\"hasRefinery\":%s,\"dynamoCount\":%d,"
 			"\"amBombCount\":%d,\"pd5Flags\":%u,\"commRace\":%d,"
@@ -213,7 +252,10 @@ refresh_json_snapshot (void)
 			inOrbit ? "true" : "false",
 			g_in_comm ? "true" : "false",
 			g_in_cargo ? "true" : "false",
+			g_active_interlude, g_last_interlude,
+			(unsigned)((GET_GAME_STATE (RESERVED) & PD5_INTERLUDES_MASK) >> PD5_INTERLUDES_SHIFT),
 			starX, starY, numPlanets,
+			plotPlanet, plotMoon, shieldedCount,
 			(unsigned)GLOBAL_SIS (FuelOnBoard),
 			(unsigned)GetFuelTankCapacity (),
 			(unsigned)GLOBAL_SIS (ResUnits),
@@ -243,6 +285,9 @@ refresh_json_snapshot (void)
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastVoiceClip\":");
 	append_json_escaped (buf, cap, &pos, g_last_voice_clip);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastReportText\":");
+	append_json_escaped (buf, cap, &pos, g_last_report_text);
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"responses\":[");
 	for (i = 0; i < g_comm_num_resp && pos + 20 < cap; ++i)
@@ -360,6 +405,7 @@ pd5_test_on_input_frame (void)
 				break;
 
 			case PD5_TCMD_WARP_STAR:
+				NextActivity = 0;
 				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (g_cmd_a1);
 				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (g_cmd_a2);
 				GLOBAL (ShipStamp.origin.x) = (COORD)g_cmd_a1;
@@ -381,6 +427,55 @@ pd5_test_on_input_frame (void)
 				}
 				if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY)
 					GLOBAL (CurrentActivity) |= END_INTERPLANETARY;
+				else if (LOBYTE (GLOBAL (CurrentActivity)) == IN_HYPERSPACE)
+					GLOBAL (CurrentActivity) &= ~IN_BATTLE;
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_ENTER_PLOT_STAR:
+				if (g_cmd_a1 >= 0 && g_cmd_a1 < NUM_PLOTS)
+				{
+					POINT pt = plot_map[g_cmd_a1].star_pt;
+					STAR_DESC *sd;
+					PD5_CLR (PD5_IN_UNDERSPACE);
+					SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+					sd = FindStar (NULL, &pt, 0, 0);
+					if (sd)
+					{
+						g_last_report_text[0] = '\0';
+						CurStarDescPtr = sd;
+						GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (sd->star_pt.x);
+						GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (sd->star_pt.y);
+						GLOBAL (ShipStamp.origin.x) = sd->star_pt.x;
+						GLOBAL (ShipStamp.origin.y) = sd->star_pt.y;
+						GLOBAL (ip_planet) = 0;
+						GLOBAL (in_orbit) = 0;
+						GLOBAL (ip_location.x) = 0;
+						GLOBAL (ip_location.y) = 0;
+						NextActivity = MAKE_WORD (IN_INTERPLANETARY, 0)
+								| START_INTERPLANETARY;
+						GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE)
+								| CHECK_LOAD;
+					}
+				}
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_SET_PD5_FLAG:
+				if (g_cmd_a2 == 99)
+				{
+					NextActivity = 0;
+					GLOBAL (CurrentActivity) = MAKE_WORD (WON_LAST_BATTLE, 0)
+							| END_INTERPLANETARY;
+				}
+				else if (g_cmd_a2 != 0)
+				{
+					PD5_SET ((DWORD)g_cmd_a1);
+				}
+				else
+				{
+					PD5_CLR ((DWORD)g_cmd_a1);
+				}
 				pd5_test_complete_command ();
 				break;
 
@@ -437,6 +532,27 @@ pd5_test_poll_comm_choose (int *outIdx, char *outSubstr, int maxLen)
 			strncpy (outSubstr, g_cmd_str, (size_t)(maxLen - 1));
 			outSubstr[maxLen - 1] = '\0';
 		}
+		pd5_test_complete_command ();
+		return TRUE;
+	}
+	return FALSE;
+}
+
+BOOLEAN
+pd5_test_poll_interlude (int *outNum)
+{
+	int seq, done;
+	if (!pd5_test_is_enabled ())
+		return FALSE;
+
+	seq = __atomic_load_n (&g_cmd_seq, __ATOMIC_ACQUIRE);
+	done = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
+	if (seq == done)
+		return FALSE;
+
+	if (g_cmd_type == PD5_TCMD_PLAY_INTERLUDE)
+	{
+		*outNum = g_cmd_a1;
 		pd5_test_complete_command ();
 		return TRUE;
 	}

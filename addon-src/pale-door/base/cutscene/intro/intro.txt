@@ -1,562 +1,303 @@
-#(=========== This is the PC intro script =========================)
-
-#( !!!WARNING!!! Do not mess with the timing of this script starting )
-#( from SYNC in Slide 1. The music is synchronized to the slides. If )
-#( you MUST change timing of a subtitle, make sure this change is    )
-#( balanced off by another subtitle within the same slide!           )
-
-#(Clear entire screen first; set size...)
+#(Beyond the Pale Door 5.0 -- Tight Opening Intro)
+#(Clear full screen)
 DIMS 320 240
 
-#(... and clear)
+#(Clear)
 CLS
 
-#(Set sequence dimensions; param1=width; param2=height)
+#(Sequence dimensions)
 DIMS 320 200
-#(Everything is drawn within the clipping rect defined by DIMS, from 0, 0)
 
-#(Fade all to black; param1=fade time)
+#(Black out)
 FTB 0
 
-#(Set text fore color; 0xRRGGBB)
+#(Text colors and traced effect)
 TC FFFFFF
-#(Set text back color; 0xRRGGBB)
+
+#(Back)
 TBC 000000
-#(Set text effect; Traced, None, others when added)
+
+#(Effect)
 TE TRACED
 
-#(Load font to use later)
+#(Load fonts)
 FONT1X 0 base/fonts/starcon.fon
-#(Load font to use later)
+
+#(Load slide font)
 FONT1X 1 base/fonts/slides.fon
 
-#(Load font to use later)
+#(Load HD fonts)
 FONT4X 0 addons/mm-hd/fonts/starcon.fon
-#(Load font to use later)
+
+#(Load HD slide font)
 FONT4X 1 addons/mm-hd/fonts/slides.fon
 
-#(************ Title Screen ******************************************)
-
-#(+++++++++++ Title 1 +++++++++++++++++++++++++++++++++)
-
-#(Set font to use)
+#(Title card)
 FONT 0
 
-#(Set ANIM to draw slides from)
+#(Title ani)
 ANI1X addons/pale-door/base/cutscene/intro/title.ani
 
-#(Set ANIM to draw slides from)
+#(Title ani HD)
 ANI4X addons/pale-door/base/cutscene/intro/title.ani
 
-#(Set text fade in/out color; 0xRRGGBB)
-TFC 000000
-
-#(Set text vertical position; can be T=top, B=bottom, M=middle)
-TVA B
-
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Fade-in a slide; param1=fade time)
-FTC 1500
-#(Wait)
-WAIT 2000
-#(Fade slide to black; param1=fade time)
-FTB 2000
-#(Wait)
-WAIT 500
-
-#(++++++++++++ Title 2 +++++++++++++++++++++++++++++++++++)
-
-#(Play music)
+#(Title music)
 MUSIC addons/pale-door/base/cutscene/intro/introx.ogg
 
-#(Move sync point to current time index)
-RESYNC
+#(Title fade)
+TFC 000000
 
-#(Draw slide; param1=ANI index)
+#(Bottom align)
+TVA B
+
+#(Draw title backdrop)
 DRAW 1
-#(Fade-in a slide; param1=fade time)
-FTC 3000
-#(Synchronize)
-SYNC 5000
-#(Text fade-in)
+
+#(Fade in)
+FTC 1400
+
+#(Pause)
+WAIT 400
+
+#(Title beat 1)
 TFI THE UR-QUAN MASTERS:
 BEYOND THE PALE DOOR
-#(Synchronize)
-SYNC 8000
-#(Text fade-out)
-TFO
+
 #(Wait)
-WAIT 200
-#(Text fade-in)
+WAIT 2600
+
+#(Fade out text)
+TFO
+
+#(Redraw)
+DRAW 1
+
+#(Pause)
+WAIT 250
+
+#(Title beat 2)
 TFI Pale Drift 5.0 -- The Scar of the Sa-Matra
 An original sequel on UQM MegaMod 0.8.5
-#(Synchronize)
-SYNC 12000
-#(Text fade-out)
-TFO
+
 #(Wait)
-WAIT 200
-#(Text fade-in)
+WAIT 2800
+
+#(Fade out text)
+TFO
+
+#(Redraw)
+DRAW 1
+
+#(Pause)
+WAIT 250
+
+#(Title beat 3)
 TFI Honoring the open-source legacy
 of Fred Ford & Paul Reiche III
 
-#(Synchronize)
-SYNC 16000
+#(Wait)
+WAIT 2400
 
-#(Fade slide to black; param1=fade time)
-FTB 3000
+#(Fade out text)
+TFO
 
-#(************* Slides *********************************************)
+#(Fade title to black)
+FTB 1000
 
-#(Set font to use)
+#(Story slides)
 FONT 1
 
-#(Set ANIM to draw slides from)
+#(Intro art pack)
 ANI addons/pale-door/base/cutscene/intro/intro.ani
 
-#(Set ANIM to draw slides from)
+#(Intro art pack HD)
 ANI4X addons/pale-door/base/cutscene/intro/intro.ani
 
-#(Set text vertical position; can be T=top, B=bottom, M=middle)
+#(Top align)
 TVA T
 
-#(++++++++++++++++++++ Slide 1 ++++++++++++++++++++++++)
-
-#(Set text fade in/out color; 0xRRGGBB)
+#(Scene 1)
 TFC 1018BC
 
-#(!!! Milestone Sync 1 !!!)
-SYNC 20000
-
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Fade-in a slide; param1=fade time)
-FTC 700
-#(Text fade-in)
-TFI Year 2155. Above a burning star
-in the Orion Arm...
-#(Wait)
-WAIT 2500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Your original Precursor flagship
-was sacrificed inside the Sa-Matra
-to shatter the Ur-Quan war forever.
-#(Wait)
-WAIT 3000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Earth cheered as the Slave Shield
-fell -- never knowing the blast had
-cracked the floor beneath QuasiSpace.
-#(!!! Milestone Sync 2 !!!)
-SYNC 35000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI From a second Precursor hull found
-in the Vela drydocks, Earth and the
-Chmmr forged VANGUARD MK II.
-#(Wait)
-WAIT 2000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI For four silent years, the Scar
-of the Sa-Matra bled slowly
-through the dark between worlds...
-#(!!! Milestone Sync 3 !!!)
-SYNC 41000
-#(Wait)
-WAIT 4000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 0
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI ...gnawing open a third, abyssal
-layer beneath QuasiSpace that
-even the Arilou dared not name:
-#(Wait)
-WAIT 4000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
+#(Draw frame)
 DRAW 0
 
+#(Fade in)
+FTC 600
+
+#(Beat 1)
+TFI Year 2155. Your original Precursor
+flagship perished inside the Sa-Matra
+to end the Ur-Quan war forever.
+
 #(Wait)
-WAIT 700
+WAIT 3600
 
-#(Fade slide to black; param1=fade time)
-FTB 700
-
-#(+++++++++++++++++++++ Slide 2 ++++++++++++++++++++++)
-
-#(Set text fade in/out color; 0xRRGGBB)
-TFC 707070
-
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Fade-in a slide; param1=fade time)
-FTC 700
-
-#(Text fade-in)
-TFI UNDER-SPACE -- the crimson-violet
-cellar they whisper of as Below.
-#(Wait)
-WAIT 3500
-#(Text fade-out)
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI Year 2159. The Scar widened into
-a blinding silver cataract:
-THE PALE DOOR.
+#(Clean frame)
+DRAW 0
+
+#(Gap)
+WAIT 350
+
+#(Beat 2)
+TFI From a second drydock hull in Vela,
+Earth and the Chmmr forged
+VANGUARD MK II.
+
 #(Wait)
-WAIT 6000
-#(Text fade-out)
+WAIT 3400
+
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI Investigating the waking rift,
-VANGUARD MK II was seized by
-shearing gravitational tides...
+#(Clean frame)
+DRAW 0
+
+#(Fade out scene)
+WAIT 350
+
+#(To black)
+FTB 650
+
+#(Scene 2)
+TFC 505070
+
+#(Draw frame)
+DRAW 1
+
+#(Fade in)
+FTC 600
+
+#(Beat 1)
+TFI Four silent years later, the blast
+site tore open into a blinding
+silver cataract: THE PALE DOOR.
+
 #(Wait)
-WAIT 4000
-#(Text fade-out)
+WAIT 3600
+
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI ...alongside The Lantern Waystation,
-a Melnorme Bridge-Trader...
+#(Clean frame)
+DRAW 1
+
+#(Gap)
+WAIT 350
+
+#(Beat 2)
+TFI Sent to probe the waking rift,
+VANGUARD MK II was seized by shearing
+tides alongside an Arilou Waystation...
+
 #(Wait)
-WAIT 6500
-#(Text fade-out)
+WAIT 3800
+
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI ...and one horrified Spathi
-stowaway.
+#(Clean frame)
+DRAW 1
+
+#(Fade out scene)
+WAIT 350
+
+#(To black)
+FTB 650
+
+#(Scene 3)
+TFC 7828A8
+
+#(Draw frame)
+DRAW 2
+
+#(Fade in)
+FTC 600
+
+#(Beat 1)
+TFI Spatial shear stripped your Orion-Arm
+cannons, shields, and reactors --
+scorching the Mk II hull bare.
+
 #(Wait)
-WAIT 6500
-#(Text fade-out)
+WAIT 3600
+
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI Spatial shear tore away Vanguard's
-Orion-Arm cannons, shields, and
-reactors -- scorching her hull bare.
-#(Wait)
-WAIT 3500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
-#(Wait)
-WAIT 500
+#(Clean frame)
+DRAW 2
 
-#(Text fade-in)
+#(Gap)
+WAIT 350
+
+#(Beat 2)
 TFI Hurled forty thousand light-years,
 no star charts matched.
 No Earth beacons answered.
+
 #(Wait)
-WAIT 3000
-#(Text fade-out)
+WAIT 3200
+
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 1
 
-#(Wait)
-WAIT 700
+#(Clean frame)
+DRAW 2
 
-#(Fade slide to black; param1=fade time)
-FTB 700
+#(Fade out scene)
+WAIT 350
 
-#(+++++++++++++++++++++++ Slide 3 +++++++++++++++++++++++++++)
+#(To black)
+FTB 650
 
-#(Set text fade in/out color; 0xRRGGBB)
+#(Scene 4)
 TFC FCA030
 
-#(Draw slide; param1=ANI index)
-DRAW 2
-#(Fade-in a slide; param1=fade time)
-FTC 700
-
-#(Text fade-in)
-TFI Caretaker Laleel named this
-bleeding exile: The Pale Drift.
-#(Wait)
-WAIT 3000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 2
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI To survive The Stillness, you must
-refit your battered Mk II hull with
-exotic Pale Drift war-tech:
-#(Wait)
-WAIT 4500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 2
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Hellfire Plasma Cannons, Antimatter
-Bomb Throwers, Singularity Lances,
-and Drift-Core Refineries.
-#(Wait)
-WAIT 4500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 2
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Three stacked realms now govern
-your survival: TrueSpace, silver
-QuasiSpace via your Pale Door Key...
-#(Wait)
-WAIT 4000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 2
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI ...and crimson Under-Space below,
-where the True Threshold Heart
-beats behind three Abyssal Tethers.
-#(Wait)
-WAIT 3000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 2
-
-#(Wait)
-WAIT 700
-
-#(Fade slide to black; param1=fade time)
-FTB 700
-
-#(+++++++++++++++++++++++ Slide 4 +++++++++++++++++++++++++++)
-
-#(Set text fade in/out color; 0xRRGGBB)
-TFC FC480C
-
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Fade-in a slide; param1=fade time)
-FTC 700
-
-#(Text fade-in)
-TFI To seal the Scar of the Sa-Matra
-and reopen the Long Door Home,
-#(Wait)
-WAIT 4500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI you must forge a SECOND Portal
-Spawner -- the Abyssal Siphon --
-#(Wait)
-WAIT 5000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI with the surviving Androsynth
-hiding inside Faraday Chamber Zero.
-#(Wait)
-WAIT 5000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Unravel the Siphon Conspiracy
-between Factor Krag, the Veshari,
-and the Static Cultists...
-#(Wait)
-WAIT 3500
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Silence the Penitent patrol guarding
-the Orz's Under-Space Door to claim
-the Orz Phase Membrane...
-#(Wait)
-WAIT 4000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 3
-#(Wait)
-WAIT 500
-
-#(Text fade-in)
-TFI Awaken the Lattice Architects by
-syncing Twin Precursor Rainbow
-Beacon Worlds...
-#(Wait)
-WAIT 4000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
+#(Draw frame)
 DRAW 3
 
+#(Fade in)
+FTC 600
+
+#(Beat 1)
+TFI Only one golden beacon glowed
+in the uncharted night ahead:
+THE LANTERN.
+
 #(Wait)
-WAIT 700
+WAIT 3400
 
-#(Fade slide to black; param1=fade time)
-FTB 700
-
-#(+++++++++++++++++++++++ Slide 5 +++++++++++++++++++++++++++)
-
-#(Set text fade in/out color; 0xRRGGBB)
-TFC 000000
-
-#(Draw slide; param1=ANI index)
-DRAW 4
-#(Fade-in a slide; param1=fade time)
-FTC 700
-
-#(Text fade-in)
-TFI Unmask the Shadow Spire mirage
-orbiting Alpha Plumbline...
-#(Wait)
-WAIT 6000
-#(Text fade-out)
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 4
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI Then ignite the Abyssal Siphon
-and plunge straight into Under-Space.
+#(Clean frame)
+DRAW 3
+
+#(Gap)
+WAIT 350
+
+#(Beat 2)
+TFI Dock with its keeper. Rebuild your
+flagship. And uncover what tore
+open the Pale Door.
+
 #(Wait)
-WAIT 5000
-#(Text fade-out)
+WAIT 3600
+
+#(Fade text)
 TFO
-#(Draw slide; param1=ANI index)
-DRAW 4
-#(Wait)
-WAIT 500
 
-#(Text fade-in)
-TFI Shatter Abyssal Tethers Alpha,
-Beta, and Gamma in the dark below...
-#(Wait)
-WAIT 4000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 4
-#(Wait)
-WAIT 500
+#(Clean frame)
+DRAW 3
 
-#(Text fade-in)
-TFI Detonate the Fused Harmonic Core
-inside The True Threshold Heart...
-#(Wait)
-WAIT 5000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 4
-#(Wait)
-WAIT 500
+#(Fade out scene)
+WAIT 350
 
-#(Text fade-in)
-TFI And seal the Scar of the Sa-Matra
-before reality forgets your name.
-#(Wait)
-WAIT 6000
-#(Text fade-out)
-TFO
-#(Draw slide; param1=ANI index)
-DRAW 4
+#(To black)
+FTB 650
 
-#(Wait)
-WAIT 700
-
-#(Fade slide to black; param1=fade time)
-FTB 700
-
-#(***************************** The End ********************************)
+#(End of tight intro)

@@ -47,6 +47,9 @@ extern void InitMenuMusic (void);
 extern void UninitMenuMusic (void);
 
 extern BOOLEAN ShowPresentation (RESOURCE presentation);
+extern BOOLEAN ShowPresentationFile (const char *name);
+extern BOOLEAN PlayPaleDoorInterlude (int interludeNum, BOOLEAN restoreScreen);
+extern void CheckPaleDoorInterludes (void);
 
 #if defined(__cplusplus)
 }

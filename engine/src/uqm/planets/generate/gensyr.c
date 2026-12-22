@@ -90,8 +90,7 @@ GenerateSyreen_generatePlanets (SOLARSYS_STATE *solarSys)
 			pPlanet->NumPlanets++;
 	}
 
-	if (!RaceDead (SYREEN_SHIP))
-		pPlanet->data_index |= PLANET_SHIELDED;
+	/* Pale Door 5.0: Echo Vault uses Faraday Chamber Zero, never a red Ur-Quan Slave Shield */
 
 	return true;
 }

@@ -1,0 +1,169 @@
+#(Beyond the Pale Door 5.0 -- Story Interlude 3: Act II Climax — The Three Realms)
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Interlude music)
+MUSIC addons/pale-door/base/music/hyper-chime.ogg
+
+#(Interlude art pack)
+ANI addons/pale-door/base/cutscene/interludes/interludes.ani
+
+#(Interlude art pack HD)
+ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
+
+#(Panel 1)
+TFC 3078B8
+
+#(Draw frame)
+DRAW 4
+
+#(Fade in)
+FTC 650
+
+#(Act heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Act heading)
+TFI ACT II CLIMAX: THE THREE REALMS
+
+#(Hold banner)
+WAIT 2200
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Now the impossible truth comes clear:
+reality does not end at silver
+QuasiSpace.
+
+#(Wait)
+WAIT 3400
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Three stacked realms govern your
+survival: TrueSpace above, silver
+QuasiSpace in the middle...
+
+#(Wait)
+WAIT 3400
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Hold)
+WAIT 300
+
+#(Fade panel)
+FTB 650
+
+#(Panel 2)
+TFC 982078
+
+#(Draw frame)
+DRAW 5
+
+#(Fade in)
+FTC 650
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI ...and beneath both, a crimson-violet
+cellar the Orz whisper of as
+UNDER-SPACE -- or simply BELOW.
+
+#(Wait)
+WAIT 3600
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 5
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI The 2155 Sa-Matra detonation cracked
+the floor beneath QuasiSpace itself.
+Only TWO Portal Spawners can reach it.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 5
+
+#(Hold)
+WAIT 300
+
+#(Fade panel)
+FTB 650
+
+#(End of interlude)
