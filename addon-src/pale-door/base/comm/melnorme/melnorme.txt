@@ -715,11 +715,11 @@ crafted a neural-static torus that renders starship crews immune to Below's ment
 and proves your Oath to the Iron Penitents and Lattice Architects!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
-A fascinating piece of suppressed Vela telemetry, Captain: after 2155,
-every medical scan showed an impossible phase-echo clinging to your
-neural signature. Earth and the Chmmr built Vanguard Mk II around YOU
-as a living tuning fork -- and every high-grade weapon I sell you
-amplifies that hum right down into Under-Space. Caveat emptor!
+A fascinating piece of suppressed Earth telemetry, Captain: after 2155,
+your shattered Vanguard wreck was rebuilt with salvaged Precursor
+artifacts, and only the veteran who broke the Sa-Matra could stabilize
+its core. Every heavy weapon blueprint I sell you boosts that resonance
+right down into Under-Space. Caveat emptor!
 
 #(OK_BUY_HISTORY_6)	melnorme-120.ogg
 You think Factor Krag is a cartoon villain? Ha! His Section 4 Rift
@@ -732,7 +732,7 @@ just accidentally interrupted!
 And as for Caretaker Laleel's charming 'lighthouse keeper' routine at
 The Lantern? Pure Arilou misdirection, Captain. She's a retired warden
 leaving a nightlight on so the amber graveyard downstairs won't look
-up -- and she's using your tuning fork as a discount exterminator!
+up -- and she's using your Precursor ship as a discount exterminator!
 
 #(OK_BUY_HISTORY_8)	melnorme-122.ogg
 THE ELEVENTH RAINBOW WORLD: Every Melnorme Guild Master knows there are ten Rainbow Worlds

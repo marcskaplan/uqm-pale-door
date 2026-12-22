@@ -51,8 +51,8 @@ FTC 3000
 
 #(Text fade-in)
 TFI Inside the True Threshold Heart,
-Vanguard Mk II stopped screaming
-at 2155 pitch.
+Vanguard Mk II's Precursor core
+finally fell silent.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -64,8 +64,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI We didn't detonate a second
-Sa-Matra. We finally turned off
-the tuning fork.
+Sa-Matra. We calmed the bond
+between ship, captain, and rift.
 #(Wait)
 WAIT 2000
 #(Text fade-out)
@@ -102,9 +102,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Instead of collapsing the frontier
-like a crushed tin can, the three
-realms exhaled in unison.
+TFI Instead of crushing the frontier
+like a tin can, all three realms
+exhaled in steady unison.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -219,8 +219,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI For the first time since 2155,
-my neural scans came back clean:
-normal phase. No residual hum.
+the salvaged Precursor keel sat
+quiet: clean phase, zero hum.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -323,9 +323,9 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI And when the Pale Door snapped
-onto my 2155 signature, she had
-hired me as an exterminator.
+TFI And when the Pale Door pulled
+our salvaged Precursor hull in,
+she hired us as exterminators.
 #(Wait)
 WAIT 3000
 #(Text fade-out)

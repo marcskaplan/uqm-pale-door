@@ -1,8 +1,8 @@
 #(WHY_YOU_HERE_1)	chmmr-000.ogg
 We are the Lattice Architects -- distant kin of the Chmmr who helped
-Earth forge Vanguard Mk II in Vela as a neural tuning fork for your
-2155 echo. Orbit any TWO Precursor Rainbow Beacon Worlds to sync the
-Twin Lattice, and we shall awaken to fuse your Harmonic Core!
+Earth salvage the ruined Vanguard and fuse it with Precursor relics.
+Orbit any TWO Precursor Rainbow Beacon Worlds to sync the Twin
+Lattice, and we shall awaken to fuse your Harmonic Core!
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
 our crystalline matrices are locked in deep stasis... speak briefly, voyager.
@@ -91,7 +91,7 @@ Heed this warning, Captain Reyes: the dark tower orbiting Alpha
 Plumbline is not a Stillness warship -- it is a MIRROR LOOP of your
 own Vanguard Mk II from a future where you tried to slam the door by
 force! Unmask it, dive into Under-Space via the Abyssal Siphon, break
-all three Tethers, and turn off the tuning fork inside the True Heart!
+all three Tethers, and quiet the Precursor core inside the True Heart!
 
 #(enough_advice)
 Thank you, Lattice Architects. That is enough counsel for now.

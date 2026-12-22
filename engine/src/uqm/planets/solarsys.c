@@ -47,6 +47,7 @@
 #include "../encount.h"
 #include "../pd5_testbridge.h"
 #include "../pd9_wonders.h"
+#include "../pd10_music.h"
 #include "../fmv.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
@@ -2220,6 +2221,7 @@ spaceMusicSwitch (BYTE SpeciesID)
 static void
 playSpaceMusic (void)
 {
+	const char *chosenKey = NULL;
 	/* Pale Drift 8.0: [STATIC] dimmed frontier stars drop into dead cosmic silence! */
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
@@ -2229,13 +2231,18 @@ playSpaceMusic (void)
 
 	if (!SpaceMusic)
 	{
+		const char *soiKey = IP_MUSIC;
+		int starIdx = CurStarDescPtr ? (int)(CurStarDescPtr - star_array) : 0;
 		if (SpaceMusicOK)
 		{
 			findRaceSOI ();
-			SpaceMusic = LoadMusic (spaceMusicSwitch (spaceMusicBySOI));
+			soiKey = spaceMusicSwitch (spaceMusicBySOI);
 		}
-		else
+		chosenKey = PD10_PickInitialSpaceMusicKey (soiKey, starIdx);
+		SpaceMusic = LoadMusic (chosenKey);
+		if (!SpaceMusic)
 		{
+			chosenKey = IP_MUSIC;
 			SpaceMusic = LoadMusic (IP_MUSIC);
 		}
 	}
@@ -2247,6 +2254,8 @@ playSpaceMusic (void)
 			(LastActivity != CHECK_LOAD || NextActivity))
 	{
 		PlayMusicResume (SpaceMusic, NORMAL_VOLUME);
+		if (chosenKey)
+			PD10_MusicNoteStarted (chosenKey);
 	}
 }
 
@@ -3198,6 +3207,11 @@ DoSolarSysMenu (MENU_STATE *pMS)
 			|| GLOBAL_SIS (CrewEnlisted) == (COUNT)~0)
 		return FALSE;
 
+	PD10_MaybeRotateSpaceMusic (&SpaceMusic);
+
+	if (pd5_test_has_pending_ip_command ())
+		return FALSE;
+
 	handled = DoMenuChooser (pMS, PM_STARMAP);
 	if (handled)
 		return TRUE;
@@ -3324,6 +3338,7 @@ DoIpFlight (SOLARSYS_STATE *pSS)
 		if (Now >= TimeOutIP)
 		{
 			IP_frame ();
+			PD10_MaybeRotateSpaceMusic (&SpaceMusic);
 			TimeOutIP = Now + IP_FRAME_RATE;
 		}
 

@@ -57,7 +57,8 @@ FONT 0
 TVA M
 
 #(Heading)
-TFI EPILOGUE I: LALEEL'S SEAL
+TFI EPILOGUE I:
+LALEEL'S SEAL
 
 #(Hold banner)
 WAIT 2400
@@ -96,8 +97,8 @@ WAIT 300
 
 #(Beat 2)
 TFI The Fused Harmonic Core collapsed
-your 2155 tuning-fork pitch into
-an unbreakable amber-gold lock.
+your Precursor keel's resonance
+into an amber-gold lock.
 
 #(Wait)
 WAIT 3800

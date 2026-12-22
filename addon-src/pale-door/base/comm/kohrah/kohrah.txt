@@ -2,9 +2,9 @@
 A psychic echo?! Useless! You cannot compel the Stillness -- there is no mind left here to bend!
 
 #(HELLO_AND_DIE_1)	kohrah-001.ogg
-WE HEAR THE 2155 TUNING FORK... A HUNDRED YEARS OF STATIC LULLABY,
-SHATTERED BY ONE UN-ERASED HUMAN MIND! Laleel's little amber nightlight
-cannot hide how loudly your Vanguard Mk II rings across the Drift!
+WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF STATIC
+LULLABY, SHATTERED BY THE SA-MATRA VETERAN! Laleel's little amber
+nightlight cannot hide how loudly Vanguard Mk II rings across the Drift!
 
 #(HELLO_AND_DIE_2)	kohrah-002.ogg
 EVERY WEAPON YOU BOLT ONTO THAT HULL SHOUTS YOUR COORDINATES INTO THE
@@ -32,7 +32,7 @@ Step into the Still Zone, small noise. You will not even miss your name.
 
 #(HELLO_SAMATRA)	kohrah-009.ogg
 ALL THREE ABYSSAL TETHERS HAVE FALLEN! STAND BEFORE THE THRESHOLD HEART
-AND DECIDE, UN-ERASED: SEVER YOUR 2155 ECHO FOREVER, OR REWRITE THE
+AND DECIDE, CAPTAIN REYES: SEAL THE PALE DOOR FOREVER, OR REWRITE THE
 SIPHON BEFORE THE SILENCE CLAIMS EVERY STAR ON YOUR CHART!
 
 #(WE_KILL_ALL_1)	kohrah-010.ogg

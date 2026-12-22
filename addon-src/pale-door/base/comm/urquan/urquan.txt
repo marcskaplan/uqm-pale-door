@@ -151,7 +151,7 @@ Stand down and submit to Anchorite inspection!
 stripped the loud cannons off Vanguard Mk II before coming here?!
 Look at your hull monitor, Captain Reyes. I'm not a Stillness warden.
 I'm YOU -- six months downstream, trapped in the Alpha Plumbline loop.
-Every time I showed up guns blazing at Echo ten, my own tuning fork
+Every time I showed up guns blazing at Echo ten, my own Precursor core
 triggered a reflex firefight. Thank god one version of us finally
 learned how to walk into a dark room quietly.
 
@@ -166,9 +166,9 @@ Flee before the Void-Shards reach your Lantern!
 By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and
 Antimatter Bombs onto every bay, rang at Echo ten across the Drift,
 and tried to slam the Pale Door shut from the inside by brute force.
-The rift bounced my own 2155 resonance right back at me and pinned
-our hull in amber phase above Alpha Plumbline. Because you came in
-silent -- Echo three or lower -- the loop can finally let go.
+The rift bounced our salvaged Precursor resonance right back at me and
+pinned our hull in amber phase above Alpha Plumbline. Because you came
+in silent -- Echo three or lower -- the loop can finally let go.
 
 #(what_happens_now)
 How do I break the loop permanently when I dive into Under-Space?
@@ -178,7 +178,7 @@ Keep your stealth baffles handy for the dive, Captain -- hunters
 Below go half-blind when your Echo stays at three or under! Shatter
 Abyssal Tethers Alpha, Beta, and Gamma, then fly to the True Heart
 at 500.0 : 615.0. Don't just detonate the Harmonic Core -- you'll
-choose HOW to turn off the tuning fork: Laleel's airtight Seal,
+choose HOW to quiet the Precursor core: Laleel's airtight Seal,
 Krag's messy Bleed-Off trade bridge, or the Static Cult's Lullaby.
 
 #(what_about_you)
@@ -192,7 +192,7 @@ signet ring he fished out of the Amber Graveyard, BUY IT and show it
 to Caretaker Laleel. You deserve to hear her drop the plumbing jokes.
 
 #(bye_wars_over)
-Standing down weapons, Mirror Reyes. I'll turn off the tuning fork the right way.
+Standing down weapons, Mirror Reyes. I'll quiet the Precursor core the right way.
 
 #(GOODBYE_WARS_OVER)	urquan-026.ogg
 Good flying, quiet me. Transmitting +2,000 RU and dropping the Spire

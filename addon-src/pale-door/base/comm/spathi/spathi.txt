@@ -120,10 +120,10 @@ So you literally stowed away on the Vanguard and crashed on Quiet Rim?
 
 #(WHEN_URQUAN_ARRIVED)	spathi-014.ogg
 Don't look at me, Captain! I was peacefully hiding in a supply locker
-near Vela when your brand-new 'tuning fork' Vanguard lit its engines
-and got yanked sideways through the Pale Door like a ferrous spoon!
+near the Sa-Matra wasteland when your rebuilt Precursor Vanguard probed
+the widening gap and got yanked sideways through the Pale Door!
 Even Laleel's Arilou Waystation tried to tackle you and got sucked in!
-Do you have ANY idea how loud your brain hums on Spathi panic sensors?!
+Do you have ANY idea how loud that Precursor core hums on Spathi sensors?!
 
 #(where_are_urquan)
 Have you seen any Ur-Quan or Void-Shards out here in the Drift?

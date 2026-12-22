@@ -6,10 +6,10 @@ We are the Mycelid Chorus -- the fungal archivists of the Pale Drift.
 A living mind un-touched by the Numbness! How rare, how loud, how fragrant with memory!
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	supox-002.ogg
-Gentle roots greet the Un-Erased Captain of Vanguard Mk II. Even across
+Gentle roots greet the veteran Captain of Vanguard Mk II. Even across
 forty thousand light-years, our mycelia feel the 2155 hum vibrating
-inside your keel -- and we feel the frontier stars dimming into grey
-static one by one as Drifting Silence creeps inward.
+inside your Precursor keel -- and we feel the frontier stars dimming
+into grey static one by one as Drifting Silence creeps inward.
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	supox-003.ogg
 Tread gently over our canopy, friend. Our roots are aching for the song of the Veshari Great Chime.

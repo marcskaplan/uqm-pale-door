@@ -1946,6 +1946,7 @@ SeedUniverse (void)
 		static COUNT usFrames = 0;
 		int echo = PD5_GetEchoLevel ();
 		COUNT spawnMod = (COUNT)(echo <= 3 ? 1800 : (echo >= 9 ? 260 : (540 - echo * 28)));
+		UpdateHyperRegionMusic ();
 		arilouSpaceCounter = 0; /* Hide Arilou's silver periodic portal inside Under-Space */
 		if (usFrames == 60 || (usFrames % 600) == 0)
 		{

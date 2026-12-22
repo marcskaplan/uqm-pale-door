@@ -1994,6 +1994,8 @@ function setupAutotestBridge(mod) {
     WARP_WONDER_STAR: 22,
     SWAP_CHASSIS: 23,
     UNLOCK_CHASSIS: 24,
+    ROTATE_MUSIC: 25,
+    DUMP_ATLAS: 26,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2038,6 +2040,12 @@ function setupAutotestBridge(mod) {
     return st;
   }
 
+  async function dumpGalaxyAtlas() {
+    await exec(TCMD.DUMP_ATLAS, 0, 0, 0, '', 20000);
+    const raw = mod.ccall('pd5_test_get_atlas_json', 'string', [], []);
+    return JSON.parse(raw || '{}');
+  }
+
   const api = {
     MENU_KEYS,
     TCMD,
@@ -2073,6 +2081,8 @@ function setupAutotestBridge(mod) {
     warpBlackStar: (slot = 0) => exec(TCMD.WARP_WONDER_STAR, 2, slot),
     swapChassis: (id = 0, forceUnlock = 0) => exec(TCMD.SWAP_CHASSIS, id, forceUnlock),
     unlockChassis: (id = -1) => exec(TCMD.UNLOCK_CHASSIS, id),
+    rotateMusic: () => exec(TCMD.ROTATE_MUSIC),
+    dumpGalaxyAtlas,
   };
   window.__uqmTest = api;
   appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');
@@ -2093,10 +2103,11 @@ function setupAutotestBridge(mod) {
         <button data-act="dock" class="btn-ghost small">Dock Lantern</button>
         <button data-act="p0" class="btn-ghost small">Orbit Planet I</button>
         <button data-act="cargo" class="btn-ghost small">+40kt Cargo</button>
-        <button data-act="tech" class="btn-ghost small">Unlock All 33 Modules</button>
+        <button data-act="tech" class="btn-ghost small">Unlock All 13 Krell Techs</button>
         <button data-act="stealth" class="btn-ghost small">Stealth Hull (Echo 1)</button>
-        <button data-act="exotic" class="btn-ghost small">Exotic 8.0 Arsenal</button>
+        <button data-act="exotic" class="btn-ghost small">Exotic Arsenal</button>
         <button data-act="fuel" class="btn-ghost small">Refill Fuel &amp; 50k RU</button>
+        <button data-act="music" class="btn-ghost small">Next Music Track</button>
         <button data-act="static" class="btn-ghost small">Warp [STATIC]</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
@@ -2137,6 +2148,7 @@ function setupAutotestBridge(mod) {
         else if (act === 'tech') await api.unlockAllTech();
         else if (act === 'stealth') await api.equipStealthKit();
         else if (act === 'exotic') { await api.unlockAllTech(); await api.equipExoticArsenal(); }
+        else if (act === 'music') await api.rotateMusic();
         else if (act === 'static') await api.warpStaticStar(0);
         else if (act === 'diamond') await api.warpDiamondStar(0);
         else if (act === 'black') await api.warpBlackStar(0);
@@ -2183,7 +2195,8 @@ function setupAutotestBridge(mod) {
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
         `Hull: ${st.activeChassisName || 'Vanguard Mk II'} (${st.unlockedChassisCount || 1}/4) | Fuel: ${fuelStr} | RU: ${st.ru} | Cr: ${st.melnormeCredits || 0}\n` +
-        `Wonders: Rainbow ${st.rainbowFound || 0}/10 · Diamond ${st.diamondFound || 0}/8 (Sold:${st.diamondSold || 0}) · Black ${st.blackFound || 0}/8 (Sold:${st.blackSold || 0}) | ` +
+        `Tech: ${st.krellTechCount || 0}/13 Krell (${st.unlockedHullModules || 5} modules) | Music: ${st.musicTrackKey || '-'} (rot:${st.musicRotations || 0}) | ` +
+        `Wonders: R:${st.rainbowFound || 0}/10 D:${st.diamondFound || 0}/8 B:${st.blackFound || 0}/8 | ` +
         `Silence: ${st.silenceCount || 0}/12 | Echo: ${st.echoLevel || 0}/10 [${stealthTag}] | Banner: "${st.lastSISMessage || ''}"` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);

@@ -40,8 +40,8 @@ WAVE7_LANDER_OVERLAYS = {
             "CONTROLLED BLEED-OFF -- DO NOT SEND SOME FANCY ORION-ARM HERO TO...'\n\n"
             "[SIGNAL CUTOUT -- 4.2 SECONDS OF DEAD SILENCE]\n"
             "At timestamp 04:19, an unknown ping answers from BELOW -- matching\n"
-            "your 2155 Sa-Matra neural pitch. Confront Krag at Korrak Furnace or\n"
-            "decode the Static Cult Jammer at Beta Orionis! (Fatigue Box logged.)"
+            "your salvaged Precursor hull's 2155 resonance. Confront Krag at Korrak\n"
+            "Furnace or decode the Static Cult Jammer at Beta Orionis! (Box logged.)"
         ),
     ],
     "base/lander/energy/urquanbase.txt": [
@@ -50,13 +50,13 @@ WAVE7_LANDER_OVERLAYS = {
             "ALERT, CAPTAIN! THE DARK SPIRE ABOVE ALPHA PLUMBLINE JUST SHATTERED\n"
             "LIKE HEAT SHIMMER -- AND IT IS NOT A STILLNESS MONSTER!\n"
             "THE PROJECTION MIRRORS VANGUARD MK II PLATE FOR SCORCHED PLATE,\n"
-            "RIGHT DOWN TO YOUR OWN HULL SERIAL AND 2155 NEURAL RESONANCE!\n\n"
+            "RIGHT DOWN TO YOUR SALVAGED PRECURSOR KEEL AND 2155 CORE PITCH!\n\n"
             "CHRONO-TELEMETRY CONFIRMS THIS IS A FUTURE ECHO OF YOUR OWN SHIP,\n"
             "TRAPPED IN A CAUSAL LOOP BECAUSE AN EARLIER CAPTAIN REYES TRIED TO\n"
             "FORCE THE PALE DOOR SHUT FROM THE INSIDE.\n\n"
             "FORCE WON'T BREAK THIS LOOP. RETURN TO HYPERSPACE, FIRE THE ABYSSAL\n"
             "SIPHON (PORTAL SPAWNER 2), SHATTER TETHERS ALPHA/BETA/GAMMA, AND\n"
-            "REACH THE HEART AT 500.0 : 615.0 TO TURN OFF THE TUNING FORK!"
+            "REACH THE HEART AT 500.0 : 615.0 TO SILENCE THE PRECURSOR CORE!"
         ),
         (
             "---- ORBITAL LOG -- SILENT MIRROR RELAY ----\n"
@@ -67,13 +67,14 @@ WAVE7_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/androsynth_ruins.txt": [
         (
-            "---- FATIGUE BLACK BOX 1 -- THE UN-ERASED SIGNATURE ----\n"
+            "---- FATIGUE BLACK BOX 1 -- THE SALVAGED PRECURSOR CORE ----\n"
             "Lead-lined Androsynth bunker console humming at low standby power.\n"
-            "Its shielded harmonic sweep logs the 2155 Sa-Matra detonation --\n"
-            "and flags one impossible survivor whose neural frequency stayed\n"
-            "permanently out of phase with normal space: YOU.\n\n"
-            "'Vela drydock did not build Vanguard Mk II as a trophy,' the log\n"
-            "reads. 'They built a tuning fork. Bring 2+ Fatigue Black Boxes and\n"
+            "Its shielded sweep logs the 2155 Sa-Matra wasteland -- where Earth\n"
+            "salvaged the original Vanguard wreck and fused it with recovered\n"
+            "Precursor artifacts to build Vanguard Mk II for the veteran captain\n"
+            "who defeated the Ur-Quan.\n\n"
+            "'Something in that Precursor keel and its captain answered the\n"
+            "widening gap,' the log reads. 'Bring 2+ Fatigue Black Boxes and\n"
             "an Orz Phase Membrane to Archivist Vance at Echo Vault!'"
         ),
         (
@@ -86,10 +87,10 @@ WAVE7_LANDER_OVERLAYS = {
         ),
         (
             "---- ARCHIVIST VANCE -- ECHO VAULT COORDINATES ----\n"
-            "'If the Un-Erased Captain crossed the Pale Door after 2155, bring\n"
-            "your tuning fork quietly to Echo Vault in Echohold. Bring two\n"
-            "Fatigue Black Boxes and an Orz Phase Membrane from Eta Ephemeris,\n"
-            "and keep your loud weapons powered down until the lead doors lock.'"
+            "'If the Sa-Matra veteran crossed the Pale Door in that salvaged\n"
+            "Precursor hull, bring your ship quietly to Echo Vault in Echohold.\n"
+            "Bring two Fatigue Black Boxes and an Orz Phase Membrane from Eta\n"
+            "Ephemeris, and keep your loud weapons powered down until we lock.'"
         ),
     ],
     "base/lander/energy/urquanwreck.txt": [
@@ -99,7 +100,7 @@ WAVE7_LANDER_OVERLAYS = {
             "close to an Under-Space seam. Its neutronium flight recorder reads:\n"
             "'WE SAW ANCIENT ARILOU SKIFFS TRAPPED IN AMBER GRAVITY BELOW.\n"
             "THE SPIRE AT ALPHA PLUMBLINE IS A TEMPORAL MIRROR OF THE HUMAN\n"
-            "TUNING FORK. THREE ABYSSAL TETHERS PIN THE TRUE HEART OPEN.\n"
+            "PRECURSOR HULL. THREE ABYSSAL TETHERS PIN THE TRUE HEART OPEN.\n"
             "ONLY AN ABYSSAL SIPHON BRAIDED WITH ORZ MEMBRANE REACHES BELOW.'\n\n"
             "FATIGUE BLACK BOX 3 LOGGED FOR ARCHIVIST VANCE AT ECHO VAULT!"
         ),
@@ -133,10 +134,10 @@ WAVE7_LANDER_OVERLAYS = {
         (
             "---- ARC 3 -- TWIN PRECURSOR BEACON LATTICE ----\n"
             "Crystalline orbital cradle around the dormant Lattice Architects.\n"
-            "Decoded telemetry confirms the Chmmr in Vela designed Vanguard Mk II\n"
-            "as a harmonic tuning fork for your 2155 neural pitch. Orbit any TWO\n"
-            "Precursor Rainbow Beacon Worlds to sync the Twin Lattice -- no solar\n"
-            "flare engine needed -- and wake the Architects to fuse the Core!"
+            "Decoded telemetry confirms Earth and the Chmmr rebuilt Vanguard\n"
+            "Mk II from the original Vanguard wreck and Precursor artifacts.\n"
+            "Orbit any TWO Precursor Rainbow Beacon Worlds to sync the Twin\n"
+            "Lattice -- no solar flare engine needed -- and wake the Architects!"
         ),
     ],
 }
@@ -147,37 +148,37 @@ WAVE7_DIALOGUE_OVERLAYS = {
     # CARETAKER LALEEL (Opening & Starbase Hub)
     # Surface: Exhausted lighthouse keeper.
     # Psychology: Space is a house with bad plumbing ("drafts", "shoes off").
-    # Twist: Retired warden keeping a NIGHTLIGHT lit so Below won't look up —
-    #        quietly hiring the Un-Erased Captain as an exterminator.
+    # Twist: Retired warden keeping The Lantern lit as a NIGHTLIGHT so Below
+    #        won't look up — quietly hiring the Sa-Matra veteran as exterminator.
     # =========================================================================
     "COMMANDER_OVERRIDES": {
         "ARE_YOU_SUPPLY_SHIP": (
             "Easy, Captain -- wipe your boots on the airlock mat and hold fire!\n"
             "Caretaker Laleel here, minding The Lantern. You just rattled every pipe\n"
-            "in the sector tearing through that draft from forty thousand light-years\n"
+            "in the sector tearing through that gap from forty thousand light-years\n"
             "away. Spatial shear peeled your Orion-Arm weapons clean off the ribs."
         ),
         "HAPPENED_TO_EARTH": (
-            "Don't play modest with an old housekeeper, Captain. When you shattered\n"
-            "the Sa-Matra back in 2155, a sliver of that blast stayed stuck behind\n"
-            "your ears -- permanently out of phase with normal space. Earth and the\n"
-            "Chmmr didn't build Vanguard Mk II as a monument in Vela; they built a\n"
-            "tuning fork, and your skull is the biological key stabilizing its drive."
+            "I know your ship, Captain -- and I know your record against the Ur-Quan\n"
+            "and the Sa-Matra in 2155. When that blast left a dead wasteland and a\n"
+            "widening gap in space, Earth salvaged your shattered Vanguard wreck and\n"
+            "fused it with Precursor artifacts to rebuild Vanguard Mk II -- then\n"
+            "picked the one veteran captain seasoned enough to investigate the tear."
         ),
         "URQUAN_LEFT": (
-            "In 2159, the Pale Door didn't grab you by bad luck -- it snapped onto\n"
-            "your 2155 pitch like a magnet the second you lit the drive. Our Arilou\n"
-            "Waystation wasn't caught by accident either; we tried to intercept you\n"
-            "before you crossed the cellar threshold, and got dragged right in with\n"
-            "you. Now we've got drafts in the ceiling and houseguests who refuse to\n"
-            "take their shoes off."
+            "Only the Pale Door didn't wait for a polite survey! Something about YOU\n"
+            "and that Precursor-rebuilt hull answered the widening gap the moment you\n"
+            "approached. It pulled Vanguard Mk II straight through and slammed shut\n"
+            "behind you! Our Arilou Waystation tried to intercept you at the rim and\n"
+            "got dragged right across in your wake. Now we've got drafts in the\n"
+            "ceiling and houseguests who refuse to take their shoes off."
         ),
         "STARBASE_WILL_BE_READY": (
             "Come dock at The Lantern, have a mug of warm tea, and let me patch the\n"
             "plumbing on your Mk II hull. You can sell mined ore here, refine fuel\n"
-            "inside MANIFEST -> CARGO, or bolt on loud Drift weapons -- though fair\n"
-            "warning: the louder you outfit that tuning fork, the easier it is for\n"
-            "downstairs to hear you. Start with the Dead Relay and Factor Krag."
+            "inside MANIFEST -> CARGO, and unlock exotic Drift blueprints by trading\n"
+            "with Trader Krell -- though fair warning: the louder you outfit that\n"
+            "Precursor keel, the easier it is for downstairs to hear you."
         ),
         "THIS_MAY_SEEM_SILLY": (
             "Before I hand you the frontier charts and turn you loose on the dark\n"
@@ -201,8 +202,8 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Please tell me you didn't poke any dark corners without caulking first."
         ),
         "NORMAL_HELLO_C": (
-            "Ah, my favorite walking tuning fork returns. My teacup actually\n"
-            "rattled on the console three seconds before your ship dropped from warp."
+            "Ah, my favorite Sa-Matra veteran returns. My teacup actually rattled\n"
+            "on the console three seconds before your Precursor keel dropped from warp."
         ),
         "NORMAL_HELLO_D": (
             "Docking bay's open, Captain. Half the Drift thinks I'm just an eccentric\n"
@@ -214,27 +215,27 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "NORMAL_HELLO_F": (
             "Good timing, Captain. My nightlight filament flickered twice while you\n"
-            "were out. Your 2155 resonance is carrying farther every week."
+            "were out. Your Precursor keel's 2155 resonance is carrying farther every week."
         ),
         "NORMAL_HELLO_G": (
             "Welcome home to The Lantern, Captain. Sell your ore, tune your bays,\n"
             "and tell me what's knocking beneath the floorboards this time."
         ),
         "NORMAL_HELLO_H": (
-            "Hull looks cleaner than when you tumbled through the draft, Captain --\n"
-            "though your reactor's humming a familiar 2155 note I'd rather not hear."
+            "Hull looks cleaner than when you tumbled through the gap, Captain --\n"
+            "though your Precursor reactor's humming a familiar 2155 note I'd rather not hear."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Keep your boots dry and watch\n"
-            "your Echo meter: every Hellfire cannon or Antimatter thrower you bolt\n"
-            "onto Vanguard Mk II rings right down into Under-Space. Offload ore,\n"
-            "refine fuel in CARGO, or check your Arc briefings whenever you're ready."
+            "your Echo meter: every heavy Drift cannon you bolt onto Vanguard Mk II\n"
+            "rings right down into Under-Space. Offload ore, trade with Krell to\n"
+            "unlock new blueprints, or check your Arc briefings whenever you're ready."
         ),
         "BEFORE_WE_GO_ON_1": (
-            "Housekeeping note on your hull, Captain: Vanguard Mk II is an acoustic\n"
-            "tuning fork keyed to your 2155 neural echo. Sell minerals here, refine\n"
-            "fuel directly inside MANIFEST -> CARGO, or mount Drift-Core Refineries.\n"
-            "Just know upgrades are a double-edged sword: stronger means LOUDER."
+            "Housekeeping note on your hull, Captain: Vanguard Mk II was rebuilt\n"
+            "from your wrecked 2155 ship and Precursor artifacts, and its keel still\n"
+            "resonates with the rift. Sell ore here, unlock advanced blueprints via\n"
+            "Trader Krell, and remember: stronger weapons mean a LOUDER Echo."
         ),
         "BEFORE_WE_GO_ON_2": (
             "ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk\n"
@@ -249,10 +250,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Portal Spawner #2 -- though every QuasiSpace jump dims another frontier star."
         ),
         "BEFORE_WE_GO_ON_4": (
-            "ARC 3 -- THE MIRROR LOOP & TUNING FORK: Orbit two Rainbow Beacons to\n"
+            "ARC 3 -- THE MIRROR LOOP & TRUE HEART: Orbit two Rainbow Beacons to\n"
             "wake the Lattice Architects and fuse your Harmonic Core. Inspect Alpha\n"
             "Plumbline to unmask the Shadow Mirage -- then descend into Under-Space\n"
-            "to break 3 Abyssal Tethers and finally turn off the tuning fork."
+            "to break 3 Abyssal Tethers and finally quiet the Precursor core."
         ),
         "ABOUT_ARILOU": (
             "You're sharper than the average Orion-Arm hero, Captain, so I'll stop\n"
@@ -260,13 +261,13 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Arilou warden. The Lantern was never a beacon to guide lost ships in --\n"
             "it is a nightlight kept burning so the thing down in Under-Space won't\n"
             "look up. My conscience won't let me leave the switch... so yes, I patched\n"
-            "your tuning fork and sent you out as my exterminator. Forgive an old soul."
+            "your Precursor ship and sent you out as my exterminator. Forgive an old soul."
         ),
         "ABOUT_MODULES": (
-            "Our drydock fits genuine Pale Drift war-tech -- Antimatter Bomb Throwers,\n"
-            "Drift-Core Refineries, and Krell's Hellfire Plasma or Singularity Lances.\n"
-            "Fair warning, Captain: your Mk II hull resonates with every high-output\n"
-            "coil you bolt on. Stronger firepower makes Under-Space hear you coming."
+            "Our drydock fits starter salvage right away, and as you trade bio-data\n"
+            "and rare worlds with Trader Krell, his tech blueprints unlock all 33\n"
+            "Pale Drift weapons, stealth dampers, and cores! Fair warning, Captain:\n"
+            "your Precursor hull rings louder with every heavy weapon you mount."
         ),
         "ABOUT_UMGAH": (
             "Ah, the Static Cultists -- dreadful houseguests, forever jamming my\n"
@@ -319,10 +320,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Would humanity have kept its sanity if we admitted our own skiffs rot\n"
             "in an amber graveyard directly beneath QuasiSpace? Laleel chose exile\n"
             "at The Lantern to tend the nightlight. We chose silence -- until your\n"
-            "loud little tuning fork dragged every skeleton out of the cellar."
+            "salvaged Precursor hull dragged every skeleton out of the cellar."
         ),
         "GIVE_PORTAL": (
-            "Take this silver Portal Spawner, Un-Erased Captain -- and know the\n"
+            "Take this silver Portal Spawner, Sa-Matra Captain -- and know the\n"
             "price we hid from Sol. Every jump you abuse through QuasiSpace shakes\n"
             "the amber ceiling and dims another frontier star into static."
         ),
@@ -350,7 +351,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "manifests -- or at least enough ore to balance my pressure-bleed ledger."
         ),
         "SSQ_TRADE_WORLD_HELLO_2": (
-            "Oh, wonderful -- the Un-Erased celebrity himself! Try not to hum at\n"
+            "Oh, wonderful -- the Sa-Matra celebrity himself! Try not to hum at\n"
             "2155 pitch near my smelting scales; it throws off the tare weight."
         ),
         "SSQ_TRADE_WORLD_HELLO_3": (
@@ -383,10 +384,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "'catastrophic cellar implosion'? Mine!"
         ),
         "GEN_INFO_AT_TRADE_WORLD_2": (
-            "You fancy Orion-Arm heroes fly in here waving Precursor tuning forks,\n"
-            "never filing an impact assessment! Caretaker Laleel sits under her cozy\n"
-            "amber nightlight sipping tea while I'm stuck auditing pressure valves\n"
-            "with a pencil stub and three overworked smelter clerks!"
+            "You fancy Orion-Arm heroes fly in here piloting salvaged Precursor\n"
+            "cruisers, never filing an impact assessment! Caretaker Laleel sits under\n"
+            "her cozy amber nightlight sipping tea while I'm stuck auditing pressure\n"
+            "valves with a pencil stub and three overworked smelter clerks!"
         ),
         "GEN_INFO_AT_TRADE_WORLD_3": (
             "The Static Cult at Beta Orionis kept spamming our compliance queue\n"
@@ -431,13 +432,6 @@ WAVE7_DIALOGUE_OVERLAYS = {
 
     # =========================================================================
     # THE STATIC CULTISTS (Beta Orionis Jammer)
-    # Surface: White-noise fanatics sabotaging HyperSpace comms & The Lantern.
-    # Psychology: MEANING IS A PARASITE! Earth, Arilou & Chmmr are "noisy"
-    #             civilizations whose chatter attracts predators from Below.
-    #             Sacraments: deliberately mistranslating poems & filing blank paperwork.
-    # Twist: Their Static is actually a LULLABY that worked for a century —
-    #        YOU, with your loud Vanguard Mk II & 2155 Sa-Matra echo, broke the quiet!
-    #        (Playable Decode-the-Jammer path via `what_about_tpet` -> `arilou_told_us`!)
     # =========================================================================
     "UMGAH_OVERRIDES": {
         "UNKNOWN_ZOMBIE_HELLO_1": (
@@ -457,7 +451,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "UNKNOWN_ZOMBIE_HELLO_4": (
             "BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.\n"
-            "Why does your human brain hum with a 2155 melody, loud stranger?!"
+            "Why does your salvaged Precursor hull hum with a 2155 note, stranger?!"
         ),
         "evil_blobbies": "You're sabotaging The Lantern and violating Krag's Section 4 Accord -- shut the Jammer down!",
         "YES_VERY_EVIL": (
@@ -469,14 +463,14 @@ WAVE7_DIALOGUE_OVERLAYS = {
         "give_up_or_die": "Enough static sermons -- we're taking the Veshari Tuning Matrix by force!",
         "NOT_GIVE_UP": (
             "LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN\n"
-            "THE TUNING FORK IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!"
+            "THAT PRECURSOR KEEL IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!"
         ),
         "we_vindicator": "We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra in 2155.",
         "GOOD_FOR_YOU_1": (
-            "KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE UN-ERASED!! You blew up\n"
-            "the Sa-Matra in 2155 and walked away ringing like a cathedral tuning\n"
-            "fork! Every word out of your hull is practically screaming your address\n"
-            "down into the amber graveyard!"
+            "KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE SA-MATRA VETERAN!! You\n"
+            "shattered the fortress in 2155 and rebuilt your flagship out of raw\n"
+            "Precursor relics! Every signal off your hull is screaming your address\n"
+            "straight down into the amber graveyard!"
         ),
         "come_in_peace": "We came to fix the Pale Door, not pick a fight with radio monks.",
         "GOOD_FOR_YOU_2": (
@@ -501,30 +495,30 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "not_very_funny": "You're genuinely trying to put a cosmic predator to sleep with bad poetry?",
         "YES_WE_ARE": (
-            "MOCK US ALL YOU LIKE, UN-ERASED! Run a harmonic Fourier decode on our\n"
+            "MOCK US ALL YOU LIKE, CAPTAIN! Run a harmonic Fourier decode on our\n"
             "Jammer signal right now and see who's laughing when you hear what's\n"
             "buried underneath the hiss!"
         ),
         "what_about_tpet": "[DECODE JAMMER] Wait -- run a Fourier pass on your white noise. That isn't random static...",
         "WHAT_TPET": (
             "KZZZT-- ...you actually decoded the carrier instead of shooting?!\n"
-            "Listen then, Un-Erased, and feel your blood go cold. Our Static is NOT\n"
+            "Listen then, Captain, and feel your blood go cold. Our Static is NOT\n"
             "sabotage -- IT IS A LULLABY! For a full century, our white-noise chord\n"
             "kept the sleepers in Under-Space dreaming quietly in the amber. IT\n"
-            "WORKED! Then YOU tore through the Pale Door with your loud Vanguard\n"
-            "Mk II and your 2155 Sa-Matra echo -- and YOU BROKE THE QUIET!"
+            "WORKED! Then YOU tore through the Pale Door in that salvaged Precursor\n"
+            "Vanguard Mk II -- and YOU BROKE THE QUIET!"
         ),
         "arilou_told_us": "[PEACEFUL DECODE] Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.",
         "THEN_DIE": (
             "KZZZT-- ...well fry our filaments. An Orion-Arm hero who actually\n"
             "LISTENS instead of blowing up the radio tower! Take the Veshari Tuning\n"
-            "Matrix then, Un-Erased -- no blood spilled. We'll fold our lullaby\n"
+            "Matrix then, Captain -- no blood spilled. We'll fold our lullaby\n"
             "sub-carrier into Krag's Section 4 bleed-off so the frontier won't crush.\n"
-            "Just promise us one thing when you go Below: TURN OFF YOUR TUNING FORK\n"
-            "before your own echo wakes everything our century of static lulled!"
+            "Just promise us one thing when you go Below: SILENCE THAT PRECURSOR CORE\n"
+            "before your hull wakes everything our century of static lulled!"
         ),
         "DESTROY_INTERFERER_1": (
-            "NOISY TUNING FORK ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE\n"
+            "NOISY PRECURSOR HULL ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE\n"
             "RELAY DRONES -- PROTECT THE STATIC BEFORE BELOW HEARS US!"
         ),
         "DESTROY_INTERFERER_2": (
@@ -551,16 +545,16 @@ WAVE7_DIALOGUE_OVERLAYS = {
     "SYREEN_OVERRIDES": {
         "HELLO_BEFORE_AMBUSH_1": (
             "Archivist Vance of the Androsynth Echoes -- and yes, I know who you are,\n"
-            "Captain Reyes. Our Faraday gauges spiked the instant the Un-Erased\n"
-            "crossed the Pale Door. Earth and Chmmr built Vanguard Mk II as a tuning\n"
-            "fork for your 2155 Sa-Matra signature, and the Arilou never told you\n"
-            "what really fills the amber graveyard underneath QuasiSpace."
+            "Captain Reyes. Our Faraday gauges spiked the instant your rebuilt\n"
+            "Precursor Vanguard Mk II crossed the Pale Door. Something in you and\n"
+            "those salvaged relics opened the widening gap, and the Arilou never\n"
+            "told Earth what really fills the amber graveyard below QuasiSpace."
         ),
         "HELLO_BEFORE_AMBUSH_2": (
             "Bring me at least TWO Fatigue Black Boxes (Frozen Ark, Dead Relay, or\n"
             "Penitent Wreck) plus an Orz Phase Membrane from Eta Ephemeris. Inside\n"
             "Faraday Chamber Zero we'll forge Portal Spawner #2 -- the Abyssal Siphon\n"
-            "-- so you can dive Below and turn off your tuning fork yourself."
+            "-- so you can dive Below and quiet the Precursor core yourself."
         ),
         "THEN_LET_ME_TEACH": (
             "Laleel calls space a house with bad plumbing; I call it a crime scene.\n"
@@ -572,7 +566,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
     "UTWIG_OVERRIDES": {
         "WOULD_BE_HAPPY_BUT": (
-            "We grieve, Un-Erased Captain! Factor Krag siphoned our Veshari Tuning\n"
+            "We grieve, Sa-Matra Captain! Factor Krag siphoned our Veshari Tuning\n"
             "Matrix to balance his frantic pressure-bleed spreadsheets, and the\n"
             "Static Cult locked it inside their lullaby jammer at Beta Orionis!\n"
             "Check the Dead Relay audit log, settle with Krag or decode the Cult's\n"
@@ -583,16 +577,16 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Bell-Spire balance Krag's pressure bleed without waking Below! As\n"
             "promised, we transfer the Precursor HARMONIC CORE from\n"
             "<% comm.getStarName(\"Zeta Hyades\", \"bomb\") %> directly aboard your\n"
-            "Vanguard Mk II right now! Yet beware, Captain: your own hull rings at\n"
-            "2155 pitch. The stronger you grow, the clearer Under-Space hears you!"
+            "Vanguard Mk II right now! Yet beware, Captain: your salvaged keel rings\n"
+            "at 2155 pitch. The stronger you grow, the clearer Under-Space hears you!"
         ),
     },
     "SUPOX_OVERRIDES": {
         "NEUTRAL_HOMEWORLD_HELLO_1": (
-            "Gentle roots greet the Un-Erased Captain of Vanguard Mk II. Even across\n"
+            "Gentle roots greet the veteran Captain of Vanguard Mk II. Even across\n"
             "forty thousand light-years, our mycelia feel the 2155 hum vibrating\n"
-            "inside your keel -- and we feel the frontier stars dimming into grey\n"
-            "static one by one as Drifting Silence creeps inward."
+            "inside your Precursor keel -- and we feel the frontier stars dimming\n"
+            "into grey static one by one as Drifting Silence creeps inward."
         ),
         "GOOD_GIVE_TO_UTWIG": (
             "Our <% comm.getColor(\"green\", \"supox\") %> spore-memory remembers when\n"
@@ -604,10 +598,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
     "ORZ_OVERRIDES": {
         "INIT_HELLO": (
-            "OH!! The *ringing bell* from 2155! Look how *bright* your brain hums,\n"
-            "Captain Reyes! The Arilou tried to grab your *tuning fork* before you\n"
-            "slipped into the *Pale Door* -- how funny! Down in *Under-Space*, old\n"
-            "Arilou *saucers* are stuck in *sweet amber* like sleepy bugs!"
+            "OH!! The *ringing ship* from 2155! Look how *bright* your Precursor\n"
+            "keel hums, Captain Reyes! The Arilou tried to grab your *shiny relic\n"
+            "camper* before the *Pale Door* swallowed you -- how funny! Down in\n"
+            "*Under-Space*, old Arilou *saucers* are stuck in *sweet amber* like bugs!"
         ),
         "GENERAL_INFO_ALLY_1": (
             "Clear those *clanking Iron Penitents* off our *Under-Space Door* at\n"
@@ -618,29 +612,29 @@ WAVE7_DIALOGUE_OVERLAYS = {
         "GENERAL_INFO_ALLY_3": (
             "Inside *Under-Space*, sail past the *amber museum* of old failed\n"
             "rescues! Break all three *Abyssal Tethers* -- Alpha, Beta, Gamma --\n"
-            "before you reach the *Heart* at 500.0 : 615.0 to switch off your *fork*!"
+            "before you reach the *Heart* at 500.0 : 615.0 to quiet your *relic core*!"
         ),
     },
     "CHMMR_OVERRIDES": {
         "WHY_YOU_HERE_1": (
             "We are the Lattice Architects -- distant kin of the Chmmr who helped\n"
-            "Earth forge Vanguard Mk II in Vela as a neural tuning fork for your\n"
-            "2155 echo. Orbit any TWO Precursor Rainbow Beacon Worlds to sync the\n"
-            "Twin Lattice, and we shall awaken to fuse your Harmonic Core!"
+            "Earth salvage the ruined Vanguard and fuse it with Precursor relics.\n"
+            "Orbit any TWO Precursor Rainbow Beacon Worlds to sync the Twin\n"
+            "Lattice, and we shall awaken to fuse your Harmonic Core!"
         ),
         "ABOUT_SAMATRA": (
             "Heed this warning, Captain Reyes: the dark tower orbiting Alpha\n"
             "Plumbline is not a Stillness warship -- it is a MIRROR LOOP of your\n"
             "own Vanguard Mk II from a future where you tried to slam the door by\n"
             "force! Unmask it, dive into Under-Space via the Abyssal Siphon, break\n"
-            "all three Tethers, and turn off the tuning fork inside the True Heart!"
+            "all three Tethers, and quiet the Precursor core inside the True Heart!"
         ),
     },
     "KOHRAH_OVERRIDES": {
         "HELLO_AND_DIE_1": (
-            "WE HEAR THE 2155 TUNING FORK... A HUNDRED YEARS OF STATIC LULLABY,\n"
-            "SHATTERED BY ONE UN-ERASED HUMAN MIND! Laleel's little amber nightlight\n"
-            "cannot hide how loudly your Vanguard Mk II rings across the Drift!"
+            "WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF STATIC\n"
+            "LULLABY, SHATTERED BY THE SA-MATRA VETERAN! Laleel's little amber\n"
+            "nightlight cannot hide how loudly Vanguard Mk II rings across the Drift!"
         ),
         "HELLO_AND_DIE_2": (
             "EVERY WEAPON YOU BOLT ONTO THAT HULL SHOUTS YOUR COORDINATES INTO THE\n"
@@ -649,26 +643,26 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "HELLO_SAMATRA": (
             "ALL THREE ABYSSAL TETHERS HAVE FALLEN! STAND BEFORE THE THRESHOLD HEART\n"
-            "AND DECIDE, UN-ERASED: SEVER YOUR 2155 ECHO FOREVER, OR REWRITE THE\n"
+            "AND DECIDE, CAPTAIN REYES: SEAL THE PALE DOOR FOREVER, OR REWRITE THE\n"
             "SIPHON BEFORE THE SILENCE CLAIMS EVERY STAR ON YOUR CHART!"
         ),
     },
     "SPATHI_OVERRIDES": {
         "WHEN_URQUAN_ARRIVED": (
             "Don't look at me, Captain! I was peacefully hiding in a supply locker\n"
-            "near Vela when your brand-new 'tuning fork' Vanguard lit its engines\n"
-            "and got yanked sideways through the Pale Door like a ferrous spoon!\n"
+            "near the Sa-Matra wasteland when your rebuilt Precursor Vanguard probed\n"
+            "the widening gap and got yanked sideways through the Pale Door!\n"
             "Even Laleel's Arilou Waystation tried to tackle you and got sucked in!\n"
-            "Do you have ANY idea how loud your brain hums on Spathi panic sensors?!"
+            "Do you have ANY idea how loud that Precursor core hums on Spathi sensors?!"
         ),
     },
     "MELNORME_OVERRIDES": {
         "OK_BUY_HISTORY_5": (
-            "A fascinating piece of suppressed Vela telemetry, Captain: after 2155,\n"
-            "every medical scan showed an impossible phase-echo clinging to your\n"
-            "neural signature. Earth and the Chmmr built Vanguard Mk II around YOU\n"
-            "as a living tuning fork -- and every high-grade weapon I sell you\n"
-            "amplifies that hum right down into Under-Space. Caveat emptor!"
+            "A fascinating piece of suppressed Earth telemetry, Captain: after 2155,\n"
+            "your shattered Vanguard wreck was rebuilt with salvaged Precursor\n"
+            "artifacts, and only the veteran who broke the Sa-Matra could stabilize\n"
+            "its core. Every heavy weapon blueprint I sell you boosts that resonance\n"
+            "right down into Under-Space. Caveat emptor!"
         ),
         "OK_BUY_HISTORY_6": (
             "You think Factor Krag is a cartoon villain? Ha! His Section 4 Rift\n"
@@ -681,7 +675,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "And as for Caretaker Laleel's charming 'lighthouse keeper' routine at\n"
             "The Lantern? Pure Arilou misdirection, Captain. She's a retired warden\n"
             "leaving a nightlight on so the amber graveyard downstairs won't look\n"
-            "up -- and she's using your tuning fork as a discount exterminator!"
+            "up -- and she's using your Precursor ship as a discount exterminator!"
         ),
     },
 }

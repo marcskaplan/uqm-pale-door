@@ -6,10 +6,10 @@ in the Pale Drift is hiding half the story.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
 Frozen Ark's Box #1 exposes Laleel's 2138 Warden cover-up. Dead
-Relay's Box #2 catches the Arilou panicking over your 2155 Un-Erased
-echo right beside Krag's Section 4 audit. And Penitent Wreck's Box #3
-proves Krag secretly cooled The Lantern at a loss while Static Cult
-noise held Under-Space back! Bring me 2+ Boxes + the Orz Membrane!
+Relay's Box #2 catches the Arilou panicking over your salvaged
+Precursor ship right beside Krag's Section 4 audit. And Penitent
+Wreck's Box #3 proves Krag secretly cooled The Lantern at a loss while
+Static Cult noise held Below back! Bring 2+ Boxes + the Orz Membrane!
 
 #(HELLO_BEFORE_AMBUSH_3)	syreen-002.ogg
 Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.
@@ -289,10 +289,10 @@ our ambush coming until twin plasma stilettos cut their hulls in half!
 #(HERES_REWARD)	syreen-035.ogg
 Brilliant detective work, Captain Reyes! Lay those conflicting tapes
 side by side and the whole conspiracy snaps into focus: Laleel welded
-the amber floor shut out of guilt, the Arilou panicked when your 2155
-signature stayed Un-Erased, Krag's stingy spreadsheets were actually
-subsidizing The Lantern's coolant, and the Static Cult's absurd poetry
-was the only lullaby keeping Under-Space asleep!
+the amber floor shut out of guilt, the Arilou panicked when your
+rebuilt Precursor hull answered the widening gap, Krag's stingy
+spreadsheets were actually subsidizing The Lantern's coolant, and the
+Static Cult's absurd poetry was the only lullaby keeping Below asleep!
 
 Step into Faraday Chamber Zero -- we're braiding that Orz Phase
 Membrane into Portal Spawner #2: THE ABYSSAL SIPHON!

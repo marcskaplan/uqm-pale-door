@@ -263,12 +263,16 @@ InventoryModules (BYTE *pModuleMap, COUNT Size)
 	ModulesOnBoard = 0;
 	for (i = 0; i < NUM_PURCHASE_MODULES && Size > 0; ++i)
 	{
+		if (!PD8_IsModuleUnlocked (i))
+			continue;
 		*pModuleMap++ = i;
 		++ModulesOnBoard;
 		--Size;
 	}
 	for (i = PD8_MOD_FIRST; i <= PD8_MOD_LAST && Size > 0; ++i)
 	{
+		if (!PD8_IsModuleUnlocked (i))
+			continue;
 		*pModuleMap++ = i;
 		++ModulesOnBoard;
 		--Size;
@@ -286,6 +290,7 @@ DrawModuleMenuText (RECT *r, int Index)
 	UNICODE buf[256];
 	COORD og_baseline_x;
 	const char *labelStr;
+	int lineCount = 0;
 
 	if (IS_DOS)
 		return;
@@ -323,7 +328,7 @@ DrawModuleMenuText (RECT *r, int Index)
 	text.pStr = strtok (buf, " ");
 	text.CharCount = (COUNT)~0;
 
-	while (text.pStr != NULL)
+	while (text.pStr != NULL && lineCount < 2)
 	{
 		text.pStr = AlignText ((const UNICODE *)text.pStr,
 				&text.baseline.x);
@@ -336,6 +341,7 @@ DrawModuleMenuText (RECT *r, int Index)
 		text.CharCount = (COUNT)~0;
 		text.baseline.y += leading;
 		text.baseline.x = og_baseline_x;
+		++lineCount;
 	}
 }
 
@@ -345,6 +351,7 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 	RECT r;
 	STAMP s;
 	CONTEXT OldContext;
+	UNICODE bannerBuf[96];
 
 	OldContext = SetContext (StatusContext);
 	GetContextClipRect (&r);
@@ -408,6 +415,11 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 		r.extent.height = RADAR_HEIGHT;
 		SetContextForeGroundColor (BLACK_COLOR);
 		DrawFilledRectangle (&r);
+
+		snprintf (bannerBuf, sizeof bannerBuf,
+				"Empty Bay (Krell Tech: %d/13 Unlocked)",
+				PD8_GetUnlockedKrellTechCount ());
+		DrawSISMessage (bannerBuf);
 	}
 	else if (pMS->CurFrame)
 	{
@@ -416,14 +428,14 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 		BYTE spriteIdx = PD8_IsExtendedModule (NewModule)
 				? PD8_GetModuleProxySprite (NewModule)
 				: NewModule;
-		DWORD costRU = PD8_GetModuleCostRU (NewModule);
-		const char *statLine = PD8_GetModuleStatLine (NewModule);
+		DWORD costRU = PD8_GetModuleBaseCostRU (NewModule);
+		const char *bannerDesc = PD8_GetModuleBannerDesc (NewModule);
 
-		// Draw the module image.
+		// Draw the clean, unobstructed module image (no overlapping badge text!)
 		s.frame = SetAbsFrameIndex (pMS->CurFrame, spriteIdx);
 		DrawStamp (&s);
 
-		/* Pale Drift 8.0: colored category accent stripe on extended modules */
+		/* Subtle 2px top accent bar distinguishes exotic Pale Drift modules */
 		if (PD8_IsExtendedModule (NewModule))
 		{
 			RECT stripe;
@@ -435,37 +447,9 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 			DrawFilledRectangle (&stripe);
 		}
 
-		/// HERE!
 		DrawModuleMenuText (&r, NewModule);
 
-		/* Pale Drift 8.0: Echo & Role badge along lower radar card */
-		if (statLine && statLine[0] != '\0')
-		{
-			SBYTE ed = PD8_GetModuleEchoDelta (NewModule);
-			RECT badgeBg;
-			badgeBg.corner.x = s.origin.x;
-			badgeBg.corner.y = s.origin.y + RADAR_HEIGHT - RES_SCALE (15);
-			badgeBg.extent.width = RADAR_WIDTH;
-			badgeBg.extent.height = RES_SCALE (7);
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x0A, 0x16, 0xFF));
-			DrawFilledRectangle (&badgeBg);
-
-			SetContextFont (TinyFont);
-			if (ed < 0)
-				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x60, 0xFF, 0xB8, 0xFF));
-			else if (ed == 0)
-				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x78, 0xE0, 0xFF, 0xFF));
-			else
-				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFF, 0xB8, 0x58, 0xFF));
-			t.baseline.x = s.origin.x + (RADAR_WIDTH >> 1);
-			t.baseline.y = s.origin.y + RADAR_HEIGHT - RES_SCALE (9);
-			t.align = ALIGN_CENTER;
-			t.CharCount = (COUNT)~0;
-			t.pStr = statLine;
-			font_DrawText (&t);
-		}
-
-		// Print the module cost.
+		// Print the module cost cleanly in the bottom-right corner.
 		t.baseline.x = s.origin.x + RADAR_WIDTH - RES_SCALE (2);
 		t.baseline.y = s.origin.y + RADAR_HEIGHT - RES_SCALE (2);
 		t.align = ALIGN_RIGHT;
@@ -484,6 +468,9 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 
 		if (!IS_DOS)
 			font_DrawText (&t);
+
+		if (bannerDesc && bannerDesc[0] != '\0')
+			DrawSISMessage (bannerDesc);
 	}
 	UnbatchGraphics ();
 	SetContext (OldContext);
@@ -835,7 +822,7 @@ DoInstallModule (MENU_STATE *pMS)
 							-(int)PD8_GetModuleCostRU (new_slot_piece));
 				else if (IS_VALID_MODULE (old_slot_piece))
 					DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA,
-							(int)PD8_GetModuleCostRU (old_slot_piece));
+							(int)PD8_GetModuleBaseCostRU (old_slot_piece));
 
 				if (pMS->CurState == PLANET_LANDER ||
 						pMS->CurState == EMPTY_SLOT + 3)
@@ -906,6 +893,7 @@ DoInstallModule (MENU_STATE *pMS)
 
 			pMS->InputFunc = DoOutfit;
 			ClearSISRect (DRAW_SIS_DISPLAY);
+			DrawSISMessage (GAME_STRING (STARBASE_STRING_BASE + 2));
 		}
 	}
 	else if (motion)

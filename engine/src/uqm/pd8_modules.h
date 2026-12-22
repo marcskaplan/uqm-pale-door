@@ -59,22 +59,31 @@ typedef struct
 	const char *weaponShort;   /* short label for flagship stats nose/spread/side/tail */
 	const char *category;
 	const char *statLine;
+	const char *bannerDesc;    /* clean plain-English readout for top SIS Outfit bar */
 	const char *installMsg;
 	BYTE proxySprite;          /* base module index 3..13 used for hull/card sprite */
 	BYTE r, g, b;              /* crisp visual accent tint for hull stripe & card badge */
 	UWORD costRU;              /* RU price */
 	SBYTE echoDelta;           /* Sa-Matra Echo modifier (-3..+3) */
 	BOOLEAN isWeapon;          /* TRUE -> mounts only in weapon bays (0, 13, 14, 15) */
+	BYTE krellTechId;          /* 0..12 Melnorme/Krell TechId_t required to unlock */
 } PD8_ModuleDef;
 
 extern BOOLEAN PD8_IsExtendedModule (BYTE id);
 extern BOOLEAN PD8_IsAnyWeapon (BYTE id);
+extern BOOLEAN PD8_IsModuleUnlocked (BYTE id);
+extern int PD8_GetUnlockedKrellTechCount (void);
+extern int PD8_GetUnlockedHullModuleCount (void);
+extern const char *PD8_GetKrellTechBonusDesc (int techId);
+extern void PD8_UnlockAllKrellTech (void);
 extern const PD8_ModuleDef *PD8_GetModuleDef (BYTE id);
 extern DWORD PD8_GetModuleCostRU (BYTE id);
+extern DWORD PD8_GetModuleBaseCostRU (BYTE id);
 extern const char *PD8_GetModuleName (BYTE id);
 extern const char *PD8_GetModuleShortName (BYTE id);
 extern const char *PD8_GetWeaponLabel (BYTE id);
 extern const char *PD8_GetModuleStatLine (BYTE id);
+extern const char *PD8_GetModuleBannerDesc (BYTE id);
 extern SBYTE PD8_GetModuleEchoDelta (BYTE id);
 extern BYTE PD8_GetModuleProxySprite (BYTE id);
 extern Color PD8_GetModuleAccentColor (BYTE id);

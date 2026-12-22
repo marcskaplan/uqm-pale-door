@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 5: Finale — Turn Off the Tuning Fork)
+#(Beyond the Pale Door 5.0 -- Story Interlude 5: Finale — Silence the Precursor Core)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,7 +57,8 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE V: DESCENT INTO UNDER-SPACE
+TFI INTERLUDE V:
+DESCENT INTO UNDER-SPACE
 
 #(Hold banner)
 WAIT 2200
@@ -78,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI You are not diving Below to blow up
-a bigger Sa-Matra. Your entire hull
-rings like a silver tuning fork.
+TFI You are not diving Below to
+blow up another Sa-Matra. Your
+salvaged Precursor keel rings.
 
 #(Wait)
 WAIT 3800
@@ -95,9 +96,9 @@ DRAW 7
 WAIT 300
 
 #(Beat 2)
-TFI Every upgrade bolted onto Vanguard
-Mk II made you stronger -- and louder
-to the sleepers trapped in amber.
+TFI Every heavy weapon bolted onto
+Vanguard Mk II made you stronger
+-- and louder to what sleeps.
 
 #(Wait)
 WAIT 3800
@@ -130,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Shatter Abyssal Tethers Alpha, Beta,
-and Gamma, then reach the Threshold
-Heart at (500.0 : 615.0) to choose:
+TFI Break Abyssal Tethers Alpha,
+Beta, and Gamma, then reach the
+Heart at (500.0 : 615.0):
 
 #(Wait)
 WAIT 3800
@@ -147,9 +148,9 @@ DRAW 8
 WAIT 300
 
 #(Beat 2)
-TFI Sever your 2155 echo forever -- or
-rewrite the Siphon's bleed-off to
-bridge all three realms back home.
+TFI Seal the rift forever, vent the
+Siphon into a bridge home, or
+sing the Cult's quiet truce.
 
 #(Wait)
 WAIT 4000
