@@ -36,6 +36,9 @@ enum
 	PD5_TCMD_WARP_STATIC_STAR = 19,      /* ensure Silence >= 1 & warp into dimmed [STATIC] star a1 */
 	PD5_TCMD_SET_ENDING = 20,            /* a1 = 1 Laleel Seal / 2 Krag Bleed-Off / 3 Static Lullaby */
 	PD5_TCMD_START_HEART_FINALE = 21,    /* enter True Threshold Heart 3-way finale choice + victory */
+	PD5_TCMD_WARP_WONDER_STAR = 22,      /* a1 = kind (1=Diamond, 2=Black), a2 = slot 0..7 */
+	PD5_TCMD_SWAP_CHASSIS = 23,          /* a1 = chassisId 0..3 (unlocks if a2=1, then equips) */
+	PD5_TCMD_UNLOCK_CHASSIS = 24,        /* a1 = chassisId 0..3 (-1 = unlock all 4) */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

@@ -39,6 +39,7 @@
 #include "../save.h"
 #include "../starmap.h"
 #include "../gendef.h"
+#include "../pd9_wonders.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/graphics/drawable.h"
@@ -184,6 +185,23 @@ GetPlanetTitle (UNICODE *buf, COUNT bufsize)
 	{
 		utf8StringCopy (buf, bufsize, named);
 		return;
+	}
+
+	/* Pale Drift 9.0: Rare Survey Wonder World titles */
+	if (CurStarDescPtr && pSolarSysState->pOrbitalDesc)
+	{
+		int wkind = PD9_GetWonderPlanetType (CurStarDescPtr,
+				pSolarSysState->pOrbitalDesc);
+		if (wkind == PD9_WONDER_DIAMOND)
+		{
+			utf8StringCopy (buf, bufsize, "Prism-Diamond World");
+			return;
+		}
+		if (wkind == PD9_WONDER_BLACK)
+		{
+			utf8StringCopy (buf, bufsize, "Obsidian Black World");
+			return;
+		}
 	}
 
 	// Unnamed body, use world type

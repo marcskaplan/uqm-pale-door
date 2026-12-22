@@ -1977,6 +1977,7 @@ DoResponsePhrase (RESPONSE_REF R, RESPONSE_FUNC response_func,
 	pEntry = &pES->response_list[pES->num_responses];
 	pEntry->response_ref = R;
 	pEntry->response_text.pStr = ConstructStr;
+	pEntry->allocedResponse = NULL;
 	if (pEntry->response_text.pStr)
 		pEntry->response_text.CharCount = (COUNT)~0;
 	else

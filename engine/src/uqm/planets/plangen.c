@@ -35,6 +35,7 @@
 #include "../starmap.h"
 #include "../gendef.h"
 #include "../colors.h"
+#include "../pd9_wonders.h"
 #include <math.h>
 #include <time.h>
 
@@ -2458,10 +2459,20 @@ load_color_resources (PLANET_DESC *pPlanetDesc,
 		}// Else just load standard color table
 	}
 
-	// JMS: Normal planets
-	pSolarSysState->OrbitalCMap = CaptureColorMap (
-			LoadColorMap (dosshielded ? DOS_SHIELDED_COLOR_TAB
-				: PlanDataPtr->CMapInstance));
+	// JMS: Normal planets (+ Pale Drift 9.0 Diamond & Black Wonder colormaps)
+	{
+		RESOURCE cmapRsc = dosshielded ? DOS_SHIELDED_COLOR_TAB
+				: PlanDataPtr->CMapInstance;
+		int wonderKind = PD9_GetWonderPlanetType (CurStarDescPtr, pPlanetDesc);
+		if (!dosshielded)
+		{
+			if (wonderKind == PD9_WONDER_DIAMOND)
+				cmapRsc = PD9_DIAMOND_COLOR_TAB;
+			else if (wonderKind == PD9_WONDER_BLACK)
+				cmapRsc = PD9_BLACK_COLOR_TAB;
+		}
+		pSolarSysState->OrbitalCMap = CaptureColorMap (LoadColorMap (cmapRsc));
+	}
 	pSolarSysState->XlatRef = CaptureStringTable (
 			LoadStringTable (PlanDataPtr->XlatTabInstance));
 
@@ -2602,9 +2613,18 @@ GetPlanetTopography (PLANET_DESC *pPlanetDesc, FRAME SurfDefFrame)
 	}
 	else
 	{
-		pSolarSysState->OrbitalCMap = CaptureColorMap(
-			LoadColorMap(shielded && useDosSpheres ? DOS_SHIELDED_COLOR_TAB
-				: PlanDataPtr->CMapInstance));
+		RESOURCE cmapRsc = (shielded && useDosSpheres)
+				? DOS_SHIELDED_COLOR_TAB
+				: PlanDataPtr->CMapInstance;
+		int wonderKind = PD9_GetWonderPlanetType (CurStarDescPtr, pPlanetDesc);
+		if (!(shielded && useDosSpheres))
+		{
+			if (wonderKind == PD9_WONDER_DIAMOND)
+				cmapRsc = PD9_DIAMOND_COLOR_TAB;
+			else if (wonderKind == PD9_WONDER_BLACK)
+				cmapRsc = PD9_BLACK_COLOR_TAB;
+		}
+		pSolarSysState->OrbitalCMap = CaptureColorMap(LoadColorMap(cmapRsc));
 		pSolarSysState->XlatRef = CaptureStringTable(
 			LoadStringTable(PlanDataPtr->XlatTabInstance));
 

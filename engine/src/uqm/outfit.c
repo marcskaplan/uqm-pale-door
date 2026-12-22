@@ -37,6 +37,7 @@
 #include "util.h"
 #include "shipcont.h"
 #include "pd8_modules.h"
+#include "pd9_wonders.h"
 
 // How manyeth .png in the module.ani file is the first lander shield.
 #define SHIELD_LOCATION_IN_MODULE_ANI (23 + 2 * NUM_PURCHASE_MODULES)
@@ -1275,10 +1276,16 @@ DoOutfit (MENU_STATE *pMS)
 			s.frame = CaptureDrawable (
 					LoadGraphic (OUTFIT_PMAP_ANIM));
 
-			if (optFlagshipColor == OPT_3DO)
-				s.frame = SetAbsFrameIndex (s.frame, 1);
-			else
-				s.frame = SetAbsFrameIndex (s.frame, 0);
+			{
+				int chId = PD9_GetActiveChassis ();
+				if (chId != PD9_CHASSIS_VANGUARD)
+					s.frame = SetAbsFrameIndex (s.frame,
+							PD9_GetChassisInfo (chId)->outfitFrameIdx);
+				else if (optFlagshipColor == OPT_3DO)
+					s.frame = SetAbsFrameIndex (s.frame, 1);
+				else
+					s.frame = SetAbsFrameIndex (s.frame, 0);
+			}
 
 			SetTransitionSource (NULL);
 			BatchGraphics ();

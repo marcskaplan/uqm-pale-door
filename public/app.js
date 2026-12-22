@@ -1991,6 +1991,9 @@ function setupAutotestBridge(mod) {
     WARP_STATIC_STAR: 19,
     SET_ENDING: 20,
     START_HEART_FINALE: 21,
+    WARP_WONDER_STAR: 22,
+    SWAP_CHASSIS: 23,
+    UNLOCK_CHASSIS: 24,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2066,6 +2069,10 @@ function setupAutotestBridge(mod) {
     warpStaticStar: (slot = 0) => exec(TCMD.WARP_STATIC_STAR, slot),
     setEnding: (choice = 1) => exec(TCMD.SET_ENDING, choice),
     startHeartFinale: () => exec(TCMD.START_HEART_FINALE),
+    warpDiamondStar: (slot = 0) => exec(TCMD.WARP_WONDER_STAR, 1, slot),
+    warpBlackStar: (slot = 0) => exec(TCMD.WARP_WONDER_STAR, 2, slot),
+    swapChassis: (id = 0, forceUnlock = 0) => exec(TCMD.SWAP_CHASSIS, id, forceUnlock),
+    unlockChassis: (id = -1) => exec(TCMD.UNLOCK_CHASSIS, id),
   };
   window.__uqmTest = api;
   appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');
@@ -2085,22 +2092,30 @@ function setupAutotestBridge(mod) {
         <strong style="color:#c4b5fd;margin-right:4px;">TEST PILOT (?autotest=1)</strong>
         <button data-act="dock" class="btn-ghost small">Dock Lantern</button>
         <button data-act="p0" class="btn-ghost small">Orbit Planet I</button>
-        <button data-act="p2" class="btn-ghost small">Orbit Planet III</button>
         <button data-act="cargo" class="btn-ghost small">+40kt Cargo</button>
         <button data-act="tech" class="btn-ghost small">Unlock All 33 Modules</button>
         <button data-act="stealth" class="btn-ghost small">Stealth Hull (Echo 1)</button>
         <button data-act="exotic" class="btn-ghost small">Exotic 8.0 Arsenal</button>
         <button data-act="fuel" class="btn-ghost small">Refill Fuel &amp; 50k RU</button>
-        <button data-act="static" class="btn-ghost small">Warp [STATIC] Star</button>
+        <button data-act="static" class="btn-ghost small">Warp [STATIC]</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Interludes, Combat &amp; Endings:</span>
+        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders &amp; Hulls (9.0):</span>
+        <button data-act="diamond" class="btn-ghost small">Diamond World #0</button>
+        <button data-act="black" class="btn-ghost small">Black World #0</button>
+        <button data-act="hull-0" class="btn-ghost small">Vanguard Mk II</button>
+        <button data-act="hull-1" class="btn-ghost small">Wraith-Drifter</button>
+        <button data-act="hull-2" class="btn-ghost small">Aegis Bastion</button>
+        <button data-act="hull-3" class="btn-ghost small">Prism Sovereign</button>
+        <button data-act="skirmish-stillness" class="btn-ghost small">Fight Void-Shard</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Interludes &amp; Endings:</span>
         <button data-act="interlude-1" class="btn-ghost small">I</button>
         <button data-act="interlude-2" class="btn-ghost small">II</button>
         <button data-act="interlude-3" class="btn-ghost small">III</button>
         <button data-act="interlude-4" class="btn-ghost small">IV</button>
         <button data-act="interlude-5" class="btn-ghost small">V</button>
-        <button data-act="skirmish-stillness" class="btn-ghost small">Fight Void-Shard</button>
         <button data-act="ending-1" class="btn-ghost small">End: Laleel Seal</button>
         <button data-act="ending-2" class="btn-ghost small">End: Krag Bleed-Off</button>
         <button data-act="ending-3" class="btn-ghost small">End: Static Lullaby</button>
@@ -2118,13 +2133,17 @@ function setupAutotestBridge(mod) {
       try {
         if (act === 'dock') await api.dockStarbase();
         else if (act === 'p0') await api.orbitWorld(0, -1);
-        else if (act === 'p2') await api.orbitWorld(2, -1);
         else if (act === 'cargo') await api.setCargo(-1, 0);
         else if (act === 'tech') await api.unlockAllTech();
         else if (act === 'stealth') await api.equipStealthKit();
         else if (act === 'exotic') { await api.unlockAllTech(); await api.equipExoticArsenal(); }
         else if (act === 'static') await api.warpStaticStar(0);
-        else if (act === 'skirmish-stillness') await api.startSkirmish(21, 0);
+        else if (act === 'diamond') await api.warpDiamondStar(0);
+        else if (act === 'black') await api.warpBlackStar(0);
+        else if (act.startsWith('hull-')) {
+          const cid = parseInt(act.slice('hull-'.length), 10);
+          await api.swapChassis(cid, 1);
+        } else if (act === 'skirmish-stillness') await api.startSkirmish(21, 0);
         else if (act.startsWith('interlude-')) {
           const num = parseInt(act.slice('interlude-'.length), 10);
           await api.playInterlude(num);
@@ -2163,10 +2182,9 @@ function setupAutotestBridge(mod) {
       const stealthTag = st.isStealthHull ? 'STEALTH' : 'LOUD';
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
-        `Fuel: ${fuelStr} | RU: ${st.ru} | HullMods: ${st.totalHullModules || 33} | ` +
-        `Silence: ${st.silenceCount || 0}/12 (Visited:${st.staticStarsVisited || 0}) | Echo: ${st.echoLevel || 0}/10 [${stealthTag}]\n` +
-        `Relic:${st.krellRelic ? 'YES' : 'no'} LaleelSecret:${st.laleelRelicShown ? 'YES' : 'no'} MirrorCalm:${st.mirrorCalmTalk ? 'YES' : 'no'} End:${st.endingChoice || 0} | ` +
-        `Banner: "${st.lastSISMessage || ''}" | Phantom: "${st.lastPhantomHail || '-'}"` +
+        `Hull: ${st.activeChassisName || 'Vanguard Mk II'} (${st.unlockedChassisCount || 1}/4) | Fuel: ${fuelStr} | RU: ${st.ru} | Cr: ${st.melnormeCredits || 0}\n` +
+        `Wonders: Rainbow ${st.rainbowFound || 0}/10 · Diamond ${st.diamondFound || 0}/8 (Sold:${st.diamondSold || 0}) · Black ${st.blackFound || 0}/8 (Sold:${st.blackSold || 0}) | ` +
+        `Silence: ${st.silenceCount || 0}/12 | Echo: ${st.echoLevel || 0}/10 [${stealthTag}] | Banner: "${st.lastSISMessage || ''}"` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);
   }

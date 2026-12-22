@@ -212,10 +212,28 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
                 "--enable-unsafe-swiftshader",
             ],
         )
-        context = browser.new_context(viewport={"width": 1280, "height": 900})
-        page = context.new_page()
+        context = None
+        page = None
         console_errors = []
-        page.on("pageerror", lambda err: console_errors.append(str(err)))
+
+        def fresh_page():
+            nonlocal context, page
+            if page is not None:
+                try:
+                    page.close()
+                except Exception:
+                    pass
+            if context is not None:
+                try:
+                    context.close()
+                except Exception:
+                    pass
+            context = browser.new_context(viewport={"width": 1280, "height": 900})
+            page = context.new_page()
+            page.on("pageerror", lambda err: console_errors.append(str(err)))
+            return page
+
+        page = fresh_page()
 
         try:
           if not only4:
@@ -368,9 +386,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             # TEST 2: Chapter 2 — Dynamo Refinery + Factor Krag [TRADE] Barter
             # ================================================================
             print("\n=== TEST 2: Ch 2 Dynamo Refinery + Factor Krag [TRADE] Fuel Barter ===")
-            page.close()
-            page = context.new_page()
-            page.on("pageerror", lambda err: console_errors.append(str(err)))
+            page = fresh_page()
             st2 = boot_chapter(page, base_url, chapter=2)
             dismiss_newgame_naming(page)
             st2 = page.evaluate("() => window.__uqmTest.getState()")
@@ -419,9 +435,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             # TEST 3: Chapter 5 — Automatic Interlude V + Under-Space Spawn
             # ================================================================
             print("\n=== TEST 3: Ch 5 Interlude V (Descent into Under-Space) + Endgame Arsenal ===")
-            page.close()
-            page = context.new_page()
-            page.on("pageerror", lambda err: console_errors.append(str(err)))
+            page = fresh_page()
             st5 = boot_chapter(page, base_url, chapter=5)
             # Interlude V triggers automatically on first entry into Under-Space!
             st_i5 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 5 || (s.interludesSeen & 16) !== 0, 12000)")
@@ -449,9 +463,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             #         -> Secret Laleel Confession & 3-Way Faction Finale!
             # ================================================================
             print("\n=== TEST 4: Pale Drift 8.0 (33 Modules, Stealth Parley, [STATIC] Star, Side-Arcs, 3-Way Finale) ===")
-            page.close()
-            page = context.new_page()
-            page.on("pageerror", lambda err: console_errors.append(str(err)))
+            page = fresh_page()
             st8 = boot_chapter(page, base_url, chapter=2)
             dismiss_newgame_naming(page)
             exit_cargo_to_ip_flight(page) if st8.get("inCargo") else None
@@ -683,8 +695,171 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             page.screenshot(path=str(shots_dir / "17c_pd8_laleel_confessed.png"))
             page.evaluate("() => window.__uqmTest.chooseResponse('Farewell')")
             wait_for_starbase_return(page, 18.0)
-            # Depart Lantern Waystation cleanly back to IP flight before launching True Heart Finale
+            # Depart Lantern Waystation cleanly back to IP flight before Pale Drift 9.0 & Finale
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
+            time.sleep(0.35)
+
+            # 4E-bis (Pale Drift 9.0): Diamond World #0, Black World #0, Krell Wonders/RU/Exchange/Clues,
+            # Wraith-Drifter purchase, Swappable Flagship Chassis Combat & Prism Sovereign Outfit Drydock!
+            def wait_comm_changed(prev_resps, timeout_s=20.0):
+                dl = time.time() + timeout_s
+                while time.time() < dl:
+                    st_c = page.evaluate("() => window.__uqmTest.getState()")
+                    rs_c = st_c.get("responses") or []
+                    if st_c.get("inComm") and rs_c and rs_c != prev_resps:
+                        return st_c
+                    if st_c.get("inComm"):
+                        page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                    time.sleep(0.18)
+                raise AssertionError(f"Timed out waiting for comm menu change from {prev_resps}; got {page.evaluate('() => window.__uqmTest.getState()')}")
+
+            # 1) Orbit Prism-Diamond World #0 -> logs Diamond World #0 & unlocks Prism Sovereign!
+            page.evaluate("() => window.__uqmTest.warpDiamondStar(0)")
+            wait_loaded_skip_interludes("s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit", 20.0)
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            st_dw = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && s.diamondFound >= 1, 15000)")
+            print(f"  Diamond World #0 orbited! type='{st_dw['planetTypeName']}' diamondFound={st_dw['diamondFound']} unlockedChassis={st_dw['unlockedChassisCount']}/4 banner='{st_dw['lastSISMessage']}'")
+            assert st_dw["planetTypeName"] == "Prism-Diamond World", f"Unexpected Diamond title: {st_dw['planetTypeName']}"
+            assert st_dw["unlockedChassisCount"] >= 2, "Expected Prism Sovereign unlocked on Diamond World #0"
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Open orbital scan to render faceted diamond planet + flat topo!
+            time.sleep(0.6)
+            page.screenshot(path=str(shots_dir / "20_pd9_diamond_world.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+
+            # 2) Orbit Obsidian Black World #0 -> logs Black World #0 & unlocks Aegis Bastion!
+            page.evaluate("() => window.__uqmTest.warpBlackStar(0)")
+            wait_loaded_skip_interludes("s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit", 20.0)
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            st_bw = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && s.blackFound >= 1, 15000)")
+            print(f"  Black World #0 orbited! type='{st_bw['planetTypeName']}' blackFound={st_bw['blackFound']} unlockedChassis={st_bw['unlockedChassisCount']}/4 banner='{st_bw['lastSISMessage']}'")
+            assert st_bw["planetTypeName"] == "Obsidian Black World", f"Unexpected Black World title: {st_bw['planetTypeName']}"
+            assert st_bw["unlockedChassisCount"] >= 3, "Expected Aegis Bastion unlocked on Black World #0"
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            time.sleep(0.6)
+            page.screenshot(path=str(shots_dir / "21_pd9_black_world.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+
+            # 3) Return to Trader Krell -> Sell Diamond & Black Worlds, buy Starmap Clues, Exchange Cr->RU, Buy Wraith-Drifter & Swap Chassis!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(8)")  # MELNORME1_DEFINED (Alpha Braidstar)
+            wait_loaded_skip_interludes("s => s.loadedPlotIdx === 8 && s.inIpFlight", 20.0)
+            page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
+            st_k9 = wait_for_comm_responses(page, 25.0)
+            assert any("[WONDERS & RU]" in r for r in st_k9["responses"]), f"Missing [WONDERS & RU] in Krell menu: {st_k9['responses']}"
+            assert any("[HULL BAY]" in r for r in st_k9["responses"]), f"Missing [HULL BAY] in Krell menu: {st_k9['responses']}"
+            ru_before_wonders = st_k9["ru"]
+
+            # Open [WONDERS & RU]
+            prev = st_k9["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('WONDERS & RU')")
+            st_w = wait_comm_changed(prev)
+            page.screenshot(path=str(shots_dir / "22_pd9_krell_wonders_ru.png"))
+            # Sell Diamond World (+750 Cr & +4,000 RU)
+            prev = st_w["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('SELL DIAMOND')")
+            st_w = wait_comm_changed(prev)
+            assert st_w["diamondSold"] == 1, f"Expected diamondSold=1, got {st_w}"
+            # Sell Black World (+1,000 Cr & +5,500 RU)
+            prev = st_w["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('SELL BLACK')")
+            st_w = wait_comm_changed(prev)
+            assert st_w["blackSold"] == 1, f"Expected blackSold=1, got {st_w}"
+            # Buy Starmap Clues (75 Cr -> hintTier=1)
+            prev = st_w["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('CLUES')")
+            st_w = wait_comm_changed(prev)
+            assert st_w["hintTier"] == 1, f"Expected hintTier=1, got {st_w}"
+            # Cash 500 Guild Credits -> +5,000 Lantern RU!
+            ru_pre_cash = st_w["ru"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Cash 500')")
+            time.sleep(0.5)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            page.evaluate(f"() => window.__uqmTest.waitFor(s => s.ru >= {ru_pre_cash + 5000}, 12000)")
+            st_w2 = wait_for_comm_responses(page, 15.0)
+            print(f"  Krell Wonders & Exchange verified! RU {ru_before_wonders} -> {st_w2['ru']} Cr={st_w2['melnormeCredits']} hintTier={st_w2['hintTier']}")
+            assert st_w2["ru"] >= ru_before_wonders + 14500, f"Expected +14,500 RU (4k+5.5k+5k), got {ru_before_wonders} -> {st_w2['ru']}"
+
+            # Return to Krell Main Menu -> Open [HULL BAY] -> Buy Wraith-Drifter -> Swap to Aegis Bastion!
+            prev = st_w2["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
+            st_km = wait_comm_changed(prev)
+            prev = st_km["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('HULL BAY')")
+            st_hb = wait_comm_changed(prev)
+            prev = st_hb["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('BUY HULL')")
+            st_hb2 = wait_comm_changed(prev)
+            assert st_hb2["unlockedChassisCount"] == 4 and st_hb2["activeChassis"] == 1, (
+                f"Expected all 4 chassis unlocked & Wraith equipped, got {st_hb2}"
+            )
+            print(f"  Bought & equipped Wraith-Drifter! unlocked={st_hb2['unlockedChassisCount']}/4 active='{st_hb2['activeChassisName']}' echo={st_hb2['echoLevel']}/10")
+            page.screenshot(path=str(shots_dir / "23a_pd9_krell_hull_wraith.png"))
+            prev = st_hb2["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Aegis Bastion')")
+            st_hb3 = wait_comm_changed(prev)
+            assert st_hb3["activeChassis"] == 2, f"Expected Aegis Bastion active (2), got {st_hb3}"
+            page.screenshot(path=str(shots_dir / "23b_pd9_krell_hull_aegis.png"))
+            prev = st_hb3["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
+            st_km2 = wait_comm_changed(prev)
+            page.evaluate("() => window.__uqmTest.chooseResponse('Fair skies')")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
+
+            # 4) Live Space Combat in Aegis Bastion with Exotic 8.0 Arsenal!
+            page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+            page.evaluate("() => window.__uqmTest.startSkirmish(21, 1)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle === true, 12000)")
+            time.sleep(1.5)
+            page.screenshot(path=str(shots_dir / "24_pd9_aegis_combat.png"))
+            st_aegis_btl = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inBattle, 45000)")
+            assert st_aegis_btl["crew"] > 0, "Expected Aegis Bastion to survive skirmish"
+            print(f"  Live Aegis Bastion combat verified! crew={st_aegis_btl['crew']} hull='{st_aegis_btl['activeChassisName']}'")
+
+            # 5) Swap to Prism Sovereign via Caretaker Laleel's Lantern [HULL BAY] & verify crystal-blue Outfit Drydock!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(1)")
+            wait_loaded_skip_interludes("s => s.loadedPlotIdx === 1 && s.inIpFlight", 20.0)
+            page.evaluate("() => window.__uqmTest.dockStarbase()")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 15000)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Caretaker Laleel Hub
+            st_l9 = wait_for_comm_responses(page, 25.0)
+            prev = st_l9["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('HULL BAY')")
+            st_lh = wait_comm_changed(prev)
+            prev = st_lh["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Prism Sovereign')")
+            st_lh2 = wait_comm_changed(prev)
+            assert st_lh2["activeChassis"] == 3, f"Expected Prism Sovereign active (3), got {st_lh2}"
+            print(f"  Lantern [HULL BAY] swapped to Prism Sovereign! active='{st_lh2['activeChassisName']}'")
+            prev = st_lh2["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Return to Caretaker')")
+            wait_comm_changed(prev)
+            time.sleep(0.35)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            wait_for_comm_responses(page, 15.0)
+            page.evaluate("() => window.__uqmTest.chooseResponse('Farewell')")
+            wait_for_starbase_return(page, 18.0)
+            # Open Outfit Starship (DOWN x1 -> SELECT) to verify Prism Sovereign crystal-blue drydock blueprint!
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 180)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
+            time.sleep(0.55)
+            page.screenshot(path=str(shots_dir / "25_pd9_outfit_prism.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 12000)")
+            # Cursor stays on OUTFIT (1) after exiting Outfit -> DOWN x2 reaches DEPART STARBASE (3)!
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 2, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
             time.sleep(0.35)
@@ -703,7 +878,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             st_chosen = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 2 && !s.inComm, 15000)")
             print(f"  Selected Krag's Controlled Bleed-Off! endingChoice={st_chosen['endingChoice']} inBattle={st_chosen['inBattle']}")
-            # Press SELECT on the Final Battle Fleet Ship Picker so Vanguard Mk II enters True Threshold Heart combat!
+            # Press SELECT on the Final Battle Fleet Ship Picker so flagship enters True Threshold Heart combat!
             for _ in range(8):
                 if page.evaluate("() => window.__uqmTest.getState().inBattle"):
                     break
@@ -719,8 +894,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             page.screenshot(path=str(shots_dir / "19_pd8_epilogue_krag_bleedoff.png"))
             time.sleep(10.5)
             page.screenshot(path=str(shots_dir / "19b_pd8_epilogue_krag_painting.png"))
-            print("  [PASS] Test 4: ALL Pale Drift 8.0 pillars verified end-to-end!")
-            results.append(("Pale Drift 8.0: 33 Modules, Stealth Parley, [STATIC] Star, Side-Arcs & 3-Way Epilogue", True))
+            print("  [PASS] Test 4: ALL Pale Drift 8.0 + 9.0 pillars verified end-to-end!")
+            results.append(("Pale Drift 8.0 + 9.0: 33 Modules, Stealth, [STATIC], Diamond/Black Worlds, 4 Swappable Chassis & Epilogue", True))
 
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 

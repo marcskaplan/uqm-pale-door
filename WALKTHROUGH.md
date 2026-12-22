@@ -1,6 +1,6 @@
-# *UQM: Beyond the Pale Door* — Pale Drift 8.0 Walkthrough (*Silent Hull, Loud Ghosts*)
+# *UQM: Beyond the Pale Door* — Pale Drift 9.0 Walkthrough (*Wonders & Hulls*)
 
-**Edition:** Pale Drift 8.0 — *Silent Hull, Loud Ghosts* (`packVersion: 18`)  
+**Edition:** Pale Drift 9.0 — *Wonders & Hulls* (`packVersion: 19`, Voices `v6`)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app
 
@@ -14,9 +14,38 @@
 
 ---
 
+## 1B. Rare Survey Worlds (26 Total) & Trader Krell's RU Economy *(New in 9.0!)*
+
+To fund all **33 flagship hull modules** and alternate flagship chassis without endless ore grinding, explore the Pale Drift for **26 rare survey worlds** across **3 tiers** and sell their coordinates to **Trader Krell** (via `[WONDERS & RU]` or his standard Sell menu):
+
+| Survey World Tier | Count | Visual Signature & Surface Ore | Krell Payout (Each) | Total Potential |
+| :--- | :---: | :--- | :--- | :--- |
+| **Rainbow World (*Precursor-Beacon*)** | 10 | Iridescent prismatic globe; heavy isotopes & Ozone | **+500 Cr & +2,500 RU** | 5,000 Cr · 25,000 RU |
+| **Diamond World (*Prism-Diamond World*)** | 8 | Faceted ice-white & prism-cyan crystal peaks; huge *Harmonic Helices* | **+750 Cr & +4,000 RU** | 6,000 Cr · 32,000 RU |
+| **Black World (*Obsidian Black World*)** | 8 | Light-drinking pitch-black obsidian laced with violet-gold Under-Space cracks | **+1,000 Cr & +5,500 RU** | 8,000 Cr · 44,000 RU |
+| **All 26 Wonders Combined** | **26** | Marked on the Starmap with cyan Diamond crosshairs & violet-gold Black halos | — | **19,000 Cr + 101,000 RU** |
+
+- **Credit → Lantern RU Exchange:** Inside Trader Krell's **`[WONDERS & RU]`** menu, cash out surplus Melnorme Credits directly into Lantern RU anytime (**`100 Cr → +1,000 RU`** or **`500 Cr → +5,000 RU`**) — turning xenofauna bio-scans and survey hunting into direct shipyard funding!
+- **Starmap Clues:** Buy up to 3 tiers of **`[CLUES]`** (`75 Cr` each) from Krell to mark exact Diamond (`[DIAMOND?]`) and Black (`[BLACK?]`) star coordinates directly on your Starmap.
+
+---
+
+## 1C. Four Swappable Flagship Chassis *(New in 9.0!)*
+
+You can unlock **3 alternate flagship chassis** and swap freely between all 4 at **Trader Krell (`[HULL BAY]`)** or **Caretaker Laleel (`[HULL BAY]` at The Lantern)**. Swapping preserves **all 16 installed hull modules, thrusters, turning jets, cargo, and crew**, while transforming your **HUD schematic, Outfit drydock blueprint, IP ship, HyperSpace ship, combat sprites, and flight/combat stats**:
+
+| Flagship Chassis | Unlock Method | Echo Mod | Signature Combat & Flight Perks |
+| :--- | :--- | :---: | :--- |
+| ***Vanguard Mk II*** | Starter Flagship | `0` | Balanced gold/teal Earth-Chmmr baseline across all systems |
+| ***Wraith-Drifter*** | Buy from **Trader Krell** (`300 Cr` or `6,000 RU`) | **`-2`** | Obsidian-violet stealth dart; **+30% top speed**, razor turning, faster energy regen, `-10%` HS fuel burn |
+| ***Aegis Bastion*** | Orbit derelict **Black World #0** *(ask Krell's `[BLUEPRINTS]` for exact coords!)* | **`+1`** | Crimson-bronze twin-prow dreadnought; **+50% reactor output**, **+25% combat armor mitigation**, heavy mass |
+| ***Prism Sovereign*** | Orbit drydock **Diamond World #0** OR sell **6+ Rare Worlds** to Krell | **`-1`** | Iridescent crystal-blue Precursor tri-wing; **-25% weapon energy cost**, **-25% HyperSpace fuel burn**, **+15% speed**, `+10%` armor |
+
+---
+
 ## 2. 3× Flagship Upgrade Catalog — All 33 Hull Modules (36 Total Upgrades)
 
-Visit **The Lantern → Outfit Vanguard** to browse **33 hull modules** (11 classic Pale Drift modules + **22 brand-new Pale Drift 8.0 modules**) plus Thrusters, Gyro Vanes, and Drift Landers. Every hull module shifts your **Sa-Matra Echo (1–10)**: loud weapons make you hit harder while drawing Under-Space hunters, whereas **Stealth Dampers** actively lower your Echo (`-1`, `-2`, `-3`)!
+Visit **The Lantern → Outfit Vanguard** to browse **33 hull modules** (11 classic Pale Drift modules + **22 brand-new Pale Drift 8.0 modules**) plus Thrusters, Gyro Vanes, and Drift Landers. Every hull module shifts your **Sa-Matra Echo (1–10)**: loud weapons make you hit harder while drawing Under-Space hunters, whereas **Stealth Dampers** (and the ***Wraith-Drifter*** chassis!) actively lower your Echo!
 
 ### New Pale Drift 8.0 Exotic Weapons (10)
 

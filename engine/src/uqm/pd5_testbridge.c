@@ -12,6 +12,7 @@
 #include "save.h"
 #include "sis.h"
 #include "pd8_modules.h"
+#include "pd9_wonders.h"
 #include "starmap.h"
 #include "planets/lander.h"
 #include "planets/planets.h"
@@ -264,11 +265,20 @@ refresh_json_snapshot (void)
 		}
 		if (inOrbit && pSolarSysState->pOrbitalDesc)
 		{
-			BYTE pt = pSolarSysState->pOrbitalDesc->data_index & ~PLANET_SHIELDED;
-			if (pt < FIRST_GAS_GIANT)
-				planetTypeName = GAME_STRING (SCAN_STRING_BASE + 4 + pt);
-			else if (pt < NUMBER_OF_PLANET_TYPES)
-				planetTypeName = GAME_STRING (SCAN_STRING_BASE + 4 + 2 + pt);
+			int wkind = PD9_GetWonderPlanetType (CurStarDescPtr,
+					pSolarSysState->pOrbitalDesc);
+			if (wkind == PD9_WONDER_DIAMOND)
+				planetTypeName = "Prism-Diamond World";
+			else if (wkind == PD9_WONDER_BLACK)
+				planetTypeName = "Obsidian Black World";
+			else
+			{
+				BYTE pt = pSolarSysState->pOrbitalDesc->data_index & ~PLANET_SHIELDED;
+				if (pt < FIRST_GAS_GIANT)
+					planetTypeName = GAME_STRING (SCAN_STRING_BASE + 4 + pt);
+				else if (pt < NUMBER_OF_PLANET_TYPES)
+					planetTypeName = GAME_STRING (SCAN_STRING_BASE + 4 + 2 + pt);
+			}
 		}
 	}
 
@@ -283,6 +293,9 @@ refresh_json_snapshot (void)
 			"\"mirrorCalmTalk\":%s,\"orzDoubleCamper\":%s,\"detectiveSynthesis\":%s,"
 			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
 			"\"totalHullModules\":%d,"
+			"\"rainbowFound\":%d,\"diamondFound\":%d,\"diamondSold\":%d,"
+			"\"blackFound\":%d,\"blackSold\":%d,\"hintTier\":%d,\"melnormeCredits\":%u,"
+			"\"activeChassis\":%d,\"unlockedChassisCount\":%d,\"pd9Flags\":%u,"
 			"\"plotIdx\":%d,\"loadedPlotIdx\":%d,\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
 			"\"plotPlanet\":%d,\"plotMoon\":%d,\"shieldedCount\":%d,"
 			"\"fuel\":%u,\"fuelCap\":%u,\"ru\":%u,\"crew\":%u,"
@@ -317,6 +330,16 @@ refresh_json_snapshot (void)
 			PD8_GetStaticVisitedCount (),
 			(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)) ? "true" : "false",
 			PD8_GetTotalHullModules (),
+			PD9_GetRainbowFoundCount (),
+			PD9_GetDiamondFoundCount (),
+			PD9_GetDiamondSoldCount (),
+			PD9_GetBlackFoundCount (),
+			PD9_GetBlackSoldCount (),
+			PD9_GetHintTier (),
+			(unsigned)MAKE_WORD (GET_GAME_STATE (MELNORME_CREDIT0), GET_GAME_STATE (MELNORME_CREDIT1)),
+			PD9_GetActiveChassis (),
+			PD9_GetUnlockedChassisCount (),
+			(unsigned)GET_GAME_STATE (PD9_FLAGS),
 			plotIdx, g_loaded_plot_idx, starX, starY, numPlanets,
 			plotPlanet, plotMoon, shieldedCount,
 			(unsigned)GLOBAL_SIS (FuelOnBoard),
@@ -342,7 +365,11 @@ refresh_json_snapshot (void)
 		pos += (size_t)snprintf (buf + pos, cap - pos, "%s%u",
 				i ? "," : "", (unsigned)GLOBAL_SIS (ElementAmounts[i]));
 
-	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"starName\":");
+	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"activeChassisName\":");
+	append_json_escaped (buf, cap, &pos,
+			PD9_GetChassisInfo (PD9_GetActiveChassis ())->name);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"starName\":");
 	append_json_escaped (buf, cap, &pos, starName);
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"planetTypeName\":");
@@ -673,6 +700,56 @@ pd5_test_on_input_frame (void)
 				NextActivity = MAKE_WORD (IN_LAST_BATTLE, 0) | START_ENCOUNTER;
 				GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE)
 						| CHECK_LOAD;
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_WARP_WONDER_STAR:
+			{
+				const STAR_DESC *wsd = (g_cmd_a1 == PD9_WONDER_BLACK)
+						? PD9_GetBlackStar (g_cmd_a2)
+						: PD9_GetDiamondStar (g_cmd_a2);
+				if (wsd)
+				{
+					PD5_CLR (PD5_IN_UNDERSPACE);
+					SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+					g_loaded_plot_idx = -1;
+					g_last_report_text[0] = '\0';
+					CurStarDescPtr = (STAR_DESC *)wsd;
+					GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (wsd->star_pt.x);
+					GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (wsd->star_pt.y);
+					GLOBAL (ShipStamp.origin.x) = wsd->star_pt.x;
+					GLOBAL (ShipStamp.origin.y) = wsd->star_pt.y;
+					GLOBAL (ip_planet) = 0;
+					GLOBAL (in_orbit) = 0;
+					GLOBAL (ip_location.x) = 0;
+					GLOBAL (ip_location.y) = 0;
+					NextActivity = MAKE_WORD (IN_INTERPLANETARY, 0)
+							| START_INTERPLANETARY;
+					GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE)
+							| CHECK_LOAD;
+				}
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_SWAP_CHASSIS:
+				if (g_cmd_a2)
+					PD9_UnlockChassis (g_cmd_a1);
+				PD9_SetActiveChassis (g_cmd_a1);
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_UNLOCK_CHASSIS:
+				if (g_cmd_a1 < 0)
+				{
+					int ci;
+					for (ci = 1; ci < PD9_NUM_CHASSIS; ++ci)
+						PD9_UnlockChassis (ci);
+				}
+				else
+				{
+					PD9_UnlockChassis (g_cmd_a1);
+				}
 				pd5_test_complete_command ();
 				break;
 
