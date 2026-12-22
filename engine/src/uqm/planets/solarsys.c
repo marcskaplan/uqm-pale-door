@@ -46,6 +46,7 @@
 #include "../save.h"
 #include "../encount.h"
 #include "../pd5_testbridge.h"
+#include "../pd9_wonders.h"
 #include "../fmv.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
@@ -151,8 +152,7 @@ RandomContext *SysGenRNGDebug;
 
 
 // Resources to load
-#define SIS_IP_MASK (is3DO (optFlagshipColor) ? SISIP_MASK_PMAP_ANIM_RED : \
-						SISIP_MASK_PMAP_ANIM)
+#define SIS_IP_MASK PD9_GetIPFlagshipRsc ()
 #define PLANETS_MASK ((isPC (optPlanetStyle) && !optTexturedPlanets) ? \
 						DOS_ORBPLAN_MASK_PMAP_ANIM : ORBPLAN_MASK_PMAP_ANIM)
 #define SUN_MASK (USE_RGB_STARS ? SUNANIM_MASK_PMAP_ANIM : SUN_MASK_PMAP_ANIM)

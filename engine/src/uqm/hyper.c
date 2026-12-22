@@ -46,6 +46,7 @@
 #include "libs/mathlib.h"
 #include "libs/log.h"
 #include "util.h"
+#include "pd9_wonders.h"
 
 #define XOFFS ((RADAR_SCAN_WIDTH + (UNIT_SCREEN_WIDTH << 2)) >> 1)
 #define YOFFS ((RADAR_SCAN_HEIGHT + (UNIT_SCREEN_HEIGHT << 2)) >> 1)
@@ -311,7 +312,16 @@ MoveSIS (SDWORD *pdx, SDWORD *pdy)
 		if (cur_fuel_ticks > (COUNT)fuel_ticks)
 		{
 			if (!optInfiniteFuel)
-				DeltaSISGauges (0, fuel_ticks - cur_fuel_ticks, 0);
+			{
+				static int pd9_fuel_rem = 0;
+				int raw_burn = (int)(cur_fuel_ticks - fuel_ticks);
+				int pct = PD9_GetChassisInfo (PD9_GetActiveChassis ())->fuelBurnPct;
+				int scaled_num = raw_burn * pct + pd9_fuel_rem;
+				int actual_burn = scaled_num / 100;
+				pd9_fuel_rem = scaled_num % 100;
+				if (actual_burn > 0)
+					DeltaSISGauges (0, -actual_burn, 0);
+			}
 
 			if (cur_fuel_ticks > 0x00FF)
 			{

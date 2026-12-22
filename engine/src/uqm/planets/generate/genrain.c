@@ -101,12 +101,15 @@ GenerateRainbowWorld_generateOrbital (SOLARSYS_STATE *solarSys,
 			&& CurStarDescPtr->Index <= RAINBOW9_DEFINED)
 	{
 		UWORD rainbow_mask;
+		UWORD bit = (UWORD)(1u << (CurStarDescPtr->Index - RAINBOW0_DEFINED));
+		BOOLEAN newlyFound;
 
 		rainbow_mask = MAKE_WORD (
 				GET_GAME_STATE (RAINBOW_WORLD0),
 				GET_GAME_STATE (RAINBOW_WORLD1));
+		newlyFound = ((rainbow_mask & bit) == 0);
 
-		rainbow_mask |= 1 << (CurStarDescPtr->Index - RAINBOW0_DEFINED);
+		rainbow_mask |= bit;
 		SET_GAME_STATE (RAINBOW_WORLD0, LOBYTE (rainbow_mask));
 		SET_GAME_STATE (RAINBOW_WORLD1, HIBYTE (rainbow_mask));
 
@@ -126,6 +129,14 @@ GenerateRainbowWorld_generateOrbital (SOLARSYS_STATE *solarSys,
 				PushBackStillness (60);
 			}
 		}
+
+		GenerateDefault_generateOrbital (solarSys, world);
+		if (newlyFound)
+		{
+			DrawSISMessage ("RAINBOW BEACON! (+2.5K RU)");
+			DrawStatusMessage ("RAINBOW!");
+		}
+		return true;
 	}
 
 	GenerateDefault_generateOrbital (solarSys, world);

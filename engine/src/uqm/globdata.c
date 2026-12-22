@@ -1137,6 +1137,24 @@ PD8_GetStaticStarSlot (const STAR_DESC *sd)
 }
 
 BOOLEAN
+PD5_IsReservedFrontierStar (const STAR_DESC *sd)
+{
+	int i, idx;
+	if (!sd || sd->Index != 0)
+		return FALSE;
+	ensure_frontier_stars_built ();
+	idx = (int)(sd - star_array);
+	if (idx < 0 || idx >= NUM_SOLAR_SYSTEMS)
+		return FALSE;
+	for (i = 0; i < PD5_MAX_SILENCE_STARS; ++i)
+	{
+		if (g_pd5_frontier_indices[i] == idx)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+BOOLEAN
 PD5_IsStarDimmedBySilence (const STAR_DESC *sd)
 {
 	return (PD8_GetStaticStarSlot (sd) >= 0) ? TRUE : FALSE;
@@ -1153,6 +1171,8 @@ PD5_GetDimmedStar (int slot)
 		return NULL;
 	return &star_array[g_pd5_frontier_indices[slot]];
 }
+
+extern int PD9_GetChassisEchoDelta (void);
 
 int
 PD5_GetEchoLevel (void)
@@ -1174,6 +1194,8 @@ PD5_GetEchoLevel (void)
 		if (IS_VALID_MODULE (mod))
 			echo += (int)PD8_GetModuleEchoDelta (mod);
 	}
+
+	echo += PD9_GetChassisEchoDelta ();
 
 	if (PD5_HAS (PD5_ABYSSAL_SIPHON))
 		echo += 1;

@@ -979,6 +979,8 @@ START_GAME_STATE
 	ADD_GAME_STATE (REV_5_PAD, 33)
 	/* Pale Drift 8.0 persistent flags (rev 6) */
 	ADD_GAME_STATE (PD8_FLAGS, 32)
+	/* Pale Drift 9.0 Wonders & Hulls persistent flags (rev 7) */
+	ADD_GAME_STATE (PD9_FLAGS, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 

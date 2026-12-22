@@ -382,9 +382,7 @@ Let's test those plasma coils for real!
 Very well, Captain. Balance due in plasma!
 
 #(TRADING_INFO)	melnorme-068.ogg
-I buy Pale Drift lifeform scans and Precursor Beacon (Rainbow World) coordinates for Bridge Credits.
-Spend your Credits on emergency fuel, Precursor flagship upgrades, or exact star coordinates
-for all Five Harmonic Anchors, the Lattice Architects, and the Threshold!
+I buy Pale Drift bio-scans plus all twenty-six rare survey worlds: ten Rainbow Beacons (+500 Credits and +2,500 Lantern RU), eight Prism-Diamond Worlds (+750 Credits and +4,000 RU), and eight Obsidian Black Worlds (+1,000 Credits and +5,500 RU). Open WONDERS & RU to sell Diamond or Black coordinates, buy Starmap clues, or convert Credits straight into Lantern RU -- and open HULL BAY to buy my Wraith-Drifter stealth chassis or swap flagship hulls anytime!
 
 #(BUY_OR_SELL)	melnorme-069.ogg
 Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?
@@ -437,7 +435,7 @@ Your ship's log indicates that you discovered the whereabouts of
 In exchange, we will give you 
 
 #(SOLD_RAINBOW_LOCATIONS3)	melnorme-204.ogg
- Credits.
+ Credits -- plus a direct 2,500 RU Lantern wire for every Rainbow Beacon logged!
 
 #(sell_precursor_find)
 [CONTRABAND] Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.

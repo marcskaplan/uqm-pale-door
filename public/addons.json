@@ -11,20 +11,20 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door 8.0 \u2014 Silent Hull, Loud Ghosts Pack",
+    "name": "Beyond the Pale Door 9.0 \u2014 Wonders & Hulls Pack",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=18",
-    "packVersion": 18,
-    "sizeBytes": 14260183,
+    "url": "/assets/pale-door.uqm?v=19",
+    "packVersion": 19,
+    "sizeBytes": 14824712,
     "required": true
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door 8.0 \u2014 17-Race Neural AI Spoken Voice Pack",
+    "name": "Beyond the Pale Door 9.0 \u2014 17-Race Neural AI Spoken Voice Pack",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=5",
-    "packVersion": 5,
-    "sizeBytes": 55810277,
+    "url": "/assets/pale-door-voices.uqm?v=6",
+    "packVersion": 6,
+    "sizeBytes": 55836392,
     "required": false
   },
   "addons": [

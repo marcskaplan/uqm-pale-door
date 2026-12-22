@@ -526,7 +526,7 @@ def build_dialogues(z: zipfile.ZipFile):
         "PROBE_OVERRIDES": faction_dialogues.PROBE_OVERRIDES,
     }
 
-    from story import wave5_scar_of_samatra, wave7_unreliable_narrators, wave8_silent_hull
+    from story import wave5_scar_of_samatra, wave7_unreliable_narrators, wave8_silent_hull, wave9_wonders_hulls
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
 
@@ -538,6 +538,8 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS:
             overrides.update(wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave9_wonders_hulls.WAVE9_DIALOGUE_OVERLAYS:
+            overrides.update(wave9_wonders_hulls.WAVE9_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")
@@ -737,6 +739,31 @@ def build_rmp(z: zipfile.ZipFile):
         emitted_keys.add("comm.paledoor.voices")
         matched += 1
 
+    # Pale Drift 9.0: Rare Survey Wonder Planet Colormaps (Diamond & Black Worlds)
+    for wkey, wrel in [
+        ("planet.diamond.colormap", "base/planets/diamond.ct"),
+        ("planet.blackworld.colormap", "base/planets/blackworld.ct"),
+    ]:
+        if (ADDON_DIR / wrel).exists():
+            rmp_lines.append(f"{wkey} = BINTAB:addons/pale-door/{wrel}")
+            emitted_keys.add(wkey)
+            matched += 1
+
+    # Pale Drift 9.0: 3 Unlockable Swappable Flagship Chassis Sprite Suites
+    for ch in ("wraith", "aegis", "prism"):
+        for rkey, rrel in [
+            (f"ship.flagship.{ch}.large", f"base/ships/flagship/{ch}/flagship-big.ani"),
+            (f"ship.flagship.{ch}.medium", f"base/ships/flagship/{ch}/flagship-med.ani"),
+            (f"ship.flagship.{ch}.small", f"base/ships/flagship/{ch}/flagship-sml.ani"),
+            (f"ship.flagship.{ch}.hyperspace", f"base/ships/flagship/{ch}/hyperspace.ani"),
+            (f"ship.flagship.{ch}.icons", f"base/ships/flagship/{ch}/flagship-icons.ani"),
+            (f"graphics.flagship.{ch}", f"base/ships/flagship/{ch}/nav-flagship.ani"),
+        ]:
+            if (ADDON_DIR / rrel).exists():
+                rmp_lines.append(f"{rkey} = GFXRES:addons/pale-door/{rrel}")
+                emitted_keys.add(rkey)
+                matched += 1
+
     # Sanity check: ensure our critical assets made it into pale-door.rmp!
     rmp_text = "\n".join(rmp_lines) + "\n"
     for required_key in [
@@ -764,6 +791,17 @@ def build_rmp(z: zipfile.ZipFile):
         "planet.pellucid.colortable",
         "planet.pellucid.large",
         "planet.rainbow.colortable",
+        "planet.diamond.colormap",
+        "planet.blackworld.colormap",
+        "ship.flagship.wraith.large",
+        "ship.flagship.wraith.hyperspace",
+        "graphics.flagship.wraith",
+        "ship.flagship.aegis.large",
+        "ship.flagship.aegis.hyperspace",
+        "graphics.flagship.aegis",
+        "ship.flagship.prism.large",
+        "ship.flagship.prism.hyperspace",
+        "graphics.flagship.prism",
         "graphics.life.0",
         "graphics.life.9",
         "graphics.life.25",

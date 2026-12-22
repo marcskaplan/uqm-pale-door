@@ -32,10 +32,14 @@
 #include "uqm/oscill.h"
 #include "uqm/nameref.h"
 #include "uqm/controls.h"
+#include "uqm/pd9_wonders.h"
+#include "libs/sound/trackplayer.h"
+#include <stdio.h>
 
 
 static void TellMission (RESPONSE_REF R);
 static void SellMinerals (RESPONSE_REF R);
+static void DoLanternChassisBay (RESPONSE_REF R);
 
 
 static LOCDATA commander_desc =
@@ -1720,8 +1724,66 @@ NormalStarbase (RESPONSE_REF R)
 		Response (new_devices, NormalStarbase);
 	if (CurBulletinMask)
 		Response (repeat_bulletins, NormalStarbase);
+	{
+		static UNICODE pd9_sb_hull[128];
+		snprintf (pd9_sb_hull, sizeof pd9_sb_hull,
+				"[HULL BAY] Swap Flagship Chassis (%s, %d/4 unlocked)",
+				PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName,
+				PD9_GetUnlockedChassisCount ());
+		DoResponsePhrase (0x7200, DoLanternChassisBay, pd9_sb_hull);
+	}
 	Response (need_info, NeedInfo);
 	Response (goodbye_commander, ByeBye);
+}
+
+static void
+DoLanternChassisBay (RESPONSE_REF R)
+{
+	static UNICODE sb_eq[PD9_NUM_CHASSIS][128];
+	static UNICODE sb_back[64];
+	UNICODE detail[384];
+	int i, active;
+
+	if (R >= 0x7201 && R <= 0x7204)
+	{
+		int target = (int)(R - 0x7201);
+		if (PD9_SetActiveChassis (target))
+		{
+			const PD9ChassisInfo *ci = PD9_GetChassisInfo (target);
+			UNICODE banner[48];
+			NPCPhrase (NORMAL_HELLO_A);
+			snprintf (detail, sizeof detail,
+					"\n[LANTERN DRYDOCK] Modules & crew transferred to %s (%s). %s. Echo: %d/10.",
+					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
+			SpliceTrack (NULL, detail, NULL, NULL);
+			snprintf (banner, sizeof banner, "HULL: %s (ECHO %d)",
+					ci->shortName, PD5_GetEchoLevel ());
+			DrawSISMessage (banner);
+		}
+	}
+	else
+	{
+		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
+		NPCPhrase (NORMAL_HELLO_B);
+		snprintf (detail, sizeof detail,
+				"\n[LANTERN DRYDOCK] Active: %s (%s). Unlocked: %d/4. Buy Wraith-Drifter from Trader Krell, find Aegis on a Black World & Prism on a Diamond World!",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
+
+	active = PD9_GetActiveChassis ();
+	for (i = 0; i < PD9_NUM_CHASSIS; ++i)
+	{
+		if (i != active && PD9_IsChassisUnlocked (i))
+		{
+			const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
+			snprintf (sb_eq[i], sizeof sb_eq[i],
+					"[EQUIP] %s -- %s", ci->name, ci->perkSummary);
+			DoResponsePhrase ((RESPONSE_REF)(0x7201 + i), DoLanternChassisBay, sb_eq[i]);
+		}
+	}
+	snprintf (sb_back, sizeof sb_back, "Return to Caretaker Laleel.");
+	DoResponsePhrase (0x7209, NormalStarbase, sb_back);
 }
 
 static void

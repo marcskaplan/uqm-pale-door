@@ -792,6 +792,11 @@ const GameStateBitMap gameStateBitMap[] = {
 	{ "PD8_FLAGS", 32 },
 
 	/* end rev 6, Pale Drift v8.0 */
+	{ NULL, 7 },
+	/* begin rev 7, Pale Drift v9.0 */
+	{ "PD9_FLAGS", 32 },
+
+	/* end rev 7, Pale Drift v9.0 */
 	{ NULL, 0 },
 };
 
@@ -804,7 +809,8 @@ const char* gameStateBitMapRevTag[] = {
 	"MegaMod v0.8.2",
 	"MegaMod v0.8.3",
 	"MegaMod v0.8.4",
-	"Pale Drift v8.0"
+	"Pale Drift v8.0",
+	"Pale Drift v9.0"
 };
 
 // XXX: these should handle endian conversions later

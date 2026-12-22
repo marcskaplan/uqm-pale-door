@@ -40,6 +40,7 @@
 #include "gameopt.h"
 #include "pd5_testbridge.h"
 #include "pd8_modules.h"
+#include "pd9_wonders.h"
 #include <math.h>
 
 #include <stdio.h>
@@ -713,7 +714,10 @@ DrawFlagshipName (BOOLEAN InStatusArea, bool NewGame)
 		r.extent.width = SHIP_NAME_WIDTH;
 		r.extent.height = SHIP_NAME_HEIGHT;
 
-		t.pStr = GLOBAL_SIS (ShipName);
+		if (PD9_GetActiveChassis () != PD9_CHASSIS_VANGUARD)
+			t.pStr = PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName;
+		else
+			t.pStr = GLOBAL_SIS (ShipName);
 
 		DrawFilledRectangle (&r);
 	}
@@ -1509,13 +1513,15 @@ DeltaSISGauges (SIZE crew_delta, SDWORD fuel_delta, int resunit_delta)
 	if (isUndefinedDelta (crew_delta, fuel_delta, resunit_delta))
 	{
 		STAMP s;
+		int chId = PD9_GetActiveChassis ();
+		const PD9ChassisInfo *cinfo = PD9_GetChassisInfo (chId);
 		s.origin.x = 0;
 		s.origin.y = 0;
 
-		s.frame = SetAbsFrameIndex (FlagStatFrame, 0);
+		s.frame = SetAbsFrameIndex (FlagStatFrame, cinfo->hudFrameIdx);
 		DrawStamp (&s);
 
-		if (is3DO (optFlagshipColor))
+		if (chId == PD9_CHASSIS_VANGUARD && is3DO (optFlagshipColor))
 		{
 			s.frame = SetAbsFrameIndex (FlagStatFrame, 23);
 			DrawStamp (&s);

@@ -25,6 +25,7 @@
 #include "uqm/globdata.h"
 #include "uqm/hyper.h"
 #include "uqm/pd8_modules.h"
+#include "uqm/pd9_wonders.h"
 #include "libs/mathlib.h"
 #include "../../setup.h"
 
@@ -853,14 +854,40 @@ spawn_point_defense (ELEMENT *ElementPtr)
 	}
 }
 
+static COUNT pd9_prev_battle_crew = 0;
+static int pd9_armor_accum = 0;
+
 static void
 sis_battle_preprocess (ELEMENT *ElementPtr)
 {
 	STARSHIP *StarShipPtr;
 	SIS_DATA *SisData;
+	const PD9ChassisInfo *cinfo;
 
 	GetElementStarShip (ElementPtr, &StarShipPtr);
 	SisData = GetCustomShipData (StarShipPtr->RaceDescPtr);
+
+	/* Pale Drift 9.0: Armored Flagship Chassis damage mitigation (Aegis 25%, Prism 10%) */
+	cinfo = PD9_GetChassisInfo (PD9_GetActiveChassis ());
+	if (cinfo->armorPct > 0 && ElementPtr->crew_level > 0)
+	{
+		if (pd9_prev_battle_crew > ElementPtr->crew_level)
+		{
+			int lost = (int)(pd9_prev_battle_crew - ElementPtr->crew_level);
+			int saved;
+			pd9_armor_accum += lost * cinfo->armorPct;
+			saved = pd9_armor_accum / 100;
+			pd9_armor_accum %= 100;
+			if (saved > 0)
+			{
+				if (ElementPtr->crew_level + (COUNT)saved > StarShipPtr->RaceDescPtr->ship_info.max_crew)
+					saved = (int)(StarShipPtr->RaceDescPtr->ship_info.max_crew - ElementPtr->crew_level);
+				if (saved > 0)
+					DeltaCrew (ElementPtr, saved);
+			}
+		}
+		pd9_prev_battle_crew = ElementPtr->crew_level;
+	}
 
 	if (SisData && SisData->CloakTicks > 0)
 	{
@@ -1552,6 +1579,7 @@ init_sis (void)
 
 	if (inHQSpace ())
 	{
+		const PD9ChassisInfo *cinfo = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		for (i = 0; i < NUM_VIEWS; ++i)
 		{
 			new_sis_desc.ship_data.ship_rsc[i] = NULL_RESOURCE;
@@ -1563,7 +1591,7 @@ init_sis (void)
 		new_sis_desc.ship_data.victory_ditty_rsc = NULL_RESOURCE;
 		new_sis_desc.ship_data.ship_sounds_rsc = NULL_RESOURCE;
 
-		new_sis_desc.ship_data.ship_rsc[0] = SIS_HYPER_MASK_PMAP_ANIM;
+		new_sis_desc.ship_data.ship_rsc[0] = cinfo->rscHyper;
 
 		new_sis_desc.preprocess_func = sis_hyper_preprocess;
 		new_sis_desc.postprocess_func = sis_hyper_postprocess;
@@ -1572,12 +1600,22 @@ init_sis (void)
 	}
 	else
 	{
+		int chId = PD9_GetActiveChassis ();
+		const PD9ChassisInfo *cinfo = PD9_GetChassisInfo (chId);
+
 		new_sis_desc.preprocess_func = sis_battle_preprocess;
 		new_sis_desc.postprocess_func = sis_battle_postprocess;
 		new_sis_desc.init_weapon_func = initialize_blasters;
 		new_sis_desc.cyborg_control.intelligence_func = sis_intelligence;
 
-		if (optFlagshipColor == OPT_3DO)
+		if (chId != PD9_CHASSIS_VANGUARD)
+		{
+			new_sis_desc.ship_info.icons_rsc = cinfo->rscIcons;
+			new_sis_desc.ship_data.ship_rsc[0] = cinfo->rscBig;
+			new_sis_desc.ship_data.ship_rsc[1] = cinfo->rscMed;
+			new_sis_desc.ship_data.ship_rsc[2] = cinfo->rscSml;
+		}
+		else if (optFlagshipColor == OPT_3DO)
 		{
 			new_sis_desc.ship_info.icons_rsc = SIS_ICON_MASK_PMAP_ANIM_RED;
 			new_sis_desc.ship_data.ship_rsc[0] = SIS_BIG_MASK_PMAP_ANIM_RED;
@@ -1601,6 +1639,54 @@ init_sis (void)
 	InitWeaponSlots (&new_sis_desc, GLOBAL_SIS (ModuleSlots));
 	InitDriveSlots (&new_sis_desc, GLOBAL_SIS (DriveSlots));
 	InitJetSlots (&new_sis_desc, GLOBAL_SIS (JetSlots));
+
+	/* Pale Drift 9.0: Apply active Flagship Chassis flight, reactor & weapon-efficiency perks */
+	{
+		const PD9ChassisInfo *cinfo = PD9_GetChassisInfo (PD9_GetActiveChassis ());
+		if (cinfo->speedPct != 100)
+		{
+			int thr = (int)new_sis_desc.characteristics.max_thrust * cinfo->speedPct / 100;
+			if (thr < RES_SCALE (8))
+				thr = RES_SCALE (8);
+			new_sis_desc.characteristics.max_thrust = (BYTE)thr;
+		}
+		if (cinfo->turnDelta != 0)
+		{
+			int tw = (int)new_sis_desc.characteristics.turn_wait + cinfo->turnDelta;
+			if (tw < 2)
+				tw = 2;
+			new_sis_desc.characteristics.turn_wait = (BYTE)tw;
+		}
+		if (cinfo->energyWaitDelta != 0)
+		{
+			int ew = (int)new_sis_desc.characteristics.energy_wait + cinfo->energyWaitDelta;
+			if (ew < 2)
+				ew = 2;
+			new_sis_desc.characteristics.energy_wait = (BYTE)ew;
+		}
+		if (cinfo->batteryBonus > 0)
+		{
+			new_sis_desc.characteristics.energy_regeneration += (BYTE)cinfo->batteryBonus;
+		}
+		if (cinfo->weaponEnergyPct != 100
+				&& new_sis_desc.characteristics.weapon_energy_cost > 0)
+		{
+			int wec = (int)new_sis_desc.characteristics.weapon_energy_cost
+					* cinfo->weaponEnergyPct / 100;
+			if (wec < 1)
+				wec = 1;
+			new_sis_desc.characteristics.weapon_energy_cost = (BYTE)wec;
+		}
+		if (cinfo->massDelta != 0)
+		{
+			int m = (int)new_sis_desc.characteristics.ship_mass + cinfo->massDelta;
+			if (m < 4)
+				m = 4;
+			if (m > MAX_SHIP_MASS)
+				m = MAX_SHIP_MASS;
+			new_sis_desc.characteristics.ship_mass = (BYTE)m;
+		}
+	}
 	
 	if (LOBYTE (GLOBAL (CurrentActivity)) == SUPER_MELEE)
 	{
@@ -1613,6 +1699,9 @@ init_sis (void)
 		new_sis_desc.ship_info.crew_level = GLOBAL_SIS (CrewEnlisted) + 1;
 		new_sis_desc.ship_info.ship_flags |= PLAYER_CAPTAIN;
 	}
+
+	pd9_prev_battle_crew = new_sis_desc.ship_info.crew_level;
+	pd9_armor_accum = 0;
 	
 	new_sis_desc.ship_info.energy_level = new_sis_desc.ship_info.max_energy;
 

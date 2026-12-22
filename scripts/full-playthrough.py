@@ -833,6 +833,118 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             audit_log.append(("Act II Diplomacy + Orz Double Camper + Krell Contraband -> Laleel Confession", True))
 
             # ================================================================
+            # NEW (Pale Drift 9.0): Wonders & Hulls — Diamond & Black Worlds, Krell RU Economy & 4 Swappable Chassis!
+            # ================================================================
+            print("\n[5.5/9] NEW 9.0: Diamond & Black Worlds, Krell Wonders/RU Exchange & 4 Swappable Flagship Chassis...")
+            set_chapter_banner(
+                page,
+                "NEW 9.0 • PRISM-DIAMOND WORLD (1/8)",
+                "Orbiting Diamond World #0 — Precursor Drydock",
+                "Faceted crystal .ct topography · +750 Cr & +4,000 RU · Unlocks Prism Sovereign Hull!",
+            )
+            page.evaluate("() => window.__uqmTest.warpDiamondStar(0)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit, 20000)")
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            st_dw = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && s.diamondFound >= 1, 15000)")
+            assert st_dw["planetTypeName"] == "Prism-Diamond World"
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Show rotating crystal sphere + flat topo!
+            time.sleep(hold * 0.9)
+            page.screenshot(path=str(shots_dir / "05g_pd9_diamond_world.png"))
+            print(f"  Prism-Diamond World #0 logged! unlockedChassis={st_dw['unlockedChassisCount']}/4")
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+
+            set_chapter_banner(
+                page,
+                "NEW 9.0 • OBSIDIAN BLACK WORLD (1/8)",
+                "Orbiting Black World #0 — Derelict Siege Dreadnought",
+                "Light-drinking obsidian & violet-gold cracks · +1,000 Cr & +5,500 RU · Unlocks Aegis Bastion!",
+            )
+            page.evaluate("() => window.__uqmTest.warpBlackStar(0)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit, 20000)")
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            st_bw = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && s.blackFound >= 1, 15000)")
+            assert st_bw["planetTypeName"] == "Obsidian Black World"
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            time.sleep(hold * 0.9)
+            page.screenshot(path=str(shots_dir / "05h_pd9_black_world.png"))
+            print(f"  Obsidian Black World #0 logged! unlockedChassis={st_bw['unlockedChassisCount']}/4")
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+
+            # Return to Trader Krell: sell Diamond & Black Worlds, buy clues, exchange Cr->RU, buy Wraith-Drifter & swap to Aegis Bastion!
+            set_chapter_banner(
+                page,
+                "NEW 9.0 • TRADER KRELL [WONDERS & RU] + [HULL BAY]",
+                "Cashing Diamond/Black Worlds -> Buying Wraith-Drifter & Swapping Hulls!",
+                "+1,750 Cr & +9,500 RU from 2 Worlds · Swapping chassis live on right-hand HUD!",
+            )
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_MELNORME1})")
+            wait_for_star_loaded(page, PLOT_MELNORME1)
+            page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
+            st_k9 = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 0.9, console_tail=console_tail)
+            prev_r = st_k9["responses"]
+            safe_choose_response(page, "WONDERS & RU")
+            st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            page.screenshot(path=str(shots_dir / "05i_pd9_krell_wonders.png"))
+            prev_r = st_w["responses"]
+            safe_choose_response(page, "SELL DIAMOND")
+            st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            prev_r = st_w["responses"]
+            safe_choose_response(page, "SELL BLACK")
+            st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            prev_r = st_w["responses"]
+            safe_choose_response(page, "CLUES")
+            st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            prev_r = st_w["responses"]
+            safe_choose_response(page, "Return to Krell")
+            st_km = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            prev_r = st_km["responses"]
+            safe_choose_response(page, "HULL BAY")
+            st_hb = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            prev_r = st_hb["responses"]
+            safe_choose_response(page, "BUY HULL")
+            st_hb2 = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            assert st_hb2["activeChassis"] == 1 and st_hb2["unlockedChassisCount"] == 4
+            print(f"  Purchased & equipped Wraith-Drifter! RU={st_hb2['ru']} Echo={st_hb2['echoLevel']}/10")
+            time.sleep(hold * 0.7)
+            page.screenshot(path=str(shots_dir / "05j_pd9_hull_wraith.png"))
+            prev_r = st_hb2["responses"]
+            safe_choose_response(page, "Aegis Bastion")
+            st_hb3 = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            assert st_hb3["activeChassis"] == 2
+            time.sleep(hold * 0.7)
+            page.screenshot(path=str(shots_dir / "05k_pd9_hull_aegis.png"))
+            prev_r = st_hb3["responses"]
+            safe_choose_response(page, "Return to Krell")
+            wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            exit_comm_cleanly(page)
+
+            # Live Space Combat in Aegis Bastion -> then swap to Prism Sovereign for Act III!
+            set_chapter_banner(
+                page,
+                "NEW 9.0 • SWAPPABLE FLAGSHIP COMBAT",
+                "Aegis Bastion Dreadnought vs Korrak Dredger",
+                "+50% Reactor, +25% Armor Mitigation & custom crimson-bronze combat sprites!",
+            )
+            page.evaluate("() => window.__uqmTest.startSkirmish(8, 1)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle === true, 12000)")
+            time.sleep(1.6 if fast else 2.8)
+            page.screenshot(path=str(shots_dir / "05l_pd9_aegis_combat.png"))
+            st_ab = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inBattle, 45000)")
+            assert st_ab["crew"] > 0
+            # Swap to Prism Sovereign (-25% weapon energy & -25% HyperSpace fuel burn!) for QuasiSpace & Act III!
+            page.evaluate("() => window.__uqmTest.swapChassis(3, 0)")
+            print(f"  Aegis Bastion combat won (crew={st_ab['crew']})! Swapped to Prism Sovereign for Act III!")
+            audit_log.append(("Pale Drift 9.0: Diamond & Black Worlds + Krell RU Economy + 4 Swappable Flagship Chassis", True))
+
+            # ================================================================
             # ACT III (NEW!): QuasiSpace ("Above") + Interlude III + Delta Lattice + Interlude IV
             # ================================================================
             print("\n[6/9] Act III: QuasiSpace ('Above') + Interlude III + Delta Lattice + Interlude IV...")

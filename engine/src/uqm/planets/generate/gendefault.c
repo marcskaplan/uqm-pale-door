@@ -25,6 +25,7 @@
 #include "../../setup.h"
 #include "../../state.h"
 #include "../../sounds.h"
+#include "../../pd9_wonders.h"
 #include "libs/mathlib.h"
 
 
@@ -94,6 +95,19 @@ GenerateDefault_generatePlanets (SOLARSYS_STATE *solarSys)
 {
 	FillOrbits (solarSys, (BYTE)~0, solarSys->PlanetDesc, FALSE);
 	GeneratePlanets (solarSys);
+
+	/* Pale Drift 9.0: Shape Planet I in Diamond & Black Wonder star systems! */
+	if (CurStarDescPtr && solarSys->SunDesc[0].NumPlanets > 0)
+	{
+		if (PD9_GetDiamondStarSlot (CurStarDescPtr) >= 0)
+		{
+			solarSys->PlanetDesc[0].data_index = SAPPHIRE_WORLD;
+		}
+		else if (PD9_GetBlackStarSlot (CurStarDescPtr) >= 0)
+		{
+			solarSys->PlanetDesc[0].data_index = SHATTERED_WORLD;
+		}
+	}
 	return true;
 }
 
@@ -121,6 +135,10 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 {
 	DWORD rand_val;
 	SYSTEM_INFO *sysInfo;
+	int wonderKind = PD9_WONDER_NONE;
+	int wonderSlot = -1;
+	BOOLEAN newlyLogged = FALSE;
+	BOOLEAN chassisUnlocked = FALSE;
 
 #ifdef DEBUG_SOLARSYS
 	if (worldIsPlanet (solarSys, world))
@@ -136,6 +154,45 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 	}
 #endif /* DEBUG_SOLARSYS */
 
+	if (CurStarDescPtr && world == &solarSys->PlanetDesc[0])
+	{
+		wonderSlot = PD9_GetDiamondStarSlot (CurStarDescPtr);
+		if (wonderSlot >= 0)
+		{
+			wonderKind = PD9_WONDER_DIAMOND;
+			if (!PD9_IsDiamondFound (wonderSlot))
+			{
+				PD9_MarkDiamondFound (wonderSlot);
+				PushBackStillness (20);
+				newlyLogged = TRUE;
+			}
+			if (wonderSlot == 0 && !PD9_IsChassisUnlocked (PD9_CHASSIS_PRISM))
+			{
+				PD9_UnlockChassis (PD9_CHASSIS_PRISM);
+				chassisUnlocked = TRUE;
+			}
+		}
+		else
+		{
+			wonderSlot = PD9_GetBlackStarSlot (CurStarDescPtr);
+			if (wonderSlot >= 0)
+			{
+				wonderKind = PD9_WONDER_BLACK;
+				if (!PD9_IsBlackFound (wonderSlot))
+				{
+					PD9_MarkBlackFound (wonderSlot);
+					PushBackStillness (25);
+					newlyLogged = TRUE;
+				}
+				if (wonderSlot == 0 && !PD9_IsChassisUnlocked (PD9_CHASSIS_AEGIS))
+				{
+					PD9_UnlockChassis (PD9_CHASSIS_AEGIS);
+					chassisUnlocked = TRUE;
+				}
+			}
+		}
+	}
+
 	sysInfo = &solarSys->SysInfo;
 
 	DoPlanetaryAnalysis (sysInfo, world);
@@ -150,6 +207,25 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 
 	sysInfo->PlanetInfo.ScanSeed[ENERGY_SCAN] = rand_val;
 	LoadPlanet (NULL);
+
+	if (chassisUnlocked)
+	{
+		DrawSISMessage (wonderKind == PD9_WONDER_DIAMOND
+				? "UNLOCKED: PRISM SOVEREIGN HULL!"
+				: "UNLOCKED: AEGIS BASTION HULL!");
+		DrawStatusMessage (wonderKind == PD9_WONDER_DIAMOND
+				? "PRISM HULL!"
+				: "AEGIS HULL!");
+	}
+	else if (newlyLogged)
+	{
+		DrawSISMessage (wonderKind == PD9_WONDER_DIAMOND
+				? "DIAMOND WORLD LOGGED! (+4K RU)"
+				: "BLACK WORLD LOGGED! (+5.5K RU)");
+		DrawStatusMessage (wonderKind == PD9_WONDER_DIAMOND
+				? "DIAMOND!"
+				: "BLACK WRLD!");
+	}
 
 	return true;
 }

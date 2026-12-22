@@ -26,6 +26,7 @@
 #include "../gamestr.h"
 #include "../gendef.h"
 #include "../globdata.h"
+#include "../pd9_wonders.h"
 #include "../shipcont.h"
 #include "../units.h"
 #include "../hyper.h"
@@ -1492,16 +1493,18 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 		}
 	}
 
-	// This draws markers over the Rainbow worlds
+	// This draws markers over the Rainbow, Diamond & Black Wonder worlds
 	if (which_space <= 1 && which_starmap == RAINBOW_MAP)
 	{
 		UWORD rainbow_mask;
+		int dCount = PD9_GetDiamondFoundCount ();
+		int bCount = PD9_GetBlackFoundCount ();
 
 		rainbow_mask = MAKE_WORD (
 			GET_GAME_STATE (RAINBOW_WORLD0),
 			GET_GAME_STATE (RAINBOW_WORLD1));
 
-		if (rainbow_mask == 0)
+		if (rainbow_mask == 0 && dCount == 0 && bCount == 0)
 			which_starmap = NORMAL_STARMAP;
 		else
 		{
@@ -1509,6 +1512,12 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 			for (i = RAINBOW0_DEFINED; i <= RAINBOW9_DEFINED; i++)
 				if (rainbow_mask & (1 << (i - RAINBOW0_DEFINED)))
 					DrawMarker (plot_map[i].star_pt, TRUE);
+			for (i = 0; i < PD9_NUM_DIAMOND_WORLDS; i++)
+				if (PD9_IsDiamondFound ((int)i) && PD9_GetDiamondStar ((int)i))
+					DrawMarker (PD9_GetDiamondStar ((int)i)->star_pt, TRUE);
+			for (i = 0; i < PD9_NUM_BLACK_WORLDS; i++)
+				if (PD9_IsBlackFound ((int)i) && PD9_GetBlackStar ((int)i))
+					DrawMarker (PD9_GetBlackStar ((int)i)->star_pt, 2);
 		}
 	}
 
@@ -1532,6 +1541,39 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 					&& isStarMarked (i, "PLYR_MARKER"))
 			{	// This draws markers over tagged star systems
 				DrawMarker (SDPtr->star_pt, 2);
+			}
+
+			/* Pale Drift 9.0: Sparkling cyan diamond crosshair / violet-gold Black halo */
+			if (which_starmap == NORMAL_STARMAP)
+			{
+				int dSlot = PD9_GetDiamondStarSlot (SDPtr);
+				int bSlot = PD9_GetBlackStarSlot (SDPtr);
+				int hKind = PD9_WONDER_NONE;
+				BOOLEAN hinted = PD9_IsStarHinted (SDPtr, &hKind);
+				if ((dSlot >= 0 && PD9_IsDiamondFound (dSlot))
+						|| (hinted && hKind == PD9_WONDER_DIAMOND))
+				{
+					POINT dp;
+					SetContextForeGroundColor (dSlot >= 0 && PD9_IsDiamondFound (dSlot)
+							? BUILD_COLOR_RGBA (0xA8, 0xF8, 0xFF, 0xFF)
+							: BUILD_COLOR_RGBA (0x58, 0xC8, 0xFF, 0xFF));
+					dp.x = s.origin.x; dp.y = s.origin.y - RES_SCALE (3); DrawPoint (&dp);
+					dp.y = s.origin.y + RES_SCALE (3); DrawPoint (&dp);
+					dp.x = s.origin.x - RES_SCALE (3); dp.y = s.origin.y; DrawPoint (&dp);
+					dp.x = s.origin.x + RES_SCALE (3); DrawPoint (&dp);
+				}
+				else if ((bSlot >= 0 && PD9_IsBlackFound (bSlot))
+						|| (hinted && hKind == PD9_WONDER_BLACK))
+				{
+					POINT bp;
+					SetContextForeGroundColor (bSlot >= 0 && PD9_IsBlackFound (bSlot)
+							? BUILD_COLOR_RGBA (0xF8, 0xC6, 0x58, 0xFF)
+							: BUILD_COLOR_RGBA (0xB8, 0x62, 0xFF, 0xFF));
+					bp.x = s.origin.x - RES_SCALE (3); bp.y = s.origin.y - RES_SCALE (2); DrawPoint (&bp);
+					bp.x = s.origin.x + RES_SCALE (3); DrawPoint (&bp);
+					bp.y = s.origin.y + RES_SCALE (2); DrawPoint (&bp);
+					bp.x = s.origin.x - RES_SCALE (3); DrawPoint (&bp);
+				}
 			}
 
 			if (dimmedBySilence)
@@ -2001,6 +2043,47 @@ UpdateCursorInfo (UNICODE *prevbuf)
 				UNICODE dimBuf[CURSOR_INFO_BUFSIZE] = "";
 				utf8StringCopy (dimBuf, sizeof (dimBuf), buf);
 				snprintf (buf, sizeof buf, "%.230s [STATIC]", dimBuf);
+			}
+			else if (!PD5_HAS (PD5_IN_UNDERSPACE)
+					&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
+			{
+				int dSlot = PD9_GetDiamondStarSlot (BestSDPtr);
+				int bSlot = PD9_GetBlackStarSlot (BestSDPtr);
+				int hKind = PD9_WONDER_NONE;
+				BOOLEAN hinted = PD9_IsStarHinted (BestSDPtr, &hKind);
+				if (dSlot >= 0 && PD9_IsDiamondFound (dSlot))
+				{
+					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
+					utf8StringCopy (wBuf, sizeof (wBuf), buf);
+					snprintf (buf, sizeof buf, "%.225s [DIAMOND]", wBuf);
+				}
+				else if (bSlot >= 0 && PD9_IsBlackFound (bSlot))
+				{
+					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
+					utf8StringCopy (wBuf, sizeof (wBuf), buf);
+					snprintf (buf, sizeof buf, "%.225s [BLACK]", wBuf);
+				}
+				else if (hinted && hKind == PD9_WONDER_DIAMOND)
+				{
+					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
+					utf8StringCopy (wBuf, sizeof (wBuf), buf);
+					snprintf (buf, sizeof buf, "%.225s [DIAMOND?]", wBuf);
+				}
+				else if (hinted && hKind == PD9_WONDER_BLACK)
+				{
+					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
+					utf8StringCopy (wBuf, sizeof (wBuf), buf);
+					snprintf (buf, sizeof buf, "%.225s [BLACK?]", wBuf);
+				}
+				else if (optShowVisitedStars
+						&& isStarMarked (starIndex (BestSDPtr->star_pt),
+							"VISITED"))
+				{
+					UNICODE visBuf[CURSOR_INFO_BUFSIZE] = "";
+
+					utf8StringCopy (visBuf, sizeof (visBuf), buf);
+					snprintf (buf, sizeof buf, "%c %.251s %c", '(', visBuf, ')');
+				}
 			}
 			else if (optShowVisitedStars
 					&& !PD5_HAS (PD5_IN_UNDERSPACE)
