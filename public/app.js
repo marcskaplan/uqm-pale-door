@@ -783,6 +783,7 @@ function patchCheatsConfig(FS, settings) {
   // so keys inside cheats.cfg MUST be unprefixed (e.g. bubbleWarp, godModes, paleDoorChapter).
   const on = Boolean(settings.storyExplorer);
   const chap = Number(state.selectedChapter) || 1;
+  const autotest = new URLSearchParams(window.location.search).get('autotest') === '1';
   const overrides = new Map([
     ['bubbleWarp', `BOOLEAN:${on ? 'true' : 'false'}`],
     ['godModes', `INT32:${on ? 3 : 0}`],
@@ -792,6 +793,7 @@ function patchCheatsConfig(FS, settings) {
     ['kohrStahp', `BOOLEAN:${on ? 'true' : 'false'}`],
     ['unlockShips', `BOOLEAN:${on ? 'true' : 'false'}`],
     ['paleDoorChapter', `INT32:${chap}`],
+    ['autotest', `INT32:${autotest ? 1 : 0}`],
   ]);
 
   const seen = new Set();
@@ -949,6 +951,9 @@ async function launchGame(mode = 'main') {
     });
 
     state.module = moduleInstance;
+    if (new URLSearchParams(window.location.search).get('autotest') === '1') {
+      setupAutotestBridge(moduleInstance);
+    }
     const FS = moduleInstance.FS;
 
     showLoading('Mounting Virtual Filesystem', 'Activating Pale Drift overrides, AI Voices & IndexedDB saves...', 90);
@@ -1950,6 +1955,175 @@ async function registerServiceWorker() {
     });
   } catch (err) {
     appendLog(`Service Worker registration skipped: ${err.message}`);
+  }
+}
+
+/* ==================== Test-Only Automation Bridge (?autotest=1) ==================== */
+function setupAutotestBridge(mod) {
+  const MENU_KEYS = {
+    UP: 5,
+    DOWN: 6,
+    LEFT: 7,
+    RIGHT: 8,
+    SELECT: 9,
+    CANCEL: 10,
+    SPECIAL: 11,
+  };
+  const TCMD = {
+    PULSE_MENU: 1,
+    DOCK_STARBASE: 2,
+    ORBIT_WORLD: 3,
+    CHOOSE_RESPONSE: 4,
+    SET_RESOURCES: 5,
+    SET_CARGO: 6,
+    INSTALL_MODULE: 7,
+    TOGGLE_DYNAMO: 8,
+    WARP_STAR: 9,
+    UNLOCK_ALL_TECH: 10,
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function getState() {
+    try {
+      const raw = mod.ccall('pd5_test_get_state_json', 'string', [], []);
+      return JSON.parse(raw || '{}');
+    } catch (err) {
+      return { enabled: false, error: String(err) };
+    }
+  }
+
+  async function waitFor(pred, timeoutMs = 15000, pollMs = 60) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      const st = getState();
+      if (pred(st)) return st;
+      await sleep(pollMs);
+    }
+    throw new Error(`__uqmTest.waitFor timed out after ${timeoutMs}ms (last=${JSON.stringify(getState())})`);
+  }
+
+  async function exec(cmd, a1 = 0, a2 = 0, a3 = 0, strArg = '', timeoutMs = 8000) {
+    const seq = mod.ccall(
+      'pd5_test_exec',
+      'number',
+      ['number', 'number', 'number', 'number', 'string'],
+      [cmd, a1, a2, a3, strArg || '']
+    );
+    if (seq < 0) throw new Error('Autotest bridge not enabled inside engine');
+    return waitFor((st) => (st.cmdDone || 0) >= seq, timeoutMs, 35);
+  }
+
+  async function pulseMenu(keyName, count = 1, delayMs = 120) {
+    const code = typeof keyName === 'number' ? keyName : MENU_KEYS[String(keyName).toUpperCase()];
+    if (code === undefined) throw new Error(`Unknown menu key: ${keyName}`);
+    let st = getState();
+    for (let i = 0; i < count; i++) {
+      st = await exec(TCMD.PULSE_MENU, code);
+      if (delayMs > 0) await sleep(delayMs);
+    }
+    return st;
+  }
+
+  const api = {
+    MENU_KEYS,
+    TCMD,
+    getState,
+    waitFor,
+    exec,
+    pulseMenu,
+    dockStarbase: () => exec(TCMD.DOCK_STARBASE),
+    orbitWorld: (planetIdx, moonIdx = -1) => exec(TCMD.ORBIT_WORLD, planetIdx, moonIdx),
+    chooseResponse: (match) =>
+      typeof match === 'number'
+        ? exec(TCMD.CHOOSE_RESPONSE, match, 0, 0, '')
+        : exec(TCMD.CHOOSE_RESPONSE, -1, 0, 0, String(match)),
+    setResources: (fuel = -1, ru = -1) => exec(TCMD.SET_RESOURCES, fuel, ru),
+    setCargo: (elemIdx = -1, amount = 0) => exec(TCMD.SET_CARGO, elemIdx, amount),
+    installModule: (slot, modType) => exec(TCMD.INSTALL_MODULE, slot, modType),
+    toggleDynamo: () => exec(TCMD.TOGGLE_DYNAMO),
+    unlockAllTech: () => exec(TCMD.UNLOCK_ALL_TECH),
+    warpStar: (ux10, uy10, realm = 0) => exec(TCMD.WARP_STAR, ux10, uy10, realm),
+  };
+  window.__uqmTest = api;
+  appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');
+
+  // Render sleek Test Pilot Bar beneath canvas (only visible with ?autotest=1)
+  if (!document.getElementById('pd5-autotest-bar')) {
+    const bar = document.createElement('div');
+    bar.id = 'pd5-autotest-bar';
+    bar.style.cssText = [
+      'margin:10px auto 0;max-width:960px;padding:10px 12px;border-radius:10px;',
+      'background:rgba(12,16,32,0.92);border:1px solid rgba(139,92,246,0.45);',
+      'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#e2e8f0;',
+      'display:flex;flex-direction:column;gap:8px;',
+    ].join('');
+    bar.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+        <strong style="color:#c4b5fd;margin-right:4px;">TEST PILOT (?autotest=1)</strong>
+        <button data-act="dock" class="btn-ghost small">Dock Lantern</button>
+        <button data-act="p0" class="btn-ghost small">Orbit Planet I</button>
+        <button data-act="p2" class="btn-ghost small">Orbit Planet III</button>
+        <button data-act="p5" class="btn-ghost small">Orbit Planet VI</button>
+        <button data-act="cargo" class="btn-ghost small">+40kt Cargo</button>
+        <button data-act="dynamo" class="btn-ghost small">Toggle Refinery</button>
+        <button data-act="tech" class="btn-ghost small">Unlock All Tech</button>
+        <button data-act="maxguns" class="btn-ghost small">Equip Hellfire + AM-Bomb</button>
+        <button data-act="fuel" class="btn-ghost small">Refill Fuel &amp; 50k RU</button>
+      </div>
+      <div id="pd5-autotest-hud" style="color:#94a3b8;white-space:pre-wrap;line-height:1.35;">Waiting for engine state...</div>
+    `;
+    const wrap = els.gameCanvas?.closest('.viewport-wrap') || els.gameCanvas?.parentElement;
+    if (wrap && wrap.parentElement) {
+      wrap.parentElement.insertBefore(bar, wrap.nextSibling);
+    }
+    bar.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      try {
+        if (act === 'dock') await api.dockStarbase();
+        else if (act === 'p0') await api.orbitWorld(0, -1);
+        else if (act === 'p2') await api.orbitWorld(2, -1);
+        else if (act === 'p5') await api.orbitWorld(5, -1);
+        else if (act === 'cargo') await api.setCargo(-1, 0);
+        else if (act === 'dynamo') await api.toggleDynamo();
+        else if (act === 'tech') await api.unlockAllTech();
+        else if (act === 'maxguns') {
+          await api.unlockAllTech();
+          await api.installModule(15, 11); // CANNON_WEAPON (Hellfire Plasma Cannon)
+          await api.installModule(14, 10); // BLASTER_WEAPON (Singularity Lance)
+          await api.installModule(13, 12); // TRACKING_SYSTEM (Phase-Lock Matrix)
+          await api.installModule(11, 13); // ANTIMISSILE_DEFENSE (Antimatter Bomb Thrower)
+          await api.installModule(12, 8);  // SHIVA_FURNACE (Veshari Resonance Core)
+        } else if (act === 'fuel') {
+          const st = api.getState();
+          await api.setResources(st.fuelCap || 11000, 50000);
+        }
+      } catch (e) {
+        appendLog(`[AUTOTEST] ${e.message}`, true);
+      }
+    });
+    const hud = document.getElementById('pd5-autotest-hud');
+    setInterval(() => {
+      if (!state.running || !hud) return;
+      const st = api.getState();
+      if (!st.enabled) return;
+      const fuelStr = `${((st.fuel || 0) / 100).toFixed(1)}/${((st.fuelCap || 0) / 100).toFixed(0)}`;
+      const modes = [
+        st.inUnderSpace && 'UNDER-SPACE',
+        st.inQuasiSpace && 'QUASISPACE',
+        st.inHyperspace && 'HYPERSPACE',
+        st.inStarbase && 'STARBASE',
+        st.inComm && `COMM(${st.commRace})`,
+        st.inCargo && 'CARGO',
+        st.inOrbit && 'ORBIT',
+      ].filter(Boolean).join(' · ') || 'SOLAR-SYS';
+      hud.textContent =
+        `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
+        `Fuel: ${fuelStr} | RU: ${st.ru} | Cargo: ${st.totalMass}kt | Refinery: ${st.hasRefinery ? 'ON' : 'OFF'} | AM-Bombs: ${st.amBombCount}\n` +
+        `Banner: "${st.lastSISMessage || ''}" | Voice: ${st.lastVoiceClip || '-'}` +
+        (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
+    }, 350);
   }
 }
 

@@ -48,6 +48,7 @@
 #include "menustat.h"
 // for free_gravity_well() & load_gravity_well()
 #include "cons_res.h"
+#include "pd5_testbridge.h"
 
 #include <ctype.h>
 
@@ -1712,6 +1713,44 @@ SelectReplay (ENCOUNTER_STATE *pES)
 }
 
 static void
+SyncCommTestTelemetry (ENCOUNTER_STATE *pES)
+{
+	const char *ptrs[MAX_RESPONSES];
+	BYTE i;
+	if (!pd5_test_is_enabled ())
+		return;
+	if (!TalkingFinished)
+	{
+		pd5_test_set_comm_state (TRUE, (int)CommData.AlienConv, 0, NULL);
+		return;
+	}
+	for (i = 0; i < pES->num_responses && i < MAX_RESPONSES; ++i)
+		ptrs[i] = pES->response_list[i].response_text.pStr;
+	pd5_test_set_comm_state (TRUE, (int)CommData.AlienConv,
+			(int)pES->num_responses, ptrs);
+}
+
+static BOOLEAN
+SubstrCaseMatch (const char *haystack, const char *needle)
+{
+	size_t nlen;
+	if (!haystack || !needle || !needle[0])
+		return FALSE;
+	nlen = strlen (needle);
+	for (; *haystack; ++haystack)
+	{
+		size_t k = 0;
+		while (k < nlen && haystack[k]
+				&& tolower ((unsigned char)haystack[k])
+						== tolower ((unsigned char)needle[k]))
+			++k;
+		if (k == nlen)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+static void
 PlayerResponseInput (ENCOUNTER_STATE *pES)
 {
 	BYTE response;
@@ -1721,6 +1760,39 @@ PlayerResponseInput (ENCOUNTER_STATE *pES)
 		MaybeAppendBarterResponse (pES);
 		pES->top_response = 0;
 		RefreshResponses (pES);
+	}
+
+	SyncCommTestTelemetry (pES);
+
+	if (pd5_test_is_enabled () && pES->num_responses > 0)
+	{
+		int wantIdx = -1;
+		char wantSub[128] = "";
+		if (pd5_test_poll_comm_choose (&wantIdx, wantSub, (int)sizeof (wantSub)))
+		{
+			int pick = -1;
+			if (wantIdx >= 0 && wantIdx < (int)pES->num_responses)
+				pick = wantIdx;
+			else if (wantSub[0])
+			{
+				BYTE i;
+				for (i = 0; i < pES->num_responses; ++i)
+				{
+					if (SubstrCaseMatch (pES->response_list[i].response_text.pStr, wantSub))
+					{
+						pick = (int)i;
+						break;
+					}
+				}
+			}
+			if (pick >= 0)
+			{
+				pES->cur_response = (BYTE)pick;
+				SelectResponse (pES);
+				SyncCommTestTelemetry (pES);
+				return;
+			}
+		}
 	}
 
 	if (PulsedInputState.menu[KEY_MENU_SELECT])
@@ -1834,6 +1906,7 @@ DoCommunication (ENCOUNTER_STATE *pES)
 	// First, finish playing all queued tracks if not done yet
 	if (!TalkingFinished)
 	{
+		SyncCommTestTelemetry (pES);
 		AlienTalkSegue (WAIT_TRACK_ALL);
 		return TRUE;
 	}
@@ -1856,6 +1929,8 @@ DoCommunication (ENCOUNTER_STATE *pES)
 		PlayerResponseInput (pES);
 		return TRUE;
 	}
+
+	pd5_test_set_comm_state (FALSE, -1, 0, NULL);
 
 	SetContext (SpaceContext);
 	DestroyContext (AnimContext);

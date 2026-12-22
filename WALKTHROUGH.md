@@ -8,9 +8,24 @@
 
 ## The Premise (2155 → 2159)
 
-In **2155**, your flagship detonated the Ur-Quan **Sa-Matra** in the Orion Arm, freeing Earth from the Slave Shield. Nobody realized the Precursor blast had cracked the dimensional floor beneath QuasiSpace. Over four silent years, **The Scar of the Sa-Matra** widened into a third, crimson-violet spatial layer that even the Arilou refused to chart: **Under-Space ("Below")**.
+In **2155**, your original Precursor flagship (*Vindicator*) was **sacrificed inside the Ur-Quan Sa-Matra** in the Orion Arm, freeing Earth from the Slave Shield forever. From a **second dormant Precursor hull** salvaged in the Vela drydocks, Starbase and Chmmr engineers forged ***Vanguard Mk II*** to investigate the strange dimensional scar lingering where the Sa-Matra detonated. Over four silent years, **The Scar of the Sa-Matra** widened into a third, crimson-violet spatial layer that even the Arilou refused to chart: **Under-Space ("Below")**.
 
-In **2159**, the Scar erupted into **The Pale Door**, hurling your refitted flagship ***Vanguard***, **The Lantern Waystation**, Melnorme trader **Krell**, and stowaway **Scout Clench** 40,000 light-years away into **The Pale Drift** — where **The Stillness** bleeds out of Under-Space to silence living worlds.
+In **2159**, the Scar erupted into **The Pale Door**, hurling ***Vanguard Mk II***, **The Lantern Waystation**, Melnorme trader **Krell**, and stowaway **Scout Clench** 40,000 light-years away into **The Pale Drift**. Violent spatial shear tore away *Vanguard Mk II*'s Orion-Arm cannons, shields, and dynamos — scorching its hull bare and forcing you to rebuild it with **exotic Pale Drift war-tech**.
+
+---
+
+## Brand-New Pale Drift Flagship Upgrades (*Vanguard Mk II*)
+
+| Upgrade | Where to Get | Pale Drift Combat & Field Superpower |
+| :--- | :--- | :--- |
+| **Rift-Arc Repeater** | Mounted Day 1 / Lantern Outfit | Salvaged rapid electric-cyan plasma repeater (`damage 2`). |
+| **Singularity Lance** | Trader Krell → Lantern Outfit | Cobalt-violet twin plasma lance (`damage 4`) that erupts into **twin-spark plasma arcs on impact**. |
+| **Hellfire Plasma Cannon** | Trader Krell → Lantern Outfit | Solar-crimson plasma orb (`damage 6`) that detonates on impact into a **4-way expanding Plasma Shrapnel Nova**! |
+| **Antimatter Bomb Thrower** | **Lantern Outfit (Day 1!)** | Press **Special (`Right Shift`)** to hurl a **proximity-detonating Antimatter Bomb** (erupts in a **6-way Antimatter Shockwave!**) while simultaneously zapping incoming missiles/ships with **Aegis Arcs**! |
+| **Phase-Lock AI** | Trader Krell → Lantern Outfit | Predictive Precursor homing for ALL plasma weapons AND thrown Antimatter Bombs! |
+| **Drift-Core Refinery** | Lantern Outfit (Day 1!) | Speeds combat battery recharge AND unlocks **Full-Spectrum Mineral-to-Fuel Refining (`+50% yield`)** across all 8 mineral tiers in `MANIFEST → CARGO`! |
+| **Veshari Resonance Core** | Trader Krell → Lantern Outfit | Doubles combat energy regen (`+2/core`) AND grants the `+50%` Full-Spectrum Cargo Refinery boost! |
+| **Quasi-Cell Fuel Pod** | Trader Krell → Lantern Outfit | 100-unit fuel storage bay + unlocks Full-Spectrum Cargo Refining! |
 
 ---
 
@@ -26,10 +41,10 @@ In **2159**, the Scar erupted into **The Pale Door**, hurling your refitted flag
 
 ## Mineral & Fuel Economy (3 Ways to Convert Minerals)
 
-1. **Offload at Caretaker Laleel's Lantern Starbase (`TALK TO COMMANDER`):** Sell any mined cargo directly to Caretaker Laleel for 100% RU value, then refuel, expand bays, or commission escorts at The Lantern (`Lantern 503.9 : 37.3`, Planet I Moon).
+1. **Offload at Caretaker Laleel's Lantern Starbase (`TALK TO COMMANDER`):** Sell any mined cargo directly to Caretaker Laleel for 100% RU value, then refuel, mount **Antimatter Bomb Throwers** or **Drift-Core Refineries**, or commission escorts at The Lantern (`Lantern 503.9 : 37.3`, Planet I Moon).
 2. **Shipboard Mineral-to-Fuel Refinery (`MANIFEST → CARGO`):**
-   - **Built-in *Vanguard* Core (Day 1):** Highlight **Radioactives** (`+0.60 Fuel/kt`) or **Exotics** (`+1.80 Fuel/kt`) and press **Enter** to refine cargo straight into HyperSpace fuel in the field (press **Shift** to jettison 1 kt if desired).
-   - **Dynamo / Fuel-Core Upgrade (`Dynamo Unit`, `High-Efficiency Fuel System`, or `Shiva Furnace`):** Unlocks **full-spectrum refining across ALL 8 mineral categories** (`Common` through `Exotic`) AND grants a **+50% yield boost** (`Radioactives +0.90F/kt`, `Exotics +2.70F/kt`, `Common..Precious +0.06F..+0.36F/kt`)!
+   - **Built-in *Vanguard Mk II* Core (Day 1):** Highlight **Radioactives** (`+0.60 Fuel/kt`) or **Exotics** (`+1.80 Fuel/kt`) and press **Enter** to refine cargo straight into HyperSpace fuel in the field (press **Shift** to jettison 1 kt if desired).
+   - **Refinery Core Upgrade (`Drift-Core Refinery`, `Quasi-Cell Fuel Pod`, or `Veshari Resonance Core`):** Unlocks **full-spectrum refining across ALL 8 mineral categories** (`Common` through `Exotic`) AND grants a **+50% yield boost** (`Radioactives +0.90F/kt`, `Exotics +2.70F/kt`, `Common..Precious +0.06F..+0.36F/kt`)!
 3. **Deep-Space Alien Fuel Barter (`[TRADE]` in Comms):** Whenever you carry mined minerals while speaking with any friendly or trading Pale Drift ship (Factor Krag, Pale Broker, Veshari, Mycelids, Echoes, Arilou, Orz, Chmmr, Spathi, etc.), a **`[TRADE]`** option appears right at the bottom of the dialogue menu — swapping cargo straight into HyperSpace Fuel (at **15 RU/Fuel** with Factor Krag & Pale Broker, **20 RU/Fuel** with other Drift ships) and paying any overflow in RU without leaving the conversation!
 
 ---

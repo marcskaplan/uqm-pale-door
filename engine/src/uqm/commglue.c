@@ -24,6 +24,7 @@
 #include "races.h"
 #include "lua/luacomm.h"
 #include "libs/log.h"
+#include "pd5_testbridge.h"
 
 #include <stdarg.h>
 #include <stdlib.h>
@@ -203,6 +204,7 @@ NPCPhrase_cb (int index, CallbackFunction cb)
 			pStr = luaUqm_comm_stringInterpolate (pStr);
 			isPStrAlloced = TRUE;
 		}
+		pd5_test_record_voice_clip (pClip);
 		SpliceTrack (pClip, pStr, pTimeStamp, cb);
 		if (isPStrAlloced)
 			HFree (pStr);

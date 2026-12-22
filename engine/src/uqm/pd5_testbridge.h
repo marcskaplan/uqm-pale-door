@@ -1,0 +1,52 @@
+/* Beyond the Pale Door 5.0: Test-Only Automation & Inspection Bridge.
+ * Strictly inactive unless cheat.autotest=1 (set only via ?autotest=1 URL).
+ * Thread-safe double-buffered telemetry + atomic command mailbox polled on
+ * the Starcon2Main thread. Zero overhead during normal gameplay. */
+
+#ifndef UQM_PD5_TESTBRIDGE_H_
+#define UQM_PD5_TESTBRIDGE_H_
+
+#include "libs/compiler.h"
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
+enum
+{
+	PD5_TCMD_NONE = 0,
+	PD5_TCMD_PULSE_MENU = 1,       /* a1 = menu key index (KEY_MENU_*) */
+	PD5_TCMD_DOCK_STARBASE = 2,    /* instant dock at Lantern Starbase */
+	PD5_TCMD_ORBIT_WORLD = 3,      /* a1 = planetIdx, a2 = moonIdx (-1=planet) */
+	PD5_TCMD_CHOOSE_RESPONSE = 4,  /* a1 = idx (-1=match str), str = substring */
+	PD5_TCMD_SET_RESOURCES = 5,    /* a1 = fuel units (-1=keep), a2 = ru (-1=keep) */
+	PD5_TCMD_SET_CARGO = 6,        /* a1 = elemIdx (-1=test pack, -2=clear), a2 = amt */
+	PD5_TCMD_INSTALL_MODULE = 7,   /* a1 = slot 0..15, a2 = module enum */
+	PD5_TCMD_TOGGLE_DYNAMO = 8,    /* mount or remove Dynamo Unit in slot 12 */
+	PD5_TCMD_WARP_STAR = 9,        /* a1 = ux10, a2 = uy10, a3 = realm (0=HS,1=QS,2=US) */
+	PD5_TCMD_UNLOCK_ALL_TECH = 10, /* unlock all Pale Drift modules at Lantern Outfit */
+};
+
+extern BOOLEAN pd5_test_is_enabled (void);
+extern void pd5_test_init (void);
+
+/* Hooks called on Starcon2Main thread */
+extern void pd5_test_on_input_frame (void);
+extern void pd5_test_record_sis_msg (const char *msg);
+extern void pd5_test_record_status_msg (const char *msg);
+extern void pd5_test_record_voice_clip (const char *clip);
+extern void pd5_test_set_in_cargo (BOOLEAN active);
+extern void pd5_test_set_in_starbase (BOOLEAN active);
+extern void pd5_test_set_comm_state (BOOLEAN active, int alienConv,
+		int numResponses, const char *const *responseTexts);
+
+/* Command polling hooks for specific game loops */
+extern BOOLEAN pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3);
+extern BOOLEAN pd5_test_poll_comm_choose (int *outIdx, char *outSubstr, int maxLen);
+extern void pd5_test_complete_command (void);
+
+#if defined(__cplusplus)
+}
+#endif
+
+#endif /* UQM_PD5_TESTBRIDGE_H_ */

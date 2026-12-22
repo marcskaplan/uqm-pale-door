@@ -38,6 +38,7 @@
 #include "setupmenu.h"
 #include "libs/graphics/gfx_common.h"
 #include "gameopt.h"
+#include "pd5_testbridge.h"
 #include "libs/log/uqmlog.h"
 
 #define ACCELERATION_INCREMENT (ONE_SECOND / 12)
@@ -305,6 +306,8 @@ UpdateInputState (void)
 
 	if (optAutoButtons && !InSetupMenu)
 		ControllerTypeSwitcher ();
+
+	pd5_test_on_input_frame ();
 
 #if defined(DEBUG) || defined(USE_DEBUG_KEY)
 	if (PulsedInputState.menu[KEY_DEBUG])

@@ -11,8 +11,9 @@ Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
 Easy, Captain -- hold fire! This is Caretaker Laleel aboard The Lantern.
-Your Vanguard just tore clean through the Pale Door from forty thousand
-light-years away... pulled by the Scar of the Sa-Matra itself.
+Your Vanguard Mk II just tore clean through the Pale Door from forty thousand
+light-years away! Spatial shear scorched your plating and ripped off nearly
+every Orion-Arm weapon bay, dynamo, and shield module on the way across.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
 Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
@@ -99,17 +100,17 @@ for just 3 fuel to slip directly into QuasiSpace and ride our 15-portal web acro
 Two Arilou Skiffs are already flying your wing.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-Four years ago, in 2155, you detonated the Ur-Quan Sa-Matra back in Orion.
-You saved Earth -- but that Precursor detonation cracked the dimensional
-floor beneath QuasiSpace. Over four silent years, the wound widened into
-a third spatial realm we call Under-Space... and dragged us here.
+Four years ago, in 2155, you sacrificed your original Precursor flagship inside
+the Ur-Quan Sa-Matra to save Earth -- so Starbase and the Chmmr built this
+second drydock hull, Vanguard Mk II, to study the anomaly left behind. Nobody
+knew that blast cracked QuasiSpace down into a third realm: Under-Space.
 
 #(URQUAN_LEFT) commander-026.ogg
-Your classic Pale Door Key still opens silver QuasiSpace portals.
-To close the Scar of the Sa-Matra forever, however, we need THREE things:
-unravel the Siphon Conspiracy for the Harmonic Core, forge a SECOND Portal
-Spawner -- the Abyssal Siphon -- with the surviving Androsynth, and awaken
-the Lattice Architects via two Rainbow Beacons before diving into Under-Space!
+Your hull frame survived, and our Arilou drydocks can refit Vanguard Mk II with
+native Pale Drift war-tech -- including Antimatter Bomb Throwers right here in
+Outfit, plus Hellfire Plasma Cannons and Singularity Lances from Trader Krell.
+To close the Scar forever, unravel the Siphon Conspiracy, forge the Abyssal
+Siphon with the Androsynth, and awaken the Lattice Architects via two Beacons!
 
 #(BASE_ON_MOON) commander-027.ogg
 To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.
@@ -192,10 +193,10 @@ Spoken like the hero who broke the Sa-Matra. The Lantern's dockyards and refit b
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-Dock at The Lantern whenever you need fuel, modules, or intel, Captain.
-Start with Arc 1: scan the Dead Relay Carrier Log, confront Factor Krag,
-and decide whether to smash the Static Cultists or buy your way through.
-Meanwhile, gather Fatigue Black Boxes for Archivist Vance at Echo Vault!
+Dock at The Lantern whenever you need to sell mined minerals, mount Drift-Core
+Refineries (which turn raw ore directly into fuel in your Cargo hold!), or
+install Antimatter Bomb Throwers. You can also barter ore for fuel with any
+friendly Drift ship! Start with Arc 1 at the Dead Relay and Factor Krag!
 
 #(overthrow_evil_aliens) 
 We will outthink the Bleed, Laleel. Ride QuasiSpace, gather the Five Anchors, and learn every secret this Drift hides.

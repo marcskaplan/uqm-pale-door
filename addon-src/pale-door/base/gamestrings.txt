@@ -1439,88 +1439,88 @@ ships
 modules
 
 #(Planet Lander)
-Planet Lander
+Drift Lander
 
 #(Fusion Thruster)
-Fusion Thrust
+Rift Thruster
 
 #(Turning Jets)
-Turning Jets
+Gyro Vanes
 
 #(Crew Pod)
-Crew Pod
+Stasis Pod
 
 #(Storage Bay)
-Storage Bay
+Salvage Bay
 
 #(Fuel Tank)
-Fuel Tank
+Fuel Cell
 
 #(High-Ef FuelSys)
-High-Ef FuelSys
+Quasi FuelPod
 
 #(Dynamo Unit)
-Dynamo Unit
+Drift Refinery
 
 #(Shiva Furnace)
-Shiva Furnace
+Veshari Core
 
 #(Ion-Bolt Gun)
-Ion-Bolt Gun
+Rift Repeater
 
 #(Fusion Blaster)
-Fusion Blaster
+Singular Lance
 
 #(Hellbore Cannon)
-Hellbore Cannon
+Hellfire Plasma
 
 #(A.T.S. System)
-A.T.S. System
+Phase-Lock AI
 
 #(Point Defense)
-Point Defense
+Antimatter Bomb
 
 #(PLANET LANDER) -- For 3DO style menu
-PLANET LANDER
+DRIFT LANDER
 
 #(ANTIMAT THRUSTER)
-ANTIMAT THRUSTER
+RIFT THRUSTER
 
 #(TURNING JETS)
-|1|TURNING JETS
+|1|GYRO VANES
 
 #(CREW POD)
-CREW POD
+STASIS POD
 
 #(STORAGE BAY)
-|1|STORAGE |1|BAY
+|1|SALVAGE BAY
 
 #(FUEL TANK)
-|-1|FUEL |-1|TANK
+|-1|FUEL CELL
 
 #(HIGH-EF FUELSYS)
-|1|HIGH-EF FUELSYS
+|1|QUASI FUELPOD
 
 #(DYNAMO UNIT)
-DYNAMO |-1|UNIT
+DRIFT REFINERY
 
 #(SHIVA FURNACE)
-|-1|SHIVA FURNACE
+|-1|VESHARI CORE
 
 #(ION-BOLT GUN)
-ION-BOLT |-1|GUN
+RIFT REPEATER
 
 #(FUSION BLASTER)
-|-1|FUSION BLASTER
+|-1|SINGULAR LANCE
 
 #(HELLBORE CANNON)
-|1|HELLBORE CANNON
+|1|HELLFIRE PLASMA
 
 #(TRACKING SYSTEM)
-TRACKING SYSTEM
+PHASE-LOCK AI
 
 #(POINT DEFENSE)
-POINT |-1|DEFENSE
+ANTIMATTER BOMB
 
 #(NO ROOM FOR LANDERS)
 |-6|ＮO ROOＭ FOR LAＮDERS
@@ -1848,13 +1848,13 @@ turninｇ      rate:
 maximum     fuel:
 
 #(gun)
-gun
+rift-arc
 
 #(blaster)
-blaster
+lance
 
 #(cannon)
-cannon
+hellfire
 
 #(n/a)
 n/a

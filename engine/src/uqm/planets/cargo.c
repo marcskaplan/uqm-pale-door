@@ -25,6 +25,7 @@
 #include "../util.h"
 #include "../sis.h"
 		// for ClearSISRect(), DrawStatusMessage()
+#include "../pd5_testbridge.h"
 #include "planets.h"
 #include "libs/graphics/drawable.h"
 		// for GetFrameBounds()
@@ -578,8 +579,10 @@ CargoMenu (void)
 
 	SetMenuSounds (MENU_SOUND_ARROWS, MENU_SOUND_NONE);
 
+	pd5_test_set_in_cargo (TRUE);
 	MenuState.InputFunc = DoDiscardCargo;
 	DoInput (&MenuState, TRUE);
+	pd5_test_set_in_cargo (FALSE);
 
 	// erase the cargo display and restore top SIS header + Fuel gauge
 	ClearSISRect (DRAW_SIS_DISPLAY);

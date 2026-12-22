@@ -38,6 +38,7 @@
 #include "libs/log.h"
 #include "hyper.h"
 #include "gameopt.h"
+#include "pd5_testbridge.h"
 #include <math.h>
 
 #include <stdio.h>
@@ -319,6 +320,8 @@ DrawSISMessageEx (const UNICODE *pStr, SIZE CurPos, SIZE ExPos,
 		}
 	}
 
+	pd5_test_record_sis_msg (pStr);
+
 	if (!(flags & DSME_MYCOLOR))
 		SetContextForeGroundColor (SIS_MESSAGE_TEXT_COLOR);
 
@@ -594,6 +597,8 @@ DrawStatusMessage (const UNICODE *pStr)
 		}
 		pStr = buf;
 	}
+
+	pd5_test_record_status_msg (pStr);
 
 	t.baseline.x = (STATUS_MESSAGE_WIDTH >> 1);
 	t.baseline.y = STATUS_MESSAGE_HEIGHT - RES_SCALE (1);
