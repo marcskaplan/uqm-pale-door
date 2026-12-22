@@ -920,7 +920,7 @@ Silicon Compounds
 Metal Oxides
 
 #(Quantum Black Holes)
-Quantum Black Holes
+Rift Singularities
 
 #(Neutronium)
 Neutronium
@@ -935,7 +935,7 @@ Degenerate Matter
 Super Fluids
 
 #(Aguuti Nodules)
-Aguuti Nodules
+Pale-Drift Nodules
 
 #(Iron Compounds)
 Iron Compounds
@@ -959,13 +959,13 @@ Carbon Compounds
 Antimatter
 
 #(Charon Dust)
-Charon Dust
+Threshold Ash
 
 #(Reisburg Helices)
-Reisburg Helices
+Harmonic Helices
 
 #(Tzo Crystals)
-Tzo Crystals
+Stillness Shards
 
 #(Calcium Compounds)
 Calcium Compounds
@@ -986,154 +986,154 @@ BIOLOGICAL SCAN
 (MORE)
 
 #(Oolite)
-Oolite
+Calcite-Shell
 
 #(Yttric)
-Yttric
+Yttrium-Vein
 
 #(Quasi-Degenerate)
-Quasi-Degenerate
+Aether-Dense
 
 #(Lanthanide)
-Lanthanide
+Lanthanum-Crust
 
 #(Treasure)
-Treasure
+Precursor-Relic
 
 #(Urea)
-Urea
+Ammonia-Rime
 
 #(Metal)
-Metal
+Ferro-Slag
 
 #(Radioactive)
-Radioactive
+Isotope-Scar
 
 #(Opalescent)
-Opalescent
+Pale-Opal
 
 #(Cyanic)
-Cyanic
+Cyan-Mist
 
 #(Acid)
-Acid
+Vitriol-Sea
 
 #(Alkali)
-Alkali
+Caustic-Salt
 
 #(Halide)
-Halide
+Brine-Glass
 
 #(Green)
-Green
+Spore-Canopy
 
 #(Copper)
-Copper
+Verdigris-Core
 
 #(Carbide)
-Carbide
+Obsidian-Plate
 
 #(Ultramarine)
-Ultramarine
+Abyssal-Azure
 
 #(Noble)
-Noble
+Xenon-Haze
 
 #(Azure)
-Azure
+Luminous-Brine
 
 #(Chondrite)
-Chondrite
+Rift-Chondrite
 
 #(Purple)
-Purple
+Stillness-Touched
 
 #(Super-Dense)
-Super-Dense
+Grav-Anvil
 
 #(Pellucid)
-Pellucid
+Rift-Glass
 
 #(Dust)
-Dust
+Ash-Drift
 
 #(Crimson)
-Crimson
+Under-Scar
 
 #(Cimmerian)
-Cimmerian
+Umbral-Night
 
 #(Infrared)
-Infrared
+Ember-Shroud
 
 #(Selenic)
-Selenic
+Pale-Crater
 
 #(Auric)
-Auric
+Gilded-Vein
 
 #(Fluorescent)
-Fluorescent
+Aether-Bloom
 
 #(Ultraviolet)
-Ultraviolet
+Ion-Tempest
 
 #(Plutonic)
-Plutonic
+Deep-Basalt
 
 #(Rainbow)
-Rainbow
+Precursor-Beacon
 
 #(Shattered)
-Shattered
+Rift-Shattered
 
 #(Sapphire)
-Sapphire
+Lattice-Sapphire
 
 #(Organic)
-Organic
+Mycelial-Spore
 
 #(Xenolithic)
-Xenolithic
+Drift-Monolith
 
 #(Redux)
-Redux
+Still-Tundra
 
 #(Primordial)
-Primordial
+Cinder-Cradle
 
 #(Emerald)
-Emerald
+Viridian-Reef
 
 #(Chlorine)
-Chlorine
+Blight-Vapor
 
 #(Magnetic)
-Magnetic
+Flux-Dynamo
 
 #(Water)
-Water
+Pelagic-Drift
 
 #(Telluric)
-Telluric
+Resonant-Loam
 
 #(Hydrocarbon)
-Hydrocarbon
+Tar-Abyss
 
 #(Iodine)
-Iodine
+Violet-Brine
 
 #(Vinylogous)
-Vinylogous
+Resin-Haze
 
 #(Ruby)
-Ruby
+Crimson-Quartz
 
 #(Magma)
-Magma
+Furnace-Caldera
 
 #(Maroon)
-Maroon
+Rust-Expanse
 
 #(World)
 World
@@ -1142,31 +1142,31 @@ World
 Gas Giant
 
 #(Blue Gas Giant)
-Blue Gas Giant
+Azure Aether-Giant
 
 #(Cyan Gas Giant)
-Cyan Gas Giant
+Teal Drift-Giant
 
 #(Green Gas Giant)
-Green Gas Giant
+Spore-Cloud Giant
 
 #(Grey Gas Giant)
-Grey Gas Giant
+Ashen Mist-Giant
 
 #(Orange Gas Giant)
-Orange Gas Giant
+Amber Furnace-Giant
 
 #(Purple Gas Giant)
-Purple Gas Giant
+Rift-Vortex Giant
 
 #(Red Gas Giant)
-Red Gas Giant
+Crimson Below-Giant
 
 #(Violet Gas Giant)
-Violet Gas Giant
+Stillness-Nebula Giant
 
 #(Yellow Gas Giant)
-Yellow Gas Giant
+Solar-Corona Giant
 
 #(The Sa-Matra)
 Shadow Spire
@@ -1587,10 +1587,10 @@ Enter a name
 FLAGSHIP
 
 #(Vindicator)
-Vindicator
+Vanguard II
 
 #(Zelnick)
-Zelnick
+Reyes
 
 #(ISAMU)
 ISAMU
@@ -2258,82 +2258,82 @@ Only one side at a time can be network controlled.
 Netplay with a computer-controlled side is currently not possible.
 
 #(Roto-Dendron) -- BIOLOGICAL_STRING_BASE
-Roto-Dendron
+Lumen-Coral
 
 #(Macrocillia)
-Macrocillia
+Aether-Frond
 
 #(Splort Wort)
-Splort Wort
+Spore-Vent
 
 #(Whackin' Bush)
-Whackin' Bush
+Thorn-Lasher
 
 #(Slot Machine Tree)
-Slot Machine Tree
+Prism-Monolith
 
 #(Neon Worm)
-Neon Worm
+Phase-Ribbon
 
 #(Stiletto Urchin)
-Stiletto Urchin
+Glass-Urchin
 
 #(Deluxe Blob)
-Deluxe Blob
+Gloom-Ooze
 
 #(Glowing Medusa)
-Glowing Medusa
+Choral-Jelly
 
 #(Carousel Beast)
-Carousel Beast
+Rift-Stalker
 
 #(Mysterious Bees)
-Mysterious Bees
+Static-Swarm
 
 #(Hopping Blobby)
-Hopping Blobby
+Pulse-Hopper
 
 #(Blood Monkey)
-Blood Monkey
+Cinder-Mite
 
 #(Yompin Yiminy)
-Yompin Yiminy
+Shard-Hound
 
 #(Amorphous Trandicula)
-Amorphous Trandicula
+Void-Manta
 
 #(Crazy Weasel)
-Crazy Weasel
+Spark-Dart
 
 #(Merry Whumpet)
-Merry Whumpet
+Drift-Moth
 
 #(Fungal Squid)
-Fungal Squid
+Mycelid-Squid
 
 #(Penguin Cyclops)
-Penguin Cyclops
+Ocular-Strider
 
 #(Chicken)
-Chicken
+Ash-Fowl
 
 #(Bubble Vine)
-Bubble Vine
+Resonance-Vine
 
 #(Bug-Eyed Bait)
-Bug-Eyed Bait
+Lure-Polyp
 
 #(Goo Burger)
-Goo Burger
+Amber-Cyst
 
 #(Evil One)
-Evil One
+Stillness-Wisp
 
 #(Brainbox Bulldozers)
-Brainbox Bulldozers
+Relic-Golem
 
 #(Zex's Beauty)
-Zex's Beauty
+Abyssal-Leviathan
 
 #(SCAN) -- TDO_MENU_STRING_BASE
 |-1|SCAN

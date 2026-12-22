@@ -98,10 +98,12 @@ GenerateSpathi_generatePlanets (SOLARSYS_STATE *solarSys)
 		}
 		else
 		{
-			pPlanet->PlanetByte = PickClosestHabitable (solarSys);
+			pSunDesc->PlanetByte = PickClosestHabitable (solarSys);
 			pPlanet = &solarSys->PlanetDesc[pSunDesc->PlanetByte];
 
 			pPlanet->data_index = GenerateHabitableWorld ();
+			if (pPlanet->NumPlanets < 1)
+				pPlanet->NumPlanets = 1;
 		}
 
 		/* Pale Door 5.0: No red Ur-Quan Slave Shields in the Pale Drift */

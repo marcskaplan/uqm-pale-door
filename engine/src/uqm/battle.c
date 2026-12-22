@@ -40,6 +40,7 @@
 #include "setup.h"
 #include "settings.h"
 #include "sounds.h"
+#include "pd5_testbridge.h"
 #include "libs/async.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/log.h"
@@ -575,9 +576,13 @@ Battle (BattleFrameCallback *callback)
 		if (bs.first_time)
 			EraseRadar ();
 
+		if (LOBYTE (GLOBAL (CurrentActivity)) != IN_HYPERSPACE)
+			pd5_test_set_in_battle (TRUE);
+
 		DoInput (&bs, FALSE);
 
 AbortBattle:
+		pd5_test_set_in_battle (FALSE);
 		if (LOBYTE (GLOBAL (CurrentActivity)) == SUPER_MELEE)
 		{
 			if (GLOBAL (CurrentActivity) & CHECK_ABORT)

@@ -163,9 +163,9 @@ Convenient story -- except you've lied to me three times in five minutes.
 
 #(ITS_TRUE)	talkingpet-019.ogg
 Oh, every syllable is sacred truth! Why, twenty millennia ago my people lived peacefully
-on our homeworld until the cruel, brutal Ur-Quan and their stone-shelled Taalo thugs
+on our homeworld until the cruel, brutal Ur-Quan and their stone-shelled Lattice wardens
 invaded us out of sheer jealousy! We fought bravely with only our delicate, gentle psychic
-humming, until the wicked Taalo forged that awful static-shield torus to block our voices
+humming, until those wicked wardens forged that awful static-shield torus to block our voices
 and the Ur-Quan locked our minds inside dampened cages forever! Pure tragedy, Captain!
 
 #(bullshit)

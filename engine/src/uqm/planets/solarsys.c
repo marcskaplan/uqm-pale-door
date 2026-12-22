@@ -43,6 +43,7 @@
 #include "../state.h"
 #include "../uqmdebug.h"
 #include "../save.h"
+#include "../encount.h"
 #include "../pd5_testbridge.h"
 #include "../fmv.h"
 #include "options.h"
@@ -1937,6 +1938,9 @@ RotatePlanets (BOOLEAN IsInnerSystem)
 	}
 }
 
+static BOOLEAN CheckZoomLevel (void);
+void ResetSolarSys (void);
+
 // Normally called by DoIpFlight() to process a frame
 static void
 IP_frame (void)
@@ -1977,6 +1981,51 @@ IP_frame (void)
 				enterOrbital (&pSolarSysState->MoonDesc[tA2]);
 			else
 				enterOrbital (targetPlanet);
+			return;
+		}
+		else if (tCmd == PD5_TCMD_START_SKIRMISH && tA1 >= 0 && tA1 < NUM_AVAILABLE_RACES)
+		{
+			BYTE savedFlags = GLOBAL (glob_flags);
+			if (pSolarSysState->InIpFlight)
+				FreeSolarSys ();
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
+			CloneShipFragment ((RACE_ID)tA1, &GLOBAL (npc_built_ship_q), 0);
+			SetBattlePlanet ();
+			BuildBattle (NPC_PLAYER_NUM);
+			BuildBattle (RPG_PLAYER_NUM);
+			if (tA2)
+			{
+				HSTARSHIP hShip, hNext;
+				for (hShip = GetHeadLink (&race_q[RPG_PLAYER_NUM]);
+						hShip; hShip = hNext)
+				{
+					STARSHIP *sp = LockStarShip (&race_q[RPG_PLAYER_NUM], hShip);
+					BOOLEAN isFlagship = (sp->SpeciesID == SIS_SHIP_ID);
+					hNext = _GetSuccLink (sp);
+					UnlockStarShip (&race_q[RPG_PLAYER_NUM], hShip);
+					if (!isFlagship)
+					{
+						RemoveQueue (&race_q[RPG_PLAYER_NUM], hShip);
+						FreeStarShip (&race_q[RPG_PLAYER_NUM], hShip);
+					}
+				}
+				GLOBAL (glob_flags) = (GLOBAL (glob_flags) & ~COMBAT_SPEED_MASK)
+						| CYBORG_ENABLED | (1 << COMBAT_SPEED_SHIFT);
+			}
+			EncounterBattle ();
+			UninitEncounter ();
+			GLOBAL (glob_flags) = savedFlags;
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
+			if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+					&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0)
+			{
+				LoadSolarSys ();
+				CheckZoomLevel ();
+				ValidateOrbits ();
+				ValidateInnerOrbits ();
+				ResetSolarSys ();
+			}
+			RepairSISBorder ();
 			return;
 		}
 	}
@@ -2198,6 +2247,7 @@ ResetSolarSys (void)
 	CheckIntersect ();
 	
 	pSolarSysState->InIpFlight = TRUE;
+	pd5_test_on_star_loaded (CurStarDescPtr ? (int)CurStarDescPtr->Index : -1);
 
 	playSpaceMusic ();
 }

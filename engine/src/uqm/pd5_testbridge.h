@@ -28,6 +28,8 @@ enum
 	PD5_TCMD_PLAY_INTERLUDE = 11,  /* a1 = interlude 1..5 (instant in-engine preview) */
 	PD5_TCMD_ENTER_PLOT_STAR = 12, /* a1 = gendef plot index (0..NUM_PLOTS-1) */
 	PD5_TCMD_SET_PD5_FLAG = 13,    /* a1 = PD5_* bitmask, a2 = 1 set / 0 clr / 99 victory */
+	PD5_TCMD_LANDER_ACTION = 14,   /* a1 = 1 takeoff / 2 warp-to-blip (a2=0 min,1 eng,2 bio) */
+	PD5_TCMD_START_SKIRMISH = 15,  /* a1 = RACE_ID, a2 = 1 cyborg awesome AI */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);
@@ -41,12 +43,16 @@ extern void pd5_test_record_voice_clip (const char *clip);
 extern void pd5_test_record_report_text (const char *text);
 extern void pd5_test_set_in_cargo (BOOLEAN active);
 extern void pd5_test_set_in_starbase (BOOLEAN active);
+extern void pd5_test_set_in_battle (BOOLEAN active);
+extern void pd5_test_set_in_encounter (BOOLEAN active);
+extern void pd5_test_on_star_loaded (int plotIdx);
 extern void pd5_test_set_interlude_state (int activeInterlude);
 extern void pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 		int numResponses, const char *const *responseTexts);
 
 /* Command polling hooks for specific game loops */
 extern BOOLEAN pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3);
+extern BOOLEAN pd5_test_poll_lander_cmd (int *outAction, int *outScanType);
 extern BOOLEAN pd5_test_poll_comm_choose (int *outIdx, char *outSubstr, int maxLen);
 extern BOOLEAN pd5_test_poll_interlude (int *outNum);
 extern void pd5_test_complete_command (void);
