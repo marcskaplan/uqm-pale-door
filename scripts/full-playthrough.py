@@ -120,17 +120,26 @@ def set_chapter_banner(page, tag: str, title: str, subtitle: str = ""):
 
 
 def wait_for_star_loaded(page, plot_idx: int, timeout_s: float = 15.0):
-    """Wait race-free until ResetSolarSys finishes loading `plot_idx` into IP flight."""
-    return page.evaluate(
+    """Wait race-free until ResetSolarSys + ScreenTransition finish loading `plot_idx` into IP flight."""
+    st = page.evaluate(
         f"() => window.__uqmTest.waitFor(s => s.loadedPlotIdx === {plot_idx} && s.inIpFlight && !s.inHyperspace && s.planetCount > 0, {int(timeout_s * 1000)})"
     )
+    time.sleep(0.45)
+    return page.evaluate("() => window.__uqmTest.getState()")
 
 
-def wait_for_comm_or_hail(page, timeout_s: float = 25.0, hold_voice: float = 0.0, prev_responses=None):
+def wait_for_comm_or_hail(
+    page,
+    timeout_s: float = 25.0,
+    hold_voice: float = 0.0,
+    prev_responses=None,
+    console_tail=None,
+):
     """Auto-HAIL if a hostile Encounter screen appears, then advance spoken voice until responses appear."""
     hailed = False
     deadline = time.time() + timeout_s
     voice_held = False
+    start_tick = page.evaluate("() => window.__uqmTest.getState().tick")
     while time.time() < deadline:
         st = page.evaluate("() => window.__uqmTest.getState()")
         if st.get("inEncounter") and not hailed:
@@ -149,8 +158,10 @@ def wait_for_comm_or_hail(page, timeout_s: float = 25.0, hold_voice: float = 0.0
             time.sleep(0.25)
         else:
             time.sleep(0.15)
+    st_end = page.evaluate("() => window.__uqmTest.getState()")
+    tail = (console_tail or [])[-12:]
     raise AssertionError(
-        f"Timed out waiting for comm responses: {page.evaluate('() => window.__uqmTest.getState()')}"
+        f"Timed out waiting for comm responses (start_tick={start_tick}, end_tick={st_end.get('tick')}): {st_end}\nRecent console: {tail}"
     )
 
 
@@ -288,7 +299,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
         context = browser.new_context(**ctx_kwargs)
         page = context.new_page()
         console_errors = []
+        console_tail = []
         page.on("pageerror", lambda err: console_errors.append(str(err)))
+        page.on("console", lambda msg: console_tail.append(f"[{msg.type}] {msg.text}"))
 
         try:
             # ================================================================
@@ -604,7 +617,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             st_kr = wait_for_star_loaded(page, PLOT_DRUUGE)
             assert st_kr["shieldedCount"] == 0
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_kr['plotPlanet']}, -1)")
-            st_krag = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            st_krag = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
+            )
             assert "druuge" in st_krag["lastVoiceClip"]
             assert any("[TRADE]" in r for r in st_krag["responses"])
             fuel_before = st_krag["fuel"]
@@ -639,7 +654,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "Live Neural AI voice (utwig) + custom Pale Drift portrait & dialogue",
             )
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_utw['plotPlanet']}, -1)")
-            st_sola = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            st_sola = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
+            )
             assert "utwig" in st_sola["lastVoiceClip"], f"Expected utwig voice, got {st_sola['lastVoiceClip']}"
             print(f"  Veshari Cantor Sola comms live! voice='{st_sola['lastVoiceClip']}'")
             page.screenshot(path=str(shots_dir / "05a_veshari_cantor_sola.png"))
@@ -656,7 +673,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "Live Neural AI voice (supox) + fungal star-forest alliance",
             )
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_sup['plotPlanet']}, -1)")
-            st_moss = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            st_moss = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
+            )
             assert "supox" in st_moss["lastVoiceClip"], f"Expected supox voice, got {st_moss['lastVoiceClip']}"
             print(f"  Mycelid Root-Speaker Moss comms live! voice='{st_moss['lastVoiceClip']}'")
             page.screenshot(path=str(shots_dir / "05b_mycelid_moss.png"))
@@ -673,7 +692,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "Zero red Slave Shields on Echo Vault + live Neural AI voice",
             )
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_syr['plotPlanet']}, {st_syr['plotMoon']})")
-            st_vance = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            st_vance = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
+            )
             assert "syreen" in st_vance["lastVoiceClip"]
             print(f"  Archivist Vance comms live! voice='{st_vance['lastVoiceClip']}'")
             page.screenshot(path=str(shots_dir / "05c_archivist_vance.png"))
