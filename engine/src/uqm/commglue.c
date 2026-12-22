@@ -24,6 +24,7 @@
 #include "races.h"
 #include "lua/luacomm.h"
 #include "libs/log.h"
+#include "pd5_testbridge.h"
 
 #include <stdarg.h>
 #include <stdlib.h>
@@ -196,13 +197,14 @@ NPCPhrase_cb (int index, CallbackFunction cb)
 	pTimeStamp = GetStringTimeStamp (
 			SetAbsStringTableIndex (CommData.ConversationPhrases, index - 1));
 
-	if (!StarSeed)
+	if (!StarSeed || (pClip && strncmp (pClip, "addons/pale-door-voices/", 24) == 0))
 	{
 		if (luaUqm_comm_stringNeedsInterpolate (pStr))
 		{
 			pStr = luaUqm_comm_stringInterpolate (pStr);
 			isPStrAlloced = TRUE;
 		}
+		pd5_test_record_voice_clip (pClip);
 		SpliceTrack (pClip, pStr, pTimeStamp, cb);
 		if (isPStrAlloced)
 			HFree (pStr);

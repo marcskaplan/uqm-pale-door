@@ -527,7 +527,7 @@ LoadHyperData (void)
 BOOLEAN
 LoadHyperspace (void)
 {
-	BYTE whichPalette = (GET_GAME_STATE (ARILOU_SPACE_SIDE) > 1) +
+	BYTE whichPalette = (GET_GAME_STATE (ARILOU_SPACE_SIDE) > 1 && !PD5_HAS (PD5_IN_UNDERSPACE)) +
 				(is3DO (optHyperSpaceColor) * 2);
 	hyper_dx = 0;
 	hyper_dy = 0;
@@ -546,19 +546,19 @@ LoadHyperspace (void)
 		stars_in_space = F;
 	}
 
-	if (!(LastActivity & CHECK_LOAD))
+	if (LOBYTE (LastActivity) == 0 || (LastActivity & CHECK_RESTART))
+	{
+		DrawSISFrame ();
+		DrawSISMessage (inUnderSpace () ? "UNDER-SPACE (BELOW)" : NULL);
+		DrawStatusMessage (NULL);
+		FadeScreen (FadeAllToColor, ONE_SECOND / 2);
+	}
+	else if (!(LastActivity & CHECK_LOAD))
 		RepairSISBorder ();
 	else
 	{
-		if (LOBYTE (LastActivity) == 0)
-		{
-			DrawSISFrame ();
-		}
-		else
-		{
-			ClearSISRect (DRAW_SIS_DISPLAY);
-			RepairSISBorder ();
-		}
+		ClearSISRect (DRAW_SIS_DISPLAY);
+		RepairSISBorder ();
 	}
 	if (!(GLOBAL (autopilot.x) != ~0 && GLOBAL (autopilot.y) != ~0))
 	{
@@ -1896,19 +1896,30 @@ SeedUniverse (void)
 	}
 	else if (PD5_HAS (PD5_IN_UNDERSPACE))
 	{
+		static COUNT usFrames = 0;
 		arilouSpaceCounter = 0; /* Hide Arilou's silver periodic portal inside Under-Space */
-		if (CountLinks (&GLOBAL (encounter_q)) < 2 && ((COUNT)TFB_Random () % 420) == 0)
+		if (++usFrames > 180 && CountLinks (&GLOBAL (encounter_q)) < 2
+				&& ((COUNT)TFB_Random () % 540) == 0)
 		{
 			HENCOUNTER hEnc = AllocEncounter ();
 			if (hEnc)
 			{
 				ENCOUNTER *EPtr;
+				COORD dx = ((TFB_Random () & 1) ? 240 : -240);
+				COORD dy = ((TFB_Random () & 2) ? 240 : -240);
 				LockEncounter (hEnc, &EPtr);
 				memset (EPtr, 0, sizeof (*EPtr));
-				EPtr->origin = universe;
+				EPtr->origin.x = universe.x + dx;
+				EPtr->origin.y = universe.y + dy;
+				EPtr->log_x = UNIVERSE_TO_LOGX (EPtr->origin.x);
+				EPtr->log_y = UNIVERSE_TO_LOGY (EPtr->origin.y);
 				EPtr->radius = 1200;
 				EPtr->flags = 0;
 				EPtr->race_id = ((TFB_Random () & 1) ? BLACK_URQUAN_SHIP : ORZ_SHIP);
+				EPtr->num_ships = 1;
+				EPtr->ShipList[0].race_id = EPtr->race_id;
+				EPtr->ShipList[0].crew_level = 16;
+				EPtr->ShipList[0].max_crew = 16;
 				UnlockEncounter (hEnc);
 				PutEncounter (hEnc);
 			}

@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Generate public/assets/pale-door-voices.uqm — Full Neural AI Spoken Voice Pack
+for all 17 Pale Drift factions in UQM: Beyond the Pale Door.
+
+Features:
+- 17 distinct Microsoft Neural AI voice actors (US, UK, IE, AU, NZ, ZA, IN, NG, KE, SG, PH, CA)
+- Bespoke ffmpeg alien acoustic DSP chain per faction (crystalline chime chorus,
+  smelter overdrive, fungal harmony, Faraday lead-bunker radio, iron cathedral bass,
+  abyssal void-choir pitch drop, dimensional vibrato, static radio distortion, etc.)
+- Clean spoken-English preprocessing for Lua <% ... %> calls & Orz *emphasis* / $ markers
+- Exact ffprobe-measured per-line UQM .ts subtitle synchronization files so multi-page
+  subtitles flip in lip-synced lockstep with spoken audio
+- Hash-indexed local cache (.cache/pale-door-voices/) so re-runs only synthesize changed lines
+- Packs OGG tracks with ZIP_STORED for instant zero-CPU seeking in WebAssembly UIO!
+"""
+
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+from pathlib import Path
+
+import edge_tts
+
+ROOT = Path(__file__).resolve().parent.parent
+COMM_SRC_DIR = ROOT / "addon-src" / "pale-door" / "base" / "comm"
+CACHE_DIR = ROOT / ".cache" / "pale-door-voices"
+OUT_UQM = ROOT / "public" / "assets" / "pale-door-voices.uqm"
+
+TAG_RE = re.compile(r"^#\(([^)]*)\)([^\n]*)\n(.*?)(?=^#\(|\Z)", re.M | re.S)
+LUA_RE = re.compile(r"<%(.*?)%>", re.S)
+
+# All 17 Pale Drift factions — distinct neural actor + rate/pitch + alien acoustic DSP chain
+# Every filter chain ends cleanly with loudness leveling & limiter so speech is crisp over music.
+VOICE_CAST = {
+    "commander": {
+        "label": "Caretaker Laleel (Intro)",
+        "voice": "en-IE-EmilyNeural",
+        "rate": "+0%",
+        "pitch": "+4Hz",
+        "af": "highpass=f=110,treble=g=2.5:f=3600,aecho=0.85:0.7:42|84:0.20|0.10,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "starbase": {
+        "label": "Caretaker Laleel (Lantern Hub)",
+        "voice": "en-IE-EmilyNeural",
+        "rate": "+0%",
+        "pitch": "+4Hz",
+        "af": "highpass=f=120,treble=g=2.0:f=3400,aecho=0.85:0.65:34:0.16,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "arilou": {
+        "label": "The Arilou Watchers",
+        "voice": "en-GB-HollieNeural",
+        "rate": "-5%",
+        "pitch": "+12Hz",
+        "af": "highpass=f=140,chorus=0.75:0.85:32|52:0.32|0.24:0.30|0.40:1.6|2.0,aecho=0.82:0.75:65|130:0.25|0.12,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "melnorme": {
+        "label": "Trader Krell (Bridge-Ship)",
+        "voice": "en-GB-OliverNeural",
+        "rate": "+2%",
+        "pitch": "-4Hz",
+        "af": "highpass=f=90,equalizer=f=2200:width_type=q:w=1.2:g=2.5,aecho=0.9:0.5:22:0.10,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "spathi": {
+        "label": "Scout Clench (Stowaway)",
+        "voice": "en-US-RogerNeural",
+        "rate": "+16%",
+        "pitch": "+22Hz",
+        "af": "highpass=f=210,lowpass=f=5400,equalizer=f=2800:width_type=q:w=1.5:g=3,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "safeones": {
+        "label": "Spathi Refuge Council",
+        "voice": "en-CA-LiamNeural",
+        "rate": "+12%",
+        "pitch": "+16Hz",
+        "af": "highpass=f=190,lowpass=f=5000,aecho=0.85:0.6:28:0.20,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "utwig": {
+        "label": "Cantor Sola (The Veshari)",
+        "voice": "en-ZA-LeahNeural",
+        "rate": "-4%",
+        "pitch": "+6Hz",
+        "af": "highpass=f=130,flanger=delay=4:depth=1.6:regen=22:speed=0.6,aecho=0.82:0.78:55|110:0.28|0.14,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "druuge": {
+        "label": "Factor Krag (Korrak Syndicate)",
+        "voice": "en-AU-WilliamMultilingualNeural",
+        "rate": "-4%",
+        "pitch": "-22Hz",
+        "af": "bass=g=5.5:f=145,acrusher=level_in=1.15:bits=11:mix=0.22,aecho=0.85:0.6:26:0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.95",
+    },
+    "supox": {
+        "label": "Root-Speaker Moss (Mycelid Chorus)",
+        "voice": "en-IN-NeerjaExpressiveNeural",
+        "rate": "-7%",
+        "pitch": "-10Hz",
+        "af": "bass=g=3:f=180,chorus=0.7:0.85:42|72:0.38|0.28:0.25|0.35:1.8|1.4,aecho=0.85:0.7:50:0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "syreen": {
+        "label": "Archivist Vance (Androsynth Echoes)",
+        "voice": "en-US-AriaNeural",
+        "rate": "+2%",
+        "pitch": "-4Hz",
+        "af": "highpass=f=160,lowpass=f=5000,aecho=0.88:0.5:20:0.14,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "chmmr": {
+        "label": "The Lattice Architects",
+        "voice": "en-NG-AbeoNeural",
+        "rate": "-9%",
+        "pitch": "-14Hz",
+        "af": "chorus=0.72:0.88:28|48:0.40|0.32:0.35|0.45:1.9|2.3,aecho=0.84:0.8:75|150:0.30|0.16,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "urquan": {
+        "label": "Warden Kael (Iron Penitents)",
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-11%",
+        "pitch": "-30Hz",
+        "af": "bass=g=7:f=115,aecho=0.85:0.78:50|105:0.32|0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.95",
+    },
+    "kohrah": {
+        "label": "The Stillness (Voice of Below)",
+        "voice": "en-KE-ChilembaNeural",
+        "rate": "-14%",
+        "pitch": "-34Hz",
+        "af": "asetrate=22050*0.90,aresample=22050,bass=g=6:f=100,chorus=0.65:0.88:55|90:0.42|0.34:0.25|0.30:1.9|2.4,aecho=0.85:0.85:88|176:0.36|0.20,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.95",
+    },
+    "orz": {
+        "label": "Orz Unmasked (Smiling Reef)",
+        "voice": "en-NZ-MitchellNeural",
+        "rate": "+6%",
+        "pitch": "+8Hz",
+        "af": "vibrato=f=6.2:d=0.30,chorus=0.72:0.85:24|42:0.36|0.28:0.55|0.75:1.5|1.9,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "talkingpet": {
+        "label": "Echo Translator (Psychic Relic)",
+        "voice": "en-SG-LunaNeural",
+        "rate": "-5%",
+        "pitch": "+10Hz",
+        "af": "flanger=delay=5.5:depth=2.2:regen=26:speed=0.85,aecho=0.82:0.82:78|156:0.34|0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
+    },
+    "umgah": {
+        "label": "The Static Cultists",
+        "voice": "en-PH-JamesNeural",
+        "rate": "+10%",
+        "pitch": "+14Hz",
+        "af": "highpass=f=300,lowpass=f=3600,acrusher=bits=8:mix=0.28,tremolo=f=13:d=0.22,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "probe": {
+        "label": "Corrupted Relay Drones",
+        "voice": "en-US-SteffanNeural",
+        "rate": "+8%",
+        "pitch": "-8Hz",
+        "af": "highpass=f=280,lowpass=f=3400,flanger=delay=3:depth=2.0:regen=40:speed=2.4,acrusher=bits=9:mix=0.24,loudnorm=I=-15.5:TP=-1.5:LRA=11",
+    },
+}
+
+# Canonical Seed 215908 star-name map for spoken Lua interpolations
+SEED_STAR_SPEECH = {
+    "druuge": "Beta Smiling Reef",
+    "utwig": "Eta Longreach",
+    "bomb": "Delta Longreach",
+    "supox": "Cunning",
+    "syreen": "Threshold Key",
+    "ship vault": "Beta Sailsong",
+    "orz": "Alpha Ephemeris",
+    "taalo protector": "Eta Ephemeris",
+    "chmmr": "Delta Lattice",
+    "samatra": "Alpha Plumbline",
+    "egg case 0": "Echo Vault",
+    "mycon trap": "Chimeheart",
+}
+
+
+def clean_text_for_tts(raw_body: str, race: str) -> str:
+    """Turn UQM dialogue text (with Lua <%...%>, Orz *emphasis* / $, -- dashes)
+    into smooth, expressive English for neural TTS synthesis.
+    """
+    def repl_lua(m):
+        expr = m.group(1).strip()
+        if "getCaptainName" in expr:
+            return "Captain"
+        if "getShipName" in expr:
+            return "Vanguard"
+        if "NEW_ALLIANCE_NAME" in expr:
+            return "the Lantern Accord"
+        if "getPoint" in expr:
+            # Speak friendly coordinates or star region
+            q = re.findall(r'"([^"]+)"', expr)
+            if len(q) >= 2 and q[1] in SEED_STAR_SPEECH:
+                return f"near {SEED_STAR_SPEECH[q[1]]}"
+            return "those star-chart coordinates"
+        q = re.findall(r'"([^"]+)"', expr)
+        if len(q) >= 2 and q[1] in SEED_STAR_SPEECH:
+            return SEED_STAR_SPEECH[q[1]]
+        if q:
+            return q[0]
+        return "your destination"
+
+    text = LUA_RE.sub(repl_lua, raw_body)
+
+    # Strip Orz $ markers & *word* asterisks (keep spoken words intact!)
+    text = text.replace("$", "")
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+
+    # Clean formatting artifacts
+    text = text.replace("\r\n", "\n")
+    text = re.sub(r"\n+", " ", text)
+    text = text.replace("KZZZT--", "Kzzzt, ")
+    text = text.replace("KZZZ--", "Kzzz, ")
+    text = text.replace("--", ", ")
+    text = text.replace("...", ", ")
+    text = text.replace("..", ", ")
+    # Expand common abbreviations cleanly
+    text = re.sub(r"\bRU\b", "R U", text)
+    text = re.sub(r"\bLY\b", "light-years", text)
+    text = re.sub(r"\bQS\b", "QuasiSpace", text)
+    text = re.sub(r"(\d+)\.(\d+)\s*:\s*(\d+)\.(\d+)", r"\1 point \2 by \3 point \4", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def split_uqm_pages(raw_body: str) -> list[str]:
+    """Mirror UQM's SplitSubPages() line splitting so .ts timestamps match 1-to-1!"""
+    # UQM SplitSubPages splits on any \r or \n and skips consecutive \r\n
+    return [ln for ln in re.split(r"[\r\n]+", raw_body.strip()) if ln.strip()]
+
+
+def probe_duration_ms(ogg_path: Path) -> int:
+    res = subprocess.run(
+        [
+            "ffprobe",
+            "-v", "error",
+            "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1",
+            str(ogg_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    dur_sec = float(res.stdout.strip() or "0.5")
+    return max(200, int(round(dur_sec * 1000.0)))
+
+
+def make_silence_ogg(out_ogg: Path, dur_sec: float = 0.25):
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-f", "lavfi", "-i", f"anullsrc=r=22050:cl=mono",
+            "-t", f"{dur_sec:.2f}",
+            "-c:a", "libvorbis", "-q:a", "0",
+            str(out_ogg),
+        ],
+        check=True,
+    )
+
+
+async def synth_one_clip(
+    sem: asyncio.Semaphore,
+    race: str,
+    clip_name: str,
+    spoken_text: str,
+    spec: dict,
+    out_ogg: Path,
+    meta_path: Path,
+    stats: dict,
+):
+    digest = hashlib.sha256(
+        json.dumps(
+            {
+                "v": 1,
+                "voice": spec["voice"],
+                "rate": spec["rate"],
+                "pitch": spec["pitch"],
+                "af": spec["af"],
+                "text": spoken_text,
+            },
+            sort_keys=True,
+        ).encode("utf-8")
+    ).hexdigest()[:16]
+
+    if out_ogg.exists() and meta_path.exists():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            if meta.get("hash") == digest and meta.get("dur_ms", 0) > 0:
+                stats["cached"] += 1
+                return meta["dur_ms"]
+        except Exception:
+            pass
+
+    out_ogg.parent.mkdir(parents=True, exist_ok=True)
+
+    # Empty, punctuation-only, or UQM null.ogg placeholder track -> short silent OGG
+    if clip_name == "null.ogg" or not re.search(r"[A-Za-z0-9]", spoken_text):
+        await asyncio.to_thread(make_silence_ogg, out_ogg, 0.15)
+        dur_ms = 150
+        meta_path.write_text(json.dumps({"hash": digest, "dur_ms": dur_ms}), encoding="utf-8")
+        stats["synthesized"] += 1
+        return dur_ms
+
+    async with sem:
+        last_err = None
+        for attempt in range(5):
+            tmp_mp3 = out_ogg.with_suffix(f".{os.getpid()}.{id(spoken_text)}.tmp{attempt}.mp3")
+            tmp_ogg = out_ogg.with_suffix(f".{os.getpid()}.{id(spoken_text)}.tmp{attempt}.ogg")
+            try:
+                comm = edge_tts.Communicate(
+                    spoken_text,
+                    voice=spec["voice"],
+                    rate=spec["rate"],
+                    pitch=spec["pitch"],
+                )
+                await comm.save(str(tmp_mp3))
+                if not tmp_mp3.exists() or tmp_mp3.stat().st_size < 100:
+                    raise RuntimeError("Empty MP3 output from edge-tts")
+
+                def encode_ogg():
+                    cmd = [
+                        "ffmpeg", "-y", "-v", "error",
+                        "-i", str(tmp_mp3),
+                        "-ac", "1", "-ar", "16000",
+                        "-af", spec["af"],
+                        "-c:a", "libvorbis", "-b:a", "20k",
+                        str(tmp_ogg),
+                    ]
+                    subprocess.run(cmd, check=True)
+                    return probe_duration_ms(tmp_ogg)
+
+                dur_ms = await asyncio.to_thread(encode_ogg)
+                tmp_ogg.replace(out_ogg)
+                if tmp_mp3.exists():
+                    tmp_mp3.unlink()
+                meta_path.write_text(json.dumps({"hash": digest, "dur_ms": dur_ms}), encoding="utf-8")
+                stats["synthesized"] += 1
+                done = stats["synthesized"] + stats["cached"]
+                if done % 50 == 0 or done == stats["total"]:
+                    elapsed = time.time() - stats["t0"]
+                    rate_s = done / max(0.1, elapsed)
+                    print(
+                        f"  [{done:4d}/{stats['total']}] ({done * 100 / stats['total']:5.1f}%) "
+                        f"synth={stats['synthesized']} cached={stats['cached']} "
+                        f"({rate_s:.1f} clips/s, {elapsed:.0f}s elapsed) last={race}/{clip_name}",
+                        flush=True,
+                    )
+                return dur_ms
+            except Exception as exc:
+                last_err = exc
+                for p in (tmp_mp3, tmp_ogg):
+                    if p.exists():
+                        p.unlink(missing_ok=True)
+                await asyncio.sleep(1.0 * (attempt + 1))
+
+        raise RuntimeError(f"Failed to synthesize {race}/{clip_name} ({spoken_text[:60]!r}): {last_err}")
+
+
+def compute_page_timestamps(pages: list[str], total_dur_ms: int) -> list[int]:
+    """Compute N-1 millisecond page split durations summing strictly < total_dur_ms."""
+    n = len(pages)
+    if n <= 1:
+        return []
+    weights = [max(4, len(p)) for p in pages]
+    w_sum = sum(weights)
+    # Reserve at least 250ms for the final page so decoder never overshoots EOF
+    usable = max(n * 250, total_dur_ms - 180)
+    raw_durs = [max(220, int(round(usable * w / w_sum))) for w in weights[:-1]]
+    # Ensure sum(raw_durs) leaves at least 200ms for final page
+    max_prefix = max(100, total_dur_ms - 200)
+    cur_sum = sum(raw_durs)
+    if cur_sum > max_prefix:
+        scale = max_prefix / float(cur_sum)
+        raw_durs = [max(100, int(d * scale)) for d in raw_durs]
+    return raw_durs
+
+
+async def build_all_voices(races_filter: list[str] | None, concurrency: int):
+    races = races_filter if races_filter else sorted(VOICE_CAST.keys())
+    tasks = []
+    race_entries = {}
+    unique_clips = []
+    seen_clip_keys = set()
+
+    for race in races:
+        txt_path = COMM_SRC_DIR / race / f"{race}.txt"
+        if not txt_path.exists():
+            raise FileNotFoundError(f"Missing dialogue file: {txt_path}")
+        raw = txt_path.read_text(encoding="utf-8")
+        entries = []
+        for m in TAG_RE.finditer(raw):
+            tag = m.group(1).strip()
+            extra = m.group(2).strip()
+            body = m.group(3).strip("\n")
+            clip = extra if extra.endswith(".ogg") else None
+            entries.append((tag, clip, body))
+            if clip and (race, clip) not in seen_clip_keys:
+                seen_clip_keys.add((race, clip))
+                unique_clips.append((race, tag, clip, body))
+        race_entries[race] = entries
+
+    total_clips = len(unique_clips)
+    print(
+        f"Synthesizing Neural AI Voices for {len(races)} Pale Drift factions "
+        f"({total_clips} unique voiced clips, concurrency={concurrency})...",
+        flush=True,
+    )
+    sem = asyncio.Semaphore(concurrency)
+    stats = {"synthesized": 0, "cached": 0, "total": total_clips, "t0": time.time()}
+
+    clip_durs = {}
+
+    async def run_clip(race, tag, clip, body):
+        spec = VOICE_CAST[race]
+        spoken = clean_text_for_tts(body, race)
+        out_ogg = CACHE_DIR / race / clip
+        meta_path = CACHE_DIR / race / f"{clip}.json"
+        dur_ms = await synth_one_clip(sem, race, clip, spoken, spec, out_ogg, meta_path, stats)
+        clip_durs[(race, clip)] = dur_ms
+
+    for race, tag, clip, body in unique_clips:
+        tasks.append(asyncio.create_task(run_clip(race, tag, clip, body)))
+
+    await asyncio.gather(*tasks)
+
+    elapsed = time.time() - stats["t0"]
+    print(
+        f"\nVoice synthesis complete in {elapsed:.1f}s "
+        f"(synthesized={stats['synthesized']}, cached={stats['cached']}).",
+        flush=True,
+    )
+
+    # Generate exact .ts subtitle sync files + pale-door-voices.rmp + pack .uqm!
+    rmp_lines = [
+        "# Beyond the Pale Door 5.0 — Neural AI Spoken Voice Pack (17 Factions)",
+        "# Maps every Pale Drift dialogue tree to its bespoke neural OGG voice clips & .ts timestamps",
+        "",
+    ]
+
+    OUT_UQM.parent.mkdir(parents=True, exist_ok=True)
+    tmp_uqm = OUT_UQM.with_suffix(".uqm.tmp")
+    ogg_count = 0
+    ogg_bytes = 0
+
+    def writestr_reg(zout_handle, arcname: str, data: bytes):
+        zi = zipfile.ZipInfo(arcname)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.create_system = 3  # Unix
+        zi.external_attr = 0o100644 << 16  # S_IFREG | 0644 (required by UQM UIO!)
+        zout_handle.writestr(zi, data)
+
+    with zipfile.ZipFile(tmp_uqm, "w") as zout:
+        for race in sorted(VOICE_CAST.keys()):
+            if race not in race_entries:
+                continue
+            entries = race_entries[race]
+            ts_lines = []
+            for tag, clip, body in entries:
+                if clip and (race, clip) in clip_durs:
+                    pages = split_uqm_pages(body)
+                    durs = compute_page_timestamps(pages, clip_durs[(race, clip)])
+                    if durs:
+                        ts_lines.append(f"#({tag}) " + ",".join(str(d) for d in durs))
+                    else:
+                        ts_lines.append(f"#({tag})")
+                else:
+                    ts_lines.append(f"#({tag})")
+
+            ts_text = "\n".join(ts_lines) + "\n"
+            ts_arc = f"pale-door-voices/base/comm/{race}/{race}.ts"
+            writestr_reg(zout, ts_arc, ts_text.encode("utf-8"))
+
+            # Write every OGG clip with ZIP_STORED for instant zero-CPU seek in WASM UIO!
+            seen_clips = set()
+            for tag, clip, _body in entries:
+                if not clip or clip in seen_clips:
+                    continue
+                seen_clips.add(clip)
+                ogg_path = CACHE_DIR / race / clip
+                assert ogg_path.exists(), f"Missing synthesized OGG: {ogg_path}"
+                ogg_arc = f"pale-door-voices/base/comm/{race}/{clip}"
+                zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
+                ogg_count += 1
+                ogg_bytes += ogg_path.stat().st_size
+
+            rmp_lines.append(
+                f"comm.{race}.dialogue = CONVERSATION:"
+                f"addons/pale-door/base/comm/{race}/{race}.txt:"
+                f"addons/pale-door-voices/base/comm/{race}/:"
+                f"addons/pale-door-voices/base/comm/{race}/{race}.ts"
+            )
+
+        rmp_text = "\n".join(rmp_lines) + "\n"
+        writestr_reg(
+            zout,
+            "pale-door-voices/pale-door-voices.rmp",
+            rmp_text.encode("utf-8"),
+        )
+
+    tmp_uqm.replace(OUT_UQM)
+    size_mb = OUT_UQM.stat().st_size / (1024.0 * 1024.0)
+    print(
+        f"[OK] Built {OUT_UQM.relative_to(ROOT)} "
+        f"({ogg_count} OGG clips across {len(races)} races, {size_mb:.2f} MB)!"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build Pale Drift 5.0 Neural AI Voice Pack (.uqm)")
+    parser.add_argument("--races", nargs="*", help="Optional subset of races to build")
+    parser.add_argument("--concurrency", type=int, default=14, help="Concurrent TTS workers")
+    args = parser.parse_args()
+    asyncio.run(build_all_voices(args.races, args.concurrency))
+
+
+if __name__ == "__main__":
+    main()

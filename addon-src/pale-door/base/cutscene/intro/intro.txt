@@ -146,9 +146,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Your flagship detonated the
-Precursor Sa-Matra and ended
-the Ur-Quan war forever.
+TFI Your original Precursor flagship
+was sacrificed inside the Sa-Matra
+to shatter the Ur-Quan war forever.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -159,8 +159,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Earth cheered as the Slave
-Shield fell and peace returned...
+TFI Earth cheered as the Slave Shield
+fell -- never knowing the blast had
+cracked the floor beneath QuasiSpace.
 #(!!! Milestone Sync 2 !!!)
 SYNC 35000
 #(Text fade-out)
@@ -171,9 +172,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI ...never knowing the detonation
-had cracked the dimensional floor
-beneath QuasiSpace itself.
+TFI From a second Precursor hull found
+in the Vela drydocks, Earth and the
+Chmmr forged VANGUARD MK II.
 #(Wait)
 WAIT 2000
 #(Text fade-out)
@@ -251,9 +252,9 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI Answering an Arilou distress call,
-your refitted Vanguard was seized
-by the waking rift...
+TFI Investigating the waking rift,
+VANGUARD MK II was seized by
+shearing gravitational tides...
 #(Wait)
 WAIT 4000
 #(Text fade-out)
@@ -288,9 +289,9 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI The rift hurled your fleet forty
-thousand light-years across
-uncharted darkness.
+TFI Spatial shear tore away Vanguard's
+Orion-Arm cannons, shields, and
+reactors -- scorching her hull bare.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -301,7 +302,8 @@ DRAW 1
 WAIT 500
 
 #(Text fade-in)
-TFI No star charts matched.
+TFI Hurled forty thousand light-years,
+no star charts matched.
 No Earth beacons answered.
 #(Wait)
 WAIT 3000
@@ -339,9 +341,9 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI From the Scar crawled The Stillness
--- spreading dead Still Zones where
-whole worlds forget their names.
+TFI To survive The Stillness, you must
+refit your battered Mk II hull with
+exotic Pale Drift war-tech:
 #(Wait)
 WAIT 4500
 #(Text fade-out)
@@ -352,8 +354,9 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI Now three stacked realms govern
-your survival in the Drift:
+TFI Hellfire Plasma Cannons, Antimatter
+Bomb Throwers, Singularity Lances,
+and Drift-Core Refineries.
 #(Wait)
 WAIT 4500
 #(Text fade-out)
@@ -364,8 +367,9 @@ DRAW 2
 WAIT 500
 
 #(Text fade-in)
-TFI TrueSpace above, silver QuasiSpace
-through your Pale Door Key...
+TFI Three stacked realms now govern
+your survival: TrueSpace, silver
+QuasiSpace via your Pale Door Key...
 #(Wait)
 WAIT 4000
 #(Text fade-out)

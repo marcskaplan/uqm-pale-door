@@ -777,16 +777,16 @@ Anything else before you return to the mist?
 Anything else on your shopping list, Captain?
 
 #(NEW_TECH_1)	melnorme-131.ogg
-Blueprint: Fusion Blasters -- twice the punch of your standard ion-bolt guns,
-tuned to crack Stillness Void-Shard plating.
+Blueprint: Singularity Lance -- an exotic Pale Drift plasma projector with twice
+the punch of your salvaged Rift Repeater, unleashing crackling twin-spark arcs on impact!
 
 #(NEW_TECH_2)	melnorme-132.ogg
 Lander Retrofit: High-Output Thruster Pack -- doubles your planetary landers' surface speed
 so you can outrun Drift storms and snatch exotic ore.
 
 #(NEW_TECH_3)	melnorme-133.ogg
-Blueprint: Point-Defense Laser Array -- automated short-range interceptors for your Vanguard,
-invaluable for shredding incoming fighters, spores, and void-projectiles.
+Blueprint: Antimatter Bomb Thrower -- hurls proximity-detonating Antimatter Bombs that
+erupt in a 6-way shockwave while simultaneously zapping incoming missiles with Aegis Arcs!
 
 #(NEW_TECH_4)	melnorme-134.ogg
 Lander Retrofit: Bio-Repellent Hull Plating -- hardens your landers against aggressive
@@ -797,8 +797,8 @@ Lander Retrofit: Expanded Ore Hopper -- doubles every lander's cargo hold so you
 twice as much Drift metal per drop.
 
 #(NEW_TECH_6)	melnorme-136.ogg
-Blueprint: High-Capacity Fuel Tanks -- doubles fuel storage per module slot,
-essential for crossing the widest Still Zones.
+Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay AND unlocks
+full-spectrum mineral-to-fuel refining right inside your Cargo manifest!
 
 #(NEW_TECH_7)	melnorme-137.ogg
 Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner
@@ -809,8 +809,8 @@ Lander Retrofit: Seismic Dampener Struts -- shields your landers against tectoni
 on unstable Rift worlds.
 
 #(NEW_TECH_9)	melnorme-139.ogg
-Blueprint: Precursor Auto-Tracking Matrix -- bends your Vanguard's fire straight onto
-evasive targets like Void-Shards and Clench Eluders.
+Blueprint: Phase-Lock AI Matrix -- bends your Singularity Lances, Hellfire Plasma orbs,
+and even your thrown Antimatter Bombs straight onto evasive Void-Shards!
 
 #(NEW_TECH_10)	melnorme-140.ogg
 Lander Retrofit: Faraday Storm Coating -- grounds violent atmospheric lightning strikes
@@ -821,23 +821,23 @@ Lander Retrofit: Ablative Thermal Shielding -- protects your landing crew across
 and molten-crust worlds.
 
 #(NEW_TECH_12)	melnorme-142.ogg
-Blueprint: Hellbore Cannons -- devastating heavy Precursor ordinance capable of punching
-straight through Penitent Anchorite and Void-Shard hulls!
+Blueprint: Hellfire Plasma Cannon -- the crown jewel of Pale Drift war-tech! Launches
+solar-crimson plasma orbs that detonate on impact into a 4-way Plasma Shrapnel Nova!
 
 #(NEW_TECH_13)	melnorme-143.ogg
-Blueprint: Shiva Furnace Dynamos -- doubles your Vanguard's combat battery recharge rate
-so your heavy cannons never run dry mid-dogfight.
+Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen
+by double AND boosts shipboard Cargo Fuel Refining by 50 percent across all 8 mineral tiers!
 
 #(OK_BUY_NEW_TECH_1)	melnorme-144.ogg
-Blaster blueprints transmitted to the Lantern! Fair warning: they drink battery energy
-twice as fast as ion bolts, so pair them with extra Dynamos.
+Singularity Lance blueprints transmitted to the Lantern! Watch those twin impact sparks
+tear through Void-Shard armor -- just back them with Drift Refineries or Veshari Cores.
 
 #(OK_BUY_NEW_TECH_2)	melnorme-145.ogg
 Lander thrusters tuned to perfection! Ideal for brisk prospecting -- or heroic retreats.
 
 #(OK_BUY_NEW_TECH_3)	melnorme-146.ogg
-Point-defense schematics uploaded! Short range, yes, yet stacking two or three turns your
-Vanguard into a fortress against drones and mines.
+Antimatter Bomb Thrower schematics uploaded! Hit Special in combat to fling volatile
+antimatter charges AND zap incoming enemy fire with Aegis Arcs at the same time!
 
 #(OK_BUY_NEW_TECH_4)	melnorme-147.ogg
 Bio-armor riveted onto your landers! Just remind your ensigns not to pet the glowing
@@ -847,8 +847,8 @@ Pale Drift flora.
 Double cargo hoppers installed! Bring back mountains of exotic ore -- and don't forget my bio-scans.
 
 #(OK_BUY_NEW_TECH_6)	melnorme-149.ogg
-High-capacity tank blueprints delivered to Caretaker Laleel's dockyard! Free up those hull
-slots for real firepower.
+Quasi-Cell Fuel Pod blueprints delivered to Caretaker Laleel's dockyard! Twice the fuel
+capacity plus full-spectrum Cargo refining in the field!
 
 #(OK_BUY_NEW_TECH_7)	melnorme-150.ogg
 Rapid-cycle stunners calibrated! Your landers will bag evasive Drift wildlife before it
@@ -859,8 +859,8 @@ Seismic dampeners locked in! Your landers can now ride out tectonic tremors with
 scrambling your crew's lunch.
 
 #(OK_BUY_NEW_TECH_9)	melnorme-152.ogg
-Auto-tracking schematics sent! Guild tip: three Tracking modules give near-perfect lock;
-installing a fourth is pure vanity.
+Phase-Lock AI schematics sent! Guild tip: three modules give razor-sharp tracking on
+every plasma orb and Antimatter Bomb you launch.
 
 #(OK_BUY_NEW_TECH_10)	melnorme-153.ogg
 Superconductive Faraday glaze applied to every lander! Lightning strikes should now bounce
@@ -871,12 +871,12 @@ Ablative thermal tiles cured! Those molten exotic-rich worlds in the outer Drift
 open for business -- though don't park directly inside a lava geyser.
 
 #(OK_BUY_NEW_TECH_12)	melnorme-155.ogg
-Hellbore blueprints transmitted! Those beauties melt Void-Shard armor, Captain --
-just be sure to back them with Shiva Furnaces so you can keep firing!
+Hellfire Plasma Cannon blueprints transmitted! Every orb bursts into a roaring 4-way
+plasma nova on impact -- pair them with Veshari Resonance Cores for non-stop firepower!
 
 #(OK_BUY_NEW_TECH_13)	melnorme-156.ogg
-Shiva Furnace blueprints uploaded to the Lantern! Your Vanguard's reactors will sing
-twice as loud -- the Stillness is going to hate it.
+Veshari Resonance Core blueprints uploaded to the Lantern! Your Vanguard Mk II's
+reactors will sing like a cathedral bell -- the Stillness is going to hate it.
 
 #(CHARITY)	melnorme-157.ogg
 My scanners show your hull is stripped bare -- nothing left even worth salvaging.

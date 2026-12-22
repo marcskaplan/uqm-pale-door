@@ -398,16 +398,16 @@ KRELL_WAVE1_OVERRIDES = {
     "OK_DONE_BUYING_NEW_TECH": "Anything else before you return to the mist?",
     "OK_DONE_BUYING_FUEL": "Anything else on your shopping list, Captain?",
     "NEW_TECH_1": (
-        "Blueprint: Fusion Blasters -- twice the punch of your standard ion-bolt guns,\n"
-        "tuned to crack Stillness Void-Shard plating."
+        "Blueprint: Singularity Lance -- an exotic Pale Drift plasma projector with twice\n"
+        "the punch of your salvaged Rift Repeater, unleashing crackling twin-spark arcs on impact!"
     ),
     "NEW_TECH_2": (
         "Lander Retrofit: High-Output Thruster Pack -- doubles your planetary landers' surface speed\n"
         "so you can outrun Drift storms and snatch exotic ore."
     ),
     "NEW_TECH_3": (
-        "Blueprint: Point-Defense Laser Array -- automated short-range interceptors for your Vanguard,\n"
-        "invaluable for shredding incoming fighters, spores, and void-projectiles."
+        "Blueprint: Antimatter Bomb Thrower -- hurls proximity-detonating Antimatter Bombs that\n"
+        "erupt in a 6-way shockwave while simultaneously zapping incoming missiles with Aegis Arcs!"
     ),
     "NEW_TECH_4": (
         "Lander Retrofit: Bio-Repellent Hull Plating -- hardens your landers against aggressive\n"
@@ -418,8 +418,8 @@ KRELL_WAVE1_OVERRIDES = {
         "twice as much Drift metal per drop."
     ),
     "NEW_TECH_6": (
-        "Blueprint: High-Capacity Fuel Tanks -- doubles fuel storage per module slot,\n"
-        "essential for crossing the widest Still Zones."
+        "Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay AND unlocks\n"
+        "full-spectrum mineral-to-fuel refining right inside your Cargo manifest!"
     ),
     "NEW_TECH_7": (
         "Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner\n"
@@ -430,8 +430,8 @@ KRELL_WAVE1_OVERRIDES = {
         "on unstable Rift worlds."
     ),
     "NEW_TECH_9": (
-        "Blueprint: Precursor Auto-Tracking Matrix -- bends your Vanguard's fire straight onto\n"
-        "evasive targets like Void-Shards and Clench Eluders."
+        "Blueprint: Phase-Lock AI Matrix -- bends your Singularity Lances, Hellfire Plasma orbs,\n"
+        "and even your thrown Antimatter Bombs straight onto evasive Void-Shards!"
     ),
     "NEW_TECH_10": (
         "Lander Retrofit: Faraday Storm Coating -- grounds violent atmospheric lightning strikes\n"
@@ -442,23 +442,23 @@ KRELL_WAVE1_OVERRIDES = {
         "and molten-crust worlds."
     ),
     "NEW_TECH_12": (
-        "Blueprint: Hellbore Cannons -- devastating heavy Precursor ordinance capable of punching\n"
-        "straight through Penitent Anchorite and Void-Shard hulls!"
+        "Blueprint: Hellfire Plasma Cannon -- the crown jewel of Pale Drift war-tech! Launches\n"
+        "solar-crimson plasma orbs that detonate on impact into a 4-way Plasma Shrapnel Nova!"
     ),
     "NEW_TECH_13": (
-        "Blueprint: Shiva Furnace Dynamos -- doubles your Vanguard's combat battery recharge rate\n"
-        "so your heavy cannons never run dry mid-dogfight."
+        "Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen\n"
+        "by double AND boosts shipboard Cargo Fuel Refining by 50 percent across all 8 mineral tiers!"
     ),
     "OK_BUY_NEW_TECH_1": (
-        "Blaster blueprints transmitted to the Lantern! Fair warning: they drink battery energy\n"
-        "twice as fast as ion bolts, so pair them with extra Dynamos."
+        "Singularity Lance blueprints transmitted to the Lantern! Watch those twin impact sparks\n"
+        "tear through Void-Shard armor -- just back them with Drift Refineries or Veshari Cores."
     ),
     "OK_BUY_NEW_TECH_2": (
         "Lander thrusters tuned to perfection! Ideal for brisk prospecting -- or heroic retreats."
     ),
     "OK_BUY_NEW_TECH_3": (
-        "Point-defense schematics uploaded! Short range, yes, yet stacking two or three turns your\n"
-        "Vanguard into a fortress against drones and mines."
+        "Antimatter Bomb Thrower schematics uploaded! Hit Special in combat to fling volatile\n"
+        "antimatter charges AND zap incoming enemy fire with Aegis Arcs at the same time!"
     ),
     "OK_BUY_NEW_TECH_4": (
         "Bio-armor riveted onto your landers! Just remind your ensigns not to pet the glowing\n"
@@ -468,8 +468,8 @@ KRELL_WAVE1_OVERRIDES = {
         "Double cargo hoppers installed! Bring back mountains of exotic ore -- and don't forget my bio-scans."
     ),
     "OK_BUY_NEW_TECH_6": (
-        "High-capacity tank blueprints delivered to Caretaker Laleel's dockyard! Free up those hull\n"
-        "slots for real firepower."
+        "Quasi-Cell Fuel Pod blueprints delivered to Caretaker Laleel's dockyard! Twice the fuel\n"
+        "capacity plus full-spectrum Cargo refining in the field!"
     ),
     "OK_BUY_NEW_TECH_7": (
         "Rapid-cycle stunners calibrated! Your landers will bag evasive Drift wildlife before it\n"
@@ -480,8 +480,8 @@ KRELL_WAVE1_OVERRIDES = {
         "scrambling your crew's lunch."
     ),
     "OK_BUY_NEW_TECH_9": (
-        "Auto-tracking schematics sent! Guild tip: three Tracking modules give near-perfect lock;\n"
-        "installing a fourth is pure vanity."
+        "Phase-Lock AI schematics sent! Guild tip: three modules give razor-sharp tracking on\n"
+        "every plasma orb and Antimatter Bomb you launch."
     ),
     "OK_BUY_NEW_TECH_10": (
         "Superconductive Faraday glaze applied to every lander! Lightning strikes should now bounce\n"
@@ -492,12 +492,12 @@ KRELL_WAVE1_OVERRIDES = {
         "open for business -- though don't park directly inside a lava geyser."
     ),
     "OK_BUY_NEW_TECH_12": (
-        "Hellbore blueprints transmitted! Those beauties melt Void-Shard armor, Captain --\n"
-        "just be sure to back them with Shiva Furnaces so you can keep firing!"
+        "Hellfire Plasma Cannon blueprints transmitted! Every orb bursts into a roaring 4-way\n"
+        "plasma nova on impact -- pair them with Veshari Resonance Cores for non-stop firepower!"
     ),
     "OK_BUY_NEW_TECH_13": (
-        "Shiva Furnace blueprints uploaded to the Lantern! Your Vanguard's reactors will sing\n"
-        "twice as loud -- the Stillness is going to hate it."
+        "Veshari Resonance Core blueprints uploaded to the Lantern! Your Vanguard Mk II's\n"
+        "reactors will sing like a cathedral bell -- the Stillness is going to hate it."
     ),
     "CHARITY": (
         "My scanners show your hull is stripped bare -- nothing left even worth salvaging.\n"

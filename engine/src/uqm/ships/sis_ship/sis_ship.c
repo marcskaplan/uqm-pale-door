@@ -37,12 +37,12 @@
 
 #define MAX_ENERGY MAX_ENERGY_SIZE
 #define ENERGY_REGENERATION 1
-		/* Shiva furnaces increase this by 1 each. */
-#define SHIVA_ENERGY_REGEN_INC 1
+		/* Veshari Resonance Cores (Shiva Furnaces) increase this by 2 each. */
+#define SHIVA_ENERGY_REGEN_INC 2
 
 #define ENERGY_WAIT 10
-		/* Dynamos decrease this by 2 each, to a minimum of 4. */
-#define MIN_ENERGY_WAIT 4
+		/* Drift-Core Refineries (Dynamos) decrease this by 2 each, down to 3. */
+#define MIN_ENERGY_WAIT 3
 #define DYNAMO_UNIT_ENERGY_WAIT_DEC 2
 
 #define MAX_THRUST 10
@@ -408,6 +408,140 @@ sis_hyper_postprocess (ELEMENT *ElementPtr)
 	}
 }
 
+/* Pale Drift 5.0: Shrapnel & Antimatter Shockwave helpers for Vanguard Mk II */
+static void
+plasma_shrapnel_preprocess (ELEMENT *ElementPtr)
+{
+	if (GetFrameIndex (ElementPtr->current.image.frame) < 23)
+	{
+		ElementPtr->next.image.frame =
+				IncFrameIndex (ElementPtr->current.image.frame);
+		ElementPtr->state_flags |= CHANGING;
+	}
+}
+
+static void
+plasma_shrapnel_collision (ELEMENT *ElementPtr0, POINT *pPt0,
+		ELEMENT *ElementPtr1, POINT *pPt1)
+{
+	weapon_collision (ElementPtr0, pPt0, ElementPtr1, pPt1);
+}
+
+static void
+spawn_plasma_burst (ELEMENT *OriginPtr, COUNT count, COUNT damage,
+		COUNT life, SIZE speed, COUNT startIndex, COUNT angleOffset)
+{
+	STARSHIP *StarShipPtr;
+	COUNT i;
+
+	GetElementStarShip (OriginPtr, &StarShipPtr);
+	if (!StarShipPtr || !StarShipPtr->RaceDescPtr
+			|| !StarShipPtr->RaceDescPtr->ship_data.weapon[0])
+		return;
+
+	for (i = 0; i < count; ++i)
+	{
+		MISSILE_BLOCK mb;
+		HELEMENT hShard;
+		COUNT face = NORMALIZE_FACING (angleOffset
+				+ ANGLE_TO_FACING ((i * FULL_CIRCLE) / count));
+
+		mb.cx = OriginPtr->next.location.x;
+		mb.cy = OriginPtr->next.location.y;
+		mb.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+		mb.face = face;
+		mb.index = startIndex;
+		mb.sender = OriginPtr->playerNr;
+		mb.flags = IGNORE_SIMILAR;
+		mb.pixoffs = RES_SCALE (6);
+		mb.speed = speed;
+		mb.hit_points = (BYTE)damage;
+		mb.damage = (BYTE)damage;
+		mb.life = (COUNT)life;
+		mb.preprocess_func = plasma_shrapnel_preprocess;
+		mb.blast_offs = RES_SCALE (4);
+
+		hShard = initialize_missile (&mb);
+		if (hShard)
+		{
+			ELEMENT *ShardPtr;
+			LockElement (hShard, &ShardPtr);
+			ShardPtr->collision_func = plasma_shrapnel_collision;
+			SetElementStarShip (ShardPtr, StarShipPtr);
+			UnlockElement (hShard);
+			PutElement (hShard);
+		}
+	}
+}
+
+static void
+antimatter_bomb_death (ELEMENT *ElementPtr)
+{
+	STARSHIP *StarShipPtr;
+
+	if (ElementPtr->state_flags & NONSOLID)
+		return;
+
+	GetElementStarShip (ElementPtr, &StarShipPtr);
+	if (StarShipPtr && StarShipPtr->RaceDescPtr)
+	{
+		ProcessSound (SetAbsSoundIndex (
+				StarShipPtr->RaceDescPtr->ship_data.ship_sounds, 0), ElementPtr);
+	}
+
+	/* 6-way expanding Antimatter Shockwave burst on impact or end-of-fuse! */
+	spawn_plasma_burst (ElementPtr, 6, 2, 10,
+			RES_BOOL (DISPLAY_TO_WORLD (20), RES_SCALE (DISPLAY_TO_WORLD (20))),
+			16, 0);
+}
+
+static void
+antimatter_bomb_collision (ELEMENT *ElementPtr0, POINT *pPt0,
+		ELEMENT *ElementPtr1, POINT *pPt1)
+{
+	HELEMENT hBlastElement;
+
+	hBlastElement = weapon_collision (ElementPtr0, pPt0, ElementPtr1, pPt1);
+	if (hBlastElement)
+	{
+		ELEMENT *BlastElementPtr;
+		LockElement (hBlastElement, &BlastElementPtr);
+		BlastElementPtr->life_span = 8;
+		BlastElementPtr->current.image.frame =
+				SetAbsFrameIndex (ElementPtr0->current.image.frame, 20);
+		UnlockElement (hBlastElement);
+	}
+	/* Trigger death_func cleanly once for the 6-way Antimatter Shockwave */
+	ElementPtr0->life_span = 0;
+}
+
+static void
+antimatter_bomb_preprocess (ELEMENT *ElementPtr)
+{
+	BYTE wait;
+
+	/* Pulsing volatile Antimatter Core animation (frames 16..19) */
+	if (GetFrameIndex (ElementPtr->current.image.frame) < 19)
+		ElementPtr->next.image.frame = IncFrameIndex (ElementPtr->current.image.frame);
+	else
+		ElementPtr->next.image.frame = SetAbsFrameIndex (ElementPtr->current.image.frame, 16);
+	ElementPtr->state_flags |= CHANGING;
+
+	/* Gentle homing toward target if Phase-Lock Matrix is mounted */
+	if (LONIBBLE (ElementPtr->turn_wait))
+		--ElementPtr->turn_wait;
+	else if ((wait = HINIBBLE (ElementPtr->turn_wait)))
+	{
+		COUNT facing = NORMALIZE_FACING (ANGLE_TO_FACING (
+				GetVelocityTravelAngle (&ElementPtr->velocity)));
+		if (TrackShip (ElementPtr, &facing) > 0)
+			SetVelocityVector (&ElementPtr->velocity,
+					RES_BOOL (DISPLAY_TO_WORLD (18), RES_SCALE (DISPLAY_TO_WORLD (18))),
+					facing);
+		ElementPtr->turn_wait = MAKE_BYTE (wait, wait);
+	}
+}
+
 static void
 spawn_point_defense (ELEMENT *ElementPtr)
 {
@@ -440,25 +574,31 @@ spawn_point_defense (ELEMENT *ElementPtr)
 		BOOLEAN PaidFor;
 		HELEMENT hObject, hNextObject;
 		ELEMENT *ShipPtr;
+		SIS_DATA *SisData;
 		Color LaserColor;
+		COUNT defensePower;
 		static const Color ColorRange[] =
 		{
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x03, 0x00), 0x7F),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x07, 0x00), 0x7E),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x0A, 0x00), 0x7D),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x0E, 0x00), 0x7C),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x11, 0x00), 0x7B),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x15, 0x00), 0x7A),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x18, 0x00), 0x79),
-			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x1C, 0x00), 0x78),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x08, 0x1F, 0x1F), 0x7F),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x12, 0x16, 0x1F), 0x7E),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x1A, 0x0C, 0x1F), 0x7D),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x08, 0x1B), 0x7C),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x0E, 0x10), 0x7B),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x15, 0x06), 0x7A),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x1A, 0x04), 0x79),
+			BUILD_COLOR (MAKE_RGB15_INIT (0x1F, 0x1F, 0x10), 0x78),
 		};
 
 		PaidFor = FALSE;
+		defensePower = StarShipPtr->RaceDescPtr->characteristics.special_energy_cost;
+		if (defensePower > 7)
+			defensePower = 7;
 
-		LaserColor = ColorRange[
-				StarShipPtr->RaceDescPtr->characteristics.special_energy_cost
-				];
+		LaserColor = ColorRange[defensePower];
+		SisData = GetCustomShipData (StarShipPtr->RaceDescPtr);
 		LockElement (StarShipPtr->hShip, &ShipPtr);
+
+		/* 1) Aegis Point-Defense Arcs against nearby missiles & enemies */
 		for (hObject = GetTailElement (); hObject; hObject = hNextObject)
 		{
 			ELEMENT *ObjectPtr;
@@ -533,6 +673,64 @@ spawn_point_defense (ELEMENT *ElementPtr)
 			}
 			UnlockElement (hObject);
 		}
+
+		/* 2) Pale Drift 5.0: Antimatter Bomb Thrower!
+		 * Hurls a heavy proximity-detonating Antimatter Bomb forward whenever
+		 * Special is pressed (even if no enemy is inside Aegis laser range). */
+		if (!PaidFor)
+		{
+			SIZE bombCost = (SIZE)(StarShipPtr->RaceDescPtr->characteristics.special_energy_cost << 2);
+			if (bombCost < 4)
+				bombCost = 4;
+			if (DeltaEnergy (ShipPtr, -bombCost))
+			{
+				ProcessSound (SetAbsSoundIndex (
+						StarShipPtr->RaceDescPtr->ship_data.ship_sounds, 1), ElementPtr);
+				StarShipPtr->special_counter =
+						StarShipPtr->RaceDescPtr->characteristics.special_wait + 4;
+				PaidFor = TRUE;
+			}
+		}
+
+		if (PaidFor && StarShipPtr->RaceDescPtr->ship_data.weapon[0])
+		{
+			MISSILE_BLOCK BombBlock;
+			HELEMENT hBomb;
+			COUNT bombDmg = 4 + (defensePower > 4 ? 4 : defensePower);
+
+			BombBlock.cx = ShipPtr->next.location.x;
+			BombBlock.cy = ShipPtr->next.location.y;
+			BombBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+			BombBlock.face = StarShipPtr->ShipFacing;
+			BombBlock.index = 16;
+			BombBlock.sender = ShipPtr->playerNr;
+			BombBlock.flags = IGNORE_SIMILAR;
+			BombBlock.pixoffs = SIS_VERT_OFFSET;
+			BombBlock.speed = RES_BOOL (DISPLAY_TO_WORLD (18),
+					RES_SCALE (DISPLAY_TO_WORLD (18)));
+			BombBlock.hit_points = (BYTE)bombDmg;
+			BombBlock.damage = (BYTE)bombDmg;
+			BombBlock.life = 34;
+			BombBlock.preprocess_func = antimatter_bomb_preprocess;
+			BombBlock.blast_offs = BLASTER_OFFSET;
+
+			hBomb = initialize_missile (&BombBlock);
+			if (hBomb)
+			{
+				ELEMENT *BombPtr;
+				BYTE nt = (SisData && SisData->num_trackers)
+						? (BYTE)((4 - SisData->num_trackers) & 3) : 0;
+
+				LockElement (hBomb, &BombPtr);
+				BombPtr->collision_func = antimatter_bomb_collision;
+				BombPtr->death_func = antimatter_bomb_death;
+				BombPtr->turn_wait = MAKE_BYTE (nt, nt);
+				SetElementStarShip (BombPtr, StarShipPtr);
+				UnlockElement (hBomb);
+				PutElement (hBomb);
+			}
+		}
+
 		UnlockElement (StarShipPtr->hShip);
 	}
 }
@@ -602,6 +800,24 @@ blaster_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 				break;
 		}
 		UnlockElement (hBlastElement);
+	}
+
+	/* Pale Drift 5.0 Exotic Weapon Impact Effects! */
+	if (ElementPtr0->mass_points == BLASTER_DAMAGE * 2)
+	{
+		/* Singularity Lance: crackling twin-spark plasma discharge on impact! */
+		COUNT travelFace = NORMALIZE_FACING (ANGLE_TO_FACING (
+				GetVelocityTravelAngle (&ElementPtr0->velocity)));
+		spawn_plasma_burst (ElementPtr0, 2, 1, 6,
+				RES_BOOL (DISPLAY_TO_WORLD (18), RES_SCALE (DISPLAY_TO_WORLD (18))),
+				9, NORMALIZE_FACING (travelFace + 4));
+	}
+	else if (ElementPtr0->mass_points == BLASTER_DAMAGE * 3)
+	{
+		/* Hellfire Plasma Cannon: 4-way solar-crimson Plasma Shrapnel Nova! */
+		spawn_plasma_burst (ElementPtr0, 4, 2, 9,
+				RES_BOOL (DISPLAY_TO_WORLD (20), RES_SCALE (DISPLAY_TO_WORLD (20))),
+				16, 2);
 	}
 }
 
@@ -678,6 +894,7 @@ initialize_blasters (ELEMENT *ShipPtr, HELEMENT BlasterArray[])
 			LockElement (BlasterArray[i], &BlasterPtr);
 			BlasterPtr->collision_func = blaster_collision;
 			BlasterPtr->turn_wait = MAKE_BYTE (nt, nt);
+			SetElementStarShip (BlasterPtr, StarShipPtr);
 			UnlockElement (BlasterArray[i]);
 		}
 	

@@ -151,34 +151,36 @@ WAVE5_DIALOGUE_OVERLAYS = {
     "COMMANDER_OVERRIDES": {
         "ARE_YOU_SUPPLY_SHIP": (
             "Easy, Captain -- hold fire! This is Caretaker Laleel aboard The Lantern.\n"
-            "Your Vanguard just tore clean through the Pale Door from forty thousand\n"
-            "light-years away... pulled by the Scar of the Sa-Matra itself."
+            "Your Vanguard Mk II just tore clean through the Pale Door from forty thousand\n"
+            "light-years away! Spatial shear scorched your plating and ripped off nearly\n"
+            "every Orion-Arm weapon bay, dynamo, and shield module on the way across."
         ),
         "HAPPENED_TO_EARTH": (
-            "Four years ago, in 2155, you detonated the Ur-Quan Sa-Matra back in Orion.\n"
-            "You saved Earth -- but that Precursor detonation cracked the dimensional\n"
-            "floor beneath QuasiSpace. Over four silent years, the wound widened into\n"
-            "a third spatial realm we call Under-Space... and dragged us here."
+            "Four years ago, in 2155, you sacrificed your original Precursor flagship inside\n"
+            "the Ur-Quan Sa-Matra to save Earth -- so Starbase and the Chmmr built this\n"
+            "second drydock hull, Vanguard Mk II, to study the anomaly left behind. Nobody\n"
+            "knew that blast cracked QuasiSpace down into a third realm: Under-Space."
         ),
         "URQUAN_LEFT": (
-            "Your classic Pale Door Key still opens silver QuasiSpace portals.\n"
-            "To close the Scar of the Sa-Matra forever, however, we need THREE things:\n"
-            "unravel the Siphon Conspiracy for the Harmonic Core, forge a SECOND Portal\n"
-            "Spawner -- the Abyssal Siphon -- with the surviving Androsynth, and awaken\n"
-            "the Lattice Architects via two Rainbow Beacons before diving into Under-Space!"
+            "Your hull frame survived, and our Arilou drydocks can refit Vanguard Mk II with\n"
+            "native Pale Drift war-tech -- including Antimatter Bomb Throwers right here in\n"
+            "Outfit, plus Hellfire Plasma Cannons and Singularity Lances from Trader Krell.\n"
+            "To close the Scar forever, unravel the Siphon Conspiracy, forge the Abyssal\n"
+            "Siphon with the Androsynth, and awaken the Lattice Architects via two Beacons!"
         ),
         "STARBASE_WILL_BE_READY": (
-            "Dock at The Lantern whenever you need fuel, modules, or intel, Captain.\n"
-            "Start with Arc 1: scan the Dead Relay Carrier Log, confront Factor Krag,\n"
-            "and decide whether to smash the Static Cultists or buy your way through.\n"
-            "Meanwhile, gather Fatigue Black Boxes for Archivist Vance at Echo Vault!"
+            "Dock at The Lantern whenever you need to sell mined minerals, mount Drift-Core\n"
+            "Refineries (which turn raw ore directly into fuel in your Cargo hold!), or\n"
+            "install Antimatter Bomb Throwers. You can also barter ore for fuel with any\n"
+            "friendly Drift ship! Start with Arc 1 at the Dead Relay and Factor Krag!"
         ),
     },
     "STARBASE_OVERRIDES": {
         "BEFORE_WE_GO_ON_1": (
-            "Welcome back aboard The Lantern, Captain. Sensors confirm the Scar of the\n"
-            "Sa-Matra is widening across three layers of space: TrueSpace, QuasiSpace,\n"
-            "and the crimson-violet abyss beneath them -- Under-Space."
+            "Welcome back aboard The Lantern, Captain. Hull scans show Vanguard Mk II's\n"
+            "rift-scarred frame holding steady. Sell minerals here, refine Radioactives or\n"
+            "Exotics straight into fuel inside MANIFEST -> CARGO, or mount a Drift-Core\n"
+            "Refinery to convert all 8 mineral tiers with a 50 percent yield boost!"
         ),
         "BEFORE_WE_GO_ON_2": (
             "ARC 1 -- THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the\n"
@@ -199,9 +201,10 @@ WAVE5_DIALOGUE_OVERLAYS = {
             "in HyperSpace to enter Under-Space, shatter 3 Abyssal Tethers, and strike the Heart!"
         ),
         "RETURN_HELLO": (
-            "The Lantern docks are green, Captain. Three realms wait outside our shields:\n"
-            "use your Pale Door Key for QuasiSpace, and once Vance forges the Abyssal\n"
-            "Siphon, use Portal Spawner #2 to plunge directly into Under-Space!"
+            "The Lantern docks are green, Captain. Offload minerals here or outfit your\n"
+            "battered Vanguard Mk II with Antimatter Bomb Throwers and Drift-Core Refineries.\n"
+            "Three realms await -- use your Pale Door Key for QuasiSpace and Vance's\n"
+            "Abyssal Siphon to dive straight into crimson Under-Space!"
         ),
     },
     "DRUUGE_OVERRIDES": {

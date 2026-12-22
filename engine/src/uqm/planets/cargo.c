@@ -25,6 +25,7 @@
 #include "../util.h"
 #include "../sis.h"
 		// for ClearSISRect(), DrawStatusMessage()
+#include "../pd5_testbridge.h"
 #include "planets.h"
 #include "libs/graphics/drawable.h"
 		// for GetFrameBounds()
@@ -279,10 +280,75 @@ DrawCargoStrings (BYTE OldElement, BYTE NewElement)
 	SetContext (OldContext);
 }
 
+/* Beyond the Pale Door 5.0: Shipboard Mineral-to-Fuel Refinery.
+ * Vanguard's Precursor core refines Radioactives (+0.60F) and Exotics (+1.80F)
+ * directly into HyperSpace fuel; mounting a Dynamo Unit, High-Efficiency Fuel
+ * System, or Shiva Furnace unlocks full-spectrum refining across ALL 8 mineral
+ * categories plus a +50% yield boost! */
+static BOOLEAN
+HasMineralRefinery (void)
+{
+	return (CountSISPieces (DYNAMO_UNIT) > 0
+			|| CountSISPieces (HIGHEFF_FUELSYS) > 0
+			|| CountSISPieces (SHIVA_FURNACE) > 0);
+}
+
+static DWORD
+GetMineralFuelYield (COUNT element, BOOLEAN hasRefinery)
+{
+	if (element == RADIOACTIVE)
+		return hasRefinery ? 90 : 60;   /* +0.90F w/ Dynamo, +0.60F base */
+	if (element == EXOTIC)
+		return hasRefinery ? 270 : 180; /* +2.70F w/ Dynamo, +1.80F base */
+	if (hasRefinery && element < NUM_ELEMENT_CATEGORIES)
+		return (DWORD)GLOBAL (ElementWorth[element]) * 6; /* +0.06F..+0.36F */
+	return 0;
+}
+
+static void
+DrawCargoRefineryBanner (COUNT element, const UNICODE *overrideMsg)
+{
+	UNICODE buf[64];
+	DWORD fuelNow = GLOBAL_SIS (FuelOnBoard) / FUEL_TANK_SCALE;
+	DWORD fuelCap = GetFuelTankCapacity () / FUEL_TANK_SCALE;
+
+	if (overrideMsg)
+	{
+		DrawSISMessage (overrideMsg);
+		return;
+	}
+
+	if (element < NUM_ELEMENT_CATEGORIES)
+	{
+		BOOLEAN hasDyn = HasMineralRefinery ();
+		DWORD yield = GetMineralFuelYield (element, hasDyn);
+		if (yield > 0)
+		{
+			if (hasDyn)
+				snprintf (buf, sizeof buf, "REFINE +%u.%02uF DYN | F:%u/%u",
+						(unsigned)(yield / FUEL_TANK_SCALE),
+						(unsigned)(yield % FUEL_TANK_SCALE),
+						(unsigned)fuelNow, (unsigned)fuelCap);
+			else
+				snprintf (buf, sizeof buf, "REFINE +%u.%02uF | F:%u/%u",
+						(unsigned)(yield / FUEL_TANK_SCALE),
+						(unsigned)(yield % FUEL_TANK_SCALE),
+						(unsigned)fuelNow, (unsigned)fuelCap);
+		}
+		else
+		{
+			snprintf (buf, sizeof buf, "NEED DYNAMO UNIT | F:%u/%u",
+					(unsigned)fuelNow, (unsigned)fuelCap);
+		}
+		DrawSISMessage (buf);
+	}
+}
+
 static void
 DrawElementDescription (COUNT element)
 {
 	DrawStatusMessage (GAME_STRING (element + (CARGO_STRING_BASE + 2)));
+	DrawCargoRefineryBanner (element, NULL);
 }
 
 void
@@ -386,9 +452,10 @@ static BOOLEAN
 DoDiscardCargo (MENU_STATE *pMS)
 {
 	BYTE NewState;
-	BOOLEAN select, cancel, back, forward;
-	
+	BOOLEAN select, special, cancel, back, forward;
+
 	select = PulsedInputState.menu[KEY_MENU_SELECT];
+	special = PulsedInputState.menu[KEY_MENU_SPECIAL];
 	cancel = PulsedInputState.menu[KEY_MENU_CANCEL];
 	back = PulsedInputState.menu[KEY_MENU_UP] || PulsedInputState.menu[KEY_MENU_LEFT];
 	forward = PulsedInputState.menu[KEY_MENU_DOWN] || PulsedInputState.menu[KEY_MENU_RIGHT];
@@ -404,14 +471,68 @@ DoDiscardCargo (MENU_STATE *pMS)
 	{
 		if (GLOBAL_SIS (ElementAmounts[pMS->CurState]))
 		{
+			BOOLEAN hasDyn = HasMineralRefinery ();
+			DWORD yield = GetMineralFuelYield (pMS->CurState, hasDyn);
+			DWORD cap = GetFuelTankCapacity ();
+
+			if (yield == 0)
+			{
+				UNICODE msg[64];
+				snprintf (msg, sizeof msg, "NEED DYNAMO (SHIFT=JETTISON)");
+				DrawCargoRefineryBanner (pMS->CurState, msg);
+				PlayMenuSound (MENU_SOUND_FAILURE);
+			}
+			else if (GLOBAL_SIS (FuelOnBoard) >= cap)
+			{
+				UNICODE msg[64];
+				snprintf (msg, sizeof msg, "FUEL TANKS FULL (%u/%u)",
+						(unsigned)(cap / FUEL_TANK_SCALE),
+						(unsigned)(cap / FUEL_TANK_SCALE));
+				DrawCargoRefineryBanner (pMS->CurState, msg);
+				PlayMenuSound (MENU_SOUND_FAILURE);
+			}
+			else
+			{
+				DWORD room = cap - GLOBAL_SIS (FuelOnBoard);
+				DWORD gain = (yield < room) ? yield : room;
+				UNICODE msg[64];
+
+				--GLOBAL_SIS (ElementAmounts[pMS->CurState]);
+				--GLOBAL_SIS (TotalElementMass);
+				GLOBAL_SIS (FuelOnBoard) += gain;
+
+				DrawCargoStrings (pMS->CurState, pMS->CurState);
+				ShowRemainingCapacity ();
+				PlayMenuSound (MENU_SOUND_SUCCESS);
+
+				snprintf (msg, sizeof msg, "+%u.%02uF REFINED! F:%u.%u/%u",
+						(unsigned)(gain / FUEL_TANK_SCALE),
+						(unsigned)(gain % FUEL_TANK_SCALE),
+						(unsigned)(GLOBAL_SIS (FuelOnBoard) / FUEL_TANK_SCALE),
+						(unsigned)((GLOBAL_SIS (FuelOnBoard) % FUEL_TANK_SCALE) / 10),
+						(unsigned)(cap / FUEL_TANK_SCALE));
+				DrawCargoRefineryBanner (pMS->CurState, msg);
+			}
+		}
+		else
+		{	// no element left in cargo hold
+			PlayMenuSound (MENU_SOUND_FAILURE);
+		}
+	}
+	else if (special)
+	{
+		if (GLOBAL_SIS (ElementAmounts[pMS->CurState]))
+		{
 			--GLOBAL_SIS (ElementAmounts[pMS->CurState]);
 			DrawCargoStrings (pMS->CurState, pMS->CurState);
 
 			--GLOBAL_SIS (TotalElementMass);
 			ShowRemainingCapacity ();
+			PlayMenuSound (MENU_SOUND_MOVE);
+			DrawCargoRefineryBanner (pMS->CurState, "JETTISONED 1 KT CARGO");
 		}
 		else
-		{	// no element left in cargo hold
+		{
 			PlayMenuSound (MENU_SOUND_FAILURE);
 		}
 	}
@@ -456,12 +577,15 @@ CargoMenu (void)
 	if (optWhichMenu == OPT_PC)
 		DrawMenuStateStrings (PM_ALT_CARGO, 0);
 
-	SetMenuSounds (MENU_SOUND_ARROWS, MENU_SOUND_SELECT);
+	SetMenuSounds (MENU_SOUND_ARROWS, MENU_SOUND_NONE);
 
+	pd5_test_set_in_cargo (TRUE);
 	MenuState.InputFunc = DoDiscardCargo;
 	DoInput (&MenuState, TRUE);
+	pd5_test_set_in_cargo (FALSE);
 
-	// erase the cargo display
+	// erase the cargo display and restore top SIS header + Fuel gauge
 	ClearSISRect (DRAW_SIS_DISPLAY);
+	DrawSISMessage (NULL);
 }
 

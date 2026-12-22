@@ -1,7 +1,8 @@
 #(BEFORE_WE_GO_ON_1) starbase-000.ogg
-Welcome back aboard The Lantern, Captain. Sensors confirm the Scar of the
-Sa-Matra is widening across three layers of space: TrueSpace, QuasiSpace,
-and the crimson-violet abyss beneath them -- Under-Space.
+Welcome back aboard The Lantern, Captain. Hull scans show Vanguard Mk II's
+rift-scarred frame holding steady. Sell minerals here, refine Radioactives or
+Exotics straight into fuel inside MANIFEST -> CARGO, or mount a Drift-Core
+Refinery to convert all 8 mineral tiers with a 50 percent yield boost!
 
 #(BEFORE_WE_GO_ON_2) starbase-001.ogg
 ARC 1 -- THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the
@@ -55,9 +56,10 @@ Good to see you in one piece, Captain <% state.sis.getCaptainName() %>.
 May the Resonance hold strong, Captain <% state.sis.getCaptainName() %>.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Three realms wait outside our shields:
-use your Pale Door Key for QuasiSpace, and once Vance forges the Abyssal
-Siphon, use Portal Spawner #2 to plunge directly into Under-Space!
+The Lantern docks are green, Captain. Offload minerals here or outfit your
+battered Vanguard Mk II with Antimatter Bomb Throwers and Drift-Core Refineries.
+Three realms await -- use your Pale Door Key for QuasiSpace and Vance's
+Abyssal Siphon to dive straight into crimson Under-Space!
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Keep your hull singing, Captain <% state.sis.getCaptainName() %>.
@@ -627,14 +629,14 @@ We must uncover how the Voice of Below anchors the Still Zones -- seek out the A
 the Veshari bell-makers, and Trader Krell's Melnorme archives.
 
 #(MAKE_FLAGSHIP_AWESOME) starbase-161.ogg
-Before you breach the Threshold itself, load the Vanguard with heavy weapons, dynamos, point-defense, and maximum speed.
-You'll need every watt to crack the Void-Shard screen around the Voice of Below!
+Before you breach Under-Space, load Vanguard Mk II with Hellfire Plasma Cannons, Antimatter Bomb Throwers, and Veshari Resonance Cores.
+You'll need every megawatt to crack the Void-Shard screen around the True Threshold Heart!
 
 #(KNOW_ABOUT_SAMATRA) starbase-162.ogg
 You have located the Threshold -- the great rift where the Voice of Below bleeds into the Pale Drift!
 
 #(GOT_AWESOME_FLAGSHIP) starbase-163.ogg
-The Vanguard is an absolute Precursor powerhouse -- ready for the Threshold!
+Vanguard Mk II is an absolute Pale Drift dreadnought -- ready for Under-Space!
 
 #(GOT_BOMB) starbase-164.ogg
 You have secured the Precursor Harmonic Core from the Veshari!
@@ -668,58 +670,58 @@ and seal the Bleed before the Pale Drift goes silent forever!
 Keep the Lantern burning out there, Captain. Clear skies and loud static.
 
 #(IMPROVE_1) starbase-173.ogg
-Focus on rounding out the Vanguard's core propulsion, power, and weapons.
+The Pale Door tore off your Orion-Arm gear -- start rebuilding Vanguard Mk II's drives, refineries, and guns.
 
 #(IMPROVE_2) starbase-174.ogg
-Push the Vanguard to full combat spec -- the outer Stillness sectors hit hard.
+Push Vanguard Mk II to full Pale Drift combat spec -- the outer Stillness sectors hit hard.
 
 #(NEED_THRUSTERS_1) starbase-175.ogg
-Bolt on at least 5 or 6 Fusion Thrusters -- speed saves both fuel in HyperSpace and lives in combat.
+Bolt on at least 5 or 6 Rift-Shear Thrusters -- speed saves both fuel in HyperSpace and lives in combat.
 
 #(NEED_THRUSTERS_2) starbase-176.ogg
-Max out your Fusion Thruster bays so you can outrun Void-Shard rift-discs at the Threshold.
+Max out your Rift-Shear Thruster bays so you can outrun Void-Shard rift-discs inside Under-Space.
 
 #(NEED_TURN_1) starbase-177.ogg
-Add Turning Jets so the Vanguard pivots cleanly against agile Drift escorts.
+Add Gyro-Phase Vanes so Vanguard Mk II pivots cleanly against agile Drift interceptors.
 
 #(NEED_TURN_2) starbase-178.ogg
-Fill out your Turning Jet slots for razor-sharp dogfight agility.
+Fill out your Gyro-Phase Vane slots for razor-sharp dogfight agility.
 
 #(NEED_GUNS_1) starbase-179.ogg
-Mount reliable forward cannons so the Vanguard can hold its own if escorts fall.
+Mount extra Rift-Arc Repeaters or an Antimatter Bomb Thrower so Vanguard Mk II holds its own in combat.
 
 #(NEED_GUNS_2) starbase-180.ogg
-Upgrade to heavy Precursor weaponry -- Fusion Blasters and Hellbore Cannons shred Void-Shards.
+Upgrade to heavy Pale Drift ordnance -- Singularity Lances and Hellfire Plasma Cannons shred Void-Shards!
 
 #(NEED_CREW_1) starbase-181.ogg
-Recruit at least 50 crew aboard the Vanguard before venturing deep into the Drift.
+Recruit at least 50 crew in Stasis Pods aboard Vanguard Mk II before venturing deep into the Drift.
 
 #(NEED_CREW_2) starbase-182.ogg
-Carry closer to 200 crew pods if you plan to assault the Threshold cordon directly.
+Carry closer to 200 crew in Stasis Pods if you plan to assault the Under-Space Tethers directly.
 
 #(NEED_FUEL_1) starbase-183.ogg
-Expand your Fuel Tanks to at least 50 units for longer HyperSpace legs.
+Expand your Fuel Cells (or refine Radioactives in MANIFEST -> CARGO!) for longer HyperSpace legs.
 
 #(NEED_FUEL_2) starbase-184.ogg
-Aim for 150+ fuel capacity (or tune your Pale Door Key to 1 fuel/jump at Falayalaralfali!).
+Install Quasi-Cell Fuel Pods for 100-unit bays and full-spectrum mineral-to-fuel refining!
 
 #(NEED_STORAGE_1) starbase-185.ogg
-Add extra Storage Bays so your planetary landers can haul more mineral RU per trip.
+Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien [TRADE] barter.
 
 #(NEED_LANDERS_2) starbase-186.ogg
-Never undock without at least one Planetary Lander -- Anchor relics wait on alien surfaces.
+Never undock without at least one Drift Survey Lander -- Fatigue Black Boxes and beacons wait on alien surfaces.
 
 #(NEED_LANDERS_1) starbase-187.ogg
-Carry spare Landers in case hazardous Drift storms claim one on a ruin run.
+Carry spare Drift Survey Landers in case hazardous storms claim one on a ruin run.
 
 #(NEED_DYNAMOS_1) starbase-188.ogg
-Install at least one Dynamo Unit so your weapons recharge swiftly in combat.
+Install a Drift-Core Refinery -- it speeds weapon recharge AND lets you refine ALL 8 mineral tiers into fuel!
 
 #(NEED_DYNAMOS_2) starbase-189.ogg
-Stack multiple Dynamo Units or Shiva Furnaces -- sustained firepower is vital at the Threshold.
+Stack Drift-Core Refineries or Veshari Resonance Cores -- sustained Hellfire Plasma fire is vital in Under-Space!
 
 #(NEED_POINT) starbase-190.ogg
-Bolt on Point-Defense Lasers -- they swat incoming Void-Shard blades and missiles right out of space.
+Bolt on an Antimatter Bomb Thrower right in Lantern Outfit -- press Special to hurl shockwave bombs AND zap enemy missiles!
 
 #(have_minerals)
 Laleel, we have Drift minerals ready to offload.

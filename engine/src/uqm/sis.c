@@ -38,6 +38,7 @@
 #include "libs/log.h"
 #include "hyper.h"
 #include "gameopt.h"
+#include "pd5_testbridge.h"
 #include <math.h>
 
 #include <stdio.h>
@@ -297,10 +298,13 @@ DrawSISMessageEx (const UNICODE *pStr, SIZE CurPos, SIZE ExPos,
 							LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x)),
 							LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y)));
 
-					pStr = GAME_STRING (NAVIGATION_STRING_BASE + 1);
-							// "QuasiSpace"
+					pStr = PD5_HAS (PD5_IN_UNDERSPACE)
+							? "UNDER-SPACE (BELOW)"
+							: GAME_STRING (NAVIGATION_STRING_BASE + 1);
+							// "QuasiSpace" or "UNDER-SPACE (BELOW)"
 
-					if (GET_GAME_STATE (ARILOU_HOME_VISITS)
+					if (!PD5_HAS (PD5_IN_UNDERSPACE)
+						&& GET_GAME_STATE (ARILOU_HOME_VISITS)
 						&& (Log.x == ARILOU_HOME_X
 						&& Log.y == ARILOU_HOME_Y))
 					{
@@ -315,6 +319,8 @@ DrawSISMessageEx (const UNICODE *pStr, SIZE CurPos, SIZE ExPos,
 				break;
 		}
 	}
+
+	pd5_test_record_sis_msg (pStr);
 
 	if (!(flags & DSME_MYCOLOR))
 		SetContextForeGroundColor (SIS_MESSAGE_TEXT_COLOR);
@@ -591,6 +597,8 @@ DrawStatusMessage (const UNICODE *pStr)
 		}
 		pStr = buf;
 	}
+
+	pd5_test_record_status_msg (pStr);
 
 	t.baseline.x = (STATUS_MESSAGE_WIDTH >> 1);
 	t.baseline.y = STATUS_MESSAGE_HEIGHT - RES_SCALE (1);

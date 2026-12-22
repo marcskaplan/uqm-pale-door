@@ -42,6 +42,7 @@
 #include "gameopt.h"
 #include "sounds.h"
 #include "libs/reslib.h"
+#include "pd5_testbridge.h"
 
 #include <time.h>//required to use 'srand(time(NULL))'
 
@@ -643,6 +644,14 @@ InitGameStructures (void)
 	GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
 	GLOBAL_SIS (FuelOnBoard) = 50 * FUEL_TANK_SCALE;
 
+	/* Initial Pale Drift debris survey sample recovered across the Pale Door:
+	 * lets players test Caretaker Laleel's Lantern mineral offload or the
+	 * shipboard Cargo Fuel Refinery right from minute 1. */
+	GLOBAL_SIS (ElementAmounts[COMMON]) = 5;
+	GLOBAL_SIS (ElementAmounts[PRECIOUS]) = 5;
+	GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 5;
+	GLOBAL_SIS (TotalElementMass) = 15;
+
 	/* Beyond the Pale Door: skip vanilla Sol tutorial gates AND start with the
 	 * Arilou Pale Door Key (QuasiSpace Portal Spawner) already mounted on Vanguard! */
 	SET_GAME_STATE (PROBE_MESSAGE_DELIVERED, 1);
@@ -653,6 +662,7 @@ InitGameStructures (void)
 	SET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP, 1);
 
 	loadGameCheats ();
+	pd5_test_init ();
 
 	InitQueue (&GLOBAL (stowed_ship_q),
 			MAX_STOWED_SHIPS, sizeof (SHIP_FRAGMENT));
@@ -677,12 +687,14 @@ InitGameStructures (void)
 	GLOBAL (ModuleCost[FUEL_TANK]) = 500 / MODULE_COST_SCALE;
 	GLOBAL (ModuleCost[DYNAMO_UNIT]) = 2000 / MODULE_COST_SCALE;
 	GLOBAL (ModuleCost[GUN_WEAPON]) = 2000 / MODULE_COST_SCALE;
+	/* Pale Drift 5.0: Antimatter Bomb Thrower + Aegis Arc engineered at The Lantern! */
+	GLOBAL (ModuleCost[ANTIMISSILE_DEFENSE]) = 3000 / MODULE_COST_SCALE;
 
 	GLOBAL_SIS (NumLanders) = 2;
 
 	utf8StringCopy (GLOBAL_SIS (ShipName),
 			sizeof (GLOBAL_SIS (ShipName)),
-			"Vanguard");
+			"Vanguard II");
 	utf8StringCopy (GLOBAL_SIS (CommanderName),
 			sizeof (GLOBAL_SIS (CommanderName)),
 			"Captain");
@@ -721,6 +733,13 @@ InitGameStructures (void)
 			SET_GAME_STATE (STARBASE_AVAILABLE, 1);
 			SET_GAME_STATE (STARBASE_VISITS, 1);
 
+			/* Unlock Krell's exotic Pale Drift blueprints for mid/late chapters */
+			GLOBAL (ModuleCost[BLASTER_WEAPON]) = 4000 / MODULE_COST_SCALE;
+			GLOBAL (ModuleCost[CANNON_WEAPON]) = 6000 / MODULE_COST_SCALE;
+			GLOBAL (ModuleCost[TRACKING_SYSTEM]) = 5000 / MODULE_COST_SCALE;
+			GLOBAL (ModuleCost[HIGHEFF_FUELSYS]) = 1000 / MODULE_COST_SCALE;
+			GLOBAL (ModuleCost[SHIVA_FURNACE]) = 4000 / MODULE_COST_SCALE;
+
 			if (chap == 2)
 			{
 				/* Ch 2: The Siphon Conspiracy — arrive at Korrak Furnace with Carrier Log to confront Krag! */
@@ -732,14 +751,19 @@ InitGameStructures (void)
 				GLOBAL_SIS (ModuleSlots[4]) = CREW_POD;
 				GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
 				GLOBAL_SIS (ModuleSlots[9]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[11]) = ANTIMISSILE_DEFENSE; /* Antimatter Bomb Thrower! */
 				GLOBAL_SIS (ModuleSlots[12]) = DYNAMO_UNIT;
 				GLOBAL_SIS (ModuleSlots[13]) = TRACKING_SYSTEM;
 				GLOBAL_SIS (ModuleSlots[14]) = BLASTER_WEAPON;
 				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
 				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
-				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (FuelOnBoard) = 85 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 12000;
 				GLOBAL_SIS (NumLanders) = 3;
+				GLOBAL_SIS (ElementAmounts[COMMON]) = 15;
+				GLOBAL_SIS (ElementAmounts[PRECIOUS]) = 15;
+				GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 10;
+				GLOBAL_SIS (TotalElementMass) = 40;
 
 				PD5_SET (PD5_CLUE_RELAY_LOG);
 				SET_GAME_STATE (BURV_BROADCASTERS, 1);
@@ -763,6 +787,7 @@ InitGameStructures (void)
 				GLOBAL_SIS (ModuleSlots[4]) = CREW_POD;
 				GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
 				GLOBAL_SIS (ModuleSlots[9]) = STORAGE_BAY;
+				GLOBAL_SIS (ModuleSlots[10]) = ANTIMISSILE_DEFENSE; /* Antimatter Bomb Thrower! */
 				GLOBAL_SIS (ModuleSlots[11]) = SHIVA_FURNACE;
 				GLOBAL_SIS (ModuleSlots[12]) = DYNAMO_UNIT;
 				GLOBAL_SIS (ModuleSlots[13]) = TRACKING_SYSTEM;
@@ -815,14 +840,16 @@ InitGameStructures (void)
 				GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
 				GLOBAL_SIS (ModuleSlots[10]) = HIGHEFF_FUELSYS;
 				GLOBAL_SIS (ModuleSlots[11]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[12]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[13]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[12]) = ANTIMISSILE_DEFENSE; /* Antimatter Bomb Thrower! */
+				GLOBAL_SIS (ModuleSlots[13]) = SHIVA_FURNACE;       /* Veshari Resonance Core! */
 				GLOBAL_SIS (ModuleSlots[14]) = TRACKING_SYSTEM;
-				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
-				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
+				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;       /* Hellfire Plasma Cannon! */
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY;
 				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 38000;
 				GLOBAL_SIS (NumLanders) = 4;
+				for (k = 0; k < NUM_ELEMENT_CATEGORIES; ++k) GLOBAL_SIS (ElementAmounts[k]) = 0;
+				GLOBAL_SIS (TotalElementMass) = 0;
 
 				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
@@ -877,17 +904,19 @@ InitGameStructures (void)
 				GLOBAL_SIS (ModuleSlots[7]) = BOMB_MODULE_4;
 				GLOBAL_SIS (ModuleSlots[8]) = BOMB_MODULE_5;
 				GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
-				/* High-end endgame combat bays (slots 10..15) */
+				/* High-end endgame Pale Drift combat bays (slots 10..15) */
 				GLOBAL_SIS (ModuleSlots[10]) = HIGHEFF_FUELSYS;
 				GLOBAL_SIS (ModuleSlots[11]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[12]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[13]) = DYNAMO_UNIT;
+				GLOBAL_SIS (ModuleSlots[12]) = ANTIMISSILE_DEFENSE; /* Antimatter Bomb Thrower! */
+				GLOBAL_SIS (ModuleSlots[13]) = SHIVA_FURNACE;       /* Veshari Resonance Core! */
 				GLOBAL_SIS (ModuleSlots[14]) = TRACKING_SYSTEM;
-				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
-				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
+				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;       /* Hellfire Plasma Cannon! */
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY;
 				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 50000;
 				GLOBAL_SIS (NumLanders) = 4;
+				for (k = 0; k < NUM_ELEMENT_CATEGORIES; ++k) GLOBAL_SIS (ElementAmounts[k]) = 0;
+				GLOBAL_SIS (TotalElementMass) = 0;
 
 				PD5_SET (PD5_IN_UNDERSPACE | PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3

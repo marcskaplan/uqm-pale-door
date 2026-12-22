@@ -1814,11 +1814,16 @@ UpdateCursorInfo (UNICODE *prevbuf)
 	pt.y = UNIVERSE_TO_DISPY (cursorLoc.y);
 
 	SDPtr = BestSDPtr = 0;
-	while ((SDPtr = FindStar (SDPtr, &cursorLoc, 75, 75)))
+	while ((SDPtr = FindStar (SDPtr, &cursorLoc,
+			PD5_HAS (PD5_IN_UNDERSPACE) ? 260 : 75,
+			PD5_HAS (PD5_IN_UNDERSPACE) ? 260 : 75)))
 	{
-		if (UNIVERSE_TO_DISPX (SDPtr->star_pt.x) == pt.x
-				&& UNIVERSE_TO_DISPY (SDPtr->star_pt.y) == pt.y
-				&& (BestSDPtr == 0
+		COORD sx = UNIVERSE_TO_DISPX (SDPtr->star_pt.x);
+		COORD sy = UNIVERSE_TO_DISPY (SDPtr->star_pt.y);
+		BOOLEAN hit = PD5_HAS (PD5_IN_UNDERSPACE)
+				? (abs (sx - pt.x) <= RES_SCALE (6) && abs (sy - pt.y) <= RES_SCALE (6))
+				: (sx == pt.x && sy == pt.y);
+		if (hit && (BestSDPtr == 0
 				|| STAR_TYPE (SDPtr->Type) >= STAR_TYPE (BestSDPtr->Type)))
 			BestSDPtr = SDPtr;
 	}
@@ -1829,8 +1834,11 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		BYTE whichPortal = BestSDPtr->Postfix - 133;
 
 		// A star is near the cursor:
-		// Snap cursor onto star
-		cursorLoc = BestSDPtr->star_pt;
+		// Snap cursor onto star (skip magnetic pull in Under-Space so cursor never gets trapped)
+		if (!PD5_HAS (PD5_IN_UNDERSPACE)
+				|| (UNIVERSE_TO_DISPX (BestSDPtr->star_pt.x) == pt.x
+				&& UNIVERSE_TO_DISPY (BestSDPtr->star_pt.y) == pt.y))
+			cursorLoc = BestSDPtr->star_pt;
 		
 		if (PD5_HAS (PD5_IN_UNDERSPACE))
 		{
@@ -1934,7 +1942,7 @@ UpdateCursorInfo (UNICODE *prevbuf)
 			cursorLoc.y = MAX_Y_UNIVERSE;
 	}
 
-	if (GET_GAME_STATE (ARILOU_SPACE))
+	if (GET_GAME_STATE (ARILOU_SPACE) && !PD5_HAS (PD5_IN_UNDERSPACE))
 	{
 		POINT ari_pt;
 
@@ -1966,6 +1974,7 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		if (BestSDPtr)
 		{
 			if (optShowVisitedStars
+					&& !PD5_HAS (PD5_IN_UNDERSPACE)
 					&& isStarMarked (starIndex (BestSDPtr->star_pt),
 						"VISITED"))
 			{
@@ -2001,9 +2010,10 @@ UpdateCursorInfo (UNICODE *prevbuf)
 				SetContext (OldContext);
 			}
 			else
-			{	// In QS, don't display star search button - the search is
-				// unusable.
-				strcpy (buf, GAME_STRING (NAVIGATION_STRING_BASE + 1));
+			{	// In QS or Under-Space, display realm title
+				strcpy (buf, PD5_HAS (PD5_IN_UNDERSPACE)
+						? "UNDER-SPACE (BELOW)"
+						: GAME_STRING (NAVIGATION_STRING_BASE + 1));
 				DrawSISMessage (buf);
 			}
 		}

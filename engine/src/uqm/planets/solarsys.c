@@ -43,6 +43,7 @@
 #include "../state.h"
 #include "../uqmdebug.h"
 #include "../save.h"
+#include "../pd5_testbridge.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/mathlib.h"
@@ -1941,6 +1942,36 @@ IP_frame (void)
 {
 	BOOLEAN locChange;
 	SIZE newRadius;
+	int tCmd, tA1, tA2, tA3;
+
+	if (pd5_test_poll_ip_command (&tCmd, &tA1, &tA2, &tA3))
+	{
+		if (tCmd == PD5_TCMD_DOCK_STARBASE
+				&& CurStarDescPtr && CurStarDescPtr->Index == SOL_DEFINED)
+		{
+			PLANET_DESC *lanternPrime = &pSolarSysState->PlanetDesc[2];
+			if (playerInInnerSystem () && pSolarSysState->pOrbitalDesc != lanternPrime)
+				leaveInnerSystem (pSolarSysState->pOrbitalDesc);
+			if (!playerInInnerSystem ())
+				enterInnerSystem (lanternPrime);
+			enterOrbital (&pSolarSysState->MoonDesc[0]);
+			return;
+		}
+		else if (tCmd == PD5_TCMD_ORBIT_WORLD
+				&& tA1 >= 0 && tA1 < (int)pSolarSysState->SunDesc[0].NumPlanets)
+		{
+			PLANET_DESC *targetPlanet = &pSolarSysState->PlanetDesc[tA1];
+			if (playerInInnerSystem () && pSolarSysState->pOrbitalDesc != targetPlanet)
+				leaveInnerSystem (pSolarSysState->pOrbitalDesc);
+			if (!playerInInnerSystem ())
+				enterInnerSystem (targetPlanet);
+			if (tA2 >= 0 && tA2 < (int)targetPlanet->NumPlanets)
+				enterOrbital (&pSolarSysState->MoonDesc[tA2]);
+			else
+				enterOrbital (targetPlanet);
+			return;
+		}
+	}
 
 	SetContext (SpaceContext);
 	ProcessShipControls ();

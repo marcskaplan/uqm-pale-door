@@ -36,6 +36,7 @@
 #include "planets/planets.h"
 #include <math.h>
 #include "util.h"
+#include "pd5_testbridge.h"
 
 
 static void CleanupAfterStarBase (void);
@@ -544,12 +545,16 @@ VisitStarBase (void)
 		SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, (BYTE)~0);
 	}
 
+	pd5_test_set_in_starbase (TRUE);
+
 	memset (&MenuState, 0, sizeof (MenuState));
 	MenuState.InputFunc = DoStarBase;
 	
 	OldContext = SetContext (ScreenContext);
 	DoInput (&MenuState, TRUE);
 	SetContext (OldContext);
+
+	pd5_test_set_in_starbase (FALSE);
 
 	SetStatusMessageMode (prevMsgMode);
 	CleanupAfterStarBase ();
