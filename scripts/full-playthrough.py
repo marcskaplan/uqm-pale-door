@@ -519,19 +519,23 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 time.sleep(0.85)
             st_land = page.evaluate("() => window.__uqmTest.waitFor(s => s.inLander === true, 15000)")
             print(f"  Drift Lander touched down on {ptype}! (landerBio={st_land['landerBio']}, landerMineral={st_land['landerMineral']})")
-            time.sleep(1.0 if fast else 2.2)
+            time.sleep(0.35)
+            # Position beside live xenofauna & fire stun immediately so no spawn-camped predator eats idle lander!
+            page.evaluate("() => window.__uqmTest.landerCollect(2)")
+            time.sleep(0.55)
             page.screenshot(path=str(shots_dir / "02c_lander_surface_xenofauna.png"))
 
-            # Stun & collect animated alien lifeform (BIOLOGICAL_SCAN = 2)
+            # Scoop cyan bio-stasis canister & capture animated alien lifeform (BIOLOGICAL_SCAN = 2)
             for attempt in range(8):
                 st_l = page.evaluate("() => window.__uqmTest.getState()")
                 if st_l.get("landerBio", 0) > 0:
                     break
                 page.evaluate("() => window.__uqmTest.landerCollect(2)")
-                time.sleep(0.55)
+                time.sleep(0.50)
             st_l = page.evaluate("() => window.__uqmTest.getState()")
             print(f"  Xenofauna bio-harvest: landerBio={st_l['landerBio']} (captured animated lifeform!)")
             page.screenshot(path=str(shots_dir / "02d_lander_bio_capture.png"))
+            time.sleep(0.4 if fast else 1.2)
 
             # Also harvest a mineral deposit (MINERAL_SCAN = 0)
             for attempt in range(3):
