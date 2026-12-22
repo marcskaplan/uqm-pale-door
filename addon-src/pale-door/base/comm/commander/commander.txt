@@ -10,10 +10,10 @@ That nearly drains our auxiliary tanks, Captain -- fly carefully until the main 
 Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
-Easy, Captain -- hold fire! This is Caretaker Laleel aboard The Lantern.
-Your Vanguard Mk II just tore clean through the Pale Door from forty thousand
-light-years away! Spatial shear scorched your plating and ripped off nearly
-every Orion-Arm weapon bay, dynamo, and shield module on the way across.
+Easy, Captain -- wipe your boots on the airlock mat and hold fire!
+Caretaker Laleel here, minding The Lantern. You just rattled every pipe
+in the sector tearing through that draft from forty thousand light-years
+away. Spatial shear peeled your Orion-Arm weapons clean off the ribs.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
 Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
@@ -44,9 +44,9 @@ Fabricating a fresh planetary lander strains our reserve alloys, yet we cannot s
 the Pale Drift without one. Deploying replacement lander to your hangar now.
 
 #(THIS_MAY_SEEM_SILLY) commander-011.ogg
-Before you cast off into the Pale Drift, Captain, our beacon needs a banner to broadcast
-to every survivor, trader, and splinter-fleet listening in the dark.
-What shall we name this new coalition beyond the Pale Door?
+Before I hand you the frontier charts and turn you loose on the dark
+hallways, Captain, my filing cabinet needs a name for whatever little
+exterminator crew -- ah, coalition -- you're putting together out here.
 
 #(OK_THE_NAFS) commander-012.ogg
 The Pale Watch. A steady flame against the Numbness. I like the sound of that, Captain.
@@ -100,17 +100,19 @@ for just 3 fuel to slip directly into QuasiSpace and ride our 15-portal web acro
 Two Arilou Skiffs are already flying your wing.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-Four years ago, in 2155, you sacrificed your original Precursor flagship inside
-the Ur-Quan Sa-Matra to save Earth -- so Starbase and the Chmmr built this
-second drydock hull, Vanguard Mk II, to study the anomaly left behind. Nobody
-knew that blast cracked QuasiSpace down into a third realm: Under-Space.
+Don't play modest with an old housekeeper, Captain. When you shattered
+the Sa-Matra back in 2155, a sliver of that blast stayed stuck behind
+your ears -- permanently out of phase with normal space. Earth and the
+Chmmr didn't build Vanguard Mk II as a monument in Vela; they built a
+tuning fork, and your skull is the biological key stabilizing its drive.
 
 #(URQUAN_LEFT) commander-026.ogg
-Your hull frame survived, and our Arilou drydocks can refit Vanguard Mk II with
-native Pale Drift war-tech -- including Antimatter Bomb Throwers right here in
-Outfit, plus Hellfire Plasma Cannons and Singularity Lances from Trader Krell.
-To close the Scar forever, unravel the Siphon Conspiracy, forge the Abyssal
-Siphon with the Androsynth, and awaken the Lattice Architects via two Beacons!
+In 2159, the Pale Door didn't grab you by bad luck -- it snapped onto
+your 2155 pitch like a magnet the second you lit the drive. Our Arilou
+Waystation wasn't caught by accident either; we tried to intercept you
+before you crossed the cellar threshold, and got dragged right in with
+you. Now we've got drafts in the ceiling and houseguests who refuse to
+take their shoes off.
 
 #(BASE_ON_MOON) commander-027.ogg
 To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.
@@ -193,10 +195,11 @@ Spoken like the hero who broke the Sa-Matra. The Lantern's dockyards and refit b
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-Dock at The Lantern whenever you need to sell mined minerals, mount Drift-Core
-Refineries (which turn raw ore directly into fuel in your Cargo hold!), or
-install Antimatter Bomb Throwers. You can also barter ore for fuel with any
-friendly Drift ship! Start with Arc 1 at the Dead Relay and Factor Krag!
+Come dock at The Lantern, have a mug of warm tea, and let me patch the
+plumbing on your Mk II hull. You can sell mined ore here, refine fuel
+inside MANIFEST -> CARGO, or bolt on loud Drift weapons -- though fair
+warning: the louder you outfit that tuning fork, the easier it is for
+downstairs to hear you. Start with the Dead Relay and Factor Krag.
 
 #(overthrow_evil_aliens) 
 We will outthink the Bleed, Laleel. Ride QuasiSpace, gather the Five Anchors, and learn every secret this Drift hides.

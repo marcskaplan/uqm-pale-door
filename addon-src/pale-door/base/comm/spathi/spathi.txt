@@ -119,11 +119,11 @@ So naturally, I was conducting an authorized panic-inspection of your flagship's
 So you literally stowed away on the Vanguard and crashed on Quiet Rim?
 
 #(WHEN_URQUAN_ARRIVED)	spathi-014.ogg
-I prefer the term 'unscheduled tactical hitchhiking,' Captain!
-One minute I was sampling Earth's surprisingly delicious emergency ration bars in Bay Four;
-the next minute the Arilou ripped open that glowing Pale Door, a QuasiSpace fatigue-storm
-shook the hull like a maraca, and my Eluder pod popped out of the hangar straight into
-this freezing sixth planet!
+Don't look at me, Captain! I was peacefully hiding in a supply locker
+near Vela when your brand-new 'tuning fork' Vanguard lit its engines
+and got yanked sideways through the Pale Door like a ferrous spoon!
+Even Laleel's Arilou Waystation tried to tackle you and got sucked in!
+Do you have ANY idea how loud your brain hums on Spathi panic sensors?!
 
 #(where_are_urquan)
 Have you seen any Ur-Quan or Void-Shards out here in the Drift?

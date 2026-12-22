@@ -343,6 +343,7 @@ Zombies (RESPONSE_REF R)
 		else if (PLAYER_SAID (R, what_about_tpet))
 		{
 			NPCPhrase (WHAT_TPET);
+			PD5_SET (PD5_JAMMER_DECODED);
 
 			DISABLE_PHRASE (what_about_tpet);
 			LastStack = 3;
@@ -358,9 +359,26 @@ Zombies (RESPONSE_REF R)
 		{
 			NPCPhrase (THEN_DIE);
 
-			setSegue (Segue_hostile);
-			SET_GAME_STATE (KNOW_UMGAH_ZOMBIES, 1);
-			SET_GAME_STATE (UMGAH_VISITS, 0);
+			if (PD5_HAS (PD5_JAMMER_DECODED))
+			{
+				/* Pale Drift 7.0: Peaceful Decode Path — preserve Cult lullaby & receive Tuning Matrix! */
+				PD5_SET (PD5_JAMMER_BROKEN);
+				SET_GAME_STATE (ULTRON_CONDITION, 4);
+				SET_GAME_STATE (ROSY_SPHERE, 1);
+				SET_GAME_STATE (AQUA_HELIX, 1);
+				SET_GAME_STATE (CLEAR_SPINDLE, 1);
+				SET_GAME_STATE (TALKING_PET, 1);
+				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
+				SetRaceAllied (DRUUGE_SHIP, TRUE);
+				PushBackStillness (60);
+				setSegue (Segue_peace);
+			}
+			else
+			{
+				setSegue (Segue_hostile);
+				SET_GAME_STATE (KNOW_UMGAH_ZOMBIES, 1);
+				SET_GAME_STATE (UMGAH_VISITS, 0);
+			}
 			return;
 		}
 

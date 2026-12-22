@@ -6,8 +6,10 @@ We are the Mycelid Chorus -- the fungal archivists of the Pale Drift.
 A living mind un-touched by the Numbness! How rare, how loud, how fragrant with memory!
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	supox-002.ogg
-Welcome to Spore-Heart, star-traveler! Our memory-forest remembers ten thousand seasons
-of the Pale Drift -- though the Bleed is poisoning our outer roots.
+Gentle roots greet the Un-Erased Captain of Vanguard Mk II. Even across
+forty thousand light-years, our mycelia feel the 2155 hum vibrating
+inside your keel -- and we feel the frontier stars dimming into grey
+static one by one as Drifting Silence creeps inward.
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	supox-003.ogg
 Tread gently over our canopy, friend. Our roots are aching for the song of the Veshari Great Chime.
@@ -135,8 +137,11 @@ Nobody jokes about sautéing the Mycelid Chorus! Prepare to be thoroughly mulche
 Good news -- we've found all three crystal nodes and restored the Great Chime!
 
 #(GOOD_GIVE_TO_UTWIG)	supox-023.ogg
-OH! Listen to the soil hum beneath our <% comm.getColor("green", "supox") %> star!
-The Great Chime is whole! Hurry -- carry it to the Veshari elders at <% comm.getStarName("Beta Aquarii", "utwig") %>!
+Our <% comm.getColor("green", "supox") %> spore-memory remembers when
+the Static Cult's white noise actually lulled Below to sleep, and when
+Krag's pipes kept the pressure steady! Return the Veshari Tuning Matrix
+to Cantor Sola -- whether by peaceful decode or steel -- and we will
+anchor our roots beside you!
 
 #(look_i_repaired_lots)
 Check our resonance scan -- the Great Chime is almost completely restored!

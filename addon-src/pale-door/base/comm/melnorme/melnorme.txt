@@ -706,27 +706,24 @@ crafted a neural-static torus that renders starship crews immune to Below's ment
 and proves your Oath to the Iron Penitents and Lattice Architects!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
-THE FIRST CRACK IN QUASISPACE: Long before humanity ever left Sol, the Precursors built
-QuasiSpace as a silent shortcut between the spiral arms -- threading fifteen Anchor Portals
-through the membrane between universes. For a million years the corridors held.
-Then something *Below* noticed the warm resonance of Precursor minds crossing overhead,
-and pressed a single pale finger against the glass. That hairline crack became the Threshold.
+A fascinating piece of suppressed Vela telemetry, Captain: after 2155,
+every medical scan showed an impossible phase-echo clinging to your
+neural signature. Earth and the Chmmr built Vanguard Mk II around YOU
+as a living tuning fork -- and every high-grade weapon I sell you
+amplifies that hum right down into Under-Space. Caveat emptor!
 
 #(OK_BUY_HISTORY_6)	melnorme-120.ogg
-THE FIVE HARMONIC ANCHORS: To stop the Bleed from draining TrueSpace dry, the Precursors
-forged Five Harmonic Anchors -- crystal chimes, neural-static wards, solar flare modulators,
-and a central Harmonic Core tuned to chaotic living thought.
-Yet even Precursor minds were too orderly, too mathematically pure: the Stillness began
-learning their chords. Rather than go Numb, the Precursors seeded ten Rainbow Beacons as an
-evacuation breadcrumb trail -- and left the Lattice Architects asleep at the Forge to wait for
-a louder, messier heir.
+You think Factor Krag is a cartoon villain? Ha! His Section 4 Rift
+Maintenance spreadsheets are the only engineering keeping the Siphon
+from collapsing the Stillness Frontier like an empty soup tin. And the
+Static Cult's butchered poetry? A century-old lullaby your loud hull
+just accidentally interrupted!
 
 #(OK_BUY_HISTORY_7)	melnorme-121.ogg
-THE ARILOU SCHISM: When the Precursors vanished down the Rainbow Trail, the Arilou Lalee'lay
-inherited their QuasiSpace sanctuary of Falayalaralfali -- and immediately split in two.
-The *Sleepers* argued they should dim their minds and hide in silence so Below would pass over.
-The *Watchers* -- Caretaker Laleel's faction -- secretly spent millennia nudging a stubborn,
-chaotic young species on Earth, praying human mental static could one day shatter the Stillness.
+And as for Caretaker Laleel's charming 'lighthouse keeper' routine at
+The Lantern? Pure Arilou misdirection, Captain. She's a retired warden
+leaving a nightlight on so the amber graveyard downstairs won't look
+up -- and she's using your tuning fork as a discount exterminator!
 
 #(OK_BUY_HISTORY_8)	melnorme-122.ogg
 THE ELEVENTH RAINBOW WORLD: Every Melnorme Guild Master knows there are ten Rainbow Worlds

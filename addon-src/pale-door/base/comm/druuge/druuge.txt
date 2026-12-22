@@ -42,10 +42,10 @@ Hah! Smart captain! Never arm-wrestle a Korrak Dredger over prime salvage!
 Whoa there -- your escort bay is packed solid! Clear a slot before buying a Korrak Dredger!
 
 #(TRADE_FOR_SPHERE)	druuge-008.ogg
-Smart pragmatism, Captain. Hand over 2,500 RU salvage credit and I'll
-transfer the intact Veshari Tuning Matrix straight to your hold along
-with two Korrak Dredgers. No Static Cult dogfight -- though Root-Speaker
-Moss of the Mycelids won't forgive you for skipping the Jammer.
+Finally, an Orion-Arm captain who respects a balanced ledger! Remit
+2,500 RU to cover my bleed-off escrow and I'll transfer the intact
+Veshari Tuning Matrix plus two Korrak Dredgers right now -- zero Cult
+dogfight, though Root-Speaker Moss will be furious we skipped Beta Orionis.
 
 #(no_way)
 Pass. Keep your furnace-deals for someone else.
@@ -65,9 +65,9 @@ One singing Chime Sphere, crated in asbestos foam, heading straight to your hold
 Remind me what makes that Chime Sphere worth 2,500 RU.
 
 #(SPHERE_IS)	druuge-011.ogg
-It's the complete Veshari Tuning Matrix -- no three-piece scavenger hunt
-required. Deliver it to Cantor Sola at Bell-Spire and they'll hand over
-the Harmonic Core on the spot.
+It's the complete Veshari Tuning Matrix -- insured, calibrated, and
+tagged Form 7-A. Hand it to Cantor Sola at Bell-Spire and they'll hand
+over the Harmonic Core before you can say 'underwriting surcharge.'
 
 #(WE_SELL_FOR_CREW)	druuge-012.ogg
 For the Chime Sphere we take 2,500 RU straight from your Lantern ledger -- zero crew lost!
@@ -136,9 +136,9 @@ Hah! Careful where you point those three prongs, Captain --
 last apprentice who tapped it blew out every lightbulb on Deck 4! Enjoy your genuine Drift relic!
 
 #(BOUGHT_SPHERE)	druuge-025.ogg
-Pleasure doing mercenary business, Captain! The intact Veshari Tuning
-Matrix and two Korrak Dredgers are yours. Fly straight to Cantor Sola
-at Bell-Spire to claim your Harmonic Core!
+Escrow cleared and stamped in triplicate! The intact Veshari Tuning
+Matrix and two Korrak Dredgers are yours, Captain. Deliver it to Cantor
+Sola -- and for mercy's sake, keep my spreadsheets intact down Below!
 
 #(repeat_what_to_sell)
 Run down your Korrak salvage inventory one more time.
@@ -195,41 +195,56 @@ Claim-jumpers! Scrap-thieves! Sound the Foundry sirens and light 'em up!
 We remember what you pulled, pirate! Today your Precursor hull feeds the Korrak smelters!
 
 #(INITIAL_TRADE_WORLD_HELLO)	druuge-037.ogg
-Factor Krag of the Korrak Syndicate, Captain. Put your cannons away.
-Everyone in the Drift blames me for draining the Veshari Tuning Matrix,
-yet nobody asks who put a gun to our furnaces. Got salvage or proof?
+Factor Krag, Korrak Foundry Compliance & Salvage, Captain. Stow your
+heroic posture and show me a Form 14-C Docking Variance! Do you have
+any idea what your little dimensional rift did to my Q3 shipping
+margins?! My foundry insurance is void, the Veshari are weeping on
+channel four, and now a fancy Orion-Arm hero shows up without an appointment!
 
 #(SSQ_TRADE_WORLD_HELLO_1)	druuge-038.ogg
-Back at the Korrak Trade Spire! Every relic has a price -- what are you spending?
+Back again, Captain Reyes? Please tell me you brought signed customs
+manifests -- or at least enough ore to balance my pressure-bleed ledger.
 
 #(SSQ_TRADE_WORLD_HELLO_2)	druuge-039.ogg
-The smelters never sleep, Captain. Ready to trade salvage for Precursor hardware?
+Oh, wonderful -- the Un-Erased celebrity himself! Try not to hum at
+2155 pitch near my smelting scales; it throws off the tare weight.
 
 #(SSQ_TRADE_WORLD_HELLO_3)	druuge-040.ogg
-Mind the slag-vents and open your cargo manifest, Captain!
+Factor Krag speaking. Before you lecture me about cosmic horror, kindly
+note that cosmic horror is NOT a covered peril under Section 4 of our
+Rift Maintenance Accord. State your trade or file in triplicate.
 
 #(SSQ_TRADE_WORLD_HELLO_4)	druuge-041.ogg
-Korrak Syndicate Trading Floor open! No Stillness allowed on the docks!
+You're either here to barter minerals for fuel or to wreck another
+spreadsheet, Captain. Let's make it quick -- my pressure valves are redlining.
 
 #(whats_up_at_trade_world)
 What's the latest word on the Korrak Prime docks?
 
 #(GEN_INFO_AT_TRADE_WORLD_1)	druuge-042.ogg
-Word on the scrap-lanes: the Stillness is swallowing the outer constellations one by one.
-Makes Precursor Anchors worth triple what they were last season!
+Everyone calls me a greedy scrap-lord because I charge tariffs and
+hoard fuel! Nobody asks who pays the coolant bills on a controlled
+harmonic bleed-off! If the Siphon stops cold, pressure differential
+flattens forty star systems -- and guess whose policy doesn't cover
+'catastrophic cellar implosion'? Mine!
 
 #(GEN_INFO_AT_TRADE_WORLD_2)	druuge-043.ogg
-The Veshari bell-makers went completely silent after we stripped their Great Chime.
-Heard the other two crystals drifted to silent ruins at <% comm.getStarName("Gamma Krueger", "pkunk") %>
-and <% comm.getStarName("Zeta Draconis", "aqua helix") %>!
+You fancy Orion-Arm heroes fly in here waving Precursor tuning forks,
+never filing an impact assessment! Caretaker Laleel sits under her cozy
+amber nightlight sipping tea while I'm stuck auditing pressure valves
+with a pencil stub and three overworked smelter clerks!
 
 #(GEN_INFO_AT_TRADE_WORLD_3)	druuge-044.ogg
-Don't bother trying to rob the Iron Penitents -- their Anchorite dreadnoughts shoot first,
-though rumor says they honor anyone carrying a true Precursor Anchor relic!
+The Static Cult at Beta Orionis kept spamming our compliance queue
+with blank paperwork and butchered sonnets to starve the Siphon of
+meaning. Frankly, their blank forms passed audit better than half my
+subcontractors -- right up until something Below answered our ping.
 
 #(GEN_INFO_AT_TRADE_WORLD_4)	druuge-045.ogg
-Heard a rumor about surviving humans -- 'Androsynth Echoes' -- hiding in lead bunkers
-at <% comm.getStarName("Betelgeuse", "syreen") %>! Secrets like theirs fetch a fortune!
+Look, Captain: whether you decode those Cultists' lullaby at Beta
+Orionis or buy my backup Tuning Matrix for 2,500 RU, promise me ONE
+thing when you dive Below: bleed the Siphon gradually! Don't blow up
+another Sa-Matra and wreck my Q4 forecast!
 
 #(SCAN_MAIDENS)	druuge-046.ogg
 Whoa -- our scanners just pinged rare stasis-pods in your hold!
@@ -240,14 +255,17 @@ Hey now -- are those volatile Precursor core-shell fragments in your cargo bay?
 Our metallurgists would trade a shiny new Korrak Dredger for a sample!
 
 #(SCAN_DRUUGE_CASTER)	druuge-048.ogg
-By the slag-pits -- that's our stolen Korrak Carrier Log! Fine, Captain,
-you caught me red-handed. The Static Cultists at Beta Orionis locked a
-Hijack Jammer onto our foundry network and blackmailed me into siphoning
-the Veshari Tuning Matrix! Now you have TWO choices: fly to Beta Orionis
-and smash their 3-drone Jammer to free us ALL (the Veshari, Mycelids, and
-Korrak will unite behind you!) -- OR buy my spare intact Tuning Matrix plus
-two Korrak Dredgers right now for 2,500 RU, and let the Mycelids fend for
-themselves. Your call, Captain!
+By my audited ledgers -- that's our missing Dead Relay Carrier Log!
+Fine, Captain, read the fine print and wipe that smug Orion-Arm smirk
+off your face! I didn't siphon the Veshari Tuning Matrix out of greed --
+I'm the ONLY idiot in this entire sector keeping the lights on! The
+Static Cult wants to yank the Siphon plug out of religious zeal, which
+violates Section 4 of the Rift Maintenance Accord and will implode the
+Stillness Frontier like a crushed tin can! I've been hoarding fuel and
+minerals to fund a controlled pressure bleed-off! Now you can fly to
+Beta Orionis and settle with the Cult (smash OR decode their Jammer so
+Veshari, Mycelids, and Korrak share the load) -- OR pay 2,500 RU for my
+backup Tuning Matrix plus two Dredgers so my books don't bleed red!
 
 #(SCAN_ARILOU_SPAWNER)	druuge-049.ogg
 WAIT A SECOND -- is that an Arilou Pale Door Key humming on your deck?!
@@ -264,10 +282,12 @@ Show me what salvage you've got -- Korrak Prime is buying!
 Step right up to the Foundry counter! Today's specials:
 
 #(BYE_FROM_TRADE_WORLD_1)	druuge-053.ogg
-Come back anytime, Captain! Keep the Drift noisy!
+Clear lanes, Captain Reyes -- and if you wake anything downstairs,
+kindly file a Section 4 Variance before it eats my shipping lanes!
 
 #(BYE_FROM_TRADE_WORLD_2)	druuge-054.ogg
-Safe flying, Captain -- watch out for Void-Shards on the outer lanes!
+Safe burn, Orion-Arm hero. Remember: controlled bleed-off, NOT giant
+explosions! My insurer won't cover a second Sa-Matra!
 
 #(NOT_ENOUGH_CREW)	druuge-055.ogg
 Whoa, check your ledger, Captain -- you don't have enough funds/reserves on hand for that item!
@@ -303,7 +323,7 @@ I'll take that Three-Pronged Harmonic Fork.
 Let's buy the Glowing Salvage Rod.
 
 #(buy_rosy_sphere)
-Mercenary Deal: Buy the intact Veshari Tuning Matrix + 2 Dredgers (2,500 RU).
+Sign the Section 4 Waiver: Buy backup Tuning Matrix + 2 Dredgers (2,500 RU).
 
 #(done_buying)
 That's all we need to buy right now.

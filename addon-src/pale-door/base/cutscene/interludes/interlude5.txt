@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 5: Finale — Descent into Under-Space)
+#(Beyond the Pale Door 5.0 -- Story Interlude 5: Finale — Turn Off the Tuning Fork)
 #(Clear full screen)
 DIMS 320 240
 
@@ -42,7 +42,7 @@ ANI addons/pale-door/base/cutscene/interludes/interludes.ani
 ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
 
 #(Panel 1)
-TFC A81038
+TFC B82848
 
 #(Draw frame)
 DRAW 7
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI FINALE: DESCENT INTO UNDER-SPACE
+TFI INTERLUDE V: DESCENT INTO UNDER-SPACE
 
 #(Hold banner)
 WAIT 2200
@@ -78,12 +78,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Hull groaning under violet gravity,
-Vanguard Mk II tears through the
-floor of QuasiSpace into BELOW.
+TFI You are not diving Below to blow up
+a bigger Sa-Matra. Your entire hull
+rings like a silver tuning fork.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -95,12 +95,12 @@ DRAW 7
 WAIT 300
 
 #(Beat 2)
-TFI Across this blood-lit void, three
-ABYSSAL TETHERS -- Alpha, Beta, and
-Gamma -- chain the wound open.
+TFI Every upgrade bolted onto Vanguard
+Mk II made you stronger -- and louder
+to the sleepers trapped in amber.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -130,12 +130,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Shatter all three Abyssal Tethers,
-then drive into THE TRUE THRESHOLD
-HEART at (500.0 : 615.0).
+TFI Shatter Abyssal Tethers Alpha, Beta,
+and Gamma, then reach the Threshold
+Heart at (500.0 : 615.0) to choose:
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -147,12 +147,12 @@ DRAW 8
 WAIT 300
 
 #(Beat 2)
-TFI Ignite the Fused Harmonic Core --
-and seal the Scar of the Sa-Matra
-before reality forgets your name.
+TFI Sever your 2155 echo forever -- or
+rewrite the Siphon's bleed-off to
+bridge all three realms back home.
 
 #(Wait)
-WAIT 3800
+WAIT 4000
 
 #(Fade text)
 TFO

@@ -1,13 +1,15 @@
 #(HELLO_BEFORE_AMBUSH_1)	syreen-000.ogg
-Archivist Vance of the Androsynth Echoes. You are looking at the survivors
-who fled into QuasiSpace before the Orz swallowed our Orion colonies.
-We saw the Scar of the Sa-Matra tear open from this side -- and we know
-how to build a SECOND Portal Spawner that can dive into Under-Space.
+Archivist Vance of the Androsynth Echoes -- and yes, I know who you are,
+Captain Reyes. Our Faraday gauges spiked the instant the Un-Erased
+crossed the Pale Door. Earth and Chmmr built Vanguard Mk II as a tuning
+fork for your 2155 Sa-Matra signature, and the Arilou never told you
+what really fills the amber graveyard underneath QuasiSpace.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
-Bring me at least TWO Fatigue Black Boxes from the Frozen Ark, Dead Relay,
-or Penitent Wreck, PLUS an Orz Phase Membrane from Eta Ephemeris. Once
-you have both, I will open Faraday Chamber Zero and forge your Abyssal Siphon!
+Bring me at least TWO Fatigue Black Boxes (Frozen Ark, Dead Relay, or
+Penitent Wreck) plus an Orz Phase Membrane from Eta Ephemeris. Inside
+Faraday Chamber Zero we'll forge Portal Spawner #2 -- the Abyssal Siphon
+-- so you can dive Below and turn off your tuning fork yourself.
 
 #(HELLO_BEFORE_AMBUSH_3)	syreen-002.ogg
 Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.
@@ -482,9 +484,11 @@ can hunt the Stillness on their own home ground.
 Star Control never charted a third spatial realm below QuasiSpace.
 
 #(THEN_LET_ME_TEACH)	syreen-067.ogg
-TrueSpace is the house, QuasiSpace is the attic, and Under-Space is the
-cellar whose floor cracked when the Sa-Matra exploded in 2155. Now go
-orbit two Rainbow Beacons to wake the Lattice Architects, and seal the Scar!
+Laleel calls space a house with bad plumbing; I call it a crime scene.
+TrueSpace is the living room, QuasiSpace is the crawlspace, and
+Under-Space is the amber graveyard where the Arilou buried a century of
+failed rescues. Orbit two Rainbow Beacons, unmask Alpha Plumbline, and
+watch your Starmap as Drifting Silence dims the frontier stars.
 
 #(not_much_more_to_say)
 Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.

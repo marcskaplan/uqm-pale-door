@@ -1,133 +1,71 @@
-# *UQM: Beyond the Pale Door* — Pale Drift 5.0 Walkthrough (*The Scar of the Sa-Matra*)
+# *UQM: Beyond the Pale Door* — Pale Drift 7.0 Walkthrough (*The Un-Erased Captain*)
 
-**Edition:** Pale Drift 5.0 — *The Scar of the Sa-Matra* (`packVersion: 15`)  
+**Edition:** Pale Drift 7.0 — *The Un-Erased Captain* (`packVersion: 17`)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app
 
 ---
 
-## Paced Storytelling: Tight Opening + 5 Interspersed Story Interludes
+## 1. The Personalized Hook: Why You Get the *Vanguard Mk II*
 
-Instead of spoiling the whole plot up front, the **Opening Intro** is now a tight **~42-second hook** (*Sa-Matra 2155 → The Pale Door 2159 → Rift-Damaged Vanguard Mk II → The Lantern beacon*), while **5 custom-painted mid-game Story Interlude Cutscenes** (~18–22s each, skippable anytime with `Escape`, fast-forwardable with `Space`/`Enter`) automatically unveil the deeper mysteries as you earn them:
-
-| Interlude | Title | When It Triggers Automatically |
-| :--- | :--- | :--- |
-| **Interlude I** | *Act I: The Stillness Frontier* | First time you depart The Lantern into HyperSpace after Caretaker Laleel's briefing |
-| **Interlude II** | *Act II: The Siphon Conspiracy* | Uncovering the Dead Relay Carrier Log or confronting Factor Krag / the Static Cult Jammer |
-| **Interlude III** | *Act II Climax: The Three Realms* | First breach of QuasiSpace or forging Portal Spawner #2 (*Abyssal Siphon*) — unveils **Under-Space ("Below")**! |
-| **Interlude IV** | *Act III: The Shadow Mirage* | Unmasking the Shadow Spire mirage at Alpha Plumbline or fusing the Harmonic Core |
-| **Interlude V** | *Finale: Descent into Under-Space* | First plunge into crimson-violet **Under-Space** (or launching Chapter 5 directly) |
+- **The "Un-Erased" Captain:** When your original *Vindicator* shattered the Sa-Matra in **2155**, an impossible residual frequency clung to Captain Reyes's neural signature — leaving you the only living mind permanently out of phase with normal space.
+- **Built as a Tuning Fork:** Earth and the Chmmr didn't forge *Vanguard Mk II* from a second Vela drydock hull as a war monument — they built a **tuning fork**. Normal ships shredded approaching the silver scar left by the Sa-Matra; your brain is the biological key that stabilizes the drive.
+- **The Pale Door Chose You:** In **2159**, the rift didn't grab *Vanguard Mk II* by accident — it snapped onto your 2155 pitch like a magnet the second you brought the drive online. The Arilou Waystation dragged into your wake (**The Lantern**) wasn't unlucky; it was trying to intercept you before you crossed the threshold. Spatial shear stripped your Orion-Arm weapons bare.
 
 ---
 
-## The Premise (2155 → 2159)
+## 2. Unreliable Narrators & Alien Psychology
 
-In **2155**, your original Precursor flagship (*Vindicator*) was **sacrificed inside the Ur-Quan Sa-Matra** in the Orion Arm, freeing Earth from the Slave Shield forever. From a **second dormant Precursor hull** salvaged in the Vela drydocks, Starbase and Chmmr engineers forged ***Vanguard Mk II*** to investigate the strange dimensional scar lingering where the Sa-Matra detonated. Over four silent years, **The Scar of the Sa-Matra** widened into a third, crimson-violet spatial layer that even the Arilou refused to chart: **Under-Space ("Below")**.
-
-In **2159**, the Scar erupted into **The Pale Door**, hurling ***Vanguard Mk II***, **The Lantern Waystation**, Melnorme trader **Krell**, and stowaway **Scout Clench** 40,000 light-years away into **The Pale Drift**. Violent spatial shear tore away *Vanguard Mk II*'s Orion-Arm cannons, shields, and dynamos — scorching its hull bare and forcing you to rebuild it with **exotic Pale Drift war-tech**.
-
----
-
-## Brand-New Pale Drift Flagship Upgrades (*Vanguard Mk II*)
-
-| Upgrade | Where to Get | Pale Drift Combat & Field Superpower |
-| :--- | :--- | :--- |
-| **Rift-Arc Repeater** | Mounted Day 1 / Lantern Outfit | Salvaged rapid electric-cyan plasma repeater (`damage 2`). |
-| **Singularity Lance** | Trader Krell → Lantern Outfit | Cobalt-violet twin plasma lance (`damage 4`) that erupts into **twin-spark plasma arcs on impact**. |
-| **Hellfire Plasma Cannon** | Trader Krell → Lantern Outfit | Solar-crimson plasma orb (`damage 6`) that detonates on impact into a **4-way expanding Plasma Shrapnel Nova**! |
-| **Antimatter Bomb Thrower** | **Lantern Outfit (Day 1!)** | Press **Special (`Right Shift`)** to hurl a **proximity-detonating Antimatter Bomb** (erupts in a **6-way Antimatter Shockwave!**) while simultaneously zapping incoming missiles/ships with **Aegis Arcs**! |
-| **Phase-Lock AI** | Trader Krell → Lantern Outfit | Predictive Precursor homing for ALL plasma weapons AND thrown Antimatter Bombs! |
-| **Drift-Core Refinery** | Lantern Outfit (Day 1!) | Speeds combat battery recharge AND unlocks **Full-Spectrum Mineral-to-Fuel Refining (`+50% yield`)** across all 8 mineral tiers in `MANIFEST → CARGO`! |
-| **Veshari Resonance Core** | Trader Krell → Lantern Outfit | Doubles combat energy regen (`+2/core`) AND grants the `+50%` Full-Spectrum Cargo Refinery boost! |
-| **Quasi-Cell Fuel Pod** | Trader Krell → Lantern Outfit | 100-unit fuel storage bay + unlocks Full-Spectrum Cargo Refining! |
-
----
-
-## Three Stacked Realms & Two Portal Spawners
-
-| Realm | How to Enter | Theme & Music | What Lives There |
+| Character | Surface Persona | Alien Psychology | The Twist |
 | :--- | :--- | :--- | :--- |
-| **1. TrueSpace / HyperSpace** | Standard starflight | **6 dynamic regional HyperSpace OGG themes** + **3 regional Solar System themes** (`SpaceMusicOK`) | Lantern Sanctuary, Korrak Furnace, Bell-Spire, Echo Vault, Smiling Reef, Rainbow Beacons, Shadow Spire |
-| **2. QuasiSpace ("Above")** | **Portal Spawner #1: `Pale Door Key`** *(owned Day 1!)* | Silver-emerald rifts · `quasispace.ogg` | Arilou Sanctuary (**Falayalaralfali**) & **15 anchored fast-travel portals** |
-| **3. Under-Space ("Below")** | **Portal Spawner #2: `Abyssal Siphon`** *(forged in Arc 2!)* | Obsidian-crimson abyss · crimson vortex sprites (`underspace.ani`) · `underspace.ogg` | **7-Node Under-Space StarMap**, roaming Orz & Stillness hunters, **3 Abyssal Tethers**, and **THE TRUE THRESHOLD HEART** final boss! |
+| **Caretaker Laleel** (*The Lantern*) | Exhausted, hospitable lighthouse keeper handing out repairs and frontier maps. | Treats space like an old house with bad plumbing (*"drafts"*, *"houseguests who won't take their shoes off"*). | A **retired Arilou warden**. The Lantern isn't a welcoming beacon — it's a **nightlight** kept lit so what sleeps in Under-Space won't look up. She's quietly using you as an exterminator. |
+| **Factor Krag** (*Korrak Furnace*) | Greedy, form-obsessed salvage broker hoarding fuel and charging tariffs. | Middle-management fury at the apocalypse — screaming about Q3 shipping margins, voided underwriting, and *Section 4 of the Rift Maintenance Accord*. | He's the **only guy keeping the lights on**. Hoarding resources for a controlled pressure bleed-off so the frontier doesn't crush like a tin can, deeply resentful of a *"fancy Orion-Arm hero"* breaking his spreadsheets. |
+| **The Static Cult** (*Beta Orionis*) | White-noise fanatics jamming HyperSpace comms and rattling The Lantern. | Believes **meaning is a parasite**. Earth, Arilou & Chmmr are recklessly "noisy." Sacraments: deliberately mistranslating poems and filing mountains of blank paperwork. | Their Static is actually a **lullaby** that worked for a century — until *your* loud *Vanguard Mk II* and 2155 echo broke the quiet! Choose **`[DECODE JAMMER]`** in dialogue to win a peaceful truce without firing a shot. |
 
 ---
 
-## Mineral & Fuel Economy (3 Ways to Convert Minerals)
+## 3. The 5 Unreliable-Reveal Story Interludes
 
-1. **Offload at Caretaker Laleel's Lantern Starbase (`TALK TO COMMANDER`):** Sell any mined cargo directly to Caretaker Laleel for 100% RU value, then refuel, mount **Antimatter Bomb Throwers** or **Drift-Core Refineries**, or commission escorts at The Lantern (`Lantern 503.9 : 37.3`, Planet I Moon).
-2. **Shipboard Mineral-to-Fuel Refinery (`MANIFEST → CARGO`):**
-   - **Built-in *Vanguard Mk II* Core (Day 1):** Highlight **Radioactives** (`+0.60 Fuel/kt`) or **Exotics** (`+1.80 Fuel/kt`) and press **Enter** to refine cargo straight into HyperSpace fuel in the field (press **Shift** to jettison 1 kt if desired).
-   - **Refinery Core Upgrade (`Drift-Core Refinery`, `Quasi-Cell Fuel Pod`, or `Veshari Resonance Core`):** Unlocks **full-spectrum refining across ALL 8 mineral categories** (`Common` through `Exotic`) AND grants a **+50% yield boost** (`Radioactives +0.90F/kt`, `Exotics +2.70F/kt`, `Common..Precious +0.06F..+0.36F/kt`)!
-3. **Deep-Space Alien Fuel Barter (`[TRADE]` in Comms):** Whenever you carry mined minerals while speaking with any friendly or trading Pale Drift ship (Factor Krag, Pale Broker, Veshari, Mycelids, Echoes, Arilou, Orz, Chmmr, Spathi, etc.), a **`[TRADE]`** option appears right at the bottom of the dialogue menu — swapping cargo straight into HyperSpace Fuel (at **15 RU/Fuel** with Factor Krag & Pale Broker, **20 RU/Fuel** with other Drift ships) and paying any overflow in RU without leaving the conversation!
+Every interlude triggers automatically at key milestones (~20s each, skippable with `Escape`), accompanied by bespoke artwork:
+
+| Interlude | Title | Unreliable Reveal |
+| :--- | :--- | :--- |
+| **Interlude I** | *The Stillness Frontier* | As The Lantern shrinks astern, Laleel drops a chilling farewell: *"If you hear the hull humming the tune you heard in 2155, do not open the airlock."* |
+| **Interlude II** | *The Siphon Conspiracy* | Expecting a syndicate villain in the Dead Relay, you pull up Krag's frantic *Section 4 Rift Maintenance Accord* audit memos — ending in a dead-silent cutout when something Below answers the ping. |
+| **Interlude III** | *The Amber Graveyard* | Under-Space isn't just a crimson boss arena — it is a **graveyard of failed rescues**, filled with pre-2155 vessels and ancient **Arilou skiffs** frozen in amber gravity. The Arilou lied to Earth about the cost of QuasiSpace portals. |
+| **Interlude IV** | *The Shadow Mirage* | Unmasking Alpha Plumbline reveals no generic monster — it mirrors ***Vanguard Mk II* itself**, a future echo of Captain Reyes trapped in a causal loop for trying to slam the Pale Door shut by force. |
+| **Interlude V** | *Turn Off the Tuning Fork* | You aren't plunging Below to blow up a bigger Sa-Matra — you're going down to **turn off the tuning fork**, balancing Krag's bleed-off and the Cult's lullaby to sever your 2155 echo or bridge all three realms home. |
 
 ---
 
-## Quick Coordinate Atlas (Seed `215908` + Under-Space)
+## 4. The "Moral Clock" — *Drifting Silence* & Double-Edged *Sa-Matra Echo*
 
-### HyperSpace & QuasiSpace
+Zero frustrating hard game-over timer — instead, live cosmic tension directly on your HUD and Starmap:
+
+- ***Drifting Silence* (0/12 Frontier Stars):** Every Story Interlude and every QuasiSpace / Under-Space portal jump dims one minor non-plot frontier star on the Starmap into a cold white pinpoint ringed with grey-violet static (`[STATIC]` on hover) and updates `SILENCE:X/12  ECHO:Y/10`.
+- ***Sa-Matra Echo* (Double-Edged Upgrades):** Bolting high-tier Pale Drift modules (*Hellfire Plasma Cannon*, *Singularity Lance*, *Antimatter Bomb Thrower*, *Veshari Resonance Core*, *Drift-Core Refinery*) onto *Vanguard Mk II* increases your **Echo (1–10)**, firing uneasy Crew & Laleel reactions right on the HUD (`"LALEEL: LOUD BOMBS WAKE DOWNSTAIRS."`) and making Under-Space hunters detect your louder hull faster.
+
+---
+
+## 5. Step-by-Step 5-Act Campaign & Coordinate Atlas (Seed `215908`)
+
 | Arc | Location / Objective | Star & Coordinates | QuasiSpace Portal |
 | :--- | :--- | :--- | :--- |
 | **Start** | **The Lantern & Quiet Rim** | Lantern (`503.9 : 37.3`) | `456.0 : 456.0` |
 | **Intel** | **Trader Krell (Bridge-Ship)** | Alpha Braidstar (`486.1 : 26.2`) | Near Lantern |
-| **Arc 1** | **Dead Relay (Korrak Carrier Log + Fatigue Box #2)** | Burvix Dead Relay Moon | Arc 1 Start |
-| **Arc 1** | **Factor Krag — 2-Path Choice!** | Beta Smiling Reef (`364.1 : 251.2`) | `530.0 : 528.0` |
-| **Arc 1 (Peace)** | **Static Cultist Hijack Jammer (3 Relay Drones)** | Beta Orionis Eq. (Static Cult Tower) | Peace Path |
+| **Arc 1** | **Dead Relay (Section 4 Audit Log + Fatigue Box #2)** | Burvix Dead Relay Moon | Arc 1 Start |
+| **Arc 1** | **Factor Krag — 3-Way Resolution!** | Beta Smiling Reef (`364.1 : 251.2`) | `530.0 : 528.0` |
+| **Arc 1 (Peace/Decode)** | **Static Cult Jammer (`[DECODE JAMMER]` OR Combat!)** | Beta Orionis Eq. (Static Cult Tower) | Peace / Decode Path |
 | **Arc 1 (Core)** | **Veshari Bell-Spire (Harmonic Core Transfer)** | Eta Longreach (`620.8 : 422.9`) | `472.0 : 506.0` |
 | **Arc 2 (Boxes)** | **Fatigue Black Boxes #1, #2, #3** | Frozen Ark / Dead Relay / Penitent Wreck (`629.1 : 220.8`) | `496.0 : 468.0` |
 | **Arc 2 (Key)** | **Orz Under-Space Door & Phase Membrane** | Eta Ephemeris (`174.0 : 42.3`) | `450.0 : 520.0` |
 | **Arc 2 (Forge)** | **Archivist Vance — Faraday Chamber Zero** | Threshold Key (`74.2 : 226.8`) | `488.0 : 482.0` |
 | **Arc 3** | **Twin Precursor Beacons → Lattice Forge** | Any 2 Rainbow Worlds → Delta Lattice (`725.0 : 458.3`) | `476.0 : 468.0` |
-| **Act IV** | **The Shadow Spire Projection (Twist!)** | Alpha Plumbline (`142.5 : 540.4`) | `508.0 : 454.0` |
+| **Act IV** | **The Shadow Mirage (Mirror Vanguard Mk II!)** | Alpha Plumbline (`142.5 : 540.4`) | `508.0 : 454.0` |
+| **Act V** | **Under-Space ("Below") 3 Tethers & True Heart** | Alpha `576.0:442.0` · Beta `424.0:448.0` · Gamma `500.0:390.0` → Heart `500.0:615.0` | Abyssal Siphon |
 
-### Under-Space ("Below") 7-Node StarMap
-| Node | Under-Space Coordinates | Role |
-| :--- | :--- | :--- |
-| **Return Rift** | `500.0 : 500.0` | Exits back to HyperSpace *(or use either Portal Spawner for emergency exit!)* |
-| **Abyssal Tether Alpha** | `576.0 : 442.0` | Guarded by Stillness + Orz wing — shatter to push back Stillness & earn 2,500 RU |
-| **Abyssal Tether Beta** | `424.0 : 448.0` | Guarded by Stillness + Orz wing — shatter to push back Stillness & earn 2,500 RU |
-| **Abyssal Tether Gamma** | `500.0 : 390.0` | Guarded by Stillness + Orz wing — shatter to push back Stillness & earn 2,500 RU |
-| **Orz Smiling Gate** | `562.0 : 548.0` | Fast exit straight to Orz Smiling Reef in TrueSpace |
-| **Stillness Hunting Gate** | `432.0 : 558.0` | Fast exit straight to Alpha Plumbline in TrueSpace |
-| **THE TRUE THRESHOLD HEART** | `500.0 : 615.0` | **Final Boss Endgame!** Unlocks once **3/3 Abyssal Tethers** are shattered! |
-
----
-
-## Step-by-Step 5-Act Original Campaign Walkthrough
-
-### Act I — Lantern Arrival (`Ch 1`)
-1. **Dock at The Lantern (`Lantern 503.9 : 37.3`, Planet I Moon):** Caretaker Laleel reveals how the **2155 Sa-Matra detonation** tore open **The Pale Door** and introduces the Three Realms and all three story arcs.
-2. **Optional Side Arcs:** Rescue **Scout Clench** on Quiet Rim (Lantern VI), trade bio-data with **Trader Krell** at `Alpha Braidstar (486.1 : 26.2)`, or explore **Falayalaralfali** via your Day-1 **Pale Door Key**.
-
-### Act II — Arc 1: *The Siphon Conspiracy* (`Ch 2`) *(Zero 3-Part Ultron Fetch!)*
-**Chapter 2 Preset:** Drops you right at **Korrak Furnace** with the **Korrak Carrier Log** already aboard, ready to confront Factor Krag and make your choice!
-
-1. **Recover the Korrak Carrier Log:** Land on the **Dead Relay Moon** to recover Korrak freight telemetry proving someone forced Krag to siphon the Veshari's Tuning Matrix *(also logs Fatigue Black Box #2 for Arc 2!)*.
-2. **Confront Factor Krag (`Beta Smiling Reef 364.1 : 251.2`):** Krag confesses the **Static Cultists** at Beta Orionis are blackmailing Korrak Furnace with a Hijack Jammer — and puts a **branching choice** in your hands:
-   - **Option A — Peace Path (Recommended):** Fly to the **Static Cultist Relay (Beta Orionis Eq.)** and defeat their **3-drone Hijack Jammer wing**. The Jammer blows open, awarding the intact **Veshari Tuning Matrix** for free, freeing Krag (**Korrak Syndicate allies!**), pushing back The Stillness, and earning 1,500 RU!
-   - **Option B — Mercenary Deal:** Buy Krag's spare intact **Veshari Tuning Matrix** + **2 Korrak Dredgers** on the spot for **2,500 RU** — fast and ruthless, **at the cost of losing the Mycelid Chorus alliance!**
-3. **Deliver the Tuning Matrix to Cantor Sola (`Eta Longreach 620.8 : 422.9`):** Bell-Spire rings out, **transferring the Precursor Harmonic Core directly aboard *Vanguard*** with zero extra fetch detours! (Unites Veshari + Mycelids on Peace Path, or Veshari only on Mercenary Path.)
-
-### Act III — Arc 2: *The Androsynth Secret & Forging Portal Spawner #2* (`Ch 3`) *(Zero Molten-Planet Egg Proof!)*
-**Chapter 3 Preset:** Drops you at **Echo Vault** carrying all 3 Fatigue Black Boxes + the **Orz Phase Membrane**, ready to enter Faraday Chamber Zero!
-
-1. **Recover 2+ of 3 Drifting Fatigue Black Boxes:** Explore any two of:
-   - **Fatigue Black Box #1:** Frozen Androsynth Ark Ruins
-   - **Fatigue Black Box #2:** Dead Relay Moon
-   - **Fatigue Black Box #3:** Fallen Penitent Wreck (`Epsilon Stingveil 629.1 : 220.8`)
-2. **Silence the Penitent Quarantine Patrol (`Eta Ephemeris 174.0 : 42.3`):** Defeat the **3 Iron Penitent Anchorites** locking the Orz's Under-Space Door, then land to claim the **Orz Phase Membrane** *(allies **Orz Unmasked** immediately!)*.
-3. **Forge Portal Spawner #2 (`Threshold Key 74.2 : 226.8`):** Bring your Fatigue Black Boxes + Orz Phase Membrane to **Archivist Vance**. Step into darkened **Faraday Chamber Zero** so Below cannot eavesdrop — Vance splices the Phase Membrane into your drive, installing **PORTAL SPAWNER #2: THE ABYSSAL SIPHON** in your Devices menu and rallying 2 **Androsynth Echoes** to your wing!
-
-### Act IV — Arc 3: *Twin Precursor Beacons & The Shadow Spire Twist* (`Ch 4`)
-**Chapter 4 Preset:** Drops you at **Alpha Plumbline** with **BOTH Portal Spawners** (`Pale Door Key` + `Abyssal Siphon`), Fused Harmonic Core, and a 10-ship coalition!
-
-1. **Orbit Any 2 Precursor Rainbow Beacon Worlds:** Simply entering orbit captures **Twin Lattice Frequencies** — no Sun Device thaw needed!
-2. **Awaken the Lattice Architects (`Delta Lattice 725.0 : 458.3`):** The Architects emerge automatically and **fuse the Harmonic Core into *Vanguard*'s dorsal spine** *(no Talking Pet prerequisite!)*.
-3. **Unmask the Shadow Spire (`Alpha Plumbline 142.5 : 540.4`):** Clear the Spire guard screen to discover the **Endgame Twist** — the HyperSpace Spire is only a hollow dimensional mirage! Return to HyperSpace, open **Devices**, and ignite **Portal Spawner #2 (`Abyssal Siphon`)** to tear open a blood-violet wormhole into **Under-Space**!
-
-### Act V — *Heart of Under-Space ("Below")* (`Ch 5`)
-**Chapter 5 Preset:** **Spawns you DIRECTLY INSIDE CRIMSON-VIOLET UNDER-SPACE at `(500.0 : 482.0)`** with 2 of 3 Tethers broken, **Abyssal Tether Gamma** right below you at `(500.0 : 390.0)`, and **The True Threshold Heart** north at `(500.0 : 615.0)`!
-
-1. **Navigate the 7-Node Under-Space StarMap:** Open StarMap inside Under-Space to track all active crimson **Abyssal Tethers** and watch out for hunting Orz & Stillness patrols!
-2. **Shatter All 3 Abyssal Tethers:** Fly into **Alpha (`576.0 : 442.0`)**, **Beta (`424.0 : 448.0`)**, and **Gamma (`500.0 : 390.0`)** and destroy each Tether's Void-Shard + Orz guardian wing.
-3. **Destroy The True Threshold Heart (`500.0 : 615.0`):** With 3/3 Tethers shattered, plunge straight into the super-giant crimson Heart to launch the final boss battle and detonate the Fused Harmonic Core — sealing **The Scar of the Sa-Matra** forever!
+### Economy & Flagship Upgrades
+1. **Sell to Caretaker Laleel** at The Lantern (`503.9 : 37.3`, Planet I Moon) for 100% RU value.
+2. **Shipboard Refinery (`MANIFEST → CARGO`):** Refine Radioactives/Exotics on Day 1, or mount a **Drift-Core Refinery / Resonance Core / Quasi-Cell Pod** for **all 8 mineral tiers (+50% fuel yield)**.
+3. **Deep-Space `[TRADE]` Fuel Barter:** Trade cargo straight for HyperSpace fuel in any friendly alien dialogue (15 RU/Fuel at Krag & Krell, 20 RU/Fuel elsewhere).
+4. **Exotic Worlds & 26 Xenofauna:** All 59 planet types feature custom 3D fBm globes, 41 tri-climate `.ct` surface palettes, 5 exotic Pale Drift ores, and 26 animated surface lifeforms captured in glowing cyan bio-stasis canisters.

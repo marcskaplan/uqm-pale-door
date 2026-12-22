@@ -1,26 +1,26 @@
 #(BEFORE_WE_GO_ON_1) starbase-000.ogg
-Welcome back aboard The Lantern, Captain. Hull scans show Vanguard Mk II's
-rift-scarred frame holding steady. Sell minerals here, refine Radioactives or
-Exotics straight into fuel inside MANIFEST -> CARGO, or mount a Drift-Core
-Refinery to convert all 8 mineral tiers with a 50 percent yield boost!
+Housekeeping note on your hull, Captain: Vanguard Mk II is an acoustic
+tuning fork keyed to your 2155 neural echo. Sell minerals here, refine
+fuel directly inside MANIFEST -> CARGO, or mount Drift-Core Refineries.
+Just know upgrades are a double-edged sword: stronger means LOUDER.
 
 #(BEFORE_WE_GO_ON_2) starbase-001.ogg
-ARC 1 -- THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the
-Dead Relay, confront Factor Krag at Korrak Furnace, then choose: break the
-Static Cultist Hijack Jammer at Beta Orionis (Peace Path: unites Veshari,
-Mycelids, and Korrak!) OR pay Krag 2,500 RU for the Tuning Matrix.
+ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk
+to Factor Krag at Korrak Furnace. Don't assume he's the villain -- his
+spreadsheets might be the only valve keeping this frontier pressurized!
+Then visit the Static Cult at Beta Orionis: smash OR decode their Jammer.
 
 #(BEFORE_WE_GO_ON_3) starbase-002.ogg
-ARC 2 -- THE ANDROSYNTH SECRET & PORTAL SPAWNER #2: Recover at least two
-Fatigue Black Boxes from the Frozen Ark, Dead Relay, or Penitent Wreck,
-and clear the Iron Penitent patrol at Eta Ephemeris for the Orz Phase
-Membrane. Bring them to Archivist Vance at Echo Vault to forge the Abyssal Siphon!
+ARC 2 -- THE AMBER GRAVEYARD & ABYSSAL SIPHON: Gather two Fatigue Black
+Boxes (Frozen Ark, Dead Relay, or Penitent Wreck) plus an Orz Phase
+Membrane from Eta Ephemeris. Archivist Vance at Echo Vault can forge
+Portal Spawner #2 -- though every QuasiSpace jump dims another frontier star.
 
 #(BEFORE_WE_GO_ON_4) starbase-003.ogg
-ARC 3 -- TWIN BEACONS & THE SHADOW SPIRE: Orbit any TWO Precursor Rainbow
-Beacon Worlds to awaken the Lattice Architects automatically and fuse your
-Harmonic Core. Then inspect Alpha Plumbline -- and fire the Abyssal Siphon
-in HyperSpace to enter Under-Space, shatter 3 Abyssal Tethers, and strike the Heart!
+ARC 3 -- THE MIRROR LOOP & TUNING FORK: Orbit two Rainbow Beacons to
+wake the Lattice Architects and fuse your Harmonic Core. Inspect Alpha
+Plumbline to unmask the Shadow Mirage -- then descend into Under-Space
+to break 3 Abyssal Tethers and finally turn off the tuning fork.
 
 #(BEFORE_WE_GO_ON_5) starbase-004.ogg
 I have fresh intelligence from the outer Drift, Captain.
@@ -32,40 +32,50 @@ Our Arilou scouts just transmitted a priority report to the Lantern.
 I know your holds are humming, Captain, but listen to this first.
 
 #(NORMAL_HELLO_A) starbase-007.ogg
-Welcome back to the Lantern, Captain <% state.sis.getCaptainName() %>. Your static is still bright.
+Welcome back inside, Captain -- wipe the static off your hull plates.
+The frontier pipes are groaning again and two more minor stars blinked.
 
 #(NORMAL_HELLO_B) starbase-008.ogg
-Greetings, Captain <% state.sis.getCaptainName() %>. The Lantern's cradles are ready.
+Coffee's lukewarm and the cellar floorboards are creaking, Captain.
+Please tell me you didn't poke any dark corners without caulking first.
 
 #(NORMAL_HELLO_C) starbase-009.ogg
-Always a relief to see your hull clear the mist, Captain <% state.sis.getCaptainName() %>.
+Ah, my favorite walking tuning fork returns. My teacup actually
+rattled on the console three seconds before your ship dropped from warp.
 
 #(NORMAL_HELLO_D) starbase-010.ogg
-Ah, Captain <% state.sis.getCaptainName() %> -- still remembering your own name? Splendid.
+Docking bay's open, Captain. Half the Drift thinks I'm just an eccentric
+lighthouse keeper; let's keep it that way while we patch your keel.
 
 #(NORMAL_HELLO_E) starbase-011.ogg
-Hello, Captain <% state.sis.getCaptainName() %>. The Drift grew a little quieter while you were gone.
+Mind the draft by Airlock Two, Captain -- another QuasiSpace houseguest
+passed through without taking their shoes off. What do you need refitted?
 
 #(NORMAL_HELLO_F) starbase-012.ogg
-The Lantern of Falayalaralfali stands at your service, Captain <% state.sis.getCaptainName() %>.
+Good timing, Captain. My nightlight filament flickered twice while you
+were out. Your 2155 resonance is carrying farther every week.
 
 #(NORMAL_HELLO_G) starbase-013.ogg
-Good to see you in one piece, Captain <% state.sis.getCaptainName() %>.
+Welcome home to The Lantern, Captain. Sell your ore, tune your bays,
+and tell me what's knocking beneath the floorboards this time.
 
 #(NORMAL_HELLO_H) starbase-014.ogg
-May the Resonance hold strong, Captain <% state.sis.getCaptainName() %>.
+Hull looks cleaner than when you tumbled through the draft, Captain --
+though your reactor's humming a familiar 2155 note I'd rather not hear.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Offload minerals here or outfit your
-battered Vanguard Mk II with Antimatter Bomb Throwers and Drift-Core Refineries.
-Three realms await -- use your Pale Door Key for QuasiSpace and Vance's
-Abyssal Siphon to dive straight into crimson Under-Space!
+The Lantern docks are green, Captain. Keep your boots dry and watch
+your Echo meter: every Hellfire cannon or Antimatter thrower you bolt
+onto Vanguard Mk II rings right down into Under-Space. Offload ore,
+refine fuel in CARGO, or check your Arc briefings whenever you're ready.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
-Keep your hull singing, Captain <% state.sis.getCaptainName() %>.
+Mind the hallway drafts, Captain. And if the hull starts humming 2155
+pitch out past the rim... please do not open the airlock.
 
 #(NORMAL_GOODBYE_B) starbase-017.ogg
-Bring back plenty of Drift ore, Captain <% state.sis.getCaptainName() %>.
+I'll keep the nightlight burning, Captain Reyes. Try not to wake the
+cellar with those new cannons unless you plan on finishing the job.
 
 #(NORMAL_GOODBYE_C) starbase-018.ogg
 Return before the mist thickens, Captain <% state.sis.getCaptainName() %>.
@@ -152,9 +162,10 @@ Superb piloting and prospecting, Captain <% state.sis.getCaptainName() %>.
 Pure Resonance fuel, Captain <% state.sis.getCaptainName() %>! Let us turn this ore into starship steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
-The Lantern's Precursor cradles are completely calibrated to the <% state.sis.getShipName() %>.
-You can now refit the <% state.sis.getShipName() %>, commission allied Drift escorts in the Lantern Dockyard,
-and offload minerals for Resource Units whenever you return.
+Docking clamps green, Captain. Welcome to The Lantern -- just a tired
+old lighthouse keeping the hallway lit so the cellar drafts stay put.
+I've credited 2,500 RU from our maintenance tin. Remember: every big
+Pale Drift upgrade makes Vanguard Mk II stronger -- and louder to Below.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
@@ -177,9 +188,10 @@ Always check your orange fuel gauge before crossing wide gaps in the Pale Drift.
 If you ever run dry deep in the cluster, Trader Krell's Melnorme Bridge-Ship can sell emergency fuel.
 
 #(ABOUT_MODULES) starbase-052.ogg
-Your Precursor flagship is modular by design. At the Lantern we can fit fusion thrusters,
-turning jets, cargo bays, crew pods, fuel tanks, dynamos, point-defense lasers, and heavy cannons.
-Upgrading your thrusters and dynamos early will save your skin against Stillness patrols.
+Our drydock fits genuine Pale Drift war-tech -- Antimatter Bomb Throwers,
+Drift-Core Refineries, and Krell's Hellfire Plasma or Singularity Lances.
+Fair warning, Captain: your Mk II hull resonates with every high-output
+coil you bolt on. Stronger firepower makes Under-Space hear you coming.
 
 #(ABOUT_CREW) starbase-053.ogg
 Several hundred volunteer Earth officers, Arilou technicians, and rescued Drift spacers
@@ -288,10 +300,12 @@ Focus on our living allies across the Pale Drift instead, Captain.
 Those ancient star-lanes fell silent before the fatigue-storm. Only empty ruins remain out there now.
 
 #(ABOUT_ARILOU) starbase-079.ogg
-My own people, Captain -- and I will not lie to you about us.
-Fire your Pale Door Key in HyperSpace to visit Falayalaralfali inside QuasiSpace.
-Bring them the Anchor Core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> to cut your Key cost to 1 fuel
-and claim the Precursor Flare Stabilizer!
+You're sharper than the average Orion-Arm hero, Captain, so I'll stop
+pretending. I am not just a stranded lighthouse keeper. I am a retired
+Arilou warden. The Lantern was never a beacon to guide lost ships in --
+it is a nightlight kept burning so the thing down in Under-Space won't
+look up. My conscience won't let me leave the switch... so yes, I patched
+your tuning fork and sent you out as my exterminator. Forgive an old soul.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
 In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName("Procyon", "chmmr") %>.
@@ -322,7 +336,10 @@ Scout Clench's stowaway pod crashed out on Quiet Rim (Planet 6 in this very Lant
 Pick him up safely whenever you're ready for a nervous extra escort.
 
 #(ABOUT_UMGAH) starbase-087.ogg
-That distant sector went silent under the Stillness long ago -- only quiet glass ruins remain there.
+Ah, the Static Cultists -- dreadful houseguests, forever jamming my
+porch radio with white noise and blank requisition forms. They claim
+meaning is a parasite and loud species invite cellar-dwellers upstairs.
+Before you blast their Jammer at Beta Orionis, try decoding its carrier.
 
 #(ABOUT_ANDROSYNTH) starbase-088.ogg
 Back in Orion, the Androsynth vanished overnight when their dimensional drives drew the Orz.
@@ -339,9 +356,12 @@ The raiders who once prowled near the Lattice Forge are long gone -- the Forge a
 Which other faction file would you like?
 
 #(ABOUT_PRECURSORS) starbase-092.ogg
-Two hundred thousand years ago, the Precursors built ten Rainbow Beacons and Five Harmonic Anchors
-to hold back the Stillness. Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %>
-pays handsomely for Rainbow World coordinates and sells exact Drift intelligence!
+Between you and me, Captain, the Precursors and my own Arilou elders
+treated space like cheap drywall -- punching QuasiSpace shortcuts and
+sweeping failed rescues under the amber floorboards downstairs. Watch
+your Starmap: every milestone or QuasiSpace jump lets Drifting Silence
+dim another minor frontier star into grey static. Ask Trader Krell near
+<% comm.getStarName("Alpha Centauri", "melnorme 1") %> for the receipts.
 
 #(ABOUT_OLD_RACES) starbase-093.ogg
 Before the Drift fell quiet, an elder race near <% comm.getConstellation("Vulpeculae", "taalo protector") %>

@@ -48,6 +48,7 @@ REPO = Path(__file__).resolve().parent.parent
 PLOT_SOL = 1
 PLOT_START_COLONY = 4
 PLOT_SPATHI = 5
+PLOT_TALKING_PET = 16
 PLOT_CHMMR = 17
 PLOT_SYREEN = 18
 PLOT_DRUUGE = 21
@@ -446,9 +447,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "ACT I • PALE DRIFT ARSENAL",
-                "Vanguard Mk II — Hellfire Plasma & Antimatter Bombs",
-                "Equipping full Pale Drift weapon & power suite for live combat",
+                "ACT I • THE TUNING FORK & ECHO",
+                "Vanguard Mk II — Stronger Weapons = Louder Sa-Matra Echo",
+                "Installing Hellfire Plasma, Singularity Lance & Antimatter Bombs triggers Crew/Laleel reactions",
             )
             page.evaluate("() => window.__uqmTest.unlockAllTech()")
             page.evaluate("() => window.__uqmTest.installModule(15, 11)")  # Hellfire Plasma Cannon
@@ -457,6 +458,10 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.evaluate("() => window.__uqmTest.installModule(11, 13)")  # Antimatter Bomb Thrower
             page.evaluate("() => window.__uqmTest.installModule(12, 8)")   # Veshari Resonance Core
             page.evaluate("() => window.__uqmTest.installModule(4, 2)")    # Second Stasis Crew Pod
+            st_echo = page.evaluate("() => window.__uqmTest.getState()")
+            assert st_echo.get("echoLevel", 0) >= 8, f"Expected high Sa-Matra Echo >= 8, got {st_echo}"
+            assert st_echo.get("lastEchoReaction"), f"Expected Crew/Laleel Echo reaction, got {st_echo}"
+            print(f"  Sa-Matra Echo verified! echoLevel={st_echo['echoLevel']}/10 reaction='{st_echo['lastEchoReaction']}'")
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             time.sleep(hold * 0.7)
@@ -470,15 +475,15 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "INTERLUDE I • AUTOMATIC MID-GAME CUTSCENE",
-                "The Stillness Frontier",
-                "Fires automatically on first departure from The Lantern into HyperSpace",
+                "UNRELIABLE REVEAL I • AUTOMATIC INTERLUDE",
+                "The Stillness Frontier — 'Do Not Open the Airlock'",
+                "Laleel's eerie farewell warning & first frontier star dimming into static",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5039, 373, 0)")
             watch_interlude(page, 1, interlude_hold, shots_dir / "01b_interlude1_stillness.png")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inHyperspace, 10000)")
-            print("  [PASS] Act I + Automatic Interlude I verified!")
-            audit_log.append(("Act I: Lantern Refinery + Laleel + Outfit Mk II + Interlude I", True))
+            print("  [PASS] Act I + Sa-Matra Echo Reactions + Unreliable Interlude I verified!")
+            audit_log.append(("Act I: Lantern + Echo Reactions + Unreliable Interlude I", True))
 
             # ================================================================
             # ACT I.5 (NEW!): Exotic Pale Drift World + Auto-Scan + Real Drift Lander!
@@ -634,17 +639,53 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_KRAG_BLACKMAIL}, 1)")
             set_chapter_banner(
                 page,
-                "INTERLUDE II • AUTOMATIC MID-GAME CUTSCENE",
-                "The Siphon Conspiracy",
-                "Triggered after uncovering Factor Krag's Static Cultist blackmail",
+                "UNRELIABLE REVEAL II • AUTOMATIC INTERLUDE",
+                "The Siphon Conspiracy — Section 4 Audit Cutout",
+                "Krag's panicked Rift Maintenance spreadsheets cut dead-silent when Below pings back",
             )
-            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_UTWIG})")
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_TALKING_PET})")
             watch_interlude(page, 2, interlude_hold, shots_dir / "04b_interlude2_siphon.png")
-            print("  [PASS] Korrak Furnace [TRADE] + Automatic Interlude II verified!")
-            audit_log.append(("Act II: Korrak Furnace [TRADE] + Automatic Interlude II", True))
+
+            # NEW (Pale Drift 7.0): Decode the Static Cult Jammer Lullaby peacefully instead of fighting!
+            st_pet = wait_for_star_loaded(page, PLOT_TALKING_PET)
+            assert st_pet["shieldedCount"] == 0
+            set_chapter_banner(
+                page,
+                "NEW • STATIC CULT JAMMER LULLABY DECODE",
+                "Beta Orionis — Meaning Is a Parasite (Peaceful Decode)",
+                "Decoding the white-noise carrier reveals a century-old lullaby broken by our 2155 echo!",
+            )
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_pet['plotPlanet']}, -1)")
+            st_cult = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
+            )
+            assert "umgah" in st_cult["lastVoiceClip"], f"Expected umgah voice, got {st_cult['lastVoiceClip']}"
+            assert any("DECODE JAMMER" in r for r in st_cult["responses"]), (
+                f"Expected [DECODE JAMMER] option, got {st_cult['responses']}"
+            )
+            page.evaluate("() => window.__uqmTest.chooseResponse('DECODE JAMMER')")
+            st_lullaby = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 2.2, prev_responses=st_cult["responses"], console_tail=console_tail
+            )
+            assert st_lullaby.get("jammerDecoded") is True, f"Expected jammerDecoded=True, got {st_lullaby}"
+            page.screenshot(path=str(shots_dir / "04c_static_cult_decode.png"))
+            assert any("PEACEFUL DECODE" in r for r in st_lullaby["responses"]), (
+                f"Expected [PEACEFUL DECODE] truce option, got {st_lullaby['responses']}"
+            )
+            page.evaluate("() => window.__uqmTest.chooseResponse('PEACEFUL DECODE')")
+            time.sleep(0.5 if fast else 2.0)
+            # Pulse CANCEL ONCE to skip remaining truce voice & exit comm cleanly (avoid opening Replay!)
+            st_mid = page.evaluate("() => window.__uqmTest.getState()")
+            if st_mid.get("inComm") and not st_mid.get("responses"):
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_post = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle, 12000)")
+            print(f"  Static Cult Jammer decoded peacefully! jammerDecoded={st_post['jammerDecoded']} (0 combat!)")
+            print("  [PASS] Korrak Furnace [TRADE] + Unreliable Interlude II + Peaceful Jammer Decode verified!")
+            audit_log.append(("Act II: Krag [TRADE] + Interlude II + Static Cult Lullaby Decode", True))
 
             # NEW: Veshari Bell-Spire & Mycelid Spore-Heart Diplomacy!
             print("\n[5/9] Expanded Diplomacy: Veshari (Cantor Sola), Mycelids (Root-Speaker Moss) & Echo Vault (Vance)...")
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_UTWIG})")
             st_utw = wait_for_star_loaded(page, PLOT_UTWIG)
             assert st_utw["shieldedCount"] == 0
             set_chapter_banner(
@@ -709,9 +750,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_ABYSSAL_SIPHON}, 1)")
             set_chapter_banner(
                 page,
-                "INTERLUDE III • AUTOMATIC MID-GAME CUTSCENE",
-                "The Three Realms — Above, Between, Below",
-                "Triggered after forging the Abyssal Siphon (Portal Spawner #2)",
+                "UNRELIABLE REVEAL III • AUTOMATIC INTERLUDE",
+                "The Amber Graveyard — What the Arilou Hid",
+                "Ancient Arilou skiffs & pre-2155 ships frozen in Under-Space amber gravity",
             )
             # Jump into emerald QuasiSpace ("Above")!
             page.evaluate("() => window.__uqmTest.warpStar(5000, 5000, 1)")
@@ -720,10 +761,10 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "ACT III • QUASISPACE ('ABOVE')",
-                "The Emerald Arilou Highway — 15 Anchored Drift Portals",
-                "Live flight inside QuasiSpace ('Above') before plunging Below",
+                "The Emerald Arilou Highway — Every Jump Shakes the Floor",
+                "Live flight inside QuasiSpace ('Above') — advancing Drifting Silence on the Starmap",
             )
-            print(f"  Live in QuasiSpace ('Above')! banner='{st_qs['lastSISMessage']}'")
+            print(f"  Live in QuasiSpace ('Above')! banner='{st_qs['lastSISMessage']}' silence={st_qs['silenceCount']}/12")
             time.sleep(hold)
             page.screenshot(path=str(shots_dir / "06b_quasispace_above.png"))
 
@@ -747,16 +788,50 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_SHADOW_SPIRE_SEEN}, 1)")
             set_chapter_banner(
                 page,
-                "INTERLUDE IV • AUTOMATIC MID-GAME CUTSCENE",
-                "The Shadow Mirage Unmasked",
-                "The HyperSpace Spire is a phantom — the true Heart waits Below",
+                "UNRELIABLE REVEAL IV • AUTOMATIC INTERLUDE",
+                "The Shadow Mirage — Future Echo of Vanguard Mk II",
+                "Alpha Plumbline mirrors your own hull caught in a closed causal loop",
             )
             page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SPATHI})")
             watch_interlude(page, 4, interlude_hold, shots_dir / "06d_interlude4_shadow_mirage.png")
             st_sp = wait_for_star_loaded(page, PLOT_SPATHI)
             assert st_sp["shieldedCount"] == 0
-            print(f"  [PASS] QuasiSpace ('Above') + Delta Lattice + Spathi (0 shields) + Interludes III & IV!")
-            audit_log.append(("Act III: QuasiSpace ('Above') + Delta Lattice + Spathi + Interludes III & IV", True))
+
+            # NEW (Pale Drift 7.0): Open Starmap to visually verify Drifting Silence dimmed frontier stars!
+            assert st_sp.get("silenceCount", 0) >= 5, f"Expected Drifting Silence >= 5, got {st_sp}"
+            assert len(st_sp.get("dimmedStars") or []) >= 5, f"Expected >= 5 dimmed frontier stars, got {st_sp}"
+            set_chapter_banner(
+                page,
+                "NEW • MORAL CLOCK: DRIFTING SILENCE",
+                f"Starmap — {st_sp['silenceCount']}/12 Frontier Stars Dimmed into [STATIC]",
+                f"Echo {st_sp['echoLevel']}/10 • Dimmed: {', '.join(st_sp['dimmedStars'][:3])}...",
+            )
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 280)")  # SolarSysMenu (STARMAP selected)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 800)")  # Open StarMap & finish fade-in
+            # Nudge cursor off Delta Threshold's snap radius so live SILENCE:X/12 ECHO:Y/10 banner displays on StarMap!
+            st_sm = page.evaluate("() => window.__uqmTest.getState()")
+            for _ in range(6):
+                if "SILENCE:" in st_sm.get("lastSISMessage", ""):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 200)")
+                st_sm = page.evaluate("() => window.__uqmTest.getState()")
+            assert "SILENCE:" in st_sm.get("lastSISMessage", ""), (
+                f"Expected SILENCE/ECHO Moral Clock banner on StarMap, got {st_sm.get('lastSISMessage')!r}"
+            )
+            time.sleep(hold * 0.9)
+            page.screenshot(path=str(shots_dir / "06e_starmap_drifting_silence.png"))
+            print(
+                f"  Drifting Silence Starmap verified! banner='{st_sm['lastSISMessage']}' "
+                f"dimmed={st_sp['dimmedStars'][:4]}"
+            )
+            # Exit StarMap with a SINGLE CANCEL (falls through case STARMAP -> NAVIGATION straight into IP flight!)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 350)")
+            page.evaluate(
+                "() => window.__uqmTest.waitFor(s => !s.lastStatusMessage.startsWith('Fuel:') && !s.lastSISMessage.startsWith('SILENCE:'), 8000)"
+            )
+            time.sleep(0.4)
+            print("  [PASS] QuasiSpace + Delta Lattice + Interludes III/IV + Starmap Drifting Silence verified!")
+            audit_log.append(("Act III: Amber Graveyard + Mirror Mirage + Starmap Drifting Silence", True))
 
             # ================================================================
             # ACT IV (NEW!): Real Live 60FPS Space Combat — Vanguard Mk II vs Stillness Void-Shard!
@@ -791,9 +866,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             print("\n[8/9] Act V: Plunge into Under-Space -> Interlude V -> Crimson Below Flight...")
             set_chapter_banner(
                 page,
-                "INTERLUDE V • AUTOMATIC FINALE CUTSCENE",
-                "Descent into Under-Space ('Below')",
-                "All 5 Story Interludes verified automatically across the campaign!",
+                "UNRELIABLE REVEAL V • AUTOMATIC FINALE INTERLUDE",
+                "Descent into Under-Space — Turn Off the Tuning Fork",
+                "Sever your 2155 echo forever, or rewrite the Siphon to bridge all three realms home",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5000, 4820, 2)")
             watch_interlude(page, 5, interlude_hold, shots_dir / "08a_interlude5_underspace.png")

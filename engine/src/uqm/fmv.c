@@ -377,6 +377,7 @@ CheckPaleDoorInterludes (void)
 	if (toPlay > 0)
 	{
 		PD5_SET (flag);
+		PD5_AdvanceSilence (1, "story_interlude");
 		PlayPaleDoorInterlude (toPlay, FALSE);
 	}
 }

@@ -1985,6 +1985,7 @@ function setupAutotestBridge(mod) {
     SET_PD5_FLAG: 13,
     LANDER_ACTION: 14,
     START_SKIRMISH: 15,
+    ADVANCE_SILENCE: 16,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2054,6 +2055,7 @@ function setupAutotestBridge(mod) {
     landerTakeoff: () => exec(TCMD.LANDER_ACTION, 1, 0),
     landerCollect: (scanType = 2) => exec(TCMD.LANDER_ACTION, 2, scanType),
     startSkirmish: (raceId = 17, cyborg = 1) => exec(TCMD.START_SKIRMISH, raceId, cyborg),
+    advanceSilence: (delta = 1) => exec(TCMD.ADVANCE_SILENCE, delta),
   };
   window.__uqmTest = api;
   appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');
@@ -2080,14 +2082,15 @@ function setupAutotestBridge(mod) {
         <button data-act="tech" class="btn-ghost small">Unlock All Tech</button>
         <button data-act="maxguns" class="btn-ghost small">Equip Hellfire + AM-Bomb</button>
         <button data-act="fuel" class="btn-ghost small">Refill Fuel &amp; 50k RU</button>
+        <button data-act="silence" class="btn-ghost small">+1 Silence Star</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
         <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Cutscene Interludes &amp; Combat:</span>
         <button data-act="interlude-1" class="btn-ghost small">I: Stillness</button>
         <button data-act="interlude-2" class="btn-ghost small">II: Siphon</button>
-        <button data-act="interlude-3" class="btn-ghost small">III: Three Realms</button>
-        <button data-act="interlude-4" class="btn-ghost small">IV: Mirage</button>
-        <button data-act="interlude-5" class="btn-ghost small">V: Under-Space</button>
+        <button data-act="interlude-3" class="btn-ghost small">III: Amber Graveyard</button>
+        <button data-act="interlude-4" class="btn-ghost small">IV: Mirror Loop</button>
+        <button data-act="interlude-5" class="btn-ghost small">V: Tuning Fork</button>
         <button data-act="skirmish-stillness" class="btn-ghost small">Fight Void-Shard</button>
         <button data-act="skirmish-penitent" class="btn-ghost small">Fight Anchorite</button>
       </div>
@@ -2109,6 +2112,7 @@ function setupAutotestBridge(mod) {
         else if (act === 'cargo') await api.setCargo(-1, 0);
         else if (act === 'dynamo') await api.toggleDynamo();
         else if (act === 'tech') await api.unlockAllTech();
+        else if (act === 'silence') await api.advanceSilence(1);
         else if (act === 'skirmish-stillness') await api.startSkirmish(21, 0); // BLACK_URQUAN_SHIP
         else if (act === 'skirmish-penitent') await api.startSkirmish(18, 0);  // URQUAN_SHIP
         else if (act.startsWith('interlude-')) {
@@ -2150,8 +2154,9 @@ function setupAutotestBridge(mod) {
       ].filter(Boolean).join(' · ') || 'SOLAR-SYS';
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
-        `Fuel: ${fuelStr} | RU: ${st.ru} | Cargo: ${st.totalMass}kt | Bio: ${st.bioMass || 0} | Refinery: ${st.hasRefinery ? 'ON' : 'OFF'} | AM-Bombs: ${st.amBombCount} | Interludes: 0x${(st.interludesSeen || 0).toString(16)}\n` +
-        `Banner: "${st.lastSISMessage || ''}" | Voice: ${st.lastVoiceClip || '-'}` +
+        `Fuel: ${fuelStr} | RU: ${st.ru} | Cargo: ${st.totalMass}kt | Bio: ${st.bioMass || 0} | ` +
+        `Silence: ${st.silenceCount || 0}/12 | Echo: ${st.echoLevel || 0}/10 | Interludes: 0x${(st.interludesSeen || 0).toString(16)}\n` +
+        `Banner: "${st.lastSISMessage || ''}" | EchoNote: "${st.lastEchoReaction || '-'}" | Voice: ${st.lastVoiceClip || '-'}` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);
   }

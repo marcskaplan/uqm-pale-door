@@ -76,7 +76,7 @@ DRAW 1
 WAIT 250
 
 #(Title beat 2)
-TFI Pale Drift 5.0 -- The Scar of the Sa-Matra
+TFI Pale Drift 7.0 -- The Un-Erased Captain
 An original sequel on UQM MegaMod 0.8.5
 
 #(Wait)
@@ -126,12 +126,12 @@ DRAW 0
 FTC 600
 
 #(Beat 1)
-TFI Year 2155. Your original Precursor
-flagship perished inside the Sa-Matra
-to end the Ur-Quan war forever.
+TFI Year 2155. When your Vindicator
+shattered the Sa-Matra, an impossible
+echo clung to your neural signature.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -143,12 +143,12 @@ DRAW 0
 WAIT 350
 
 #(Beat 2)
-TFI From a second drydock hull in Vela,
-Earth and the Chmmr forged
-VANGUARD MK II.
+TFI You are the Un-Erased: the only
+living mind permanently out of phase
+with normal space.
 
 #(Wait)
-WAIT 3400
+WAIT 3600
 
 #(Fade text)
 TFO
@@ -172,12 +172,12 @@ DRAW 1
 FTC 600
 
 #(Beat 1)
-TFI Four silent years later, the blast
-site tore open into a blinding
-silver cataract: THE PALE DOOR.
+TFI In Vela, Earth and the Chmmr did not
+build a monument -- they built a
+tuning fork: VANGUARD MK II.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -189,9 +189,9 @@ DRAW 1
 WAIT 350
 
 #(Beat 2)
-TFI Sent to probe the waking rift,
-VANGUARD MK II was seized by shearing
-tides alongside an Arilou Waystation...
+TFI In 2159, the rift did not grab you
+by accident. It snapped onto your
+frequency like a magnet.
 
 #(Wait)
 WAIT 3800
@@ -218,12 +218,12 @@ DRAW 2
 FTC 600
 
 #(Beat 1)
-TFI Spatial shear stripped your Orion-Arm
-cannons, shields, and reactors --
-scorching the Mk II hull bare.
+TFI The Arilou Waystation dragged into
+your wake wasn't unlucky -- it was
+trying to intercept you first.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -235,12 +235,12 @@ DRAW 2
 WAIT 350
 
 #(Beat 2)
-TFI Hurled forty thousand light-years,
-no star charts matched.
-No Earth beacons answered.
+TFI Spatial shear tore your Orion-Arm
+weapons bare, hurling your scarred
+hull forty thousand light-years.
 
 #(Wait)
-WAIT 3200
+WAIT 3600
 
 #(Fade text)
 TFO
@@ -264,12 +264,12 @@ DRAW 3
 FTC 600
 
 #(Beat 1)
-TFI Only one golden beacon glowed
-in the uncharted night ahead:
+TFI Only one warm, amber nightlight
+shone in the uncharted dark ahead:
 THE LANTERN.
 
 #(Wait)
-WAIT 3400
+WAIT 3600
 
 #(Fade text)
 TFO
@@ -281,12 +281,12 @@ DRAW 3
 WAIT 350
 
 #(Beat 2)
-TFI Dock with its keeper. Rebuild your
-flagship. And uncover what tore
-open the Pale Door.
+TFI Dock with its tired keeper. Rebuild
+the tuning fork. And learn why
+something downstairs knows your pitch.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO

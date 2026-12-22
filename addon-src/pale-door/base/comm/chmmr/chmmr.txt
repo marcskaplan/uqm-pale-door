@@ -1,8 +1,8 @@
 #(WHY_YOU_HERE_1)	chmmr-000.ogg
-We are the Lattice Architects. Our stasis shell responds ONLY to Twin
-Precursor Beacon Frequencies! Orbit any TWO Precursor Rainbow Beacon
-Worlds across the Pale Drift to sync the Twin Lattice -- no solar flare
-engine required -- and we shall awaken to fuse your Harmonic Core!
+We are the Lattice Architects -- distant kin of the Chmmr who helped
+Earth forge Vanguard Mk II in Vela as a neural tuning fork for your
+2155 echo. Orbit any TWO Precursor Rainbow Beacon Worlds to sync the
+Twin Lattice, and we shall awaken to fuse your Harmonic Core!
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
 our crystalline matrices are locked in deep stasis... speak briefly, voyager.
@@ -87,10 +87,11 @@ activate it from your devices menu right here in orbit above our shell and we sh
 What do the Precursor archives say about the Threshold itself?
 
 #(ABOUT_SAMATRA)	chmmr-013.ogg
-Heed this warning, Captain: the dark tower orbiting Alpha Plumbline in
-HyperSpace is ONLY A SHADOW PROJECTION! Once you unmask it, activate
-Archivist Vance's Abyssal Siphon (Portal Spawner #2) to enter Under-Space,
-break the three Abyssal Tethers, and detonate the Core inside the True Heart!
+Heed this warning, Captain Reyes: the dark tower orbiting Alpha
+Plumbline is not a Stillness warship -- it is a MIRROR LOOP of your
+own Vanguard Mk II from a future where you tried to slam the door by
+force! Unmask it, dive into Under-Space via the Abyssal Siphon, break
+all three Tethers, and turn off the tuning fork inside the True Heart!
 
 #(enough_advice)
 Thank you, Lattice Architects. That is enough counsel for now.

@@ -1,8 +1,8 @@
 #(INIT_HELLO)	arilou-000.ogg
-Ah... our noisy, shining human has crossed the mist at last!
-We are the Arilou Watchers of Falayalaralfali.
-Do you feel it, Captain? The quiet tugging at the edges of your thoughts?
-No? Wonderful. Your mind still crackles like summer lightning.
+Ah... the Un-Erased child from Sol, ringing like silver glass in our
+corridors! We tried to snag your Vanguard Mk II before the Pale Door
+bit down in 2159, truly we did. Please -- step lightly in QuasiSpace;
+the floor beneath our garden is thinner than we ever told Earth.
 
 #(confused_by_hello)
 Wait -- Caretaker Laleel said you summoned us on purpose. Why did you pull us into the Pale Drift?
@@ -160,9 +160,10 @@ The knot lies inside your next sentence.
 You pulled humanity 40,000 light-years out of Sol like lab mice! You're no better than invaders!
 
 #(HAD_OUR_REASONS)	arilou-027.ogg
-No. Empires invade; Watchers *interpose*. There is an ocean between the two.
-Your old tales of silver saucers and missing hours were merely the wake of our shields.
-Judge us by the cage we kept off Earth, not by the static it left on your radios.
+Would humanity have kept its sanity if we admitted our own skiffs rot
+in an amber graveyard directly beneath QuasiSpace? Laleel chose exile
+at The Lantern to tend the nightlight. We chose silence -- until your
+loud little tuning fork dragged every skeleton out of the cellar.
 
 #(bug_eyed_fruitcakes)
 Enough riddles! You silver-eyed meddlers dragged my crew across the galaxy for the last time!
@@ -234,12 +235,11 @@ We tuned your minds... subtle harmonics woven beneath your dreams.
 You tampered with human minds?! What did you change -- and WHY?!
 
 #(IDF_PARASITES)	arilou-037.ogg
-To build a storm-wall no predator could hear.
-Beyond the bright star-lanes dwell two hungers: the things that poke upward from Below,
-and the Quiet that drinks memory until nothing aches anymore.
-Both hunt by listening for orderly, crystalline minds.
-The Androsynth polished their thoughts into pure geometry -- and *something* Below looked straight at them.
-We tuned humanity to be messy, stubborn, loud with contradiction. Unreadable to the Numbness.
+For millennia we told Earth we guarded you from predators in the dark.
+We omitted one ledger entry: every shortcut we tore through QuasiSpace
+cracked the ceiling over Under-Space. Ancient Arilou vessels are still
+suspended down there in amber gravity -- and your 2155 Sa-Matra blast
+shattered the last pane of glass holding them quiet.
 
 #(tell_more)
 That's terrifying. Tell me everything about what lives Below.
@@ -302,10 +302,10 @@ Slip once, and Cargo Bay 3 will give the orders on your bridge.
 You said the Watchers still have gifts for our expedition. What are they?
 
 #(ABOUT_PORTAL)	arilou-045.ogg
-Your prototype Pale Door Key works, Captain, yet it burns 3 fuel per jump and Falayalaralfali is still
-drifting! Salvage the intact Precursor Anchor Core from the fallen Penitent dreadnought at
-<% comm.getStarName("Alpha Pavonis", "urquan wreck") %> and bring it here through QuasiSpace.
-We will stabilize our eddy, tune your Key to 1 fuel per jump, and grant you the Flare Stabilizer!
+Our silver Portal Spawner opens clean doors into QuasiSpace -- yet do
+not linger near <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>
+or ask why old Arilou skiffs vanish when a portal collapses. Some
+failed rescues belong sealed in amber, far below human sight.
 
 #(what_about_tpet)
 Wait -- you mentioned an Echo Translator relic. Where did you find it?
@@ -329,10 +329,9 @@ Magnificent! Look at that un-dimmed Precursor alloy -- still thrumming with Anch
 The Sleepers are waking up already! Hold steady while we anchor Falayalaralfali and tune your coils...
 
 #(GIVE_PORTAL)	arilou-049.ogg
-It is done! Falayalaralfali is anchored -- the Stillness Sphere is shrinking already!
-Your Pale Door Key now opens QuasiSpace for just 1 FUEL per jump, AND we have mounted our
-Precursor Flare Stabilizer in your Devices bay! Fly to the Lattice Forge at <% comm.getStarName("Procyon", "chmmr") %>
-and activate the Flare Stabilizer in orbit to awaken the Lattice Architects!
+Take this silver Portal Spawner, Un-Erased Captain -- and know the
+price we hid from Sol. Every jump you abuse through QuasiSpace shakes
+the amber ceiling and dims another frontier star into static.
 
 #(bye_friendly_homeworld)
 We will seal the Bleed, Watchers. Farewell.
