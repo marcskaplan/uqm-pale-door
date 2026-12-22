@@ -145,10 +145,11 @@ Such dissonance demands immediate silencing!
 I am Captain <% state.sis.getCaptainName() %> of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>. We came through the Pale Door to stop the Stillness.
 
 #(WOULD_BE_HAPPY_BUT)	utwig-026.ogg
-We grieve, Captain! Someone siphoned our sacred Veshari Tuning Matrix
-out of Bell-Spire, silencing the counter-chord that holds the Stillness
-at bay. Trace the Korrak Carrier Log from the Dead Relay and uncover who
-stole it -- bring back an intact Tuning Matrix and the Harmonic Core is yours!
+We grieve, Un-Erased Captain! Factor Krag siphoned our Veshari Tuning
+Matrix to balance his frantic pressure-bleed spreadsheets, and the
+Static Cult locked it inside their lullaby jammer at Beta Orionis!
+Check the Dead Relay audit log, settle with Krag or decode the Cult's
+static -- return our intact Tuning Matrix and the Harmonic Core is yours!
 
 #(why_sad)
 What happened to the Veshari Great Chime?
@@ -274,11 +275,12 @@ The Resonance Fleet
 The Drift of <% state.sis.getCaptainName() %>
 
 #(HAPPY_DAYS)	utwig-041.ogg
-THE TUNING MATRIX SINGS AGAIN!! Listen to Bell-Spire ring across the Drift!
-As promised, Captain, we are transferring the Precursor HARMONIC CORE
-from our vault at <% comm.getStarName("Zeta Hyades", "bomb") %> directly
-into your Vanguard right now -- no wasted detours! Our Resonators rally
-to your banner, and the Stillness recoils from our song!
+THE TUNING MATRIX SINGS AGAIN -- AND NOT TOO LOUDLY!! Listen to
+Bell-Spire balance Krag's pressure bleed without waking Below! As
+promised, we transfer the Precursor HARMONIC CORE from
+<% comm.getStarName("Zeta Hyades", "bomb") %> directly aboard your
+Vanguard Mk II right now! Yet beware, Captain: your own hull rings at
+2155 pitch. The stronger you grow, the clearer Under-Space hears you!
 
 #(OK_ATTACK_KOHRAH)	utwig-042.ogg
 WAIT!! LISTEN TO THAT CHORD!!

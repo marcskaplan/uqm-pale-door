@@ -40,15 +40,15 @@ def main():
 
     # 9 crisp 320x200 frames for the 5 interspersed mid-game Story Interludes
     interlude_frames = [
-        ("interlude-000.png", "cutscene_intro_stillness_1797823471128.jpg"),      # 0: Stillness frontier
-        ("interlude-001.png", "cutscene_intro_rift_1797823461907.jpg"),           # 1: Pale Drift exile & rift
-        ("interlude-002.png", "cutscene_intro_anchors_1797823506161.jpg"),        # 2: Siphon & Harmonic Anchors
-        ("interlude-003.png", "cutscene_v5_vanguard_pulled_1797893151445.jpg"),   # 3: Vanguard caught in Drift
-        ("interlude-004.png", "cutscene_v5_three_realms_1797893047759.jpg"),      # 4: The Three Realms reveal!
-        ("interlude-005.png", "cutscene_v5_scar_blooms_1797893110132.jpg"),       # 5: Scar bleeding beneath QS
-        ("interlude-006.png", "cutscene_intro_threshold_1797823461681.jpg"),      # 6: Shadow Spire mirage
-        ("interlude-007.png", "cutscene_v5_underspace_heart_1797893052501.jpg"),  # 7: Under-Space Heart
-        ("interlude-008.png", "cutscene_ending_ignition_1797823501732.jpg"),      # 8: Harmonic Core Ignition
+        ("interlude-000.png", "cutscene_intro_stillness_1797823471128.jpg"),        # 0: Stillness frontier
+        ("interlude-001.png", "cutscene_v5_vanguard_damaged_1797905057809.jpg"),    # 1: Vanguard hull humming 2155 pitch
+        ("interlude-002.png", "cutscene_v7_audit_cutout_1797924114344.jpg"),        # 2: Krag Section 4 audit cutout!
+        ("interlude-003.png", "cutscene_intro_anchors_1797823506161.jpg"),          # 3: Static Cult lullaby & Siphon
+        ("interlude-004.png", "cutscene_v7_amber_graveyard_1797924113028.jpg"),     # 4: Under-Space Amber Graveyard!
+        ("interlude-005.png", "cutscene_v5_three_realms_1797893047759.jpg"),        # 5: The Arilou Lie & Three Realms
+        ("interlude-006.png", "cutscene_v7_mirror_vanguard_1797924113871.jpg"),     # 6: Shadow Mirage = Mirror Vanguard!
+        ("interlude-007.png", "cutscene_v7_tuning_fork_1797924109435.jpg"),         # 7: Turn Off the Tuning Fork!
+        ("interlude-008.png", "cutscene_ending_ignition_1797823501732.jpg"),        # 8: Sever or Rewrite the Siphon
     ]
 
     ani_lines = []
@@ -59,9 +59,11 @@ def main():
     (INTERLUDE_DIR / "interludes.ani").write_text("\n".join(ani_lines) + "\n", encoding="utf-8")
     print(f"  [OK] {(INTERLUDE_DIR / 'interludes.ani').relative_to(ROOT)} ({len(ani_lines)} frames)")
 
-    # Extra web Story Reader thumbnails for the 5 interludes
-    save_thumb_640x360(ART_DIR / "cutscene_intro_anchors_1797823506161.jpg", WEB_IMG_DIR / "cutscene-anchors.jpg")
-    save_thumb_640x360(ART_DIR / "cutscene_intro_threshold_1797823461681.jpg", WEB_IMG_DIR / "cutscene-threshold.jpg")
+    # Web Story Reader 640x360 thumbnails for the 5 reworked interludes
+    save_thumb_640x360(ART_DIR / "cutscene_v7_audit_cutout_1797924114344.jpg", WEB_IMG_DIR / "cutscene-anchors.jpg")
+    save_thumb_640x360(ART_DIR / "cutscene_v7_amber_graveyard_1797924113028.jpg", WEB_IMG_DIR / "cutscene-intro-realms.jpg")
+    save_thumb_640x360(ART_DIR / "cutscene_v7_mirror_vanguard_1797924113871.jpg", WEB_IMG_DIR / "cutscene-threshold.jpg")
+    save_thumb_640x360(ART_DIR / "cutscene_v7_tuning_fork_1797924109435.jpg", WEB_IMG_DIR / "cutscene-underspace.jpg")
 
 
 if __name__ == "__main__":

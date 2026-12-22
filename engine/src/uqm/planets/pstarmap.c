@@ -1525,13 +1525,34 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 		s.origin.y = UNIVERSE_TO_DISPY (SDPtr->star_pt.y);
 		if (which_space <= 1)
 		{
+			BOOLEAN dimmedBySilence = (which_starmap == NORMAL_STARMAP
+					&& PD5_IsStarDimmedBySilence (SDPtr));
+
 			if (which_starmap == NORMAL_STARMAP
 					&& isStarMarked (i, "PLYR_MARKER"))
 			{	// This draws markers over tagged star systems
 				DrawMarker (SDPtr->star_pt, 2);
 			}
 
-			if (optShowVisitedStars && isStarMarked (i, "VISITED")
+			if (dimmedBySilence)
+			{
+				/* Pale Drift 7.0 Moral Clock: starlight dimming into grey-violet static */
+				POINT sp;
+				s.frame = SetRelFrameIndex (star_frame,
+						DWARF_STAR * NUM_STAR_COLORS + WHITE_BODY);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x88, 0x7A, 0xA8, 0xFF));
+				sp.x = s.origin.x - RES_SCALE (2);
+				sp.y = s.origin.y;
+				DrawPoint (&sp);
+				sp.x = s.origin.x + RES_SCALE (2);
+				DrawPoint (&sp);
+				sp.x = s.origin.x;
+				sp.y = s.origin.y - RES_SCALE (2);
+				DrawPoint (&sp);
+				sp.y = s.origin.y + RES_SCALE (2);
+				DrawPoint (&sp);
+			}
+			else if (optShowVisitedStars && isStarMarked (i, "VISITED")
 					&& which_starmap == NORMAL_STARMAP
 					&& SDPtr->Index != SOL_DEFINED)
 			{
@@ -1973,7 +1994,15 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		// Cursor is on top of a star. Display its name.
 		if (BestSDPtr)
 		{
-			if (optShowVisitedStars
+			if (!PD5_HAS (PD5_IN_UNDERSPACE)
+					&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1
+					&& PD5_IsStarDimmedBySilence (BestSDPtr))
+			{
+				UNICODE dimBuf[CURSOR_INFO_BUFSIZE] = "";
+				utf8StringCopy (dimBuf, sizeof (dimBuf), buf);
+				snprintf (buf, sizeof buf, "%.230s [STATIC]", dimBuf);
+			}
+			else if (optShowVisitedStars
 					&& !PD5_HAS (PD5_IN_UNDERSPACE)
 					&& isStarMarked (starIndex (BestSDPtr->star_pt),
 						"VISITED"))
@@ -1991,7 +2020,7 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		// Cursor is elsewhere.
 		else
 		{
-			// In HS, display default star search button name.
+			// In HS, display default star search button name (or Pale Drift 7.0 Moral Clock).
 			if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 			{
 				CONTEXT OldContext;
@@ -2006,6 +2035,11 @@ UpdateCursorInfo (UNICODE *prevbuf)
 							BUILD_COLOR (
 								MAKE_RGB15 (0x0E, 0xA7, 0xD9), 0x00));
 						
+				if (which_starmap == NORMAL_STARMAP && PD5_GetSilenceCount () > 0)
+				{
+					snprintf (buf, sizeof buf, "SILENCE:%d/12  ECHO:%d/10",
+							PD5_GetSilenceCount (), PD5_GetEchoLevel ());
+				}
 				DrawSISMessageEx (buf, -1, -1, DSME_MYCOLOR);
 				SetContext (OldContext);
 			}

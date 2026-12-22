@@ -31,27 +31,31 @@ BECAUSE IF YOU ARE -- Har! Har! Har! Gotcha! Classic Static Cult fake-out!
 Yo, loud human! Tuning in loud and chaotic! Har! Har!
 
 #(UNKNOWN_ZOMBIE_HELLO_1)	umgah-008.ogg
-KZZZT-- WELCOME TO THE BETA ORIONIS HIJACK RELAY, MEAT-CAPTAIN!
-Factor Krag danced on our strings and siphoned the Veshari Tuning Matrix
-straight into our jammer! You want peace for the Drift? Break our three
-Relay Drones and take the Matrix from our smoking dish!
+KZZZT-- HUSH, NOISY ORION-ARM PARASITE! YOU ARE BROADCASTING MEANING
+AT TWELVE DECIBELS OVER LEGAL STATIC! Welcome to the Beta Orionis
+Jammer Abbey. Please submit three blank forms and forget a noun.
 
 #(UNKNOWN_ZOMBIE_HELLO_2)	umgah-009.ogg
-STATIC WORSHIPS THE SCAR OF THE SA-MATRA! Our Hijack Jammer keeps the
-Korrak blackmailed and the Veshari deaf. Fight us if you dare!
+SHHH--! Earth, Arilou, Chmmr -- all of you chatter like starving crows
+over an open cellar grate! Meaning is a parasite, Captain. That is why
+our holy dishes flood the Pale Drift with blessed, un-indexed snow.
 
 #(UNKNOWN_ZOMBIE_HELLO_3)	umgah-010.ogg
-WHAT. A. AMUSING. HUMAN. SIGNAL. PLEASE. LEAVE. IMMEDIATELY. HAR. HAR. HAR.
+KZZZT-- STOP TRANSMITTING GRAMMAR! Every clean sentence you beam through
+HyperSpace rings like a dinner bell downstairs! Turn off your loud
+Mk II hull or taste our squelch cones!
 
 #(UNKNOWN_ZOMBIE_HELLO_4)	umgah-011.ogg
-WE. STATIC. CULTISTS. LOVE. NORMAL. JOKES. HAR. HAR. HAR.
+BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.
+Why does your human brain hum with a 2155 melody, loud stranger?!
 
 #(DESTROY_INTERFERER_1)	umgah-012.ogg
-JAMMER INTERFERENCE DETECTED! LAUNCH ALL THREE RELAY DRONES -- DO NOT
-LET THE VANGUARD RECOVER THE VESHARI TUNING MATRIX!
+NOISY TUNING FORK ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE
+RELAY DRONES -- PROTECT THE STATIC BEFORE BELOW HEARS US!
 
 #(DESTROY_INTERFERER_2)	umgah-013.ogg
-INTERLOPER. DETECTED. TERMINATE. VANGUARD. TRANSMISSION.
+STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR 2155 ECHO IS
+SHATTERING A CENTURY OF QUIET!
 
 #(DESTROY_INTERFERER_3)	umgah-014.ogg
 NO. INTERFERENCE. WITH. THE. ECHO. PLAN. ELIMINATE. HUMAN.
@@ -101,10 +105,12 @@ Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Orionis", "talking pet")
 Your heroic Static Cult reward is waiting at the tower!
 
 #(POST_ZOMBIE_HWLD_HELLO)	umgah-026.ogg
-KZZZ--! OUR HIJACK JAMMER JUST BLEW WIDE OPEN! The intact Veshari Tuning
-Matrix just ejected straight into your tractor beam, Captain! Factor Krag
-is free of our blackmail and pledges Korrak support -- now bring the
-Tuning Matrix to Cantor Sola at Bell-Spire to unite the Veshari AND Mycelids!
+KZZZ--! OUR LULLABY DISH JUST BLEW WIDE OPEN! Fine, loud hero -- the
+intact Veshari Tuning Matrix just ejected into your tractor beam, and
+Krag's foundry is off our line! Just remember what our last tape showed
+before it snapped: our static worked for a hundred years... until YOUR
+Vanguard Mk II rang through the Pale Door. Bring that Matrix to Cantor
+Sola -- and pray your loud hull doesn't wake the amber graveyard!
 
 #(owe_me_big_time)
 You bet you owe me -- your brainwashed drones nearly peeled my paint!
@@ -245,7 +251,12 @@ NOTHING. UNUSUAL. OCCURRING. IN. TOWER. VERY. NORMAL. STATIC.
 Wait -- what happened when you plugged in that Echo Translator from the wreck?!
 
 #(WHAT_TPET)	umgah-043.ogg
-WHAT. ECHO. TRANSLATOR. ZERO. CRYSTAL. RELICS. DETECTED. HERE.
+KZZZT-- ...you actually decoded the carrier instead of shooting?!
+Listen then, Un-Erased, and feel your blood go cold. Our Static is NOT
+sabotage -- IT IS A LULLABY! For a full century, our white-noise chord
+kept the sleepers in Under-Space dreaming quietly in the amber. IT
+WORKED! Then YOU tore through the Pale Door with your loud Vanguard
+Mk II and your 2155 Sa-Matra echo -- and YOU BROKE THE QUIET!
 
 #(you_told_us)
 You literally bragged about wiring it into your HyperWave dish!
@@ -257,9 +268,12 @@ SADLY. THE. RELIC. SHORTED. OUT. DO. NOT. INVESTIGATE. TOWER.
 Nice try -- your oscilloscope goggles are glowing golden-violet! What's controlling you?!
 
 #(THEN_DIE)	umgah-045.ogg
-HUMAN. POSSESSES. FORBIDDEN. TELEMETRY.
-THE. GOLDEN. CHORD. DEMANDS. SILENCE.
-ELIMINATE. VANGUARD.
+KZZZT-- ...well fry our filaments. An Orion-Arm hero who actually
+LISTENS instead of blowing up the radio tower! Take the Veshari Tuning
+Matrix then, Un-Erased -- no blood spilled. We'll fold our lullaby
+sub-carrier into Krag's Section 4 bleed-off so the frontier won't crush.
+Just promise us one thing when you go Below: TURN OFF YOUR TUNING FORK
+before your own echo wakes everything our century of static lulled!
 
 #(bye_unknown)
 Weird... I'm backing out of orbit. Are you going to shoot?
@@ -268,63 +282,74 @@ Weird... I'm backing out of orbit. Are you going to shoot?
 NO. DEPART. IMMEDIATELY.
 
 #(evil_blobbies)
-Okay, seriously -- stop the creepy zombie routine!
+You're sabotaging The Lantern and violating Krag's Section 4 Accord -- shut the Jammer down!
 
 #(YES_VERY_EVIL)	umgah-047.ogg
-YES. WE. ARE. COMPLETELY. NORMAL. CULTISTS. DEPART. AND. NEVER. RETURN.
+KZZZT-- 'Sabotage'?! Factor Krag cries about shipping margins while
+Care-taker Laleel leaves a glaring nightlight on in the kitchen! We do
+not worship silence from malice -- we starve meaning because MEANING IS
+A PARASITE that leads teeth up from Under-Space!
 
 #(give_up_or_die)
-Stand down and let us inspect that broadcast tower, or we open fire!
+Enough static sermons -- we're taking the Veshari Tuning Matrix by force!
 
 #(NOT_GIVE_UP)	umgah-048.ogg
-HUMAN. INTERFERENCE. EXCEEDS. TOLERANCE. SCRAMBLE. ALL. DRONES.
+LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN
+THE TUNING FORK IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!
 
 #(we_vindicator)
-I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>. Who is actually speaking through your tower?
+We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra in 2155.
 
 #(GOOD_FOR_YOU_1)	umgah-049.ogg
-WE. LOG. YOUR. PRESTIGIOUS. TITLE. NOW. LEAVE. THIS. SYSTEM.
+KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE UN-ERASED!! You blew up
+the Sa-Matra in 2155 and walked away ringing like a cathedral tuning
+fork! Every word out of your hull is practically screaming your address
+down into the amber graveyard!
 
 #(come_in_peace)
-We come in peace -- we're trying to stop the Stillness from silencing the Drift.
+We came to fix the Pale Door, not pick a fight with radio monks.
 
 #(GOOD_FOR_YOU_2)	umgah-050.ogg
-PEACE. IS. ACCEPTABLE. DEMONSTRATE. PEACE. BY. LEAVING. IMMEDIATELY.
+Every 'peaceful' Arilou, Chmmr, and human talks too loudly! You think
+you're rescuing the Drift, yet your upgraded Mk II ship is the loudest
+lighthouse bell in forty thousand light-years! Listen to our Jammer
+carrier closely before you fire a single shot!
 
 #(know_any_jokes)
-If you're really the Static Cultists, tell me a real joke!
+Wait -- why are you broadcasting badly mistranslated poems and blank forms?
 
 #(JOKE_1)	umgah-051.ogg
-JOKE. ACKNOWLEDGED. TRANSMITTING. HUMOR.
-WHEN. IS. A. TRANSLATOR. NOT. A. TRANSLATOR.
-ANSWER. WHEN. IT. HOLDS. THE. MICROPHONE.
-HAR. HAR. HAR.
+IT IS OUR HIGHEST SACRAMENT, LOUD CAPTAIN! Observe this Orion poem we
+sanctified today: 'Shall I compare thee to a summer's day' becomes
+'Should I invoice turnips beside an administrative Tuesday.' Zero
+meaning! Pure nutrient-free static so Below starves and sleeps!
 
 #(better_joke)
-Whoa, that was ominous -- try an actual funny one!
+And the mountains of completely blank paperwork you keep sending Krag?
 
 #(JOKE_2)	umgah-052.ogg
-TRANSMITTING. SUPERIOR. HUMOR.
-WHAT. DO. YOU. GET. WHEN. YOU. WIRE. AN. ANCIENT. PSYCHIC. CRYSTAL.
-INTO. A. FIFTY. MEGAWATT. AMPLIFIER.
-ANSWER. PERFECT. OBEDIENCE.
-HAR. HAR. HAR.
+FOUR THOUSAND UNFILLED SECTION 4 ANNEXES A WEEK! Krag thinks we're
+protesting his tariffs -- ha! Every blank sheet dilutes the universe's
+signal-to-noise ratio by point-zero-two percent! Bureaucracy is our
+finest noise blanket!
 
 #(not_very_funny)
-Yeah, definitely brainwashed. Not funny at all.
+You're genuinely trying to put a cosmic predator to sleep with bad poetry?
 
 #(YES_WE_ARE)	umgah-053.ogg
-STATIC. CULTISTS. ARE. HILARIOUS. THERE. IS. NO. OTHER. SIGNAL.
+MOCK US ALL YOU LIKE, UN-ERASED! Run a harmonic Fourier decode on our
+Jammer signal right now and see who's laughing when you hear what's
+buried underneath the hiss!
 
 #(what_about_tpet)
-Tell me straight -- where is the Echo Translator?
+[DECODE JAMMER] Wait -- run a Fourier pass on your white noise. That isn't random static...
 
 #(arilou_told_us)
-The Arilou Watchers told us they handed it over to your tower!
+[PEACEFUL DECODE] Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.
 
 #(bye_zombie)
-We're coming back with a Stillness Ward. Signing off.
+We'll hold fire while we analyze your signal. Clear channel.
 
 #(GOODBYE_ZOMBIE)	umgah-054.ogg
-GOODBYE. LOUD. HUMAN. DO. NOT. TUNE. IN. AGAIN.
+SHHH-- CLOSE THE CHANNEL GENTLY! AND STOP HUMMING AT 2155 PITCH!
 

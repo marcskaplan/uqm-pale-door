@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 3: Act II Climax — The Three Realms)
+#(Beyond the Pale Door 5.0 -- Story Interlude 3: Act II Climax — The Amber Graveyard)
 #(Clear full screen)
 DIMS 320 240
 
@@ -42,7 +42,7 @@ ANI addons/pale-door/base/cutscene/interludes/interludes.ani
 ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
 
 #(Panel 1)
-TFC 3078B8
+TFC C88830
 
 #(Draw frame)
 DRAW 4
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI ACT II CLIMAX: THE THREE REALMS
+TFI INTERLUDE III: THE THREE REALMS
 
 #(Hold banner)
 WAIT 2200
@@ -78,12 +78,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Now the impossible truth comes clear:
-reality does not end at silver
-QuasiSpace.
+TFI Through the cracked floor of silver
+QuasiSpace, Under-Space is not merely
+a crimson battlefield --
 
 #(Wait)
-WAIT 3400
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -95,12 +95,12 @@ DRAW 4
 WAIT 300
 
 #(Beat 2)
-TFI Three stacked realms govern your
-survival: TrueSpace above, silver
-QuasiSpace in the middle...
+TFI It is a graveyard of failed rescues:
+pre-2155 ships and ancient Arilou
+skiffs frozen in amber-like gravity.
 
 #(Wait)
-WAIT 3400
+WAIT 4000
 
 #(Fade text)
 TFO
@@ -130,12 +130,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI ...and beneath both, a crimson-violet
-cellar the Orz whisper of as
-UNDER-SPACE -- or simply BELOW.
+TFI The Arilou weren't just aloof
+benefactors. They have been lying to
+Earth about every hole torn in space.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -147,12 +147,12 @@ DRAW 5
 WAIT 300
 
 #(Beat 2)
-TFI The 2155 Sa-Matra detonation cracked
-the floor beneath QuasiSpace itself.
-Only TWO Portal Spawners can reach it.
+TFI TrueSpace, QuasiSpace, and Below --
+and every jump you make rattles the
+amber ceiling holding them apart.
 
 #(Wait)
-WAIT 3800
+WAIT 4000
 
 #(Fade text)
 TFO

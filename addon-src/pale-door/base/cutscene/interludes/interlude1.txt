@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI ACT I: THE STILLNESS FRONTIER
+TFI INTERLUDE I: THE STILLNESS FRONTIER
 
 #(Hold banner)
 WAIT 2200
@@ -78,12 +78,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Beyond The Lantern lies the Pale Drift --
-a bleeding exile where marooned fleets
-fight over dying Precursor stars.
+TFI As The Lantern shrinks astern, its
+warm golden light stops looking like
+a lighthouse -- and feels like a ward.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -95,12 +95,12 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI Along the rim, a crimson silence
-called THE STILLNESS is swallowing
-star systems one by one.
+TFI Along the rim, minor frontier stars
+are dimming into grey static -- one
+by one, every time the Drift wakes.
 
 #(Wait)
-WAIT 3400
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -130,12 +130,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Earth's old weapons are gone.
-To survive here, refit Vanguard Mk II
-with exotic Pale Drift war-tech:
+TFI Right before the airlock sealed,
+Caretaker Laleel lowered her mug
+and whispered one strange warning:
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -147,12 +147,12 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI Hellfire Plasma, Antimatter Bombs,
-Singularity Lances, and Drift-Core
-Refineries. Chart the Drift -- fast.
+TFI 'If you hear the hull humming the
+tune you heard in 2155, Captain...
+do not open the airlock.'
 
 #(Wait)
-WAIT 3600
+WAIT 4000
 
 #(Fade text)
 TFO

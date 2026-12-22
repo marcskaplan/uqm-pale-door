@@ -766,6 +766,7 @@ InitGameStructures (void)
 				GLOBAL_SIS (TotalElementMass) = 40;
 
 				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_INTERLUDE_1);
+				PD5_SetSilenceCount (2);
 				SET_GAME_STATE (BURV_BROADCASTERS, 1);
 				SET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP, 1);
 				StartSphereTracking (UMGAH_SHIP);
@@ -802,6 +803,7 @@ InitGameStructures (void)
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2);
+				PD5_SetSilenceCount (4);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -857,6 +859,7 @@ InitGameStructures (void)
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE | PD5_ABYSSAL_SIPHON
 						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2 | PD5_INTERLUDE_3);
+				PD5_SetSilenceCount (6);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -926,6 +929,7 @@ InitGameStructures (void)
 						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED | PD5_SHADOW_SPIRE_SEEN
 						| PD5_TETHER_ALPHA_BROKEN | PD5_TETHER_BETA_BROKEN
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2 | PD5_INTERLUDE_3 | PD5_INTERLUDE_4);
+				PD5_SetSilenceCount (8);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -996,6 +1000,270 @@ PushBackStillness (SIZE amount)
 			StillPtr->growth_fract -= 8;
 	}
 	UnlockFleetInfo (&GLOBAL (avail_race_q), hStill);
+}
+
+/* =========================================================================
+ * Pale Drift 7.0: Moral Clock ("Drifting Silence") & Sa-Matra Echo
+ * ========================================================================= */
+
+static int g_pd5_frontier_indices[PD5_MAX_SILENCE_STARS];
+static BOOLEAN g_pd5_frontier_ready = FALSE;
+static char g_pd5_last_echo_reaction[128] = "";
+
+static void
+ensure_frontier_stars_built (void)
+{
+	POINT anchor;
+	DWORD bestDist[PD5_MAX_SILENCE_STARS];
+	int i, j;
+
+	if (g_pd5_frontier_ready)
+		return;
+
+	anchor = plot_map[SAMATRA_DEFINED].star_pt;
+	if (anchor.x == 0 && anchor.y == 0)
+	{
+		anchor.x = 1425;
+		anchor.y = 5404;
+	}
+
+	for (i = 0; i < PD5_MAX_SILENCE_STARS; ++i)
+	{
+		g_pd5_frontier_indices[i] = -1;
+		bestDist[i] = (DWORD)~0;
+	}
+
+	/* Pick 12 minor non-plot (Index == 0) stars near the Stillness Frontier
+	 * so no plot/quest star is ever dimmed, while frontier starlight visibly
+	 * decays into static across the starmap as milestones/QS jumps accrue. */
+	for (i = 0; i < NUM_SOLAR_SYSTEMS; ++i)
+	{
+		const STAR_DESC *sd = &star_array[i];
+		long dx, dy;
+		DWORD d2;
+		int slot = -1;
+
+		if (sd->Index != 0)
+			continue;
+		if (sd->star_pt.x > MAX_X_UNIVERSE || sd->star_pt.y > MAX_Y_UNIVERSE)
+			continue;
+
+		dx = (long)sd->star_pt.x - (long)anchor.x;
+		dy = (long)sd->star_pt.y - (long)anchor.y;
+		d2 = (DWORD)(dx * dx + dy * dy);
+
+		for (j = 0; j < PD5_MAX_SILENCE_STARS; ++j)
+		{
+			if (d2 < bestDist[j])
+			{
+				slot = j;
+				break;
+			}
+		}
+		if (slot >= 0)
+		{
+			for (j = PD5_MAX_SILENCE_STARS - 1; j > slot; --j)
+			{
+				bestDist[j] = bestDist[j - 1];
+				g_pd5_frontier_indices[j] = g_pd5_frontier_indices[j - 1];
+			}
+			bestDist[slot] = d2;
+			g_pd5_frontier_indices[slot] = i;
+		}
+	}
+
+	g_pd5_frontier_ready = TRUE;
+}
+
+int
+PD5_GetSilenceCount (void)
+{
+	int c = (int)((GET_GAME_STATE (RESERVED) & PD5_SILENCE_MASK) >> PD5_SILENCE_SHIFT);
+	if (c > PD5_MAX_SILENCE_STARS)
+		c = PD5_MAX_SILENCE_STARS;
+	return c;
+}
+
+void
+PD5_SetSilenceCount (int count)
+{
+	DWORD cur;
+	if (count < 0)
+		count = 0;
+	if (count > PD5_MAX_SILENCE_STARS)
+		count = PD5_MAX_SILENCE_STARS;
+	cur = GET_GAME_STATE (RESERVED) & ~PD5_SILENCE_MASK;
+	SET_GAME_STATE (RESERVED, cur | (((DWORD)count & 0xFu) << PD5_SILENCE_SHIFT));
+}
+
+void
+PD5_AdvanceSilence (int delta, const char *reason)
+{
+	int prev, next;
+	if (delta <= 0)
+		return;
+	prev = PD5_GetSilenceCount ();
+	next = prev + delta;
+	if (next > PD5_MAX_SILENCE_STARS)
+		next = PD5_MAX_SILENCE_STARS;
+	if (next != prev)
+	{
+		PD5_SetSilenceCount (next);
+		log_add (log_Info, "Pale Drift 7.0: Drifting Silence %d -> %d/%d (%s)",
+				prev, next, PD5_MAX_SILENCE_STARS, reason ? reason : "event");
+	}
+}
+
+BOOLEAN
+PD5_IsStarDimmedBySilence (const STAR_DESC *sd)
+{
+	int count, i, idx;
+	if (!sd || sd->Index != 0)
+		return FALSE;
+	count = PD5_GetSilenceCount ();
+	if (count <= 0)
+		return FALSE;
+	ensure_frontier_stars_built ();
+	idx = (int)(sd - star_array);
+	if (idx < 0 || idx >= NUM_SOLAR_SYSTEMS)
+		return FALSE;
+	for (i = 0; i < count && i < PD5_MAX_SILENCE_STARS; ++i)
+	{
+		if (g_pd5_frontier_indices[i] == idx)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+const STAR_DESC *
+PD5_GetDimmedStar (int slot)
+{
+	int count = PD5_GetSilenceCount ();
+	if (slot < 0 || slot >= count || slot >= PD5_MAX_SILENCE_STARS)
+		return NULL;
+	ensure_frontier_stars_built ();
+	if (g_pd5_frontier_indices[slot] < 0)
+		return NULL;
+	return &star_array[g_pd5_frontier_indices[slot]];
+}
+
+int
+PD5_GetEchoLevel (void)
+{
+	int echo = 1; /* Base 2155 Sa-Matra neural signature ("The Un-Erased") */
+	int i, drives = 0;
+
+	for (i = 0; i < NUM_DRIVE_SLOTS; ++i)
+	{
+		if (GLOBAL_SIS (DriveSlots[i]) == FUSION_THRUSTER)
+			++drives;
+	}
+	if (drives >= 6)
+		echo += 1;
+
+	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
+	{
+		switch (GLOBAL_SIS (ModuleSlots[i]))
+		{
+			case BLASTER_WEAPON:
+			case CANNON_WEAPON:
+			case ANTIMISSILE_DEFENSE:
+			case SHIVA_FURNACE:
+				echo += 2;
+				break;
+			case TRACKING_SYSTEM:
+			case DYNAMO_UNIT:
+			case HIGHEFF_FUELSYS:
+				echo += 1;
+				break;
+			default:
+				break;
+		}
+	}
+
+	if (PD5_HAS (PD5_ABYSSAL_SIPHON))
+		echo += 1;
+	if (GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2)
+		echo += 1;
+
+	if (echo > 10)
+		echo = 10;
+	return echo;
+}
+
+const char *
+PD5_OnModuleInstalled (BYTE moduleType)
+{
+	const char *msg = NULL;
+	int echo = PD5_GetEchoLevel ();
+
+	switch (moduleType)
+	{
+		case CANNON_WEAPON:
+			msg = (echo >= 6)
+					? "CREW: HELLFIRE RINGS AT 2155 PITCH!"
+					: "CREW: HELLFIRE COILS HUMMING LOUD..";
+			break;
+		case BLASTER_WEAPON:
+			msg = "HELM: LANCE SPIKED ECHO -- BELOW HEARD!";
+			break;
+		case ANTIMISSILE_DEFENSE:
+			msg = "LALEEL: LOUD BOMBS WAKE DOWNSTAIRS.";
+			break;
+		case SHIVA_FURNACE:
+			msg = "ENG: RESONANCE CORE HUMS LIKE A FORK!";
+			break;
+		case DYNAMO_UNIT:
+			msg = "LALEEL: EASY ON THE PIPES, CAPTAIN..";
+			break;
+		case TRACKING_SYSTEM:
+			msg = "TAC: PHASE-LOCK PINGED UNDER-SPACE!";
+			break;
+		case HIGHEFF_FUELSYS:
+			msg = "ENG: FUEL HARMONICS LOUDER ON HULL.";
+			break;
+		default:
+			if (echo >= 7)
+				msg = "CREW: HULL HUMS 2155 -- DO NOT OPEN AIRLOCK";
+			break;
+	}
+
+	if (msg)
+	{
+		strncpy (g_pd5_last_echo_reaction, msg, sizeof (g_pd5_last_echo_reaction) - 1);
+		g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
+		log_add (log_Info, "Pale Drift 7.0: Echo=%d/10 reaction -> %s", echo, msg);
+	}
+	return msg;
+}
+
+const char *
+PD5_GetLastEchoReaction (void)
+{
+	return g_pd5_last_echo_reaction;
+}
+
+const char *
+PD5_CheckHyperSpaceEcho (void)
+{
+	int echo = PD5_GetEchoLevel ();
+	const char *whisper = NULL;
+
+	if (echo < 4)
+		return NULL;
+
+	if (inUnderSpace ())
+		whisper = "..2155.. WE HEAR THE TUNING FORK..";
+	else if (echo >= 8)
+		whisper = "..STATIC FAILING.. ECHO TOO LOUD..";
+	else if (echo >= 6)
+		whisper = "..HULL HUMMING 2155.. CHECK AIRLOCK..";
+	else
+		whisper = "..FAINT 2155 ECHO ON HULL SENSORS..";
+
+	strncpy (g_pd5_last_echo_reaction, whisper, sizeof (g_pd5_last_echo_reaction) - 1);
+	g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
+	return whisper;
 }
 
 void

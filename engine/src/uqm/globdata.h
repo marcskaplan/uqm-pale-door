@@ -1289,6 +1289,11 @@ extern void PushBackStillness (SIZE amount);
 #define PD5_INTERLUDE_5           (1u << 25) /* Story Interlude V: Descent into Under-Space */
 #define PD5_INTERLUDES_SHIFT      21u
 #define PD5_INTERLUDES_MASK       (0x1Fu << PD5_INTERLUDES_SHIFT)
+#define PD5_SILENCE_SHIFT         26u        /* 4-bit Moral Clock: 0..12 frontier stars dimmed into static */
+#define PD5_SILENCE_MASK          (0xFu << PD5_SILENCE_SHIFT)
+#define PD5_JAMMER_DECODED        (1u << 30) /* Arc 1: Static Cultist Jammer Lullaby decoded peacefully */
+#define PD5_ECHO_HIGH_WARNED      (1u << 31) /* High Sa-Matra Echo whisper delivered */
+#define PD5_MAX_SILENCE_STARS     12
 
 #define PD5_HAS(flag)   ((GET_GAME_STATE (RESERVED) & (flag)) != 0)
 #define PD5_SET(flag)   SET_GAME_STATE (RESERVED, GET_GAME_STATE (RESERVED) | (flag))
@@ -1313,9 +1318,19 @@ extern void PushBackStillness (SIZE amount);
 
 extern void PushBackStillness (SIZE amount);
 
+/* Pale Drift 7.0: Moral Clock ("Drifting Silence") & Sa-Matra Echo resonance */
+extern int PD5_GetSilenceCount (void);
+extern void PD5_SetSilenceCount (int count);
+extern void PD5_AdvanceSilence (int delta, const char *reason);
+extern int PD5_GetEchoLevel (void);
+extern const char *PD5_OnModuleInstalled (BYTE moduleType);
+extern const char *PD5_GetLastEchoReaction (void);
+extern const char *PD5_CheckHyperSpaceEcho (void);
+
 #if defined(__cplusplus)
 }
 #endif
 
 #endif /* UQM_GLOBDATA_H_ */
+
 

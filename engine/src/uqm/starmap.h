@@ -111,9 +111,13 @@ extern void setStarMarked (const int star_index, const char *marker_state);
 #define NUM_UNDERSPACE_NODES 7
 extern STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1];
 
+extern BOOLEAN PD5_IsStarDimmedBySilence (const STAR_DESC *sd);
+extern const STAR_DESC *PD5_GetDimmedStar (int slot);
+
 #if defined(__cplusplus)
 }
 #endif
 
 #endif  /* STARMAP_H_INCL_ */
+
 

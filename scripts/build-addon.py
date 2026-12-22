@@ -486,7 +486,7 @@ def build_dialogues(z: zipfile.ZipFile):
         "PROBE_OVERRIDES": faction_dialogues.PROBE_OVERRIDES,
     }
 
-    from story import wave5_scar_of_samatra
+    from story import wave5_scar_of_samatra, wave7_unreliable_narrators
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
 
@@ -494,6 +494,8 @@ def build_dialogues(z: zipfile.ZipFile):
         overrides = dict(all_override_dicts[dict_name])
         if dict_name in wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS:
             overrides.update(wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS:
+            overrides.update(wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")

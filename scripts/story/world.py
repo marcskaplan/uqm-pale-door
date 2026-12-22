@@ -455,11 +455,11 @@ SHIP_TEXT_OVERRIDES = {
     ],
 }
 
-# Tight Opening Intro (~42s, 11 crisp TFI beats — zero mid/late-game spoilers!)
-# Mid- and late-game plot reveals now trigger dynamically via STORY_INTERLUDES below.
+# Tight Opening Intro (~44s, 11 crisp TFI beats — personal hook, zero late-game spoilers!)
+# Mid- and late-game unreliable reveals trigger dynamically via STORY_INTERLUDES below.
 INTRO_TITLE_BEATS = [
     ("THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR", 2600),
-    ("Pale Drift 5.0 -- The Scar of the Sa-Matra\nAn original sequel on UQM MegaMod 0.8.5", 2800),
+    ("Pale Drift 7.0 -- The Un-Erased Captain\nAn original sequel on UQM MegaMod 0.8.5", 2800),
     ("Honoring the open-source legacy\nof Fred Ford & Paul Reiche III", 2400),
 ]
 
@@ -468,32 +468,32 @@ INTRO_SCENES = [
         "frame": 0,  # intro-001.png (2155 Sa-Matra Nova)
         "tfc": "1018BC",
         "beats": [
-            ("Year 2155. Your original Precursor\nflagship perished inside the Sa-Matra\nto end the Ur-Quan war forever.", 3600),
-            ("From a second drydock hull in Vela,\nEarth and the Chmmr forged\nVANGUARD MK II.", 3400),
+            ("Year 2155. When your Vindicator\nshattered the Sa-Matra, an impossible\necho clung to your neural signature.", 3800),
+            ("You are the Un-Erased: the only\nliving mind permanently out of phase\nwith normal space.", 3600),
         ],
     },
     {
-        "frame": 1,  # intro-002.png (2159 The Pale Door pulls Vanguard through)
+        "frame": 1,  # intro-002.png (2159 The Pale Door snaps onto Vanguard Mk II)
         "tfc": "505070",
         "beats": [
-            ("Four silent years later, the blast\nsite tore open into a blinding\nsilver cataract: THE PALE DOOR.", 3600),
-            ("Sent to probe the waking rift,\nVANGUARD MK II was seized by shearing\ntides alongside an Arilou Waystation...", 3800),
+            ("In Vela, Earth and the Chmmr did not\nbuild a monument -- they built a\ntuning fork: VANGUARD MK II.", 3800),
+            ("In 2159, the rift did not grab you\nby accident. It snapped onto your\nfrequency like a magnet.", 3800),
         ],
     },
     {
         "frame": 2,  # intro-003.png (Rift-damaged Vanguard Mk II)
         "tfc": "7828A8",
         "beats": [
-            ("Spatial shear stripped your Orion-Arm\ncannons, shields, and reactors --\nscorching the Mk II hull bare.", 3600),
-            ("Hurled forty thousand light-years,\nno star charts matched.\nNo Earth beacons answered.", 3200),
+            ("The Arilou Waystation dragged into\nyour wake wasn't unlucky -- it was\ntrying to intercept you first.", 3800),
+            ("Spatial shear tore your Orion-Arm\nweapons bare, hurling your scarred\nhull forty thousand light-years.", 3600),
         ],
     },
     {
-        "frame": 3,  # intro-004.png (The Lantern golden beacon)
+        "frame": 3,  # intro-004.png (The Lantern nightlight)
         "tfc": "FCA030",
         "beats": [
-            ("Only one golden beacon glowed\nin the uncharted night ahead:\nTHE LANTERN.", 3400),
-            ("Dock with its keeper. Rebuild your\nflagship. And uncover what tore\nopen the Pale Door.", 3600),
+            ("Only one warm, amber nightlight\nshone in the uncharted dark ahead:\nTHE LANTERN.", 3600),
+            ("Dock with its tired keeper. Rebuild\nthe tuning fork. And learn why\nsomething downstairs knows your pitch.", 3800),
         ],
     },
 ]
@@ -504,32 +504,32 @@ INTRO_TFI_REPLACEMENTS = (
     + [txt for sc in INTRO_SCENES for txt, _ in sc["beats"]]
 )
 
-# 5 Interspersed Mid-Game Story Interlude Cutscenes (triggered automatically at key story milestones!)
+# 5 Interspersed Mid-Game Story Interludes — Unreliable Reveals (triggered automatically!)
 STORY_INTERLUDES = [
     {
         "id": 1,
         "slug": "interlude1",
         "title": "Act I — The Stillness Frontier",
         "trigger": "First departure from The Lantern into HyperSpace",
-        "wave": "Act I Interlude",
+        "wave": "Unreliable Reveal I",
         "image": "/img/cutscene-stillness.jpg",
         "music": "addons/pale-door/base/music/hyper-stillzone.ogg",
         "panels": [
             {
                 "frame": 0,  # interlude-000.png (Stillness Frontier)
                 "tfc": "801830",
-                "heading": "ACT I: THE STILLNESS FRONTIER",
+                "heading": "INTERLUDE I: THE STILLNESS FRONTIER",
                 "beats": [
-                    ("Beyond The Lantern lies the Pale Drift --\na bleeding exile where marooned fleets\nfight over dying Precursor stars.", 3600),
-                    ("Along the rim, a crimson silence\ncalled THE STILLNESS is swallowing\nstar systems one by one.", 3400),
+                    ("As The Lantern shrinks astern, its\nwarm golden light stops looking like\na lighthouse -- and feels like a ward.", 3800),
+                    ("Along the rim, minor frontier stars\nare dimming into grey static -- one\nby one, every time the Drift wakes.", 3800),
                 ],
             },
             {
-                "frame": 1,  # interlude-001.png (Pale Drift rift & war-tech)
+                "frame": 1,  # interlude-001.png (Scarred Vanguard humming 2155 pitch)
                 "tfc": "FCA030",
                 "beats": [
-                    ("Earth's old weapons are gone.\nTo survive here, refit Vanguard Mk II\nwith exotic Pale Drift war-tech:", 3600),
-                    ("Hellfire Plasma, Antimatter Bombs,\nSingularity Lances, and Drift-Core\nRefineries. Chart the Drift -- fast.", 3600),
+                    ("Right before the airlock sealed,\nCaretaker Laleel lowered her mug\nand whispered one strange warning:", 3800),
+                    ("'If you hear the hull humming the\ntune you heard in 2155, Captain...\ndo not open the airlock.'", 4000),
                 ],
             },
         ],
@@ -538,26 +538,26 @@ STORY_INTERLUDES = [
         "id": 2,
         "slug": "interlude2",
         "title": "Act II — The Siphon Conspiracy",
-        "trigger": "Uncovering the Siphon Conspiracy (Dead Relay / Factor Krag)",
-        "wave": "Act II Interlude",
+        "trigger": "Uncovering the Dead Relay Audit Log / Factor Krag / Static Cult",
+        "wave": "Unreliable Reveal II",
         "image": "/img/cutscene-anchors.jpg",
         "music": "addons/pale-door/base/music/hyper-korrak.ogg",
         "panels": [
             {
-                "frame": 2,  # interlude-002.png (Harmonic Anchors)
-                "tfc": "B05820",
-                "heading": "ACT II: THE SIPHON CONSPIRACY",
+                "frame": 2,  # interlude-002.png (Krag Section 4 audit cutout!)
+                "tfc": "D07828",
+                "heading": "INTERLUDE II: THE SIPHON CONSPIRACY",
                 "beats": [
-                    ("The Korrak logs blew the lid off\nthe Drift: scrap-lords, Static Cultists,\nand broken Veshari bell-makers...", 3600),
-                    ("...all fighting over Precursor tuning\nrelics that keep the Pale Drift\nfrom collapsing inward.", 3400),
+                    ("You expected a sinister syndicate\nmastermind inside the Dead Relay.\nInstead: Factor Krag's audit memos.", 3800),
+                    ("Krag is screaming in triplicate that\nthe Static Cult 'violated Section 4\nof the Rift Maintenance Accord'...", 3800),
                 ],
             },
             {
-                "frame": 3,  # interlude-003.png (Vanguard & deeper trail)
-                "tfc": "4060A0",
+                "frame": 3,  # interlude-003.png (Static Cult lullaby & dead-silent cutout)
+                "tfc": "5070B8",
                 "beats": [
-                    ("Worse still, the logs point toward\nvanished ghosts: surviving Androsynth\nhiding in Faraday Chamber Zero...", 3600),
-                    ("...and an Orz threshold guarded by\nIron Penitents. Whatever opened the\nPale Door is still pulling from below.", 3800),
+                    ("...because shutting off the Siphon\ncollapses the frontier like a tin can.\nThen the audio cuts dead-silent.", 3800),
+                    ("One ping returns from Below. The\nCult's static was a century-long\nlullaby -- until YOUR echo broke it.", 4000),
                 ],
             },
         ],
@@ -565,27 +565,27 @@ STORY_INTERLUDES = [
     {
         "id": 3,
         "slug": "interlude3",
-        "title": "Act II Climax — The Three Realms",
+        "title": "Act II Climax — The Amber Graveyard",
         "trigger": "First breach of QuasiSpace or forging Portal Spawner #2 (Abyssal Siphon)",
-        "wave": "Act II Reveal",
+        "wave": "Unreliable Reveal III",
         "image": "/img/cutscene-intro-realms.jpg",
         "music": "addons/pale-door/base/music/hyper-chime.ogg",
         "panels": [
             {
-                "frame": 4,  # interlude-004.png (The Three Realms!)
-                "tfc": "3078B8",
-                "heading": "ACT II CLIMAX: THE THREE REALMS",
+                "frame": 4,  # interlude-004.png (Amber Graveyard of ancient Arilou skiffs!)
+                "tfc": "C88830",
+                "heading": "INTERLUDE III: THE THREE REALMS",
                 "beats": [
-                    ("Now the impossible truth comes clear:\nreality does not end at silver\nQuasiSpace.", 3400),
-                    ("Three stacked realms govern your\nsurvival: TrueSpace above, silver\nQuasiSpace in the middle...", 3400),
+                    ("Through the cracked floor of silver\nQuasiSpace, Under-Space is not merely\na crimson battlefield --", 3800),
+                    ("It is a graveyard of failed rescues:\npre-2155 ships and ancient Arilou\nskiffs frozen in amber-like gravity.", 4000),
                 ],
             },
             {
-                "frame": 5,  # interlude-005.png (Scar bleeding beneath QuasiSpace)
+                "frame": 5,  # interlude-005.png (The Arilou Lie & Three Realms)
                 "tfc": "982078",
                 "beats": [
-                    ("...and beneath both, a crimson-violet\ncellar the Orz whisper of as\nUNDER-SPACE -- or simply BELOW.", 3600),
-                    ("The 2155 Sa-Matra detonation cracked\nthe floor beneath QuasiSpace itself.\nOnly TWO Portal Spawners can reach it.", 3800),
+                    ("The Arilou weren't just aloof\nbenefactors. They have been lying to\nEarth about every hole torn in space.", 3800),
+                    ("TrueSpace, QuasiSpace, and Below --\nand every jump you make rattles the\namber ceiling holding them apart.", 4000),
                 ],
             },
         ],
@@ -595,25 +595,25 @@ STORY_INTERLUDES = [
         "slug": "interlude4",
         "title": "Act III — The Shadow Mirage",
         "trigger": "Unmasking the Shadow Spire at Alpha Plumbline or fusing the Harmonic Core",
-        "wave": "Act III Twist",
+        "wave": "Unreliable Reveal IV",
         "image": "/img/cutscene-threshold.jpg",
         "music": "addons/pale-door/base/music/space-abyss.ogg",
         "panels": [
             {
-                "frame": 6,  # interlude-006.png (Shadow Spire Mirage)
-                "tfc": "C03818",
-                "heading": "ACT III: THE SHADOW MIRAGE",
+                "frame": 6,  # interlude-006.png (Mirror-loop Vanguard Mk II!)
+                "tfc": "5890D8",
+                "heading": "INTERLUDE IV: THE SHADOW MIRAGE",
                 "beats": [
-                    ("The dark fortress looming above\nAlpha Plumbline is no ship at all --\nonly a dimensional mirage cast upward.", 3600),
-                    ("No conventional armada in TrueSpace\ncan strike a wound whose roots\nanchor deep beneath QuasiSpace.", 3400),
+                    ("When the dark Spire above Alpha\nPlumbline shatters like heat shimmer,\nit does not reveal a monster.", 3800),
+                    ("It mirrors VANGUARD MK II -- plate\nfor scorched plate, down to your own\nhull number and 2155 pitch.", 3800),
                 ],
             },
             {
-                "frame": 5,  # interlude-005.png (Scar beneath)
-                "tfc": "7820A0",
+                "frame": 6,  # Hold the haunting mirror echo!
+                "tfc": "A83888",
                 "beats": [
-                    ("With the Lattice Architects' Fused\nHarmonic Core and the Abyssal Siphon,\nyou hold the key to the deep.", 3600),
-                    ("Open the crimson rift in HyperSpace\nand plunge Vanguard Mk II into\nUnder-Space itself.", 3600),
+                    ("The mirage is a future echo of your\nown ship, trapped in a closed loop\nby an earlier Captain Reyes...", 3800),
+                    ("...who tried to slam the Pale Door\nshut from the inside. Force won't\nbreak this loop. Only tuning will.", 4000),
                 ],
             },
         ],
@@ -621,27 +621,27 @@ STORY_INTERLUDES = [
     {
         "id": 5,
         "slug": "interlude5",
-        "title": "Finale — Descent into Under-Space",
+        "title": "Finale — Turn Off the Tuning Fork",
         "trigger": "First plunge into Under-Space ('Below')",
-        "wave": "Finale Intro",
+        "wave": "Unreliable Reveal V",
         "image": "/img/cutscene-underspace.jpg",
         "music": "addons/pale-door/base/music/underspace.ogg",
         "panels": [
             {
-                "frame": 7,  # interlude-007.png (Heart of Under-Space)
-                "tfc": "A81038",
-                "heading": "FINALE: DESCENT INTO UNDER-SPACE",
+                "frame": 7,  # interlude-007.png (Vanguard Mk II Tuning Fork plunging Below!)
+                "tfc": "B82848",
+                "heading": "INTERLUDE V: DESCENT INTO UNDER-SPACE",
                 "beats": [
-                    ("Hull groaning under violet gravity,\nVanguard Mk II tears through the\nfloor of QuasiSpace into BELOW.", 3600),
-                    ("Across this blood-lit void, three\nABYSSAL TETHERS -- Alpha, Beta, and\nGamma -- chain the wound open.", 3600),
+                    ("You are not diving Below to blow up\na bigger Sa-Matra. Your entire hull\nrings like a silver tuning fork.", 3800),
+                    ("Every upgrade bolted onto Vanguard\nMk II made you stronger -- and louder\nto the sleepers trapped in amber.", 3800),
                 ],
             },
             {
-                "frame": 8,  # interlude-008.png (Harmonic Core Ignition)
+                "frame": 8,  # interlude-008.png (Sever vs Rewrite the Siphon)
                 "tfc": "FCA030",
                 "beats": [
-                    ("Shatter all three Abyssal Tethers,\nthen drive into THE TRUE THRESHOLD\nHEART at (500.0 : 615.0).", 3600),
-                    ("Ignite the Fused Harmonic Core --\nand seal the Scar of the Sa-Matra\nbefore reality forgets your name.", 3800),
+                    ("Shatter Abyssal Tethers Alpha, Beta,\nand Gamma, then reach the Threshold\nHeart at (500.0 : 615.0) to choose:", 3800),
+                    ("Sever your 2155 echo forever -- or\nrewrite the Siphon's bleed-off to\nbridge all three realms back home.", 4000),
                 ],
             },
         ],
@@ -650,48 +650,48 @@ STORY_INTERLUDES = [
 
 # Ending slideshow TFI replacements (exact 42 TFI blocks in base/cutscene/ending/final.txt)
 FINAL_TFI_REPLACEMENTS = [
-    "When the Fused Harmonic Core\nignited inside Under-Space...",
-    "A blinding chord of white-gold\nlight split the crimson abyss.",
-    "I thought the True Threshold\nHeart had swallowed us at last.",
-    "Then the hull groaned back to\nlife, singing with Precursor fire...",
-    "...and Caretaker Laleel's voice\ncrackled across the bridge comm.",
-    "For the first time in millennia,\nan Arilou was laughing out loud.",
-    "Hold on, Captain -- you sealed\nthe Scar of the Sa-Matra!",
-    "Our escape pod had ridden the\nharmonic shockwave straight up\nout of collapsing Under-Space...",
-    "...breaking back through the\nReturn Rift into warm TrueSpace\nafter six quiet days adrift.",
-    "A Veshari Resonator and an\nAndrosynth Echo hauled our\nbattered pod home to Lantern.",
-    "Shattering the three Abyssal\nTethers had snapped the anchor\nchains of Below forever...",
-    "...and the destruction of the\nTrue Threshold Heart stitched\nthe 2155 Sa-Matra wound shut.",
-    "Across forty thousand light-years,\nthe crimson Still Zones halted...",
-    "...and the Shadow Spire above\nAlpha Plumbline vanished like\nsmoke in morning sunlight.",
-    "Even the Iron Penitents lowered\ntheir bronze shields in salute.",
-    "Their two-century Oath of the\nAnchor was finally fulfilled.",
-    "Laleel asked me to step onto\nthe Lantern's observation deck.",
-    "There was something burning in\nthe void she wanted me to see.",
-    "I pulled myself up from Sick Bay\nand looked through the viewport...",
-    "...beyond the docking rings of\nthe Lantern Waystation...",
-    "Where the Scar of the Sa-Matra\nhad bled violet fire for four\nlong years...",
-    "Laleel smiled and showed me the\nThree Realms humming in harmony:\nTrueSpace, QuasiSpace, and Below.",
-    "With the Twin Beacon Lattice and\nArchivist Vance's Abyssal Siphon\nlocked in counter-phase,",
-    "the Long Door Home was opening\nat last.",
-    "With a flare of incandescent\nblue-white QuasiSpace fire...",
-    "...a stable, shimmering archway\nbloomed between the stars.",
-    "...and through it shone the warm,\nfamiliar constellations of Sol.",
-    "As we watched, ships from every\ncorner of the Drift gathered.",
-    "Veshari bells, Mycelid pods,\nAndrosynth Echoes, and smiling\nOrz cruisers formed an honor guard.",
-    "Even Factor Krag sent a barrel\nof Korrak foundry cider aboard\n(and only billed us half price).",
-    "The Pale Drift was no longer\na wound left by the Sa-Matra...",
-    "...it was a bridge uniting two\narms of the living galaxy.",
-    "We stayed at Lantern Prime long\nenough to refit the Vanguard...",
-    "...and share one last mug of\nKrell's overpriced Bridge tea...",
-    "...while Archivist Vance archived\nthe final charts of Under-Space.",
-    "...until the day we crossed the\nPale Door back toward Earth.",
-    "I will never forget that bright\narchway shining against the dark.",
-    "Wait, Captain -- what did the\nOrz say sleeps even deeper than\nUnder-Space?",
-    "Yeah! And where did the Eleventh\nRainbow Beacon signal come from?",
-    "Well... we meant to fly straight\nhome to Sol Station...",
-    "...but both Portal Spawners just\nlit up with one new frequency\npast the outer rim...",
-    "That, my friends, is a voyage\nfor another star-chart.",
+    "Inside the True Threshold Heart,\nVanguard Mk II stopped screaming\nat 2155 pitch.",
+    "We didn't detonate a second\nSa-Matra. We finally turned off\nthe tuning fork.",
+    "For one breathless second, the\namber veins of Under-Space drew\ntight around our keel.",
+    "Then the Fused Harmonic Core\nanswered -- braided with Krag's\nbleed-off math and Cult lullaby.",
+    "Instead of collapsing the frontier\nlike a crushed tin can, the three\nrealms exhaled in unison.",
+    "Across our speakers, Caretaker\nLaleel let out the tiredest laugh\nin forty thousand light-years.",
+    "'Plumbing holds, Captain Reyes.\nThe cellar draft is finally sealed.'",
+    "Our escape pod rode the calm\nharmonic tide up out of the amber\ngraveyard into TrueSpace...",
+    "...passing ancient Arilou skiffs\nand pre-war hulls drifting free\nof gravity at last.",
+    "A Veshari Resonator and an\nAndrosynth Echo hauled our\nsilent hull back to Lantern.",
+    "Shattering the three Abyssal\nTethers had snapped the causal\nloop at Alpha Plumbline...",
+    "...and the mirror-echo of our\nown future Vanguard dissolved\ninto harmless starlight.",
+    "Across the rim, the twelve\nfrontier stars dimmed by Drifting\nSilence flickered back to gold.",
+    "For the first time since 2155,\nmy neural scans came back clean:\nnormal phase. No residual hum.",
+    "Even the Static Cult filed a\nthree-page blank commendation\nand mistranslated a victory ode.",
+    "The Iron Penitents lowered their\nbronze shields; their two-century\nOath of the Anchor was over.",
+    "Laleel invited me up to The\nLantern's observation deck,\ncarrying two chipped mugs.",
+    "No more lighthouse keeper act.\nNo more hiding behind bad\nplumbing jokes.",
+    "She admitted it plainly:\nThe Lantern had never been a\nbeacon to guide lost ships in.",
+    "It was a nightlight left burning\nby a retired warden too guilty\nto step away from the switch.",
+    "And when the Pale Door snapped\nonto my 2155 signature, she had\nhired me as an exterminator.",
+    "I didn't argue. I just watched\nher reach over and gently click\nthe great amber nightlight down.",
+    "With the Twin Beacon Lattice and\nArchivist Vance's Abyssal Siphon\nbalancing Krag's controlled bleed,",
+    "the Long Door Home was opening\nwithout waking what sleeps Below.",
+    "No tearing holes in QuasiSpace.\nNo new bodies for the amber\ngraveyard downstairs.",
+    "A quiet, steady archway bloomed\nin blue-white counter-phase...",
+    "...showing the warm, familiar\nconstellations of Sol waiting\nforty thousand light-years home.",
+    "Ships from every corner of the\nDrift formed an uneasy, dryly\npolite honor guard.",
+    "Veshari bells, Mycelid spore-pods,\nAndrosynth Faraday cruisers, and\neven a few sheepish Arilou skiffs.",
+    "Factor Krag sent a barrel of\nKorrak cider plus an itemized\nSection 4 Compliance Waiver.",
+    "The Pale Drift was no longer\na leaking cellar left behind by\nthe 2155 Sa-Matra detonation...",
+    "...it was a properly vented bridge\nbetween two noisy arms of space.",
+    "We lingered at The Lantern long\nenough to patch Vanguard Mk II's\nscarred Orion plating...",
+    "...while Scout Clench took full\ncredit in seventeen unverified\nSpathi dispatches...",
+    "...and Archivist Vance unlocked\nFaraday Chamber Zero to sunlight\nfor the first time in fifty years.",
+    "Finally, we throttled up and\ncrossed the Pale Door homeward\ntoward Earth.",
+    "The hull didn't hum once.\nFor the first time in four years,\nthe silence actually felt peaceful.",
+    "Wait, Captain -- why is there an\nunread Section 9 addendum taped\nto the airlock from Krag?",
+    "And why did Laleel slip a spare\nnightlight bulb into our cargo\nbay before we undocked?",
+    "Well... we meant to fly straight\nhome and turn in our keys at\nSol Station...",
+    "...until the bridge comm hissed\none single, polite knock from\nsomewhere past the outer rim.",
+    "That, my friends, is a draft\nfor another voyage.",
 ]
 
 # Planetary Discovery Logs (base/lander/energy/*.txt) - exact entry count per file!
@@ -829,7 +829,9 @@ LANDER_TEXT_OVERRIDES = {
 from .wave1_landers import LANDER_WAVE1_OVERRIDES
 from .wave2_stragglers import GAMEOVER_TFI_OVERRIDES
 from .wave5_scar_of_samatra import WAVE5_LANDER_OVERLAYS
+from .wave7_unreliable_narrators import WAVE7_LANDER_OVERLAYS
 
 LANDER_TEXT_OVERRIDES.update(LANDER_WAVE1_OVERRIDES)
 LANDER_TEXT_OVERRIDES.update(WAVE5_LANDER_OVERLAYS)
+LANDER_TEXT_OVERRIDES.update(WAVE7_LANDER_OVERLAYS)
 

@@ -799,6 +799,13 @@ DoInstallModule (MENU_STATE *pMS)
 						RedistributeFuel ();
 
 					DrawFlagshipStats ();
+
+					if (new_slot_piece < EMPTY_SLOT)
+					{
+						const char *echoMsg = PD5_OnModuleInstalled (new_slot_piece);
+						if (echoMsg)
+							DrawSISMessage (echoMsg);
+					}
 				}
 			}
 

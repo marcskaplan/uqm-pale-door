@@ -276,6 +276,7 @@ refresh_json_snapshot (void)
 			"\"inStarbase\":%s,\"inIpFlight\":%s,\"inOrbit\":%s,\"inLander\":%s,"
 			"\"inEncounter\":%s,\"inBattle\":%s,\"inComm\":%s,\"inCargo\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
+			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
 			"\"plotIdx\":%d,\"loadedPlotIdx\":%d,\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
 			"\"plotPlanet\":%d,\"plotMoon\":%d,\"shieldedCount\":%d,"
 			"\"fuel\":%u,\"fuelCap\":%u,\"ru\":%u,\"crew\":%u,"
@@ -297,6 +298,9 @@ refresh_json_snapshot (void)
 			g_in_cargo ? "true" : "false",
 			g_active_interlude, g_last_interlude,
 			(unsigned)((GET_GAME_STATE (RESERVED) & PD5_INTERLUDES_MASK) >> PD5_INTERLUDES_SHIFT),
+			PD5_GetSilenceCount (),
+			PD5_GetEchoLevel (),
+			PD5_HAS (PD5_JAMMER_DECODED) ? "true" : "false",
 			plotIdx, g_loaded_plot_idx, starX, starY, numPlanets,
 			plotPlanet, plotMoon, shieldedCount,
 			(unsigned)GLOBAL_SIS (FuelOnBoard),
@@ -331,13 +335,29 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastStatusMessage\":");
 	append_json_escaped (buf, cap, &pos, g_last_status_msg);
 
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastEchoReaction\":");
+	append_json_escaped (buf, cap, &pos, PD5_GetLastEchoReaction ());
+
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastVoiceClip\":");
 	append_json_escaped (buf, cap, &pos, g_last_voice_clip);
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastReportText\":");
 	append_json_escaped (buf, cap, &pos, g_last_report_text);
 
-	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"responses\":[");
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");
+	for (i = 0; i < PD5_GetSilenceCount () && pos + 80 < cap; ++i)
+	{
+		const STAR_DESC *dsd = PD5_GetDimmedStar (i);
+		UNICODE dname[64] = "";
+		if (!dsd)
+			break;
+		GetClusterName (dsd, dname);
+		if (i > 0)
+			buf[pos++] = ',';
+		append_json_escaped (buf, cap, &pos, dname);
+	}
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"responses\":[");
 	for (i = 0; i < g_comm_num_resp && pos + 20 < cap; ++i)
 	{
 		if (i > 0)
@@ -430,7 +450,11 @@ pd5_test_on_input_frame (void)
 			case PD5_TCMD_INSTALL_MODULE:
 				if (g_cmd_a1 >= 0 && g_cmd_a1 < NUM_MODULE_SLOTS
 						&& g_cmd_a2 >= 0 && g_cmd_a2 <= EMPTY_SLOT + 2)
+				{
 					GLOBAL_SIS (ModuleSlots[g_cmd_a1]) = (BYTE)g_cmd_a2;
+					if (g_cmd_a2 < EMPTY_SLOT)
+						PD5_OnModuleInstalled ((BYTE)g_cmd_a2);
+				}
 				pd5_test_complete_command ();
 				break;
 
@@ -438,7 +462,10 @@ pd5_test_on_input_frame (void)
 				if (GLOBAL_SIS (ModuleSlots[12]) == DYNAMO_UNIT)
 					GLOBAL_SIS (ModuleSlots[12]) = EMPTY_SLOT + 2;
 				else
+				{
 					GLOBAL_SIS (ModuleSlots[12]) = DYNAMO_UNIT;
+					PD5_OnModuleInstalled (DYNAMO_UNIT);
+				}
 				pd5_test_complete_command ();
 				break;
 
@@ -461,11 +488,13 @@ pd5_test_on_input_frame (void)
 				if (g_cmd_a3 == 2)
 				{
 					PD5_SET (PD5_IN_UNDERSPACE);
+					PD5_AdvanceSilence (1, "warp_underspace");
 					SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
 				}
 				else if (g_cmd_a3 == 1)
 				{
 					PD5_CLR (PD5_IN_UNDERSPACE);
+					PD5_AdvanceSilence (1, "warp_quasispace");
 					SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
 				}
 				else
@@ -525,6 +554,16 @@ pd5_test_on_input_frame (void)
 				{
 					PD5_CLR ((DWORD)g_cmd_a1);
 				}
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_ADVANCE_SILENCE:
+				if (g_cmd_a1 > 0)
+					PD5_AdvanceSilence (g_cmd_a1, "test_cmd");
+				else if (g_cmd_a1 < 0)
+					PD5_SetSilenceCount (-g_cmd_a1);
+				else
+					PD5_SetSilenceCount (0);
 				pd5_test_complete_command ();
 				break;
 

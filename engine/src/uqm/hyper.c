@@ -816,6 +816,7 @@ ArilouSpaceTransition (void)
 	{
 		PD5_CLR (PD5_ENTERING_UNDERSPACE);
 		PD5_SET (PD5_IN_UNDERSPACE);
+		PD5_AdvanceSilence (1, "underspace_plunge");
 		SET_GAME_STATE (PORTAL_COUNTER, 0);
 		SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
 		/* Spawn right near the Under-Space Return Rift (500.0 : 482.0) */
@@ -827,8 +828,9 @@ ArilouSpaceTransition (void)
 
 	if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 	{
-		// From HyperSpace to QuasiSpace.
+		// From HyperSpace to QuasiSpace — Moral Clock: QuasiSpace jumps rattle the amber floor!
 		PD5_CLR (PD5_IN_UNDERSPACE);
+		PD5_AdvanceSilence (1, "quasispace_jump");
 		GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (QUASI_SPACE_X);
 		GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (QUASI_SPACE_Y);
 		if (GET_GAME_STATE (PORTAL_COUNTER) == 0)
@@ -1889,17 +1891,32 @@ SeedUniverse (void)
 	arilouSpaceCounter = GET_GAME_STATE (ARILOU_SPACE_COUNTER);
 	arilouSpaceSide = GET_GAME_STATE (ARILOU_SPACE_SIDE);
 
-	/* Beyond the Pale Door 5.0: Dynamic Regional HyperSpace Music + Under-Space Hunters */
+	/* Beyond the Pale Door 7.0: Regional HyperSpace Music + Double-Edged Sa-Matra Echo */
 	if (arilouSpaceSide <= 1)
 	{
+		static COUNT hsEchoTicks = 0;
 		UpdateHyperRegionMusic ();
+		if (PD5_GetEchoLevel () >= 5 && (++hsEchoTicks == 90 || (hsEchoTicks % 900) == 0))
+		{
+			const char *whisper = PD5_CheckHyperSpaceEcho ();
+			if (whisper)
+				DrawStatusMessage (whisper);
+		}
 	}
 	else if (PD5_HAS (PD5_IN_UNDERSPACE))
 	{
 		static COUNT usFrames = 0;
+		int echo = PD5_GetEchoLevel ();
+		COUNT spawnMod = (COUNT)(echo >= 9 ? 260 : (540 - echo * 28));
 		arilouSpaceCounter = 0; /* Hide Arilou's silver periodic portal inside Under-Space */
+		if (usFrames == 60)
+		{
+			const char *whisper = PD5_CheckHyperSpaceEcho ();
+			if (whisper)
+				DrawStatusMessage (whisper);
+		}
 		if (++usFrames > 180 && CountLinks (&GLOBAL (encounter_q)) < 2
-				&& ((COUNT)TFB_Random () % 540) == 0)
+				&& ((COUNT)TFB_Random () % spawnMod) == 0)
 		{
 			HENCOUNTER hEnc = AllocEncounter ();
 			if (hEnc)

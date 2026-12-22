@@ -30,6 +30,7 @@ enum
 	PD5_TCMD_SET_PD5_FLAG = 13,    /* a1 = PD5_* bitmask, a2 = 1 set / 0 clr / 99 victory */
 	PD5_TCMD_LANDER_ACTION = 14,   /* a1 = 1 takeoff / 2 warp-to-blip (a2=0 min,1 eng,2 bio) */
 	PD5_TCMD_START_SKIRMISH = 15,  /* a1 = RACE_ID, a2 = 1 cyborg awesome AI */
+	PD5_TCMD_ADVANCE_SILENCE = 16, /* a1 = delta (>0 advance, <0 set absolute -a1) */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

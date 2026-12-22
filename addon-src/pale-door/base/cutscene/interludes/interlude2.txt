@@ -42,7 +42,7 @@ ANI addons/pale-door/base/cutscene/interludes/interludes.ani
 ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
 
 #(Panel 1)
-TFC B05820
+TFC D07828
 
 #(Draw frame)
 DRAW 2
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI ACT II: THE SIPHON CONSPIRACY
+TFI INTERLUDE II: THE SIPHON CONSPIRACY
 
 #(Hold banner)
 WAIT 2200
@@ -78,12 +78,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI The Korrak logs blew the lid off
-the Drift: scrap-lords, Static Cultists,
-and broken Veshari bell-makers...
+TFI You expected a sinister syndicate
+mastermind inside the Dead Relay.
+Instead: Factor Krag's audit memos.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -95,12 +95,12 @@ DRAW 2
 WAIT 300
 
 #(Beat 2)
-TFI ...all fighting over Precursor tuning
-relics that keep the Pale Drift
-from collapsing inward.
+TFI Krag is screaming in triplicate that
+the Static Cult 'violated Section 4
+of the Rift Maintenance Accord'...
 
 #(Wait)
-WAIT 3400
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -115,7 +115,7 @@ WAIT 300
 FTB 650
 
 #(Panel 2)
-TFC 4060A0
+TFC 5070B8
 
 #(Draw frame)
 DRAW 3
@@ -130,12 +130,12 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Worse still, the logs point toward
-vanished ghosts: surviving Androsynth
-hiding in Faraday Chamber Zero...
+TFI ...because shutting off the Siphon
+collapses the frontier like a tin can.
+Then the audio cuts dead-silent.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -147,12 +147,12 @@ DRAW 3
 WAIT 300
 
 #(Beat 2)
-TFI ...and an Orz threshold guarded by
-Iron Penitents. Whatever opened the
-Pale Door is still pulling from below.
+TFI One ping returns from Below. The
+Cult's static was a century-long
+lullaby -- until YOUR echo broke it.
 
 #(Wait)
-WAIT 3800
+WAIT 4000
 
 #(Fade text)
 TFO
