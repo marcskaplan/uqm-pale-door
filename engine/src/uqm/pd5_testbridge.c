@@ -37,6 +37,8 @@ static char g_last_voice_clip[160] = "";
 static BOOLEAN g_in_cargo = FALSE;
 static BOOLEAN g_in_starbase = FALSE;
 static BOOLEAN g_in_comm = FALSE;
+static int g_active_interlude = 0;
+static int g_last_interlude = 0;
 static int g_comm_race = -1;
 static int g_comm_num_resp = 0;
 static char g_comm_resps[10][160];
@@ -67,6 +69,8 @@ void
 pd5_test_init (void)
 {
 	g_enabled = -1;
+	g_active_interlude = 0;
+	g_last_interlude = 0;
 	if (pd5_test_is_enabled ())
 		log_add (log_Info, "Pale Door 5.0: Test-Only Automation Bridge ACTIVE (?autotest=1)");
 }
@@ -114,6 +118,14 @@ void
 pd5_test_set_in_starbase (BOOLEAN active)
 {
 	g_in_starbase = active;
+}
+
+void
+pd5_test_set_interlude_state (int activeInterlude)
+{
+	g_active_interlude = activeInterlude;
+	if (activeInterlude > 0)
+		g_last_interlude = activeInterlude;
 }
 
 void
@@ -200,6 +212,7 @@ refresh_json_snapshot (void)
 			"{\"enabled\":true,\"tick\":%u,\"cmdDone\":%d,\"activity\":%d,"
 			"\"inHyperspace\":%s,\"inQuasiSpace\":%s,\"inUnderSpace\":%s,"
 			"\"inStarbase\":%s,\"inOrbit\":%s,\"inComm\":%s,\"inCargo\":%s,"
+			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
 			"\"fuel\":%u,\"fuelCap\":%u,\"ru\":%u,\"crew\":%u,"
 			"\"totalMass\":%u,\"hasRefinery\":%s,\"dynamoCount\":%d,"
@@ -213,6 +226,8 @@ refresh_json_snapshot (void)
 			inOrbit ? "true" : "false",
 			g_in_comm ? "true" : "false",
 			g_in_cargo ? "true" : "false",
+			g_active_interlude, g_last_interlude,
+			(unsigned)((GET_GAME_STATE (RESERVED) & PD5_INTERLUDES_MASK) >> PD5_INTERLUDES_SHIFT),
 			starX, starY, numPlanets,
 			(unsigned)GLOBAL_SIS (FuelOnBoard),
 			(unsigned)GetFuelTankCapacity (),
@@ -437,6 +452,27 @@ pd5_test_poll_comm_choose (int *outIdx, char *outSubstr, int maxLen)
 			strncpy (outSubstr, g_cmd_str, (size_t)(maxLen - 1));
 			outSubstr[maxLen - 1] = '\0';
 		}
+		pd5_test_complete_command ();
+		return TRUE;
+	}
+	return FALSE;
+}
+
+BOOLEAN
+pd5_test_poll_interlude (int *outNum)
+{
+	int seq, done;
+	if (!pd5_test_is_enabled ())
+		return FALSE;
+
+	seq = __atomic_load_n (&g_cmd_seq, __ATOMIC_ACQUIRE);
+	done = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
+	if (seq == done)
+		return FALSE;
+
+	if (g_cmd_type == PD5_TCMD_PLAY_INTERLUDE)
+	{
+		*outNum = g_cmd_a1;
 		pd5_test_complete_command ();
 		return TRUE;
 	}

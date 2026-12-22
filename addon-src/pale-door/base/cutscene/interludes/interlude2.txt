@@ -1,0 +1,169 @@
+#(Beyond the Pale Door 5.0 -- Story Interlude 2: Act II — The Siphon Conspiracy)
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Interlude music)
+MUSIC addons/pale-door/base/music/hyper-korrak.ogg
+
+#(Interlude art pack)
+ANI addons/pale-door/base/cutscene/interludes/interludes.ani
+
+#(Interlude art pack HD)
+ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
+
+#(Panel 1)
+TFC B05820
+
+#(Draw frame)
+DRAW 2
+
+#(Fade in)
+FTC 650
+
+#(Act heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Act heading)
+TFI ACT II: THE SIPHON CONSPIRACY
+
+#(Hold banner)
+WAIT 2200
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 2
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI The Korrak logs blew the lid off
+the Drift: scrap-lords, Static Cultists,
+and broken Veshari bell-makers...
+
+#(Wait)
+WAIT 3600
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 2
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI ...all fighting over Precursor tuning
+relics that keep the Pale Drift
+from collapsing inward.
+
+#(Wait)
+WAIT 3400
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 2
+
+#(Hold)
+WAIT 300
+
+#(Fade panel)
+FTB 650
+
+#(Panel 2)
+TFC 4060A0
+
+#(Draw frame)
+DRAW 3
+
+#(Fade in)
+FTC 650
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Worse still, the logs point toward
+vanished ghosts: surviving Androsynth
+hiding in Faraday Chamber Zero...
+
+#(Wait)
+WAIT 3600
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI ...and an Orz threshold guarded by
+Iron Penitents. Whatever opened the
+Pale Door is still pulling from below.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Hold)
+WAIT 300
+
+#(Fade panel)
+FTB 650
+
+#(End of interlude)

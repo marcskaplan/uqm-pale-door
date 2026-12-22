@@ -221,12 +221,17 @@ def build_reader_json():
             })
 
     cutscene_specs = [
-        ("intro",       "Opening — The Scar of the Sa-Matra (2155–2159)", "base/cutscene/intro/intro.txt",              "Pale Drift 5.0", "/img/cutscene-intro-samatra.jpg"),
-        ("final",       "Victory — Under-Space Heart & Scar Sealed",      "base/cutscene/ending/final.txt",             "Pale Drift 5.0", "/img/cutscene-ending.jpg"),
-        ("deathmarch",  "Game Over — The Pale Silence",                   "base/cutscene/gameover/deathmarch.txt",      "Wave 3 Art",     "/img/cutscene-deathmarch.jpg"),
-        ("defeated",    "Game Over — Vanguard Lost",                      "base/cutscene/gameover/defeated.txt",        "Wave 3 Art",     "/img/cutscene-defeated.jpg"),
-        ("suicide",     "Game Over — Unanchored Core",                    "base/cutscene/gameover/suicide.txt",         "Wave 3 Art",     "/img/cutscene-suicide.jpg"),
-        ("surrendered", "Game Over — Cordon Quarantine",                  "base/cutscene/gameover/surrendered.txt",     "Wave 3 Art",     "/img/cutscene-surrendered.jpg"),
+        ("intro",       "Opening — The Pale Door & Vanguard Mk II (~42s)", "base/cutscene/intro/intro.txt",                "Opening Hook",   "/img/cutscene-intro-samatra.jpg"),
+        ("interlude1",  "Interlude I — Act I: The Stillness Frontier",     "base/cutscene/interludes/interlude1.txt",      "Mid-Game Act I", "/img/cutscene-stillness.jpg"),
+        ("interlude2",  "Interlude II — Act II: The Siphon Conspiracy",    "base/cutscene/interludes/interlude2.txt",      "Mid-Game Act II","/img/cutscene-anchors.jpg"),
+        ("interlude3",  "Interlude III — Act II Climax: The Three Realms", "base/cutscene/interludes/interlude3.txt",      "Big Reveal",     "/img/cutscene-intro-realms.jpg"),
+        ("interlude4",  "Interlude IV — Act III: The Shadow Mirage",       "base/cutscene/interludes/interlude4.txt",      "Late Twist",     "/img/cutscene-threshold.jpg"),
+        ("interlude5",  "Interlude V — Finale: Descent into Under-Space",  "base/cutscene/interludes/interlude5.txt",      "Finale Intro",   "/img/cutscene-underspace.jpg"),
+        ("final",       "Victory — Under-Space Heart & Scar Sealed",       "base/cutscene/ending/final.txt",             "Pale Drift 5.0", "/img/cutscene-ending.jpg"),
+        ("deathmarch",  "Game Over — The Pale Silence",                    "base/cutscene/gameover/deathmarch.txt",      "Wave 3 Art",     "/img/cutscene-deathmarch.jpg"),
+        ("defeated",    "Game Over — Vanguard Lost",                       "base/cutscene/gameover/defeated.txt",        "Wave 3 Art",     "/img/cutscene-defeated.jpg"),
+        ("suicide",     "Game Over — Unanchored Core",                     "base/cutscene/gameover/suicide.txt",         "Wave 3 Art",     "/img/cutscene-suicide.jpg"),
+        ("surrendered", "Game Over — Cordon Quarantine",                   "base/cutscene/gameover/surrendered.txt",     "Wave 3 Art",     "/img/cutscene-surrendered.jpg"),
     ]
     cutscenes = []
     for cid, title, rel, wave, img in cutscene_specs:

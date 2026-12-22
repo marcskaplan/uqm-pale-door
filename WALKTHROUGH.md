@@ -1,8 +1,22 @@
 # *UQM: Beyond the Pale Door* — Pale Drift 5.0 Walkthrough (*The Scar of the Sa-Matra*)
 
-**Edition:** Pale Drift 5.0 — *The Scar of the Sa-Matra* (`packVersion: 13`)  
+**Edition:** Pale Drift 5.0 — *The Scar of the Sa-Matra* (`packVersion: 15`)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app
+
+---
+
+## Paced Storytelling: Tight Opening + 5 Interspersed Story Interludes
+
+Instead of spoiling the whole plot up front, the **Opening Intro** is now a tight **~42-second hook** (*Sa-Matra 2155 → The Pale Door 2159 → Rift-Damaged Vanguard Mk II → The Lantern beacon*), while **5 custom-painted mid-game Story Interlude Cutscenes** (~18–22s each, skippable anytime with `Escape`, fast-forwardable with `Space`/`Enter`) automatically unveil the deeper mysteries as you earn them:
+
+| Interlude | Title | When It Triggers Automatically |
+| :--- | :--- | :--- |
+| **Interlude I** | *Act I: The Stillness Frontier* | First time you depart The Lantern into HyperSpace after Caretaker Laleel's briefing |
+| **Interlude II** | *Act II: The Siphon Conspiracy* | Uncovering the Dead Relay Carrier Log or confronting Factor Krag / the Static Cult Jammer |
+| **Interlude III** | *Act II Climax: The Three Realms* | First breach of QuasiSpace or forging Portal Spawner #2 (*Abyssal Siphon*) — unveils **Under-Space ("Below")**! |
+| **Interlude IV** | *Act III: The Shadow Mirage* | Unmasking the Shadow Spire mirage at Alpha Plumbline or fusing the Harmonic Core |
+| **Interlude V** | *Finale: Descent into Under-Space* | First plunge into crimson-violet **Under-Space** (or launching Chapter 5 directly) |
 
 ---
 

@@ -1,0 +1,169 @@
+#(Beyond the Pale Door 5.0 -- Story Interlude 1: Act I — The Stillness Frontier)
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Interlude music)
+MUSIC addons/pale-door/base/music/hyper-stillzone.ogg
+
+#(Interlude art pack)
+ANI addons/pale-door/base/cutscene/interludes/interludes.ani
+
+#(Interlude art pack HD)
+ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
+
+#(Panel 1)
+TFC 801830
+
+#(Draw frame)
+DRAW 0
+
+#(Fade in)
+FTC 650
+
+#(Act heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Act heading)
+TFI ACT I: THE STILLNESS FRONTIER
+
+#(Hold banner)
+WAIT 2200
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 0
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Beyond The Lantern lies the Pale Drift --
+a bleeding exile where marooned fleets
+fight over dying Precursor stars.
+
+#(Wait)
+WAIT 3600
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 0
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Along the rim, a crimson silence
+called THE STILLNESS is swallowing
+star systems one by one.
+
+#(Wait)
+WAIT 3400
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 0
+
+#(Hold)
+WAIT 300
+
+#(Fade panel)
+FTB 650
+
+#(Panel 2)
+TFC FCA030
+
+#(Draw frame)
+DRAW 1
+
+#(Fade in)
+FTC 650
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Earth's old weapons are gone.
+To survive here, refit Vanguard Mk II
+with exotic Pale Drift war-tech:
+
+#(Wait)
+WAIT 3600
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 1
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Hellfire Plasma, Antimatter Bombs,
+Singularity Lances, and Drift-Core
+Refineries. Chart the Drift -- fast.
+
+#(Wait)
+WAIT 3600
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 1
+
+#(Hold)
+WAIT 300
+
+#(Fade panel)
+FTB 650
+
+#(End of interlude)

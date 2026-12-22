@@ -58,6 +58,7 @@
 #include <time.h>//required to use 'srand(time(NULL))'
 #include "sounds.h"
 #include "gameopt.h"
+#include "pd5_testbridge.h"
 
 volatile int MainExited = FALSE;
 #ifdef DEBUG_SLEEP
@@ -90,6 +91,11 @@ checkArilouGate (void)
 static void
 on_battle_frame (void)
 {
+	int testInterlude = 0;
+
+	if (pd5_test_poll_interlude (&testInterlude))
+		PlayPaleDoorInterlude (testInterlude, TRUE);
+
 	GameClockTick ();
 	checkArilouGate ();
 
@@ -349,6 +355,8 @@ while (--ac > 0)
 					// not going into talking pet conversation
 			else if (GLOBAL (CurrentActivity) & CHECK_LOAD)
 				GLOBAL (CurrentActivity) = NextActivity;
+
+			CheckPaleDoorInterludes ();
 
 			if ((GLOBAL (CurrentActivity) & START_ENCOUNTER)
 					|| GET_GAME_STATE (CHMMR_BOMB_STATE) == 2)

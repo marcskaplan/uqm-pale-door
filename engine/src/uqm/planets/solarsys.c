@@ -44,6 +44,7 @@
 #include "../uqmdebug.h"
 #include "../save.h"
 #include "../pd5_testbridge.h"
+#include "../fmv.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/mathlib.h"
@@ -1943,6 +1944,13 @@ IP_frame (void)
 	BOOLEAN locChange;
 	SIZE newRadius;
 	int tCmd, tA1, tA2, tA3;
+	int testInterlude = 0;
+
+	if (pd5_test_poll_interlude (&testInterlude))
+	{
+		PlayPaleDoorInterlude (testInterlude, TRUE);
+		return;
+	}
 
 	if (pd5_test_poll_ip_command (&tCmd, &tA1, &tA2, &tA3))
 	{

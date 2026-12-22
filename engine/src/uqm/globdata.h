@@ -1282,6 +1282,13 @@ extern void PushBackStillness (SIZE amount);
 #define PD5_TETHER_GAMMA_BROKEN   (1u << 17) /* Endgame: Under-Space Abyssal Tether Gamma shattered */
 #define PD5_TETHER_PENDING_SHIFT  18u        /* 3-bit transient code (0=none, 1..3=Tether, 4=Heart sealed) */
 #define PD5_TETHER_PENDING_MASK   (7u << PD5_TETHER_PENDING_SHIFT)
+#define PD5_INTERLUDE_1           (1u << 21) /* Story Interlude I: The Stillness Frontier */
+#define PD5_INTERLUDE_2           (1u << 22) /* Story Interlude II: The Siphon Conspiracy */
+#define PD5_INTERLUDE_3           (1u << 23) /* Story Interlude III: The Three Realms */
+#define PD5_INTERLUDE_4           (1u << 24) /* Story Interlude IV: The Shadow Mirage */
+#define PD5_INTERLUDE_5           (1u << 25) /* Story Interlude V: Descent into Under-Space */
+#define PD5_INTERLUDES_SHIFT      21u
+#define PD5_INTERLUDES_MASK       (0x1Fu << PD5_INTERLUDES_SHIFT)
 
 #define PD5_HAS(flag)   ((GET_GAME_STATE (RESERVED) & (flag)) != 0)
 #define PD5_SET(flag)   SET_GAME_STATE (RESERVED, GET_GAME_STATE (RESERVED) | (flag))

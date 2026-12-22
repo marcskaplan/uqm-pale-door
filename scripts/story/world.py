@@ -358,40 +358,197 @@ SHIP_TEXT_OVERRIDES = {
     ],
 }
 
-# Intro slideshow TFI replacements (exact 32 TFI blocks in base/cutscene/intro/intro.txt)
-INTRO_TFI_REPLACEMENTS = [
-    "THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR",
-    "Pale Drift 5.0 -- The Scar of the Sa-Matra\nAn original sequel on UQM MegaMod 0.8.5",
-    "Honoring the open-source legacy\nof Fred Ford & Paul Reiche III",
-    "Year 2155. Above a burning star\nin the Orion Arm...",
-    "Your original Precursor flagship\nwas sacrificed inside the Sa-Matra\nto shatter the Ur-Quan war forever.",
-    "Earth cheered as the Slave Shield\nfell -- never knowing the blast had\ncracked the floor beneath QuasiSpace.",
-    "From a second Precursor hull found\nin the Vela drydocks, Earth and the\nChmmr forged VANGUARD MK II.",
-    "For four silent years, the Scar\nof the Sa-Matra bled slowly\nthrough the dark between worlds...",
-    "...gnawing open a third, abyssal\nlayer beneath QuasiSpace that\neven the Arilou dared not name:",
-    "UNDER-SPACE -- the crimson-violet\ncellar they whisper of as Below.",
-    "Year 2159. The Scar widened into\na blinding silver cataract:\nTHE PALE DOOR.",
-    "Investigating the waking rift,\nVANGUARD MK II was seized by\nshearing gravitational tides...",
-    "...alongside The Lantern Waystation,\na Melnorme Bridge-Trader...",
-    "...and one horrified Spathi\nstowaway.",
-    "Spatial shear tore away Vanguard's\nOrion-Arm cannons, shields, and\nreactors -- scorching her hull bare.",
-    "Hurled forty thousand light-years,\nno star charts matched.\nNo Earth beacons answered.",
-    "Caretaker Laleel named this\nbleeding exile: The Pale Drift.",
-    "To survive The Stillness, you must\nrefit your battered Mk II hull with\nexotic Pale Drift war-tech:",
-    "Hellfire Plasma Cannons, Antimatter\nBomb Throwers, Singularity Lances,\nand Drift-Core Refineries.",
-    "Three stacked realms now govern\nyour survival: TrueSpace, silver\nQuasiSpace via your Pale Door Key...",
-    "...and crimson Under-Space below,\nwhere the True Threshold Heart\nbeats behind three Abyssal Tethers.",
-    "To seal the Scar of the Sa-Matra\nand reopen the Long Door Home,",
-    "you must forge a SECOND Portal\nSpawner -- the Abyssal Siphon --",
-    "with the surviving Androsynth\nhiding inside Faraday Chamber Zero.",
-    "Unravel the Siphon Conspiracy\nbetween Factor Krag, the Veshari,\nand the Static Cultists...",
-    "Silence the Penitent patrol guarding\nthe Orz's Under-Space Door to claim\nthe Orz Phase Membrane...",
-    "Awaken the Lattice Architects by\nsyncing Twin Precursor Rainbow\nBeacon Worlds...",
-    "Unmask the Shadow Spire mirage\norbiting Alpha Plumbline...",
-    "Then ignite the Abyssal Siphon\nand plunge straight into Under-Space.",
-    "Shatter Abyssal Tethers Alpha,\nBeta, and Gamma in the dark below...",
-    "Detonate the Fused Harmonic Core\ninside The True Threshold Heart...",
-    "And seal the Scar of the Sa-Matra\nbefore reality forgets your name.",
+# Tight Opening Intro (~42s, 11 crisp TFI beats — zero mid/late-game spoilers!)
+# Mid- and late-game plot reveals now trigger dynamically via STORY_INTERLUDES below.
+INTRO_TITLE_BEATS = [
+    ("THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR", 2600),
+    ("Pale Drift 5.0 -- The Scar of the Sa-Matra\nAn original sequel on UQM MegaMod 0.8.5", 2800),
+    ("Honoring the open-source legacy\nof Fred Ford & Paul Reiche III", 2400),
+]
+
+INTRO_SCENES = [
+    {
+        "frame": 0,  # intro-001.png (2155 Sa-Matra Nova)
+        "tfc": "1018BC",
+        "beats": [
+            ("Year 2155. Your original Precursor\nflagship perished inside the Sa-Matra\nto end the Ur-Quan war forever.", 3600),
+            ("From a second drydock hull in Vela,\nEarth and the Chmmr forged\nVANGUARD MK II.", 3400),
+        ],
+    },
+    {
+        "frame": 1,  # intro-002.png (2159 The Pale Door pulls Vanguard through)
+        "tfc": "505070",
+        "beats": [
+            ("Four silent years later, the blast\nsite tore open into a blinding\nsilver cataract: THE PALE DOOR.", 3600),
+            ("Sent to probe the waking rift,\nVANGUARD MK II was seized by shearing\ntides alongside an Arilou Waystation...", 3800),
+        ],
+    },
+    {
+        "frame": 2,  # intro-003.png (Rift-damaged Vanguard Mk II)
+        "tfc": "7828A8",
+        "beats": [
+            ("Spatial shear stripped your Orion-Arm\ncannons, shields, and reactors --\nscorching the Mk II hull bare.", 3600),
+            ("Hurled forty thousand light-years,\nno star charts matched.\nNo Earth beacons answered.", 3200),
+        ],
+    },
+    {
+        "frame": 3,  # intro-004.png (The Lantern golden beacon)
+        "tfc": "FCA030",
+        "beats": [
+            ("Only one golden beacon glowed\nin the uncharted night ahead:\nTHE LANTERN.", 3400),
+            ("Dock with its keeper. Rebuild your\nflagship. And uncover what tore\nopen the Pale Door.", 3600),
+        ],
+    },
+]
+
+# Keep flat list helper for any legacy tooling inspecting intro text
+INTRO_TFI_REPLACEMENTS = (
+    [txt for txt, _ in INTRO_TITLE_BEATS]
+    + [txt for sc in INTRO_SCENES for txt, _ in sc["beats"]]
+)
+
+# 5 Interspersed Mid-Game Story Interlude Cutscenes (triggered automatically at key story milestones!)
+STORY_INTERLUDES = [
+    {
+        "id": 1,
+        "slug": "interlude1",
+        "title": "Act I — The Stillness Frontier",
+        "trigger": "First departure from The Lantern into HyperSpace",
+        "wave": "Act I Interlude",
+        "image": "/img/cutscene-stillness.jpg",
+        "music": "addons/pale-door/base/music/hyper-stillzone.ogg",
+        "panels": [
+            {
+                "frame": 0,  # interlude-000.png (Stillness Frontier)
+                "tfc": "801830",
+                "heading": "ACT I: THE STILLNESS FRONTIER",
+                "beats": [
+                    ("Beyond The Lantern lies the Pale Drift --\na bleeding exile where marooned fleets\nfight over dying Precursor stars.", 3600),
+                    ("Along the rim, a crimson silence\ncalled THE STILLNESS is swallowing\nstar systems one by one.", 3400),
+                ],
+            },
+            {
+                "frame": 1,  # interlude-001.png (Pale Drift rift & war-tech)
+                "tfc": "FCA030",
+                "beats": [
+                    ("Earth's old weapons are gone.\nTo survive here, refit Vanguard Mk II\nwith exotic Pale Drift war-tech:", 3600),
+                    ("Hellfire Plasma, Antimatter Bombs,\nSingularity Lances, and Drift-Core\nRefineries. Chart the Drift -- fast.", 3600),
+                ],
+            },
+        ],
+    },
+    {
+        "id": 2,
+        "slug": "interlude2",
+        "title": "Act II — The Siphon Conspiracy",
+        "trigger": "Uncovering the Siphon Conspiracy (Dead Relay / Factor Krag)",
+        "wave": "Act II Interlude",
+        "image": "/img/cutscene-anchors.jpg",
+        "music": "addons/pale-door/base/music/hyper-korrak.ogg",
+        "panels": [
+            {
+                "frame": 2,  # interlude-002.png (Harmonic Anchors)
+                "tfc": "B05820",
+                "heading": "ACT II: THE SIPHON CONSPIRACY",
+                "beats": [
+                    ("The Korrak logs blew the lid off\nthe Drift: scrap-lords, Static Cultists,\nand broken Veshari bell-makers...", 3600),
+                    ("...all fighting over Precursor tuning\nrelics that keep the Pale Drift\nfrom collapsing inward.", 3400),
+                ],
+            },
+            {
+                "frame": 3,  # interlude-003.png (Vanguard & deeper trail)
+                "tfc": "4060A0",
+                "beats": [
+                    ("Worse still, the logs point toward\nvanished ghosts: surviving Androsynth\nhiding in Faraday Chamber Zero...", 3600),
+                    ("...and an Orz threshold guarded by\nIron Penitents. Whatever opened the\nPale Door is still pulling from below.", 3800),
+                ],
+            },
+        ],
+    },
+    {
+        "id": 3,
+        "slug": "interlude3",
+        "title": "Act II Climax — The Three Realms",
+        "trigger": "First breach of QuasiSpace or forging Portal Spawner #2 (Abyssal Siphon)",
+        "wave": "Act II Reveal",
+        "image": "/img/cutscene-intro-realms.jpg",
+        "music": "addons/pale-door/base/music/hyper-chime.ogg",
+        "panels": [
+            {
+                "frame": 4,  # interlude-004.png (The Three Realms!)
+                "tfc": "3078B8",
+                "heading": "ACT II CLIMAX: THE THREE REALMS",
+                "beats": [
+                    ("Now the impossible truth comes clear:\nreality does not end at silver\nQuasiSpace.", 3400),
+                    ("Three stacked realms govern your\nsurvival: TrueSpace above, silver\nQuasiSpace in the middle...", 3400),
+                ],
+            },
+            {
+                "frame": 5,  # interlude-005.png (Scar bleeding beneath QuasiSpace)
+                "tfc": "982078",
+                "beats": [
+                    ("...and beneath both, a crimson-violet\ncellar the Orz whisper of as\nUNDER-SPACE -- or simply BELOW.", 3600),
+                    ("The 2155 Sa-Matra detonation cracked\nthe floor beneath QuasiSpace itself.\nOnly TWO Portal Spawners can reach it.", 3800),
+                ],
+            },
+        ],
+    },
+    {
+        "id": 4,
+        "slug": "interlude4",
+        "title": "Act III — The Shadow Mirage",
+        "trigger": "Unmasking the Shadow Spire at Alpha Plumbline or fusing the Harmonic Core",
+        "wave": "Act III Twist",
+        "image": "/img/cutscene-threshold.jpg",
+        "music": "addons/pale-door/base/music/space-abyss.ogg",
+        "panels": [
+            {
+                "frame": 6,  # interlude-006.png (Shadow Spire Mirage)
+                "tfc": "C03818",
+                "heading": "ACT III: THE SHADOW MIRAGE",
+                "beats": [
+                    ("The dark fortress looming above\nAlpha Plumbline is no ship at all --\nonly a dimensional mirage cast upward.", 3600),
+                    ("No conventional armada in TrueSpace\ncan strike a wound whose roots\nanchor deep beneath QuasiSpace.", 3400),
+                ],
+            },
+            {
+                "frame": 5,  # interlude-005.png (Scar beneath)
+                "tfc": "7820A0",
+                "beats": [
+                    ("With the Lattice Architects' Fused\nHarmonic Core and the Abyssal Siphon,\nyou hold the key to the deep.", 3600),
+                    ("Open the crimson rift in HyperSpace\nand plunge Vanguard Mk II into\nUnder-Space itself.", 3600),
+                ],
+            },
+        ],
+    },
+    {
+        "id": 5,
+        "slug": "interlude5",
+        "title": "Finale — Descent into Under-Space",
+        "trigger": "First plunge into Under-Space ('Below')",
+        "wave": "Finale Intro",
+        "image": "/img/cutscene-underspace.jpg",
+        "music": "addons/pale-door/base/music/underspace.ogg",
+        "panels": [
+            {
+                "frame": 7,  # interlude-007.png (Heart of Under-Space)
+                "tfc": "A81038",
+                "heading": "FINALE: DESCENT INTO UNDER-SPACE",
+                "beats": [
+                    ("Hull groaning under violet gravity,\nVanguard Mk II tears through the\nfloor of QuasiSpace into BELOW.", 3600),
+                    ("Across this blood-lit void, three\nABYSSAL TETHERS -- Alpha, Beta, and\nGamma -- chain the wound open.", 3600),
+                ],
+            },
+            {
+                "frame": 8,  # interlude-008.png (Harmonic Core Ignition)
+                "tfc": "FCA030",
+                "beats": [
+                    ("Shatter all three Abyssal Tethers,\nthen drive into THE TRUE THRESHOLD\nHEART at (500.0 : 615.0).", 3600),
+                    ("Ignite the Fused Harmonic Core --\nand seal the Scar of the Sa-Matra\nbefore reality forgets your name.", 3800),
+                ],
+            },
+        ],
+    },
 ]
 
 # Ending slideshow TFI replacements (exact 42 TFI blocks in base/cutscene/ending/final.txt)

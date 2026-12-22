@@ -1980,6 +1980,7 @@ function setupAutotestBridge(mod) {
     TOGGLE_DYNAMO: 8,
     WARP_STAR: 9,
     UNLOCK_ALL_TECH: 10,
+    PLAY_INTERLUDE: 11,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2043,6 +2044,7 @@ function setupAutotestBridge(mod) {
     toggleDynamo: () => exec(TCMD.TOGGLE_DYNAMO),
     unlockAllTech: () => exec(TCMD.UNLOCK_ALL_TECH),
     warpStar: (ux10, uy10, realm = 0) => exec(TCMD.WARP_STAR, ux10, uy10, realm),
+    playInterlude: (num) => exec(TCMD.PLAY_INTERLUDE, num),
   };
   window.__uqmTest = api;
   appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');
@@ -2070,6 +2072,14 @@ function setupAutotestBridge(mod) {
         <button data-act="maxguns" class="btn-ghost small">Equip Hellfire + AM-Bomb</button>
         <button data-act="fuel" class="btn-ghost small">Refill Fuel &amp; 50k RU</button>
       </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Cutscene Interludes:</span>
+        <button data-act="interlude-1" class="btn-ghost small">I: Stillness</button>
+        <button data-act="interlude-2" class="btn-ghost small">II: Siphon</button>
+        <button data-act="interlude-3" class="btn-ghost small">III: Three Realms</button>
+        <button data-act="interlude-4" class="btn-ghost small">IV: Mirage</button>
+        <button data-act="interlude-5" class="btn-ghost small">V: Under-Space</button>
+      </div>
       <div id="pd5-autotest-hud" style="color:#94a3b8;white-space:pre-wrap;line-height:1.35;">Waiting for engine state...</div>
     `;
     const wrap = els.gameCanvas?.closest('.viewport-wrap') || els.gameCanvas?.parentElement;
@@ -2088,7 +2098,10 @@ function setupAutotestBridge(mod) {
         else if (act === 'cargo') await api.setCargo(-1, 0);
         else if (act === 'dynamo') await api.toggleDynamo();
         else if (act === 'tech') await api.unlockAllTech();
-        else if (act === 'maxguns') {
+        else if (act.startsWith('interlude-')) {
+          const num = parseInt(act.slice('interlude-'.length), 10);
+          await api.playInterlude(num);
+        } else if (act === 'maxguns') {
           await api.unlockAllTech();
           await api.installModule(15, 11); // CANNON_WEAPON (Hellfire Plasma Cannon)
           await api.installModule(14, 10); // BLASTER_WEAPON (Singularity Lance)
@@ -2110,6 +2123,7 @@ function setupAutotestBridge(mod) {
       if (!st.enabled) return;
       const fuelStr = `${((st.fuel || 0) / 100).toFixed(1)}/${((st.fuelCap || 0) / 100).toFixed(0)}`;
       const modes = [
+        st.activeInterlude > 0 && `INTERLUDE-${st.activeInterlude}`,
         st.inUnderSpace && 'UNDER-SPACE',
         st.inQuasiSpace && 'QUASISPACE',
         st.inHyperspace && 'HYPERSPACE',
@@ -2120,7 +2134,7 @@ function setupAutotestBridge(mod) {
       ].filter(Boolean).join(' · ') || 'SOLAR-SYS';
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
-        `Fuel: ${fuelStr} | RU: ${st.ru} | Cargo: ${st.totalMass}kt | Refinery: ${st.hasRefinery ? 'ON' : 'OFF'} | AM-Bombs: ${st.amBombCount}\n` +
+        `Fuel: ${fuelStr} | RU: ${st.ru} | Cargo: ${st.totalMass}kt | Refinery: ${st.hasRefinery ? 'ON' : 'OFF'} | AM-Bombs: ${st.amBombCount} | Interludes: 0x${(st.interludesSeen || 0).toString(16)}\n` +
         `Banner: "${st.lastSISMessage || ''}" | Voice: ${st.lastVoiceClip || '-'}` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);
