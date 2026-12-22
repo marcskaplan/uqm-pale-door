@@ -1,6 +1,6 @@
-# *UQM: Beyond the Pale Door* — Pale Drift 10.1 Walkthrough (*Lantern & Refinery*)
+# *UQM: Beyond the Pale Door* — Pale Drift 10.2 Walkthrough
 
-**Edition:** Pale Drift 10.1 — *Lantern & Refinery* (`packVersion: 21`, Voices `v8`)  
+**Edition:** Pale Drift 10.2 — *Story & Voices Polish* (`packVersion: 22`, Voices `v9`)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app  
 **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html  
@@ -12,14 +12,15 @@
 
 - **The 2155 Wasteland & Widening Gap:** When your original flagship *Vanguard* shattered the Sa-Matra in **2155**, the blast scoured that border sector into a dead wasteland with a silver spatial gap that has been widening ever since.
 - **Salvaged Wreck & Precursor Relics:** Earth and the Chmmr recovered the broken *Vanguard* hull from the blast zone and rebuilt her into the ***Vanguard Mk II*** using salvaged Precursor artifacts.
-- **Alone Across the Threshold — and an Arilou Mystery:** Chosen for your experience against the Ur-Quan and Sa-Matra, you probed the widening gap in **2159** — something between you and the Precursor-rebuilt ship answered it, pulling *Vanguard Mk II* across **alone** before slamming the Pale Door shut behind you. Waiting forty thousand light-years from home is **The Lantern** — an ancient Arilou waystation that has ALREADY been stationed out here for centuries for guarded, mysterious reasons of their own.
+- **Alone Across the Threshold — and an Arilou Mystery:** Chosen for your experience against the Ur-Quan and Sa-Matra, you probed the widening gap in **2159** — something between you and the Precursor-rebuilt ship answered it, pulling *Vanguard Mk II* across **alone** before slamming the Pale Door shut behind you. Waiting forty thousand light-years from home is **The Lantern** — an ancient Arilou waystation that has already been stationed out here for centuries for guarded, mysterious reasons of their own. When you first leave the Lantern solar system into HyperSpace, Caretaker Laleel reaches into your mind telepathically across the void with a final quiet warning.
+- **Familiar Faces & Deep-Rim Branches:** The Spathi Refuge at **Delta Threshold (`620.0 : 593.5`)** and **Scout Clench** at Quiet Rim fly their **classic Spathi Eluder** (restored classic ship, combat animations, and comm portraits) — descended from an older Retreat Flotilla that slipped through an ancient shimmer years before you. Meanwhile, **Trader Krell** commands an advanced **Deep-Rim Melnorme Directorate Bridge-Ship**, explaining in dialogue how the galaxy-spanning Melnorme Guild operates far heavier starcraft out on the Deep Rim than the modest Orion-Arm trading skiffs humanity met back home.
 
 ---
 
 ## 2. Arilou Drift Refinery & Trader Krell's 13 Tech Tiers
 
 - **Equipping the Arilou Drift Refinery *(Required for Ore-to-Fuel!)*:** At game start, your damaged *Vanguard Mk II* cannot convert minerals into fuel. Dock at **The Lantern**, hear Caretaker Laleel's briefing, and open **Outfit Vanguard** to mount the Arilou **Drift Refinery** (`2,000 RU`, stocked on Day 1 alongside Stasis Pod, Salvage Bay, Fuel Cell, and Rift Repeater). Once equipped on a hull slot, open **Manifest → Cargo** anywhere in deep space to refine ALL 8 mineral classes directly into HyperSpace fuel (`+0.06F` Common up to `+0.90F` Radioactive and `+2.70F` Exotic)!
-- **Earned Exotic Tech via Trader Krell:** To unlock all **33 flagship hull modules**, hunt xenofauna bio-data and **26 Rare Worlds**, then spend Credits on **Trader Krell's `BUY TECHNOLOGY`** tiers (each purchase immediately unlocks its blueprints in **Outfit Vanguard** at The Lantern!):
+- **Earned Exotic Tech via Trader Krell *(Auto-Paginated Comms!)*:** Every comm subtitle and Trader Krell buy/sell screen now paginates cleanly so nothing ever overflows the screen. Hunt xenofauna bio-data and **26 Rare Worlds**, then spend Credits on **Trader Krell's `BUY TECHNOLOGY`** tiers (each purchase immediately unlocks its blueprints in **Outfit Vanguard** at The Lantern!):
 
 | Krell Tech Tier | Credit Cost | Newly Unlocked Lantern Hull Modules |
 | :---: | :---: | :--- |
@@ -38,7 +39,7 @@
 | **Tier 12** | 1,200 Cr | **Gyro Array** + **Lattice Prism Ray** *(Chmmr diamond hitscan + twin bolts)* |
 | **Tier 13** | 1,300 Cr | **Apex Forge** + **Abyssal Rift Cannon** *(8-way crimson Under-Space nova superweapon)* |
 
-*(Hover or browse any module inside **Outfit Vanguard** — Pale Drift 10.0 keeps the module card artwork completely clean and displays a clear plain-English summary across the top banner!)*
+*(Hover or browse any module inside **Outfit Vanguard** — module card artwork stays completely clean while a clear plain-English summary shows across the top banner!)*
 
 ---
 
@@ -66,16 +67,16 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 
 - **Low-Echo "Stealth" Runs (`Echo <= 3`):** Strip loud cannons or fit **Lead-Mesh Baffle** (`-2`), **Static Lullaby Coil** (`-3`), **Orz Fold-Skin Hull** (`-3`), or the ***Wraith-Drifter*** hull (`-2`). Inside Under-Space, hunters lose sensor lock beyond 150 units (`4×` fewer spawns), and at **Alpha Plumbline (`142.5 : 540.4`)**, `Echo <= 3` unlocks a calm, combat-free parley with your future **Mirror *Vanguard Mk II*** (`+2,000 RU`)!
 - **Playable `[STATIC]` Frontier Stars (12 Total):** Whenever *Drifting Silence* dims a frontier star, visit it for dead-quiet audio, a 1-line phantom radio hail from your destroyed 2155 flagship, glitched orbital telemetry, and a one-time surface salvage haul (**`+1,200 RU` + `5` Exotic Minerals**).
-- **Rotating 23-Track Ambient Soundtrack *(New in 10.0!)*:** Music automatically rotates smoothly to a fresh composition while exploring — **10 tracks** in HyperSpace (rotates every ~65s), **6 tracks** in Solar Systems (~65s), **5 distinct orbital suites** in Planet Orbit (~60s), and **2 tracks** in Under-Space (~70s).
+- **Rotating 23-Track Ambient Soundtrack:** Music automatically rotates smoothly to a fresh composition while exploring — **10 tracks** in HyperSpace (rotates every ~65s), **6 tracks** in Solar Systems (~65s), **5 distinct orbital suites** in Planet Orbit (~60s), and **2 tracks** in Under-Space (~70s).
 
 ---
 
-## 5. Detective Witness Logs, Side-Arcs & Three Faction-Shaped Finale Epilogues
+## 5. Campaign Path, Witness Logs, Side-Arcs & Three Faction-Shaped Endings
 
-- **Arc 1 — The Siphon Conspiracy:** Recover the Dead Relay audit log (**`Gamma Tidepool 500.6 : 501.1`**), confront **Factor Krag** (**`Beta Smiling Reef 364.1 : 251.2`**), and either smash OR peacefully **`[DECODE JAMMER]`** the Static Cult broadcast tower (**`Gamma Threadspin 739.5 : 168.7`**) before claiming the Harmonic Core from the **Veshari Bell-Spire** (**`Eta Longreach 620.8 : 422.9`**).
-- **Arc 2 — Detective Witness Logs & Orz *Double Camper*:** Collect all 3 conflicting **Fatigue Black Boxes** — Witness Log A (**`Eta Ephemeris 174.0 : 42.3`** exposing Laleel's 2138 Warden file), Witness Log B (**`Gamma Tidepool 500.6 : 501.1`** exposing the 2155 Arilou panic & Krag's Section 4 Accord), and Witness Log C (**`Epsilon Stingveil 629.1 : 220.8`** proving Krag secretly cooled The Lantern's reactor) — visit the **Orz Under-Space Door** (**`Alpha Ephemeris 200.4 : 44.1`**) to hear their *double camper* panic, and bring everything to **Archivist Vance** (**`Beta Sailsong 92.6 : 397.2`**).
-- **Secret Side-Arc — Trader Krell's `[CONTRABAND]` → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage to recover your scorched 2155 *Vindicator* Command Signet (`+1,000 RU`), then confront **Caretaker Laleel** at The Lantern (`[SHOW 2155 VINDICATOR SIGNET]`, `+3,000 RU`).
-- **Act III → V & 3 Faction-Shaped Epilogues:** Chart 2+ Rainbow Beacons for **Lattice Forge** (**`Delta Lattice 725.0 : 458.3`**), unmask **Alpha Plumbline (`142.5 : 540.4`)**, then plunge into Under-Space to shatter **Tethers Alpha (`576.0 : 442.0`), Beta (`424.0 : 448.0`), and Gamma (`500.0 : 390.0`)** before choosing your ending at the **True Threshold Heart (`500.0 : 615.0`)**:
+- **The Siphon Conspiracy:** Recover the Dead Relay audit log (**`Gamma Tidepool 500.6 : 501.1`**), confront **Factor Krag** (**`Beta Smiling Reef 364.1 : 251.2`**), and either smash OR peacefully **`[DECODE JAMMER]`** the Static Cult hijack tower (**`Beta Shoalstar 879.1 : 354.1`**) before claiming the Harmonic Core from the **Veshari Bell-Spire** (**`Eta Longreach 620.8 : 422.9`**).
+- **Conflicting Witness Logs & Orz *Double Camper*:** Collect all 3 conflicting **Fatigue Black Boxes** — Witness Log A (**`Eta Ephemeris 174.0 : 42.3`** exposing Laleel's 2138 Warden file), Witness Log B (**`Gamma Tidepool 500.6 : 501.1`** exposing the 2155 Arilou panic & Krag's Section 4 Accord), and Witness Log C (**`Epsilon Stingveil 629.1 : 220.8`** proving Krag secretly cooled The Lantern's reactor) — visit the **Orz Under-Space Door** (**`Alpha Ephemeris 200.4 : 44.1`**) to hear their *double camper* panic, and bring everything to **Archivist Vance** at the Echo Vault (**`Threshold Key 74.2 : 226.8`**).
+- **Secret Side-Story — Trader Krell's `[CONTRABAND]` → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage to recover your scorched 2155 *Vindicator* Command Signet (`+1,000 RU`), then confront **Caretaker Laleel** at The Lantern (`[SHOW 2155 VINDICATOR SIGNET]`, `+3,000 RU`).
+- **Lattice Forge, Shadow Mirage & Three Faction-Shaped Endings:** Chart 2+ Rainbow Beacons for **Lattice Forge** (**`Delta Lattice 725.0 : 458.3`**), unmask **Alpha Plumbline (`142.5 : 540.4`)**, then plunge into Under-Space to shatter **Tethers Alpha (`576.0 : 442.0`), Beta (`424.0 : 448.0`), and Gamma (`500.0 : 390.0`)** before choosing your ending at the **True Threshold Heart (`500.0 : 615.0`)**:
   1. **`[LALEEL'S SEAL]`** — Safe sanctuary, closed door forever.
   2. **`[KRAG'S BLEED-OFF]`** — Messy, invoice-laden, open trade route back to Earth.
   3. **`[STATIC CULT'S LULLABY]`** — Quiet truce with Below so silent hulls can drift home.
@@ -88,23 +89,25 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 
 ### Main Campaign Hubs & Key Systems
 
-| Arc / Role | Star Name | Exact Coords (Seed `215908`) | Sector |
+| Role / Objective | Star Name | Exact Coords (Seed `215908`) | Sector |
 | :--- | :--- | :---: | :--- |
 | **Home — The Lantern Shipyard** | **Lantern** | **`503.9 : 37.3`** | Lantern Twilight Core |
 | **★ Diamond #0 (Prism Sovereign Hull!)** | **Theta Braidstar** | **`452.9 : 16.9`** | Lantern Twilight Core |
 | **★ Black #0 (Aegis Bastion Hull!)** | **Gamma Redwhisper** | **`433.3 : 156.2`** | Lantern Twilight Core |
-| **Closest Trader Krell Haunt (#2)** | **Alpha Braidstar** | **`486.1 : 26.2`** | Lantern Twilight Core |
-| **Arc 1 — Dead Relay (Witness Log B)** | **Gamma Tidepool** | **`500.6 : 501.1`** | Northern Still Zone |
-| **Arc 1 — Foundry (Factor Krag)** | **Beta Smiling Reef** | **`364.1 : 251.2`** | Central Foundry Rim |
-| **Arc 1 — Static Cult Jammer** | **Gamma Threadspin** | **`739.5 : 168.7`** | Lantern Twilight Core |
-| **Arc 1 — Veshari Bell-Spire** | **Eta Longreach** | **`620.8 : 422.9`** | Eastern Chime Reaches |
-| **Arc 2 — Amber Vault (Witness Log A)** | **Eta Ephemeris** | **`174.0 : 42.3`** | Smiling Reefs (Orz) |
-| **Arc 2 — Orz Under-Space Door** | **Alpha Ephemeris** | **`200.4 : 44.1`** | Smiling Reefs (Orz) |
-| **Arc 2 — Penitent Wreck (Witness Log C)** | **Epsilon Stingveil** | **`629.1 : 220.8`** | Lantern Twilight Core |
-| **Arc 2 — Echo Vault (Archivist Vance)** | **Beta Sailsong** | **`92.6 : 397.2`** | Western Echo Frontier |
-| **Arc 3 — Lattice Forge (Chmmr)** | **Delta Lattice** | **`725.0 : 458.3`** | Eastern Chime Reaches |
-| **Act IV — Shadow Spire (Mirror Vanguard)** | **Alpha Plumbline** | **`142.5 : 540.4`** | Northern Still Zone |
-| **Act V — Under-Space Finale** | **3 Tethers → True Heart** | **`576:442 · 424:448 · 500:390 → 500.0:615.0`** | Under-Space ("Below") |
+| **Closest Trader Krell Haunt** | **Alpha Braidstar** | **`486.1 : 26.2`** | Lantern Twilight Core |
+| **Spathi Refuge (Classic Eluders)** | **Delta Threshold** | **`620.0 : 593.5`** | Northern Still Zone |
+| **Dead Relay (Witness Log B)** | **Gamma Tidepool** | **`500.6 : 501.1`** | Northern Still Zone |
+| **Foundry (Factor Krag)** | **Beta Smiling Reef** | **`364.1 : 251.2`** | Central Foundry Rim |
+| **Static Cult Hijack Jammer** | **Beta Shoalstar** | **`879.1 : 354.1`** | Eastern Chime Reaches |
+| **Veshari Bell-Spire (Harmonic Core)** | **Eta Longreach** | **`620.8 : 422.9`** | Eastern Chime Reaches |
+| **Amber Vault (Witness Log A)** | **Eta Ephemeris** | **`174.0 : 42.3`** | Smiling Reefs (Orz) |
+| **Orz Under-Space Door** | **Alpha Ephemeris** | **`200.4 : 44.1`** | Smiling Reefs (Orz) |
+| **Penitent Wreck (Witness Log C)** | **Epsilon Stingveil** | **`629.1 : 220.8`** | Lantern Twilight Core |
+| **Echo Vault (Archivist Vance)** | **Threshold Key** | **`74.2 : 226.8`** | Western Echo Frontier |
+| **Iron Penitent Stabilizer Vault** | **Beta Sailsong** | **`92.6 : 397.2`** | Western Echo Frontier |
+| **Lattice Forge (Architects)** | **Delta Lattice** | **`725.0 : 458.3`** | Eastern Chime Reaches |
+| **Shadow Spire (Mirror Vanguard)** | **Alpha Plumbline** | **`142.5 : 540.4`** | Northern Still Zone |
+| **Under-Space Finale ("Below")** | **3 Tethers → True Heart** | **`576:442 · 424:448 · 500:390 → 500.0:615.0`** | Under-Space ("Below") |
 
 ### All 8 Prism-Diamond Worlds (`+750 Cr` & `+4,000 RU` each)
 

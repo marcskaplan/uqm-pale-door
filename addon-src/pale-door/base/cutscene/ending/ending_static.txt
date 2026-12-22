@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 8.0 -- Epilogue III — The Static Cult's Lullaby (Quiet Truce Below))
+#(Beyond the Pale Door 8.0 -- The Lullaby Truce — Peace with Below)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,8 +57,8 @@ FONT 0
 TVA M
 
 #(Heading)
-TFI EPILOGUE III:
-THE LULLABY TRUCE
+TFI THE LULLABY TRUCE:
+QUIET BELOW
 
 #(Hold banner)
 WAIT 2400
@@ -167,7 +167,7 @@ WAIT 300
 #(Beat 3)
 TFI The Static Cult filed a 30-page
 blank commendation and butchered
-a sonnet in Captain Reyes's honor.
+a sonnet in the Captain's honor.
 
 #(Wait)
 WAIT 4000
@@ -202,7 +202,7 @@ TVA T
 #(Beat 1)
 TFI Even the Orz stopped complaining
 about forbidden *double campers*,
-and all twelve [STATIC] stars woke.
+and all twelve quiet stars woke.
 
 #(Wait)
 WAIT 4000

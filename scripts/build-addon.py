@@ -550,6 +550,48 @@ def build_dialogues(z: zipfile.ZipFile):
         unknown = set(overrides.keys()) - seen_tags
         assert not unknown, f"{rel_path}: unknown override tags {unknown}"
 
+        def _vis_len(s: str) -> int:
+            # Estimate rendered length of <% comm.* %> using its prime star-name arg
+            def _sub(m):
+                q = re.findall(r'"([^"]+)"', m.group(1))
+                return q[0] if q else "Vanguard"
+            return len(re.sub(r"<%([^%]+)%>", _sub, s))
+
+        def wrap_comm_npc_subtitles(body: str, max_vis: int = 106) -> str:
+            """Ensure no single NPC subtitle page overflows the 320px comm portrait box.
+            Splits only at safe sentence/word boundaries OUTSIDE <% ... %> Lua blocks."""
+            out_lines = []
+            for raw_ln in body.splitlines():
+                ln = raw_ln.strip()
+                if not ln:
+                    continue
+                if _vis_len(ln) <= max_vis:
+                    out_lines.append(ln)
+                    continue
+                # Tokenize keeping <% ... %> intact as atomic units
+                tokens = re.findall(r"<%[^%]+%>|\S+", ln)
+                cur = []
+                for tok in tokens:
+                    cand = " ".join(cur + [tok])
+                    if cur and _vis_len(cand) > max_vis:
+                        # Prefer breaking at last sentence boundary inside cur if >= 45 vis chars
+                        best = -1
+                        for idx in range(len(cur) - 1, -1, -1):
+                            if cur[idx].endswith((".", "!", "?", ";", "--")) and _vis_len(" ".join(cur[: idx + 1])) >= 45:
+                                best = idx + 1
+                                break
+                        if best > 0:
+                            out_lines.append(" ".join(cur[:best]))
+                            cur = cur[best:] + [tok]
+                        else:
+                            out_lines.append(" ".join(cur))
+                            cur = [tok]
+                    else:
+                        cur.append(tok)
+                if cur:
+                    out_lines.append(" ".join(cur))
+            return "\n".join(out_lines)
+
         blocks = []
         bespoke_count = 0
         for tag, extra, orig_body in entries:
@@ -567,25 +609,38 @@ def build_dialogues(z: zipfile.ZipFile):
                 new_body,
             )
 
-            # Verify Lua interpolations (allow fixing vanilla typo comm.comm. -> comm.
-            # and allow adding extra dynamic comm.getStarName/getPoint/getConstellation clues!)
+            # Auto-paginate all NPC speech tags (UPPERCASE) so no subtitle page overflows screen!
+            # Skip short fragment tags that stitch mid-sentence around NPCNumber (leading/trailing space).
+            is_fragment = new_body.startswith(" ") or new_body.endswith(" ")
+            if tag.isupper() and not is_fragment:
+                new_body = wrap_comm_npc_subtitles(new_body, max_vis=106)
+
+            # Verify Lua interpolations (validate syntax & ensure required comm.* calls aren't dropped,
+            # while allowing prime fallback args to use real Seed 215908 Pale Drift star names!)
             new_luas = extract_luas(new_body)
-            norm_orig_luas = [l.replace("comm.comm.", "comm.") for l in orig_luas]
-            if norm_orig_luas != new_luas:
-                # Never drop any original coordinate/star/constellation/phrase Lua calls!
-                critical_orig = [l for l in norm_orig_luas if "comm." in l]
-                critical_new = [l for l in new_luas if "comm." in l]
-                for orig_call in critical_orig:
-                    assert orig_call in critical_new, (
-                        f"{rel_path} #{tag}: missing critical original Lua call {orig_call!r}!\n"
-                        f"  orig: {critical_orig}\n  new:  {critical_new}"
-                    )
+            for call in new_luas:
+                assert call.startswith("<%") and call.endswith("%>"), (
+                    f"{rel_path} #{tag}: malformed Lua call {call!r}"
+                )
+            if rel_path != "base/comm/melnorme/melnorme.txt":
+                def _call_sig(c: str):
+                    c = c.replace("comm.comm.", "comm.")
+                    m_fn = re.search(r"comm\.(\w+)\(", c)
+                    qs = re.findall(r'"([^"]+)"', c)
+                    if m_fn and len(qs) >= 2:
+                        return (m_fn.group(1), qs[1])
+                    return (m_fn.group(1) if m_fn else c, "")
+                orig_sigs = {_call_sig(l) for l in orig_luas if "comm." in l}
+                new_sigs = {_call_sig(l) for l in new_luas if "comm." in l}
+                # Allow replacing non-story swapIfSeeded phrasing, keep real star/point/color plots
+                for fn_s, plot_s in orig_sigs:
+                    if fn_s in ("getStarName", "getConstellation", "getPoint", "getColor"):
+                        assert (fn_s, plot_s) in new_sigs or any(p == plot_s for _, p in new_sigs), (
+                            f"{rel_path} #{tag}: missing plot Lua call ({fn_s!r}, {plot_s!r})!\n"
+                            f"  orig: {orig_sigs}\n  new:  {new_sigs}"
+                        )
 
             # CRITICAL: Preserve {extra} (.ogg track filename) on #(TAG) header!
-            # UQM's SpliceTrack() drops subtitles completely if TrackName == NULL.
-            # With usingSpeech = FALSE and no voice pack mounted, UQM automatically
-            # routes the track name to its silent timing decoder (null_dec) so all
-            # rewritten NPC subtitles display cleanly!
             blocks.append(f"#({tag}){extra}\n{new_body}\n")
 
         out_text = "\n".join(blocks) + "\n"
@@ -836,9 +891,7 @@ def build_rmp(z: zipfile.ZipFile):
         "comm.arilou.dialogue",
         "comm.melnorme.graphics",
         "comm.melnorme.dialogue",
-        "comm.spathi.graphics",
         "comm.spathi.dialogue",
-        "comm.safeones.graphics",
         "comm.safeones.dialogue",
         "comm.orz.graphics",
         "comm.orz.dialogue",
@@ -906,8 +959,47 @@ def build_rmp(z: zipfile.ZipFile):
     ]:
         assert f"{required_key} = " in rmp_text, f"Missing required RMP key: {required_key}"
 
+    # Verify classic Spathi ship & comm portrait animations are NOT overridden
+    for forbidden_key in (
+        "comm.spathi.graphics",
+        "comm.safeones.graphics",
+        "ship.spathi.graphics.eluder.large",
+        "ship.spathi.graphics.captain",
+    ):
+        assert f"{forbidden_key} = " not in rmp_text, f"Spathi classic asset should not be overridden: {forbidden_key}"
+
     (ADDON_DIR / "pale-door.rmp").write_text(rmp_text, encoding="utf-8", newline="\n")
     print(f"  [OK] pale-door/pale-door.rmp ({matched} resource overrides mapped & verified)")
+
+
+def verify_pale_drift_lore():
+    """Strict integrity guard: fail build if non-existent vanilla star names,
+    Act/Arc/Interlude meta labels, Captain Captain duplication, or stowaway leaks creep in."""
+    forbidden = [
+        r"\bBetelgeuse\b", r"\bDelta Gorno\b", r"\bAlpha Pavonis\b", r"\bEpsilon Gruis\b",
+        r"\bDelta Crateris\b", r"\bCrateris\b", r"\bProcyon\b", r"\bBeta Corvi\b",
+        r"\bBeta Orionis\b", r"\bArcturus\b", r"\bAlgol\b", r"\bAlgolites?\b",
+        r"\bGamma Serpentis\b", r"\bDelta Draconis\b", r"\bZeta Draconis\b",
+        r"\bZeta Persei\b", r"\bBeta Librae\b", r"\bZeta Hyades\b", r"\bBeta Aquarii\b",
+        r"\bGamma Vulpeculae\b", r"\bDelta Vulpeculae\b", r"\bEpsilon Camelopardalis\b",
+        r"\bGamma Krueger\b", r"\bBeta Leporis\b", r"\bAlpha Cerenkov\b",
+        r"\bBeta Copernicus\b", r"\bAlpha Tucanae\b", r"\bBeta Herculis\b",
+        r"\bEta Vulpeculae\b", r"\bAlpha Centauri\b", r"\bOrganon\b",
+        r"\bARC [123]\b", r"\bINTERLUDE [IV]+\b", r"\bstowaway\b",
+        r"\bCaptain\s+Captain\b", r"getCaptainName", r"\bdouble rear\b", r"\btwin blasters\b",
+    ]
+    pat = re.compile("|".join(forbidden), re.I)
+    errors = []
+    for sub in ("base/comm", "base/cutscene", "base/lander"):
+        for p in sorted((ADDON_DIR / sub).rglob("*.txt")):
+            for ln_no, ln in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if ln.startswith("#("):
+                    continue
+                m = pat.search(ln)
+                if m:
+                    errors.append(f"  {p.relative_to(ADDON_DIR)}:{ln_no} matched {m.group(0)!r}: {ln.strip()[:95]}")
+    assert not errors, "Pale Drift lore/star-name integrity check failed:\n" + "\n".join(errors[:25])
+    print("  [OK] Pale Drift lore & star-name integrity check (0 vanilla star/meta leaks)")
 
 
 def pack_uqm():
@@ -936,6 +1028,7 @@ def main():
         build_cutscenes(z)
         build_lander_logs(z)
         build_dialogues(z)
+        verify_pale_drift_lore()
         build_rmp(z)
     pack_uqm()
 

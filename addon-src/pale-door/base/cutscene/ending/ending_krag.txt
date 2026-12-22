@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 8.0 -- Epilogue II — Krag's Controlled Bleed-Off (Open Trade Route Home))
+#(Beyond the Pale Door 8.0 -- Krag's Bleed-Off — The Open Bridge Home)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Heading)
-TFI EPILOGUE II:
+TFI THE OPEN BRIDGE:
 KRAG'S BLEED-OFF
 
 #(Hold banner)

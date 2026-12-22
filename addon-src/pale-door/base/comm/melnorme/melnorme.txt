@@ -1,40 +1,45 @@
 #(HELLO_NOW_DOWN_TO_BUSINESS_1)	melnorme-000.ogg
-Ah! The human ship that just tumbled alone through the Pale Door!
-I am Trader Krell, Bridge-Trader of the Melnorme Guild -- forty thousand light-years
-past Earth's charts, running the Guild's quiet frontier route, and remarkably well-stocked!
-Let us not waste precious fuel on shock: shall we talk Bridge Credits?
+Ah! The lone human vessel that just crossed the Pale Door!
+I am Trader Krell, Senior Bridge-Trader of the Melnorme Guild's Deep-Rim Branch.
+Notice my sleeker Bridge-Ship and advanced optics? Our Guild spans vast stretches of the galaxy --
+the modest trading skiffs Earth met in Orion were merely a frontier outpost.
+Now, forty thousand light-years from Sol, shall we talk Bridge Credits?
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_2)	melnorme-001.ogg
-Greetings, Captain of the Vanguard! Trader Krell at your service.
-Even out here in the uncharted Pale Drift, information remains the finest currency in any galaxy.
+Greetings, Captain of the Vanguard! Trader Krell of the Deep-Rim Melnorme Directorate.
+Our Guild is far larger and more widely traveled than humanity ever saw near Sol --
+and out here in the Pale Drift, information remains the finest currency in any galaxy.
 Care to inspect my Bridge-Ship inventory?
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_3)	melnorme-002.ogg
-Well met beyond the Pale Door! Trader Krell here -- sole Melnorme franchise in the Pale Drift.
-Bring me biological scans or Rare World coordinates, and I will sell you
-exotic tech blueprints and the exact coordinates of every Harmonic Anchor in the cluster!
+Well met beyond the Pale Door! Trader Krell here -- Senior Deep-Rim Melnorme franchise.
+Our vessels out here carry far more advanced Precursor archives than our Orion-Arm cousins!
+Bring me biological scans or Rare World coordinates, and I will unlock exotic tech blueprints
+and exact star coordinates across the entire Pale Drift!
 
 #(KNOW_OF_YOU)	melnorme-003.ogg
-Of course I know your flagship! My Bridge-Ship has traded quietly along these
-uncharted QuasiSpace spurs for decades. Watching a single Precursor-rebuilt human
-vessel tear through the Pale Door alone was terrifying -- and extraordinarily profitable to log!
+Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race
+spread across multiple spiral arms, far beyond the frontier traders Earth met in 2155.
+My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --
+and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!
 
 #(how_know)
-Wait -- how is a Melnorme Bridge-Ship already operating out here in the Pale Drift, Krell?
+You're Melnorme -- yet your Bridge-Ship and gear look far more advanced than in Orion!
 
 #(KNOW_BECAUSE)	melnorme-004.ogg
-Trade routes, Captain! The Melnorme Guild mapped hidden QuasiSpace trade spurs
-into this cluster long before your Pale Door even opened. My Precursor archives
-know every Rainbow, Diamond, and Black World in this sector -- for a fair Credit fee!
+Sharp eyes, Captain! Humanity only ever encountered our modest Orion-Arm trading skiffs.
+The Melnorme Trader Guild spans tens of thousands of light-years across the galaxy,
+and our Deep-Rim Directorate mapped these QuasiSpace spurs long before your rift opened.
+Out here we fly next-generation Bridge-Ships -- and stock far rarer Precursor blueprints!
 
 #(what_about_yourselves)
-What does the Melnorme Guild know about the Pale Drift?
+How far does the Melnorme Guild reach -- and what do you know about the Drift?
 
 #(NO_TALK_ABOUT_OURSELVES)	melnorme-005.ogg
-Trade secrets are never free, Captain -- even forty thousand light-years from Sol!
-Still, I will tell you one thing gratis: the Melnorme have whispered for centuries about a
-lost Precursor evacuation trail leading past ten Rainbow Worlds to an Eleventh Beacon.
-You just dropped right into its backyard.
+Our Guild spreads across spiral arms Earth never charted, Captain -- trade routes older
+than human spaceflight! Most Deep-Rim Guild secrets cost Bridge Credits, of course,
+yet I will tell you one thing gratis: our senior archivists have whispered for centuries
+about ten Rainbow Beacons leading past this cluster to an Eleventh Beacon!
 
 #(what_factors)
 What are these 'unavoidable Guild factors' you keep hinting at, Krell?
@@ -99,7 +104,7 @@ Ah, my favorite noisy customer! The Stillness hasn't dulled your appetite for ba
 Greetings, Captain! Fresh Pale Drift charts and rare Anchor telemetry await.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_4)	melnorme-015.ogg
-Trader Krell at your service! Still collecting biological scans and Rainbow Beacon coordinates?
+Trader Krell at your service! Still collecting biological scans and Rare World coordinates?
 
 #(HELLO_AND_DOWN_TO_BUSINESS_5)	melnorme-016.ogg
 Well met in the mist, Captain! Let us balance our Bridge Credit ledgers.
@@ -151,8 +156,8 @@ Come on, Krell -- the Pale Drift has everyone on edge. Accidents happen!
 
 #(NO_EXCUSE_1)	melnorme-026.ogg
 A charming excuse! Scout Clench's cousins tried a very similar one after they accidentally
-stripped the entire atmosphere off <% comm.getStarName("Algol", "algolites") %> IV while
-'adjusting the thermostat.' The native Algolites found the apology rather thin.
+vented half their coolant reserves over <% comm.getStarName("Delta Threshold", "spathi") %> while
+'calibrating the panic sirens.' Their High Council found the apology rather thin.
 
 #(excuse_2)
 Let's just forget we ever traded fire, all right?
@@ -215,7 +220,6 @@ Oh dear, oh dear! My long-range gauges show the mighty Vanguard adrift in HyperS
 with bone-dry fuel tanks -- forty thousand light-years from Earth's tow-ships!
 Left here, your batteries will die, the Stillness will creep through your hull,
 and a passing Void-Shard will finish the quiet work for free.
-
 Fortunately, Trader Krell believes in customer retention! I can pump emergency fuel
 straight into your tanks -- for a purely reasonable salvage fee.
 
@@ -382,7 +386,11 @@ Let's test those plasma coils for real!
 Very well, Captain. Balance due in plasma!
 
 #(TRADING_INFO)	melnorme-068.ogg
-I buy Pale Drift bio-scans plus all twenty-six rare survey worlds: ten Rainbow Beacons (+500 Credits and +2,500 Lantern RU), eight Prism-Diamond Worlds (+750 Credits and +4,000 RU), and eight Obsidian Black Worlds (+1,000 Credits and +5,500 RU). Open WONDERS & RU to sell Diamond or Black coordinates, buy Starmap clues, or convert Credits straight into Lantern RU -- and open HULL BAY to buy my Wraith-Drifter stealth chassis or swap flagship hulls anytime!
+I buy Pale Drift bio-scans plus all twenty-six rare survey worlds!
+Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.
+Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.
+Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.
+Open WONDERS & RU for clues or Credit exchange -- or HULL BAY to swap hulls!
 
 #(BUY_OR_SELL)	melnorme-069.ogg
 Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?
@@ -447,7 +455,6 @@ recovered along the QuasiSpace sediment line! ...Oh, very well.
 Since you caught me, take THIS piece gratis -- plus 1,000 RU as a
 professional discretion rebate -- because frankly it creeps out my
 entire engineering deck.
-
 My grapple drones pulled this scorched Sol Fleet Command Signet out
 of the Amber Graveyard last month. Read the serial laser-etched into
 the inner band: 'VINDICATOR -- BRIDGE COMMAND -- 2155.' That's YOUR
@@ -564,61 +571,64 @@ What else catches your eye, Captain?
 What else from the ledger?
 
 #(OK_BUY_EVENT_1)	melnorme-091.ogg
-ANCHOR INTEL -- GREAT CHIME CRYSTALS: While <% comm.getStarName("Delta Gorno", "shofixti") %> and <% comm.getStarName("Alpha Cerenkov", "maidens") %> went silent under the Stillness,
-two missing Great Chime crystals lie unguarded in silent ruins at <% comm.getStarName("Gamma Krueger", "pkunk") %> (Crystal Spindle)
-and <% comm.getStarName("Zeta Draconis", "aqua helix") %> (Resonance Helix) -- both near QuasiSpace portals!
+SIPHON INTEL -- THE DEAD RELAY: Before judging Factor Krag at <% comm.getStarName("Beta Smiling Reef", "druuge") %>,
+land on the ruined listening relay at <% comm.getStarName("Gamma Tidepool", "burvixese") %>.
+Its black-box carrier log exposes why the Veshari Tuning Matrix was siphoned --
+and who forced Krag's hand!
 
 #(OK_BUY_EVENT_2)	melnorme-092.ogg
-ANCHOR INTEL -- THE THRESHOLD: The epicentre of the Bleed -- THE THRESHOLD --
-is anchored at <% comm.getStarName("Delta Crateris", "samatra") %> inside the <% comm.getConstellation("Crateris", "samatra") %> constellation.
-Do not assault it without the amplified Harmonic Core and the Iron Penitents' Oath!
+THRESHOLD INTEL -- ALPHA PLUMBLINE: The visible spire of the Bleed
+looms at <% comm.getStarName("Alpha Plumbline", "samatra") %> inside <% comm.getConstellation("Plumbline", "samatra") %>.
+Yet my Deep-Rim sensors read it as a hollow projection cast up from Under-Space itself!
 
 #(OK_BUY_EVENT_3)	melnorme-093.ogg
-ANCHOR INTEL -- STILLNESS WARD & OATH: Forget the dead ruins at <% comm.getConstellation("Orionis", "talking pet") %>.
-Recover the Stillness Ward at <% comm.getStarName("Delta Vulpeculae", "taalo protector") %> (near the Smiling Reef)
-and present Anchor proof to any Iron Penitent patrol to swear the Oath of the Anchor!
+WARD & MEMBRANE INTEL: The Static Cult runs its Hijack Jammer from <% comm.getStarName("Beta Shoalstar", "talking pet") %>.
+Meanwhile, over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>, an Iron Penitent patrol guards an Orz door
+holding the Phase Membrane Archivist Vance needs to forge your second Portal Spawner!
 
 #(OK_BUY_EVENT_4)	melnorme-094.ogg
-ANCHOR INTEL -- QUASISPACE HIGHWAY: You already carry the prototype Pale Door Key (3 fuel/jump)!
-Jump straight into QuasiSpace to visit Falayalaralfali -- or use the natural Pale Door <% comm.swapIfSeeded("between the ", "near the ") %><% comm.getConstellation("Chandrasekhar and Columbae", "arilou") %><% comm.swapIfSeeded(" constellations", " constellation") %> (open 8 days monthly starting the 14th)!
+QUASISPACE HIGHWAY: You already carry the prototype Pale Door Key (3 fuel per jump)!
+Jump into QuasiSpace to visit Falayalaralfali -- or use the natural Pale Door
+near <% comm.getConstellation("Falayward", "arilou") %> (open 8 days every month starting the 14th)!
 
 #(OK_BUY_EVENT_5)	melnorme-095.ogg
-ANCHOR INTEL -- ANCHOR CORE & FLARE STABILIZER: A fallen Penitent dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> holds an intact Anchor Core.
-Deliver it through QuasiSpace to Falayalaralfali to cut Pale Door Key jumps to 1 fuel AND gain the Flare Stabilizer!
+BLACK BOX & ANCHOR CORE: A fallen Iron Penitent dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>
+holds BOTH a Fatigue Black Box for Archivist Vance AND an intact Precursor Anchor Core.
+Deliver the Anchor Core to Falayalaralfali to cut Pale Door Key jumps down to 1 fuel!
 
 #(OK_BUY_EVENT_6)	melnorme-096.ogg
-ANCHOR INTEL -- LATTICE ARCHITECTS: While <% comm.getStarName("Beta Corvi", "slylandro") %> fell silent,
-the Precursor Lattice Architects wait in stasis at <% comm.getStarName("Procyon", "chmmr") %>.
-Activate the Arilou's Flare Stabilizer in orbit there to wake them and fuse the Harmonic Core!
+LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers wait in orbit at <% comm.getStarName("Delta Lattice", "chmmr") %>.
+Orbit any TWO Precursor Rainbow Worlds across the Drift to capture Twin Lattice Frequencies --
+that signal wakes the Architects automatically so they can fuse your Harmonic Core!
 
 #(OK_BUY_EVENT_7)	melnorme-097.ogg
-ANCHOR INTEL -- GREAT CHIME & HARMONIC CORE: Get the Cracked Chime from the Mycelids at <% comm.getStarName("Beta Librae", "supox") %>,
-buy the Chime Sphere on Korrak Prime in <% comm.swapIfSeeded("Algol, Almagest, and the ", "the ") %><% comm.getConstellation("Persei", "druuge") %> (<% comm.getStarName("Zeta Persei", "druuge") %>, 2,500 RU), collect Spindle & Helix,
-then bring the restored Chime to <% comm.getConstellation("Aquarii", "utwig") %> to unlock the Harmonic Core at <% comm.getStarName("Zeta Hyades", "bomb") %>!
+VESHARI TUNING MATRIX & CORE: Check the Dead Relay at <% comm.getStarName("Gamma Tidepool", "burvixese") %>,
+confront Factor Krag at <% comm.getStarName("Beta Smiling Reef", "druuge") %>, then settle with the Static Cult
+at <% comm.getStarName("Beta Shoalstar", "talking pet") %> -- or deal with Krag directly.
+Return the Tuning Matrix to <% comm.getConstellation("Longreach", "utwig") %> to claim the Harmonic Core at <% comm.getStarName("Delta Longreach", "bomb") %>!
 
 #(OK_BUY_EVENT_8)	melnorme-098.ogg
-ANCHOR INTEL -- ANDROSYNTH ECHOES & VAULT: Visit Archivist Vance at <% comm.getStarName("Betelgeuse", "syreen") %>,
-verify the Iron Penitent Stabilizer Vault at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>,
-and return with her Echo Shuttle to unseal it -- while the Veshari at <% comm.getConstellation("Aquarii", "utwig") %> rally your fleet!
+ANDROSYNTH ECHOES & ABYSSAL SIPHON: Visit Archivist Vance at <% comm.getStarName("Threshold Key", "syreen") %>
+and inspect the Frozen Ark at <% comm.getStarName("Eta Ephemeris", "taalo protector") %> plus Echo Vault at <% comm.getStarName("Beta Sailsong", "ship vault") %>.
+Bring Vance 2 Fatigue Black Boxes and the Orz Phase Membrane to forge the Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_1)	melnorme-099.ogg
-THE SILENT SECTOR (OLD OUTPOSTS): Before the fatigue-storm threw us here, an alliance of
-minor Drift scouts held listening posts around <% comm.getPoint("400.0:543.7", "zoqfot") %>.
-When the Stillness first expanded from the Threshold, their outer stations went dark overnight --
-leaving intact Precursor telemetry logs waiting for anyone bold enough to land.
+THE DEEP-RIM MELNORME GUILD: You noticed my Bridge-Ship looks far sleeker than the
+traders Earth met near Sol! Our Guild spans vast stretches of the galaxy across many
+spiral arms. Out here on the Deep Rim, Senior Directorate ships run advanced optics,
+long-range sensors, and Precursor blueprints our Orion cousins never even saw.
 
 #(OK_BUY_ALIEN_RACE_2)	melnorme-100.ogg
-THE STILLNESS CULTS & FALSE VOICES: Beware the dark corridors near the
-<% comm.getConstellation("Lacaille and Krueger", "pkunk") %><% comm.swapIfSeeded(" constellations", " constellation") %>.
-Before the Bleed deepened, zealots out there worshipped distorted subspace broadcasts
-faked by prankster signal-scavengers -- proving that in the Pale Drift, you must always
-check who is really holding the microphone!
+THE STATIC CULT & HIJACK JAMMER: Out at <% comm.getStarName("Beta Shoalstar", "talking pet") %>
+and their broadcast tower at <% comm.getStarName("Gamma Threadspin", "ilwrath") %>, zealots
+flood HyperSpace with white noise and butchered poetry. Don't just blast their Jammer
+blindly -- decode its carrier wave first to learn why they fear loud signals!
 
 #(OK_BUY_ALIEN_RACE_3)	melnorme-101.ogg
-THE CRYSTAL SPINDLE TRAIL: Long ago, nomadic mystics drifted through the
-<% comm.getConstellation("Krueger and Giclas", "pkunk") %> stars, singing harmonic chants
-to ward off the Numbness. Their settlements have since gone quiet, yet they left behind
-one of the three lost resonators of the Veshari Great Chime: the Crystal Spindle!
+PRISM-DIAMOND & OBSIDIAN BLACK WORLDS: Beyond the ten Precursor Rainbow Beacons,
+my Deep-Rim scanners detect eight Prism-Diamond Worlds and eight Obsidian Black Worlds
+scattered across the Drift. Chart them for massive Credits and Lantern RU -- or unlock
+the Prism Sovereign and Aegis Bastion flagship hulls!
 
 #(OK_BUY_ALIEN_RACE_4)	melnorme-102.ogg
 THE STILLNESS VOID-SHARDS: Do not mistake those obsidian warships for ordinary Ur-Quan.
@@ -627,33 +637,31 @@ the Threshold rift centuries ago. The Voice of Below emptied their rage, hollowe
 memories, and turned them into serene, merciless reapers that smooth noisy worlds into glass.
 
 #(OK_BUY_ALIEN_RACE_5)	melnorme-103.ogg
-KORRAK SYNDICATE: Loud scrap-lords at <% comm.getStarName("Zeta Persei", "druuge") %>.
-They hold the Veshari Chime Sphere and will sell it cleanly for 2,500 RU -- zero crew lost!
+KORRAK SYNDICATE: Bureaucratic smelter-brokers at <% comm.getStarName("Beta Smiling Reef", "druuge") %>.
+Factor Krag hoards fuel and quotes Section 4 tariffs -- yet his ledgers may be the only valve
+keeping the Stillness Frontier from collapsing under Siphon pressure!
 
 #(OK_BUY_ALIEN_RACE_6)	melnorme-104.ogg
-THE FALL OF <% comm.getStarName("Arcturus", "burvixese") %> I: Here is a grim lesson in
-Korrak Syndicate ethics! Decades ago, a gentle listening-post species on
-<% comm.getStarName("Arcturus", "burvixese") %> I warned the Korrak that Stillness Void-Shards
-were homing in on loud HyperWave traffic. How did the Korrak thank them? They silenced their
-own relays and planted a screaming decoy beacon on their neighbor's moon -- sacrificing a whole
-world to buy themselves a decade of scrap profits.
+THE DEAD RELAY AT <% comm.getStarName("Gamma Tidepool", "burvixese") %>: Decades ago,
+a listening relay orbiting <% comm.getStarName("Gamma Tidepool", "burvixese") %> logged
+Factor Krag's frantic Section 4 pressure audits right before a ping answered from Below.
+Land there to recover both the Korrak Carrier Log and a conflicting Fatigue Black Box!
 
 #(OK_BUY_ALIEN_RACE_7)	melnorme-105.ogg
-THE DRACONIS RUINS & RESONANCE HELIX: Out across the
-<% comm.getConstellation("Draconis and Apodis", "thraddash") %> stars, a proud warrior clan
-near <% comm.getStarName("Delta Draconis", "thraddash") %> once guarded a glowing Precursor
-cylinder at <% comm.getStarName("Zeta Draconis", "aqua helix") %> without ever grasping its song.
-That relic is the Resonance Helix -- the final crystal key to mending the Veshari Great Chime!
+THE VESHARI BELL-MAKERS: Out at <% comm.getStarName("Eta Longreach", "utwig") %>,
+the crystalline Veshari sing counter-harmonics to hold the Stillness back from their rim.
+Their Tuning Matrix was siphoned during Krag's dispute with the Static Cult -- return it
+intact and they will transfer the Harmonic Core from <% comm.getStarName("Delta Longreach", "bomb") %>!
 
 #(OK_BUY_ALIEN_RACE_8)	melnorme-106.ogg
-LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers at <% comm.getStarName("Procyon", "chmmr") %>.
-Awaken them with the Arilou's Flare Stabilizer so they can fuse the Harmonic Core into your Vanguard!
+LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers at <% comm.getStarName("Delta Lattice", "chmmr") %>.
+Sync two Rainbow Beacon Worlds to wake them and fuse the Harmonic Core onto your flagship!
 
 #(OK_BUY_ALIEN_RACE_9)	melnorme-107.ogg
-MYCELID CHORUS vs. THE ASH-SPORES: The gentle Mycelid archivists you meet in the Drift
+MYCELID CHORUS: The gentle Mycelid archivists at <% comm.getStarName("Cunning", "supox") %>
 root their shared memories in living fungal networks so the Stillness cannot erase them.
-Yet beware corrupted deep-crust spore colonies near volcanic worlds -- warped by Below's
-radiation into rabid terraformers that crack planetary crusts into boiling acid calderas.
+Resolve the Static Cult Jammer peacefully instead of taking Krag's mercenary shortcut,
+and Root-Speaker Moss will pledge the entire Mycelid fleet to your wing!
 
 #(OK_BUY_ALIEN_RACE_10)	melnorme-108.ogg
 THE ANDROSYNTH EXILE & THE ORZ: Back in the Orion Arm, the Androsynth invented Dimensional
@@ -663,40 +671,41 @@ tore blindly through QuasiSpace and crash-landed right here in the Pale Drift.
 Archivist Vance knows far more about what the Orz really are than she admits on open channels.
 
 #(OK_BUY_ALIEN_RACE_11)	melnorme-109.ogg
-ARILOU WATCHERS: Their TrueSpace sanctuary Falayalaralfali lies inside QuasiSpace (natural door near <% comm.getConstellation("Columbae", "arilou") %>).
-Bring them the Anchor Core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> for 1-fuel jumps and the Flare Stabilizer!
+ARILOU WATCHERS: Their sanctuary Falayalaralfali sits inside QuasiSpace, reachable via your Pale Door Key
+or the monthly rift near <% comm.getConstellation("Falayward", "arilou") %>.
+Bring them the Anchor Core from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> for 1-fuel jumps!
 
 #(OK_BUY_ALIEN_RACE_12)	melnorme-110.ogg
-THE ASHES OF <% comm.getStarName("Delta Gorno", "shofixti") %>: Long before our arrival,
-a fiercely loyal garrison at <% comm.getStarName("Delta Gorno", "shofixti") %> tried to stop
-an advancing Stillness armada by triggering a Precursor flare inside their own sun.
-They burned a hundred Void-Shards to ash -- and proved that stellar-scale harmonic flares
-can shatter the Bleed's grip.
+THE FROZEN ARK & ORZ DOOR: Over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>,
+an Iron Penitent cordon guards both a frozen Androsynth ark holding Warden File 44-Null
+and an Orz rift door! Clear that cordon to win the Orz Phase Membrane -- and ask the Orz
+at <% comm.getStarName("Alpha Ephemeris", "orz") %> why they call you a *double camper*!
 
 #(OK_BUY_ALIEN_RACE_13)	melnorme-111.ogg
 THE RUNAWAY RELAY DRONES: Ah... an awkward footnote in my Guild ledger.
-Gas-giant dwellers near <% comm.getStarName("Beta Corvi", "slylandro") %> once purchased
-self-replicating survey drones to map the expanding Still Zones.
+Early Drift scouts near <% comm.getStarName("Beta Blueflash", "destroyed starbase") %>
+deployed self-replicating survey drones to map the expanding Still Zones.
 Unfortunately, Bleed static flipped their replication priority to maximum -- turning them
-into aggressive salvage-hunters across the Drift. I hold a signed waiver of liability, naturally!
+into aggressive salvage-hunters across the Drift. I hold a signed waiver of liability!
 
 #(OK_BUY_ALIEN_RACE_14)	melnorme-112.ogg
-SPATHI REFUGE: An older Spathi Retreat Flotilla holed up on a moon near <% comm.getStarName("Epsilon Gruis", "spathi") %>, broadcasting fake max-power warning buoys -- and brand-new 2159 stowaway Scout Clench crashed on Quiet Rim!
+SPATHI REFUGE: An older Spathi Retreat Flotilla slipped through a shimmer years ago and dug bunkers
+near <% comm.getStarName("Delta Threshold", "spathi") %> -- posting poor Scout Clench on Quiet Rim as their lookout!
 
 #(OK_BUY_ALIEN_RACE_15)	melnorme-113.ogg
-ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName("Betelgeuse", "syreen") %>.
-They hold the Echo Shuttle to unseal the Stabilizer Vault at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
+ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName("Threshold Key", "syreen") %>.
+Bring her two Fatigue Black Boxes and an Orz Phase Membrane so she can open Faraday Chamber Zero
+and braid Portal Spawner #2 -- the Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_16)	melnorme-114.ogg
-THE SILENT THRONE OF <% comm.getStarName("Gamma Serpentis", "yehat") %>: Out at
-<% comm.getStarName("Gamma Serpentis", "yehat") %>, a proud winged fleet tore itself in two
-over whether to bow to the encroaching Stillness or die resisting.
-That concludes my current Pale Drift faction dossiers, Captain! Should new voices break through
-the mist, I shall gladly price them fairly.
+THE DRIFTING SILENCE & STEALTH HULLS: Watch your Starmap as your quest unfolds --
+major milestones and heavy QuasiSpace jumps dim frontier stars into quiet [STATIC] zones.
+Strip loud cannons or mount Stealth Dampers to hit Echo 3 or lower before visiting
+<% comm.getStarName("Alpha Plumbline", "samatra") %> -- your mirror hull may actually parley!
 
 #(OK_BUY_HISTORY_1)	melnorme-115.ogg
 PRECURSOR EVACUATION TRAIL: Two hundred thousand years ago, the Precursors did not vanish by whim.
-They detected the first hairline fracture into Below and seeded ten Rainbow Beacons across our arm --
+They detected the first hairline fracture into Below and seeded ten Rainbow Beacons across space --
 leading outward toward an Eleventh Rainbow World beyond the Pale Drift.
 
 #(OK_BUY_HISTORY_2)	melnorme-116.ogg
@@ -710,9 +719,9 @@ one expeditionary fleet followed a Precursor distress beacon into the Pale Drift
 Witnessing the Bleed, they swore a Third Doctrine: the Path of the Anchor.
 
 #(OK_BUY_HISTORY_4)	melnorme-118.ogg
-THE STILLNESS WARD: An extinct Drift civilization at <% comm.getStarName("Delta Vulpeculae", "taalo protector") %>
-crafted a neural-static torus that renders starship crews immune to Below's mental hush --
-and proves your Oath to the Iron Penitents and Lattice Architects!
+THE UNDER-SPACE DOOR: Over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>,
+Iron Penitents quarantine an ancient rift seam where the Orz slip upward from Below.
+Clear that patrol and the Orz will grant you the Phase Membrane needed to survive Under-Space!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
 A fascinating piece of suppressed Earth telemetry, Captain: after 2155,
@@ -742,8 +751,8 @@ of the Pale Drift. Seal the Threshold, Captain, and we won't merely reopen the L
 we may finally learn where the Precursors went.
 
 #(OK_BUY_HISTORY_9)	melnorme-123.ogg
-THE THRESHOLD: Inside <% comm.getConstellation("Crateris", "samatra") %> (<% comm.getStarName("Delta Crateris", "samatra") %>)
-lies the corrupted containment spire. Unite the Five Anchors and fuse the Harmonic Core to seal Below forever!
+THE THRESHOLD: Inside <% comm.getConstellation("Plumbline", "samatra") %> (<% comm.getStarName("Alpha Plumbline", "samatra") %>)
+hangs the Shadow Mirage -- while the True Threshold Heart waits deep inside Under-Space at 500.0 : 615.0!
 
 #(INFO_ALL_GONE)	melnorme-124.ogg
 Remarkable! You have purchased every verified secret in my Pale Drift vault, Captain.
@@ -803,8 +812,8 @@ Lander Retrofit: Expanded Ore Hopper -- doubles every lander's cargo hold so you
 twice as much Drift metal per drop.
 
 #(NEW_TECH_6)	melnorme-136.ogg
-Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay AND unlocks
-full-spectrum mineral-to-fuel refining right inside your Cargo manifest!
+Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay and unlocks
+Rift Compression Tanks at The Lantern! Pair it with an Arilou Drift Refinery for deep runs.
 
 #(NEW_TECH_7)	melnorme-137.ogg
 Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner

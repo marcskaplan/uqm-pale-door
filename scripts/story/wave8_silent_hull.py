@@ -364,15 +364,15 @@ WAVE8_DIALOGUE_OVERLAYS = {
 FACTION_EPILOGUES = [
     {
         "slug": "ending_laleel",
-        "title": "Epilogue I — Laleel's Seal (Safe, Trapped)",
-        "wave": "Pale Drift 10.0 · Ending A",
+        "title": "Laleel's Seal — The Safe Sanctuary",
+        "wave": "Ending: Laleel's Seal",
         "image": "/img/ending-laleel.jpg",
         "music": "addons/pale-door/base/music/space-sanctuary.ogg",
         "panels": [
             {
                 "frame": 3,  # epilogue-003.png (Silencing the Precursor Core)
                 "tfc": "FCA030",
-                "heading": "EPILOGUE I:\nLALEEL'S SEAL",
+                "heading": "THE SEALED DOOR:\nLALEEL'S MERCY",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou chose Caretaker Laleel's path:\nclose the cellar door for good.", 3800),
                     ("The Fused Harmonic Core collapsed\nyour Precursor keel's resonance\ninto an amber-gold lock.", 3800),
@@ -384,7 +384,7 @@ FACTION_EPILOGUES = [
                 "beats": [
                     ("The Pale Door sealed shut behind\nyou -- cutting off the road back\nto Sol, forty thousand LY away.", 4000),
                     ("For the first time in two hundred\nyears, Caretaker Laleel clicked\nThe Lantern's nightlight off.", 4000),
-                    ("'No more drafts, Captain Reyes.'\nAcross the Drift, every [STATIC]\nstar flared back to warm gold.", 4000),
+                    ("'No more drafts, Captain.'\nAcross the Drift, every dimmed\nstar flared back to warm gold.", 4000),
                 ],
             },
             {
@@ -399,15 +399,15 @@ FACTION_EPILOGUES = [
     },
     {
         "slug": "ending_krag",
-        "title": "Epilogue II — Krag's Controlled Bleed-Off (Open Trade Route Home)",
-        "wave": "Pale Drift 10.0 · Ending B",
+        "title": "Krag's Bleed-Off — The Open Bridge Home",
+        "wave": "Ending: Krag's Bleed-Off",
         "image": "/img/ending-krag.jpg",
         "music": "addons/pale-door/base/cutscene/ending/victoryf.ogg",
         "panels": [
             {
                 "frame": 3,  # epilogue-003.png (Rewriting the Siphon)
                 "tfc": "E87828",
-                "heading": "EPILOGUE II:\nKRAG'S BLEED-OFF",
+                "heading": "THE OPEN BRIDGE:\nKRAG'S BLEED-OFF",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou trusted Factor Krag's frantic\nSection 4 pressure spreadsheets.", 3800),
                     ("Instead of slamming the rift shut,\nyou rewrote the Abyssal Siphon as\na permanent vented highway.", 3800),
@@ -434,15 +434,15 @@ FACTION_EPILOGUES = [
     },
     {
         "slug": "ending_static",
-        "title": "Epilogue III — The Static Cult's Lullaby (Quiet Truce Below)",
-        "wave": "Pale Drift 10.0 · Ending C",
+        "title": "The Lullaby Truce — Peace with Below",
+        "wave": "Ending: The Lullaby Truce",
         "image": "/img/ending-static.jpg",
         "music": "addons/pale-door/base/music/space-abyss.ogg",
         "panels": [
             {
                 "frame": 5,  # epilogue-005.png (Amber Graveyard at Rest)
                 "tfc": "7860C8",
-                "heading": "EPILOGUE III:\nTHE LULLABY TRUCE",
+                "heading": "THE LULLABY TRUCE:\nQUIET BELOW",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou chose neither blast nor wall\n-- you chose the Cult's lullaby.", 3800),
                     ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, quieting your 2155 keel.", 3800),
@@ -454,14 +454,14 @@ FACTION_EPILOGUES = [
                 "beats": [
                     ("Down in the Amber Graveyard, the\nancient Arilou skiffs and sleepers\nof Below exhaled into calm rest.", 4000),
                     ("The Pale Door neither slammed nor\nroared -- it stayed gently ajar,\nopen only to whisper-quiet hulls.", 4000),
-                    ("The Static Cult filed a 30-page\nblank commendation and butchered\na sonnet in Captain Reyes's honor.", 4000),
+                    ("The Static Cult filed a 30-page\nblank commendation and butchered\na sonnet in the Captain's honor.", 4000),
                 ],
             },
             {
                 "frame": 4,  # epilogue-004.png (Coalition Quiet Voyage)
                 "tfc": "80B0C0",
                 "beats": [
-                    ("Even the Orz stopped complaining\nabout forbidden *double campers*,\nand all twelve [STATIC] stars woke.", 4000),
+                    ("Even the Orz stopped complaining\nabout forbidden *double campers*,\nand all twelve quiet stars woke.", 4000),
                     ("When Vanguard Mk II drifted back\ntoward Sol on silent baffles, the\nquiet below finally felt like peace.", 4200),
                 ],
             },

@@ -111,7 +111,7 @@ out of a sworn Spathi scout?!
 We rescued Scout Clench stranded out on Quiet Rim -- he practically begged to share it!
 
 #(WHERE_SPATHI)	safeones-016.ogg
-Wait -- a brand-new Spathi stowaway just arrived from 2159 Sol?! Poor Clench!!
+Wait -- our Quiet Rim lookout Scout Clench actually hailed a human flagship?! Poor Clench!!
 Judging by that heroic gleam in your eye, you probably dragged him straight into a Void-Shard nebula!
 
 #(hostage)
@@ -136,7 +136,8 @@ Look, that skirmish was a genuine misunderstanding -- itchy trigger fingers in t
 
 #(JUST_MISUNDERSTANDING)	safeones-020.ogg
 Oh, we completely understand 'misunderstandings', Captain.
-Let's both pray our orbital defense batteries don't suffer a tragic misunderstanding while you're in range!
+Let's both pray our orbital defense batteries don't suffer a tragic misunderstanding while you're in
+range!
 
 #(give_us_resources)
 Any chance the Refuge could spare some mineral resources for the coalition?
@@ -178,7 +179,7 @@ That's plenty of Refuge gossip for now.
 Wonderful! Talking about scary space monsters gives me heartburn anyway.
 
 #(ABOUT_HIERARCHY)	safeones-025.ogg
-The Iron Penitents near <% comm.getConstellation("Draconis", "thraddash") %> are big and scary,
+The Iron Penitents near <% comm.getConstellation("Shifting", "thraddash") %> are big and scary,
 though oddly polite compared to the old Ur-Quan. Still, we prefer watching them from three sectors away!
 
 #(ABOUT_HISTORY)	safeones-026.ogg
@@ -191,10 +192,10 @@ We cranked our orbital warning buoys to 400 percent power so everybody assumes w
 and leaves our bunker strictly alone!
 
 #(ABOUT_ALLIANCE)	safeones-027.ogg
-We heard brave little scouts near <% comm.getConstellation("Tucanae", "zoqfot") %> and a monument at <% comm.getStarName("Beta Herculis", "spathi monument") %>. Too heroic for our tastes!
+We heard brave little scouts near <% comm.getConstellation("Lanthorn", "zoqfot") %> and a monument at <% comm.getStarName("Beta Foaldrift", "spathi monument") %>. Too heroic for our tastes!
 
 #(ABOUT_OTHER)	safeones-028.ogg
-Stay away from <% comm.getConstellation("Orionis", "talking pet") %> -- there's a spooky signal
+Stay away from <% comm.getConstellation("Shoalstar", "talking pet") %> -- there's a spooky signal
 coming out of there that gives every Spathi a migraine!
 
 #(ABOUT_PRECURSORS)	safeones-029.ogg
@@ -206,7 +207,8 @@ Uh... sorry about that little oversight -- we thought we cleared all the surface
 
 #(BIG_MISTAKE)	safeones-030.ogg
 A LITTLE oversight is forgetting to latch the pantry door!
-Telling terrified Spathi pioneers the planet is safe when hungry Drift Stalkers are still waiting with bibs on
+Telling terrified Spathi pioneers the planet is safe when hungry Drift Stalkers are still waiting with
+bibs on
 is a COLOSSAL, CATASTROPHIC, UNFORGIVABLE oversight!
 
 #(bye_before_party)
@@ -214,7 +216,8 @@ Alright, we'll go clear out those surface predators and come back.
 
 #(QUEST_AGAIN)	safeones-031.ogg
 Ah... the fearless human returns! Listen, if the Iron Penitents or the Stillness spot us chatting,
-we'll have to weld two more roofs onto this moon -- so unless you're ready to take our surface-clearing test, shoo!
+we'll have to weld two more roofs onto this moon --
+so unless you're ready to take our surface-clearing test, shoo!
 
 #(GOODBYE_BEFORE_PARTY)	safeones-032.ogg
 Do try not to get eaten down there -- it would ruin our afternoon!
@@ -370,7 +373,8 @@ Honestly, we haven't dropped a lander down there yet.
 We dropped down, took one look at those teeth, and boosted right back to orbit.
 
 #(YOU_FORTUNATE)	safeones-057.ogg
-Smart survival instincts! Still, if you want Spathi Eluders in your fleet, you'll have to finish the sweep!
+Smart survival instincts! Still, if you want Spathi Eluders in your fleet, you'll have to finish the
+sweep!
 
 #(YOU_LIED_1)	safeones-058.ogg
 YOU MISSED SOME!! The second our homecoming shuttle popped its hatch,
@@ -453,7 +457,8 @@ We'll probably regret this every morning, Captain, yet you drive a terrifying ba
 A wing of Spathi Eluders is departing for the Lantern Waystation right now!
 
 #(HELLO_ALLIES_1)	safeones-071.ogg
-Welcome back to Spathi Refuge, Captain! Our bunker doors are triple-bolted and our bluffing buoys are humming!
+Welcome back to Spathi Refuge, Captain! Our bunker doors are triple-bolted and our bluffing buoys are
+humming!
 
 #(HELLO_ALLIES_2)	safeones-072.ogg
 Greetings from the High Spathi Drift-Refuge Council! Please keep your voice down so Below doesn't hear us!
@@ -476,7 +481,8 @@ Nobody knows what those smiling dimensional 'fingers' are really planning -- wat
 
 #(GENERAL_INFO_3)	safeones-076.ogg
 Oh! Wait -- we almost forgot the biggest secret our scouts ever stumbled onto!
-Before we bolted our hatches, one of our scout Eluders accidentally drifted right up to a Stillness Void-Shard
+Before we bolted our hatches, one of our scout Eluders accidentally drifted right up to a Stillness
+Void-Shard
 near the Threshold cordon! The pale obsidian ship opened a freezing, serene channel --
 'WE ARE THE STILLNESS. MEMORY IS PAIN. LET US HUSH YOUR NOISE.' -- you know the chilling speech.
 Anyway, in a blind panic, our Spathi pilot blurted out:

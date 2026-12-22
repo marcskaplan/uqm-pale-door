@@ -5,21 +5,21 @@ cargo hold cannot convert mined elements into fuel! Then sell ore here
 and trade with Trader Krell to unlock advanced Drift blueprints.
 
 #(BEFORE_WE_GO_ON_2) starbase-001.ogg
-ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk
-to Factor Krag at Korrak Furnace. Don't assume he's the villain -- his
-spreadsheets might be the only valve keeping this frontier pressurized!
-Then visit the Static Cult at Beta Orionis: smash OR decode their Jammer.
+THE SIPHON CONSPIRACY: Pull the Dead Relay audit log at Gamma Tidepool
+and talk to Factor Krag at Beta Smiling Reef. Don't assume he's the
+villain -- his spreadsheets might be keeping this frontier pressurized!
+Then visit the Static Cult at Beta Shoalstar: smash OR decode their Jammer.
 
 #(BEFORE_WE_GO_ON_3) starbase-002.ogg
-ARC 2 -- THE AMBER GRAVEYARD & ABYSSAL SIPHON: Gather two Fatigue Black
-Boxes (Frozen Ark, Dead Relay, or Penitent Wreck) plus an Orz Phase
-Membrane from Eta Ephemeris. Archivist Vance at Echo Vault can forge
-Portal Spawner #2 -- though every QuasiSpace jump dims another frontier star.
+THE AMBER GRAVEYARD & ABYSSAL SIPHON: Gather two Fatigue Black Boxes
+(Frozen Ark, Dead Relay, or Penitent Wreck) plus an Orz Phase Membrane
+from Eta Ephemeris. Archivist Vance at Threshold Key can forge Portal
+Spawner #2 -- though every QuasiSpace jump dims another frontier star.
 
 #(BEFORE_WE_GO_ON_4) starbase-003.ogg
-ARC 3 -- THE MIRROR LOOP & TRUE HEART: Orbit two Rainbow Beacons to
-wake the Lattice Architects and fuse your Harmonic Core. Inspect Alpha
-Plumbline to unmask the Shadow Mirage -- then descend into Under-Space
+THE MIRROR LOOP & TRUE HEART: Orbit two Rainbow Beacons to wake the
+Lattice Architects at Delta Lattice and fuse your Harmonic Core. Inspect
+Alpha Plumbline to unmask the Shadow Mirage -- then dive into Under-Space
 to break 3 Abyssal Tethers and finally quiet the Precursor core.
 
 #(BEFORE_WE_GO_ON_5) starbase-004.ogg
@@ -172,7 +172,8 @@ equip it on your hull to refine mined elements into fuel in deep space!
 Certainly, Captain. What corner of the Pale Drift shall we examine?
 
 #(WHICH_FUNCTION) starbase-047.ogg
-The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.
+The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish
+fuel and crew, and analyze Precursor Anchors.
 
 #(WHICH_HISTORY) starbase-048.ogg
 What part of the Drift's history -- or The Lantern's vigil -- do you want to review?
@@ -204,7 +205,8 @@ ready to crew the <% state.sis.getShipName() %> and your escort wing.
 Remember: every crew member you bring home alive adds stubborn willpower against the Numbness.
 
 #(ABOUT_SHIPS) starbase-054.ogg
-Our automated Precursor dockyard can construct any allied ship class once that faction shares its schematics.
+Our automated Precursor dockyard can construct any allied ship class once that faction shares its
+schematics.
 You already have Arilou Skiffs unlocked; winning over the Veshari, Mycelids, Androsynth Echoes,
 and Iron Penitents will give you a fleet capable of storming the Threshold itself.
 
@@ -219,7 +221,8 @@ Be careful of lightning storms, quakes, and corrosive atmospheres when landing.
 
 #(ABOUT_LIFE) starbase-057.ogg
 The Lantern doesn't pay RU for biological specimens -- we need metals for the shipyard.
-HOWEVER, Trader Krell's Melnorme Bridge-Ship pays handsomely in Bridge Credits for Pale Drift lifeform data
+HOWEVER, Trader Krell's Melnorme Bridge-Ship pays handsomely in Bridge Credits for Pale Drift lifeform
+data
 and Precursor Beacon (Rainbow World) coordinates!
 
 #(OK_ENOUGH_STARBASE) starbase-058.ogg
@@ -245,7 +248,8 @@ forge a resonant counter-charge around the Harmonic Core, break through the Void
 and detonate the Resonance Pulse inside the Threshold itself.
 
 #(DEFEAT_LIKE_SO) starbase-063.ogg
-Three pillars will win this campaign: first, an upgraded Vanguard with maxed thrusters, dynamos, and weapons;
+Three pillars will win this campaign: first, an upgraded Vanguard with maxed thrusters, dynamos, and
+weapons;
 second, an alliance of Drift factions to unlock the Five Harmonic Anchors;
 and third, the amplified Harmonic Core to collapse the Threshold tear for good.
 
@@ -261,11 +265,11 @@ and agile allied escorts like Veshari Resonators or Arilou Skiffs.
 #(ALLY_LIKE_SO) starbase-066.ogg
 Follow our five Anchor trails in order:
 1) Fire your Pale Door Key into QuasiSpace to visit the Arilou Watchers at Falayalaralfali.
-2) Meet the Mycelids at <% comm.getStarName("Beta Librae", "supox") %> & Veshari at <% comm.getStarName("Beta Aquarii", "utwig") %>.
-3) Aid Archivist Vance's Androsynth Echoes at <% comm.getStarName("Betelgeuse", "syreen") %> and visit Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %>!
+2) Meet the Mycelids at <% comm.getStarName("Cunning", "supox") %> & Veshari at <% comm.getStarName("Eta Longreach", "utwig") %>.
+3) Aid Archivist Vance's Androsynth Echoes at <% comm.getStarName("Threshold Key", "syreen") %> and visit Trader Krell at <% comm.getStarName("Alpha Braidstar", "melnorme 1") %>!
 
 #(STRONG_LIKE_SO) starbase-067.ogg
-Mine exotic worlds for RU, trade bio-scans to Trader Krell at <% comm.getStarName("Alpha Centauri", "melnorme 1") %> for Precursor hull tech,
+Mine exotic worlds for RU, trade bio-scans to Trader Krell at <% comm.getStarName("Alpha Braidstar", "melnorme 1") %> for Precursor hull tech,
 and unlock allied shipyards by helping the factions of the Pale Drift.
 
 #(OK_ENOUGH_DEFEAT) starbase-068.ogg
@@ -290,15 +294,16 @@ Which friendly or neutral Drift faction?
 Which hostile or sealed-zone faction?
 
 #(ABOUT_OTHER) starbase-075.ogg
-Several outer constellations near <% comm.getConstellation("Giclas", "pkunk") %>, <% comm.swapIfSeeded("directly coreward ", "near the ") %><% comm.getConstellation("from", "zoqfot") %><% comm.swapIfSeeded(" Procyon", " constellation") %>, and <% comm.getConstellation("Draconis", "thraddash") %> went completely quiet before we arrived.
-Their worlds now hold only silent Precursor ruins -- including the Crystal Spindle at <% comm.getStarName("Gamma Krueger", "pkunk") %>
-and the Resonance Helix at <% comm.getStarName("Zeta Draconis", "aqua helix") %>!
+Several outer constellations near <% comm.getConstellation("Coilreach", "pkunk") %> , <% comm.swapIfSeeded("directly coreward ", "near the ") %> <% comm.getConstellation("Lanthorn", "zoqfot") %> <% comm.swapIfSeeded(" Lattice", " constellation") %> , and <% comm.getConstellation("Shifting", "thraddash") %> went
+completely quiet before we arrived.
+Their worlds now hold only silent Precursor ruins -- including the Crystal Spindle at <% comm.getStarName("Beta Coilreach", "pkunk") %>
+and the Resonance Helix at <% comm.getStarName("Iota Shifting", "aqua helix") %>!
 
 #(OK_ENOUGH_ALIENS) starbase-076.ogg
 Any other Pale Drift archives you'd like to inspect?
 
 #(ABOUT_SHOFIXTI) starbase-077.ogg
-The old outpost near <% comm.getStarName("Delta Gorno", "shofixti") %> fell silent to the Bleed long ago.
+The old outpost near <% comm.getStarName("Iota Wyrmdrift", "shofixti") %> fell silent to the Bleed long ago.
 Focus on our living allies across the Pale Drift instead, Captain.
 
 #(ABOUT_YEHAT) starbase-078.ogg
@@ -313,17 +318,18 @@ won't look up. My conscience won't let me leave the switch... so when
 your Precursor ship fell through, I patched your hull and hired you.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
-In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName("Procyon", "chmmr") %>.
+In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName("Delta Lattice", "chmmr") %>.
 Activate the Arilou's Flare Stabilizer in orbit there to awaken them and fuse the Harmonic Core!
 
 #(ABOUT_MMRNMHRM) starbase-081.ogg
-The Lattice Architects at <% comm.getStarName("Procyon", "chmmr") %> build heavy Conduit sentinels
+The Lattice Architects at <% comm.getStarName("Delta Lattice", "chmmr") %> build heavy Conduit sentinels
 whose Precursor crystal-matrix shares deep roots with your own Vanguard.
 
 #(ABOUT_SYREEN) starbase-082.ogg
-Archivist Vance and the Androsynth Echoes hide in lead-lined bunkers at <% comm.getStarName("Betelgeuse", "syreen") %>!
-They escaped the Orz purge through QuasiSpace and hold the Echo Shuttle needed to unlock the Stabilizer Vault
-at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
+Archivist Vance and the Androsynth Echoes hide in lead-lined bunkers at <% comm.getStarName("Threshold Key", "syreen") %>!
+They escaped the Orz purge through QuasiSpace and hold the Echo Shuttle needed to unlock the Stabilizer
+Vault
+at <% comm.getStarName("Beta Sailsong", "ship vault") %>!
 
 #(OK_ENOUGH_ALLIANCE) starbase-083.ogg
 Which other Drift group shall I pull up?
@@ -337,25 +343,25 @@ the Oath of the Anchor -- they will ally with you and lift their cordon around t
 Those volcanic systems fell silent to the Bleed long ago -- only unguarded Precursor relics remain.
 
 #(ABOUT_SPATHI) starbase-086.ogg
-Scout Clench's stowaway pod crashed out on Quiet Rim (Planet 6 in this very Lantern system)!
+Scout Clench's lookout pod crashed out on Quiet Rim (Planet 6 in this very Lantern system)!
 Pick him up safely whenever you're ready for a nervous extra escort.
 
 #(ABOUT_UMGAH) starbase-087.ogg
 Ah, the Static Cultists -- dreadful houseguests, forever jamming my
 porch radio with white noise and blank requisition forms. They claim
 meaning is a parasite and loud species invite cellar-dwellers upstairs.
-Before you blast their Jammer at Beta Orionis, try decoding its carrier.
+Before you blast their Jammer at Beta Shoalstar, try decoding its carrier.
 
 #(ABOUT_ANDROSYNTH) starbase-088.ogg
 Back in Orion, the Androsynth vanished overnight when their dimensional drives drew the Orz.
-Check the ruins near <% comm.getStarName("Eta Vulpeculae", "androsynth") %> -- or fly straight to
-Archivist Vance's surviving Echo Vault at <% comm.getStarName("Betelgeuse", "syreen") %>!
+Check the ruins near <% comm.getStarName("Gamma Ephemeris", "androsynth") %> -- or fly straight to
+Archivist Vance's surviving Echo Vault at <% comm.getStarName("Threshold Key", "syreen") %>!
 
 #(ABOUT_VUX) starbase-089.ogg
 Only silent, Numb ruins remain in those outer lanes. Focus on the living Drift factions instead.
 
 #(ABOUT_ILWRATH) starbase-090.ogg
-The raiders who once prowled near the Lattice Forge are long gone -- the Forge at <% comm.getStarName("Procyon", "chmmr") %> is clear.
+The raiders who once prowled near the Lattice Forge are long gone -- the Forge at <% comm.getStarName("Delta Lattice", "chmmr") %> is clear.
 
 #(OK_ENOUGH_HIERARCHY) starbase-091.ogg
 Which other faction file would you like?
@@ -366,24 +372,22 @@ treated space like cheap drywall -- punching QuasiSpace shortcuts and
 sweeping failed rescues under the amber floorboards downstairs. Watch
 your Starmap: every milestone or QuasiSpace jump lets Drifting Silence
 dim another minor frontier star into grey static. Ask Trader Krell near
-<% comm.getStarName("Alpha Centauri", "melnorme 1") %> for the receipts.
+<% comm.getStarName("Alpha Braidstar", "melnorme 1") %> for the receipts.
 
 #(ABOUT_OLD_RACES) starbase-093.ogg
-Before the Drift fell quiet, an elder race near <% comm.getConstellation("Vulpeculae", "taalo protector") %>
-forged the Stillness Ward -- visit the Orz at <% comm.getStarName("Gamma Vulpeculae", "orz") %> or check
-<% comm.getStarName("Delta Vulpeculae", "taalo protector") %> to recover it!
+Before the Drift fell quiet, an elder race near <% comm.getConstellation("Ephemeris", "taalo protector") %>
+forged the Stillness Ward -- visit the Orz at <% comm.getStarName("Alpha Ephemeris", "orz") %> or check
+<% comm.getStarName("Eta Ephemeris", "taalo protector") %> to recover it!
 
 #(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
 ...Set the ring on the table, Captain Reyes. Let me turn the kettle
 off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
-
 Yes. In 2156 -- a year after you shattered the Sa-Matra -- pieces of
 your original Vanguard fell straight through the cracked floor of
 QuasiSpace and froze in the Amber Graveyard. I was Warden Four back
 then. I went down in an unshielded skiff, pulled your bridge signet
 off the amber shelf, and stamped Order 44-Null over the whole incident
 so Earth would never see how badly the ceiling had split.
-
 When the Pale Door pulled your Precursor-rebuilt Vanguard Mk II across
 and slammed shut behind you, I knew it was my fault for leaving that
 cellar door half-latched. I kept The Lantern's nightlight burning out
@@ -398,21 +402,22 @@ Would you like another historical entry from the Lantern library?
 
 #(URQUAN_STARTED_WAR) starbase-096.ogg
 The Bleed began long before our fatigue-storm. Centuries ago, a fissure opened near
-<% comm.getConstellation("Orionis", "talking pet") %>, leaking a cold silence across the outer Drift.
+<% comm.getConstellation("Shoalstar", "talking pet") %>, leaking a cold silence across the outer Drift.
 One by one, starfaring cultures forgot why they built starships.
 
 #(WAR_WAS_LIKE_SO) starbase-097.ogg
-The Iron Penitents fought a desperate holding action across <% comm.getConstellation("Luyten", "vux") %>
-and <% comm.getConstellation("Brahe", "mycon") %>, trying to wall off the expanding Still Zones.
+The Iron Penitents fought a desperate holding action across <% comm.getConstellation("Alabaster", "vux") %>
+and <% comm.getConstellation("Shale", "mycon") %>, trying to wall off the expanding Still Zones.
 Without the Five Harmonic Anchors, even their Anchorite dreadnoughts could only slow the tide.
 
 #(LOST_WAR_BECAUSE) starbase-098.ogg
-When the Veshari's Great Chime cracked and the signals from <% comm.getStarName("Vela", "start colony") %>
-and <% comm.getStarName("Procyon", "chmmr") %> went dark, Falayalaralfali itself began slipping out of QuasiSpace.
+When the Veshari's Great Chime cracked and the signals from <% comm.getStarName("Pilotstar", "start colony") %>
+and <% comm.getStarName("Delta Lattice", "chmmr") %> went dark, Falayalaralfali itself began slipping out of QuasiSpace.
 That is when the Arilou Watchers opened the Pale Door and called your flagship.
 
 #(AFTER_WAR) starbase-099.ogg
-Now all of us -- human, Arilou, Melnorme, and Drift survivor alike -- share one fragile harbor: the Lantern.
+Now all of us -- human, Arilou, Melnorme, and Drift survivor alike --
+share one fragile harbor: the Lantern.
 Either we light the Five Harmonic Anchors and seal the Threshold, or the Pale Drift claims us too.
 
 #(OK_ENOUGH_WAR) starbase-100.ogg
@@ -426,10 +431,12 @@ Also on the priority board --
 
 #(STARBASE_BULLETIN_1) starbase-103.ogg
 Captain! Scout Clench's Spathi crew has docked a trembling liaison pod at the Lantern.
-They insist they are 'bravely providing rear-echelon support' -- and their Eluder schematics are now in our Dockyard.
+They insist they are 'bravely providing rear-echelon support' --
+and their Eluder schematics are now in our Dockyard.
 
 #(STARBASE_BULLETIN_2) starbase-104.ogg
-Wonderful news, Captain! Archivist Vance's Androsynth Echoes have synced their lead-shielded navigation grids
+Wonderful news, Captain! Archivist Vance's Androsynth Echoes have synced their lead-shielded navigation
+grids
 with the Lantern. Their Echo craft can now be built in our Dockyard!
 
 #(STARBASE_BULLETIN_3) starbase-105.ogg
@@ -437,7 +444,8 @@ The Mycelid Chorus has rooted a living spore-relay into our hydroponics bay, Cap
 They are delighted by the Vanguard's resonance, and their agile Spore-Pods are ready for construction.
 
 #(STARBASE_BULLETIN_4) starbase-106.ogg
-A choir of Veshari bell-makers arrived at the Lantern this morning, singing crystal harmonics across the hull!
+A choir of Veshari bell-makers arrived at the Lantern this morning, singing crystal harmonics across the
+hull!
 Our Dockyard can now fabricate Veshari Resonators whenever you need them.
 
 #(STARBASE_BULLETIN_5) starbase-107.ogg
@@ -449,12 +457,12 @@ More Arilou Watchers have broken ranks with the Sleepers and joined the Lantern!
 Our Skiff bays are fully stocked and ready to fly at your wing, Captain.
 
 #(STARBASE_BULLETIN_7) starbase-109.ogg
-Priority distress signal! An allied outpost at <% comm.getStarName("Alpha Tucanae", "zoqfot") %>
+Priority distress signal! An allied outpost at <% comm.getStarName("Theta Lanthorn", "zoqfot") %>
 reports encroaching Stillness raiders and requests immediate Vanguard assistance!
 
 #(STARBASE_BULLETIN_8) starbase-110.ogg
 Trader Krell's Melnorme Bridge-Ship has broadcast a commercial beacon from
-<% comm.getStarName("Alpha Centauri", "melnorme 1") %>. He says he survived the fatigue-storm
+<% comm.getStarName("Alpha Braidstar", "melnorme 1") %>. He says he survived the fatigue-storm
 with his entire cargo of Precursor tech intact -- and is eager to trade for Drift bio-data!
 
 #(STARBASE_BULLETIN_9) starbase-111.ogg
@@ -470,7 +478,7 @@ Captain, Scout Clench's Spathi flotilla just panicked at a passing shadow and bo
 Typical Spathi nerves... they may need a stern pep-talk if we want their ships back.
 
 #(STARBASE_BULLETIN_12) starbase-114.ogg
-We are receiving a broad-beam harmonic transmission from the direction of <% comm.getStarName("Rigel", "zoq scout") %>.
+We are receiving a broad-beam harmonic transmission from the direction of <% comm.getStarName("Epsilon Chisel", "zoq scout") %>.
 Someone out there is answering the Lantern Accord's call!
 
 #(STARBASE_BULLETIN_13) starbase-115.ogg
@@ -478,7 +486,8 @@ A historic breakthrough, Captain! The crystal harmonizers have joined our allian
 Their heavy vessels are now unlocked in the Lantern Dockyard -- and they can amplify our Harmonic Core!
 
 #(STARBASE_BULLETIN_14) starbase-116.ogg
-The lost scouts have rallied to our banner! Their nimble interceptors are now available in the Lantern Dockyard.
+The lost scouts have rallied to our banner! Their nimble interceptors are now available in the Lantern
+Dockyard.
 
 #(STARBASE_BULLETIN_15) starbase-117.ogg
 Our QuasiSpace sensors logged a shimmering ripple near <% comm.getPoint("100:50", "pkunk") %>.
@@ -500,7 +509,7 @@ It is done, Captain! The Harmonic Core has been fused into the Vanguard's weapon
 At full resonance, it will shatter the Threshold and seal the Voice of Below forever!
 
 #(STARBASE_BULLETIN_22) starbase-121.ogg
-Somber news, Captain. Stillness patrols have overrun the border near <% comm.getConstellation("Tucanae", "zoqfot") %>.
+Somber news, Captain. Stillness patrols have overrun the border near <% comm.getConstellation("Lanthorn", "zoqfot") %>.
 Time is running short before the Bleed reaches Lantern Point.
 
 #(STARBASE_BULLETIN_27) starbase-122.ogg
@@ -512,7 +521,8 @@ Just wanted it logged so the volunteers stay calm.
 #(STARBASE_BULLETIN_28) starbase-123.ogg
 Captain, I have verified cargo-dock logs showing crew transfers to the Korrak Syndicate.
 I don't care how urgent the Harmonic Anchors are -- we do NOT trade living volunteers for salvage!
-Word has already spread across the Lantern quarters; recruiting replacements is going to cost a fortune in RU.
+Word has already spread across the Lantern quarters;
+recruiting replacements is going to cost a fortune in RU.
 
 #(STARBASE_BULLETIN_29) starbase-124.ogg
 Captain, our personnel manifests are flashing amber.
@@ -550,12 +560,14 @@ it can collapse the Threshold tear itself.
 
 #(ABOUT_SUN) starbase-132.ogg
 SUBJECT: Flare Stabilizer. DATA: A Precursor solar-modulation engine granted by the Arilou Watchers.
-Use it at the Lattice Forge to awaken the dormant Lattice Architects so they can amplify the Harmonic Core!
+Use it at the Lattice Forge to awaken the dormant Lattice Architects so they can amplify the Harmonic
+Core!
 
 #(ABOUT_MAIDENS) starbase-133.ogg
 SUBJECT: Cryo-Stasis Bio-Pods.
 DATA: Sixteen dormant passengers preserved in pristine Precursor-era stasis cradles.
-SUMMARY: Vital signs are rock-steady. Keep them safely chilled in Cargo until we find a homeworld or archive ready to wake them.
+SUMMARY: Vital signs are rock-steady. Keep them safely chilled in Cargo until we find a homeworld or
+archive ready to wake them.
 
 #(ABOUT_SPHERE) starbase-134.ogg
 SUBJECT: Chime Sphere. DATA: A singing sphere of rose-quartz vibrating at the exact pitch needed
@@ -575,7 +587,7 @@ Three missing crystal components -- Sphere, Helix, and Spindle -- are required t
 
 #(ABOUT_ULTRON_1) starbase-138.ogg
 SUBJECT: Great Chime (Partially Restored). DATA: One resonant crystal is seated! Seek the remaining
-components -- or consult the Lattice Architects near <% comm.getStarName("Procyon", "chmmr") %>.
+components -- or consult the Lattice Architects near <% comm.getStarName("Delta Lattice", "chmmr") %>.
 
 #(ABOUT_ULTRON_2) starbase-139.ogg
 SUBJECT: Great Chime (Nearly Complete). DATA: Two crystals are singing in unison. Only one final
@@ -588,12 +600,14 @@ bell-makers -- their song will break their despair and visibly push back the Sti
 #(ABOUT_UCASTER) starbase-141.ogg
 SUBJECT: Static Cultist High-Output Broadcaster.
 DATA: Salvaged antenna-array capable of blasting jagged white-noise pings straight through HyperSpace.
-SUMMARY: Trigger it in open space and every listening ship within light-years will snap toward your signal -- useful as a lure or a wake-up call!
+SUMMARY: Trigger it in open space and every listening ship within light-years will snap toward your signal
+-- useful as a lure or a wake-up call!
 
 #(ABOUT_BCASTER) starbase-142.ogg
 SUBJECT: Vintage Korrak HyperWave Signal Caster.
 DATA: Heavy industrial beacon built to punch straight through nebula static and planetary crusts.
-SUMMARY: Worth a massive fuel trade back on Korrak Prime, or handy if you ever need to hail a buried bunker.
+SUMMARY: Worth a massive fuel trade back on Korrak Prime, or handy if you ever need to hail a buried
+bunker.
 
 #(ABOUT_SHIELD) starbase-143.ogg
 SUBJECT: Stillness Ward. DATA: An ancient neural-static torus that shields your crew's minds from
@@ -602,7 +616,8 @@ Below's whisper -- and proves your Anchor oath to the Iron Penitents and Lattice
 #(ABOUT_EGGCASE_0) starbase-144.ogg
 SUBJECT: Petrified Core-Shell Fragment.
 DATA: Super-dense mineral casing scorched by planetary core pressures.
-SUMMARY: The Korrak Syndicate metallurgists would love to study this, though our own labs see no immediate Anchor use.
+SUMMARY: The Korrak Syndicate metallurgists would love to study this, though our own labs see no immediate
+Anchor use.
 
 #(ABOUT_SHUTTLE) starbase-145.ogg
 SUBJECT: Androsynth Echo Shuttle. DATA: A lead-shielded rescue craft built by Archivist Vance's crew
@@ -612,7 +627,8 @@ to unseal the Iron Penitent Stabilizer Vault without waking the Stillness.
 SUBJECT: Unclassified Drift Anomaly Specimen.
 
 #(ABOUT_VUXBEAST1) starbase-191.ogg
-DATA: Junior xenobiologist Hawkins filing from behind triple-bolted blast glass -- Dr. Chu is still in sickbay.
+DATA: Junior xenobiologist Hawkins filing from behind triple-bolted blast glass -- Dr.
+Chu is still in sickbay.
 This Drift-mutated beast has triple-jointed pincers, eats titanium bulkheads, chews through asbestos foam,
 and already digested two security clipboards and a lab stool.
 SUMMARY: Please, Captain, get this thing off the Lantern before it chews through our hull plating!
@@ -620,7 +636,8 @@ SUMMARY: Please, Captain, get this thing off the Lantern before it chews through
 #(ABOUT_DESTRUCT) starbase-147.ogg
 SUBJECT: Corrupted Relay Drone Shutdown Key.
 DATA: A Precursor diagnostic override sequence matching the runaway survey probes roaming HyperSpace.
-SUMMARY: Hail a Corrupted Relay Drone and transmit this key to short out its defensive loop -- though you'll miss its black-box leaks if you scrap it too early!
+SUMMARY: Hail a Corrupted Relay Drone and transmit this key to short out its defensive loop --
+though you'll miss its black-box leaks if you scrap it too early!
 
 #(ABOUT_WARPPOD) starbase-148.ogg
 SUBJECT: Anchor Core. DATA: Salvaged from a fallen Penitent Anchorite dreadnought. Carry it through
@@ -650,7 +667,8 @@ Spend your RU in the Lantern Outfit bay to upgrade the Vanguard's thrusters, dyn
 The Vanguard's hull and systems are looking solid for mid-Drift exploration.
 
 #(GO_ALLY_WITH_ALIENS) starbase-155.ogg
-Reach out to Drift factions -- Veshari, Mycelids, Archivist Vance's Echoes, and the Arilou Watchers all hold pieces of the Five Anchors.
+Reach out to Drift factions -- Veshari, Mycelids, Archivist Vance's Echoes, and the Arilou Watchers all
+hold pieces of the Five Anchors.
 
 #(MADE_SOME_ALLIES) starbase-156.ogg
 Good progress -- several Pale Drift factions are already flying under our coalition banner.
@@ -669,7 +687,8 @@ We must uncover how the Voice of Below anchors the Still Zones -- seek out the A
 the Veshari bell-makers, and Trader Krell's Melnorme archives.
 
 #(MAKE_FLAGSHIP_AWESOME) starbase-161.ogg
-Before you breach Under-Space, load Vanguard Mk II with Hellfire Plasma Cannons, Antimatter Bomb Throwers, and Veshari Resonance Cores.
+Before you breach Under-Space, load Vanguard Mk II with Hellfire Plasma Cannons, Antimatter Bomb Throwers,
+and Veshari Resonance Cores.
 You'll need every megawatt to crack the Void-Shard screen around the True Threshold Heart!
 
 #(KNOW_ABOUT_SAMATRA) starbase-162.ogg
@@ -710,7 +729,8 @@ and seal the Bleed before the Pale Drift goes silent forever!
 Keep the Lantern burning out there, Captain. Clear skies and loud static.
 
 #(IMPROVE_1) starbase-173.ogg
-The Pale Door tore off your Orion-Arm gear -- start rebuilding Vanguard Mk II's drives, refineries, and guns.
+The Pale Door tore off your Orion-Arm gear --
+start rebuilding Vanguard Mk II's drives, refineries, and guns.
 
 #(IMPROVE_2) starbase-174.ogg
 Push Vanguard Mk II to full Pale Drift combat spec -- the outer Stillness sectors hit hard.
@@ -746,22 +766,27 @@ Expand your Fuel Cells (or refine Radioactives in MANIFEST -> CARGO!) for longer
 Install Quasi-Cell Fuel Pods for 100-unit bays and full-spectrum mineral-to-fuel refining!
 
 #(NEED_STORAGE_1) starbase-185.ogg
-Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien [TRADE] barter.
+Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien [TRADE]
+barter.
 
 #(NEED_LANDERS_2) starbase-186.ogg
-Never undock without at least one Drift Survey Lander -- Fatigue Black Boxes and beacons wait on alien surfaces.
+Never undock without at least one Drift Survey Lander --
+Fatigue Black Boxes and beacons wait on alien surfaces.
 
 #(NEED_LANDERS_1) starbase-187.ogg
 Carry spare Drift Survey Landers in case hazardous storms claim one on a ruin run.
 
 #(NEED_DYNAMOS_1) starbase-188.ogg
-Install a Drift-Core Refinery -- it speeds weapon recharge AND lets you refine ALL 8 mineral tiers into fuel!
+Install a Drift-Core Refinery -- it speeds weapon recharge AND lets you refine ALL 8 mineral tiers into
+fuel!
 
 #(NEED_DYNAMOS_2) starbase-189.ogg
-Stack Drift-Core Refineries or Veshari Resonance Cores -- sustained Hellfire Plasma fire is vital in Under-Space!
+Stack Drift-Core Refineries or Veshari Resonance Cores --
+sustained Hellfire Plasma fire is vital in Under-Space!
 
 #(NEED_POINT) starbase-190.ogg
-Bolt on an Antimatter Bomb Thrower right in Lantern Outfit -- press Special to hurl shockwave bombs AND zap enemy missiles!
+Bolt on an Antimatter Bomb Thrower right in Lantern Outfit --
+press Special to hurl shockwave bombs AND zap enemy missiles!
 
 #(have_minerals)
 Laleel, we have Drift minerals ready to offload.
@@ -890,7 +915,7 @@ The Iron Penitents (Third Doctrine).
 The Stillness & Void-Shards.
 
 #(spathi)
-Scout Clench & the Spathi Stowaways.
+Scout Clench & the Spathi Refuge.
 
 #(umgah)
 The Static Cultists.

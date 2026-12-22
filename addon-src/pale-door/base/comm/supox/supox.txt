@@ -81,13 +81,14 @@ Wait -- you're a planetary fungal network flying starships? Our xenobiologists b
 
 #(PROVES_WERE_SPECIAL)	supox-016.ogg
 Haha! Tell your xenobiologists that animals always think thoughts need bones to hold them up!
-Down here in the Drift, our memory-roots remember civilizations that turned to dust ten thousand years ago.
+Down here in the Drift, our memory-roots remember civilizations that turned to dust ten thousand years
+ago.
 
 #(anyone_around_here)
 Who else lives in this corner of the Pale Drift?
 
 #(UTWIG_NEARBY)	supox-017.ogg
-Our dearest partners are the Veshari bell-makers at <% comm.getStarName("Beta Aquarii", "utwig") %>!
+Our dearest partners are the Veshari bell-makers at <% comm.getStarName("Eta Longreach", "utwig") %>!
 Their crystal bells vibrate through our soil, keeping the Numbness out of our spore-beds.
 
 #(what_relation_to_utwig)
@@ -112,9 +113,9 @@ Wait -- what exactly IS the Great Chime?
 #(TAKE_ULTRON)	supox-020.ogg
 We rescued the cracked husk of the Great Chime from the ashes! Please -- take it, Captain!
 Our root-archive tracked all three missing crystals across the Pale Drift:
-1) Chime Sphere: Korrak Prime at <% comm.getStarName("Zeta Persei", "druuge") %> (2,500 RU).
-2) Crystal Spindle: Silent ruins at <% comm.getStarName("Gamma Krueger", "pkunk") %>.
-3) Resonance Helix: Unguarded ruins at <% comm.getStarName("Zeta Draconis", "aqua helix") %>.
+1) Chime Sphere: Korrak Prime at <% comm.getStarName("Beta Smiling Reef", "druuge") %> (2,500 RU).
+2) Crystal Spindle: Silent ruins at <% comm.getStarName("Beta Coilreach", "pkunk") %>.
+3) Resonance Helix: Unguarded ruins at <% comm.getStarName("Iota Shifting", "aqua helix") %>.
 
 #(what_do_i_do_now)
 Thank you for trusting us with the Cracked Chime. How do we mend it?
@@ -122,7 +123,8 @@ Thank you for trusting us with the Cracked Chime. How do we mend it?
 #(FIX_IT)	supox-021.ogg
 We pulled the cracked Chime out of the rubble hoping our sap-smiths could coax it back to tune.
 We polished every facet, hummed our oldest root-songs over it -- nothing!
-It's a true Precursor Harmonic Anchor, missing three crystal nodes: the Chime Sphere, the Spindle, and the Helix.
+It's a true Precursor Harmonic Anchor, missing three crystal nodes: the Chime Sphere, the Spindle, and the
+Helix.
 If you track down all three pieces across the Drift and return the whole Chime to the Veshari,
 its song will push the Stillness back AND wake Bell-Spire's whole fleet!
 
@@ -164,10 +166,10 @@ Do your memory-roots remember where the three missing Chime pieces ended up?
 
 #(ANCIENT_RHYME)	supox-026.ogg
 Our root-archive remembers the exact coordinates for the three Great Chime crystals:
-A Chime Sphere sold at <% comm.getStarName("Zeta Persei", "druuge") %> (Korrak Prime, 2,500 RU),
-A Crystal Spindle in silent ruins at <% comm.getStarName("Gamma Krueger", "pkunk") %>,
-A Resonance Helix waiting at <% comm.getStarName("Zeta Draconis", "aqua helix") %> --
-Unite all three and bring the restored Chime to the Veshari at <% comm.getStarName("Beta Aquarii", "utwig") %>!
+A Chime Sphere sold at <% comm.getStarName("Beta Smiling Reef", "druuge") %> (Korrak Prime, 2,500 RU),
+A Crystal Spindle in silent ruins at <% comm.getStarName("Beta Coilreach", "pkunk") %>,
+A Resonance Helix waiting at <% comm.getStarName("Iota Shifting", "aqua helix") %> --
+Unite all three and bring the restored Chime to the Veshari at <% comm.getStarName("Eta Longreach", "utwig") %>!
 
 #(bye_neutral)
 We're off to hunt down those crystal nodes. Stay bright, Mycelids!
@@ -177,7 +179,8 @@ May warm starlight and living static keep the Bleed from your hull, friend!
 
 #(ABOUT_BATTLE)	supox-028.ogg
 Hello, bright ally! Our Spore-Pods dove right beside the Veshari Resonators against the Void-Shards.
-We cracked dozens of obsidian hulls, though the Iron Penitents kept firing on us whenever we crossed their cordon!
+We cracked dozens of obsidian hulls, though the Iron Penitents kept firing on us whenever we crossed their
+cordon!
 We slowed the Stillness Sphere down -- yet the Void-Shards are still pressing hard from the Threshold.
 
 #(HELLO_BEFORE_KOHRAH_SPACE_1)	supox-029.ogg
@@ -210,7 +213,8 @@ until we synchronized with the Resonators, letting their shields drink the pulse
 We shattered dozens of Void-Shards, though many brave pods gave their spores to the void.
 
 #(GENERAL_INFO_AFTER_SPACE_2)	supox-036.ogg
-Following the Great Chime's song, we struck only the pale Void-Shards and tried to spare the Iron Penitents.
+Following the Great Chime's song, we struck only the pale Void-Shards and tried to spare the Iron
+Penitents.
 Sadly, the Penitents are so locked inside their quarantine oaths that they blasted our pods anyway.
 Only someone bearing the Five Anchors can make those grim wardens listen.
 
@@ -232,7 +236,7 @@ What is the Mycelid fleet preparing for right now?
 
 #(GENERAL_INFO_BEFORE_SPACE_1)	supox-039.ogg
 The restored Great Chime has rallied our whole canopy!
-Our Spore-Pods are racing toward <% comm.getConstellation("Antares", "samatra") %> beside the Veshari to clash with the Void-Shards!
+Our Spore-Pods are racing toward <% comm.getConstellation("Plumbline", "samatra") %> beside the Veshari to clash with the Void-Shards!
 
 #(GENERAL_INFO_BEFORE_SPACE_2)	supox-040.ogg
 Every root-pod in our fleet is heading out to push back the Stillness Sphere!
@@ -252,14 +256,15 @@ Good luck out there, Mycelids! Keep those Spore-Pods agile!
 May the living Drift sing behind your thrusters, Captain!
 
 #(how_went_war)
-Tell me what happened during the push into <% comm.getConstellation("Antares", "samatra") %>.
+Tell me what happened during the push into <% comm.getConstellation("Plumbline", "samatra") %>.
 
 #(how_goes_war)
 How is the battle against the Void-Shards going?
 
 #(BATTLE_HAPPENS_1)	supox-043.ogg
 Fierce, Captain -- fiercely cold! Those Void-Shard blades slice through space itself,
-and when our Spore-Pods dart close, their freezing corona bursts outward and turns our spore-bolts to frost!
+and when our Spore-Pods dart close, their freezing corona bursts outward and turns our spore-bolts to
+frost!
 We are adapting fast, though!
 
 #(BATTLE_HAPPENS_2)	supox-044.ogg
@@ -268,7 +273,7 @@ they soak the Void-Shards' freezing burst on their crystal shields,
 and our Spore-Pods strafe sideways into the gap before the enemy recharges!
 
 #(FLEET_ON_WAY)	supox-045.ogg
-Right now, our combined Veshari and Mycelid wings are streaking toward <% comm.getConstellation("Horologii", "samatra") %>
+Right now, our combined Veshari and Mycelid wings are streaking toward <% comm.getConstellation("Plumbline", "samatra") %>
 to break the Void-Shard advance!
 
 #(learn_new_info)
@@ -279,7 +284,7 @@ Our Spore-Pods have been too busy dodging Void-Shard arcs to run deep scans,
 Captain -- holding the Bleed back takes every frond we have!
 
 #(SAMATRA)	supox-047.ogg
-Our Spore-Pods traced the Bleed's deepest taproot directly to <% comm.getStarName("the Crateris stars", "samatra") %>.
+Our Spore-Pods traced the Bleed's deepest taproot directly to <% comm.getStarName("Alpha Plumbline", "samatra") %>.
 That is where the Threshold waits!
 
 #(what_now_homeworld)
@@ -313,7 +318,7 @@ Is there any forgotten Precursor lore buried deep in your memory-forest?
 
 #(GOOD_HINTS)	supox-053.ogg
 Our deepest roots recall a Precursor Beacon World orbiting an <% comm.getColor("orange", "rainbow 7") %> sun
-at <% comm.getStarName("Beta Leporis", "rainbow 7") %> -- one stepping-stone on the <% comm.swapIfSeeded("long", "pale") %> evacuation trail toward the Eleventh Rainbow World!
+at <% comm.getStarName("Gamma Longreach", "rainbow 7") %> -- one stepping-stone on the <% comm.swapIfSeeded("long", "pale") %> evacuation trail toward the Eleventh Rainbow World!
 
 #(how_is_ultron)
 How are the Veshari holding up now that their Great Chime sings again?

@@ -60,21 +60,21 @@ WAVE5_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/burvixcaster.txt": [
         (
-            "---- ARC 1 CLUE -- KORRAK CARRIER LOG RECOVERED ----\n"
+            "---- SALVAGE LOG -- KORRAK CARRIER LOG RECOVERED ----\n"
             "Inside this ruined listening relay sits a black-box telemetry ledger\n"
             "bearing Korrak Syndicate freight stamps! Decrypted entries reveal why\n"
             "the Veshari Great Chime failed: Factor Krag did NOT steal it for greed.\n\n"
-            "THE STATIC CULTISTS AT BETA ORIONIS BLACKMAILED KRAG WITH A HIJACK\n"
+            "THE STATIC CULTISTS AT BETA SHOALSTAR BLACKMAILED KRAG WITH A HIJACK\n"
             "JAMMER AIMED AT KORRAK FURNACE, FORCING HIM TO SIPHON THE VESHARI\n"
             "TUNING MATRIX OUT OF BELL-SPIRE.\n\n"
-            "NEXT STEP: BRING THIS KORRAK CARRIER LOG TO FACTOR KRAG AT KORRAK\n"
-            "FURNACE TO CONFRONT HIM -- AND CHOOSE PEACE OR MERCENARY BARGAIN!\n"
-            "BONUS RECOVERY: FATIGUE BLACK BOX DATA PACKET LOGGED FOR ARC 2."
+            "NEXT STEP: BRING THIS KORRAK CARRIER LOG TO FACTOR KRAG AT BETA\n"
+            "SMILING REEF TO CONFRONT HIM -- AND CHOOSE PEACE OR BARGAIN!\n"
+            "BONUS RECOVERY: FATIGUE BLACK BOX DATA PACKET LOGGED."
         ),
     ],
     "base/lander/energy/androsynth_ruins.txt": [
         (
-            "---- ARC 2 CLUE -- FATIGUE BLACK BOX 1 RECOVERED ----\n"
+            "---- TELEMETRY LOG -- FATIGUE BLACK BOX 1 RECOVERED ----\n"
             "Lead-lined Androsynth bunker console still humming with faint reactor\n"
             "warmth! Its shielded flight recorder preserves the true origin of the\n"
             "Bleed: four years ago, when your flagship detonated the Sa-Matra back\n"
@@ -84,7 +84,7 @@ WAVE5_LANDER_OVERLAYS = {
             "MEMBRANE TO ARCHIVIST VANCE AT ECHO VAULT TO FORGE PORTAL SPAWNER 2!"
         ),
         (
-            "---- ARC 2 CLUE -- FATIGUE BLACK BOX 2 RECOVERED ----\n"
+            "---- TELEMETRY LOG -- FATIGUE BLACK BOX 2 RECOVERED ----\n"
             "Archivist Vance's encrypted field diary recovered from the outer domes:\n"
             "'We watched the Scar of the Sa-Matra open like a violet cataract forty\n"
             "thousand light-years away. Through that crack came the Stillness.\n"
@@ -94,14 +94,14 @@ WAVE5_LANDER_OVERLAYS = {
         (
             "---- ARCHIVIST VANCE -- ECHO VAULT COORDINATES ----\n"
             "'If any human ship crossed the Pale Door after the Sa-Matra nova, find\n"
-            "us at Echo Vault in Echohold. Bring at least two Fatigue Black Boxes\n"
-            "and an Orz Phase Membrane from Eta Ephemeris, and we will open Faraday\n"
-            "Chamber Zero together.'"
+            "us at Threshold Key or Echo Vault. Bring at least two Fatigue Black\n"
+            "Boxes and an Orz Phase Membrane from Eta Ephemeris, and we will open\n"
+            "Faraday Chamber Zero together.'"
         ),
     ],
     "base/lander/energy/urquanwreck.txt": [
         (
-            "---- ARC 2 CLUE -- FATIGUE BLACK BOX 3 RECOVERED ----\n"
+            "---- TELEMETRY LOG -- FATIGUE BLACK BOX 3 RECOVERED ----\n"
             "The sundered hull of an Iron Penitent dreadnought that dove too close\n"
             "to an Under-Space rift. Its hardened neutronium black box records:\n"
             "'THE SPIRE AT ALPHA PLUMBLINE IS A MIRAGE. THREE ABYSSAL TETHERS IN\n"
@@ -117,13 +117,13 @@ WAVE5_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/taalodevice.txt": [
         (
-            "---- ARC 2 KEY -- ORZ PHASE MEMBRANE RECOVERED ----\n"
+            "---- ORZ PHASE MEMBRANE RECOVERED ----\n"
             "With the Iron Penitent Quarantine Patrol silenced over Eta Ephemeris,\n"
             "the sealed Under-Space Door springs open and yields a shimmering violet\n"
             "ORZ PHASE MEMBRANE! The Orz Unmasked hail your Vanguard in delight and\n"
             "pledge their fleet to your coalition!\n\n"
             "DELIVER THIS PHASE MEMBRANE PLUS 2 FATIGUE BLACK BOXES TO ARCHIVIST\n"
-            "VANCE AT ECHO VAULT TO FORGE PORTAL SPAWNER 2 -- THE ABYSSAL SIPHON!"
+            "VANCE AT THRESHOLD KEY TO FORGE PORTAL SPAWNER 2 -- THE ABYSSAL SIPHON!"
         ),
     ],
     "base/lander/energy/sundevice.txt": [
@@ -136,7 +136,7 @@ WAVE5_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/chmmrbase.txt": [
         (
-            "---- ARC 3 -- TWIN PRECURSOR BEACON LATTICE ----\n"
+            "---- TWIN PRECURSOR BEACON LATTICE ----\n"
             "An ancient crystalline orbital dock circling the dormant Lattice\n"
             "Architects. Decoded beacon telemetry confirms their thermal stasis\n"
             "shell is NO LONGER tied to a solar flare engine -- it unlocks the\n"
@@ -169,40 +169,40 @@ WAVE5_DIALOGUE_OVERLAYS = {
             "Siphon with the Androsynth, and awaken the Lattice Architects via two Beacons!"
         ),
         "STARBASE_WILL_BE_READY": (
-            "Dock at The Lantern whenever you need to sell mined minerals, mount Drift-Core\n"
-            "Refineries (which turn raw ore directly into fuel in your Cargo hold!), or\n"
-            "install Antimatter Bomb Throwers. You can also barter ore for fuel with any\n"
-            "friendly Drift ship! Start with Arc 1 at the Dead Relay and Factor Krag!"
+            "Dock at The Lantern whenever you need to sell mined minerals, mount an Arilou\n"
+            "Drift Refinery (which turns raw ore directly into fuel in your Cargo hold!),\n"
+            "or barter ore for fuel with friendly Drift ships! Start by checking the Dead\n"
+            "Relay at Gamma Tidepool and confronting Factor Krag at Beta Smiling Reef!"
         ),
     },
     "STARBASE_OVERRIDES": {
         "BEFORE_WE_GO_ON_1": (
             "Welcome back aboard The Lantern, Captain. Hull scans show Vanguard Mk II's\n"
-            "rift-scarred frame holding steady. Sell minerals here, refine Radioactives or\n"
-            "Exotics straight into fuel inside MANIFEST -> CARGO, or mount a Drift-Core\n"
-            "Refinery to convert all 8 mineral tiers with a 50 percent yield boost!"
+            "rift-scarred frame holding steady. Sell minerals here, or mount our Arilou\n"
+            "Drift Refinery in OUTFIT VANGUARD so your Cargo manifest can refine raw ore\n"
+            "straight into HyperSpace fuel anywhere in the Drift!"
         ),
         "BEFORE_WE_GO_ON_2": (
-            "ARC 1 -- THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the\n"
-            "Dead Relay, confront Factor Krag at Korrak Furnace, then choose: break the\n"
-            "Static Cultist Hijack Jammer at Beta Orionis (Peace Path: unites Veshari,\n"
-            "Mycelids, and Korrak!) OR pay Krag 2,500 RU for the Tuning Matrix."
+            "THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the Dead Relay\n"
+            "at Gamma Tidepool, confront Factor Krag at Beta Smiling Reef, then choose:\n"
+            "break or decode the Static Cult Jammer at Beta Shoalstar (unites Veshari,\n"
+            "Mycelids, and Korrak!) OR pay Krag 2,500 RU for his spare Tuning Matrix."
         ),
         "BEFORE_WE_GO_ON_3": (
-            "ARC 2 -- THE ANDROSYNTH SECRET & PORTAL SPAWNER #2: Recover at least two\n"
-            "Fatigue Black Boxes from the Frozen Ark, Dead Relay, or Penitent Wreck,\n"
-            "and clear the Iron Penitent patrol at Eta Ephemeris for the Orz Phase\n"
-            "Membrane. Bring them to Archivist Vance at Echo Vault to forge the Abyssal Siphon!"
+            "THE AMBER GRAVEYARD & ABYSSAL SIPHON: Recover at least two Fatigue Black\n"
+            "Boxes from the Frozen Ark, Dead Relay, or Penitent Wreck, and clear the\n"
+            "Penitent patrol at Eta Ephemeris for the Orz Phase Membrane. Bring them to\n"
+            "Archivist Vance at Threshold Key to forge your Abyssal Siphon!"
         ),
         "BEFORE_WE_GO_ON_4": (
-            "ARC 3 -- TWIN BEACONS & THE SHADOW SPIRE: Orbit any TWO Precursor Rainbow\n"
-            "Beacon Worlds to awaken the Lattice Architects automatically and fuse your\n"
-            "Harmonic Core. Then inspect Alpha Plumbline -- and fire the Abyssal Siphon\n"
-            "in HyperSpace to enter Under-Space, shatter 3 Abyssal Tethers, and strike the Heart!"
+            "THE SHADOW SPIRE & UNDER-SPACE: Orbit any TWO Precursor Rainbow Worlds to\n"
+            "awaken the Lattice Architects at Delta Lattice and fuse your Harmonic Core.\n"
+            "Then inspect Alpha Plumbline -- and fire the Abyssal Siphon in HyperSpace\n"
+            "to dive Below, shatter three Abyssal Tethers, and confront the True Heart!"
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Offload minerals here or outfit your\n"
-            "battered Vanguard Mk II with Antimatter Bomb Throwers and Drift-Core Refineries.\n"
+            "Vanguard Mk II with an Arilou Drift Refinery and new modules.\n"
             "Three realms await -- use your Pale Door Key for QuasiSpace and Vance's\n"
             "Abyssal Siphon to dive straight into crimson Under-Space!"
         ),
@@ -215,9 +215,9 @@ WAVE5_DIALOGUE_OVERLAYS = {
         ),
         "SCAN_DRUUGE_CASTER": (
             "By the slag-pits -- that's our stolen Korrak Carrier Log! Fine, Captain,\n"
-            "you caught me red-handed. The Static Cultists at Beta Orionis locked a\n"
+            "you caught me red-handed. The Static Cultists at Beta Shoalstar locked a\n"
             "Hijack Jammer onto our foundry network and blackmailed me into siphoning\n"
-            "the Veshari Tuning Matrix! Now you have TWO choices: fly to Beta Orionis\n"
+            "the Veshari Tuning Matrix! Now you have TWO choices: fly to Beta Shoalstar\n"
             "and smash their 3-drone Jammer to free us ALL (the Veshari, Mycelids, and\n"
             "Korrak will unite behind you!) -- OR buy my spare intact Tuning Matrix plus\n"
             "two Korrak Dredgers right now for 2,500 RU, and let the Mycelids fend for\n"
@@ -245,7 +245,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
     },
     "UMGAH_OVERRIDES": {
         "UNKNOWN_ZOMBIE_HELLO_1": (
-            "KZZZT-- WELCOME TO THE BETA ORIONIS HIJACK RELAY, MEAT-CAPTAIN!\n"
+            "KZZZT-- WELCOME TO THE BETA SHOALSTAR HIJACK RELAY, MEAT-CAPTAIN!\n"
             "Factor Krag danced on our strings and siphoned the Veshari Tuning Matrix\n"
             "straight into our jammer! You want peace for the Drift? Break our three\n"
             "Relay Drones and take the Matrix from our smoking dish!"
@@ -280,7 +280,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
         "HAPPY_DAYS": (
             "THE TUNING MATRIX SINGS AGAIN!! Listen to Bell-Spire ring across the Drift!\n"
             "As promised, Captain, we are transferring the Precursor HARMONIC CORE\n"
-            "from our vault at <% comm.getStarName(\"Zeta Hyades\", \"bomb\") %> directly\n"
+            "from our vault at <% comm.getStarName(\"Delta Longreach\", \"bomb\") %> directly\n"
             "into your Vanguard right now -- no wasted detours! Our Resonators rally\n"
             "to your banner, and the Stillness recoils from our song!"
         ),

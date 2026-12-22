@@ -45,7 +45,7 @@ Whoa there -- your escort bay is packed solid! Clear a slot before buying a Korr
 Finally, an Orion-Arm captain who respects a balanced ledger! Remit
 2,500 RU to cover my bleed-off escrow and I'll transfer the intact
 Veshari Tuning Matrix plus two Korrak Dredgers right now -- zero Cult
-dogfight, though Root-Speaker Moss will be furious we skipped Beta Orionis.
+dogfight, though Root-Speaker Moss will be furious we skipped Beta Shoalstar.
 
 #(no_way)
 Pass. Keep your furnace-deals for someone else.
@@ -146,7 +146,7 @@ Run down your Korrak salvage inventory one more time.
 #(INIT_SPACE_HELLO)	druuge-026.ogg
 Oi! Hold your thrusters, shiny hull! That's Precursor alloy you're flying!
 We are the Korrak Syndicate -- sovereign scrap-lords of the Pale Drift!
-If you want rare Precursor salvage, haul your cargo down to our smelter-hub at <% comm.getStarName("Zeta Persei", "druuge") %>!
+If you want rare Precursor salvage, haul your cargo down to our smelter-hub at <% comm.getStarName("Beta Smiling Reef", "druuge") %>!
 
 #(SUBSEQUENT_SPACE_HELLO)	druuge-027.ogg
 Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime?
@@ -163,7 +163,8 @@ twenty-four hours a cycle! You can't go Numb when the floor is shaking!
 You want the Syndicate charter? Here's the short version:
 Everybody on Korrak Prime is a shareholder in the Great Foundry.
 When salvage flows, bonuses fly and the furnace-choirs sing heavy metal across the smog.
-When quarters go slow, well... somebody has to shovel the hot slag until the next Precursor wreck turns up.
+When quarters go slow, well... somebody has to shovel the hot slag until the next Precursor wreck turns
+up.
 That's why we're always thrilled to see a shiny new flagship with deep cargo bays!
 
 #(GENERAL_INFO_IN_SPACE_3)	druuge-030.ogg
@@ -174,9 +175,11 @@ not fancy purple riddles!
 
 #(GENERAL_INFO_IN_SPACE_4)	druuge-031.ogg
 Want to know why Korrak Prime hasn't been hushed by the Stillness yet?
-Years back, an old survey outpost warned us that pale Void-Shard scouts were zeroing in on our broadcast beacon
-right here at <% comm.getStarName("Zeta Persei", "druuge") %>.
-So we strapped our loudest relay transmitter onto a derelict ore-barge and launched it straight toward the rim!
+Years back, an old survey outpost warned us that pale Void-Shard scouts were zeroing in on our broadcast
+beacon
+right here at <% comm.getStarName("Beta Smiling Reef", "druuge") %>.
+So we strapped our loudest relay transmitter onto a derelict ore-barge and launched it straight toward the
+rim!
 Bought our foundries decades of peace -- pure Korrak engineering!
 
 #(GOODBYE_FROM_SPACE)	druuge-032.ogg
@@ -202,7 +205,7 @@ margins?! My foundry insurance is void, the Veshari are weeping on
 channel four, and now a fancy Orion-Arm hero shows up without an appointment!
 
 #(SSQ_TRADE_WORLD_HELLO_1)	druuge-038.ogg
-Back again, Captain Reyes? Please tell me you brought signed customs
+Back again, Captain? Please tell me you brought signed customs
 manifests -- or at least enough ore to balance my pressure-bleed ledger.
 
 #(SSQ_TRADE_WORLD_HELLO_2)	druuge-039.ogg
@@ -235,14 +238,14 @@ her cozy amber nightlight sipping tea while I'm stuck auditing pressure
 valves with a pencil stub and three overworked smelter clerks!
 
 #(GEN_INFO_AT_TRADE_WORLD_3)	druuge-044.ogg
-The Static Cult at Beta Orionis kept spamming our compliance queue
+The Static Cult at Beta Shoalstar kept spamming our compliance queue
 with blank paperwork and butchered sonnets to starve the Siphon of
 meaning. Frankly, their blank forms passed audit better than half my
 subcontractors -- right up until something Below answered our ping.
 
 #(GEN_INFO_AT_TRADE_WORLD_4)	druuge-045.ogg
 Look, Captain: whether you decode those Cultists' lullaby at Beta
-Orionis or buy my backup Tuning Matrix for 2,500 RU, promise me ONE
+Shoalstar or buy my backup Tuning Matrix for 2,500 RU, promise me ONE
 thing when you dive Below: bleed the Siphon gradually! Don't blow up
 another Sa-Matra and wreck my Q4 forecast!
 
@@ -263,7 +266,7 @@ Static Cult wants to yank the Siphon plug out of religious zeal, which
 violates Section 4 of the Rift Maintenance Accord and will implode the
 Stillness Frontier like a crushed tin can! I've been hoarding fuel and
 minerals to fund a controlled pressure bleed-off! Now you can fly to
-Beta Orionis and settle with the Cult (smash OR decode their Jammer so
+Beta Shoalstar and settle with the Cult (smash OR decode their Jammer so
 Veshari, Mycelids, and Korrak share the load) -- OR pay 2,500 RU for my
 backup Tuning Matrix plus two Dredgers so my books don't bleed red!
 
@@ -282,7 +285,7 @@ Show me what salvage you've got -- Korrak Prime is buying!
 Step right up to the Foundry counter! Today's specials:
 
 #(BYE_FROM_TRADE_WORLD_1)	druuge-053.ogg
-Clear lanes, Captain Reyes -- and if you wake anything downstairs,
+Clear lanes, Captain -- and if you wake anything downstairs,
 kindly file a Section 4 Variance before it eats my shipping lanes!
 
 #(BYE_FROM_TRADE_WORLD_2)	druuge-054.ogg

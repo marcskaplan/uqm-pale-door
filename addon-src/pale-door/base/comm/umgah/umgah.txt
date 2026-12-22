@@ -32,7 +32,7 @@ Yo, loud human! Tuning in loud and chaotic! Har! Har!
 
 #(UNKNOWN_ZOMBIE_HELLO_1)	umgah-008.ogg
 KZZZT-- HUSH, NOISY ORION-ARM PARASITE! YOU ARE BROADCASTING MEANING
-AT TWELVE DECIBELS OVER LEGAL STATIC! Welcome to the Beta Orionis
+AT TWELVE DECIBELS OVER LEGAL STATIC! Welcome to the Beta Shoalstar
 Jammer Abbey. Please submit three blank forms and forget a noun.
 
 #(UNKNOWN_ZOMBIE_HELLO_2)	umgah-009.ogg
@@ -97,11 +97,11 @@ Ho-ho! The loud hero came back for an encore! Let's crank the cones to eleven!
 
 #(REWARD_AT_HOMEWORLD_1)	umgah-024.ogg
 KZZZT-HOORAY!! Our brains are free of that creepy glowing eyeball! Our Savior!!
-Hurry straight to our Broadcast Tower at <% comm.getStarName("Beta Orionis", "talking pet") %>!
+Hurry straight to our Broadcast Tower at <% comm.getStarName("Beta Shoalstar", "talking pet") %>!
 We've got a massive thank-you prize sparking on the workbench!
 
 #(REWARD_AT_HOMEWORLD_2)	umgah-025.ogg
-Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Orionis", "talking pet") %>, Captain!
+Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Shoalstar", "talking pet") %>, Captain!
 Your heroic Static Cult reward is waiting at the tower!
 
 #(POST_ZOMBIE_HWLD_HELLO)	umgah-026.ogg
@@ -180,7 +180,7 @@ Before I go, share any real secrets your listening towers picked up across the D
 SECRETS?! YOU DARE DEMAND THE SACRED STATIC ARCHIVES?! PREPARE TO BE--
 ...Har! Har! Har! Still gets 'em every time!
 All right, one genuine scoop our long-range dishes caught: the deep-crust spore pods
-out past Organon aren't natural fungi at all -- they're engineered Precursor-era
+out past Alpha Nightgap aren't natural fungi at all -- they're engineered Precursor-era
 terraforming constructs warped by Bleed radiation! Don't tell the Mycelids we dissected
 one of their cousins' stray spores, okay? They get awfully preachy about soil ethics.
 
@@ -198,7 +198,7 @@ Static Cultists -- what strange signals are you wiring up down there?
 
 #(GENERAL_INFO_PRE_ZOMBIE)	umgah-035.ogg
 Oh, you're gonna LOVE this! An Arilou scout dropped off a busted crystalline Echo Translator
-from the crashed Iron Penitent ship at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>!
+from the crashed Iron Penitent ship at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>!
 We're wiring it straight into our 50-megawatt HyperWave dish right now to see if it wakes up!
 What could possibly go wrong?! Har! Har! Har!
 
@@ -227,7 +227,7 @@ We're uniting the Pale Drift to seal the Threshold -- join us!
 #(FINE_BY_US)	umgah-039.ogg
 Sealing the Threshold? Fine by us! The Stillness ruins ALL our best radio static!
 Once it's gone, we can finally finish our giant prank broadcast aimed at
-<% comm.getConstellation("Draconis", "thraddash") %>! Har! Har! Har!
+<% comm.getConstellation("Shifting", "thraddash") %>! Har! Har! Har!
 
 #(bye_pre_zombie)
 My ears are ringing just talking to you. Signing off.

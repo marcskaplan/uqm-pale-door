@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 4: Act III — The Shadow Mirage)
+#(Beyond the Pale Door 5.0 -- Story Interlude 4: The Shadow Mirage)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE IV:
+TFI ALPHA PLUMBLINE:
 THE SHADOW MIRAGE
 
 #(Hold banner)
@@ -133,7 +133,7 @@ TVA T
 #(Beat 1)
 TFI The mirage is a future echo of
 your own ship, trapped in a loop
-by an earlier Captain Reyes...
+by an earlier version of you...
 
 #(Wait)
 WAIT 3800

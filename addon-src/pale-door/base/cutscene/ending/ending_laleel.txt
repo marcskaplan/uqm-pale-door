@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 8.0 -- Epilogue I — Laleel's Seal (Safe, Trapped))
+#(Beyond the Pale Door 8.0 -- Laleel's Seal — The Safe Sanctuary)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,8 +57,8 @@ FONT 0
 TVA M
 
 #(Heading)
-TFI EPILOGUE I:
-LALEEL'S SEAL
+TFI THE SEALED DOOR:
+LALEEL'S MERCY
 
 #(Hold banner)
 WAIT 2400
@@ -165,8 +165,8 @@ DRAW 0
 WAIT 300
 
 #(Beat 3)
-TFI 'No more drafts, Captain Reyes.'
-Across the Drift, every [STATIC]
+TFI 'No more drafts, Captain.'
+Across the Drift, every dimmed
 star flared back to warm gold.
 
 #(Wait)

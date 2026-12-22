@@ -162,21 +162,74 @@ VOICE_CAST = {
     },
 }
 
-# Canonical Seed 215908 star-name map for spoken Lua interpolations
-SEED_STAR_SPEECH = {
-    "druuge": "Beta Smiling Reef",
-    "utwig": "Eta Longreach",
-    "bomb": "Delta Longreach",
-    "supox": "Cunning",
-    "syreen": "Threshold Key",
-    "ship vault": "Beta Sailsong",
-    "orz": "Alpha Ephemeris",
-    "taalo protector": "Eta Ephemeris",
-    "chmmr": "Delta Lattice",
-    "samatra": "Alpha Plumbline",
-    "egg case 0": "Echo Vault",
-    "mycon trap": "Chimeheart",
-}
+# Canonical Seed 215908 star-name & constellation maps loaded dynamically from atlas-data.json
+def _load_seed_star_maps() -> tuple[dict[str, str], dict[str, str]]:
+    star_map: dict[str, str] = {
+        "arilou": "Falayward",
+        "druuge": "Beta Smiling Reef",
+        "utwig": "Eta Longreach",
+        "bomb": "Delta Longreach",
+        "supox": "Cunning",
+        "syreen": "Threshold Key",
+        "ship vault": "Beta Sailsong",
+        "orz": "Alpha Ephemeris",
+        "taalo protector": "Eta Ephemeris",
+        "chmmr": "Delta Lattice",
+        "samatra": "Alpha Plumbline",
+        "urquan wreck": "Epsilon Stingveil",
+        "spathi": "Delta Threshold",
+        "talking pet": "Beta Shoalstar",
+        "burvixese": "Gamma Tidepool",
+        "destroyed starbase": "Beta Blueflash",
+        "start colony": "Pilotstar",
+        "melnorme 1": "Alpha Braidstar",
+        "shofixti": "Iota Wyrmdrift",
+        "maidens": "Gamma Helioshard",
+        "slylandro": "Epsilon Silverwing",
+        "egg case 0": "Theta Shale",
+        "mycon trap": "Alpha Nightgap",
+    }
+    const_map: dict[str, str] = {k: v.split()[-1] for k, v in star_map.items()}
+    try:
+        gh_path = ROOT / "engine" / "src" / "uqm" / "gendef.h"
+        sc_path = ROOT / "engine" / "src" / "uqm" / "starmap.c"
+        at_path = ROOT / "public" / "atlas-data.json"
+        if gh_path.exists() and sc_path.exists() and at_path.exists():
+            gh = gh_path.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r"SOL_DEFINED.*?NUM_PLOTS", gh, re.S)
+            if m:
+                enums: dict[str, int] = {}
+                val = 1
+                for line in m.group(0).splitlines():
+                    line = re.sub(r"//.*", "", line).strip().rstrip(",")
+                    if not line or line.startswith("/*") or line.startswith("*"):
+                        continue
+                    if "=" in line:
+                        k, v = [x.strip() for x in line.split("=", 1)]
+                        if v.isdigit():
+                            val = int(v)
+                        enums[k] = val
+                    elif re.match(r"^[A-Z0-9_]+$", line):
+                        enums[line] = val
+                    else:
+                        continue
+                    val += 1
+                atlas = json.loads(at_path.read_text(encoding="utf-8"))
+                by_plot = {s["plot"]: s["name"] for s in atlas["stars"] if s.get("plot", 0) > 0}
+                sc = sc_path.read_text(encoding="utf-8", errors="replace")
+                for m2 in re.finditer(r'\{"([^"]+)",\s*([A-Z0-9_]+)\}', sc):
+                    pname, ename = m2.group(1), m2.group(2)
+                    pid = enums.get(ename, -1)
+                    if pid in by_plot:
+                        sname = by_plot[pid]
+                        star_map[pname] = sname
+                        const_map[pname] = sname.split()[-1]
+    except Exception:
+        pass
+    return star_map, const_map
+
+
+SEED_STAR_SPEECH, SEED_CONST_SPEECH = _load_seed_star_maps()
 
 
 def clean_text_for_tts(raw_body: str, race: str) -> str:
@@ -191,13 +244,15 @@ def clean_text_for_tts(raw_body: str, race: str) -> str:
             return "Vanguard"
         if "NEW_ALLIANCE_NAME" in expr:
             return "the Lantern Accord"
+        q = re.findall(r'"([^"]+)"', expr)
+        if "swapIfSeeded" in expr and len(q) >= 2:
+            return q[1]
         if "getPoint" in expr:
-            # Speak friendly coordinates or star region
-            q = re.findall(r'"([^"]+)"', expr)
             if len(q) >= 2 and q[1] in SEED_STAR_SPEECH:
                 return f"near {SEED_STAR_SPEECH[q[1]]}"
             return "those star-chart coordinates"
-        q = re.findall(r'"([^"]+)"', expr)
+        if "getConstellation" in expr and len(q) >= 2 and q[1] in SEED_CONST_SPEECH:
+            return SEED_CONST_SPEECH[q[1]]
         if len(q) >= 2 and q[1] in SEED_STAR_SPEECH:
             return SEED_STAR_SPEECH[q[1]]
         if q:

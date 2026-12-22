@@ -100,7 +100,8 @@ Arilou can *slide*. Precursors could *slide*. Even the *Quiet Neighbor* slides..
 #(ABOUT_US_3)	orz-017.ogg
 Here is the *everything story* of the Smiling Reef!
 Six or nine *pieces* ago, Orz did not even *smell* this Pale Drift.
-Then the fleeing Androsynth punched a *slippery hole* through QuasiSpace and -- oh! -- it *smelled* delicious!
+Then the fleeing Androsynth punched a *slippery hole* through QuasiSpace and -- oh! --
+it *smelled* delicious!
 I pushed my *fingers* up into this *new town* to find *campers*...
 and bumped straight into the *Quiet Neighbor* drinking all the colors off the stars!
 Nnnnggaaahhhhh! You cannot have a *party* in a *dead room*!
@@ -147,7 +148,8 @@ I need an honest answer: once the Stillness is gone, are you going to do the sam
 
 #(FORGET_ANDRO_2)	orz-023.ogg
 You are *loud campers*, not *silly Androsynth*! Stop poking that *frumple* bruise!
-Ask one more time about the Echoes and Orz will stop *playing nice* and start *dancing* to *dissolve* your hull!
+Ask one more time about the Echoes and Orz will stop *playing nice* and start *dancing* to *dissolve* your
+hull!
 I am crystal clear!!
 
 #(about_andro_3)
@@ -377,7 +379,7 @@ It bends psychic static in hilarious loops! Orz love watching the ripples *in be
 Your *slow-time* crew can even use it to keep your brains loud when the Threshold hums!
 
 #(ANGRY_PLACE)	orz-064.ogg
-This reef belongs to *Orz*! Go away to <% comm.getStarName("Gamma Vulpeculae", "orz") %>
+This reef belongs to *Orz*! Go away to <% comm.getStarName("Alpha Ephemeris", "orz") %>
 before we *pinch* your hull!
 
 #(may_we_land)
@@ -406,7 +408,8 @@ What are your Nemesis ships so busy doing right now?
 
 #(BUSY_BECAUSE)	orz-068.ogg
 Busy keeping the *Quiet Neighbor* out of our *Smiling Reef*!
-Fly over to my *house* if you want *alliance parties* -- too bad your *heavy ship* cannot *HYUIVBHJHG* there!
+Fly over to my *house* if you want *alliance parties* --
+too bad your *heavy ship* cannot *HYUIVBHJHG* there!
 
 #(bye_taalo)
 Thanks for the tip, Orz. Breaking orbit now.
@@ -430,7 +433,8 @@ Nnnnnngaaaa!!!! *Squeezing* the *juice*! *Silly cows* are *frumple* for the last
 Nnnnnggggaaaahhhhh!!!!!! It is *DANCING*!!!!
 
 #(OUT_TAKES) orz-074.ogg
-*Happy campers* are the best... HOLD ON! Who translated my cosmic dimensional wisdom into '*happy campers*'?!
+*Happy campers* are the best... HOLD ON! Who translated my cosmic dimensional wisdom into '*happy
+campers*'?!
 I am an eldritch entity from beyond spacetime, not a summer camp counselor!
 ...fine, fine, rolling again. *Ahem.* Hello extremely, *happy campers*...
 

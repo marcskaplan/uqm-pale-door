@@ -25,31 +25,31 @@ const ANCHORS_KEY = 'uqm_pale_door_anchors_v1';
 
 const CHAPTER_PRESETS = {
   1: {
-    label: 'Act I · Lantern Arrival',
+    label: 'Lantern Arrival',
     summary: 'Day 1 at Lantern Prime · Starter Vanguard, Pale Door Key (QuasiSpace) & 2 Arilou Skiffs',
     cta: 'Launch Expedition',
     anchorsCompleted: [],
   },
   2: {
-    label: 'Act II · The Siphon Conspiracy',
+    label: 'The Siphon Conspiracy',
     summary: 'Starts at Korrak Furnace with Dead Relay Carrier Log — confront Krag & choose Peace vs Mercenary Path!',
     cta: 'Launch Chapter 2',
     anchorsCompleted: ['siphon'],
   },
   3: {
-    label: 'Act III · Forging Portal Spawner #2 (Abyssal Siphon)',
+    label: 'Forging Portal Spawner #2 (Abyssal Siphon)',
     summary: 'Starts at Echo Vault with 3 Fatigue Black Boxes + Orz Phase Membrane — enter Faraday Chamber Zero!',
     cta: 'Launch Chapter 3',
     anchorsCompleted: ['siphon', 'abyssal'],
   },
   4: {
-    label: 'Act IV · Shadow Spire & First Dive into Under-Space',
+    label: 'Shadow Spire & First Dive into Under-Space',
     summary: 'Starts at Alpha Plumbline with BOTH Portal Spawners (Pale Door Key + Abyssal Siphon) & Fused Core!',
     cta: 'Launch Chapter 4',
     anchorsCompleted: ['siphon', 'abyssal', 'beacons'],
   },
   5: {
-    label: 'Act V · Heart of Under-Space ("Below")',
+    label: 'Heart of Under-Space ("Below")',
     summary: 'Spawns DIRECTLY INSIDE UNDER-SPACE (500.0 : 482.0) — 1 Tether left before The True Threshold Heart!',
     cta: 'Dive Into Under-Space (Ch 5)',
     anchorsCompleted: ['siphon', 'abyssal', 'beacons', 'spire'],

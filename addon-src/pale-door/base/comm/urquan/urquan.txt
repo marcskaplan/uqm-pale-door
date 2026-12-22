@@ -228,7 +228,8 @@ The Path of the Anchor demands absolute vigilance. Withdraw from our cordon!
 Lower your shields, Penitents -- we are here to seal the Threshold together!
 
 #(NOPE)	urquan-033.ogg
-A Warden does not lay down his lance on empty words. Bring proof of the Anchors (Stillness Ward, Vault Seal, or Harmonic Core)!
+A Warden does not lay down his lance on empty words.
+Bring proof of the Anchors (Stillness Ward, Vault Seal, or Harmonic Core)!
 
 #(i_surrender)
 Hold fire! We stand down and submit to your inspection!
@@ -287,7 +288,8 @@ Guard the Harmonic Core well, Captain. Only the Lattice Architects can fuse it i
 Hello?! Warden?! Stop quoting doctrine and scan our Precursor hull!
 
 #(GENERAL_INFO_3)	urquan-041.ogg
-Our fallen sister-ship left an intact Anchor Core in the Drift -- deliver it through QuasiSpace to the Arilou Watchers!
+Our fallen sister-ship left an intact Anchor Core in the Drift --
+deliver it through QuasiSpace to the Arilou Watchers!
 
 #(whats_up_4)
 You're as stubborn as the Ur-Quan back in Orion, aren't you?

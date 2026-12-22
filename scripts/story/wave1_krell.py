@@ -85,8 +85,8 @@ KRELL_WAVE1_OVERRIDES = {
     "excuse_1": "Come on, Krell -- the Pale Drift has everyone on edge. Accidents happen!",
     "NO_EXCUSE_1": (
         "A charming excuse! Scout Clench's cousins tried a very similar one after they accidentally\n"
-        "stripped the entire atmosphere off <% comm.getStarName(\"Algol\", \"algolites\") %> IV while\n"
-        "'adjusting the thermostat.' The native Algolites found the apology rather thin."
+        "vented half their coolant reserves over <% comm.getStarName(\"Delta Threshold\", \"spathi\") %> while\n"
+        "'calibrating the panic sirens.' Their High Council found the apology rather thin."
     ),
     "excuse_2": "Let's just forget we ever traded fire, all right?",
     "NO_EXCUSE_2": "The Stillness forgets, Captain. Trader Krell keeps triple-redundant ledgers. No.",
@@ -269,25 +269,24 @@ KRELL_WAVE1_OVERRIDES = {
     "OK_NO_BUY_INFO": "What else catches your eye, Captain?",
     "OK_DONE_BUYING_INFO": "What else from the ledger?",
 
-    # --- COMPLETE ALIEN RACE DOSSIERS (all 11 previously vanilla slots!) ---
+    # --- COMPLETE ALIEN RACE DOSSIERS (100% authentic Pale Drift Seed 215908 lore!) ---
     "OK_BUY_ALIEN_RACE_1": (
-        "THE SILENT SECTOR (OLD OUTPOSTS): Before the fatigue-storm threw us here, an alliance of\n"
-        "minor Drift scouts held listening posts around <% comm.getPoint(\"400.0:543.7\", \"zoqfot\") %>.\n"
-        "When the Stillness first expanded from the Threshold, their outer stations went dark overnight --\n"
-        "leaving intact Precursor telemetry logs waiting for anyone bold enough to land."
+        "THE DEEP-RIM MELNORME GUILD: You noticed my Bridge-Ship looks far sleeker than the\n"
+        "traders Earth met near Sol! Our Guild spans vast stretches of the galaxy across many\n"
+        "spiral arms. Out here on the Deep Rim, Senior Directorate ships run advanced optics,\n"
+        "long-range sensors, and Precursor blueprints our Orion cousins never even saw."
     ),
     "OK_BUY_ALIEN_RACE_2": (
-        "THE STILLNESS CULTS & FALSE VOICES: Beware the dark corridors near the\n"
-        "<% comm.getConstellation(\"Lacaille and Krueger\", \"pkunk\") %><% comm.swapIfSeeded(\" constellations\", \" constellation\") %>.\n"
-        "Before the Bleed deepened, zealots out there worshipped distorted subspace broadcasts\n"
-        "faked by prankster signal-scavengers -- proving that in the Pale Drift, you must always\n"
-        "check who is really holding the microphone!"
+        "THE STATIC CULT & HIJACK JAMMER: Out at <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>\n"
+        "and their broadcast tower at <% comm.getStarName(\"Gamma Threadspin\", \"ilwrath\") %>, zealots\n"
+        "flood HyperSpace with white noise and butchered poetry. Don't just blast their Jammer\n"
+        "blindly -- decode its carrier wave first to learn why they fear loud signals!"
     ),
     "OK_BUY_ALIEN_RACE_3": (
-        "THE CRYSTAL SPINDLE TRAIL: Long ago, nomadic mystics drifted through the\n"
-        "<% comm.getConstellation(\"Krueger and Giclas\", \"pkunk\") %> stars, singing harmonic chants\n"
-        "to ward off the Numbness. Their settlements have since gone quiet, yet they left behind\n"
-        "one of the three lost resonators of the Veshari Great Chime: the Crystal Spindle!"
+        "PRISM-DIAMOND & OBSIDIAN BLACK WORLDS: Beyond the ten Precursor Rainbow Beacons,\n"
+        "my Deep-Rim scanners detect eight Prism-Diamond Worlds and eight Obsidian Black Worlds\n"
+        "scattered across the Drift. Chart them for massive Credits and Lantern RU -- or unlock\n"
+        "the Prism Sovereign and Aegis Bastion flagship hulls!"
     ),
     "OK_BUY_ALIEN_RACE_4": (
         "THE STILLNESS VOID-SHARDS: Do not mistake those obsidian warships for ordinary Ur-Quan.\n"
@@ -296,25 +295,22 @@ KRELL_WAVE1_OVERRIDES = {
         "memories, and turned them into serene, merciless reapers that smooth noisy worlds into glass."
     ),
     "OK_BUY_ALIEN_RACE_6": (
-        "THE FALL OF <% comm.getStarName(\"Arcturus\", \"burvixese\") %> I: Here is a grim lesson in\n"
-        "Korrak Syndicate ethics! Decades ago, a gentle listening-post species on\n"
-        "<% comm.getStarName(\"Arcturus\", \"burvixese\") %> I warned the Korrak that Stillness Void-Shards\n"
-        "were homing in on loud HyperWave traffic. How did the Korrak thank them? They silenced their\n"
-        "own relays and planted a screaming decoy beacon on their neighbor's moon -- sacrificing a whole\n"
-        "world to buy themselves a decade of scrap profits."
+        "THE DEAD RELAY AT <% comm.getStarName(\"Gamma Tidepool\", \"burvixese\") %>: Decades ago,\n"
+        "a listening relay orbiting <% comm.getStarName(\"Gamma Tidepool\", \"burvixese\") %> logged\n"
+        "Factor Krag's frantic Section 4 pressure audits right before a ping answered from Below.\n"
+        "Land there to recover both the Korrak Carrier Log and a conflicting Fatigue Black Box!"
     ),
     "OK_BUY_ALIEN_RACE_7": (
-        "THE DRACONIS RUINS & RESONANCE HELIX: Out across the\n"
-        "<% comm.getConstellation(\"Draconis and Apodis\", \"thraddash\") %> stars, a proud warrior clan\n"
-        "near <% comm.getStarName(\"Delta Draconis\", \"thraddash\") %> once guarded a glowing Precursor\n"
-        "cylinder at <% comm.getStarName(\"Zeta Draconis\", \"aqua helix\") %> without ever grasping its song.\n"
-        "That relic is the Resonance Helix -- the final crystal key to mending the Veshari Great Chime!"
+        "THE VESHARI BELL-MAKERS: Out at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>,\n"
+        "the crystalline Veshari sing counter-harmonics to hold the Stillness back from their rim.\n"
+        "Their Tuning Matrix was siphoned during Krag's dispute with the Static Cult -- return it\n"
+        "intact and they will transfer the Harmonic Core from <% comm.getStarName(\"Delta Longreach\", \"bomb\") %>!"
     ),
     "OK_BUY_ALIEN_RACE_9": (
-        "MYCELID CHORUS vs. THE ASH-SPORES: The gentle Mycelid archivists you meet in the Drift\n"
+        "MYCELID CHORUS: The gentle Mycelid archivists at <% comm.getStarName(\"Cunning\", \"supox\") %>\n"
         "root their shared memories in living fungal networks so the Stillness cannot erase them.\n"
-        "Yet beware corrupted deep-crust spore colonies near volcanic worlds -- warped by Below's\n"
-        "radiation into rabid terraformers that crack planetary crusts into boiling acid calderas."
+        "Resolve the Static Cult Jammer peacefully instead of taking Krag's mercenary shortcut,\n"
+        "and Root-Speaker Moss will pledge the entire Mycelid fleet to your wing!"
     ),
     "OK_BUY_ALIEN_RACE_10": (
         "THE ANDROSYNTH EXILE & THE ORZ: Back in the Orion Arm, the Androsynth invented Dimensional\n"
@@ -324,25 +320,23 @@ KRELL_WAVE1_OVERRIDES = {
         "Archivist Vance knows far more about what the Orz really are than she admits on open channels."
     ),
     "OK_BUY_ALIEN_RACE_12": (
-        "THE ASHES OF <% comm.getStarName(\"Delta Gorno\", \"shofixti\") %>: Long before our arrival,\n"
-        "a fiercely loyal garrison at <% comm.getStarName(\"Delta Gorno\", \"shofixti\") %> tried to stop\n"
-        "an advancing Stillness armada by triggering a Precursor flare inside their own sun.\n"
-        "They burned a hundred Void-Shards to ash -- and proved that stellar-scale harmonic flares\n"
-        "can shatter the Bleed's grip."
+        "THE FROZEN ARK & ORZ DOOR: Over at <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %>,\n"
+        "an Iron Penitent cordon guards both a frozen Androsynth ark holding Warden File 44-Null\n"
+        "and an Orz rift door! Clear that cordon to win the Orz Phase Membrane -- and ask the Orz\n"
+        "at <% comm.getStarName(\"Alpha Ephemeris\", \"orz\") %> why they call you a *double camper*!"
     ),
     "OK_BUY_ALIEN_RACE_13": (
         "THE RUNAWAY RELAY DRONES: Ah... an awkward footnote in my Guild ledger.\n"
-        "Gas-giant dwellers near <% comm.getStarName(\"Beta Corvi\", \"slylandro\") %> once purchased\n"
-        "self-replicating survey drones to map the expanding Still Zones.\n"
+        "Early Drift scouts near <% comm.getStarName(\"Beta Blueflash\", \"destroyed starbase\") %>\n"
+        "deployed self-replicating survey drones to map the expanding Still Zones.\n"
         "Unfortunately, Bleed static flipped their replication priority to maximum -- turning them\n"
-        "into aggressive salvage-hunters across the Drift. I hold a signed waiver of liability, naturally!"
+        "into aggressive salvage-hunters across the Drift. I hold a signed waiver of liability!"
     ),
     "OK_BUY_ALIEN_RACE_16": (
-        "THE SILENT THRONE OF <% comm.getStarName(\"Gamma Serpentis\", \"yehat\") %>: Out at\n"
-        "<% comm.getStarName(\"Gamma Serpentis\", \"yehat\") %>, a proud winged fleet tore itself in two\n"
-        "over whether to bow to the encroaching Stillness or die resisting.\n"
-        "That concludes my current Pale Drift faction dossiers, Captain! Should new voices break through\n"
-        "the mist, I shall gladly price them fairly."
+        "THE DRIFTING SILENCE & STEALTH HULLS: Watch your Starmap as your quest unfolds --\n"
+        "major milestones and heavy QuasiSpace jumps dim frontier stars into quiet [STATIC] zones.\n"
+        "Strip loud cannons or mount Stealth Dampers to hit Echo 3 or lower before visiting\n"
+        "<% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %> -- your mirror hull may actually parley!"
     ),
 
     # --- COMPLETE ANCIENT HISTORY TREE (previously vanilla Dnyarri/Ur-Quan!) ---
@@ -418,8 +412,8 @@ KRELL_WAVE1_OVERRIDES = {
         "twice as much Drift metal per drop."
     ),
     "NEW_TECH_6": (
-        "Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay AND unlocks\n"
-        "full-spectrum mineral-to-fuel refining right inside your Cargo manifest!"
+        "Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay and unlocks\n"
+        "Rift Compression Tanks at The Lantern! Pair it with an Arilou Drift Refinery for deep runs."
     ),
     "NEW_TECH_7": (
         "Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner\n"

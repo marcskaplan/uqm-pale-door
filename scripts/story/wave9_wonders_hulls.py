@@ -12,11 +12,11 @@ so the in-game voiced dialogue explains:
 WAVE9_DIALOGUE_OVERLAYS = {
     "MELNORME_OVERRIDES": {
         "TRADING_INFO": (
-            "I buy Pale Drift bio-scans plus all twenty-six rare survey worlds: ten Rainbow Beacons "
-            "(+500 Credits and +2,500 Lantern RU), eight Prism-Diamond Worlds (+750 Credits and +4,000 RU), "
-            "and eight Obsidian Black Worlds (+1,000 Credits and +5,500 RU). Open WONDERS & RU to sell "
-            "Diamond or Black coordinates, buy Starmap clues, or convert Credits straight into Lantern RU -- "
-            "and open HULL BAY to buy my Wraith-Drifter stealth chassis or swap flagship hulls anytime!"
+            "I buy Pale Drift bio-scans plus all twenty-six rare survey worlds!\n"
+            "Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.\n"
+            "Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.\n"
+            "Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.\n"
+            "Open WONDERS & RU for clues or Credit exchange -- or HULL BAY to swap hulls!"
         ),
         "SOLD_RAINBOW_LOCATIONS3": (
             " Credits -- plus a direct 2,500 RU Lantern wire for every Rainbow Beacon logged!"

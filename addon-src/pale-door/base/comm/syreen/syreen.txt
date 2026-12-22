@@ -179,7 +179,7 @@ What did you learn about the Orz and the Voice of Below?
 #(ABOUT_HOMEWORLD)	syreen-022.ogg
 The Orz aren't an alien empire, Captain -- they're projections from a deeper reality Below QuasiSpace!
 And the Stillness is what happens when Below leans too close to our universe.
-We tracked its fungal resonance signatures back toward <% comm.getStarName("Beta Copernicus", "egg case 0") %>.
+We tracked its fungal resonance signatures back toward <% comm.getStarName("Theta Shale", "egg case 0") %>.
 
 #(what_happened)
 What actually happened to your first colony world here in the Drift?
@@ -242,18 +242,18 @@ Where did the Iron Penitents hide their Stabilizer Vault?
 
 #(DONT_KNOW_WHERE)	syreen-029.ogg
 Our long-range scans pinpointed the Iron Penitent Stabilizer Vault orbiting a <% comm.getColor("either red or orange", "ship vault") %> star
-at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
+at <% comm.getStarName("Beta Sailsong", "ship vault") %>!
 Fly there to verify the seal, report back to me, and I will hand over the Echo Shuttle immediately.
 
 #(been_there)
-We already found the Iron Penitent Stabilizer Vault at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
+We already found the Iron Penitent Stabilizer Vault at <% comm.getStarName("Beta Sailsong", "ship vault") %>!
 
 #(GREAT)	syreen-030.ogg
 You already spotted the Stabilizer Vault?! Brilliant -- then we're halfway home!
 
 #(GIVE_SHUTTLE)	syreen-031.ogg
 Outstanding! Transferring the lead-shielded Echo Shuttle to your Vanguard's hangar now.
-Fly straight back to <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>, unlock the Stabilizer Vault,
+Fly straight back to <% comm.getStarName("Beta Sailsong", "ship vault") %>, unlock the Stabilizer Vault,
 and our Echo fleet will immediately join the Lantern Accord and push back the Stillness Sphere!
 
 #(im_on_my_way)
@@ -272,8 +272,8 @@ shown another living soul.
 
 #(OK_FOUND_VAULT)	syreen-033.ogg
 The Stabilizer Vault is unsealed and our lead-shielded Echo fleet is airborne!
-You can feel the Stillness retreating from <% comm.getStarName("Organon", "mycon trap") %> already --
-our patrols around <% comm.getStarName("Organon", "mycon trap") %> are locked in, and Echo craft are now unlocked in the Lantern Dockyard!
+You can feel the Stillness retreating from <% comm.getStarName("Alpha Nightgap", "mycon trap") %> already --
+our patrols around <% comm.getStarName("Alpha Nightgap", "mycon trap") %> are locked in, and Echo craft are now unlocked in the Lantern Dockyard!
 
 #(what_now)
 Are you sure our Echo patrols can hold the line once the Vault opens?
@@ -293,7 +293,6 @@ the amber floor shut out of guilt, the Arilou panicked when your
 rebuilt Precursor hull answered the widening gap, Krag's stingy
 spreadsheets were actually subsidizing The Lantern's coolant, and the
 Static Cult's absurd poetry was the only lullaby keeping Below asleep!
-
 Step into Faraday Chamber Zero -- we're braiding that Orz Phase
 Membrane into Portal Spawner #2: THE ABYSSAL SIPHON!
 
@@ -304,7 +303,7 @@ Watch your flank out there, Archivist Vance.
 Clear skies and loud static, Captain. We'll meet again at the Long Door Home.
 
 #(HELLO_AFTER_AMBUSH_1)	syreen-037.ogg
-Our Echoes are flying free across the Drift -- even past <% comm.getStarName("Organon", "mycon trap") %>!
+Our Echoes are flying free across the Drift -- even past <% comm.getStarName("Alpha Nightgap", "mycon trap") %>!
 Archivist Vance reporting: our lead-shielded fleet stands ready for the final push to the Threshold!
 
 #(HELLO_AFTER_AMBUSH_2)	syreen-038.ogg
@@ -321,7 +320,7 @@ Now that the Echo fleet is airborne, what's our next move against the Threshold?
 
 #(DO_THIS_AFTER_AMBUSH)	syreen-041.ogg
 With our Echoes flying from the Lantern Dockyard, the board is set for the endgame, Captain.
-Awaken the Lattice Architects at Procyon with the Flare Stabilizer, fuse the Veshari
+Awaken the Lattice Architects at Delta Lattice via two Rainbow Worlds, fuse the Veshari
 Harmonic Core into your Vanguard's spine, and break the Stillness at the Threshold.
 No human ship could ever out-brawl Below alone -- strike with all Five Anchors in unison!
 
@@ -342,8 +341,8 @@ transfer straight to the Lantern Dockyard to crew your Echo escort wing.
 For the first time in forty years, people are opening the blast shutters and looking at the stars.
 
 #(GENERAL_INFO_AFTER_AMBUSH_2)	syreen-044.ogg
-Long-range arrays show heavy Void-Shard density shifting near <% comm.getConstellation("Horologii", "samatra") %>.
-The Threshold is right behind that screen at <% comm.getStarName("Delta Crateris", "samatra") %>.
+Long-range arrays show heavy Void-Shard density shifting near <% comm.getConstellation("Plumbline", "samatra") %>.
+The Threshold is right behind that screen at <% comm.getStarName("Alpha Plumbline", "samatra") %>.
 
 #(GENERAL_INFO_AFTER_AMBUSH_3)	syreen-045.ogg
 All Echo Vault lead-band channels report green. Waiting on your signal for the Threshold.
@@ -367,11 +366,11 @@ Any luck locating the Stabilizer Vault in the Drift?
 Not yet -- give me the coordinates for the Stabilizer Vault one more time.
 
 #(OK_HINT)	syreen-050.ogg
-Check the <% comm.getColor("red or maybe orange", "ship vault") %> star <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>
+Check the <% comm.getColor("red or maybe orange", "ship vault") %> star <% comm.getStarName("Beta Sailsong", "ship vault") %>
 for the Iron Penitent Stabilizer Vault -- there is a QuasiSpace portal right nearby!
 
 #(found_vault)
-We located the Stabilizer Vault at <% comm.getStarName("Epsilon Camelopardalis", "ship vault") %>!
+We located the Stabilizer Vault at <% comm.getStarName("Beta Sailsong", "ship vault") %>!
 
 #(bye_before_vault)
 Heading out to locate the Stabilizer Vault now, Vance.
@@ -399,7 +398,7 @@ Our Echo strike wing is fueled, shielded, and waiting on your signal!
 Run through our Stabilizer Vault plan one more time, Vance.
 
 #(OK_REPEAT_PLAN)	syreen-055.ogg
-With the Stabilizer Vault open and our patrols guarding <% comm.getStarName("Organon", "mycon trap") %>,
+With the Stabilizer Vault open and our patrols guarding <% comm.getStarName("Alpha Nightgap", "mycon trap") %>,
 our Echo ships are yours at the Lantern Dockyard whenever you're ready for the Threshold!
 
 #(bye_before_ambush)

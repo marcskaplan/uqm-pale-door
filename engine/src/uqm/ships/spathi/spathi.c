@@ -20,36 +20,35 @@
 #include "spathi.h"
 #include "resinst.h"
 
-// Core characteristics (Scout Clench's Eluder: ultra-fast twin-pod panic-skiff)
+// Core characteristics
 #define MAX_CREW 30
-#define MAX_ENERGY 14
+#define MAX_ENERGY 10
 #define ENERGY_REGENERATION 1
-#define ENERGY_WAIT 7
-#define MAX_THRUST 50
+#define ENERGY_WAIT 10
+#define MAX_THRUST 48
 #define THRUST_INCREMENT 12
 #define THRUST_WAIT 1
 #define TURN_WAIT 1
 #define SHIP_MASS 5
 
-// Twin Forward Pulse-Blasters
+// Forward gun
 #define WEAPON_ENERGY_COST 2
-#define WEAPON_WAIT 2
-#define SPATHI_FORWARD_OFFSET RES_BOOL (14, 52)
-#define SPATHI_SIDE_OFFSET DISPLAY_TO_WORLD (RES_SCALE (5))
-#define MISSILE_SPEED DISPLAY_TO_WORLD (34)
-#define MISSILE_LIFE 12
+#define WEAPON_WAIT 0
+#define SPATHI_FORWARD_OFFSET RES_BOOL (16, 59)
+#define MISSILE_SPEED DISPLAY_TO_WORLD (30)
+#define MISSILE_LIFE 10
 #define MISSILE_HITS 1
 #define MISSILE_DAMAGE 1
 #define MISSILE_OFFSET RES_SCALE (1)
 #define MISSILE_RANGE (MISSILE_SPEED * MISSILE_LIFE)
 		/* This is for the cyborg only. */
 
-// Double Rear Homing Panic-Salvo
-#define SPECIAL_ENERGY_COST 4
-#define SPECIAL_WAIT 9
-#define SPATHI_REAR_OFFSET RES_BOOL (18, 66)
-#define DISCRIMINATOR_SPEED DISPLAY_TO_WORLD (RES_SCALE (11))
-#define DISCRIMINATOR_LIFE 36
+// B.U.T.T.
+#define SPECIAL_ENERGY_COST 3
+#define SPECIAL_WAIT 7
+#define SPATHI_REAR_OFFSET RES_BOOL (20, 71)
+#define DISCRIMINATOR_SPEED DISPLAY_TO_WORLD (RES_SCALE (8))
+#define DISCRIMINATOR_LIFE 30
 #define DISCRIMINATOR_HITS 1
 #define DISCRIMINATOR_DAMAGE 2
 #define DISCRIMINATOR_OFFSET RES_SCALE (4)
@@ -160,16 +159,16 @@ butt_missile_preprocess (ELEMENT *ElementPtr)
 static void
 spawn_butt_missile (ELEMENT *ShipPtr)
 {
+	HELEMENT ButtMissile;
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK ButtMissileBlock;
-	COUNT base_rear, i;
-	static const SBYTE spread[2] = { -1, 1 };
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
 	ButtMissileBlock.cx = ShipPtr->next.location.x;
 	ButtMissileBlock.cy = ShipPtr->next.location.y;
 	ButtMissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.special;
-	base_rear = NORMALIZE_FACING (StarShipPtr->ShipFacing
+	ButtMissileBlock.face = ButtMissileBlock.index =
+			NORMALIZE_FACING (StarShipPtr->ShipFacing
 			+ ANGLE_TO_FACING (HALF_CIRCLE));
 	ButtMissileBlock.sender = ShipPtr->playerNr;
 	ButtMissileBlock.flags = 0;
@@ -180,30 +179,21 @@ spawn_butt_missile (ELEMENT *ShipPtr)
 	ButtMissileBlock.life = DISCRIMINATOR_LIFE;
 	ButtMissileBlock.preprocess_func = butt_missile_preprocess;
 	ButtMissileBlock.blast_offs = DISCRIMINATOR_OFFSET;
-
-	for (i = 0; i < 2; ++i)
+	ButtMissile = initialize_missile (&ButtMissileBlock);
+	if (ButtMissile)
 	{
-		HELEMENT ButtMissile;
+		ELEMENT *ButtPtr;
 
-		ButtMissileBlock.face = ButtMissileBlock.index =
-				NORMALIZE_FACING (base_rear + spread[i]);
-		ButtMissile = initialize_missile (&ButtMissileBlock);
-		if (ButtMissile)
-		{
-			ELEMENT *ButtPtr;
+		LockElement (ButtMissile, &ButtPtr);
+		ButtPtr->turn_wait = TRACK_WAIT;
+		SetElementStarShip (ButtPtr, StarShipPtr);
 
-			LockElement (ButtMissile, &ButtPtr);
-			ButtPtr->turn_wait = TRACK_WAIT;
-			SetElementStarShip (ButtPtr, StarShipPtr);
+		ProcessSound (SetAbsSoundIndex (
+					/* LAUNCH_BUTT_MISSILE */
+				StarShipPtr->RaceDescPtr->ship_data.ship_sounds, 1), ButtPtr);
 
-			if (i == 0)
-				ProcessSound (SetAbsSoundIndex (
-						/* LAUNCH_BUTT_MISSILE */
-						StarShipPtr->RaceDescPtr->ship_data.ship_sounds, 1), ButtPtr);
-
-			UnlockElement (ButtMissile);
-			PutElement (ButtMissile);
-		}
+		UnlockElement (ButtMissile);
+		PutElement (ButtMissile);
 	}
 }
 
@@ -265,10 +255,10 @@ initialize_standard_missile (ELEMENT *ShipPtr, HELEMENT MissileArray[])
 {
 	STARSHIP *StarShipPtr;
 	MISSILE_BLOCK MissileBlock;
-	COUNT perp_angle;
-	SIZE side_x, side_y;
 
 	GetElementStarShip (ShipPtr, &StarShipPtr);
+	MissileBlock.cx = ShipPtr->next.location.x;
+	MissileBlock.cy = ShipPtr->next.location.y;
 	MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
 	MissileBlock.face = MissileBlock.index = StarShipPtr->ShipFacing;
 	MissileBlock.sender = ShipPtr->playerNr;
@@ -280,20 +270,9 @@ initialize_standard_missile (ELEMENT *ShipPtr, HELEMENT MissileArray[])
 	MissileBlock.life = MISSILE_LIFE;
 	MissileBlock.preprocess_func = NULL;
 	MissileBlock.blast_offs = MISSILE_OFFSET;
-
-	perp_angle = FACING_TO_ANGLE (MissileBlock.face) + QUADRANT;
-	side_x = COSINE (perp_angle, SPATHI_SIDE_OFFSET);
-	side_y = SINE (perp_angle, SPATHI_SIDE_OFFSET);
-
-	MissileBlock.cx = ShipPtr->next.location.x + side_x;
-	MissileBlock.cy = ShipPtr->next.location.y + side_y;
 	MissileArray[0] = initialize_missile (&MissileBlock);
 
-	MissileBlock.cx = ShipPtr->next.location.x - side_x;
-	MissileBlock.cy = ShipPtr->next.location.y - side_y;
-	MissileArray[1] = initialize_missile (&MissileBlock);
-
-	return (2);
+	return (1);
 }
 
 static void

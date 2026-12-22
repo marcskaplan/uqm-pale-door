@@ -170,14 +170,14 @@ SYREEN_WAVE1_OVERRIDES = {
     "HERES_REWARD": (
         "Fair enough, Captain. We both know the assault on the Threshold might be a one-way flight.\n"
         "Step off open channels and meet me inside Faraday Chamber Zero -- there is something about\n"
-        "Below and the Orz you need to see before you sail into Crateris..."
+        "Below and the Orz you need to see before you sail into Alpha Plumbline..."
     ),
     "bye_after_vault": "Watch your flank out there, Archivist Vance.",
     "GOODBYE_AFTER_VAULT": "Clear skies and loud static, Captain. We'll meet again at the Long Door Home.",
     "what_now_after_ambush": "Now that the Echo fleet is airborne, what's our next move against the Threshold?",
     "DO_THIS_AFTER_AMBUSH": (
         "With our Echoes flying from the Lantern Dockyard, the board is set for the endgame, Captain.\n"
-        "Awaken the Lattice Architects at Procyon with the Flare Stabilizer, fuse the Veshari\n"
+        "Awaken the Lattice Architects at Delta Lattice via two Rainbow Worlds, fuse the Veshari\n"
         "Harmonic Core into your Vanguard's spine, and break the Stillness at the Threshold.\n"
         "No human ship could ever out-brawl Below alone -- strike with all Five Anchors in unison!"
     ),
@@ -398,9 +398,9 @@ SPATHI_WAVE1_OVERRIDES = {
     ),
     "what_blaze_of_glory": "Wait -- what did you hear about the old worlds out past the rim?",
     "BLAZE_IS": (
-        "My scanners caught echoes of a garrison out at Delta Gorno that blew up their OWN sun\n"
-        "just to singe an approaching Stillness armada! Can you imagine?!\n"
-        "Blowing up your own star instead of running away at maximum warp?! Pure lunacy! (Snork!)"
+        "My scanners caught echoes of a garrison out at <% comm.getStarName(\"Gamma Helioshard\", \"maidens\") %> that overloaded their OWN\n"
+        "relay core just to singe an approaching Stillness armada! Can you imagine?!\n"
+        "Blowing up your own station instead of running away at maximum warp?! Pure lunacy! (Snork!)"
     ),
     "what_about_moonbase": "Did you check out that glowing Rift Relay on Lantern Tether?",
     "SET_UP_BASE": (
@@ -411,8 +411,8 @@ SPATHI_WAVE1_OVERRIDES = {
     "what_about_ilwrath": "Are any other Orion species stranded out here in the Pale Drift?",
     "ABOUT_ILWRATH": (
         "You're the only ship that just crossed the Pale Door, Captain -- everyone else has been here\n"
-        "for years! Caretaker Laleel's ancient Lantern, Trader Krell's roaming Bridge-Ship, my panicking\n"
-        "cousins, Orz poking tentacles up at Smiling Reef, AND human radio static hiding out past Betelgeuse!"
+        "for years! Caretaker Laleel's ancient Lantern, Trader Krell's Deep-Rim Bridge-Ship, my panicking\n"
+        "cousins, Orz poking tentacles up at Alpha Ephemeris, AND human radio static out at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>!"
     ),
     "what_about_other_spathi": "Wait -- how did OTHER Spathi end up in the Pale Drift before me?!",
     "really_thousands": "Come on, Clench -- how many ships are in your refuge?",
@@ -442,13 +442,13 @@ SPATHI_WAVE1_OVERRIDES = {
     "how_many_crew": "How many Spathi are actually crammed inside that Eluder?",
     "JUST_ME": (
         "All right, all right, you caught me! My tactical bluff has collapsed!\n"
-        "Normally an Eluder carries a full nervous crew, yet right now it's just me, my twin\n"
-        "forward blasters, my double rear homing torpedoes, and three crates of emergency comfort-kelp!\n"
+        "Normally an Eluder carries a full nervous crew, yet right now it's just me, my trusty\n"
+        "forward blaster, my rear B.U.T.T. homing torpedoes, and three crates of emergency comfort-kelp!\n"
         "Being all alone in the Pale Drift is deeply bad for my blood pressure, Captain!"
     ),
     "THOUSANDS": (
         "Dozens -- nay, HUNDREDS of elite, battle-hardened Spathi commandos pacing these corridors,\n"
-        "all waiting for my word to unleash twin blasters and double rear torpedoes!\n"
+        "all waiting for my word to unleash our forward blaster and rear B.U.T.T. torpedoes!\n"
         "(Please don't run a bioscan, Captain...)"
     ),
     "full_of_monsters": "The Pale Drift is full of Void-Shards and Still Zones. Aren't you terrified sitting here alone?",
@@ -554,7 +554,7 @@ SPATHI_WAVE1_OVERRIDES = {
     "UMGAH_TRICK": (
         "Pure, weaponized cowardice, Captain!\n"
         "Years ago when the Ultimate Retreat Flotilla tumbled into the Pale Drift, our High Council immediately\n"
-        "upgraded their Eluders with twin blasters and DOUBLE rear homing torpedoes --\n"
+        "kept their trusty Eluders tuned with forward blasters and rear B.U.T.T. homing torpedoes --\n"
         "and cranked their orbital warning buoys to 400 percent power to fake a huge territory circle!\n"
         "Plus we never, EVER answer creepy whispers from Below. Works like a charm!"
     ),
@@ -578,7 +578,7 @@ SPATHI_WAVE1_OVERRIDES = {
         "Darn tootin'! Look around the Pale Drift, Captain: half the brave heroic civilizations\n"
         "went Numb, while the panicking Spathi are still kicking and fully caffeinated!"
     ),
-    "wanna_fight": "Want to test those new double rear torpedoes against us?",
+    "wanna_fight": "Want to test those rear B.U.T.T. torpedoes against us?",
     "YES_WE_DO": "Er... sure! Totally fearless! Ready to rumble!",
     "so_lets_fight": "Great -- weapons hot!",
     "OK_LETS_FIGHT": "Yeah! Right after I finish polishing my panic button! Any second now!",
@@ -661,7 +661,7 @@ COMMANDER_WAVE1_OVERRIDES = {
         "Captain. Mine radioactive ore from the inner planets of Lantern Prime and hurry back!"
     ),
     "THATS_IMPOSSIBLE": (
-        "A survey patrol near <% comm.getStarName(\"Vela\", \"start colony\") %>?\n"
+        "A survey patrol near <% comm.getStarName(\"Pilotstar\", \"start colony\") %>?\n"
         "Captain, our Watchers recognized that Precursor hull the instant it dropped through\n"
         "the Pale Door alone -- you are the veteran who broke the Sa-Matra."
     ),
@@ -681,7 +681,7 @@ COMMANDER_WAVE1_OVERRIDES = {
     ),
     "ACKNOWLEDGE_SECRET": (
         "Yes -- long before the Pale Door opened, our Watchers tracked that Precursor hull\n"
-        "all the way from <% comm.getStarName(\"Vela\", \"start colony\") %> to Sol.\n"
+        "all the way from <% comm.getStarName(\"Pilotstar\", \"start colony\") %> to Sol.\n"
         "Now tell me straight, Captain: are you ready to stand with the Lantern against the Stillness?"
     ),
     "ABOUT_BASE": (
@@ -736,7 +736,7 @@ COMMANDER_WAVE1_OVERRIDES = {
     "plumb_out": "Bad news -- our holds are empty of radioactives right now.",
     "we_are_vindicator": (
         "I am the Captain of the <% state.sis.getShipName() %> -- "
-        "we were investigating the widening rift near <% comm.getStarName(\"Vela\", \"start colony\") %>."
+        "we were investigating the widening rift near <% comm.getStarName(\"Pilotstar\", \"start colony\") %>."
     ),
     "first_give_info": "I need a full briefing on the Pale Drift first, Laleel.",
     "we_must_go_now": "We're undocking now -- we'll check back in shortly.",
