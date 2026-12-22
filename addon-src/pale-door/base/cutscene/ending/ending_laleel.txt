@@ -1,0 +1,238 @@
+#(Beyond the Pale Door 8.0 -- Epilogue I — Laleel's Seal (Safe, Trapped))
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Epilogue music)
+MUSIC addons/pale-door/base/music/space-sanctuary.ogg
+
+#(Epilogue art pack)
+ANI addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Epilogue art pack HD)
+ANI4X addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Panel 1)
+TFC FCA030
+
+#(Draw frame)
+DRAW 3
+
+#(Fade in)
+FTC 700
+
+#(Heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Heading)
+TFI EPILOGUE I: LALEEL'S SEAL
+
+#(Hold banner)
+WAIT 2400
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Inside the True Threshold Heart,
+you chose Caretaker Laleel's path:
+close the cellar door for good.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI The Fused Harmonic Core collapsed
+your 2155 tuning-fork pitch into
+an unbreakable amber-gold lock.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 2)
+TFC D89838
+
+#(Draw frame)
+DRAW 0
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI The Pale Door sealed shut behind
+you -- cutting off the road back
+to Sol, forty thousand LY away.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 0
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI For the first time in two hundred
+years, Caretaker Laleel clicked
+The Lantern's nightlight off.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 0
+
+#(Gap)
+WAIT 300
+
+#(Beat 3)
+TFI 'No more drafts, Captain Reyes.'
+Across the Drift, every [STATIC]
+star flared back to warm gold.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 0
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 3)
+TFC 60B8C8
+
+#(Draw frame)
+DRAW 4
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI You never saw Earth again -- yet
+Veshari bells, Mycelid roots, and
+Vance's Echoes grew a new home.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI A safe, quiet sanctuary sealed
+forever from Below... with two
+chipped tea mugs on the bridge.
+
+#(Wait)
+WAIT 4200
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(End of faction epilogue)

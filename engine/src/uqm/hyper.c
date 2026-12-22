@@ -1674,40 +1674,68 @@ ProcessEncounter (ENCOUNTER *EncounterPtr, POINT *puniverse,
 		{	// This is an encounter that did not collide with flagship
 			// The colliding encounter does not move
 			COUNT cur_facing, delta_facing;
+			BOOLEAN stealthBlind = FALSE;
+
+			/* Pale Drift 8.0: Low-Echo Stealth Hull slips past Under-Space hunters! */
+			if (inUnderSpace () && PD8_IsStealthHull ())
+			{
+				SDWORD sdx = puniverse->x - EncounterPtr->loc_pt.x;
+				SDWORD sdy = puniverse->y - EncounterPtr->loc_pt.y;
+				if (sdx * sdx + sdy * sdy > 150L * 150L)
+				{
+					stealthBlind = TRUE;
+					PD8_SET (PD8_STEALTH_RUN_BONUS);
+				}
+			}
 
 			cur_facing = ANGLE_TO_FACING (
 					GetVelocityTravelAngle (&ElementPtr->velocity));
-			delta_facing = NORMALIZE_FACING (cur_facing - ANGLE_TO_FACING (
-					ARCTAN (puniverse->x - EncounterPtr->loc_pt.x,
-					puniverse->y - EncounterPtr->loc_pt.y)));
-			if (delta_facing || (delta_x == 0 && delta_y == 0))
-			{
-				SIZE speed;
-
 #define ENCOUNTER_TRACK_WAIT 3
-				speed = RaceHyperSpeed (EncounterPtr->race_id);
-				if (delta_facing < ANGLE_TO_FACING (HALF_CIRCLE))
-					--cur_facing;
-				else
-					++cur_facing;
-				if (NORMALIZE_FACING (delta_facing
-						+ ANGLE_TO_FACING (OCTANT))
-						> ANGLE_TO_FACING (QUADRANT))
+			if (stealthBlind)
+			{
+				/* Hunter drifts aimlessly away from quiet hull */
+				SIZE speed = RaceHyperSpeed (EncounterPtr->race_id) >> 1;
+				COUNT wander = FACING_TO_ANGLE (NORMALIZE_FACING (cur_facing + 1));
+				SetVelocityComponents (&ElementPtr->velocity,
+						COSINE (wander, speed),
+						SINE (wander, speed));
+				GetNextVelocityComponents (&ElementPtr->velocity,
+						&delta_x, &delta_y, 1);
+				ElementPtr->thrust_wait = ENCOUNTER_TRACK_WAIT * 3;
+			}
+			else
+			{
+				delta_facing = NORMALIZE_FACING (cur_facing - ANGLE_TO_FACING (
+						ARCTAN (puniverse->x - EncounterPtr->loc_pt.x,
+						puniverse->y - EncounterPtr->loc_pt.y)));
+				if (delta_facing || (delta_x == 0 && delta_y == 0))
 				{
+					SIZE speed;
+
+					speed = RaceHyperSpeed (EncounterPtr->race_id);
 					if (delta_facing < ANGLE_TO_FACING (HALF_CIRCLE))
 						--cur_facing;
 					else
 						++cur_facing;
-					speed >>= 1;
-				}
-				cur_facing = FACING_TO_ANGLE (cur_facing);
-				SetVelocityComponents (&ElementPtr->velocity,
-						COSINE (cur_facing, speed),
-						SINE (cur_facing, speed));
-				GetNextVelocityComponents (&ElementPtr->velocity,
-						&delta_x, &delta_y, 1);
+					if (NORMALIZE_FACING (delta_facing
+							+ ANGLE_TO_FACING (OCTANT))
+							> ANGLE_TO_FACING (QUADRANT))
+					{
+						if (delta_facing < ANGLE_TO_FACING (HALF_CIRCLE))
+							--cur_facing;
+						else
+							++cur_facing;
+						speed >>= 1;
+					}
+					cur_facing = FACING_TO_ANGLE (cur_facing);
+					SetVelocityComponents (&ElementPtr->velocity,
+							COSINE (cur_facing, speed),
+							SINE (cur_facing, speed));
+					GetNextVelocityComponents (&ElementPtr->velocity,
+							&delta_x, &delta_y, 1);
 
-				ElementPtr->thrust_wait = ENCOUNTER_TRACK_WAIT;
+					ElementPtr->thrust_wait = ENCOUNTER_TRACK_WAIT;
+				}
 			}
 		}
 		EncounterPtr->log_x += delta_x;
@@ -1907,9 +1935,9 @@ SeedUniverse (void)
 	{
 		static COUNT usFrames = 0;
 		int echo = PD5_GetEchoLevel ();
-		COUNT spawnMod = (COUNT)(echo >= 9 ? 260 : (540 - echo * 28));
+		COUNT spawnMod = (COUNT)(echo <= 3 ? 1800 : (echo >= 9 ? 260 : (540 - echo * 28)));
 		arilouSpaceCounter = 0; /* Hide Arilou's silver periodic portal inside Under-Space */
-		if (usFrames == 60)
+		if (usFrames == 60 || (usFrames % 600) == 0)
 		{
 			const char *whisper = PD5_CheckHyperSpaceEcho ();
 			if (whisper)

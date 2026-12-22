@@ -111,7 +111,6 @@ def parse_dialogue_file(path: Path, bespoke_keys: set):
         if tag.startswith("ENUMERATE_") or tag.startswith("COORD_") or tag in (
             "SOLD_LIFE_DATA1", "SOLD_LIFE_DATA2", "SOLD_LIFE_DATA3",
             "SOLD_RAINBOW_LOCATIONS1", "SOLD_RAINBOW_LOCATIONS2", "SOLD_RAINBOW_LOCATIONS3",
-            "SOLD_PRECURSOR_FIND",
             "CREDIT_IS0", "CREDIT_IS1", "NEED_MORE_CREDIT0", "NEED_MORE_CREDIT1",
             "THIS_IS_PROBE_41", "THIS_IS_PROBE_42", "END_LIST_WITH_AND", "STRIP_HEAD",
             "RESCUE_TANKS", "RESCUE_HOME", "HYPNO_TAIL",
@@ -141,7 +140,13 @@ def parse_cutscene_slides(path: Path):
 
 def build_reader_json():
     sys.path.insert(0, str(ROOT / "scripts"))
-    from story import hub_dialogues, faction_dialogues, wave5_scar_of_samatra
+    from story import (
+        hub_dialogues,
+        faction_dialogues,
+        wave5_scar_of_samatra,
+        wave7_unreliable_narrators,
+        wave8_silent_hull,
+    )
 
     dict_lookup = {
         "commander":  hub_dialogues.COMMANDER_OVERRIDES,
@@ -162,16 +167,22 @@ def build_reader_json():
         "umgah":      faction_dialogues.UMGAH_OVERRIDES,
         "probe":      faction_dialogues.PROBE_OVERRIDES,
     }
-    w5_map = {
+    overlay_key_map = {
         "commander": "COMMANDER_OVERRIDES",
         "starbase": "STARBASE_OVERRIDES",
+        "arilou": "ARILOU_OVERRIDES",
+        "melnorme": "MELNORME_OVERRIDES",
         "druuge": "DRUUGE_OVERRIDES",
         "umgah": "UMGAH_OVERRIDES",
         "utwig": "UTWIG_OVERRIDES",
+        "supox": "SUPOX_OVERRIDES",
         "syreen": "SYREEN_OVERRIDES",
+        "urquan": "URQUAN_OVERRIDES",
         "orz": "ORZ_OVERRIDES",
+        "spathi": "SPATHI_OVERRIDES",
         "chmmr": "CHMMR_OVERRIDES",
         "kohrah": "KOHRAH_OVERRIDES",
+        "talkingpet": "TALKINGPET_OVERRIDES",
     }
 
     factions = []
@@ -180,8 +191,15 @@ def build_reader_json():
         if not fpath.exists():
             continue
         bkeys = set(dict_lookup.get(fid, {}).keys())
-        if fid in w5_map and w5_map[fid] in wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS:
-            bkeys |= set(wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS[w5_map[fid]].keys())
+        ov_key = overlay_key_map.get(fid)
+        if ov_key:
+            for ov_dict in (
+                wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS,
+                wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS,
+                wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS,
+            ):
+                if ov_key in ov_dict:
+                    bkeys |= set(ov_dict[ov_key].keys())
         entries = parse_dialogue_file(fpath, bkeys)
         bespoke_cnt = sum(1 for e in entries if e["bespoke"])
         factions.append({
@@ -221,17 +239,20 @@ def build_reader_json():
             })
 
     cutscene_specs = [
-        ("intro",       "Opening — The Pale Door & Vanguard Mk II (~42s)", "base/cutscene/intro/intro.txt",                "Opening Hook",   "/img/cutscene-intro-samatra.jpg"),
-        ("interlude1",  "Interlude I — Act I: The Stillness Frontier",     "base/cutscene/interludes/interlude1.txt",      "Mid-Game Act I", "/img/cutscene-stillness.jpg"),
-        ("interlude2",  "Interlude II — Act II: The Siphon Conspiracy",    "base/cutscene/interludes/interlude2.txt",      "Mid-Game Act II","/img/cutscene-anchors.jpg"),
-        ("interlude3",  "Interlude III — Act II Climax: The Three Realms", "base/cutscene/interludes/interlude3.txt",      "Big Reveal",     "/img/cutscene-intro-realms.jpg"),
-        ("interlude4",  "Interlude IV — Act III: The Shadow Mirage",       "base/cutscene/interludes/interlude4.txt",      "Late Twist",     "/img/cutscene-threshold.jpg"),
-        ("interlude5",  "Interlude V — Finale: Descent into Under-Space",  "base/cutscene/interludes/interlude5.txt",      "Finale Intro",   "/img/cutscene-underspace.jpg"),
-        ("final",       "Victory — Under-Space Heart & Scar Sealed",       "base/cutscene/ending/final.txt",             "Pale Drift 5.0", "/img/cutscene-ending.jpg"),
-        ("deathmarch",  "Game Over — The Pale Silence",                    "base/cutscene/gameover/deathmarch.txt",      "Wave 3 Art",     "/img/cutscene-deathmarch.jpg"),
-        ("defeated",    "Game Over — Vanguard Lost",                       "base/cutscene/gameover/defeated.txt",        "Wave 3 Art",     "/img/cutscene-defeated.jpg"),
-        ("suicide",     "Game Over — Unanchored Core",                     "base/cutscene/gameover/suicide.txt",         "Wave 3 Art",     "/img/cutscene-suicide.jpg"),
-        ("surrendered", "Game Over — Cordon Quarantine",                   "base/cutscene/gameover/surrendered.txt",     "Wave 3 Art",     "/img/cutscene-surrendered.jpg"),
+        ("intro",         "Opening — The Pale Door & Vanguard Mk II (~42s)",      "base/cutscene/intro/intro.txt",              "Opening Hook",   "/img/cutscene-intro-samatra.jpg"),
+        ("interlude1",    "Interlude I — Act I: The Stillness Frontier",          "base/cutscene/interludes/interlude1.txt",    "Mid-Game Act I", "/img/cutscene-stillness.jpg"),
+        ("interlude2",    "Interlude II — Act II: The Siphon Conspiracy",         "base/cutscene/interludes/interlude2.txt",    "Mid-Game Act II","/img/cutscene-anchors.jpg"),
+        ("interlude3",    "Interlude III — Act II Climax: The Amber Graveyard",   "base/cutscene/interludes/interlude3.txt",    "Big Reveal",     "/img/cutscene-intro-realms.jpg"),
+        ("interlude4",    "Interlude IV — Act III: The Shadow Mirage",            "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
+        ("interlude5",    "Interlude V — Finale: Turn Off the Tuning Fork",       "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
+        ("ending_laleel", "Epilogue I — Laleel's Seal (Safe, Trapped)",           "base/cutscene/ending/ending_laleel.txt",     "Ending A · 8.0", "/img/ending-laleel.jpg"),
+        ("ending_krag",   "Epilogue II — Krag's Bleed-Off (Open Trade Route)",    "base/cutscene/ending/ending_krag.txt",       "Ending B · 8.0", "/img/ending-krag.jpg"),
+        ("ending_static", "Epilogue III — Static Cult's Lullaby (Quiet Truce)",   "base/cutscene/ending/ending_static.txt",     "Ending C · 8.0", "/img/ending-static.jpg"),
+        ("final",         "Victory — Default Chronicle Slide Show",               "base/cutscene/ending/final.txt",             "Pale Drift 8.0", "/img/cutscene-ending.jpg"),
+        ("deathmarch",    "Game Over — The Pale Silence",                         "base/cutscene/gameover/deathmarch.txt",      "Wave 3 Art",     "/img/cutscene-deathmarch.jpg"),
+        ("defeated",      "Game Over — Vanguard Lost",                            "base/cutscene/gameover/defeated.txt",        "Wave 3 Art",     "/img/cutscene-defeated.jpg"),
+        ("suicide",       "Game Over — Unanchored Core",                          "base/cutscene/gameover/suicide.txt",         "Wave 3 Art",     "/img/cutscene-suicide.jpg"),
+        ("surrendered",   "Game Over — Cordon Quarantine",                        "base/cutscene/gameover/surrendered.txt",     "Wave 3 Art",     "/img/cutscene-surrendered.jpg"),
     ]
     cutscenes = []
     for cid, title, rel, wave, img in cutscene_specs:

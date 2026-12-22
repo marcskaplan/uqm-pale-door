@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v25';
+const CACHE_VERSION = 'uqm-pale-door-v26';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -39,6 +39,9 @@ const SHELL_ASSETS = [
   '/img/cutscene-defeated.jpg',
   '/img/cutscene-suicide.jpg',
   '/img/cutscene-surrendered.jpg',
+  '/img/ending-laleel.jpg',
+  '/img/ending-krag.jpg',
+  '/img/ending-static.jpg',
 ];
 
 const ENGINE_ASSETS = [

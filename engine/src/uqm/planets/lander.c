@@ -28,9 +28,11 @@
 #include "../gamestr.h"
 #include "../nameref.h"
 #include "../resinst.h"
+#include "../settings.h"
 #include "../setup.h"
 #include "../setupmenu.h"
 #include "../sounds.h"
+#include "../starmap.h"
 #include "../element.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/graphics/drawable.h"
@@ -2700,6 +2702,30 @@ PlanetSide (POINT planetLoc)
 	landerInputState.NextTime = GetTimeCounter () + PLANET_SIDE_RATE;
 	LandingTakeoffSequence (&landerInputState, TRUE);
 	PSD.InTransit = FALSE;
+
+	/* Pale Drift 8.0: Playable [STATIC] star surface glitch payoff! */
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
+		StopMusic ();
+		if (sslot >= 0 && !PD8_IsStaticStarVisited (sslot))
+		{
+			PD8_MarkStaticStarVisited (sslot);
+			DeltaSISGauges (0, 0, 1200);
+			if (PSD.ElementLevel + 5 <= MAX_SCROUNGED)
+			{
+				PSD.ElementAmounts[EXOTIC] += 5;
+				PSD.ElementLevel += 5;
+			}
+			DrawSISMessage (PD8_GetStaticPhantomHail (sslot));
+			DrawStatusMessage ("+1200RU +5EX");
+		}
+		else
+		{
+			DrawSISMessage (PD8_GetStaticPhantomHail (sslot));
+			DrawStatusMessage ("2155 STATIC");
+		}
+	}
 
 	landerInputState.Initialized = FALSE;
 	landerInputState.InputFunc = DoPlanetSide;

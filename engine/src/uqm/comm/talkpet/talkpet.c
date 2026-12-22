@@ -647,6 +647,36 @@ PetDeal (RESPONSE_REF R)
 }
 
 static void
+ChooseFinalePhilosophy (RESPONSE_REF R)
+{
+	if (PLAYER_SAID (R, compel_urquan))
+	{
+		PD8_SetEndingChoice (PD8_ENDING_LALEEL);
+		NPCPhrase (HERE_WE_GO);
+		setSegue (Segue_hostile);
+		return;
+	}
+	else if (PLAYER_SAID (R, compel_that_ship))
+	{
+		PD8_SetEndingChoice (PD8_ENDING_KRAG);
+		NPCPhrase (SAVING_MY_POWER);
+		setSegue (Segue_hostile);
+		return;
+	}
+	else if (PLAYER_SAID (R, im_scared))
+	{
+		PD8_SetEndingChoice (PD8_ENDING_STATIC);
+		NPCPhrase (STUPID_FOP);
+		setSegue (Segue_hostile);
+		return;
+	}
+
+	Response (compel_urquan, ChooseFinalePhilosophy);
+	Response (compel_that_ship, ChooseFinalePhilosophy);
+	Response (im_scared, ChooseFinalePhilosophy);
+}
+
+static void
 Intro (void)
 {
 	BYTE NumVisits;
@@ -669,8 +699,9 @@ Intro (void)
 		}
 		else
 		{
-			NPCPhrase (CYBORG_PEP_TALK);
+			NPCPhrase (HUMAN_PEP_TALK);
 		}
+		ChooseFinalePhilosophy ((RESPONSE_REF)0);
 	}
 	else if (GET_GAME_STATE (READY_TO_CONFUSE_URQUAN))
 	{

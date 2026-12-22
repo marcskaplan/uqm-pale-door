@@ -64,10 +64,12 @@ Hull looks cleaner than when you tumbled through the draft, Captain --
 though your reactor's humming a familiar 2155 note I'd rather not hear.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Keep your boots dry and watch
-your Echo meter: every Hellfire cannon or Antimatter thrower you bolt
-onto Vanguard Mk II rings right down into Under-Space. Offload ore,
-refine fuel in CARGO, or check your Arc briefings whenever you're ready.
+The Lantern docks are green, Captain. Check OUTFIT VANGUARD to browse
+all 33 Pale Drift hull modules -- go loud with exotic heavy weapons,
+or strip down and mount Stealth Dampers (Echo 3 or lower) to slip
+past Under-Space hunters and parley calmly at Alpha Plumbline. And
+if a frontier star dims to [STATIC], try visiting it -- your 2155
+Vindicator still leaves ghosts on those dead frequencies.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Mind the hallway drafts, Captain. And if the hull starts humming 2155
@@ -188,10 +190,14 @@ Always check your orange fuel gauge before crossing wide gaps in the Pale Drift.
 If you ever run dry deep in the cluster, Trader Krell's Melnorme Bridge-Ship can sell emergency fuel.
 
 #(ABOUT_MODULES) starbase-052.ogg
-Our drydock fits genuine Pale Drift war-tech -- Antimatter Bomb Throwers,
-Drift-Core Refineries, and Krell's Hellfire Plasma or Singularity Lances.
-Fair warning, Captain: your Mk II hull resonates with every high-output
-coil you bolt on. Stronger firepower makes Under-Space hear you coming.
+Good news from drydock, Captain: we tripled your refit catalog to
+THIRTY-THREE hull modules! Alongside Hellfire Plasma and Antimatter
+Bombs, you can cycle right through Phase Needles, Echo Beams, Ion
+Disruptors, Graviton Flak, Void Torpedoes, Chmmr Prism Lances,
+Abyssal Maws, Phase Cloaks, EMP Novas, Drone Bays, and Cryo-Pods!
+Even better -- bolt on Acoustic Baffles, Faraday Shrouds, or Null-
+Echo Skin to DROP your Sa-Matra Echo to 3 or lower. A silent hull
+slips past Under-Space hunters and calms Alpha Plumbline peacefully!
 
 #(ABOUT_CREW) starbase-053.ogg
 Several hundred volunteer Earth officers, Arilou technicians, and rescued Drift spacers
@@ -369,9 +375,23 @@ forged the Stillness Ward -- visit the Orz at <% comm.getStarName("Gamma Vulpecu
 <% comm.getStarName("Delta Vulpeculae", "taalo protector") %> to recover it!
 
 #(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
-For ten thousand years, the Arilou slipped into human skies in silver skiffs -- nudging your curiosity,
-preserving that wild creative static in your minds. We always feared the day Below would wake.
-Now that day has come.
+...Set the ring on the table, Captain Reyes. Let me turn the kettle
+off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
+
+Yes. In 2156 -- a year after you shattered the Sa-Matra -- pieces of
+your original Vindicator fell straight through the cracked floor of
+QuasiSpace and froze in the Amber Graveyard. I was Warden Four back
+then. I went down in an unshielded skiff, pulled your bridge signet
+off the amber shelf, and stamped Order 44-Null over the whole incident
+so Earth would never see how badly the ceiling had split.
+
+When the Pale Door snapped onto your Vanguard Mk II in 2159, I knew
+it was my fault for leaving that cellar door half-latched. I kept
+The Lantern's nightlight burning out of guilt, and I pushed you out
+into the dark because I was too scared to go back downstairs myself.
+Here -- take 3,000 RU from my locked Warden vault, and take the full
+truth with you to the True Heart. Whether you choose my Seal, Krag's
+Bleed-Off, or the Cult's Lullaby... I won't lie to you again.
 
 #(OK_ENOUGH_ANCIENT) starbase-095.ogg
 Would you like another historical entry from the Lantern library?
@@ -894,7 +914,7 @@ What left the Five Harmonic Anchors behind in the Pale Drift?
 What happened to the civilizations that lived here before the Bleed?
 
 #(aliens_on_earth)
-Why did the Arilou Watchers watch over Earth for millennia?
+[SHOW 2155 VINDICATOR SIGNET] Krell fished my old 2155 bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.
 
 #(enough_ancient)
 Fascinating -- let's return to mission operations.

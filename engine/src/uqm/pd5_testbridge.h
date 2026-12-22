@@ -29,8 +29,13 @@ enum
 	PD5_TCMD_ENTER_PLOT_STAR = 12, /* a1 = gendef plot index (0..NUM_PLOTS-1) */
 	PD5_TCMD_SET_PD5_FLAG = 13,    /* a1 = PD5_* bitmask, a2 = 1 set / 0 clr / 99 victory */
 	PD5_TCMD_LANDER_ACTION = 14,   /* a1 = 1 takeoff / 2 warp-to-blip (a2=0 min,1 eng,2 bio) */
-	PD5_TCMD_START_SKIRMISH = 15,  /* a1 = RACE_ID, a2 = 1 cyborg awesome AI */
-	PD5_TCMD_ADVANCE_SILENCE = 16, /* a1 = delta (>0 advance, <0 set absolute -a1) */
+	PD5_TCMD_START_SKIRMISH = 15,        /* a1 = RACE_ID, a2 = 1 cyborg awesome AI */
+	PD5_TCMD_ADVANCE_SILENCE = 16,       /* a1 = delta (>0 advance, <0 set absolute -a1) */
+	PD5_TCMD_EQUIP_STEALTH_KIT = 17,     /* strip loud bays & fit Low-Echo Stealth Hull (Echo <= 3) */
+	PD5_TCMD_EQUIP_EXOTIC_ARSENAL = 18,  /* equip Pale Drift 8.0 showcase exotic weapons/specials */
+	PD5_TCMD_WARP_STATIC_STAR = 19,      /* ensure Silence >= 1 & warp into dimmed [STATIC] star a1 */
+	PD5_TCMD_SET_ENDING = 20,            /* a1 = 1 Laleel Seal / 2 Krag Bleed-Off / 3 Static Lullaby */
+	PD5_TCMD_START_HEART_FINALE = 21,    /* enter True Threshold Heart 3-way finale choice + victory */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

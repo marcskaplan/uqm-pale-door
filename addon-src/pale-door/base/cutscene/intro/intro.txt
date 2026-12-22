@@ -76,7 +76,7 @@ DRAW 1
 WAIT 250
 
 #(Title beat 2)
-TFI Pale Drift 7.0 -- The Un-Erased Captain
+TFI Pale Drift 8.0 -- Silent Hull, Loud Ghosts
 An original sequel on UQM MegaMod 0.8.5
 
 #(Wait)

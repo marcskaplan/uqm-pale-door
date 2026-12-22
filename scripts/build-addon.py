@@ -330,7 +330,43 @@ def build_interlude_script(interlude: dict) -> str:
     return "".join(parts)
 
 
+def build_epilogue_script(epilogue: dict) -> str:
+    """Emit a ~28-32s Pale Drift 8.0 Faction-Shaped Epilogue presentation script."""
+    parts = [
+        f"#(Beyond the Pale Door 8.0 -- {epilogue['title']})\n",
+        "#(Clear full screen)\nDIMS 320 240\n\n#(Clear)\nCLS\n\n",
+        "#(Sequence dimensions)\nDIMS 320 200\n\n#(Black out)\nFTB 0\n\n",
+        "#(Text colors)\nTC FFFFFF\n\n#(Back)\nTBC 000000\n\n#(Effect)\nTE TRACED\n\n",
+        "#(Load fonts)\nFONT1X 0 base/fonts/starcon.fon\n\n#(Load slide font)\nFONT1X 1 base/fonts/slides.fon\n\n",
+        "#(Load HD fonts)\nFONT4X 0 addons/mm-hd/fonts/starcon.fon\n\n#(Load HD slide font)\nFONT4X 1 addons/mm-hd/fonts/slides.fon\n\n",
+        f"#(Epilogue music)\nMUSIC {epilogue['music']}\n\n",
+        "#(Epilogue art pack)\nANI addons/pale-door/base/cutscene/ending/epilogues.ani\n\n",
+        "#(Epilogue art pack HD)\nANI4X addons/pale-door/base/cutscene/ending/epilogues.ani\n\n",
+    ]
+    for p_idx, panel in enumerate(epilogue["panels"]):
+        frame = panel["frame"]
+        tfc = panel["tfc"]
+        parts.append(f"#(Panel {p_idx + 1})\nTFC {tfc}\n\n#(Draw frame)\nDRAW {frame}\n\n#(Fade in)\nFTC 700\n\n")
+        if panel.get("heading"):
+            parts.extend([
+                "#(Heading font)\nFONT 0\n\n#(Center banner)\nTVA M\n\n",
+                f"#(Heading)\nTFI {panel['heading']}\n\n#(Hold banner)\nWAIT 2400\n\n#(Fade banner)\nTFO\n\n",
+                f"#(Clean frame)\nDRAW {frame}\n\n#(Pause)\nWAIT 300\n\n",
+            ])
+        parts.append("#(Body font)\nFONT 1\n\n#(Top align)\nTVA T\n\n")
+        for b_idx, (txt, wait_ms) in enumerate(panel["beats"]):
+            parts.append(f"#(Beat {b_idx + 1})\nTFI {txt}\n\n#(Wait)\nWAIT {wait_ms}\n\n#(Fade text)\nTFO\n\n")
+            parts.append(f"#(Clean frame)\nDRAW {frame}\n\n")
+            if b_idx + 1 < len(panel["beats"]):
+                parts.append("#(Gap)\nWAIT 300\n\n")
+        parts.append("#(Hold)\nWAIT 350\n\n#(Fade panel)\nFTB 700\n\n")
+    parts.append("#(End of faction epilogue)\n")
+    return "".join(parts)
+
+
 def build_cutscenes(z: zipfile.ZipFile):
+    from story import wave8_silent_hull
+
     intro_out = build_tight_intro_script()
     write_text("base/cutscene/intro/intro.txt", intro_out)
     print(f"  [OK] base/cutscene/intro/intro.txt (tight {len(world.INTRO_TFI_REPLACEMENTS)}-beat ~42s opening + custom Pale Drift art & OGG)")
@@ -341,7 +377,7 @@ def build_cutscenes(z: zipfile.ZipFile):
     print(f"  [OK] base/cutscene/interludes/interlude1..{len(world.STORY_INTERLUDES)}.txt ({len(world.STORY_INTERLUDES)} interspersed mid-game story cutscenes)")
 
     ending_out = "\n".join([
-        "#(=========== Pale Door 5.0 Ending Sequence =========================)",
+        "#(=========== Pale Door 8.0 Ending Sequence =========================)",
         "",
         "#(Clear entire screen first)",
         "DIMS 320 240",
@@ -352,7 +388,7 @@ def build_cutscenes(z: zipfile.ZipFile):
         "#(Set sequence dimensions)",
         "DIMS 320 200",
         "",
-        "#(Pale Door 5.0 Final Slide Show)",
+        "#(Pale Door 8.0 Default Final Slide Show)",
         "CALL addons/pale-door/base/cutscene/ending/final.txt",
         "",
         "#(***************************** The End *****************************)",
@@ -367,7 +403,11 @@ def build_cutscenes(z: zipfile.ZipFile):
         rewrite_cutscene_tfi(final_raw, world.FINAL_TFI_REPLACEMENTS, "final.txt")
     )
     write_text("base/cutscene/ending/final.txt", final_out)
-    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt ({len(world.FINAL_TFI_REPLACEMENTS)} TFI slides + custom Pale Drift art & OGG)")
+
+    for epilogue in wave8_silent_hull.FACTION_EPILOGUES:
+        rel_path = f"base/cutscene/ending/{epilogue['slug']}.txt"
+        write_text(rel_path, build_epilogue_script(epilogue))
+    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt + {len(wave8_silent_hull.FACTION_EPILOGUES)} faction-shaped epilogues (Laleel / Krag / Static Cult)")
 
     for rel_path, repls in world.GAMEOVER_TFI_OVERRIDES.items():
         go_raw = z.read(rel_path).decode("utf-8")
@@ -486,7 +526,7 @@ def build_dialogues(z: zipfile.ZipFile):
         "PROBE_OVERRIDES": faction_dialogues.PROBE_OVERRIDES,
     }
 
-    from story import wave5_scar_of_samatra, wave7_unreliable_narrators
+    from story import wave5_scar_of_samatra, wave7_unreliable_narrators, wave8_silent_hull
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
 
@@ -496,6 +536,8 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS:
             overrides.update(wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS:
+            overrides.update(wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")

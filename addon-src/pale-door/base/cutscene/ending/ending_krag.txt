@@ -1,0 +1,238 @@
+#(Beyond the Pale Door 8.0 -- Epilogue II — Krag's Controlled Bleed-Off (Open Trade Route Home))
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Epilogue music)
+MUSIC addons/pale-door/base/cutscene/ending/victoryf.ogg
+
+#(Epilogue art pack)
+ANI addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Epilogue art pack HD)
+ANI4X addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Panel 1)
+TFC E87828
+
+#(Draw frame)
+DRAW 3
+
+#(Fade in)
+FTC 700
+
+#(Heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Heading)
+TFI EPILOGUE II: KRAG'S BLEED-OFF
+
+#(Hold banner)
+WAIT 2400
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Inside the True Threshold Heart,
+you trusted Factor Krag's frantic
+Section 4 pressure spreadsheets.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Instead of slamming the rift shut,
+you rewrote the Abyssal Siphon as
+a permanent vented highway.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 3
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 2)
+TFC E06820
+
+#(Draw frame)
+DRAW 1
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI It was loud. It was messy. Three
+pressure valves blew sparks across
+QuasiSpace -- AND IT HELD.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 1
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Within a month, Korrak barges,
+Earth freighters, and Veshari
+bells queued at Toll Gate One.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 1
+
+#(Gap)
+WAIT 300
+
+#(Beat 3)
+TFI Krag sent you a barrel of foundry
+cider, a Section 4 Compliance
+Waiver, and an invoice for fuel.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 1
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 3)
+TFC 50A8E8
+
+#(Draw frame)
+DRAW 4
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Your 2155 echo vanished, the
+Amber Graveyard stabilized, and
+Vanguard Mk II flew home to Sol!
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Not a spotless miracle -- just a
+working, tariff-laden bridge kept
+running by stubborn engineers.
+
+#(Wait)
+WAIT 4200
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(End of faction epilogue)

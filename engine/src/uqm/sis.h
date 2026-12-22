@@ -95,6 +95,16 @@ enum
 #define EMPTY_SLOT NUM_MODULES
 #define NUM_BOMB_MODULES 10
 
+/* Pale Drift 8.0: 22 extended hull modules (IDs 32..53) -> 33 hull modules total (3x!) */
+#define PD8_MOD_FIRST 32
+#define PD8_MOD_COUNT 22
+#define PD8_MOD_LAST  (PD8_MOD_FIRST + PD8_MOD_COUNT - 1)
+#define IS_EMPTY_SLOT_ID(x) ((x) >= EMPTY_SLOT && (x) <= EMPTY_SLOT + 3)
+#define IS_VALID_MODULE(x)  ((x) < EMPTY_SLOT || ((x) >= PD8_MOD_FIRST && (x) <= PD8_MOD_LAST))
+#define PD8_CRYO_POD_CAPACITY   75
+#define PD8_COMPRESS_CAPACITY   1000
+#define PD8_MEGATANK_CAPACITY   (150 * FUEL_TANK_SCALE)
+
 #define SAFE_PAD SAFE_NEG (3)
 
 #define DRIVE_SIDE_X (RES_SCALE (31) - SAFE_PAD)

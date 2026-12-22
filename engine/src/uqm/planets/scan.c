@@ -266,8 +266,16 @@ PrintCoarseScanPC (void)
 	t.pStr = buf;
 	t.CharCount = (COUNT)~0;
 
-	SetContextForeGroundColor (optWhichCoarseScan ?
-			SCAN_INFO_COLOR : SCAN_PC_TITLE_COLOR);
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		snprintf (buf, sizeof (buf), "[STATIC] 2155 ECHO ANOMALY");
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
+	}
+	else
+	{
+		SetContextForeGroundColor (optWhichCoarseScan ?
+				SCAN_INFO_COLOR : SCAN_PC_TITLE_COLOR);
+	}
 	SetContextFont (MicroFont);
 
 	BatchGraphics ();
@@ -297,7 +305,9 @@ PrintCoarseScanPC (void)
 	utf8StringCopy (buf, sizeof (buf), ORBITSCAN_TEXT (2));
 	PrintScanTitlePC (&t, buf, LEFT_SIDE_BASELINE_X_PC); // "Atmo: "
 
-	if (pSolarSysState->SysInfo.PlanetInfo.AtmoDensity
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		utf8StringCopy (buf, sizeof (buf), "NULL/STATIC");
+	else if (pSolarSysState->SysInfo.PlanetInfo.AtmoDensity
 			== GAS_GIANT_ATMOSPHERE)
 		utf8StringCopy (buf, sizeof (buf), ORBITSCAN_TEXT (3)); // "Super Thick"
 	else if (pSolarSysState->SysInfo.PlanetInfo.AtmoDensity == 0)
@@ -314,9 +324,12 @@ PrintCoarseScanPC (void)
 	utf8StringCopy (buf, sizeof (buf), ORBITSCAN_TEXT (6));
 	PrintScanTitlePC (&t, buf, LEFT_SIDE_BASELINE_X_PC); // "Temp: "
 
-	snprintf (buf, sizeof (buf), "%d%s c",
-			pSolarSysState->SysInfo.PlanetInfo.SurfaceTemperature,
-			STR_DEGREE_SIGN);
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		snprintf (buf, sizeof (buf), "-2155%s [ECHO]", STR_DEGREE_SIGN);
+	else
+		snprintf (buf, sizeof (buf), "%d%s c",
+				pSolarSysState->SysInfo.PlanetInfo.SurfaceTemperature,
+				STR_DEGREE_SIGN);
 
 	if (optHazardColors) // Planet Temperature
 		HazardCase (LAVASPOT_DISASTER);
@@ -439,7 +452,15 @@ PrintCoarseScan3DO (void)
 	t.baseline.y = SCAN_TITLE_Y;
 	t.pStr = buf;
 	t.CharCount = (COUNT)~0;
-	SetContextForeGroundColor (SCAN_INFO_COLOR);
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		snprintf (buf, sizeof (buf), "[STATIC] 2155 ECHO ANOMALY");
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
+	}
+	else
+	{
+		SetContextForeGroundColor (SCAN_INFO_COLOR);
+	}
 	SetContextFont (MicroFont);
 	PrintScanText (&t);
 

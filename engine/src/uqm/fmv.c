@@ -156,11 +156,39 @@ Introduction (void)
 void
 Victory (void)
 {
-	SleepThreadUntil (FadeScreen (FadeAllToBlack, ONE_SECOND / 2));
+	int ending = PD8_GetEndingChoice ();
+	const char *customPath = NULL;
 
-	/* by default we do 3DO cinematics; or PC slides when 3DO files are
-	 * not present */
-	ShowPresentation (FINALPRES_STRTAB);
+	SetContext (ScreenContext);
+	StopMusic ();
+	SleepThreadUntil (FadeScreen (FadeAllToBlack, ONE_SECOND / 2));
+	FlushColorXForms ();
+	FlushInput ();
+
+	if (ending == PD8_ENDING_LALEEL)
+		customPath = "addons/pale-door/base/cutscene/ending/ending_laleel.txt";
+	else if (ending == PD8_ENDING_KRAG)
+		customPath = "addons/pale-door/base/cutscene/ending/ending_krag.txt";
+	else if (ending == PD8_ENDING_STATIC)
+		customPath = "addons/pale-door/base/cutscene/ending/ending_static.txt";
+
+	if (customPath)
+	{
+		log_add (log_Info, "Pale Drift 8.0: Playing Faction-Shaped Epilogue (%d -> %s)",
+				ending, customPath);
+		pd5_test_set_interlude_state (100 + ending);
+		if (!ShowPresentationFile (customPath))
+			ShowPresentation (FINALPRES_STRTAB);
+		pd5_test_set_interlude_state (0);
+	}
+	else
+	{
+		/* by default we do 3DO cinematics; or PC slides when 3DO files are
+		 * not present */
+		pd5_test_set_interlude_state (100);
+		ShowPresentation (FINALPRES_STRTAB);
+		pd5_test_set_interlude_state (0);
+	}
 		
 	FadeScreen (FadeAllToBlack, 0);
 }

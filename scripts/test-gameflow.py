@@ -158,15 +158,30 @@ def exit_cargo_to_ip_flight(page):
 
 
 def wait_for_comm_responses(page, timeout_s: float = 25.0):
-    """Fast-forward spoken Neural AI voice tracks via CANCEL (JumpTrack when optSpeech=true) until comm responses appear."""
+    """Skip any active interlude, auto-HAIL Encounter screen, and advance voice tracks until comm responses appear."""
     deadline = time.time() + timeout_s
+    hailed = False
+    skipped_interludes = set()
     while time.time() < deadline:
         st = page.evaluate("() => window.__uqmTest.getState()")
+        ai = st.get("activeInterlude", 0)
+        if ai > 0:
+            if ai not in skipped_interludes:
+                skipped_interludes.add(ai)
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            time.sleep(0.35)
+            continue
+        if st.get("inEncounter") and not hailed:
+            hailed = True
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+            time.sleep(0.3)
+            continue
         if st.get("inComm") and st.get("responses"):
             return st
-        # Under optSpeech=true, KEY_MENU_CANCEL calls JumpTrack() inside DoTalkSegue!
-        page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
-        time.sleep(0.15)
+        if st.get("inComm"):
+            # Under optSpeech=true, KEY_MENU_CANCEL calls JumpTrack() inside DoTalkSegue!
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+        time.sleep(0.18)
     raise AssertionError(f"Timed out waiting for comm responses (last={page.evaluate('() => window.__uqmTest.getState()')})")
 
 
@@ -180,7 +195,7 @@ def wait_for_starbase_return(page, timeout_s: float = 15.0):
     return page.evaluate(f"() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, {int(timeout_s * 1000)})")
 
 
-def run_suite(base_url: str, shots_dir: Path):
+def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
     shots_dir.mkdir(parents=True, exist_ok=True)
     results = []
 
@@ -203,6 +218,7 @@ def run_suite(base_url: str, shots_dir: Path):
         page.on("pageerror", lambda err: console_errors.append(str(err)))
 
         try:
+          if not only4:
             # ================================================================
             # TEST 1: Chapter 1 — Base Cargo Refinery + Caretaker Laleel Hub
             #         Mineral Offload + Pale Drift Outfit Screen
@@ -426,6 +442,286 @@ def run_suite(base_url: str, shots_dir: Path):
             print("  [PASS] Test 3: Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal!")
             results.append(("Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal", True))
 
+          if True:
+            # ================================================================
+            # TEST 4: Pale Drift 8.0 — 33 Modules, Stealth Mirror Parley,
+            #         Playable [STATIC] Star, Orz Double Camper, Krell Contraband
+            #         -> Secret Laleel Confession & 3-Way Faction Finale!
+            # ================================================================
+            print("\n=== TEST 4: Pale Drift 8.0 (33 Modules, Stealth Parley, [STATIC] Star, Side-Arcs, 3-Way Finale) ===")
+            page.close()
+            page = context.new_page()
+            page.on("pageerror", lambda err: console_errors.append(str(err)))
+            st8 = boot_chapter(page, base_url, chapter=2)
+            dismiss_newgame_naming(page)
+            exit_cargo_to_ip_flight(page) if st8.get("inCargo") else None
+            # Enter IP flight from SolarSysMenu (PC: DOWN x3 -> NAVIGATE -> SELECT)
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 150)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
+
+            st8 = page.evaluate("() => window.__uqmTest.getState()")
+            assert st8.get("totalHullModules") == 33, f"Expected 33 hull modules (3x), got {st8.get('totalHullModules')}"
+            print(f"  Verified 3x Arsenal: totalHullModules={st8['totalHullModules']}!")
+
+            # 4A. Equip Pale Drift 8.0 Exotic Arsenal (Abyssal Maw, Prism Lance, EMP Nova, Drone Bay) + verify Echo & live combat!
+            page.evaluate("() => window.__uqmTest.unlockAllTech()")
+            page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+            st_ex = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  Exotic Arsenal equipped: echo={st_ex['echoLevel']}/10 stealth={st_ex['isStealthHull']} weapons={st_ex['weapons']}")
+            assert st_ex["echoLevel"] >= 8 and not st_ex["isStealthHull"], f"Expected loud Exotic Arsenal, got {st_ex}"
+            assert st_ex["weapons"][0] == 41, f"Expected Abyssal Maw (41) in nose slot, got {st_ex['weapons']}"
+
+            # Live skirmish firing Pale Drift 8.0 Exotic Arsenal (Abyssal Maw / Prism Lance / EMP Nova / Drone Bay)!
+            page.evaluate("() => window.__uqmTest.startSkirmish(21, 1)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle === true, 12000)")
+            time.sleep(2.2)
+            page.screenshot(path=str(shots_dir / "13_pd8_exotic_arsenal_combat.png"))
+            st_btl = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inBattle, 45000)")
+            assert st_btl["crew"] > 0, "Expected Exotic Arsenal Vanguard Mk II to survive skirmish"
+            print(f"  Exotic Arsenal 8.0 combat verified! crew={st_btl['crew']}")
+
+            # 4B. Equip Low-Echo Stealth Kit (Echo <= 3) -> Calm Mirror Vanguard Mk II parley at Alpha Plumbline!
+            page.evaluate("() => window.__uqmTest.equipStealthKit()")
+            st_st = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  Stealth Hull equipped: echo={st_st['echoLevel']}/10 isStealthHull={st_st['isStealthHull']}")
+            assert st_st["isStealthHull"] and st_st["echoLevel"] <= 3, f"Expected Stealth Hull (Echo <= 3), got {st_st}"
+
+            def wait_loaded_skip_interludes(pred_js: str, timeout_s: float = 20.0):
+                deadline = time.time() + timeout_s
+                cancelled_ids = set()
+                while time.time() < deadline:
+                    st_cur = page.evaluate("() => window.__uqmTest.getState()")
+                    ai = st_cur.get("activeInterlude", 0)
+                    if ai > 0:
+                        if ai not in cancelled_ids:
+                            cancelled_ids.add(ai)
+                            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+                        time.sleep(0.35)
+                        continue
+                    if page.evaluate(f"() => ({pred_js})(window.__uqmTest.getState())"):
+                        time.sleep(0.35)
+                        return page.evaluate("() => window.__uqmTest.getState()")
+                    time.sleep(0.2)
+                raise AssertionError(f"Timed out waiting for {pred_js}; last={page.evaluate('() => window.__uqmTest.getState()')}")
+
+            page.evaluate("() => window.__uqmTest.enterPlotStar(29)")  # SAMATRA_DEFINED (Alpha Plumbline)
+            st_ap = wait_loaded_skip_interludes("s => s.loadedPlotIdx === 29 && s.inIpFlight && s.planetCount > 0", 20.0)
+            ru_before_mirror = st_ap["ru"]
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap['plotPlanet']}, {st_ap['plotMoon']})")
+            st_mir = wait_for_comm_responses(page, 25.0)
+            print(f"  Calm Mirror Vanguard Mk II parley opened! responses={st_mir['responses']}")
+            assert any("STEALTH PARLEY" in r or "future Vanguard" in r for r in st_mir["responses"]), (
+                f"Expected Calm Mirror Vanguard parley options, got {st_mir['responses']}"
+            )
+            page.screenshot(path=str(shots_dir / "14_pd8_stealth_mirror_parley.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse(0)")
+            st_mir2 = wait_for_comm_responses(page, 20.0)
+            page.evaluate("() => window.__uqmTest.chooseResponse('Standing down')")
+            # Skip farewell & wait for Shadow Mirage discovery report (zero combat + +2000 RU!)
+            time.sleep(0.5)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_mir_done = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorCalmTalk && s.lastReportText.length >= 40, 20000)")
+            assert st_mir_done["mirrorCalmTalk"], "Expected mirrorCalmTalk=True"
+            assert st_mir_done["ru"] >= ru_before_mirror + 2000, f"Expected +2000 RU calm bonus: {ru_before_mirror} -> {st_mir_done['ru']}"
+            print(f"  Calm Mirror Vanguard Mk II parley passed (0 combat, RU {ru_before_mirror} -> {st_mir_done['ru']})!")
+            # Dismiss Shadow Mirage report cleanly
+            for _ in range(8):
+                st_tmp = page.evaluate("() => window.__uqmTest.getState()")
+                if st_tmp.get("inIpFlight") and not st_tmp.get("inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+                time.sleep(0.25)
+
+            # 4C. Playable [STATIC] Star: dead-quiet phantom hail + glitched orbital scan + surface landing salvage!
+            page.evaluate("() => window.__uqmTest.warpStaticStar(0)")
+            st_ss = wait_loaded_skip_interludes(
+                "s => s.inStaticStar && s.loadedPlotIdx === 0 && s.inIpFlight && s.planetCount > 0 && s.lastPhantomHail.includes('2155:')",
+                20.0,
+            )
+            print(f"  Entered playable [STATIC] star '{st_ss['starName']}'! hail='{st_ss['lastPhantomHail']}'")
+            assert st_ss["inStaticStar"], "Expected inStaticStar=True"
+            assert "2155:" in st_ss["lastPhantomHail"], f"Expected 2155 phantom hail, got {st_ss['lastPhantomHail']!r}"
+            page.screenshot(path=str(shots_dir / "15_pd8_static_star_hail.png"))
+
+            # Orbit a landable world (skip Gas Giants or drop onto moon 0) -> Glitched Scan -> Land for +1200 RU & +5 Exotics!
+            ru_before_static = st_ss["ru"]
+            landed_world = False
+            for pi in range(st_ss["planetCount"]):
+                page.evaluate(f"() => window.__uqmTest.orbitWorld({pi}, -1)")
+                st_o = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && Boolean(s.planetTypeName), 12000)")
+                if "Giant" not in st_o["planetTypeName"]:
+                    landed_world = True
+                    break
+                # Leave orbit of Gas Giant and try next planet
+                page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+                page.evaluate("() => window.__uqmTest.waitFor(s => !s.inOrbit && s.inIpFlight, 10000)")
+            assert landed_world, f"No landable rocky planet found in [STATIC] star {st_ss['starName']}"
+            time.sleep(0.45)
+            # Orbit menu: SCAN(0) -> SELECT (glitched telemetry!) -> AUTO_SCAN -> SELECT
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            time.sleep(0.6)
+            page.screenshot(path=str(shots_dir / "15b_pd8_static_star_glitch_scan.png"))
+            # In ScanSystem (cursor starts on AUTO_SCAN=0): DOWN x4 or UP x1 -> EXIT? Wait: PC Scan menu:
+            # 0=MINERAL, 1=ENERGY, 2=BIO, 3=DISPATCH_LANDER, 4=EXIT_SCAN (or AUTO_SCAN=0 -> DISPATCH=1 -> EXIT=2)
+            # Trigger AUTO_SCAN (moves cursor right onto DISPATCH LANDER!) or press CANCEL to Orbit Menu?
+            # Actually AUTO_SCAN finishes quickly and moves cursor directly to DISPATCH LANDER!
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            time.sleep(3.5)
+            for _ in range(5):
+                if page.evaluate("() => window.__uqmTest.getState().inLander"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                time.sleep(0.85)
+            st_land = page.evaluate("() => window.__uqmTest.waitFor(s => s.staticStarsVisited >= 1 || s.inLander, 15000)")
+            if st_land.get("inLander"):
+                page.screenshot(path=str(shots_dir / "15c_pd8_static_star_surface.png"))
+                if page.evaluate("() => window.__uqmTest.getState().inLander"):
+                    try:
+                        page.evaluate("() => window.__uqmTest.landerTakeoff()")
+                    except Exception:
+                        pass
+                page.evaluate("() => window.__uqmTest.waitFor(s => !s.inLander, 12000)")
+            st_post_static = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  [STATIC] star surface payoff: staticStarsVisited={st_post_static['staticStarsVisited']} RU {ru_before_static} -> {st_post_static['ru']} banner='{st_post_static['lastSISMessage']}'")
+            assert st_post_static["staticStarsVisited"] >= 1, f"Expected staticStarsVisited >= 1, got {st_post_static}"
+            assert st_post_static["ru"] >= ru_before_static + 1200, f"Expected +1200 RU glitch salvage, got {ru_before_static} -> {st_post_static['ru']}"
+            # Exit ScanSystem -> PlanetOrbitMenu -> IP Flight cleanly
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+
+            # 4D. Orz & the "Double Camper" (ORZ_DEFINED = 40)!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(40)")
+            st_orz_sys = wait_loaded_skip_interludes("s => s.loadedPlotIdx === 40 && s.inIpFlight && s.planetCount > 0", 20.0)
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_orz_sys['plotPlanet']}, -1)")
+            st_orz = wait_for_comm_responses(page, 25.0)
+            print(f"  Orz Double Camper active! orzDoubleCamper={st_orz['orzDoubleCamper']} voice='{st_orz['lastVoiceClip']}'")
+            assert st_orz["orzDoubleCamper"], "Expected orzDoubleCamper=True"
+            assert "orz" in st_orz["lastVoiceClip"], f"Expected orz voice clip, got {st_orz['lastVoiceClip']}"
+            page.screenshot(path=str(shots_dir / "16_pd8_orz_double_camper.png"))
+            # Exit Orz cleanly (skip [TRADE] row if cargo present!)
+            page.evaluate("""() => {
+                const rs = window.__uqmTest.getState().responses;
+                let idx = rs.length - 1;
+                for (let i = rs.length - 1; i >= 0; i--) {
+                    if (!rs[i].includes('[TRADE]')) { idx = i; break; }
+                }
+                return window.__uqmTest.chooseResponse(idx);
+            }""")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
+
+            # 4E. Trader Krell Contraband -> Secret Caretaker Laleel 2155 Relic Confession!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(8)")  # MELNORME1_DEFINED (Alpha Braidstar, neutral space)
+            wait_loaded_skip_interludes("s => s.loadedPlotIdx === 8 && s.inIpFlight", 20.0)
+            page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
+            st_krell = wait_for_comm_responses(page, 25.0)
+            print(f"  Trader Krell comms open! responses={st_krell['responses']}")
+            # On first meeting, advance past Krell's greeting into his main trade menu (NatureOfConversation)
+            for _ in range(4):
+                if any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]):
+                    break
+                prev_r = st_krell["responses"]
+                trade_open = next((i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()), 0)
+                page.evaluate("(i) => window.__uqmTest.chooseResponse(i)", trade_open)
+                time.sleep(0.35)
+                deadline_m = time.time() + 18.0
+                while time.time() < deadline_m:
+                    stm = page.evaluate("() => window.__uqmTest.getState()")
+                    if stm.get("inComm") and stm.get("responses") and stm["responses"] != prev_r:
+                        st_krell = stm
+                        break
+                    if stm.get("inComm"):
+                        page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                    time.sleep(0.18)
+            assert any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]), (
+                f"Expected [CONTRABAND] option in Krell menu, got {st_krell['responses']}"
+            )
+            ru_before_krell = st_krell["ru"]
+            page.screenshot(path=str(shots_dir / "17a_pd8_krell_contraband.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('CONTRABAND')")
+            st_krell2 = wait_for_comm_responses(page, 25.0)
+            assert st_krell2["krellRelic"], "Expected krellRelic=True after Krell contraband dialogue"
+            assert st_krell2["ru"] >= ru_before_krell + 1000, f"Expected +1000 RU Krell rebate"
+            print(f"  Krell handed over 2155 Vindicator Signet! krellRelic=True RU {ru_before_krell} -> {st_krell2['ru']}")
+            # Exit Krell cleanly (last non-[TRADE] response in NatureOfConversation is goodbye)
+            page.evaluate("""() => {
+                const rs = window.__uqmTest.getState().responses;
+                let idx = rs.length - 1;
+                for (let i = rs.length - 1; i >= 0; i--) {
+                    if (!rs[i].includes('[TRADE]')) { idx = i; break; }
+                }
+                return window.__uqmTest.chooseResponse(idx);
+            }""")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
+
+            # Return to Lantern -> Dock Starbase -> Confront Caretaker Laleel with 2155 Vindicator Signet!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(1)")
+            wait_loaded_skip_interludes("s => s.loadedPlotIdx === 1 && s.inIpFlight", 20.0)
+            page.evaluate("() => window.__uqmTest.dockStarbase()")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 15000)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # TALK TO COMMANDER
+            st_lal = wait_for_comm_responses(page, 25.0)
+            print(f"  Caretaker Laleel hub with 2155 Signet: responses={st_lal['responses']}")
+            assert any("VINDICATOR SIGNET" in r or "WARDEN 04" in r for r in st_lal["responses"]), (
+                f"Expected secret Laleel relic confrontation option, got {st_lal['responses']}"
+            )
+            ru_before_lal = st_lal["ru"]
+            page.screenshot(path=str(shots_dir / "17b_pd8_laleel_secret_option.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('VINDICATOR SIGNET')")
+            st_lal2 = wait_for_comm_responses(page, 25.0)
+            assert st_lal2["laleelRelicShown"], "Expected laleelRelicShown=True"
+            assert st_lal2["ru"] >= ru_before_lal + 3000, f"Expected +3000 RU Warden vault bonus"
+            print(f"  Caretaker Laleel confessed! laleelRelicShown=True RU {ru_before_lal} -> {st_lal2['ru']}")
+            page.screenshot(path=str(shots_dir / "17c_pd8_laleel_confessed.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('Farewell')")
+            wait_for_starbase_return(page, 18.0)
+            # Depart Lantern Waystation cleanly back to IP flight before launching True Heart Finale
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
+            time.sleep(0.35)
+
+            # 4F. True Threshold Heart 3-Way Finale Philosophy Choice & Faction-Shaped Epilogue!
+            page.evaluate("() => window.__uqmTest.startHeartFinale()")
+            st_fin = wait_for_comm_responses(page, 25.0)
+            print(f"  True Threshold Heart 3-Way Finale Choice active! responses={st_fin['responses']}")
+            assert len(st_fin["responses"]) == 3, f"Expected 3 faction finale options, got {st_fin['responses']}"
+            assert any("LALEEL'S SEAL" in r for r in st_fin["responses"])
+            assert any("KRAG'S BLEED-OFF" in r for r in st_fin["responses"])
+            assert any("STATIC CULT'S LULLABY" in r for r in st_fin["responses"])
+            page.screenshot(path=str(shots_dir / "18_pd8_three_way_finale_choice.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('KRAG')")
+            time.sleep(0.5)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_chosen = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 2 && !s.inComm, 15000)")
+            print(f"  Selected Krag's Controlled Bleed-Off! endingChoice={st_chosen['endingChoice']} inBattle={st_chosen['inBattle']}")
+            # Press SELECT on the Final Battle Fleet Ship Picker so Vanguard Mk II enters True Threshold Heart combat!
+            for _ in range(8):
+                if page.evaluate("() => window.__uqmTest.getState().inBattle"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle, 12000)")
+            time.sleep(1.5)
+            page.screenshot(path=str(shots_dir / "18b_pd8_true_heart_battle.png"))
+            page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
+            st_ep = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 102, 20000)")
+            print(f"  Faction-Shaped Krag Epilogue LIVE! activeInterlude={st_ep['activeInterlude']}")
+            time.sleep(2.2)
+            page.screenshot(path=str(shots_dir / "19_pd8_epilogue_krag_bleedoff.png"))
+            time.sleep(10.5)
+            page.screenshot(path=str(shots_dir / "19b_pd8_epilogue_krag_painting.png"))
+            print("  [PASS] Test 4: ALL Pale Drift 8.0 pillars verified end-to-end!")
+            results.append(("Pale Drift 8.0: 33 Modules, Stealth Parley, [STATIC] Star, Side-Arcs & 3-Way Epilogue", True))
+
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 
         finally:
@@ -443,6 +739,7 @@ def main():
     parser.add_argument("--url", default="", help="Target URL (default: start local server.mjs on :8089)")
     parser.add_argument("--port", type=int, default=8089)
     parser.add_argument("--shots", default=str(SHOT_DIR))
+    parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0 Test 4")
     args = parser.parse_args()
 
     proc = None
@@ -461,7 +758,7 @@ def main():
             )
             wait_server(args.port)
             base_url = f"http://127.0.0.1:{args.port}"
-        run_suite(base_url, Path(args.shots))
+        run_suite(base_url, Path(args.shots), only4=args.only4)
     finally:
         if proc:
             proc.terminate()

@@ -459,7 +459,7 @@ SHIP_TEXT_OVERRIDES = {
 # Mid- and late-game unreliable reveals trigger dynamically via STORY_INTERLUDES below.
 INTRO_TITLE_BEATS = [
     ("THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR", 2600),
-    ("Pale Drift 7.0 -- The Un-Erased Captain\nAn original sequel on UQM MegaMod 0.8.5", 2800),
+    ("Pale Drift 8.0 -- Silent Hull, Loud Ghosts\nAn original sequel on UQM MegaMod 0.8.5", 2800),
     ("Honoring the open-source legacy\nof Fred Ford & Paul Reiche III", 2400),
 ]
 
@@ -830,8 +830,10 @@ from .wave1_landers import LANDER_WAVE1_OVERRIDES
 from .wave2_stragglers import GAMEOVER_TFI_OVERRIDES
 from .wave5_scar_of_samatra import WAVE5_LANDER_OVERLAYS
 from .wave7_unreliable_narrators import WAVE7_LANDER_OVERLAYS
+from .wave8_silent_hull import WAVE8_LANDER_OVERLAYS
 
 LANDER_TEXT_OVERRIDES.update(LANDER_WAVE1_OVERRIDES)
 LANDER_TEXT_OVERRIDES.update(WAVE5_LANDER_OVERLAYS)
 LANDER_TEXT_OVERRIDES.update(WAVE7_LANDER_OVERLAYS)
+LANDER_TEXT_OVERRIDES.update(WAVE8_LANDER_OVERLAYS)
 

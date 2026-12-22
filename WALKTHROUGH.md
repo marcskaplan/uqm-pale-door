@@ -1,6 +1,6 @@
-# *UQM: Beyond the Pale Door* — Pale Drift 7.0 Walkthrough (*The Un-Erased Captain*)
+# *UQM: Beyond the Pale Door* — Pale Drift 8.0 Walkthrough (*Silent Hull, Loud Ghosts*)
 
-**Edition:** Pale Drift 7.0 — *The Un-Erased Captain* (`packVersion: 17`)  
+**Edition:** Pale Drift 8.0 — *Silent Hull, Loud Ghosts* (`packVersion: 18`)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app
 
@@ -10,62 +10,116 @@
 
 - **The "Un-Erased" Captain:** When your original *Vindicator* shattered the Sa-Matra in **2155**, an impossible residual frequency clung to Captain Reyes's neural signature — leaving you the only living mind permanently out of phase with normal space.
 - **Built as a Tuning Fork:** Earth and the Chmmr didn't forge *Vanguard Mk II* from a second Vela drydock hull as a war monument — they built a **tuning fork**. Normal ships shredded approaching the silver scar left by the Sa-Matra; your brain is the biological key that stabilizes the drive.
-- **The Pale Door Chose You:** In **2159**, the rift didn't grab *Vanguard Mk II* by accident — it snapped onto your 2155 pitch like a magnet the second you brought the drive online. The Arilou Waystation dragged into your wake (**The Lantern**) wasn't unlucky; it was trying to intercept you before you crossed the threshold. Spatial shear stripped your Orion-Arm weapons bare.
+- **The Pale Door Chose You:** In **2159**, the rift snapped onto your 2155 pitch like a magnet the second you brought the drive online. The Arilou Waystation dragged into your wake (**The Lantern**) wasn't unlucky; it was trying to intercept you before you crossed the threshold. Spatial shear stripped your Orion-Arm weapons bare.
 
 ---
 
-## 2. Unreliable Narrators & Alien Psychology
+## 2. 3× Flagship Upgrade Catalog — All 33 Hull Modules (36 Total Upgrades)
 
-| Character | Surface Persona | Alien Psychology | The Twist |
-| :--- | :--- | :--- | :--- |
-| **Caretaker Laleel** (*The Lantern*) | Exhausted, hospitable lighthouse keeper handing out repairs and frontier maps. | Treats space like an old house with bad plumbing (*"drafts"*, *"houseguests who won't take their shoes off"*). | A **retired Arilou warden**. The Lantern isn't a welcoming beacon — it's a **nightlight** kept lit so what sleeps in Under-Space won't look up. She's quietly using you as an exterminator. |
-| **Factor Krag** (*Korrak Furnace*) | Greedy, form-obsessed salvage broker hoarding fuel and charging tariffs. | Middle-management fury at the apocalypse — screaming about Q3 shipping margins, voided underwriting, and *Section 4 of the Rift Maintenance Accord*. | He's the **only guy keeping the lights on**. Hoarding resources for a controlled pressure bleed-off so the frontier doesn't crush like a tin can, deeply resentful of a *"fancy Orion-Arm hero"* breaking his spreadsheets. |
-| **The Static Cult** (*Beta Orionis*) | White-noise fanatics jamming HyperSpace comms and rattling The Lantern. | Believes **meaning is a parasite**. Earth, Arilou & Chmmr are recklessly "noisy." Sacraments: deliberately mistranslating poems and filing mountains of blank paperwork. | Their Static is actually a **lullaby** that worked for a century — until *your* loud *Vanguard Mk II* and 2155 echo broke the quiet! Choose **`[DECODE JAMMER]`** in dialogue to win a peaceful truce without firing a shot. |
+Visit **The Lantern → Outfit Vanguard** to browse **33 hull modules** (11 classic Pale Drift modules + **22 brand-new Pale Drift 8.0 modules**) plus Thrusters, Gyro Vanes, and Drift Landers. Every hull module shifts your **Sa-Matra Echo (1–10)**: loud weapons make you hit harder while drawing Under-Space hunters, whereas **Stealth Dampers** actively lower your Echo (`-1`, `-2`, `-3`)!
+
+### New Pale Drift 8.0 Exotic Weapons (10)
+
+| Module | Cost (RU) | Echo | Combat Behavior |
+| :--- | :---: | :---: | :--- |
+| **Whisper Needle** | 1,500 | `0` | Silent rapid cyan phase darts (zero Echo penalty!) |
+| **Mass-Driver Rail** | 2,500 | `+1` | Hyper-velocity kinetic rail slug |
+| **Arc-Ion Disruptor** | 3,000 | `+1` | Azure EMP bolt that drains enemy battery energy on hit |
+| **Gravity Flak Pod** | 3,500 | `+2` | 5-shard kinetic shrapnel shotgun fan |
+| **2155 Harmonic Beam** | 4,500 | `+2` | Instant hitscan 2155 resonance laser (zero travel time) |
+| **Amber Seeker Torp** | 4,500 | `+2` | Long-range amber torpedo with built-in auto-homing |
+| **Static Lullaby Gun** | 3,500 | `-1` | White-noise snare bolt that slows foes AND quiets your hull (`-1` Echo!) |
+| **Corona Nova Mortar** | 5,500 | `+3` | 6-way incendiary solar plasma burst |
+| **Lattice Prism Ray** | 6,000 | `+2` | Chmmr Architect diamond hitscan beam + twin bolts |
+| **Abyssal Rift Cannon** | 7,500 | `+3` | 8-way heavy crimson Under-Space nova superweapon |
+
+### New Pale Drift 8.0 Tactical Specials (4)
+
+| Module | Cost (RU) | Echo | Special Ability (Right Shift / Special Key) |
+| :--- | :---: | :---: | :--- |
+| **Lullaby Cloak Field** | 4,000 | `-2` | 35-frame dimensional phase-evade shimmer + `-2` Echo! |
+| **EMP Shockwave Ring** | 4,500 | `+2` | 360° 8-spoke EMP pulse wiping missiles & draining enemies |
+| **Aegis Barrier Dome** | 4,000 | `+1` | Point-defense ring + passive +25 crew armor buffer |
+| **Lantern Fighter Bay** | 5,000 | `+2` | Launches 3 autonomous homing seeker drones |
+
+### New Pale Drift 8.0 Stealth Dampers (3) — *Key to Stealth Runs!*
+
+| Module | Cost (RU) | Echo | Effect |
+| :--- | :---: | :---: | :--- |
+| **Lead-Mesh Baffle** | 1,500 | `-2` | Archivist Vance's Faraday plating (`-2` Echo) |
+| **Static Lullaby Coil** | 2,500 | `-3` | Acoustic white-noise hush field (`-3` Echo) |
+| **Orz Fold-Skin Hull** | 4,000 | `-3` | Dimensional fold cladding (`-3` Echo + turning agility!) |
+
+### New Pale Drift 8.0 Utility Cores (5)
+
+| Module | Cost (RU) | Echo | Effect |
+| :--- | :---: | :---: | :--- |
+| **Amber Zero-Point Core** | 5,000 | `+1` | 2× battery regen + unlocks full all-mineral cargo refining |
+| **Deep-Drift MegaTank** | 2,000 | `0` | Enormous **150-unit** fuel reserve (zero Echo!) |
+| **Xenobiology Cryo-Pod** | 2,500 | `0` | High-density **75-crew** barracks (zero Echo!) |
+| **Bulk Compress Hold** | 1,500 | `0` | Massive **1,000 kT** cargo hold + full mineral refinery |
+| **Ghost-Echo Scanner** | 2,000 | `-1` | Silent tracking array (`+aim` and `-1` Echo!) |
 
 ---
 
-## 3. The 5 Unreliable-Reveal Story Interludes
+## 3. Low-Echo "Stealth" Runs (`Echo <= 3`)
 
-Every interlude triggers automatically at key milestones (~20s each, skippable with `Escape`), accompanied by bespoke artwork:
-
-| Interlude | Title | Unreliable Reveal |
-| :--- | :--- | :--- |
-| **Interlude I** | *The Stillness Frontier* | As The Lantern shrinks astern, Laleel drops a chilling farewell: *"If you hear the hull humming the tune you heard in 2155, do not open the airlock."* |
-| **Interlude II** | *The Siphon Conspiracy* | Expecting a syndicate villain in the Dead Relay, you pull up Krag's frantic *Section 4 Rift Maintenance Accord* audit memos — ending in a dead-silent cutout when something Below answers the ping. |
-| **Interlude III** | *The Amber Graveyard* | Under-Space isn't just a crimson boss arena — it is a **graveyard of failed rescues**, filled with pre-2155 vessels and ancient **Arilou skiffs** frozen in amber gravity. The Arilou lied to Earth about the cost of QuasiSpace portals. |
-| **Interlude IV** | *The Shadow Mirage* | Unmasking Alpha Plumbline reveals no generic monster — it mirrors ***Vanguard Mk II* itself**, a future echo of Captain Reyes trapped in a causal loop for trying to slam the Pale Door shut by force. |
-| **Interlude V** | *Turn Off the Tuning Fork* | You aren't plunging Below to blow up a bigger Sa-Matra — you're going down to **turn off the tuning fork**, balancing Krag's bleed-off and the Cult's lullaby to sever your 2155 echo or bridge all three realms home. |
+- **How to Go Silent:** Strip loud high-Echo cannons (`+2`/`+3`) in **Outfit Vanguard** and/or mount **Acoustic Baffles**, **Faraday Shrouds**, **Null-Echo Skin**, **Phase Needles** (`Echo 0`), or **Phase Cloaks** (`Echo -1`) until your HUD reads `ECHO:1/10` – `ECHO:3/10`.
+- **Reward 1 — Under-Space Evasion:** Inside crimson-violet Under-Space ("Below"), hunters lose sensor lock and wander blindly whenever you keep >150 units away, and random Under-Space spawns drop by **4×**!
+- **Reward 2 — Calm Mirror Parley at Alpha Plumbline:** Approaching the Shadow Spire at **Alpha Plumbline (`142.5 : 540.4`)** with `Echo <= 3` prevents the reflex firefight and unlocks a haunting, calm, combat-free dialogue with your own future **Mirror *Vanguard Mk II*** — awarding **`+2,000 RU`** and dropping the Spire shroud peacefully!
 
 ---
 
-## 4. The "Moral Clock" — *Drifting Silence* & Double-Edged *Sa-Matra Echo*
+## 4. Playable `[STATIC]` Stars (*Drifting Silence* Payoffs)
 
-Zero frustrating hard game-over timer — instead, live cosmic tension directly on your HUD and Starmap:
-
-- ***Drifting Silence* (0/12 Frontier Stars):** Every Story Interlude and every QuasiSpace / Under-Space portal jump dims one minor non-plot frontier star on the Starmap into a cold white pinpoint ringed with grey-violet static (`[STATIC]` on hover) and updates `SILENCE:X/12  ECHO:Y/10`.
-- ***Sa-Matra Echo* (Double-Edged Upgrades):** Bolting high-tier Pale Drift modules (*Hellfire Plasma Cannon*, *Singularity Lance*, *Antimatter Bomb Thrower*, *Veshari Resonance Core*, *Drift-Core Refinery*) onto *Vanguard Mk II* increases your **Echo (1–10)**, firing uneasy Crew & Laleel reactions right on the HUD (`"LALEEL: LOUD BOMBS WAKE DOWNSTAIRS."`) and making Under-Space hunters detect your louder hull faster.
+Whenever *Drifting Silence* dims a frontier star on your Starmap into a flickering `[STATIC]` star (from Story Interludes or QuasiSpace/Under-Space jumps), **fly right into it**:
+1. **Dead-Quiet Audio + 2155 Phantom Hail:** Ambient music cuts to eerie silence and your bridge receives one of **12 unique 1-line phantom radio hails** from your destroyed 2155 *Vindicator* (`VINDICATOR-2155: "DON'T OPEN AIRLOCK 3..."`).
+2. **Glitched Orbital Scan:** Scanning any planet in a dimmed `[STATIC]` star displays corrupted telemetry (`[STATIC] 2155 ECHO ANOMALY`, `NULL/STATIC`, `-2155°`).
+3. **Surface Touchdown Glitch Payoff:** Landing on a world inside a dimmed `[STATIC]` star triggers a one-time phantom salvage haul (**`+1,200 RU`** + **`5` Exotic Minerals** per dimmed star!).
 
 ---
 
-## 5. Step-by-Step 5-Act Campaign & Coordinate Atlas (Seed `215908`)
+## 5. Detective Witness Logs, Orz "Double Camper" & Krell's Contraband Side-Arc
+
+### Unreliable Narrators & Conflicting Arc 2 Witness Logs
+Arc 2's three **Fatigue Black Boxes** are no longer generic fetch tokens — they directly contradict each other like a sci-fi murder board synthesized by **Archivist Vance** at Echo Vault:
+- **Black Box #1 (Frozen Ark — *Witness Log A*):** Exposes **Warden File 44-Null (2138)** — Caretaker Laleel was Arilou Warden #4, signing the order to weld three expedition crews inside amber vaults to stop a rift breach.
+- **Black Box #2 (Dead Relay — *Witness Log B*):** Captures the **Arilou panicking in 2155** when *"Human Subject Reyes remained Un-Erased"* right beside **Factor Krag's Section 4 Rift Maintenance Accord** audit memo (cut short by a ping from Below).
+- **Black Box #3 (Penitent Wreck `629.1 : 220.8` — *Witness Log C*):** Contradicts both accusations — proving **Factor Krag** secretly diverted 400 tons of foundry coolant at a loss to stop The Lantern's reactor from cracking, AND that **Static Cult** white noise physically repelled Under-Space tendrils!
+
+### Orz & the Forbidden *"Double Camper"*
+At the **Orz Under-Space Door (`Eta Ephemeris`, `174.0 : 42.3`)**, the Orz react with hilarious cosmic dread to your 2155 signature and Mirror *Vanguard Mk II* — accusing you of being a forbidden ***`*double camper*` / `*folded camper*`*** who violated twelve fire codes of *`*below*`*!
+
+### Hidden Side-Arc: Trader Krell's Contraband → Secret Laleel Confession
+1. Hail **Trader Krell** (near `Alpha Braidstar`, `486.1 : 26.2`, or any Melnorme bridge-ship) and select **`[CONTRABAND]`** (*"rumors say you're fencing salvage pulled from the Amber Graveyard"*).
+2. Krell admits his grapple drones pulled a scorched **2155 *Vindicator* Bridge Command Signet** (`VIND-2155-01`) out of the Amber Graveyard — stamped **`WARDEN 04 — LALEEL — CLASSIFIED`** — and hands it over with **`+1,000 RU`** discretion rebate.
+3. Return to **The Lantern** and choose the newly unlocked **`[SHOW 2155 VINDICATOR SIGNET]`** option with Caretaker Laleel. She drops every plumbing joke, confesses diving into the Amber Graveyard in 2156 and sealing Order 44-Null out of guilt, and unlocks **`+3,000 RU`** from her private Warden vault!
+
+---
+
+## 6. Three Faction-Shaped Finale Epilogues
+
+After shattering **Abyssal Tethers Alpha (`576.0 : 442.0`), Beta (`424.0 : 448.0`), and Gamma (`500.0 : 390.0`)** inside Under-Space and flying to the **True Threshold Heart (`500.0 : 615.0`)** with your Fused Harmonic Core, the Echo Translator opens a **3-way philosophical choice** before the final battle — each unlocking its own bespoke painted multi-slide epilogue:
+
+1. **Epilogue I — `[LALEEL'S SEAL]` (*Safe, Trapped*):** Slam the Pale Door airtight forever. Laleel finally turns off The Lantern's nightlight and every `[STATIC]` star rekindles, creating a permanently safe sanctuary — at the cost of never returning to Sol.
+2. **Epilogue II — `[KRAG'S BLEED-OFF]` (*Messy, Open Trade Route Home*):** Vent the Abyssal Siphon using Factor Krag's Section 4 pressure math. Valves hiss, tariffs fly, and Krag invoices you for fuel — yet the Pale Door stabilizes as a permanent trade bridge home to Earth!
+3. **Epilogue III — `[STATIC CULT'S LULLABY]` (*Quiet Truce with Below*):** Braid the Static Cult's white-noise chord through all three realms, dissolving your 2155 echo cleanly so the Amber Graveyard rests in peace and whisper-quiet hulls can drift softly back toward Sol.
+
+---
+
+## 7. Quick Coordinate Atlas (Seed `215908`)
 
 | Arc | Location / Objective | Star & Coordinates | QuasiSpace Portal |
 | :--- | :--- | :--- | :--- |
-| **Start** | **The Lantern & Quiet Rim** | Lantern (`503.9 : 37.3`) | `456.0 : 456.0` |
-| **Intel** | **Trader Krell (Bridge-Ship)** | Alpha Braidstar (`486.1 : 26.2`) | Near Lantern |
-| **Arc 1** | **Dead Relay (Section 4 Audit Log + Fatigue Box #2)** | Burvix Dead Relay Moon | Arc 1 Start |
-| **Arc 1** | **Factor Krag — 3-Way Resolution!** | Beta Smiling Reef (`364.1 : 251.2`) | `530.0 : 528.0` |
-| **Arc 1 (Peace/Decode)** | **Static Cult Jammer (`[DECODE JAMMER]` OR Combat!)** | Beta Orionis Eq. (Static Cult Tower) | Peace / Decode Path |
-| **Arc 1 (Core)** | **Veshari Bell-Spire (Harmonic Core Transfer)** | Eta Longreach (`620.8 : 422.9`) | `472.0 : 506.0` |
-| **Arc 2 (Boxes)** | **Fatigue Black Boxes #1, #2, #3** | Frozen Ark / Dead Relay / Penitent Wreck (`629.1 : 220.8`) | `496.0 : 468.0` |
-| **Arc 2 (Key)** | **Orz Under-Space Door & Phase Membrane** | Eta Ephemeris (`174.0 : 42.3`) | `450.0 : 520.0` |
-| **Arc 2 (Forge)** | **Archivist Vance — Faraday Chamber Zero** | Threshold Key (`74.2 : 226.8`) | `488.0 : 482.0` |
+| **Start** | **The Lantern (33 Hull Modules) & Quiet Rim** | Lantern (`503.9 : 37.3`) | `456.0 : 456.0` |
+| **Side-Arc** | **Trader Krell (`[CONTRABAND]` → 2155 Signet)** | Alpha Braidstar (`486.1 : 26.2`) | Near Lantern |
+| **Arc 1** | **Dead Relay (Witness Log B + Section 4 Audit)** | Burvix Dead Relay Moon | Arc 1 Start |
+| **Arc 1** | **Factor Krag — 3-Way Resolution** | Beta Smiling Reef (`364.1 : 251.2`) | `530.0 : 528.0` |
+| **Arc 1 (Peace/Decode)** | **Static Cult Jammer (`[DECODE JAMMER]` OR Combat)** | Beta Orionis Eq. (Static Cult Tower) | Peace / Decode Path |
+| **Arc 1 (Core)** | **Veshari Bell-Spire (Harmonic Core)** | Eta Longreach (`620.8 : 422.9`) | `472.0 : 506.0` |
+| **Arc 2 (Boxes)** | **Conflicting Witness Logs A, B, C** | Frozen Ark / Dead Relay / Penitent Wreck (`629.1 : 220.8`) | `496.0 : 468.0` |
+| **Arc 2 (Key)** | **Orz Under-Space Door (*Double Camper*)** | Eta Ephemeris (`174.0 : 42.3`) | `450.0 : 520.0` |
+| **Arc 2 (Forge)** | **Archivist Vance — Detective Synthesis & Siphon** | Threshold Key (`74.2 : 226.8`) | `488.0 : 482.0` |
 | **Arc 3** | **Twin Precursor Beacons → Lattice Forge** | Any 2 Rainbow Worlds → Delta Lattice (`725.0 : 458.3`) | `476.0 : 468.0` |
-| **Act IV** | **The Shadow Mirage (Mirror Vanguard Mk II!)** | Alpha Plumbline (`142.5 : 540.4`) | `508.0 : 454.0` |
-| **Act V** | **Under-Space ("Below") 3 Tethers & True Heart** | Alpha `576.0:442.0` · Beta `424.0:448.0` · Gamma `500.0:390.0` → Heart `500.0:615.0` | Abyssal Siphon |
-
-### Economy & Flagship Upgrades
-1. **Sell to Caretaker Laleel** at The Lantern (`503.9 : 37.3`, Planet I Moon) for 100% RU value.
-2. **Shipboard Refinery (`MANIFEST → CARGO`):** Refine Radioactives/Exotics on Day 1, or mount a **Drift-Core Refinery / Resonance Core / Quasi-Cell Pod** for **all 8 mineral tiers (+50% fuel yield)**.
-3. **Deep-Space `[TRADE]` Fuel Barter:** Trade cargo straight for HyperSpace fuel in any friendly alien dialogue (15 RU/Fuel at Krag & Krell, 20 RU/Fuel elsewhere).
-4. **Exotic Worlds & 26 Xenofauna:** All 59 planet types feature custom 3D fBm globes, 41 tri-climate `.ct` surface palettes, 5 exotic Pale Drift ores, and 26 animated surface lifeforms captured in glowing cyan bio-stasis canisters.
+| **Act IV** | **Shadow Mirage (Calm Mirror Parley at `Echo <= 3`!)** | Alpha Plumbline (`142.5 : 540.4`) | `508.0 : 454.0` |
+| **Act V** | **Under-Space 3 Tethers & 3-Way Finale Choice** | Alpha `576:442` · Beta `424:448` · Gamma `500:390` → Heart `500.0:615.0` | Abyssal Siphon |

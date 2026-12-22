@@ -37,6 +37,7 @@
 #include <math.h>
 #include "util.h"
 #include "pd5_testbridge.h"
+#include "pd8_modules.h"
 
 
 static void CleanupAfterStarBase (void);
@@ -111,14 +112,16 @@ DrawShipPiece (FRAME ModuleFrame, COUNT which_piece, COUNT which_slot,
 			Top.origin.y = JET_TOP_Y;
 			break;
 		default:
-			if (which_piece < EMPTY_SLOT + 2)
+			if (IS_VALID_MODULE (which_piece)
+					|| which_piece == EMPTY_SLOT
+					|| which_piece == EMPTY_SLOT + 1)
 			{
 				RepairSlot = 1;
-				if (which_piece < EMPTY_SLOT
+				if (IS_VALID_MODULE (which_piece)
 						&& (which_slot == 0
-						|| GLOBAL_SIS (ModuleSlots[
+						|| IS_VALID_MODULE (GLOBAL_SIS (ModuleSlots[
 								which_slot - 1
-								]) < EMPTY_SLOT))
+								]))))
 					++RepairSlot;
 			}
 			else if (!DrawBluePrint)
@@ -127,9 +130,9 @@ DrawShipPiece (FRAME ModuleFrame, COUNT which_piece, COUNT which_slot,
 					++which_piece;
 
 				if (which_slot < NUM_MODULE_SLOTS - 1
-						&& GLOBAL_SIS (ModuleSlots[
+						&& IS_VALID_MODULE (GLOBAL_SIS (ModuleSlots[
 								which_slot + 1
-								]) < EMPTY_SLOT)
+								])))
 				{
 					RepairSlot = -1;
 					if (which_piece == EMPTY_SLOT + 3
@@ -190,13 +193,19 @@ DrawShipPiece (FRAME ModuleFrame, COUNT which_piece, COUNT which_slot,
 
 	if (DrawBluePrint)
 	{
+		COUNT draw_piece = PD8_IsExtendedModule ((BYTE)which_piece)
+				? (COUNT)PD8_GetModuleProxySprite ((BYTE)which_piece)
+				: which_piece;
 		if (RepairSlot)
 			SetContextForeGroundColor (OldColor);
-		Side.frame = SetAbsFrameIndex (ModuleFrame, which_piece - 1);
+		Side.frame = SetAbsFrameIndex (ModuleFrame, draw_piece - 1);
 		DrawFilledStamp (&Side);
 	}
 	else
 	{
+		COUNT draw_piece = PD8_IsExtendedModule ((BYTE)which_piece)
+				? (COUNT)PD8_GetModuleProxySprite ((BYTE)which_piece)
+				: which_piece;
 		Top.origin.x += which_slot * SHIP_PIECE_OFFSET;
 		if (RepairSlot < 0)
 		{
@@ -238,11 +247,29 @@ DrawShipPiece (FRAME ModuleFrame, COUNT which_piece, COUNT which_slot,
 			}
 		}
 
-		Top.frame = SetAbsFrameIndex (ModuleFrame, which_piece);
+		Top.frame = SetAbsFrameIndex (ModuleFrame, draw_piece);
 		DrawStamp (&Top);
 
 		Side.frame = SetRelFrameIndex (Top.frame, (NUM_MODULES - 1) + 6);
 		DrawStamp (&Side);
+
+		/* Pale Drift 8.0: crisp colored hull accent stripe on extended modules */
+		if (PD8_IsExtendedModule ((BYTE)which_piece))
+		{
+			Color prev = SetContextForeGroundColor (
+					PD8_GetModuleAccentColor ((BYTE)which_piece));
+			RECT bar;
+			bar.corner.x = Top.origin.x + RES_SCALE (2);
+			bar.corner.y = Top.origin.y + RES_SCALE (14);
+			bar.extent.width = SHIP_PIECE_OFFSET - RES_SCALE (4);
+			bar.extent.height = RES_SCALE (3);
+			DrawFilledRectangle (&bar);
+			bar.corner.x = Side.origin.x + RES_SCALE (2);
+			bar.corner.y = Side.origin.y + RES_SCALE (10);
+			bar.extent.height = RES_SCALE (2);
+			DrawFilledRectangle (&bar);
+			SetContextForeGroundColor (prev);
+		}
 
 		if (which_slot == 1 && which_piece == EMPTY_SLOT + 2)
 		{
@@ -260,6 +287,7 @@ DrawShipPiece (FRAME ModuleFrame, COUNT which_piece, COUNT which_slot,
 
 		if (RepairSlot)
 		{
+			COUNT next_draw;
 			Top.origin.x += SHIP_PIECE_OFFSET;
 			Side.origin.x += SHIP_PIECE_OFFSET;
 			which_piece = GLOBAL_SIS (ModuleSlots[++which_slot]);
@@ -267,11 +295,31 @@ DrawShipPiece (FRAME ModuleFrame, COUNT which_piece, COUNT which_slot,
 					&& which_slot >= NUM_MODULE_SLOTS - 3)
 				++which_piece;
 
-			Top.frame = SetAbsFrameIndex (ModuleFrame, which_piece);
+			next_draw = PD8_IsExtendedModule ((BYTE)which_piece)
+					? (COUNT)PD8_GetModuleProxySprite ((BYTE)which_piece)
+					: which_piece;
+			Top.frame = SetAbsFrameIndex (ModuleFrame, next_draw);
 			DrawStamp (&Top);
 
 			Side.frame = SetRelFrameIndex (Top.frame, (NUM_MODULES - 1) + 6);
 			DrawStamp (&Side);
+
+			if (PD8_IsExtendedModule ((BYTE)which_piece))
+			{
+				Color prev = SetContextForeGroundColor (
+						PD8_GetModuleAccentColor ((BYTE)which_piece));
+				RECT bar;
+				bar.corner.x = Top.origin.x + RES_SCALE (2);
+				bar.corner.y = Top.origin.y + RES_SCALE (14);
+				bar.extent.width = SHIP_PIECE_OFFSET - RES_SCALE (4);
+				bar.extent.height = RES_SCALE (3);
+				DrawFilledRectangle (&bar);
+				bar.corner.x = Side.origin.x + RES_SCALE (2);
+				bar.corner.y = Side.origin.y + RES_SCALE (10);
+				bar.extent.height = RES_SCALE (2);
+				DrawFilledRectangle (&bar);
+				SetContextForeGroundColor (prev);
+			}
 		}
 	}
 }

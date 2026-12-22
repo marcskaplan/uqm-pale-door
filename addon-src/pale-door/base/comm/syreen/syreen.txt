@@ -1,15 +1,15 @@
 #(HELLO_BEFORE_AMBUSH_1)	syreen-000.ogg
-Archivist Vance of the Androsynth Echoes -- and yes, I know who you are,
-Captain Reyes. Our Faraday gauges spiked the instant the Un-Erased
-crossed the Pale Door. Earth and Chmmr built Vanguard Mk II as a tuning
-fork for your 2155 Sa-Matra signature, and the Arilou never told you
-what really fills the amber graveyard underneath QuasiSpace.
+Archivist Vance of the Androsynth Echoes -- step inside the Faraday
+cone, Captain Reyes. Stop treating those Fatigue Black Boxes like
+ordinary salvage and read them like a detective! Every single faction
+in the Pale Drift is hiding half the story.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
-Bring me at least TWO Fatigue Black Boxes (Frozen Ark, Dead Relay, or
-Penitent Wreck) plus an Orz Phase Membrane from Eta Ephemeris. Inside
-Faraday Chamber Zero we'll forge Portal Spawner #2 -- the Abyssal Siphon
--- so you can dive Below and turn off your tuning fork yourself.
+Frozen Ark's Box #1 exposes Laleel's 2138 Warden cover-up. Dead
+Relay's Box #2 catches the Arilou panicking over your 2155 Un-Erased
+echo right beside Krag's Section 4 audit. And Penitent Wreck's Box #3
+proves Krag secretly cooled The Lantern at a loss while Static Cult
+noise held Under-Space back! Bring me 2+ Boxes + the Orz Membrane!
 
 #(HELLO_BEFORE_AMBUSH_3)	syreen-002.ogg
 Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.
@@ -284,12 +284,18 @@ Our lead-shielded Echo interceptors fly on randomized static frequencies -- they
 our ambush coming until twin plasma stilettos cut their hulls in half!
 
 #(whats_my_reward)
-We brought the Fatigue Black Boxes and Orz Phase Membrane! Open Faraday Chamber Zero!
+[SYNTHESIZE EVIDENCE] We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!
 
 #(HERES_REWARD)	syreen-035.ogg
-Every waveform matches, Captain! Two Fatigue Black Boxes and a live Orz
-Phase Membrane... Step inside Faraday Chamber Zero immediately. I am
-dropping the viewport shutters so Below cannot observe our frequency.
+Brilliant detective work, Captain Reyes! Lay those conflicting tapes
+side by side and the whole conspiracy snaps into focus: Laleel welded
+the amber floor shut out of guilt, the Arilou panicked when your 2155
+signature stayed Un-Erased, Krag's stingy spreadsheets were actually
+subsidizing The Lantern's coolant, and the Static Cult's absurd poetry
+was the only lullaby keeping Under-Space asleep!
+
+Step into Faraday Chamber Zero -- we're braiding that Orz Phase
+Membrane into Portal Spawner #2: THE ABYSSAL SIPHON!
 
 #(bye_after_vault)
 Watch your flank out there, Archivist Vance.
@@ -484,11 +490,13 @@ can hunt the Stillness on their own home ground.
 Star Control never charted a third spatial realm below QuasiSpace.
 
 #(THEN_LET_ME_TEACH)	syreen-067.ogg
-Laleel calls space a house with bad plumbing; I call it a crime scene.
-TrueSpace is the living room, QuasiSpace is the crawlspace, and
-Under-Space is the amber graveyard where the Arilou buried a century of
-failed rescues. Orbit two Rainbow Beacons, unmask Alpha Plumbline, and
-watch your Starmap as Drifting Silence dims the frontier stars.
+One tactical tip before you activate the Abyssal Siphon, Captain:
+look closely at your Echo rating in OUTFIT VANGUARD. If you strip
+loud cannons or install Stealth Dampers to hit Echo 3 or lower,
+Under-Space hunters lose lock past 150 units -- AND your own Mirror
+Vanguard at Alpha Plumbline will actually talk instead of shooting!
+And don't ignore dimmed [STATIC] stars on your chart -- there's real
+2155 salvage hidden under that white noise.
 
 #(not_much_more_to_say)
 Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.

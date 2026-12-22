@@ -392,15 +392,9 @@ DoTransaction (RESPONSE_REF R)
 			slot = NUM_MODULE_SLOTS - 1;
 			do
 			{
-				if (GLOBAL_SIS (ModuleSlots[slot]) == FUEL_TANK
-						|| GLOBAL_SIS (ModuleSlots[slot]) == HIGHEFF_FUELSYS)
-				{
-					COUNT volume;
-
-					volume = GLOBAL_SIS (ModuleSlots[slot]) == FUEL_TANK
-							? FUEL_TANK_CAPACITY : HEFUEL_TANK_CAPACITY;
+				DWORD volume = GetModuleFuelCapacity (GLOBAL_SIS (ModuleSlots[slot]));
+				if (volume > 0)
 					capacity += volume;
-				}
 			} while (slot--);
 			capacity -= FuelOnBoard;
 			f = (COUNT)((capacity + (FUEL_TANK_SCALE >> 1)) / FUEL_TANK_SCALE);

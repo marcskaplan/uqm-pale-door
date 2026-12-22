@@ -666,6 +666,7 @@ Intro (void)
 		return;
 	}
 
+	PD8_SET (PD8_ORZ_DOUBLE_CAMPER);
 	if (!GET_GAME_STATE (MET_ORZ_BEFORE))
 		NPCPhrase (INIT_HELLO);
 
