@@ -108,7 +108,7 @@ GenerateColony_generatePlanets (SOLARSYS_STATE *solarSys)
 		angle = ARCTAN (pPlanet->location.x, pPlanet->location.y);
 		pPlanet->location.x = COSINE (angle, pPlanet->radius);
 		pPlanet->location.y = SINE (angle, pPlanet->radius);
-		pPlanet->data_index = WATER_WORLD | PLANET_SHIELDED;
+		pPlanet->data_index = WATER_WORLD;
 		ComputeSpeed (pPlanet, FALSE, 1);
 		if (EXTENDED)
 			pPlanet->NumPlanets = 1;
@@ -120,7 +120,8 @@ GenerateColony_generatePlanets (SOLARSYS_STATE *solarSys)
 		pSunDesc->PlanetByte = PickClosestHabitable (solarSys);
 		pPlanet = &solarSys->PlanetDesc[pSunDesc->PlanetByte];
 
-		pPlanet->data_index = GenerateHabitableWorld () | PLANET_SHIELDED;
+		/* Pale Door 5.0: No Ur-Quan red Slave Shields in the Pale Drift! */
+		pPlanet->data_index = GenerateHabitableWorld ();
 
 		GeneratePlanets (solarSys);
 

@@ -340,12 +340,26 @@ def build_cutscenes(z: zipfile.ZipFile):
         write_text(rel_path, build_interlude_script(interlude))
     print(f"  [OK] base/cutscene/interludes/interlude1..{len(world.STORY_INTERLUDES)}.txt ({len(world.STORY_INTERLUDES)} interspersed mid-game story cutscenes)")
 
-    ending_raw = z.read("base/cutscene/ending/ending.txt").decode("utf-8")
-    ending_out = ending_raw.replace(
-        "CALL base/cutscene/ending/final.txt",
+    ending_out = "\n".join([
+        "#(=========== Pale Door 5.0 Ending Sequence =========================)",
+        "",
+        "#(Clear entire screen first)",
+        "DIMS 320 240",
+        "",
+        "#(Clear)",
+        "CLS",
+        "",
+        "#(Set sequence dimensions)",
+        "DIMS 320 200",
+        "",
+        "#(Pale Door 5.0 Final Slide Show)",
         "CALL addons/pale-door/base/cutscene/ending/final.txt",
-    )
+        "",
+        "#(***************************** The End *****************************)",
+        "",
+    ])
     assert "addons/pale-door/base/cutscene/ending/final.txt" in ending_out
+    assert "victory1.txt" not in ending_out and "victory2.txt" not in ending_out
     write_text("base/cutscene/ending/ending.txt", ending_out)
 
     final_raw = z.read("base/cutscene/ending/final.txt").decode("utf-8")
@@ -395,24 +409,33 @@ def format_lander_report(text: str, rel_path: str) -> str:
         lines = [ln.strip() for ln in rp.splitlines() if ln.strip()]
         if not lines:
             continue
-        # Keep short banner title line separate if first line ends with ':' or '!!!!'
-        if len(lines) > 1 and (lines[0].endswith(":") or lines[0].startswith("!!!!")):
-            paras.append(lines[0])
+        # Keep short banner/header title line separate if first line ends with ':', starts with '!!!!', or starts with '----'
+        if len(lines) > 1 and (
+            lines[0].endswith(":")
+            or lines[0].startswith("!!!!")
+            or lines[0].startswith("----")
+        ):
+            hdr = lines[0].strip("-! ").strip()
+            if hdr and len(hdr) <= 28:
+                paras.append(hdr + ("" if hdr.endswith(":") else ":"))
             paras.append(" ".join(lines[1:]))
         else:
             paras.append(" ".join(lines))
 
-    # Strip any overly long custom MAYDAY banner that exceeds NUM_CELL_COLS (30)
+    # Strip any standalone overly long custom MAYDAY/dash banner that exceeds NUM_CELL_COLS (30)
     is_mayday = "fwiffo" in rel_path or (paras and "MAYDAY" in paras[0])
-    if paras and paras[0].startswith("!!!!") and len(paras[0]) > 29:
+    if len(paras) > 1 and paras[0].startswith("!!!!") and len(paras[0]) > 29:
         paras = paras[1:]
-    if paras and paras[0].startswith("----") and len(paras[0]) > 29:
+    if len(paras) > 1 and paras[0].startswith("----") and len(paras[0]) > 29:
         paras = paras[1:]
-    if paras and paras[-1].startswith("----"):
+    if len(paras) > 1 and paras[-1].startswith("----"):
         paras = paras[:-1]
 
     header = "!!! MAYDAY FROM SURFACE !!!" if is_mayday else "--- REPORT FROM SURFACE ---"
     footer = "-- END OF TRANSMISSION --" if is_mayday else "---- END OF REPORT ----"
+    assert paras and sum(len(p) for p in paras) >= 40, (
+        f"{rel_path}: formatted lander report is empty or too short: {paras!r}"
+    )
     body = "\n\n".join([header] + paras + [footer])
 
     # Strict validation against lander.fon glyphs & report.c centering bounds (PC=30 cols, 3DO=35 cols)

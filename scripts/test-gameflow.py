@@ -331,8 +331,22 @@ def run_suite(base_url: str, shots_dir: Path):
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
             st_hs2 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 0 && s.inHyperspace, 12000)")
             assert st_hs2["lastInterlude"] == 3, f"Expected lastInterlude=3, got {st_hs2}"
-            print("  [PASS] Test 1: Base Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I & III!")
-            results.append(("Ch 1 Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I & III", True))
+
+            # Also jump to Beta Blueflash (DESTROYED_STARBASE_DEFINED=61) to guard against red Slave Shields & empty station logs!
+            print("  Jumping to Beta Blueflash (plot 61) to verify 0 red Slave Shields & full station report...")
+            page.evaluate("() => window.__uqmTest.enterPlotStar(61)")
+            st_bb = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0 && s.starName !== 'Lantern', 15000)")
+            assert st_bb["shieldedCount"] == 0, f"Found legacy red Slave Shield at {st_bb['starName']}!"
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb['plotPlanet']}, {st_bb['plotMoon']})")
+            st_rep = page.evaluate("() => window.__uqmTest.waitFor(s => s.lastReportText && s.lastReportText.length >= 40, 12000)")
+            assert "STRIPPED DRIFT WAYSTATION" in st_rep["lastReportText"], f"Unexpected station report: {st_rep['lastReportText']!r}"
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+            time.sleep(0.3)
+            page.screenshot(path=str(shots_dir / "11b_beta_blueflash_fixed.png"))
+            print(f"  Beta Blueflash verified: shieldedCount=0, reportLen={len(st_rep['lastReportText'])} chars!")
+
+            print("  [PASS] Test 1: Base Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash!")
+            results.append(("Ch 1 Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash", True))
 
             # ================================================================
             # TEST 2: Chapter 2 — Dynamo Refinery + Factor Krag [TRADE] Barter

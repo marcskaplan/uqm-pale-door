@@ -1981,6 +1981,8 @@ function setupAutotestBridge(mod) {
     WARP_STAR: 9,
     UNLOCK_ALL_TECH: 10,
     PLAY_INTERLUDE: 11,
+    ENTER_PLOT_STAR: 12,
+    SET_PD5_FLAG: 13,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2045,6 +2047,8 @@ function setupAutotestBridge(mod) {
     unlockAllTech: () => exec(TCMD.UNLOCK_ALL_TECH),
     warpStar: (ux10, uy10, realm = 0) => exec(TCMD.WARP_STAR, ux10, uy10, realm),
     playInterlude: (num) => exec(TCMD.PLAY_INTERLUDE, num),
+    enterPlotStar: (plotIdx) => exec(TCMD.ENTER_PLOT_STAR, plotIdx),
+    setPd5Flag: (mask, val = 1) => exec(TCMD.SET_PD5_FLAG, mask, val),
   };
   window.__uqmTest = api;
   appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');

@@ -105,8 +105,7 @@ GenerateChmmr_generatePlanets (SOLARSYS_STATE *solarSys)
 				pPlanet->NumPlanets++;
 		}
 
-		if (!GET_GAME_STATE (CHMMR_UNLEASHED))
-			pPlanet->data_index |= PLANET_SHIELDED;
+		/* Pale Door 5.0: Delta Lattice awakens via Twin Precursor Beacons — no red Slave Shield */
 	}
 
 	if (CurStarDescPtr->Index == MOTHER_ARK_DEFINED)
