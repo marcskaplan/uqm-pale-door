@@ -146,47 +146,58 @@ For the safety of every star left awake, your Waystation cannot remain unquarant
 Stand down and submit to Anchorite inspection!
 
 #(INIT_FLEE_HUMAN)	urquan-021.ogg
-Wait... the human Precursor flagship. You are still awake.
-Lower your weapons, Captain -- I have no strength left to fight you.
-Hear the final counsel of a broken Iron Penitent: FLEE! Run as far from the Threshold as your fuel allows!
+[STATIC CLEARS -- YOUR OWN BRIDGE CONSOLE ANSWERS ON CHANNEL ZERO]
+...Wait. Hold weapons. Your Echo gauge is below three. You actually
+stripped the loud cannons off Vanguard Mk II before coming here?!
+Look at your hull monitor, Captain Reyes. I'm not a Stillness warden.
+I'm YOU -- six months downstream, trapped in the Alpha Plumbline loop.
+Every time I showed up guns blazing at Echo ten, my own tuning fork
+triggered a reflex firefight. Thank god one version of us finally
+learned how to walk into a dark room quietly.
 
 #(SUBSEQUENT_FLEE_HUMAN)	urquan-022.ogg
 Why are you still sailing through this dying Drift, human?!
 Flee before the Void-Shards reach your Lantern!
 
 #(why_flee)
-What happened, Warden?! Why are the Iron Penitents telling us to run?
+[STEALTH PARLEY] You're my future Vanguard Mk II?! How did you get trapped in this mirror loop?
 
 #(FLEE_BECAUSE)	urquan-023.ogg
-Because our two-century vigil has failed!
-The Stillness Void-Shards overwhelmed our outer cordon. Half our dreadnoughts fell silent --
-hollowed out by the Bleed before our eyes, turning their lances on their own brothers!
-RUN, HUMAN! Without the Five Anchors sealed, nothing can stop the Pale Silence from swallowing
-every living world in this cluster -- and pouring through your Door toward Sol!
+By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and
+Antimatter Bombs onto every bay, rang at Echo ten across the Drift,
+and tried to slam the Pale Door shut from the inside by brute force.
+The rift bounced my own 2155 resonance right back at me and pinned
+our hull in amber phase above Alpha Plumbline. Because you came in
+silent -- Echo three or lower -- the loop can finally let go.
 
 #(what_happens_now)
-What happens to the Pale Drift now that the cordon is broken?
+How do I break the loop permanently when I dive into Under-Space?
 
 #(HAPPENS_NOW)	urquan-024.ogg
-The Still Zones will expand unchecked from system to system.
-The Veshari bells will crack, the Mycelid groves will turn to chalk, the Lantern will dim...
-Until the whole Drift is one spotless mirror of forgotten names.
+Keep your stealth baffles handy for the dive, Captain -- hunters
+Below go half-blind when your Echo stays at three or under! Shatter
+Abyssal Tethers Alpha, Beta, and Gamma, then fly to the True Heart
+at 500.0 : 615.0. Don't just detonate the Harmonic Core -- you'll
+choose HOW to turn off the tuning fork: Laleel's airtight Seal,
+Krag's messy Bleed-Off trade bridge, or the Static Cult's Lullaby.
 
 #(what_about_you)
-What will the surviving Iron Penitents do now?
+What happens to you -- my mirror hull -- once I leave Alpha Plumbline?
 
 #(ABOUT_US)	urquan-025.ogg
-Days ago I would have driven you off with fusion fire, human -- now what purpose does pride serve?
-What remains of our Anchorite fleet will hold our final station around the Threshold itself,
-buying whatever miserable weeks we can with our own hulls.
-We swore the Path of the Anchor -- we will not abandon our post even as the quiet takes us.
-If there is still a spark left in your Precursor flagship, light it before we forget our own oath.
+I transfer 2,000 RU of salvaged loop telemetry to your ledger, drop
+the Shadow Spire's jamming shroud, and fade back into clean starlight.
+Oh -- and if Trader Krell tries to sell you a scorched 2155 Vindicator
+signet ring he fished out of the Amber Graveyard, BUY IT and show it
+to Caretaker Laleel. You deserve to hear her drop the plumbing jokes.
 
 #(bye_wars_over)
-Hold the line a little longer, Warden. We're not done yet.
+Standing down weapons, Mirror Reyes. I'll turn off the tuning fork the right way.
 
 #(GOODBYE_WARS_OVER)	urquan-026.ogg
-The Anchorite cordon is lifted! Sail to the Threshold, Precursor heir -- the Iron Penitents salute you!
+Good flying, quiet me. Transmitting +2,000 RU and dropping the Spire
+projection now -- zero shots fired. Give Laleel, Krag, and the Cult
+my regards before you flip the switch downstairs!
 
 #(SEND_MESSAGE)	urquan-027.ogg
 AUTOMATED IRON PENITENT CORDON BEACON -- RECORDED EDICT:

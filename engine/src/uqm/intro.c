@@ -253,13 +253,15 @@ Present_GenerateSIS (PRESENTATION_INPUT_STATE* pPIS)
 	for (slot = 0; slot < NUM_MODULE_SLOTS; ++slot)
 	{
 		piece = GLOBAL_SIS (ModuleSlots[slot]);
-		if (piece < EMPTY_SLOT)
+		if (IS_VALID_MODULE (piece))
 		{
+			BYTE draw_piece = (piece >= PD8_MOD_FIRST && piece <= PD8_MOD_LAST)
+					? (BYTE)GUN_WEAPON : piece;
 			s.origin.x = MODULE_TOP_X_P;
 			s.origin.y = MODULE_TOP_Y_P;
 			s.origin.x += slot * SHIP_PIECE_OFFSET;
-			s.frame = SetAbsFrameIndex (ModuleFrame, piece);
-			if (piece >= BOMB_MODULE_0)
+			s.frame = SetAbsFrameIndex (ModuleFrame, draw_piece);
+			if (piece >= BOMB_MODULE_0 && piece < EMPTY_SLOT)
 			{// Blue glow around the bomb - mimic PC-DOS pre-rendered cutscene
 				Color oldColor = SetContextForeGroundColor (
 						BUILD_COLOR_RGB (0x00, 0x00, 0x5F));

@@ -1657,6 +1657,16 @@ NormalStarbase (RESPONSE_REF R)
 {
 	if (PLAYER_SAID (R, no_need_info))
 		NPCPhrase (OK_NO_NEED_INFO);
+	else if (PLAYER_SAID (R, aliens_on_earth))
+	{
+		/* Pale Drift 8.0: Secret Confrontation with Caretaker Laleel over the 2155 Vindicator Relic! */
+		NPCPhrase (ABOUT_ALIENS_ON_EARTH);
+		if (!PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
+		{
+			PD8_SET (PD8_LALEEL_RELIC_SHOWN);
+			DeltaSISGauges (0, 0, 3000);
+		}
+	}
 	else if (PLAYER_SAID (R, new_devices))
 		DiscussDevices (TRUE);
 	else if (PLAYER_SAID (R, repeat_bulletins))
@@ -1702,6 +1712,8 @@ NormalStarbase (RESPONSE_REF R)
 		SET_GAME_STATE (STARBASE_VISITED, 1);
 	}
 
+	if (PD8_HAS (PD8_KRELL_RELIC) && !PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
+		Response (aliens_on_earth, NormalStarbase);
 	if (GLOBAL_SIS (TotalElementMass))
 		Response (have_minerals, SellMinerals);
 	if (DiscussDevices (FALSE))

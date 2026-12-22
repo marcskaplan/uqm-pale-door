@@ -48,12 +48,15 @@ REPO = Path(__file__).resolve().parent.parent
 PLOT_SOL = 1
 PLOT_START_COLONY = 4
 PLOT_SPATHI = 5
+PLOT_MELNORME1 = 8
 PLOT_TALKING_PET = 16
 PLOT_CHMMR = 17
 PLOT_SYREEN = 18
 PLOT_DRUUGE = 21
+PLOT_SAMATRA = 29
 PLOT_UTWIG = 36
 PLOT_SUPOX = 37
+PLOT_ORZ = 40
 PLOT_DESTROYED_STARBASE = 61
 
 # Exact RACE_ID values from engine/src/uqm/races.h
@@ -151,7 +154,7 @@ def wait_for_comm_or_hail(
         resps = st.get("responses") or []
         if st.get("inComm") and resps and (prev_responses is None or resps != prev_responses):
             return st
-        if st.get("inComm") and not resps:
+        if st.get("inComm") and (not resps or (prev_responses is not None and resps == prev_responses)):
             if hold_voice > 0 and not voice_held:
                 voice_held = True
                 time.sleep(hold_voice)
@@ -181,9 +184,13 @@ def exit_comm_cleanly(page, timeout_s: float = 25.0):
         st = wait_for_comm_or_hail(page, timeout_s=15.0)
         resps = st.get("responses") or []
         pick = len(resps) - 1
+        for i in range(len(resps) - 1, -1, -1):
+            if "[TRADE]" not in resps[i]:
+                pick = i
+                break
         for i, r in enumerate(resps):
             low = r.lower()
-            if any(w in low for w in ("farewell", "goodbye", "bye", "be back", "leave", "depart", "end transmission", "later")):
+            if any(w in low for w in ("farewell", "goodbye", "bye", "be back", "leave", "depart", "end transmission", "later", "break channel", "fair skies", "not right now")):
                 pick = i
                 break
         safe_choose_response(page, pick)
@@ -333,8 +340,8 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "ACT 0 • ZERO-SHORTCUT PLAYTHROUGH",
-                "UQM: Beyond the Pale Door 6.0",
-                "Exotic Worlds • Animated Xenofauna • Live Space Combat • All 3 Realms",
+                "UQM: Beyond the Pale Door 8.0 — Silent Hull, Loud Ghosts",
+                "33 Hull Modules • Stealth Runs • [STATIC] Stars • Side-Arcs • 3 Faction Epilogues",
             )
             time.sleep(0.5 if fast else 1.5)
             page.locator("#btn-launch-main").click()
@@ -447,27 +454,29 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "ACT I • THE TUNING FORK & ECHO",
-                "Vanguard Mk II — Stronger Weapons = Louder Sa-Matra Echo",
-                "Installing Hellfire Plasma, Singularity Lance & Antimatter Bombs triggers Crew/Laleel reactions",
+                "ACT I • 33-MODULE PALE DRIFT 8.0 ARSENAL",
+                "Vanguard Mk II — 3x Upgrades & Sa-Matra Echo (10/10)",
+                "Abyssal Maw, Lattice Prism Ray, Gravity Flak, EMP Nova & Lantern Fighter Bay!",
             )
             page.evaluate("() => window.__uqmTest.unlockAllTech()")
-            page.evaluate("() => window.__uqmTest.installModule(15, 11)")  # Hellfire Plasma Cannon
-            page.evaluate("() => window.__uqmTest.installModule(14, 10)")  # Singularity Lance
-            page.evaluate("() => window.__uqmTest.installModule(13, 12)")  # Phase-Lock AI
-            page.evaluate("() => window.__uqmTest.installModule(11, 13)")  # Antimatter Bomb Thrower
-            page.evaluate("() => window.__uqmTest.installModule(12, 8)")   # Veshari Resonance Core
-            page.evaluate("() => window.__uqmTest.installModule(4, 2)")    # Second Stasis Crew Pod
+            page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
             st_echo = page.evaluate("() => window.__uqmTest.getState()")
+            assert st_echo.get("totalHullModules") == 33, f"Expected 33 hull modules, got {st_echo}"
             assert st_echo.get("echoLevel", 0) >= 8, f"Expected high Sa-Matra Echo >= 8, got {st_echo}"
             assert st_echo.get("lastEchoReaction"), f"Expected Crew/Laleel Echo reaction, got {st_echo}"
-            print(f"  Sa-Matra Echo verified! echoLevel={st_echo['echoLevel']}/10 reaction='{st_echo['lastEchoReaction']}'")
+            print(f"  33-module Exotic Arsenal verified! echoLevel={st_echo['echoLevel']}/10 reaction='{st_echo['lastEchoReaction']}'")
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
-            time.sleep(hold * 0.7)
+            time.sleep(0.35)
+            # Open MODULES catalog to display colored Pale Drift 8.0 module cards
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 180)")
+            time.sleep(hold * 0.8)
             page.screenshot(path=str(shots_dir / "01a_outfit_vanguard_mk2.png"))
-            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 2, 200)")
-            time.sleep(0.3)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 4, 200)")
+            time.sleep(0.35)
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 2, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 10000)")
@@ -741,7 +750,87 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.screenshot(path=str(shots_dir / "05c_archivist_vance.png"))
             time.sleep(hold * 0.5)
             exit_comm_cleanly(page)
-            audit_log.append(("Expanded Diplomacy: Veshari + Mycelids + Echo Vault (Neural AI Voices)", True))
+
+            # NEW (Pale Drift 8.0): Orz & the "Double Camper" (Alpha Ephemeris)
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_ORZ})")
+            st_orz_sys = wait_for_star_loaded(page, PLOT_ORZ)
+            set_chapter_banner(
+                page,
+                "NEW 8.0 • ORZ & THE 'DOUBLE CAMPER'",
+                "Alpha Ephemeris — Forbidden *Folded Camper*",
+                "Orz react with cosmic panic to your 2155 echo & Mirror Vanguard Mk II!",
+            )
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_orz_sys['plotPlanet']}, -1)")
+            st_orz = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.4 if fast else 1.8, console_tail=console_tail
+            )
+            assert st_orz.get("orzDoubleCamper") is True
+            print(f"  Orz Double Camper live! voice='{st_orz['lastVoiceClip']}'")
+            page.screenshot(path=str(shots_dir / "05d_orz_double_camper.png"))
+            time.sleep(hold * 0.5)
+            exit_comm_cleanly(page)
+
+            # NEW (Pale Drift 8.0): Trader Krell's Amber Contraband -> Secret Caretaker Laleel Confession!
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_MELNORME1})")
+            wait_for_star_loaded(page, PLOT_MELNORME1)
+            set_chapter_banner(
+                page,
+                "NEW 8.0 • SIDE-ARC: KRELL'S CONTRABAND",
+                "Alpha Braidstar — 2155 Vindicator Signet",
+                "Catching Trader Krell fencing your destroyed 2155 ship's ring from Below (+1,000 RU)",
+            )
+            page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
+            st_krell = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
+            )
+            for _ in range(4):
+                if any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]):
+                    break
+                prev_r = st_krell["responses"]
+                trade_i = next((i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()), 0)
+                safe_choose_response(page, trade_i)
+                time.sleep(0.35)
+                st_krell = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
+            assert any("CONTRABAND" in r for r in st_krell["responses"])
+            page.screenshot(path=str(shots_dir / "05e_krell_contraband.png"))
+            safe_choose_response(page, "CONTRABAND")
+            st_krell2 = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.4 if fast else 2.0, prev_responses=st_krell["responses"], console_tail=console_tail
+            )
+            assert st_krell2.get("krellRelic") is True
+            print(f"  Trader Krell handed over 2155 Vindicator Signet! RU={st_krell2['ru']}")
+            exit_comm_cleanly(page)
+
+            # Return to The Lantern for Caretaker Laleel's Secret 2155 Warden Confession (+3,000 RU!)
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SOL})")
+            wait_for_star_loaded(page, PLOT_SOL)
+            page.evaluate("() => window.__uqmTest.dockStarbase()")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 15000)")
+            set_chapter_banner(
+                page,
+                "NEW 8.0 • SECRET CONFRONTATION",
+                "Caretaker Laleel — Warden 04 Confession (+3,000 RU)",
+                "Showing your scorched 2155 Vindicator Signet drops every plumbing joke!",
+            )
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            st_lal = wait_for_comm_or_hail(page, 25.0, console_tail=console_tail)
+            assert any("VINDICATOR SIGNET" in r for r in st_lal["responses"])
+            page.screenshot(path=str(shots_dir / "05f_laleel_secret_signet.png"))
+            safe_choose_response(page, "VINDICATOR SIGNET")
+            st_lal2 = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 2.2, prev_responses=st_lal["responses"], console_tail=console_tail
+            )
+            assert st_lal2.get("laleelRelicShown") is True
+            print(f"  Caretaker Laleel secret Warden 04 confession verified! RU={st_lal2['ru']}")
+            safe_choose_response(page, "Farewell")
+            time.sleep(0.35)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 18000)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
+            time.sleep(0.3)
+            audit_log.append(("Act II Diplomacy + Orz Double Camper + Krell Contraband -> Laleel Confession", True))
 
             # ================================================================
             # ACT III (NEW!): QuasiSpace ("Above") + Interlude III + Delta Lattice + Interlude IV
@@ -830,45 +919,123 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "() => window.__uqmTest.waitFor(s => !s.lastStatusMessage.startsWith('Fuel:') && !s.lastSISMessage.startsWith('SILENCE:'), 8000)"
             )
             time.sleep(0.4)
-            print("  [PASS] QuasiSpace + Delta Lattice + Interludes III/IV + Starmap Drifting Silence verified!")
-            audit_log.append(("Act III: Amber Graveyard + Mirror Mirage + Starmap Drifting Silence", True))
 
-            # ================================================================
-            # ACT IV (NEW!): Real Live 60FPS Space Combat — Vanguard Mk II vs Stillness Void-Shard!
-            # ================================================================
-            print("\n[7/9] NEW: Live 60FPS Space Combat — Vanguard Mk II vs Stillness Void-Shard...")
+            # NEW (Pale Drift 8.0): Visit a dimmed [STATIC] Star for phantom 2155 hail, glitched scan & +1,200 RU touchdown!
             set_chapter_banner(
                 page,
-                "NEW • LIVE 60FPS SPACE COMBAT",
-                "Vanguard Mk II vs Stillness Void-Shard",
-                "Firing Hellfire Plasma Cannon & Antimatter Bombs against reworked Void-Shard!",
+                "NEW 8.0 • PLAYABLE [STATIC] STAR",
+                "Entering Dimmed Frontier Star — 2155 Phantom Hail",
+                "Dead-quiet audio, corrupted orbital scan & +1,200 RU + 5 Exotics glitch salvage!",
+            )
+            page.evaluate("() => window.__uqmTest.warpStaticStar(0)")
+            st_ss = page.evaluate(
+                "() => window.__uqmTest.waitFor(s => s.inStaticStar && s.loadedPlotIdx === 0 && s.inIpFlight && s.planetCount > 0 && s.lastPhantomHail.includes('2155:'), 18000)"
+            )
+            print(f"  Playable [STATIC] star '{st_ss['starName']}' live! hail='{st_ss['lastPhantomHail']}'")
+            time.sleep(hold * 0.7)
+            page.screenshot(path=str(shots_dir / "06f_static_star_hail.png"))
+            for pi in range(st_ss["planetCount"]):
+                page.evaluate(f"() => window.__uqmTest.orbitWorld({pi}, -1)")
+                st_o = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && Boolean(s.planetTypeName), 12000)")
+                if "Giant" not in st_o["planetTypeName"]:
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+                page.evaluate("() => window.__uqmTest.waitFor(s => !s.inOrbit && s.inIpFlight, 10000)")
+            time.sleep(0.4)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Glitched SCAN screen!
+            time.sleep(hold * 0.8)
+            page.screenshot(path=str(shots_dir / "06g_static_star_glitch_scan.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # AUTO_SCAN -> DISPATCH
+            time.sleep(3.5)
+            for _ in range(5):
+                if page.evaluate("() => window.__uqmTest.getState().inLander"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                time.sleep(0.8)
+            st_sl = page.evaluate("() => window.__uqmTest.waitFor(s => s.staticStarsVisited >= 1 || s.inLander, 15000)")
+            if st_sl.get("inLander"):
+                page.screenshot(path=str(shots_dir / "06h_static_star_surface.png"))
+                if page.evaluate("() => window.__uqmTest.getState().inLander"):
+                    try:
+                        page.evaluate("() => window.__uqmTest.landerTakeoff()")
+                    except Exception:
+                        pass
+                page.evaluate("() => window.__uqmTest.waitFor(s => !s.inLander, 12000)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+            print("  [PASS] QuasiSpace + Delta Lattice + Starmap Drifting Silence + Playable [STATIC] Star verified!")
+            audit_log.append(("Act III: Amber Graveyard + Starmap Silence + Playable [STATIC] Star", True))
+
+            # ================================================================
+            # ACT IV: Exotic Arsenal 8.0 Live Combat + Low-Echo Stealth Mirror Parley!
+            # ================================================================
+            print("\n[7/9] Act IV: Exotic 8.0 Arsenal Space Combat + Low-Echo Stealth Mirror Parley...")
+            set_chapter_banner(
+                page,
+                "ACT IV • EXOTIC 8.0 ARSENAL SPACE COMBAT",
+                "Vanguard Mk II (Echo 10/10) vs Stillness Void-Shard",
+                "Firing Abyssal Maw, Lattice Prism Ray, Gravity Flak, EMP Nova & Seeker Drones!",
             )
             page.evaluate(f"() => window.__uqmTest.startSkirmish({RACE_BLACK_URQUAN}, 1)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle === true, 12000)")
-            print("  Live space dogfight started (inBattle === true)!")
+            print("  Live Exotic 8.0 space dogfight started (inBattle === true)!")
             time.sleep(1.8 if fast else 3.2)
             page.screenshot(path=str(shots_dir / "07a_live_combat_vanguard_1.png"))
             time.sleep(1.8 if fast else 3.5)
             page.screenshot(path=str(shots_dir / "07b_live_combat_vanguard_2.png"))
 
-            # Wait for Cyborg Awesome AI Vanguard Mk II to win/finish skirmish cleanly!
             st_post_battle = page.evaluate(
                 "() => window.__uqmTest.waitFor(s => !s.inBattle, 45000)"
             )
-            print(f"  Live space combat concluded cleanly! (crew={st_post_battle['crew']}, inIpFlight={st_post_battle['inIpFlight']})")
+            print(f"  Live Exotic 8.0 space combat concluded cleanly! (crew={st_post_battle['crew']})")
             assert st_post_battle["crew"] > 0, "Expected Vanguard Mk II to survive skirmish"
+            time.sleep(0.4)
+
+            # Switch to Low-Echo Stealth Kit (Echo 1/10) -> Calm Mirror Vanguard Mk II Parley at Alpha Plumbline!
+            page.evaluate("() => window.__uqmTest.equipStealthKit()")
+            st_stealth = page.evaluate("() => window.__uqmTest.getState()")
+            assert st_stealth["isStealthHull"] and st_stealth["echoLevel"] <= 3
+            set_chapter_banner(
+                page,
+                "NEW 8.0 • LOW-ECHO STEALTH RUN (ECHO 1/10)",
+                "Alpha Plumbline — Calm Mirror Vanguard Mk II Parley",
+                "Stripping loud guns & mounting Stealth Dampers skips combat peacefully (+2,000 RU)!",
+            )
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SAMATRA})")
+            st_ap = wait_for_star_loaded(page, PLOT_SAMATRA)
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap['plotPlanet']}, {st_ap['plotMoon']})")
+            st_mir = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 2.0, console_tail=console_tail
+            )
+            assert any("STEALTH PARLEY" in r for r in st_mir["responses"])
+            page.screenshot(path=str(shots_dir / "07c_stealth_mirror_parley.png"))
+            safe_choose_response(page, 0)
+            st_mir2 = wait_for_comm_or_hail(
+                page, 20.0, hold_voice=0.4 if fast else 1.8, prev_responses=st_mir["responses"], console_tail=console_tail
+            )
+            safe_choose_response(page, "Standing down")
             time.sleep(0.5)
-            audit_log.append(("Live Space Combat: Vanguard Mk II (Hellfire + AM-Bombs) vs Stillness Void-Shard", True))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_mir_done = page.evaluate(
+                "() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorCalmTalk && s.lastReportText.length >= 40, 20000)"
+            )
+            print(f"  Calm Mirror Vanguard Mk II Stealth Parley passed! RU={st_mir_done['ru']}")
+            dismiss_report_cleanly(page, hold_s=hold * 0.6, shot_path=shots_dir / "07d_shadow_mirage_report.png")
+            audit_log.append(("Act IV: Exotic 8.0 Combat + Low-Echo Stealth Mirror Parley (+2,000 RU)", True))
 
             # ================================================================
-            # ACT V: Plunge into Under-Space ("Below") -> Interlude V -> Crimson Flight
+            # ACT V: Plunge into Under-Space ("Below") -> Interlude V -> Stealth Flight
             # ================================================================
-            print("\n[8/9] Act V: Plunge into Under-Space -> Interlude V -> Crimson Below Flight...")
+            print("\n[8/9] Act V: Plunge into Under-Space -> Interlude V -> Stealth Below Flight...")
             set_chapter_banner(
                 page,
                 "UNRELIABLE REVEAL V • AUTOMATIC FINALE INTERLUDE",
                 "Descent into Under-Space — Turn Off the Tuning Fork",
-                "Sever your 2155 echo forever, or rewrite the Siphon to bridge all three realms home",
+                "Low-Echo Stealth Hull (Echo 1/10) ghosts past Under-Space hunters!",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5000, 4820, 2)")
             watch_interlude(page, 5, interlude_hold, shots_dir / "08a_interlude5_underspace.png")
@@ -881,33 +1048,66 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             )
             set_chapter_banner(
                 page,
-                "ACT V • UNDER-SPACE ('BELOW')",
-                "Final Approach to the True Threshold Heart",
-                "All 5 Story Interludes seen (0x1F) • Crimson Below Realm Active",
+                "ACT V • UNDER-SPACE ('BELOW') — STEALTH HULL",
+                "Final Approach to the True Threshold Heart (Echo 1/10)",
+                "All 5 Story Interludes seen (0x1F) • Hunters blind beyond 150 units",
             )
-            print(f"  Live in Under-Space! banner='{st_us['lastSISMessage']}' interludesSeen=0x{st_us['interludesSeen']:x}")
+            print(f"  Live in Under-Space! banner='{st_us['lastSISMessage']}' echo={st_us['echoLevel']}/10")
             time.sleep(hold)
             page.screenshot(path=str(shots_dir / "08b_underspace_live.png"))
-            audit_log.append(("Act V: Interlude V (0x1F all 5 seen!) + Crimson Under-Space ('Below')", True))
+            audit_log.append(("Act V: Interlude V (0x1F all 5 seen!) + Low-Echo Stealth Under-Space", True))
 
             # ================================================================
-            # FINALE: Real In-Engine Victory Ending Cutscene
+            # FINALE: 3-Way Philosophy Choice -> True Heart Battle -> Faction-Shaped Epilogue!
             # ================================================================
-            print("\n[9/9] Finale: Triggering WON_LAST_BATTLE -> Real In-Engine Victory Ending...")
+            print("\n[9/9] Finale: True Threshold Heart 3-Way Philosophy Choice -> Krag's Bleed-Off Epilogue...")
             set_chapter_banner(
                 page,
-                "FINALE • VICTORY ENDING CUTSCENE",
-                "The Scar Sealed — Beyond the Pale Door Complete",
-                "Real in-engine FINALPRES_STRTAB victory cinematic",
+                "FINALE • 3-WAY FACTION PHILOSOPHY CHOICE",
+                "Laleel's Seal vs Krag's Bleed-Off vs Static Cult's Lullaby",
+                "Each philosophy launches its own bespoke painted multi-slide Epilogue!",
+            )
+            page.evaluate("() => window.__uqmTest.startHeartFinale()")
+            st_fin = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 2.2, console_tail=console_tail
+            )
+            assert len(st_fin["responses"]) == 3
+            page.screenshot(path=str(shots_dir / "09a_three_way_finale_choice.png"))
+            time.sleep(hold * 0.8)
+            safe_choose_response(page, "KRAG")
+            time.sleep(0.5 if fast else 1.8)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 2 && !s.inComm, 15000)")
+            set_chapter_banner(
+                page,
+                "FINALE • THE TRUE THRESHOLD HEART",
+                "Engaging the Heart with Krag's Controlled Bleed-Off!",
+                "Vanguard Mk II vs the True Threshold Heart in Under-Space",
+            )
+            for _ in range(8):
+                if page.evaluate("() => window.__uqmTest.getState().inBattle"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle, 12000)")
+            time.sleep(1.5 if fast else 3.2)
+            page.screenshot(path=str(shots_dir / "09b_true_heart_battle.png"))
+
+            set_chapter_banner(
+                page,
+                "EPILOGUE II • FACTION-SHAPED ENDING",
+                "Krag's Controlled Bleed-Off — Open Trade Route Home",
+                "Custom painted multi-slide Pale Drift 8.0 Epilogue (ending_krag.txt)",
             )
             page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
-            time.sleep(1.5 if fast else 5.0)
-            page.screenshot(path=str(shots_dir / "09a_victory_ending_1.png"))
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 102, 20000)")
+            time.sleep(2.0 if fast else 3.0)
+            page.screenshot(path=str(shots_dir / "09c_epilogue_krag_1.png"))
             if not fast:
+                time.sleep(11.0)
+                page.screenshot(path=str(shots_dir / "09d_epilogue_krag_2.png"))
                 time.sleep(4.5)
-                page.screenshot(path=str(shots_dir / "09b_victory_ending_2.png"))
-                time.sleep(3.0)
-            audit_log.append(("Finale: In-Engine Pale Door Victory Ending Cutscene", True))
+            audit_log.append(("Finale: 3-Way Choice + True Heart Battle + Krag's Bleed-Off Epilogue", True))
 
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 

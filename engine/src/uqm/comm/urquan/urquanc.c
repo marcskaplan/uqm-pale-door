@@ -426,7 +426,16 @@ Intro (void)
 		}
 
 		GrpOffs = GET_GAME_STATE (SAMATRA_GRPOFFS);
-		if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
+		if (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA)
+				&& PD8_IsStealthHull ())
+		{
+			/* Pale Drift 8.0: Low-Echo Stealth Hull unlocks calm Mirror Vanguard dialogue! */
+			PD8_SET (PD8_MIRROR_CALM_TALK);
+			SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
+			NPCPhrase (INIT_FLEE_HUMAN);
+			LoserUrquan ((RESPONSE_REF)0);
+		}
+		else if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
 				&& GLOBAL (BattleGroupRef)
 				&& GLOBAL (BattleGroupRef) == GrpOffs)
 		{
@@ -525,6 +534,7 @@ init_urquan_comm (void)
 
 	if (GET_GAME_STATE (PLAYER_HYPNOTIZED)
 			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE
+			|| (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA) && PD8_IsStealthHull ())
 			|| (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
 			&& GLOBAL (BattleGroupRef)
 			&& GLOBAL (BattleGroupRef) == GrpOffs))

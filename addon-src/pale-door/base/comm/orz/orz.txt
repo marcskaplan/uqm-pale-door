@@ -1,8 +1,9 @@
 #(INIT_HELLO)	orz-000.ogg
-OH!! The *ringing bell* from 2155! Look how *bright* your brain hums,
-Captain Reyes! The Arilou tried to grab your *tuning fork* before you
-slipped into the *Pale Door* -- how funny! Down in *Under-Space*, old
-Arilou *saucers* are stuck in *sweet amber* like sleepy bugs!
+OH!! NO NO NO -- *SQUEAK!* DO NOT POKE THE *GLASS* SO LOUDLY!
+Wait... sniff-sniff... why are there TWO of your *funny 2155 smell*
+wearing the SAME *silver camper*?! One loud *camper* here, and one
+*folded camper* stuck sideways at Alpha Plumbline! You are a forbidden
+*DOUBLE CAMPER*!! That violates TWELVE fire codes of *BELOW*!!
 
 #(who_you)
 Wait -- you're Orz! How are you forty thousand light-years out in the Pale Drift?
@@ -55,21 +56,29 @@ Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling R
 
 #(GENERAL_INFO_ALLY_1)	orz-011.ogg
 Clear those *clanking Iron Penitents* off our *Under-Space Door* at
-Eta Ephemeris to take our *Orz Phase Membrane*! Just don't bounce too
-many times through *QuasiSpace* -- every jump shakes the *amber glass*
-and snuffs another little frontier star into *grey static*!
+Eta Ephemeris to grab our *Orz Phase Membrane*! Just don't let your
+*double camper* bounce through *QuasiSpace* too much -- every jump
+dims another frontier star into *[STATIC]* where your old 2155
+*broken camper* still whispers on the radio!
 
 #(GENERAL_INFO_ALLY_2)	orz-012.ogg
-Listen closely, *noisy friend*! At <% comm.getPoint("372.1, 261.9", "taalo protector") %>
-sits a *Stillness Ward* -- makes *campers* too loud for *Quiet Neighbor* to hush!
+Our *Phase Membrane* waits by the *Under-Space Door* near
+<% comm.getPoint("372.1, 261.9", "taalo protector") %> -- and
+listen, *folded camper*: Trader Krell has been fishing shiny trash
+right out of the *amber museum*! Even the *Orz* don't steal from
+a *double camper's* old 2155 wreck!
 
 #(GENERAL_INFO_ALLY_3)	orz-013.ogg
-Inside *Under-Space*, sail past the *amber museum* of old failed
-rescues! Break all three *Abyssal Tethers* -- Alpha, Beta, Gamma --
-before you reach the *Heart* at 500.0 : 615.0 to switch off your *fork*!
+Inside *Under-Space*, sail quietly if your *Echo* is three or less
+-- the *below sharks* drift right past a *quiet camper*! Shatter
+Abyssal Tethers Alpha, Beta, and Gamma, then reach the *True Heart*
+at 500.0 : 615.0 to choose which *song* ends the *double camper*!
 
 #(GENERAL_INFO_ALLY_4)	orz-014.ogg
-When you shut the *Threshold*, *Quiet Neighbor* goes back to sleep -- and *Orz* keep dancing!
+Hee-hee! If you strip off the *boomy guns* and visit your own
+*folded camper* at Alpha Plumbline with a *quiet hull*, it won't
+even shoot you! Two *campers* having polite tea -- very illegal
+in *below*, VERY funny to watch!
 
 #(more_about_you)
 I'm still trying to wrap my head around what the Orz actually are and where you come from.
@@ -327,8 +336,10 @@ No *picnic* for *silly cows*! Get off this rock before Orz *dance*!
 Again the *silly cows* poking around the *Stillness Ward*! No more words -- leave!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_1)	orz-057.ogg
-Happy *pieces*! *Camper friends* found the *Ward Playground*!
-That little Precursor humming-box down there keeps the *Quiet Neighbor* out of your head!
+EEEEP! The *DOUBLE CAMPER* returns to our *Under-Space Door*! Please
+do not *unfold* inside our *living room*, Captain Reyes -- if both
+of your *Vanguard campers* touch, *below* turns inside-out like a wet
+sock and spoils the *happy party*!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_2)	orz-058.ogg
 I *smell* bright static! Welcome back to the *Ward Playground*, *happy campers*!
@@ -350,9 +361,11 @@ Why are Orz ships patrolling this quiet world?
 Not explaining *Precursor playgrounds* to *silly cows*! Leave before I run out of *juice*!
 
 #(FRIENDLY_EXPLANATION)	orz-062.ogg
-I will tell! Long ago the *old shield-makers* built a *Ward Playground* right here --
-a shiny mind-shield that blocks both the *Echo Translator* AND the *Quiet Neighbor*'s hush!
-Orz like watching the shiny echoes bounce into *Pretty Space* here.
+Let Orz explain with *small nervous fingers*! Normal *campers* only
+exist ONCE in *above space*! When you blew up the *big spiky toy*
+in 2155, your brain stayed *sideways*, and now a *FOLDED CAMPER* copy
+of your own ship is rattling Alpha Plumbline! Even the *sleepy teeth*
+in the *amber museum* think a *double camper* is VERY RUDE!
 
 #(what_is_this_place)
 What makes this planet a 'Ward Playground'?
@@ -371,8 +384,12 @@ before we *pinch* your hull!
 Would you mind if we sent a lander down to study the Stillness Ward?
 
 #(SURE_LAND)	orz-065.ogg
-Of course, *happy campers*! Take your *heavy lander* right down and grab the humming shield --
-you'll need it to keep the *Quiet Neighbor* and that tricky *Echo Translator* out of your skulls!
+YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!
+Fold it into Archivist Vance's *Siphon*, dive into *Under-Space*,
+and please *un-double* your loud *folded camper* before the *Quiet
+Neighbor* files a noise complaint with *below*! Tip: if you strap
+quiet *Stealth Dampers* to your hull, the *below hunters* can barely
+smell a *double camper* at all!
 
 #(ALLIES_CAN_VISIT)	orz-066.ogg
 Only *allied campers* get a *picnic pass* to the *Ward Playground*!

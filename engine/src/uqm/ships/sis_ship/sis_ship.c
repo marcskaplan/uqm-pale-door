@@ -24,6 +24,7 @@
 #include "uqm/controls.h"
 #include "uqm/globdata.h"
 #include "uqm/hyper.h"
+#include "uqm/pd8_modules.h"
 #include "libs/mathlib.h"
 #include "../../setup.h"
 
@@ -171,13 +172,21 @@ static RACE_DESC sis_desc =
 	0, /* CodeRef */
 };
 
+#define PD8_SF_ANTIMATTER   (1u << 0)
+#define PD8_SF_PHASE_CLOAK  (1u << 1)
+#define PD8_SF_EMP_NOVA     (1u << 2)
+#define PD8_SF_SHIELD_DOME  (1u << 3)
+#define PD8_SF_DRONE_BAY    (1u << 4)
+
 // Private per-instance SIS data
 typedef struct
 {
 	COUNT num_trackers;
 	COUNT num_blasters;
 	MISSILE_BLOCK MissileBlock[6];
-
+	BYTE BlasterKind[6];
+	BYTE SpecialFlags;
+	COUNT CloakTicks;
 } SIS_DATA;
 
 static void InitWeaponSlots (RACE_DESC *RaceDescPtr,
@@ -542,6 +551,10 @@ antimatter_bomb_preprocess (ELEMENT *ElementPtr)
 	}
 }
 
+static void blaster_collision (ELEMENT *ElementPtr0, POINT *pPt0,
+		ELEMENT *ElementPtr1, POINT *pPt1);
+static void blaster_preprocess (ELEMENT *ElementPtr);
+
 static void
 spawn_point_defense (ELEMENT *ElementPtr)
 {
@@ -674,15 +687,17 @@ spawn_point_defense (ELEMENT *ElementPtr)
 			UnlockElement (hObject);
 		}
 
-		/* 2) Pale Drift 5.0: Antimatter Bomb Thrower!
-		 * Hurls a heavy proximity-detonating Antimatter Bomb forward whenever
-		 * Special is pressed (even if no enemy is inside Aegis laser range). */
+		/* 2) Pale Drift 8.0: Specialized Special Systems!
+		 *    - PD8_SF_PHASE_CLOAK: engage 35-frame phase-evasion cloak shimmer
+		 *    - PD8_SF_EMP_NOVA:    8-spoke 360 EMP ring vaporizing missiles & draining energy
+		 *    - PD8_SF_DRONE_BAY:   launch 3 autonomous seeker drones
+		 *    - PD8_SF_ANTIMATTER:  hurl 6-way Antimatter Bomb forward */
 		if (!PaidFor)
 		{
-			SIZE bombCost = (SIZE)(StarShipPtr->RaceDescPtr->characteristics.special_energy_cost << 2);
-			if (bombCost < 4)
-				bombCost = 4;
-			if (DeltaEnergy (ShipPtr, -bombCost))
+			SIZE specCost = (SIZE)(StarShipPtr->RaceDescPtr->characteristics.special_energy_cost << 2);
+			if (specCost < 4)
+				specCost = 4;
+			if (DeltaEnergy (ShipPtr, -specCost))
 			{
 				ProcessSound (SetAbsSoundIndex (
 						StarShipPtr->RaceDescPtr->ship_data.ship_sounds, 1), ElementPtr);
@@ -692,42 +707,145 @@ spawn_point_defense (ELEMENT *ElementPtr)
 			}
 		}
 
-		if (PaidFor && StarShipPtr->RaceDescPtr->ship_data.weapon[0])
+		if (PaidFor && SisData)
 		{
-			MISSILE_BLOCK BombBlock;
-			HELEMENT hBomb;
-			COUNT bombDmg = 4 + (defensePower > 4 ? 4 : defensePower);
-
-			BombBlock.cx = ShipPtr->next.location.x;
-			BombBlock.cy = ShipPtr->next.location.y;
-			BombBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
-			BombBlock.face = StarShipPtr->ShipFacing;
-			BombBlock.index = 16;
-			BombBlock.sender = ShipPtr->playerNr;
-			BombBlock.flags = IGNORE_SIMILAR;
-			BombBlock.pixoffs = SIS_VERT_OFFSET;
-			BombBlock.speed = RES_BOOL (DISPLAY_TO_WORLD (18),
-					RES_SCALE (DISPLAY_TO_WORLD (18)));
-			BombBlock.hit_points = (BYTE)bombDmg;
-			BombBlock.damage = (BYTE)bombDmg;
-			BombBlock.life = 34;
-			BombBlock.preprocess_func = antimatter_bomb_preprocess;
-			BombBlock.blast_offs = BLASTER_OFFSET;
-
-			hBomb = initialize_missile (&BombBlock);
-			if (hBomb)
+			if (SisData->SpecialFlags & PD8_SF_PHASE_CLOAK)
 			{
-				ELEMENT *BombPtr;
-				BYTE nt = (SisData && SisData->num_trackers)
-						? (BYTE)((4 - SisData->num_trackers) & 3) : 0;
+				SisData->CloakTicks = 35;
+				ShipPtr->state_flags |= NONSOLID;
+				SetPrimType (&DisplayArray[ShipPtr->PrimIndex], STAMPFILL_PRIM);
+				SetPrimColor (&DisplayArray[ShipPtr->PrimIndex],
+						BUILD_COLOR_RGBA (0x45, 0x95, 0xB8, 0xFF));
+			}
 
-				LockElement (hBomb, &BombPtr);
-				BombPtr->collision_func = antimatter_bomb_collision;
-				BombPtr->death_func = antimatter_bomb_death;
-				BombPtr->turn_wait = MAKE_BYTE (nt, nt);
-				SetElementStarShip (BombPtr, StarShipPtr);
-				UnlockElement (hBomb);
-				PutElement (hBomb);
+			if (SisData->SpecialFlags & PD8_SF_EMP_NOVA)
+			{
+				COUNT spoke;
+				Color empColor = BUILD_COLOR_RGBA (0x60, 0xE8, 0xFF, 0xFF);
+				for (spoke = 0; spoke < 8; ++spoke)
+				{
+					COUNT ang = FACING_TO_ANGLE (spoke * 2);
+					LASER_BLOCK lb;
+					HELEMENT hArc;
+					lb.cx = ShipPtr->next.location.x;
+					lb.cy = ShipPtr->next.location.y;
+					lb.face = 0;
+					lb.ex = COSINE (ang, RES_SCALE (115));
+					lb.ey = SINE (ang, RES_SCALE (115));
+					lb.sender = ShipPtr->playerNr;
+					lb.flags = IGNORE_SIMILAR;
+					lb.pixoffs = 0;
+					lb.color = empColor;
+					hArc = initialize_laser (&lb);
+					if (hArc)
+					{
+						ELEMENT *ArcPtr;
+						LockElement (hArc, &ArcPtr);
+						ArcPtr->mass_points = 3;
+						SetElementStarShip (ArcPtr, StarShipPtr);
+						ArcPtr->hTarget = 0;
+						UnlockElement (hArc);
+						PutElement (hArc);
+					}
+				}
+				/* Drain energy from any nearby enemy ship */
+				for (hObject = GetTailElement (); hObject; hObject = hNextObject)
+				{
+					ELEMENT *ObjPtr;
+					LockElement (hObject, &ObjPtr);
+					hNextObject = GetPredElement (ObjPtr);
+					if (ObjPtr != ShipPtr && (ObjPtr->state_flags & PLAYER_SHIP)
+							&& !elementsOfSamePlayer (ObjPtr, ShipPtr))
+					{
+						SDWORD dx = WORLD_TO_DISPLAY (ObjPtr->next.location.x - ShipPtr->next.location.x);
+						SDWORD dy = WORLD_TO_DISPLAY (ObjPtr->next.location.y - ShipPtr->next.location.y);
+						if (dx < 0) dx = -dx;
+						if (dy < 0) dy = -dy;
+						if (dx <= RES_SCALE (135) && dy <= RES_SCALE (135))
+							DeltaEnergy (ObjPtr, -10);
+					}
+					UnlockElement (hObject);
+				}
+			}
+
+			if ((SisData->SpecialFlags & PD8_SF_DRONE_BAY)
+					&& StarShipPtr->RaceDescPtr->ship_data.weapon[0])
+			{
+				static const SBYTE fanOffs[3] = { -2, 0, +2 };
+				int d;
+				for (d = 0; d < 3; ++d)
+				{
+					MISSILE_BLOCK DroneBlock;
+					HELEMENT hDrone;
+					DroneBlock.cx = ShipPtr->next.location.x;
+					DroneBlock.cy = ShipPtr->next.location.y;
+					DroneBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+					DroneBlock.face = NORMALIZE_FACING (StarShipPtr->ShipFacing + fanOffs[d]);
+					DroneBlock.index = 9;
+					DroneBlock.sender = ShipPtr->playerNr;
+					DroneBlock.flags = IGNORE_SIMILAR;
+					DroneBlock.pixoffs = SIS_VERT_OFFSET;
+					DroneBlock.speed = RES_BOOL (DISPLAY_TO_WORLD (20),
+							RES_SCALE (DISPLAY_TO_WORLD (20)));
+					DroneBlock.hit_points = 3;
+					DroneBlock.damage = 3;
+					DroneBlock.life = 44;
+					DroneBlock.preprocess_func = blaster_preprocess;
+					DroneBlock.blast_offs = BLASTER_OFFSET;
+					hDrone = initialize_missile (&DroneBlock);
+					if (hDrone)
+					{
+						ELEMENT *DPtr;
+						LockElement (hDrone, &DPtr);
+						DPtr->collision_func = blaster_collision;
+						DPtr->turn_wait = MAKE_BYTE (1, 1); /* built-in homing! */
+						DPtr->thrust_wait = PD8_WEAP_VOID_TORP;
+						SetElementStarShip (DPtr, StarShipPtr);
+						UnlockElement (hDrone);
+						PutElement (hDrone);
+					}
+				}
+			}
+
+			if (((SisData->SpecialFlags & PD8_SF_ANTIMATTER)
+					|| (SisData->SpecialFlags == 0))
+					&& StarShipPtr->RaceDescPtr->ship_data.weapon[0])
+			{
+				MISSILE_BLOCK BombBlock;
+				HELEMENT hBomb;
+				COUNT bombDmg = 4 + (defensePower > 4 ? 4 : defensePower);
+
+				BombBlock.cx = ShipPtr->next.location.x;
+				BombBlock.cy = ShipPtr->next.location.y;
+				BombBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+				BombBlock.face = StarShipPtr->ShipFacing;
+				BombBlock.index = 16;
+				BombBlock.sender = ShipPtr->playerNr;
+				BombBlock.flags = IGNORE_SIMILAR;
+				BombBlock.pixoffs = SIS_VERT_OFFSET;
+				BombBlock.speed = RES_BOOL (DISPLAY_TO_WORLD (18),
+						RES_SCALE (DISPLAY_TO_WORLD (18)));
+				BombBlock.hit_points = (BYTE)bombDmg;
+				BombBlock.damage = (BYTE)bombDmg;
+				BombBlock.life = 34;
+				BombBlock.preprocess_func = antimatter_bomb_preprocess;
+				BombBlock.blast_offs = BLASTER_OFFSET;
+
+				hBomb = initialize_missile (&BombBlock);
+				if (hBomb)
+				{
+					ELEMENT *BombPtr;
+					BYTE nt = (SisData && SisData->num_trackers)
+							? (BYTE)((4 - SisData->num_trackers) & 3) : 0;
+
+					LockElement (hBomb, &BombPtr);
+					BombPtr->collision_func = antimatter_bomb_collision;
+					BombPtr->death_func = antimatter_bomb_death;
+					BombPtr->turn_wait = MAKE_BYTE (nt, nt);
+					SetElementStarShip (BombPtr, StarShipPtr);
+					UnlockElement (hBomb);
+					PutElement (hBomb);
+				}
 			}
 		}
 
@@ -739,8 +857,27 @@ static void
 sis_battle_preprocess (ELEMENT *ElementPtr)
 {
 	STARSHIP *StarShipPtr;
+	SIS_DATA *SisData;
 
 	GetElementStarShip (ElementPtr, &StarShipPtr);
+	SisData = GetCustomShipData (StarShipPtr->RaceDescPtr);
+
+	if (SisData && SisData->CloakTicks > 0)
+	{
+		--SisData->CloakTicks;
+		if (SisData->CloakTicks == 0)
+		{
+			ElementPtr->state_flags &= ~NONSOLID;
+			SetPrimType (&DisplayArray[ElementPtr->PrimIndex], STAMP_PRIM);
+		}
+		else
+		{
+			ElementPtr->state_flags |= NONSOLID;
+			SetPrimType (&DisplayArray[ElementPtr->PrimIndex],
+					(SisData->CloakTicks & 1) ? STAMPFILL_PRIM : STAMP_PRIM);
+		}
+	}
+
 	if (StarShipPtr->RaceDescPtr->characteristics.special_energy_cost == 0)
 	{
 		StarShipPtr->cur_status_flags &= ~SPECIAL;
@@ -773,6 +910,7 @@ blaster_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 		ELEMENT *ElementPtr1, POINT *pPt1)
 {
 	HELEMENT hBlastElement;
+	BYTE kind = ElementPtr0->thrust_wait;
 
 	hBlastElement = weapon_collision (ElementPtr0, pPt0, ElementPtr1, pPt1);
 	if (hBlastElement)
@@ -793,7 +931,7 @@ blaster_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 				BlastElementPtr->current.image.frame =
 						IncFrameIndex (ElementPtr0->current.image.frame);
 				break;
-			case BLASTER_DAMAGE * 3:
+			default:
 				BlastElementPtr->life_span = 7;
 				BlastElementPtr->current.image.frame =
 						SetAbsFrameIndex (ElementPtr0->current.image.frame, 20);
@@ -802,8 +940,47 @@ blaster_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 		UnlockElement (hBlastElement);
 	}
 
-	/* Pale Drift 5.0 Exotic Weapon Impact Effects! */
-	if (ElementPtr0->mass_points == BLASTER_DAMAGE * 2)
+	/* Pale Drift 8.0 Exotic Weapon Impact Effects! */
+	if (kind == PD8_WEAP_ION_PULSE)
+	{
+		if (ElementPtr1 && (ElementPtr1->state_flags & PLAYER_SHIP))
+			DeltaEnergy (ElementPtr1, -8);
+		spawn_plasma_burst (ElementPtr0, 2, 1, 5,
+				RES_BOOL (DISPLAY_TO_WORLD (18), RES_SCALE (DISPLAY_TO_WORLD (18))),
+				9, 4);
+	}
+	else if (kind == PD8_WEAP_GRAV_FLAK)
+	{
+		spawn_plasma_burst (ElementPtr0, 5, 2, 8,
+				RES_BOOL (DISPLAY_TO_WORLD (19), RES_SCALE (DISPLAY_TO_WORLD (19))),
+				9, 1);
+	}
+	else if (kind == PD8_WEAP_VOID_TORP)
+	{
+		spawn_plasma_burst (ElementPtr0, 3, 2, 8,
+				RES_BOOL (DISPLAY_TO_WORLD (17), RES_SCALE (DISPLAY_TO_WORLD (17))),
+				9, 3);
+	}
+	else if (kind == PD8_WEAP_STATIC_WEB)
+	{
+		if (ElementPtr1 && (ElementPtr1->state_flags & PLAYER_SHIP))
+			ZeroVelocityComponents (&ElementPtr1->velocity);
+	}
+	else if (kind == PD8_WEAP_SOLAR_FLARE)
+	{
+		spawn_plasma_burst (ElementPtr0, 6, 2, 10,
+				RES_BOOL (DISPLAY_TO_WORLD (20), RES_SCALE (DISPLAY_TO_WORLD (20))),
+				16, 1);
+	}
+	else if (kind == PD8_WEAP_ABYSSAL_MAW)
+	{
+		if (ElementPtr1 && (ElementPtr1->state_flags & PLAYER_SHIP))
+			DeltaEnergy (ElementPtr1, -6);
+		spawn_plasma_burst (ElementPtr0, 8, 2, 12,
+				RES_BOOL (DISPLAY_TO_WORLD (22), RES_SCALE (DISPLAY_TO_WORLD (22))),
+				16, 0);
+	}
+	else if (kind == BLASTER_WEAPON || ElementPtr0->mass_points == BLASTER_DAMAGE * 2)
 	{
 		/* Singularity Lance: crackling twin-spark plasma discharge on impact! */
 		COUNT travelFace = NORMALIZE_FACING (ANGLE_TO_FACING (
@@ -812,7 +989,7 @@ blaster_collision (ELEMENT *ElementPtr0, POINT *pPt0,
 				RES_BOOL (DISPLAY_TO_WORLD (18), RES_SCALE (DISPLAY_TO_WORLD (18))),
 				9, NORMALIZE_FACING (travelFace + 4));
 	}
-	else if (ElementPtr0->mass_points == BLASTER_DAMAGE * 3)
+	else if (kind == CANNON_WEAPON || ElementPtr0->mass_points == BLASTER_DAMAGE * 3)
 	{
 		/* Hellfire Plasma Cannon: 4-way solar-crimson Plasma Shrapnel Nova! */
 		spawn_plasma_burst (ElementPtr0, 4, 2, 9,
@@ -836,14 +1013,17 @@ blaster_preprocess (ELEMENT *ElementPtr)
 				ElementPtr->state_flags |= CHANGING;
 			}
 			break;
-		case BLASTER_DAMAGE * 3:
-			if (GetFrameIndex (ElementPtr->current.image.frame) < 19)
-				ElementPtr->next.image.frame =
-						IncFrameIndex (ElementPtr->current.image.frame);
-			else
-				ElementPtr->next.image.frame =
-						SetAbsFrameIndex (ElementPtr->current.image.frame, 16);
-			ElementPtr->state_flags |= CHANGING;
+		default:
+			if (ElementPtr->mass_points >= BLASTER_DAMAGE * 3)
+			{
+				if (GetFrameIndex (ElementPtr->current.image.frame) < 19)
+					ElementPtr->next.image.frame =
+							IncFrameIndex (ElementPtr->current.image.frame);
+				else
+					ElementPtr->next.image.frame =
+							SetAbsFrameIndex (ElementPtr->current.image.frame, 16);
+				ElementPtr->state_flags |= CHANGING;
+			}
 			break;
 	}
 
@@ -866,7 +1046,7 @@ static COUNT
 initialize_blasters (ELEMENT *ShipPtr, HELEMENT BlasterArray[])
 {
 	BYTE nt;
-	COUNT i;
+	COUNT i, outCount = 0;
 	STARSHIP *StarShipPtr;
 	SIS_DATA *SisData;
 
@@ -875,32 +1055,91 @@ initialize_blasters (ELEMENT *ShipPtr, HELEMENT BlasterArray[])
 
 	nt = (BYTE)((4 - SisData->num_trackers) & 3);
 
-	for (i = 0; i < SisData->num_blasters; ++i)
+	for (i = 0; i < SisData->num_blasters && outCount < 6; ++i)
 	{
 		MISSILE_BLOCK MissileBlock = SisData->MissileBlock[i];
+		BYTE kind = SisData->BlasterKind[i];
+		COUNT fireFace = NORMALIZE_FACING (StarShipPtr->ShipFacing
+				+ MissileBlock.face);
+
+		/* Instant hitscan beam weapons: 2155 Harmonic Beam & Lattice Prism Ray */
+		if (kind == PD8_WEAP_ECHO_BEAM || kind == PD8_WEAP_CHMMR_LANCE)
+		{
+			LASER_BLOCK lb;
+			COUNT ang = FACING_TO_ANGLE (fireFace);
+			SIZE range = (kind == PD8_WEAP_CHMMR_LANCE)
+					? RES_SCALE (210) : RES_SCALE (185);
+			HELEMENT hBeam;
+
+			lb.cx = ShipPtr->next.location.x;
+			lb.cy = ShipPtr->next.location.y;
+			lb.face = fireFace;
+			lb.ex = COSINE (ang, range);
+			lb.ey = SINE (ang, range);
+			lb.sender = ShipPtr->playerNr;
+			lb.flags = IGNORE_SIMILAR;
+			lb.pixoffs = MissileBlock.pixoffs;
+			lb.color = (kind == PD8_WEAP_CHMMR_LANCE)
+					? BUILD_COLOR_RGBA (0x45, 0xFF, 0xE5, 0xFF)
+					: BUILD_COLOR_RGBA (0xFF, 0x55, 0x85, 0xFF);
+			hBeam = initialize_laser (&lb);
+			if (hBeam)
+			{
+				ELEMENT *BeamPtr;
+				LockElement (hBeam, &BeamPtr);
+				BeamPtr->mass_points = (kind == PD8_WEAP_CHMMR_LANCE) ? 6 : 5;
+				SetElementStarShip (BeamPtr, StarShipPtr);
+				UnlockElement (hBeam);
+				BlasterArray[outCount++] = hBeam;
+			}
+			/* Lattice Prism Ray also emits a refracted cyan plasma bolt! */
+			if (kind == PD8_WEAP_CHMMR_LANCE && outCount < 6)
+			{
+				MissileBlock.cx = ShipPtr->next.location.x;
+				MissileBlock.cy = ShipPtr->next.location.y;
+				MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+				MissileBlock.sender = ShipPtr->playerNr;
+				MissileBlock.face = fireFace;
+				BlasterArray[outCount] = initialize_missile (&MissileBlock);
+				if (BlasterArray[outCount])
+				{
+					ELEMENT *BPtr;
+					LockElement (BlasterArray[outCount], &BPtr);
+					BPtr->collision_func = blaster_collision;
+					BPtr->turn_wait = MAKE_BYTE (nt, nt);
+					BPtr->thrust_wait = kind;
+					SetElementStarShip (BPtr, StarShipPtr);
+					UnlockElement (BlasterArray[outCount]);
+					++outCount;
+				}
+			}
+			continue;
+		}
 
 		MissileBlock.cx = ShipPtr->next.location.x;
 		MissileBlock.cy = ShipPtr->next.location.y;
 		MissileBlock.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
 		MissileBlock.sender = ShipPtr->playerNr;
-		MissileBlock.face = NORMALIZE_FACING (StarShipPtr->ShipFacing
-				+ MissileBlock.face);
+		MissileBlock.face = fireFace;
 
-		BlasterArray[i] = initialize_missile (&MissileBlock);
-		if (BlasterArray[i])
+		BlasterArray[outCount] = initialize_missile (&MissileBlock);
+		if (BlasterArray[outCount])
 		{
 			ELEMENT *BlasterPtr;
+			BYTE homWait = (kind == PD8_WEAP_VOID_TORP)
+					? (BYTE)((nt && nt < 2) ? nt : 1) : nt;
 
-			LockElement (BlasterArray[i], &BlasterPtr);
+			LockElement (BlasterArray[outCount], &BlasterPtr);
 			BlasterPtr->collision_func = blaster_collision;
-			BlasterPtr->turn_wait = MAKE_BYTE (nt, nt);
+			BlasterPtr->turn_wait = MAKE_BYTE (homWait, homWait);
+			BlasterPtr->thrust_wait = kind;
 			SetElementStarShip (BlasterPtr, StarShipPtr);
-			UnlockElement (BlasterArray[i]);
+			UnlockElement (BlasterArray[outCount]);
+			++outCount;
 		}
-	
 	}
 
-	return SisData->num_blasters;
+	return outCount;
 }
 
 static void
@@ -988,35 +1227,126 @@ InitWeaponSlots (RACE_DESC *RaceDescPtr, const BYTE *ModuleSlots)
 	SisData->num_blasters = 0;
 	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
 	{
-		COUNT which_gun;
+		BYTE modId;
+		COUNT energyAdd = 2;
 		BOOLEAN IfHard = DIF_HARD && (i == 1 || i == 2) ? TRUE : FALSE;
 
 		if (i == 3)
 			i = NUM_MODULE_SLOTS - 1;
 		
-		which_gun = ModuleSlots[(NUM_MODULE_SLOTS - 1) - i];
-		
-		if (which_gun < GUN_WEAPON || which_gun > CANNON_WEAPON)
-			continue; /* not a gun */
+		modId = ModuleSlots[(NUM_MODULE_SLOTS - 1) - i];
+		if (!PD8_IsAnyWeapon (modId))
+			continue;
 
-		which_gun -= GUN_WEAPON - 1;
-		RaceDescPtr->characteristics.weapon_energy_cost +=
-				which_gun * (IfHard ? 4 : 2);
-		
 		lpMB->flags = IGNORE_SIMILAR;
 		lpMB->blast_offs = BLASTER_OFFSET;
 		lpMB->speed = BLASTER_SPEED_BOOL;
 		lpMB->preprocess_func = blaster_preprocess;
-		lpMB->hit_points = BLASTER_HITS * which_gun;
-		lpMB->damage = BLASTER_DAMAGE * which_gun;
-		lpMB->life = BLASTER_LIFE + ((BLASTER_LIFE >> 2) * (which_gun - 1));
+		lpMB->hit_points = BLASTER_HITS;
+		lpMB->damage = BLASTER_DAMAGE;
+		lpMB->life = BLASTER_LIFE;
+		lpMB->index = 0;
 
-		if (which_gun == 1)
-			lpMB->index = 0;
-		else if (which_gun == 2)
-			lpMB->index = 9;
-		else
-			lpMB->index = 16;
+		switch (modId)
+		{
+			case GUN_WEAPON:
+				energyAdd = 1;
+				break;
+			case BLASTER_WEAPON:
+				energyAdd = 2;
+				lpMB->hit_points = BLASTER_HITS * 2;
+				lpMB->damage = BLASTER_DAMAGE * 2;
+				lpMB->life = BLASTER_LIFE + (BLASTER_LIFE >> 2);
+				lpMB->index = 9;
+				break;
+			case CANNON_WEAPON:
+				energyAdd = 3;
+				lpMB->hit_points = BLASTER_HITS * 3;
+				lpMB->damage = BLASTER_DAMAGE * 3;
+				lpMB->life = BLASTER_LIFE + (BLASTER_LIFE >> 1);
+				lpMB->index = 16;
+				break;
+			case PD8_WEAP_PHASE_NEEDLE:
+				energyAdd = 1;
+				lpMB->speed = (BLASTER_SPEED_BOOL * 4) / 3;
+				lpMB->hit_points = 2;
+				lpMB->damage = 2;
+				lpMB->life = BLASTER_LIFE + 2;
+				lpMB->index = 0;
+				break;
+			case PD8_WEAP_RAIL_SLING:
+				energyAdd = 2;
+				lpMB->speed = (BLASTER_SPEED_BOOL * 3) / 2;
+				lpMB->hit_points = 4;
+				lpMB->damage = 4;
+				lpMB->life = BLASTER_LIFE + 5;
+				lpMB->index = 0;
+				break;
+			case PD8_WEAP_ION_PULSE:
+				energyAdd = 2;
+				lpMB->hit_points = 3;
+				lpMB->damage = 3;
+				lpMB->life = BLASTER_LIFE + 4;
+				lpMB->index = 9;
+				break;
+			case PD8_WEAP_GRAV_FLAK:
+				energyAdd = 2;
+				lpMB->hit_points = 4;
+				lpMB->damage = 4;
+				lpMB->life = BLASTER_LIFE + 4;
+				lpMB->index = 9;
+				break;
+			case PD8_WEAP_ECHO_BEAM:
+				energyAdd = 3;
+				lpMB->hit_points = 5;
+				lpMB->damage = 5;
+				lpMB->life = BLASTER_LIFE;
+				lpMB->index = 9;
+				break;
+			case PD8_WEAP_VOID_TORP:
+				energyAdd = 3;
+				lpMB->speed = (BLASTER_SPEED_BOOL * 3) / 4;
+				lpMB->hit_points = 5;
+				lpMB->damage = 5;
+				lpMB->life = BLASTER_LIFE * 2;
+				lpMB->index = 9;
+				break;
+			case PD8_WEAP_STATIC_WEB:
+				energyAdd = 2;
+				lpMB->hit_points = 3;
+				lpMB->damage = 3;
+				lpMB->life = BLASTER_LIFE + 6;
+				lpMB->index = 0;
+				break;
+			case PD8_WEAP_SOLAR_FLARE:
+				energyAdd = 4;
+				lpMB->speed = (BLASTER_SPEED_BOOL * 3) / 4;
+				lpMB->hit_points = 6;
+				lpMB->damage = 6;
+				lpMB->life = BLASTER_LIFE + 8;
+				lpMB->index = 16;
+				break;
+			case PD8_WEAP_CHMMR_LANCE:
+				energyAdd = 4;
+				lpMB->hit_points = 4;
+				lpMB->damage = 4;
+				lpMB->life = BLASTER_LIFE + 5;
+				lpMB->index = 9;
+				break;
+			case PD8_WEAP_ABYSSAL_MAW:
+				energyAdd = 5;
+				lpMB->speed = (BLASTER_SPEED_BOOL * 4) / 5;
+				lpMB->hit_points = 8;
+				lpMB->damage = 8;
+				lpMB->life = BLASTER_LIFE + 10;
+				lpMB->index = 16;
+				break;
+		}
+
+		RaceDescPtr->characteristics.weapon_energy_cost +=
+				energyAdd * (IfHard ? 3 : 2);
+
+		SisData->BlasterKind[SisData->num_blasters] = modId;
 
 		switch (i)
 		{
@@ -1033,6 +1363,7 @@ InitWeaponSlots (RACE_DESC *RaceDescPtr, const BYTE *ModuleSlots)
 				lpMB[1] = lpMB[0];
 				++lpMB;
 				++SisData->num_blasters;
+				SisData->BlasterKind[SisData->num_blasters] = modId;
 				lpMB->face = NORMALIZE_FACING (-1);
 				break;
 			case 2: /* SIDE WEAPON */
@@ -1044,6 +1375,7 @@ InitWeaponSlots (RACE_DESC *RaceDescPtr, const BYTE *ModuleSlots)
 				lpMB[1] = lpMB[0];
 				++lpMB;
 				++SisData->num_blasters;
+				SisData->BlasterKind[SisData->num_blasters] = modId;
 				lpMB->face = NORMALIZE_FACING (-ANGLE_TO_FACING (QUADRANT));
 				break;
 			case NUM_MODULE_SLOTS - 1: /* TAIL WEAPON */
@@ -1062,10 +1394,12 @@ static void
 InitModuleSlots (RACE_DESC *RaceDescPtr, const BYTE *ModuleSlots)
 {
 	COUNT i;
-	COUNT num_trackers;
+	COUNT num_trackers, free_trackers = 0;
 	SIS_DATA *SisData = GetCustomShipData (RaceDescPtr);
 
 	RaceDescPtr->ship_info.max_crew = 0;
+	SisData->SpecialFlags = 0;
+	SisData->CloakTicks = 0;
 	num_trackers = 0;
 	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
 	{
@@ -1077,22 +1411,57 @@ InitModuleSlots (RACE_DESC *RaceDescPtr, const BYTE *ModuleSlots)
 			case CREW_POD:
 				RaceDescPtr->ship_info.max_crew += CREW_POD_CAPACITY;
 				break;
+			case PD8_UTIL_BIO_CRYO:
+				RaceDescPtr->ship_info.max_crew += PD8_CRYO_POD_CAPACITY;
+				break;
 			case TRACKING_SYSTEM:
 				++num_trackers;
+				break;
+			case PD8_UTIL_SCAN_ARRAY:
+				++free_trackers;
 				break;
 			case ANTIMISSILE_DEFENSE:
 				RaceDescPtr->characteristics.special_energy_cost +=
 						ANTIMISSILE_ENERGY_INC;
+				SisData->SpecialFlags |= PD8_SF_ANTIMATTER;
+				break;
+			case PD8_SPEC_PHASE_CLOAK:
+				RaceDescPtr->characteristics.special_energy_cost += 1;
+				SisData->SpecialFlags |= PD8_SF_PHASE_CLOAK;
+				break;
+			case PD8_SPEC_EMP_NOVA:
+				RaceDescPtr->characteristics.special_energy_cost += 2;
+				SisData->SpecialFlags |= PD8_SF_EMP_NOVA;
+				break;
+			case PD8_SPEC_SHIELD_DOME:
+				RaceDescPtr->characteristics.special_energy_cost += 1;
+				RaceDescPtr->ship_info.max_crew += 25;
+				SisData->SpecialFlags |= PD8_SF_SHIELD_DOME;
+				break;
+			case PD8_SPEC_DRONE_BAY:
+				RaceDescPtr->characteristics.special_energy_cost += 2;
+				SisData->SpecialFlags |= PD8_SF_DRONE_BAY;
 				break;
 			case SHIVA_FURNACE:
 				RaceDescPtr->characteristics.energy_regeneration +=
 						SHIVA_ENERGY_REGEN_INC;
+				break;
+			case PD8_UTIL_AMBER_CORE:
+				RaceDescPtr->characteristics.energy_regeneration += 3;
+				RaceDescPtr->characteristics.energy_wait -= 2;
+				if (RaceDescPtr->characteristics.energy_wait < MIN_ENERGY_WAIT)
+					RaceDescPtr->characteristics.energy_wait = MIN_ENERGY_WAIT;
 				break;
 			case DYNAMO_UNIT:
 				RaceDescPtr->characteristics.energy_wait -=
 						DYNAMO_UNIT_ENERGY_WAIT_DEC;
 				if (RaceDescPtr->characteristics.energy_wait < MIN_ENERGY_WAIT)
 					RaceDescPtr->characteristics.energy_wait = MIN_ENERGY_WAIT;
+				break;
+			case PD8_STEALTH_NULL_SKIN:
+				RaceDescPtr->characteristics.max_thrust += RES_SCALE (2);
+				if (RaceDescPtr->characteristics.turn_wait > 3)
+					RaceDescPtr->characteristics.turn_wait -= 2;
 				break;
 		}
 	}
@@ -1101,7 +1470,9 @@ InitModuleSlots (RACE_DESC *RaceDescPtr, const BYTE *ModuleSlots)
 		num_trackers = MAX_TRACKING;
 	RaceDescPtr->characteristics.weapon_energy_cost +=
 			num_trackers * TRACKER_ENERGY_COST;
-	SisData->num_trackers = num_trackers;
+	SisData->num_trackers = num_trackers + free_trackers;
+	if (SisData->num_trackers > MAX_TRACKING)
+		SisData->num_trackers = MAX_TRACKING;
 	if (RaceDescPtr->characteristics.special_energy_cost)
 	{
 		RaceDescPtr->ship_info.ship_flags |= POINT_DEFENSE;
@@ -1145,7 +1516,8 @@ InitJetSlots (RACE_DESC *RaceDescPtr, const BYTE *JetSlots)
 		switch (JetSlots[i])
 		{
 			case TURNING_JETS:
-				RaceDescPtr->characteristics.turn_wait -= 2;
+				if (RaceDescPtr->characteristics.turn_wait > 3)
+					RaceDescPtr->characteristics.turn_wait -= 2;
 				break;
 		}
 	}

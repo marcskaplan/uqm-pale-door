@@ -1986,6 +1986,11 @@ function setupAutotestBridge(mod) {
     LANDER_ACTION: 14,
     START_SKIRMISH: 15,
     ADVANCE_SILENCE: 16,
+    EQUIP_STEALTH_KIT: 17,
+    EQUIP_EXOTIC_ARSENAL: 18,
+    WARP_STATIC_STAR: 19,
+    SET_ENDING: 20,
+    START_HEART_FINALE: 21,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2056,6 +2061,11 @@ function setupAutotestBridge(mod) {
     landerCollect: (scanType = 2) => exec(TCMD.LANDER_ACTION, 2, scanType),
     startSkirmish: (raceId = 17, cyborg = 1) => exec(TCMD.START_SKIRMISH, raceId, cyborg),
     advanceSilence: (delta = 1) => exec(TCMD.ADVANCE_SILENCE, delta),
+    equipStealthKit: () => exec(TCMD.EQUIP_STEALTH_KIT),
+    equipExoticArsenal: () => exec(TCMD.EQUIP_EXOTIC_ARSENAL),
+    warpStaticStar: (slot = 0) => exec(TCMD.WARP_STATIC_STAR, slot),
+    setEnding: (choice = 1) => exec(TCMD.SET_ENDING, choice),
+    startHeartFinale: () => exec(TCMD.START_HEART_FINALE),
   };
   window.__uqmTest = api;
   appendLog('Test-Only Mode (?autotest=1): window.__uqmTest ready.');
@@ -2076,23 +2086,24 @@ function setupAutotestBridge(mod) {
         <button data-act="dock" class="btn-ghost small">Dock Lantern</button>
         <button data-act="p0" class="btn-ghost small">Orbit Planet I</button>
         <button data-act="p2" class="btn-ghost small">Orbit Planet III</button>
-        <button data-act="p5" class="btn-ghost small">Orbit Planet VI</button>
         <button data-act="cargo" class="btn-ghost small">+40kt Cargo</button>
-        <button data-act="dynamo" class="btn-ghost small">Toggle Refinery</button>
-        <button data-act="tech" class="btn-ghost small">Unlock All Tech</button>
-        <button data-act="maxguns" class="btn-ghost small">Equip Hellfire + AM-Bomb</button>
+        <button data-act="tech" class="btn-ghost small">Unlock All 33 Modules</button>
+        <button data-act="stealth" class="btn-ghost small">Stealth Hull (Echo 1)</button>
+        <button data-act="exotic" class="btn-ghost small">Exotic 8.0 Arsenal</button>
         <button data-act="fuel" class="btn-ghost small">Refill Fuel &amp; 50k RU</button>
-        <button data-act="silence" class="btn-ghost small">+1 Silence Star</button>
+        <button data-act="static" class="btn-ghost small">Warp [STATIC] Star</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Cutscene Interludes &amp; Combat:</span>
-        <button data-act="interlude-1" class="btn-ghost small">I: Stillness</button>
-        <button data-act="interlude-2" class="btn-ghost small">II: Siphon</button>
-        <button data-act="interlude-3" class="btn-ghost small">III: Amber Graveyard</button>
-        <button data-act="interlude-4" class="btn-ghost small">IV: Mirror Loop</button>
-        <button data-act="interlude-5" class="btn-ghost small">V: Tuning Fork</button>
+        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Interludes, Combat &amp; Endings:</span>
+        <button data-act="interlude-1" class="btn-ghost small">I</button>
+        <button data-act="interlude-2" class="btn-ghost small">II</button>
+        <button data-act="interlude-3" class="btn-ghost small">III</button>
+        <button data-act="interlude-4" class="btn-ghost small">IV</button>
+        <button data-act="interlude-5" class="btn-ghost small">V</button>
         <button data-act="skirmish-stillness" class="btn-ghost small">Fight Void-Shard</button>
-        <button data-act="skirmish-penitent" class="btn-ghost small">Fight Anchorite</button>
+        <button data-act="ending-1" class="btn-ghost small">End: Laleel Seal</button>
+        <button data-act="ending-2" class="btn-ghost small">End: Krag Bleed-Off</button>
+        <button data-act="ending-3" class="btn-ghost small">End: Static Lullaby</button>
       </div>
       <div id="pd5-autotest-hud" style="color:#94a3b8;white-space:pre-wrap;line-height:1.35;">Waiting for engine state...</div>
     `;
@@ -2108,26 +2119,22 @@ function setupAutotestBridge(mod) {
         if (act === 'dock') await api.dockStarbase();
         else if (act === 'p0') await api.orbitWorld(0, -1);
         else if (act === 'p2') await api.orbitWorld(2, -1);
-        else if (act === 'p5') await api.orbitWorld(5, -1);
         else if (act === 'cargo') await api.setCargo(-1, 0);
-        else if (act === 'dynamo') await api.toggleDynamo();
         else if (act === 'tech') await api.unlockAllTech();
-        else if (act === 'silence') await api.advanceSilence(1);
-        else if (act === 'skirmish-stillness') await api.startSkirmish(21, 0); // BLACK_URQUAN_SHIP
-        else if (act === 'skirmish-penitent') await api.startSkirmish(18, 0);  // URQUAN_SHIP
+        else if (act === 'stealth') await api.equipStealthKit();
+        else if (act === 'exotic') { await api.unlockAllTech(); await api.equipExoticArsenal(); }
+        else if (act === 'static') await api.warpStaticStar(0);
+        else if (act === 'skirmish-stillness') await api.startSkirmish(21, 0);
         else if (act.startsWith('interlude-')) {
           const num = parseInt(act.slice('interlude-'.length), 10);
           await api.playInterlude(num);
-        } else if (act === 'maxguns') {
-          await api.unlockAllTech();
-          await api.installModule(15, 11); // CANNON_WEAPON (Hellfire Plasma Cannon)
-          await api.installModule(14, 10); // BLASTER_WEAPON (Singularity Lance)
-          await api.installModule(13, 12); // TRACKING_SYSTEM (Phase-Lock Matrix)
-          await api.installModule(11, 13); // ANTIMISSILE_DEFENSE (Antimatter Bomb Thrower)
-          await api.installModule(12, 8);  // SHIVA_FURNACE (Veshari Resonance Core)
+        } else if (act.startsWith('ending-')) {
+          const choice = parseInt(act.slice('ending-'.length), 10);
+          await api.setEnding(choice);
+          await api.setPd5Flag(0, 99);
         } else if (act === 'fuel') {
           const st = api.getState();
-          await api.setResources(st.fuelCap || 11000, 50000);
+          await api.setResources(st.fuelCap || 16000, 50000);
         }
       } catch (e) {
         appendLog(`[AUTOTEST] ${e.message}`, true);
@@ -2150,13 +2157,16 @@ function setupAutotestBridge(mod) {
         st.inStarbase && 'STARBASE',
         st.inComm && `COMM(${st.commRace})`,
         st.inCargo && 'CARGO',
+        st.inStaticStar && '[STATIC]',
         st.inOrbit && `ORBIT(${st.planetTypeName || 'world'})`,
       ].filter(Boolean).join(' · ') || 'SOLAR-SYS';
+      const stealthTag = st.isStealthHull ? 'STEALTH' : 'LOUD';
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
-        `Fuel: ${fuelStr} | RU: ${st.ru} | Cargo: ${st.totalMass}kt | Bio: ${st.bioMass || 0} | ` +
-        `Silence: ${st.silenceCount || 0}/12 | Echo: ${st.echoLevel || 0}/10 | Interludes: 0x${(st.interludesSeen || 0).toString(16)}\n` +
-        `Banner: "${st.lastSISMessage || ''}" | EchoNote: "${st.lastEchoReaction || '-'}" | Voice: ${st.lastVoiceClip || '-'}` +
+        `Fuel: ${fuelStr} | RU: ${st.ru} | HullMods: ${st.totalHullModules || 33} | ` +
+        `Silence: ${st.silenceCount || 0}/12 (Visited:${st.staticStarsVisited || 0}) | Echo: ${st.echoLevel || 0}/10 [${stealthTag}]\n` +
+        `Relic:${st.krellRelic ? 'YES' : 'no'} LaleelSecret:${st.laleelRelicShown ? 'YES' : 'no'} MirrorCalm:${st.mirrorCalmTalk ? 'YES' : 'no'} End:${st.endingChoice || 0} | ` +
+        `Banner: "${st.lastSISMessage || ''}" | Phantom: "${st.lastPhantomHail || '-'}"` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);
   }

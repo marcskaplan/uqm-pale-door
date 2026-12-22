@@ -977,6 +977,8 @@ START_GAME_STATE
 			/* The year that new ships are available from the Utwig
 			 * (stored as an offset from the year the game starts). */
 	ADD_GAME_STATE (REV_5_PAD, 33)
+	/* Pale Drift 8.0 persistent flags (rev 6) */
+	ADD_GAME_STATE (PD8_FLAGS, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 
@@ -1324,8 +1326,39 @@ extern void PD5_SetSilenceCount (int count);
 extern void PD5_AdvanceSilence (int delta, const char *reason);
 extern int PD5_GetEchoLevel (void);
 extern const char *PD5_OnModuleInstalled (BYTE moduleType);
+extern const char *PD5_OnModuleStripped (BYTE moduleType);
 extern const char *PD5_GetLastEchoReaction (void);
 extern const char *PD5_CheckHyperSpaceEcho (void);
+
+/* Pale Drift 8.0: Silent Hull, Loud Ghosts (packed in 32-bit PD8_FLAGS) */
+#define PD8_KRELL_RELIC           (1u << 0)  /* Contraband 2155 Vindicator Signet bought/recovered from Krell */
+#define PD8_LALEEL_RELIC_SHOWN    (1u << 1)  /* Confronted Laleel with 2155 Vindicator Signet */
+#define PD8_MIRROR_CALM_TALK      (1u << 2)  /* Low-Echo stealth calm dialogue with Mirror Vanguard Mk II */
+#define PD8_ENDING_SHIFT          3u         /* 2-bit Finale Philosophy: 0=default, 1=Laleel, 2=Krag, 3=Static */
+#define PD8_ENDING_MASK           (3u << PD8_ENDING_SHIFT)
+#define PD8_STATIC_VISITED_SHIFT  5u         /* 12-bit mask of visited/salvaged [STATIC] frontier stars */
+#define PD8_STATIC_VISITED_MASK   (0xFFFu << PD8_STATIC_VISITED_SHIFT)
+#define PD8_STEALTH_RUN_BONUS     (1u << 17) /* Slipped past Under-Space hunters under Stealth Hull */
+#define PD8_ORZ_DOUBLE_CAMPER     (1u << 18) /* Heard Orz Double Camper warning at Eta Ephemeris */
+#define PD8_DETECTIVE_SYNTHESIS   (1u << 19) /* Vance synthesized conflicting Arc 2 Black Box witness logs */
+
+#define PD8_ENDING_DEFAULT        0
+#define PD8_ENDING_LALEEL         1          /* Laleel's Seal: safe, trapped in Stillness */
+#define PD8_ENDING_KRAG           2          /* Krag's Bleed-Off: messy, permanent trade corridor home */
+#define PD8_ENDING_STATIC         3          /* Static Cult's Lullaby: hushed truce across 3 realms */
+
+#define PD8_HAS(flag)   ((GET_GAME_STATE (PD8_FLAGS) & (flag)) != 0)
+#define PD8_SET(flag)   SET_GAME_STATE (PD8_FLAGS, GET_GAME_STATE (PD8_FLAGS) | (flag))
+#define PD8_CLR(flag)   SET_GAME_STATE (PD8_FLAGS, GET_GAME_STATE (PD8_FLAGS) & ~(flag))
+
+extern int PD8_GetEndingChoice (void);
+extern void PD8_SetEndingChoice (int choice);
+extern BOOLEAN PD8_IsStealthHull (void);
+extern BOOLEAN PD8_IsStaticStarVisited (int slot);
+extern void PD8_MarkStaticStarVisited (int slot);
+extern int PD8_GetStaticVisitedCount (void);
+extern const char *PD8_GetStaticPhantomHail (int slot);
+extern const char *PD8_GetLastPhantomHail (void);
 
 #if defined(__cplusplus)
 }

@@ -33,6 +33,7 @@
 #include "starbase.h"
 #include "setup.h"
 #include "sis.h"
+#include "pd8_modules.h"
 #include "units.h"
 #include "sounds.h"
 #include "libs/graphics/gfx_common.h"
@@ -2412,7 +2413,9 @@ DrawBluePrint (MENU_STATE *pMS)
 		which_piece = GLOBAL_SIS (ModuleSlots[num_frames]);
 
 		if (!(pMS->CurState == SHIPYARD
-				&& (which_piece == CREW_POD || which_piece == STORAGE_BAY)))
+				&& (which_piece == CREW_POD || which_piece == STORAGE_BAY
+						|| which_piece == PD8_UTIL_BIO_CRYO
+						|| which_piece == PD8_UTIL_ORE_COMPRESS)))
 			DrawShipPiece (ModuleFrame, which_piece, num_frames, TRUE);
 	}
 
@@ -2424,7 +2427,9 @@ DrawBluePrint (MENU_STATE *pMS)
 
 		which_piece = GLOBAL_SIS (ModuleSlots[num_frames]);
 		if (pMS->CurState == SHIPYARD
-				&& (which_piece == CREW_POD || which_piece == STORAGE_BAY))
+				&& (which_piece == CREW_POD || which_piece == STORAGE_BAY
+						|| which_piece == PD8_UTIL_BIO_CRYO
+						|| which_piece == PD8_UTIL_ORE_COMPRESS))
 			DrawShipPiece (ModuleFrame, which_piece, num_frames, TRUE);
 	}
 

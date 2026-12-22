@@ -4,12 +4,14 @@
 #include "pd5_testbridge.h"
 
 #include "controls.h"
+#include "encount.h"
 #include "gamestr.h"
 #include "gendef.h"
 #include "globdata.h"
 #include "hyper.h"
 #include "save.h"
 #include "sis.h"
+#include "pd8_modules.h"
 #include "starmap.h"
 #include "planets/lander.h"
 #include "planets/planets.h"
@@ -277,12 +279,16 @@ refresh_json_snapshot (void)
 			"\"inEncounter\":%s,\"inBattle\":%s,\"inComm\":%s,\"inCargo\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
+			"\"isStealthHull\":%s,\"krellRelic\":%s,\"laleelRelicShown\":%s,"
+			"\"mirrorCalmTalk\":%s,\"orzDoubleCamper\":%s,\"detectiveSynthesis\":%s,"
+			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
+			"\"totalHullModules\":%d,"
 			"\"plotIdx\":%d,\"loadedPlotIdx\":%d,\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
 			"\"plotPlanet\":%d,\"plotMoon\":%d,\"shieldedCount\":%d,"
 			"\"fuel\":%u,\"fuelCap\":%u,\"ru\":%u,\"crew\":%u,"
 			"\"totalMass\":%u,\"bioMass\":%u,\"landerBio\":%u,\"landerMineral\":%u,"
 			"\"hasRefinery\":%s,\"dynamoCount\":%d,"
-			"\"amBombCount\":%d,\"pd5Flags\":%u,\"commRace\":%d,"
+			"\"amBombCount\":%d,\"pd5Flags\":%u,\"pd8Flags\":%u,\"commRace\":%d,"
 			"\"weapons\":[%d,%d,%d,%d],\"cargo\":[",
 			++g_tick, doneSeq, act,
 			inHyperSpace () ? "true" : "false",
@@ -301,6 +307,16 @@ refresh_json_snapshot (void)
 			PD5_GetSilenceCount (),
 			PD5_GetEchoLevel (),
 			PD5_HAS (PD5_JAMMER_DECODED) ? "true" : "false",
+			PD8_IsStealthHull () ? "true" : "false",
+			PD8_HAS (PD8_KRELL_RELIC) ? "true" : "false",
+			PD8_HAS (PD8_LALEEL_RELIC_SHOWN) ? "true" : "false",
+			PD8_HAS (PD8_MIRROR_CALM_TALK) ? "true" : "false",
+			PD8_HAS (PD8_ORZ_DOUBLE_CAMPER) ? "true" : "false",
+			PD8_HAS (PD8_DETECTIVE_SYNTHESIS) ? "true" : "false",
+			PD8_GetEndingChoice (),
+			PD8_GetStaticVisitedCount (),
+			(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)) ? "true" : "false",
+			PD8_GetTotalHullModules (),
 			plotIdx, g_loaded_plot_idx, starX, starY, numPlanets,
 			plotPlanet, plotMoon, shieldedCount,
 			(unsigned)GLOBAL_SIS (FuelOnBoard),
@@ -310,9 +326,12 @@ refresh_json_snapshot (void)
 			(unsigned)GLOBAL_SIS (TotalElementMass),
 			(unsigned)GLOBAL_SIS (TotalBioMass),
 			landerBio, landerMineral,
-			(dynamoCount > 0 || heFuelCount > 0 || shivaCount > 0) ? "true" : "false",
+			(dynamoCount > 0 || heFuelCount > 0 || shivaCount > 0
+					|| CountSISPieces (PD8_UTIL_AMBER_CORE) > 0
+					|| CountSISPieces (PD8_UTIL_ORE_COMPRESS) > 0) ? "true" : "false",
 			dynamoCount, amBombCount,
 			(unsigned)GET_GAME_STATE (RESERVED),
+			(unsigned)GET_GAME_STATE (PD8_FLAGS),
 			g_comm_race,
 			(int)GLOBAL_SIS (ModuleSlots[15]),
 			(int)GLOBAL_SIS (ModuleSlots[14]),
@@ -337,6 +356,9 @@ refresh_json_snapshot (void)
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastEchoReaction\":");
 	append_json_escaped (buf, cap, &pos, PD5_GetLastEchoReaction ());
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastPhantomHail\":");
+	append_json_escaped (buf, cap, &pos, PD8_GetLastPhantomHail ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastVoiceClip\":");
 	append_json_escaped (buf, cap, &pos, g_last_voice_clip);
@@ -449,11 +471,14 @@ pd5_test_on_input_frame (void)
 
 			case PD5_TCMD_INSTALL_MODULE:
 				if (g_cmd_a1 >= 0 && g_cmd_a1 < NUM_MODULE_SLOTS
-						&& g_cmd_a2 >= 0 && g_cmd_a2 <= EMPTY_SLOT + 2)
+						&& (IS_VALID_MODULE (g_cmd_a2) || IS_EMPTY_SLOT_ID (g_cmd_a2)))
 				{
+					BYTE oldMod = GLOBAL_SIS (ModuleSlots[g_cmd_a1]);
 					GLOBAL_SIS (ModuleSlots[g_cmd_a1]) = (BYTE)g_cmd_a2;
-					if (g_cmd_a2 < EMPTY_SLOT)
+					if (IS_VALID_MODULE (g_cmd_a2))
 						PD5_OnModuleInstalled ((BYTE)g_cmd_a2);
+					else if (IS_VALID_MODULE (oldMod))
+						PD5_OnModuleStripped (oldMod);
 				}
 				pd5_test_complete_command ();
 				break;
@@ -564,6 +589,90 @@ pd5_test_on_input_frame (void)
 					PD5_SetSilenceCount (-g_cmd_a1);
 				else
 					PD5_SetSilenceCount (0);
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_EQUIP_STEALTH_KIT:
+			{
+				/* Strip loud weapons/modules & mount Whisper Needle + Static Lullaby + Baffles (Echo <= 2!) */
+				int s;
+				for (s = 10; s < NUM_MODULE_SLOTS; ++s)
+					GLOBAL_SIS (ModuleSlots[s]) = EMPTY_SLOT + 2;
+				GLOBAL_SIS (ModuleSlots[10]) = PD8_UTIL_QUASI_TANK;
+				GLOBAL_SIS (ModuleSlots[11]) = PD8_SPEC_PHASE_CLOAK;
+				GLOBAL_SIS (ModuleSlots[12]) = PD8_STEALTH_LULLABY;
+				GLOBAL_SIS (ModuleSlots[13]) = PD8_STEALTH_BAFFLE;
+				GLOBAL_SIS (ModuleSlots[14]) = PD8_WEAP_STATIC_WEB;
+				GLOBAL_SIS (ModuleSlots[15]) = PD8_WEAP_PHASE_NEEDLE;
+				PD5_OnModuleInstalled (PD8_STEALTH_LULLABY);
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_EQUIP_EXOTIC_ARSENAL:
+			{
+				/* Showcase Pale Drift 8.0 Exotic Arsenal across weapon, special & utility bays! */
+				GLOBAL_SIS (ModuleSlots[15]) = PD8_WEAP_ABYSSAL_MAW;
+				GLOBAL_SIS (ModuleSlots[14]) = PD8_WEAP_CHMMR_LANCE;
+				GLOBAL_SIS (ModuleSlots[13]) = PD8_WEAP_GRAV_FLAK;
+				GLOBAL_SIS (ModuleSlots[12]) = PD8_UTIL_AMBER_CORE;
+				GLOBAL_SIS (ModuleSlots[11]) = PD8_SPEC_EMP_NOVA;
+				GLOBAL_SIS (ModuleSlots[10]) = PD8_SPEC_DRONE_BAY;
+				GLOBAL_SIS (ModuleSlots[9])  = PD8_UTIL_ORE_COMPRESS;
+				GLOBAL_SIS (ModuleSlots[8])  = PD8_UTIL_BIO_CRYO;
+				GLOBAL_SIS (ModuleSlots[7])  = PD8_UTIL_QUASI_TANK;
+				GLOBAL_SIS (ModuleSlots[0])  = PD8_WEAP_VOID_TORP;
+				PD5_OnModuleInstalled (PD8_WEAP_ABYSSAL_MAW);
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_WARP_STATIC_STAR:
+			{
+				int slot = (g_cmd_a1 >= 0 && g_cmd_a1 < PD5_MAX_SILENCE_STARS) ? g_cmd_a1 : 0;
+				const STAR_DESC *dsd;
+				if (PD5_GetSilenceCount () <= slot)
+					PD5_SetSilenceCount (slot + 1);
+				dsd = PD5_GetDimmedStar (slot);
+				if (dsd)
+				{
+					PD5_CLR (PD5_IN_UNDERSPACE);
+					SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+					g_loaded_plot_idx = -1;
+					g_last_report_text[0] = '\0';
+					CurStarDescPtr = (STAR_DESC *)dsd;
+					GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (dsd->star_pt.x);
+					GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (dsd->star_pt.y);
+					GLOBAL (ShipStamp.origin.x) = dsd->star_pt.x;
+					GLOBAL (ShipStamp.origin.y) = dsd->star_pt.y;
+					GLOBAL (ip_planet) = 0;
+					GLOBAL (in_orbit) = 0;
+					GLOBAL (ip_location.x) = 0;
+					GLOBAL (ip_location.y) = 0;
+					NextActivity = MAKE_WORD (IN_INTERPLANETARY, 0)
+							| START_INTERPLANETARY;
+					GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE)
+							| CHECK_LOAD;
+				}
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_SET_ENDING:
+				PD8_SetEndingChoice (g_cmd_a1);
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_START_HEART_FINALE:
+				PD5_SET (PD5_IN_UNDERSPACE | PD5_TETHER_ALPHA_BROKEN
+						| PD5_TETHER_BETA_BROKEN | PD5_TETHER_GAMMA_BROKEN);
+				SET_GAME_STATE (CHMMR_BOMB_STATE, 3);
+				SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
+				EncounterGroup = 0;
+				EncounterRace = -1;
+				NextActivity = MAKE_WORD (IN_LAST_BATTLE, 0) | START_ENCOUNTER;
+				GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE)
+						| CHECK_LOAD;
 				pd5_test_complete_command ();
 				break;
 

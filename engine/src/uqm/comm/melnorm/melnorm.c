@@ -1589,6 +1589,13 @@ NatureOfConversation (RESPONSE_REF R)
 
 			NPCPhrase (TURNED_PURPLE_BECAUSE);
 		}
+		else if (PLAYER_SAID (R, sell_precursor_find))
+		{
+			/* Pale Drift 8.0: Trader Krell's Amber Graveyard Contraband Side-Arc! */
+			PD8_SET (PD8_KRELL_RELIC);
+			DeltaSISGauges (0, 0, 1000);
+			NPCPhrase (SOLD_PRECURSOR_FIND);
+		}
 		else if (PLAYER_SAID (R, done_selling))
 		{
 			NPCPhrase (OK_DONE_SELLING);
@@ -1598,6 +1605,10 @@ NatureOfConversation (RESPONSE_REF R)
 			NPCPhrase (OK_DONE_BUYING);
 		}
 
+		if (!PD8_HAS (PD8_KRELL_RELIC))
+		{
+			Response (sell_precursor_find, NatureOfConversation);
+		}
 		if (!GET_GAME_STATE (WHY_MELNORME_PURPLE) && !optInfiniteCredits)
 		{
 			Response (why_turned_purple, NatureOfConversation);

@@ -19,6 +19,7 @@
 #include "solarsys.h"
 #include "lander.h"
 #include "../build.h"
+#include "../comm.h"
 #include "../colors.h"
 #include "../controls.h"
 #include "../menustat.h"
@@ -1983,6 +1984,24 @@ IP_frame (void)
 				enterOrbital (targetPlanet);
 			return;
 		}
+		else if (tCmd == PD5_TCMD_ORBIT_WORLD && tA1 == -99)
+		{
+			/* Test-only helper (?autotest=1): immediately hail Trader Krell in Melnorme stars */
+			if (pSolarSysState->InIpFlight)
+				FreeSolarSys ();
+			PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+			ReinitQueue (&GLOBAL (ip_group_q));
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
+			CloneShipFragment (MELNORME_SHIP, &GLOBAL (npc_built_ship_q), 0);
+			GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+			InitCommunication (MELNORME_CONVERSATION);
+			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
+			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
+			if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
+				ResetSolarSys ();
+			return;
+		}
 		else if (tCmd == PD5_TCMD_START_SKIRMISH && tA1 >= 0 && tA1 < NUM_AVAILABLE_RACES)
 		{
 			BYTE savedFlags = GLOBAL (glob_flags);
@@ -2201,6 +2220,13 @@ spaceMusicSwitch (BYTE SpeciesID)
 static void
 playSpaceMusic (void)
 {
+	/* Pale Drift 8.0: [STATIC] dimmed frontier stars drop into dead cosmic silence! */
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		StopMusic ();
+		return;
+	}
+
 	if (!SpaceMusic)
 	{
 		if (SpaceMusicOK)
@@ -2250,6 +2276,15 @@ ResetSolarSys (void)
 	pd5_test_on_star_loaded (CurStarDescPtr ? (int)CurStarDescPtr->Index : -1);
 
 	playSpaceMusic ();
+
+	/* Pale Drift 8.0: 1-line phantom radio hail from the 2155 Vindicator inside [STATIC] stars! */
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
+		const char *hail = PD8_GetStaticPhantomHail (sslot);
+		DrawSISMessage (hail);
+		DrawStatusMessage ("2155 HAIL");
+	}
 }
 
 static void

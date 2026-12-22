@@ -322,6 +322,13 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 			{
 				BOOLEAN UrquanSurvivors;
 
+				if (PD8_HAS (PD8_MIRROR_CALM_TALK))
+				{
+					/* Pale Drift 8.0: Low-Echo Stealth Hull calmed Mirror Vanguard Mk II! */
+					ReinitQueue (&GLOBAL (npc_built_ship_q));
+					DeltaSISGauges (0, 0, 2000);
+				}
+
 				UrquanSurvivors =
 						GetHeadLink (&GLOBAL (npc_built_ship_q)) != 0;
 
@@ -334,10 +341,8 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 				}
 				else
 				{
-					/* Pale Door 5.0 Endgame Twist: The HyperSpace Spire at Alpha Plumbline
-					 * is only a dimensional projection! Mark PD5_SHADOW_SPIRE_SEEN and direct
-					 * the Captain to dive into UNDER-SPACE via Portal Spawner #2 (Abyssal Siphon)
-					 * to shatter the 3 Abyssal Tethers and destroy The True Threshold Heart! */
+					/* Pale Door 5.0/8.0 Endgame Twist: Alpha Plumbline is a causal mirror! */
+					SET_GAME_STATE (URQUAN_PROTECTING_SAMATRA, 0);
 					PD5_SET (PD5_SHADOW_SPIRE_SEEN);
 					LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
 					solarSys->SysInfo.PlanetInfo.DiscoveryString =

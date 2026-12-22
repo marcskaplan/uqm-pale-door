@@ -113,6 +113,7 @@ extern STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1];
 
 extern BOOLEAN PD5_IsStarDimmedBySilence (const STAR_DESC *sd);
 extern const STAR_DESC *PD5_GetDimmedStar (int slot);
+extern int PD8_GetStaticStarSlot (const STAR_DESC *sd);
 
 #if defined(__cplusplus)
 }

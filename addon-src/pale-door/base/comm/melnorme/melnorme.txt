@@ -440,12 +440,23 @@ In exchange, we will give you
  Credits.
 
 #(sell_precursor_find)
-We recovered a Precursor relic -- interested?
+[CONTRABAND] Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
 
 #(SOLD_PRECURSOR_FIND)	melnorme-076.ogg
-Always! Absolutely!
-In exchange we will give you
-N Credits
+Lower your sub-space gain, Captain Reyes! A reputable Melnorme
+Bridge-Trader does not 'fence contraband' -- I curate orphaned assets
+recovered along the QuasiSpace sediment line! ...Oh, very well.
+Since you caught me, take THIS piece gratis -- plus 1,000 RU as a
+professional discretion rebate -- because frankly it creeps out my
+entire engineering deck.
+
+My grapple drones pulled this scorched Sol Fleet Command Signet out
+of the Amber Graveyard last month. Read the serial laser-etched into
+the inner band: 'VINDICATOR -- BRIDGE COMMAND -- 2155.' That's YOUR
+destroyed original flagship, Captain. And look at the Arilou salvage
+seal stamped right beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.'
+Dock at The Lantern and ask Caretaker Laleel why her stamp is on
+your dead ship's ring!
 
 #(changed_mind_no_sell)
 Hold off -- I'll keep my data for now.

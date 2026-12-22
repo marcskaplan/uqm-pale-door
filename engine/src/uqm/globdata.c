@@ -43,6 +43,7 @@
 #include "sounds.h"
 #include "libs/reslib.h"
 #include "pd5_testbridge.h"
+#include "pd8_modules.h"
 
 #include <time.h>//required to use 'srand(time(NULL))'
 
@@ -1114,25 +1115,31 @@ PD5_AdvanceSilence (int delta, const char *reason)
 	}
 }
 
-BOOLEAN
-PD5_IsStarDimmedBySilence (const STAR_DESC *sd)
+int
+PD8_GetStaticStarSlot (const STAR_DESC *sd)
 {
 	int count, i, idx;
 	if (!sd || sd->Index != 0)
-		return FALSE;
+		return -1;
 	count = PD5_GetSilenceCount ();
 	if (count <= 0)
-		return FALSE;
+		return -1;
 	ensure_frontier_stars_built ();
 	idx = (int)(sd - star_array);
 	if (idx < 0 || idx >= NUM_SOLAR_SYSTEMS)
-		return FALSE;
+		return -1;
 	for (i = 0; i < count && i < PD5_MAX_SILENCE_STARS; ++i)
 	{
 		if (g_pd5_frontier_indices[i] == idx)
-			return TRUE;
+			return i;
 	}
-	return FALSE;
+	return -1;
+}
+
+BOOLEAN
+PD5_IsStarDimmedBySilence (const STAR_DESC *sd)
+{
+	return (PD8_GetStaticStarSlot (sd) >= 0) ? TRUE : FALSE;
 }
 
 const STAR_DESC *
@@ -1163,22 +1170,9 @@ PD5_GetEchoLevel (void)
 
 	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
 	{
-		switch (GLOBAL_SIS (ModuleSlots[i]))
-		{
-			case BLASTER_WEAPON:
-			case CANNON_WEAPON:
-			case ANTIMISSILE_DEFENSE:
-			case SHIVA_FURNACE:
-				echo += 2;
-				break;
-			case TRACKING_SYSTEM:
-			case DYNAMO_UNIT:
-			case HIGHEFF_FUELSYS:
-				echo += 1;
-				break;
-			default:
-				break;
-		}
+		BYTE mod = GLOBAL_SIS (ModuleSlots[i]);
+		if (IS_VALID_MODULE (mod))
+			echo += (int)PD8_GetModuleEchoDelta (mod);
 	}
 
 	if (PD5_HAS (PD5_ABYSSAL_SIPHON))
@@ -1186,9 +1180,17 @@ PD5_GetEchoLevel (void)
 	if (GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2)
 		echo += 1;
 
+	if (echo < 1)
+		echo = 1;
 	if (echo > 10)
 		echo = 10;
 	return echo;
+}
+
+BOOLEAN
+PD8_IsStealthHull (void)
+{
+	return (PD5_GetEchoLevel () <= 3) ? TRUE : FALSE;
 }
 
 const char *
@@ -1197,42 +1199,74 @@ PD5_OnModuleInstalled (BYTE moduleType)
 	const char *msg = NULL;
 	int echo = PD5_GetEchoLevel ();
 
-	switch (moduleType)
+	if (PD8_IsExtendedModule (moduleType))
 	{
-		case CANNON_WEAPON:
-			msg = (echo >= 6)
-					? "CREW: HELLFIRE RINGS AT 2155 PITCH!"
-					: "CREW: HELLFIRE COILS HUMMING LOUD..";
-			break;
-		case BLASTER_WEAPON:
-			msg = "HELM: LANCE SPIKED ECHO -- BELOW HEARD!";
-			break;
-		case ANTIMISSILE_DEFENSE:
-			msg = "LALEEL: LOUD BOMBS WAKE DOWNSTAIRS.";
-			break;
-		case SHIVA_FURNACE:
-			msg = "ENG: RESONANCE CORE HUMS LIKE A FORK!";
-			break;
-		case DYNAMO_UNIT:
-			msg = "LALEEL: EASY ON THE PIPES, CAPTAIN..";
-			break;
-		case TRACKING_SYSTEM:
-			msg = "TAC: PHASE-LOCK PINGED UNDER-SPACE!";
-			break;
-		case HIGHEFF_FUELSYS:
-			msg = "ENG: FUEL HARMONICS LOUDER ON HULL.";
-			break;
-		default:
-			if (echo >= 7)
-				msg = "CREW: HULL HUMS 2155 -- DO NOT OPEN AIRLOCK";
-			break;
+		msg = PD8_GetModuleInstallMsg (moduleType);
+	}
+	else
+	{
+		switch (moduleType)
+		{
+			case CANNON_WEAPON:
+				msg = (echo >= 6)
+						? "CREW: HELLFIRE RINGS AT 2155 PITCH!"
+						: "CREW: HELLFIRE COILS HUMMING LOUD..";
+				break;
+			case BLASTER_WEAPON:
+				msg = "HELM: LANCE SPIKED ECHO -- BELOW HEARD!";
+				break;
+			case ANTIMISSILE_DEFENSE:
+				msg = "LALEEL: LOUD BOMBS WAKE DOWNSTAIRS.";
+				break;
+			case SHIVA_FURNACE:
+				msg = "ENG: RESONANCE CORE HUMS LIKE A FORK!";
+				break;
+			case DYNAMO_UNIT:
+				msg = "LALEEL: EASY ON THE PIPES, CAPTAIN..";
+				break;
+			case TRACKING_SYSTEM:
+				msg = "TAC: PHASE-LOCK PINGED UNDER-SPACE!";
+				break;
+			case HIGHEFF_FUELSYS:
+				msg = "ENG: FUEL HARMONICS LOUDER ON HULL.";
+				break;
+			default:
+				if (echo >= 7)
+					msg = "CREW: HULL HUMS 2155 -- DO NOT OPEN AIRLOCK";
+				break;
+		}
 	}
 
 	if (msg)
 	{
 		strncpy (g_pd5_last_echo_reaction, msg, sizeof (g_pd5_last_echo_reaction) - 1);
 		g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
-		log_add (log_Info, "Pale Drift 7.0: Echo=%d/10 reaction -> %s", echo, msg);
+		log_add (log_Info, "Pale Drift 8.0: Echo=%d/10 install(%u) -> %s",
+				echo, (unsigned)moduleType, msg);
+	}
+	return msg;
+}
+
+const char *
+PD5_OnModuleStripped (BYTE moduleType)
+{
+	int echo = PD5_GetEchoLevel ();
+	SBYTE delta = PD8_GetModuleEchoDelta (moduleType);
+	const char *msg = NULL;
+
+	if (delta > 0 && echo <= 3)
+		msg = "STEALTH HULL ACTIVE: ECHO <= 3 -- BELOW BLIND!";
+	else if (delta > 0)
+		msg = "ENG: STRIPPED LOUD BAY -- HULL ECHO QUIETER.";
+	else if (delta < 0 && echo > 3)
+		msg = "TAC: BAFFLE REMOVED -- 2155 ECHO RISING!";
+
+	if (msg)
+	{
+		strncpy (g_pd5_last_echo_reaction, msg, sizeof (g_pd5_last_echo_reaction) - 1);
+		g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
+		log_add (log_Info, "Pale Drift 8.0: Echo=%d/10 strip(%u) -> %s",
+				echo, (unsigned)moduleType, msg);
 	}
 	return msg;
 }
@@ -1249,6 +1283,15 @@ PD5_CheckHyperSpaceEcho (void)
 	int echo = PD5_GetEchoLevel ();
 	const char *whisper = NULL;
 
+	if (inUnderSpace () && echo <= 3)
+	{
+		PD8_SET (PD8_STEALTH_RUN_BONUS);
+		whisper = "STEALTH HULL: ECHO QUIET -- HUNTERS BLIND";
+		strncpy (g_pd5_last_echo_reaction, whisper, sizeof (g_pd5_last_echo_reaction) - 1);
+		g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
+		return whisper;
+	}
+
 	if (echo < 4)
 		return NULL;
 
@@ -1264,6 +1307,97 @@ PD5_CheckHyperSpaceEcho (void)
 	strncpy (g_pd5_last_echo_reaction, whisper, sizeof (g_pd5_last_echo_reaction) - 1);
 	g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
 	return whisper;
+}
+
+/* =========================================================================
+ * Pale Drift 8.0: Faction-Shaped Finale Epilogues & Playable [STATIC] Stars
+ * ========================================================================= */
+
+static char g_pd8_last_phantom_hail[128] = "";
+
+int
+PD8_GetEndingChoice (void)
+{
+	return (int)((GET_GAME_STATE (PD8_FLAGS) & PD8_ENDING_MASK) >> PD8_ENDING_SHIFT);
+}
+
+void
+PD8_SetEndingChoice (int choice)
+{
+	DWORD cur;
+	if (choice < 0 || choice > 3)
+		choice = 0;
+	cur = GET_GAME_STATE (PD8_FLAGS) & ~PD8_ENDING_MASK;
+	SET_GAME_STATE (PD8_FLAGS, cur | (((DWORD)choice & 3u) << PD8_ENDING_SHIFT));
+	log_add (log_Info, "Pale Drift 8.0: Finale Philosophy set -> %d", choice);
+}
+
+BOOLEAN
+PD8_IsStaticStarVisited (int slot)
+{
+	DWORD mask;
+	if (slot < 0 || slot >= PD5_MAX_SILENCE_STARS)
+		return FALSE;
+	mask = (GET_GAME_STATE (PD8_FLAGS) & PD8_STATIC_VISITED_MASK) >> PD8_STATIC_VISITED_SHIFT;
+	return ((mask & (1u << slot)) != 0) ? TRUE : FALSE;
+}
+
+void
+PD8_MarkStaticStarVisited (int slot)
+{
+	DWORD cur;
+	if (slot < 0 || slot >= PD5_MAX_SILENCE_STARS)
+		return;
+	cur = GET_GAME_STATE (PD8_FLAGS);
+	SET_GAME_STATE (PD8_FLAGS, cur | (1u << (PD8_STATIC_VISITED_SHIFT + slot)));
+	log_add (log_Info, "Pale Drift 8.0: Marked [STATIC] star slot %d visited (total=%d)",
+			slot, PD8_GetStaticVisitedCount ());
+}
+
+int
+PD8_GetStaticVisitedCount (void)
+{
+	DWORD mask = (GET_GAME_STATE (PD8_FLAGS) & PD8_STATIC_VISITED_MASK) >> PD8_STATIC_VISITED_SHIFT;
+	int i, n = 0;
+	for (i = 0; i < PD5_MAX_SILENCE_STARS; ++i)
+	{
+		if (mask & (1u << i))
+			++n;
+	}
+	return n;
+}
+
+const char *
+PD8_GetStaticPhantomHail (int slot)
+{
+	static const char *const hails[PD5_MAX_SILENCE_STARS] =
+	{
+		"2155: REYES.. NEVER LEFT VELA..",
+		"2155: SA-MATRA STILL RINGING..",
+		"2155: WHO KNOCKED AIRLOCK 2?",
+		"2155: LALEEL SEALED IT IN 2138",
+		"2155: OUR HULL IS IN THE AMBER",
+		"2155: GO STEALTH AT PLUMBLINE..",
+		"2155: STATIC WAS A LULLABY..",
+		"2155: KRAG KEPT VALVES OPEN..",
+		"2155: BELOW HEARS LOUD HULLS..",
+		"2155: NOT TWO CAMPERS, ORZ..",
+		"2155: TURN OFF THE TUNING FORK",
+		"2155: ..CARRIER LOST.. SILENCE"
+	};
+	int idx = slot;
+	if (idx < 0)
+		idx = 0;
+	idx %= PD5_MAX_SILENCE_STARS;
+	strncpy (g_pd8_last_phantom_hail, hails[idx], sizeof (g_pd8_last_phantom_hail) - 1);
+	g_pd8_last_phantom_hail[sizeof (g_pd8_last_phantom_hail) - 1] = '\0';
+	return hails[idx];
+}
+
+const char *
+PD8_GetLastPhantomHail (void)
+{
+	return g_pd8_last_phantom_hail;
 }
 
 void

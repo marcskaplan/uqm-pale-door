@@ -39,6 +39,7 @@
 #include "hyper.h"
 #include "gameopt.h"
 #include "pd5_testbridge.h"
+#include "pd8_modules.h"
 #include <math.h>
 
 #include <stdio.h>
@@ -824,6 +825,9 @@ DrawFlagshipStats (void)
 			case HIGHEFF_FUELSYS:
 				fuel += HEFUEL_TANK_CAPACITY;
 				break;
+			case PD8_UTIL_QUASI_TANK:
+				fuel += PD8_MEGATANK_CAPACITY;
+				break;
 			case DYNAMO_UNIT:
 				energy_wait -= 2;
 				num_dynamos++;
@@ -833,6 +837,18 @@ DrawFlagshipStats (void)
 			case SHIVA_FURNACE:
 				energy_regeneration++;
 				num_shivas++;
+				break;
+			case PD8_UTIL_AMBER_CORE:
+				energy_regeneration += 2;
+				energy_wait -= 1;
+				num_shivas += 2;
+				if (energy_wait < 4)
+					energy_wait = 4;
+				break;
+			case PD8_STEALTH_NULL_SKIN:
+				max_thrust += 2;
+				if (turn_wait > 3)
+					turn_wait -= 2;
 				break;
 		}
 	}
@@ -844,6 +860,8 @@ DrawFlagshipStats (void)
 	for (i = 0; i < NUM_JET_SLOTS; ++i)
 		if (GLOBAL_SIS (JetSlots[i]) == TURNING_JETS)
 			turn_wait -= 2;
+	if (turn_wait < 1)
+		turn_wait = 1;
 	/* END collect stats */
 
 	OldContext = SetContext (SpaceContext);
@@ -961,6 +979,10 @@ DrawFlagshipStats (void)
 static const UNICODE *
 describeWeapon (BYTE moduleType)
 {
+	const char *pd8Label = PD8_GetWeaponLabel (moduleType);
+	if (pd8Label)
+		return (const UNICODE *)pd8Label;
+
 	switch (moduleType)
 	{
 		case GUN_WEAPON:
@@ -1043,7 +1065,13 @@ DrawStorageBays (BOOLEAN Refresh)
 		r.extent.width = RES_SCALE (2);
 	}
 
-	i = (BYTE)CountSISPieces (STORAGE_BAY);
+	{
+		COUNT bays = CountSISPieces (STORAGE_BAY)
+				+ CountSISPieces (PD8_UTIL_ORE_COMPRESS) * 2;
+		if (bays > NUM_MODULE_SLOTS)
+			bays = NUM_MODULE_SLOTS;
+		i = (BYTE)bays;
+	}
 	if (i)
 	{
 		COUNT j;
@@ -1544,6 +1572,10 @@ GetModuleCrewCapacity (BYTE moduleType)
 {
 	if (moduleType == CREW_POD)
 		return CREW_POD_CAPACITY;
+	if (moduleType == PD8_UTIL_BIO_CRYO)
+		return PD8_CRYO_POD_CAPACITY;
+	if (moduleType == PD8_SPEC_SHIELD_DOME)
+		return 25;
 
 	return 0;
 }
@@ -1616,6 +1648,8 @@ GetCPodCapacity (POINT *ppt)
 
 	rowNr = seatNr / CREW_PER_ROW;
 	colNr = seatNr % CREW_PER_ROW;
+	if (rowNr >= (COUNT)ARRAY_SIZE (crewRows))
+		rowNr = (COUNT)ARRAY_SIZE (crewRows) - 1;
 
 	if (optWhichFonts == OPT_PC)
 		SetContextForeGroundColor (crewRows[rowNr]);
@@ -1647,6 +1681,8 @@ GetModuleStorageCapacity (BYTE moduleType)
 {
 	if (moduleType == STORAGE_BAY)
 		return STORAGE_BAY_CAPACITY;
+	if (moduleType == PD8_UTIL_ORE_COMPRESS)
+		return PD8_COMPRESS_CAPACITY;
 
 	return 0;
 }
@@ -1717,7 +1753,13 @@ GetSBayCapacity (POINT *ppt)
 		return GetStorageBayCapacity ();
 	}
 
-	rowNr = cellNr / SBAY_MASS_PER_ROW;
+	{
+		COUNT cap = GetModuleStorageCapacity (GLOBAL_SIS (ModuleSlots[slotNr]));
+		if (cap > STORAGE_BAY_CAPACITY)
+			rowNr = (cellNr * (COUNT)ARRAY_SIZE (colorBars)) / cap;
+		else
+			rowNr = cellNr / SBAY_MASS_PER_ROW;
+	}
 	// colNr = cellNr % SBAY_MASS_PER_ROW; Unused
 
 	if (rowNr == 0)
@@ -1725,6 +1767,8 @@ GetSBayCapacity (POINT *ppt)
 	else
 	{
 		rowNr--;
+		if (rowNr >= (COUNT)ARRAY_SIZE (colorBars))
+			rowNr = (COUNT)ARRAY_SIZE (colorBars) - 1;
 		SetContextForeGroundColor (colorBars[rowNr]);
 	}
 		
@@ -1755,6 +1799,9 @@ GetModuleFuelCapacity (BYTE moduleType)
 
 	if (moduleType == HIGHEFF_FUELSYS)
 		return HEFUEL_TANK_CAPACITY;
+
+	if (moduleType == PD8_UTIL_QUASI_TANK)
+		return PD8_MEGATANK_CAPACITY;
 
 	return 0;
 }
@@ -1836,8 +1883,13 @@ GetFTankScreenPos (POINT *ppt)
 	moduleType = GLOBAL_SIS (ModuleSlots[slotNr]);
 	volume = GetModuleFuelCapacity (moduleType);
 
-	rowNr = ((volume - compartmentNr) * MAX_FUEL_BARS
-			/ HEFUEL_TANK_CAPACITY);
+	if (volume > HEFUEL_TANK_CAPACITY)
+		rowNr = ((volume - compartmentNr) * (MAX_FUEL_BARS - 1) / volume);
+	else
+		rowNr = ((volume - compartmentNr) * MAX_FUEL_BARS
+				/ HEFUEL_TANK_CAPACITY);
+	if (rowNr + 1 >= (DWORD)ARRAY_SIZE (fuelColors))
+		rowNr = (DWORD)ARRAY_SIZE (fuelColors) - 2;
 
 	ppt->x = RES_SCALE (21) + (slotNr * SHIP_PIECE_OFFSET)
 			+ IF_HD (OutfitOrShipyard == 2 ? 0 : 2) - SAFE_PAD;

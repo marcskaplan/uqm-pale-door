@@ -36,6 +36,7 @@
 #include "libs/graphics/gfx_common.h"
 #include "util.h"
 #include "shipcont.h"
+#include "pd8_modules.h"
 
 // How manyeth .png in the module.ani file is the first lander shield.
 #define SHIELD_LOCATION_IN_MODULE_ANI (23 + 2 * NUM_PURCHASE_MODULES)
@@ -90,7 +91,7 @@ InitializeDOSLanderPos (void)
 
 typedef struct
 {
-	BYTE list[NUM_PURCHASE_MODULES];
+	BYTE list[NUM_PURCHASE_MODULES + PD8_MOD_COUNT];
 	// List of all modules player has
 	COUNT count;
 	// Number of modules in the list
@@ -106,6 +107,7 @@ DrawModuleStatus (COUNT index, COUNT pos, bool selected)
 	RECT r;
 	TEXT t;
 	UNICODE buf[10];
+	DWORD costRU = PD8_GetModuleCostRU ((BYTE)index);
 
 	t.align = ALIGN_LEFT;
 	t.baseline.x = MODULE_COL_0;
@@ -122,12 +124,15 @@ DrawModuleStatus (COUNT index, COUNT pos, bool selected)
 	SetContextFont (TinyFont);
 
 
-	if (GLOBAL (ModuleCost[index]))
+	if (costRU)
 	{	// print module name
+		const char *label = PD8_IsExtendedModule ((BYTE)index)
+				? PD8_GetModuleShortName ((BYTE)index)
+				: (const char *)GAME_STRING (index + DOS_STARBASE_STRING_BASE);
 		SetContextForeGroundColor (selected ?
 				MODULE_SELECTED_COLOR : MODULE_NAME_COLOR);
 		t.baseline.y = r.corner.y + TEXT_BASELINE;
-		t.pStr = GAME_STRING (index + DOS_STARBASE_STRING_BASE);
+		t.pStr = label;
 		t.CharCount = utf8StringPos (t.pStr, ' ');
 		font_DrawText (&t);
 		t.baseline.y += TEXT_SPACING_Y;
@@ -141,8 +146,7 @@ DrawModuleStatus (COUNT index, COUNT pos, bool selected)
 		t.align = ALIGN_RIGHT;
 		t.baseline.x = MODULE_COL_1 - RES_SCALE (2);
 		t.baseline.y -= RES_SCALE (3);
-		snprintf (buf, sizeof (buf), "%u",
-				GLOBAL (ModuleCost[index]) * MODULE_COST_SCALE);
+		snprintf (buf, sizeof (buf), "%u", (unsigned)costRU);
 		t.pStr = buf;
 		t.CharCount = (COUNT)~0;
 		font_DrawText (&t);
@@ -209,8 +213,9 @@ DrawModules (MODULES_STATE *modState, COUNT NewItem)
 	BatchGraphics ();
 
 	DrawModuleDisplay (modState);
-	DrawModuleStatus (modState->list[NewItem],
-			NewItem - modState->topIndex, true);
+	if (NewItem < modState->count)
+		DrawModuleStatus (modState->list[NewItem],
+				NewItem - modState->topIndex, true);
 
 	UnbatchGraphics ();
 
@@ -222,6 +227,7 @@ ManipulateModules (SIZE NewState)
 {
 	MODULES_STATE *modState;
 	SIZE NewTop;
+	COUNT listPos = 0, i;
 
 	if (!DOS_MENU)
 		return;
@@ -229,16 +235,22 @@ ManipulateModules (SIZE NewState)
 	modState = &ModuleState;
 	NewTop = modState->topIndex;
 
-	if (NewState > NUM_PURCHASE_MODULES)
-	{
-		DrawModules (modState, NewState);
+	if (IS_EMPTY_SLOT_ID (NewState))
 		return;
+
+	for (i = 0; i < modState->count; ++i)
+	{
+		if (modState->list[i] == (BYTE)NewState)
+		{
+			listPos = i;
+			break;
+		}
 	}
 
-	if (NewState < NewTop || NewState >= NewTop + MAX_VIS_MODULES)
-		modState->topIndex = NewState - NewState % MAX_VIS_MODULES;
+	if ((SIZE)listPos < NewTop || (SIZE)listPos >= NewTop + MAX_VIS_MODULES)
+		modState->topIndex = listPos - listPos % MAX_VIS_MODULES;
 
-	DrawModules (modState, NewState);
+	DrawModules (modState, listPos);
 }
 
 SIZE
@@ -250,15 +262,15 @@ InventoryModules (BYTE *pModuleMap, COUNT Size)
 	ModulesOnBoard = 0;
 	for (i = 0; i < NUM_PURCHASE_MODULES && Size > 0; ++i)
 	{
-		//BYTE ActiveModule;
-
-		//ActiveModule = GLOBAL (ModuleCost[i]);
-
-		{
-			*pModuleMap++ = i;
-			++ModulesOnBoard;
-			--Size;
-		}
+		*pModuleMap++ = i;
+		++ModulesOnBoard;
+		--Size;
+	}
+	for (i = PD8_MOD_FIRST; i <= PD8_MOD_LAST && Size > 0; ++i)
+	{
+		*pModuleMap++ = i;
+		++ModulesOnBoard;
+		--Size;
 	}
 
 	return ModulesOnBoard;
@@ -272,8 +284,17 @@ DrawModuleMenuText (RECT *r, int Index)
 	RECT block;
 	UNICODE buf[256];
 	COORD og_baseline_x;
+	const char *labelStr;
 
-	if (IS_DOS || !strlen (GAME_STRING (TDO_STARBASE_STRING_BASE + Index)))
+	if (IS_DOS)
+		return;
+
+	if (PD8_IsExtendedModule ((BYTE)Index))
+		labelStr = PD8_GetModuleShortName ((BYTE)Index);
+	else
+		labelStr = (const char *)GAME_STRING (TDO_STARBASE_STRING_BASE + Index);
+
+	if (!labelStr || !strlen (labelStr))
 		return;
 
 	SetContextFont (ModuleFont);
@@ -295,8 +316,7 @@ DrawModuleMenuText (RECT *r, int Index)
 	text.baseline.y = r->corner.y + leading - RES_SCALE (1);
 	og_baseline_x = text.baseline.x;
 
-	utf8StringCopy ((char *)buf, sizeof (buf),
-			GAME_STRING (TDO_STARBASE_STRING_BASE + Index));
+	utf8StringCopy ((char *)buf, sizeof (buf), labelStr);
 
 	text.align = ALIGN_CENTER;
 	text.pStr = strtok (buf, " ");
@@ -380,7 +400,7 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 		}
 	}
 
-	if (NewModule >= EMPTY_SLOT)
+	if (IS_EMPTY_SLOT_ID (NewModule) || !IS_VALID_MODULE (NewModule))
 	{
 		r.corner = s.origin;
 		r.extent.width = RADAR_WIDTH;
@@ -392,13 +412,57 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 	{
 		TEXT t;
 		UNICODE buf[40];
+		BYTE spriteIdx = PD8_IsExtendedModule (NewModule)
+				? PD8_GetModuleProxySprite (NewModule)
+				: NewModule;
+		DWORD costRU = PD8_GetModuleCostRU (NewModule);
+		const char *statLine = PD8_GetModuleStatLine (NewModule);
 
 		// Draw the module image.
-		s.frame = SetAbsFrameIndex (pMS->CurFrame, NewModule);
+		s.frame = SetAbsFrameIndex (pMS->CurFrame, spriteIdx);
 		DrawStamp (&s);
+
+		/* Pale Drift 8.0: colored category accent stripe on extended modules */
+		if (PD8_IsExtendedModule (NewModule))
+		{
+			RECT stripe;
+			stripe.corner.x = s.origin.x + RES_SCALE (1);
+			stripe.corner.y = s.origin.y + RES_SCALE (1);
+			stripe.extent.width = RADAR_WIDTH - RES_SCALE (2);
+			stripe.extent.height = RES_SCALE (2);
+			SetContextForeGroundColor (PD8_GetModuleAccentColor (NewModule));
+			DrawFilledRectangle (&stripe);
+		}
 
 		/// HERE!
 		DrawModuleMenuText (&r, NewModule);
+
+		/* Pale Drift 8.0: Echo & Role badge along lower radar card */
+		if (statLine && statLine[0] != '\0')
+		{
+			SBYTE ed = PD8_GetModuleEchoDelta (NewModule);
+			RECT badgeBg;
+			badgeBg.corner.x = s.origin.x;
+			badgeBg.corner.y = s.origin.y + RADAR_HEIGHT - RES_SCALE (15);
+			badgeBg.extent.width = RADAR_WIDTH;
+			badgeBg.extent.height = RES_SCALE (7);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x0A, 0x16, 0xFF));
+			DrawFilledRectangle (&badgeBg);
+
+			SetContextFont (TinyFont);
+			if (ed < 0)
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x60, 0xFF, 0xB8, 0xFF));
+			else if (ed == 0)
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x78, 0xE0, 0xFF, 0xFF));
+			else
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFF, 0xB8, 0x58, 0xFF));
+			t.baseline.x = s.origin.x + (RADAR_WIDTH >> 1);
+			t.baseline.y = s.origin.y + RADAR_HEIGHT - RES_SCALE (9);
+			t.align = ALIGN_CENTER;
+			t.CharCount = (COUNT)~0;
+			t.pStr = statLine;
+			font_DrawText (&t);
+		}
 
 		// Print the module cost.
 		t.baseline.x = s.origin.x + RADAR_WIDTH - RES_SCALE (2);
@@ -406,16 +470,13 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 		t.align = ALIGN_RIGHT;
 		t.CharCount = (COUNT)~0;
 		t.pStr = buf;
-		sprintf (buf, "%u",
-				GLOBAL (ModuleCost[NewModule]) * MODULE_COST_SCALE);
+		sprintf (buf, "%u", (unsigned)costRU);
 		if (isPC (optWhichFonts))
 			SetContextFont (TinyFont);
 		else
 			SetContextFont (TinyFontBold);
 
-		if ((GLOBAL_SIS (ResUnits)) 
-				>= (DWORD)((GLOBAL (ModuleCost[NewModule])
-				* MODULE_COST_SCALE))) 
+		if (GLOBAL_SIS (ResUnits) >= costRU)
 			SetContextForeGroundColor (BRIGHT_GREEN_COLOR);
 		else
 			SetContextForeGroundColor (BRIGHT_RED_COLOR);
@@ -657,7 +718,7 @@ DoInstallModule (MENU_STATE *pMS)
 	
 	if (NewState < CREW_POD)
 		FirstItem = LastItem = NewState;
-	else if (NewState < EMPTY_SLOT)
+	else if (IS_VALID_MODULE (NewState))
 		FirstItem = CREW_POD, LastItem = NUM_PURCHASE_MODULES - 1;
 
 	if (!pMS->Initialized)
@@ -678,11 +739,9 @@ DoInstallModule (MENU_STATE *pMS)
 		new_slot_piece = pMS->CurState;
 		if (select)
 		{
-			if (new_slot_piece < EMPTY_SLOT)
+			if (IS_VALID_MODULE (new_slot_piece))
 			{
-				if (GLOBAL_SIS (ResUnits) <
-						(DWORD)(GLOBAL (ModuleCost[new_slot_piece])
-						* MODULE_COST_SCALE))
+				if (GLOBAL_SIS (ResUnits) < PD8_GetModuleCostRU (new_slot_piece))
 				{	// not enough RUs to build
 					PlayMenuSound (MENU_SOUND_FAILURE);
 					return (TRUE);
@@ -690,46 +749,39 @@ DoInstallModule (MENU_STATE *pMS)
 			}
 			else if (new_slot_piece == EMPTY_SLOT + 2)
 			{
-				if (old_slot_piece == CREW_POD)
+				COUNT oldCrewCap = GetModuleCrewCapacity (old_slot_piece);
+				DWORD oldFuelCap = GetModuleFuelCapacity (old_slot_piece);
+				COUNT oldStoreCap = GetModuleStorageCapacity (old_slot_piece);
+
+				if (oldCrewCap > 0)
 				{
 					if (GLOBAL_SIS (CrewEnlisted)
-							> CREW_POD_CAPACITY
-							* (CountSISPieces (CREW_POD) - 1))
+							> GetCrewPodCapacity () - oldCrewCap)
 					{	// crew pod still needed for crew recruited
 						PlayMenuSound (MENU_SOUND_FAILURE);
 						return (TRUE);
 					}
 				}
-				else if (old_slot_piece == FUEL_TANK
-						|| old_slot_piece == HIGHEFF_FUELSYS)
+				else if (oldFuelCap > 0)
 				{
-					DWORD volume;
-
-					volume = (DWORD)CountSISPieces (FUEL_TANK)
-							* FUEL_TANK_CAPACITY
-							+ (DWORD)CountSISPieces (HIGHEFF_FUELSYS)
-							* HEFUEL_TANK_CAPACITY;
-					volume -= (old_slot_piece == FUEL_TANK
-							? FUEL_TANK_CAPACITY : HEFUEL_TANK_CAPACITY);
-					if (GLOBAL_SIS (FuelOnBoard) > volume + FUEL_RESERVE)
+					DWORD volume = GetFuelTankCapacity () - oldFuelCap;
+					if (GLOBAL_SIS (FuelOnBoard) > volume)
 					{	// fuel tank still needed for the fuel on board
-						if(!optInfiniteFuel)
+						if (!optInfiniteFuel)
 						{
 							PlayMenuSound (MENU_SOUND_FAILURE);
 							return (TRUE);
-						} else {
-							if (old_slot_piece == FUEL_TANK)
-								DeltaSISGauges (0,-FUEL_TANK_CAPACITY,0);
-							else
-								DeltaSISGauges (0,-HEFUEL_TANK_CAPACITY,0);
+						}
+						else
+						{
+							DeltaSISGauges (0, -(SDWORD)oldFuelCap, 0);
 						}
 					}
 				}
-				else if (old_slot_piece == STORAGE_BAY)
+				else if (oldStoreCap > 0)
 				{
 					if (GLOBAL_SIS (TotalElementMass)
-							> STORAGE_BAY_CAPACITY
-							* (CountSISPieces (STORAGE_BAY) - 1))
+							> GetStorageBayCapacity () - oldStoreCap)
 					{	// storage bay still needed for the cargo
 						PlayMenuSound (MENU_SOUND_FAILURE);
 						return (TRUE);
@@ -744,8 +796,8 @@ DoInstallModule (MENU_STATE *pMS)
 
 		if (select)
 		{
-			if (new_slot_piece >= EMPTY_SLOT
-					&& old_slot_piece >= EMPTY_SLOT)
+			if (IS_EMPTY_SLOT_ID (new_slot_piece)
+					&& IS_EMPTY_SLOT_ID (old_slot_piece))
 			{
 				new_slot_piece -= EMPTY_SLOT - 1;
 				if (new_slot_piece > CREW_POD)
@@ -777,14 +829,12 @@ DoInstallModule (MENU_STATE *pMS)
 						break;
 				}
 
-				if (new_slot_piece < EMPTY_SLOT)
+				if (IS_VALID_MODULE (new_slot_piece))
 					DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA,
-							-(GLOBAL (ModuleCost[new_slot_piece])
-							* MODULE_COST_SCALE));
-				else /* if (old_slot_piece < EMPTY_SLOT) */
+							-(int)PD8_GetModuleCostRU (new_slot_piece));
+				else if (IS_VALID_MODULE (old_slot_piece))
 					DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA,
-							GLOBAL (ModuleCost[old_slot_piece])
-							* MODULE_COST_SCALE);
+							(int)PD8_GetModuleCostRU (old_slot_piece));
 
 				if (pMS->CurState == PLANET_LANDER ||
 						pMS->CurState == EMPTY_SLOT + 3)
@@ -800,11 +850,17 @@ DoInstallModule (MENU_STATE *pMS)
 
 					DrawFlagshipStats ();
 
-					if (new_slot_piece < EMPTY_SLOT)
+					if (IS_VALID_MODULE (new_slot_piece))
 					{
 						const char *echoMsg = PD5_OnModuleInstalled (new_slot_piece);
 						if (echoMsg)
 							DrawSISMessage (echoMsg);
+					}
+					else if (IS_VALID_MODULE (old_slot_piece))
+					{
+						const char *stripMsg = PD5_OnModuleStripped (old_slot_piece);
+						if (stripMsg)
+							DrawSISMessage (stripMsg);
 					}
 				}
 			}
@@ -812,16 +868,21 @@ DoInstallModule (MENU_STATE *pMS)
 			cancel = FALSE;
 		}
 
-		if (pMS->CurState < EMPTY_SLOT)
+		if (IS_VALID_MODULE (pMS->CurState))
 		{
-			pMS->CurState += EMPTY_SLOT - 1;
-			if ((pMS->CurState == EMPTY_SLOT - 1) &&
-					pMS->delta_item + 1 > GLOBAL_SIS (NumLanders))
-				new_slot_piece = old_slot_piece;
-			if (pMS->CurState < EMPTY_SLOT)
+			if (pMS->CurState == PLANET_LANDER)
+			{
+				if (pMS->delta_item + 1 > GLOBAL_SIS (NumLanders))
+					new_slot_piece = old_slot_piece;
 				pMS->CurState = EMPTY_SLOT + 3;
-			else if (pMS->CurState > EMPTY_SLOT + 2)
+			}
+			else if (pMS->CurState == FUSION_THRUSTER)
+				pMS->CurState = EMPTY_SLOT + 0;
+			else if (pMS->CurState == TURNING_JETS)
+				pMS->CurState = EMPTY_SLOT + 1;
+			else
 				pMS->CurState = EMPTY_SLOT + 2;
+
 			if (cancel)
 				new_slot_piece = pMS->CurState;
 			goto InitFlash;
@@ -850,10 +911,16 @@ DoInstallModule (MENU_STATE *pMS)
 	{
 		SIZE NewItem;
 
-		NewItem = NewState < EMPTY_SLOT ? pMS->CurState : pMS->delta_item;
-		do
+		NewItem = IS_VALID_MODULE (NewState) ? pMS->CurState : pMS->delta_item;
+		if (IS_VALID_MODULE (NewState) && NewState >= CREW_POD)
 		{
-			if (NewState >= EMPTY_SLOT
+			int dir = (PulsedInputState.menu[KEY_MENU_RIGHT]
+					|| PulsedInputState.menu[KEY_MENU_DOWN]) ? +1 : -1;
+			NewItem = PD8_NextOutfitModule ((BYTE)pMS->CurState, dir, pMS->delta_item);
+		}
+		else do
+		{
+			if (IS_EMPTY_SLOT_ID (NewState)
 					&& (PulsedInputState.menu[KEY_MENU_UP]
 					|| PulsedInputState.menu[KEY_MENU_DOWN]))
 			{
@@ -890,12 +957,12 @@ DoInstallModule (MENU_STATE *pMS)
 				if (NewItem++ == LastItem)
 					NewItem = FirstItem;
 			}
-		} while (NewState < EMPTY_SLOT
-				&& (GLOBAL (ModuleCost[NewItem]) == 0
-				|| (NewItem >= GUN_WEAPON && NewItem <= CANNON_WEAPON
+		} while (IS_VALID_MODULE (NewState)
+				&& (PD8_GetModuleCostRU ((BYTE)NewItem) == 0
+				|| (PD8_IsAnyWeapon ((BYTE)NewItem)
 				&& pMS->delta_item > 0 && pMS->delta_item < 13)));
 
-		if (NewState < EMPTY_SLOT)
+		if (IS_VALID_MODULE (NewState))
 		{
 			if (NewItem != pMS->CurState)
 			{
@@ -1057,7 +1124,7 @@ InitFlash:
 
 			DrawModuleStrings (pMS, new_slot_piece);
 			ManipulateModules (new_slot_piece);
-			if (pMS->CurState < EMPTY_SLOT)
+			if (IS_VALID_MODULE (pMS->CurState))
 			{	// flash with PC menus too
 				SetFlashRect (DOS_BOOL (SFR_MENU_ANY, SFR_MENU_NON), FALSE);
 			}
@@ -1250,7 +1317,7 @@ DoOutfit (MENU_STATE *pMS)
 				BYTE which_piece;
 
 				which_piece = GLOBAL_SIS (ModuleSlots[num_frames]);
-				if (which_piece < EMPTY_SLOT)
+				if (IS_VALID_MODULE (which_piece))
 					DrawShipPiece (pMS->ModuleFrame, which_piece,
 							num_frames, FALSE);
 			}
@@ -1354,7 +1421,7 @@ ExitOutfit:
 				{
 					memset (&ModuleState, 0, sizeof ModuleState);
 					ModuleState.count = InventoryModules (ModuleState.list,
-							NUM_PURCHASE_MODULES);
+							NUM_PURCHASE_MODULES + PD8_MOD_COUNT);
 				}
 
 				DrawMenuStateStrings (PM_FUEL, pMS->CurState);

@@ -285,12 +285,16 @@ DrawCargoStrings (BYTE OldElement, BYTE NewElement)
  * directly into HyperSpace fuel; mounting a Dynamo Unit, High-Efficiency Fuel
  * System, or Shiva Furnace unlocks full-spectrum refining across ALL 8 mineral
  * categories plus a +50% yield boost! */
+#include "../pd8_modules.h"
+
 static BOOLEAN
 HasMineralRefinery (void)
 {
 	return (CountSISPieces (DYNAMO_UNIT) > 0
 			|| CountSISPieces (HIGHEFF_FUELSYS) > 0
-			|| CountSISPieces (SHIVA_FURNACE) > 0);
+			|| CountSISPieces (SHIVA_FURNACE) > 0
+			|| CountSISPieces (PD8_UTIL_AMBER_CORE) > 0
+			|| CountSISPieces (PD8_UTIL_ORE_COMPRESS) > 0);
 }
 
 static DWORD

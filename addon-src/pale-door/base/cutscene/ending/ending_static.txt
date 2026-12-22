@@ -1,0 +1,238 @@
+#(Beyond the Pale Door 8.0 -- Epilogue III — The Static Cult's Lullaby (Quiet Truce Below))
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Epilogue music)
+MUSIC addons/pale-door/base/music/space-abyss.ogg
+
+#(Epilogue art pack)
+ANI addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Epilogue art pack HD)
+ANI4X addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Panel 1)
+TFC 7860C8
+
+#(Draw frame)
+DRAW 5
+
+#(Fade in)
+FTC 700
+
+#(Heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Heading)
+TFI EPILOGUE III: THE LULLABY TRUCE
+
+#(Hold banner)
+WAIT 2400
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 5
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Inside the True Threshold Heart,
+you chose neither blast nor wall
+-- you chose the Cult's lullaby.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 5
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Your Fused Harmonic Core braided
+soft white noise through all three
+realms, erasing your 2155 pitch.
+
+#(Wait)
+WAIT 3800
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 5
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 2)
+TFC 70A8E8
+
+#(Draw frame)
+DRAW 2
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Down in the Amber Graveyard, the
+ancient Arilou skiffs and sleepers
+of Below exhaled into calm rest.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 2
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI The Pale Door neither slammed nor
+roared -- it stayed gently ajar,
+open only to whisper-quiet hulls.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 2
+
+#(Gap)
+WAIT 300
+
+#(Beat 3)
+TFI The Static Cult filed a 30-page
+blank commendation and butchered
+a sonnet in Captain Reyes's honor.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 2
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 3)
+TFC 80B0C0
+
+#(Draw frame)
+DRAW 4
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Even the Orz stopped complaining
+about forbidden *double campers*,
+and all twelve [STATIC] stars woke.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI When Vanguard Mk II drifted back
+toward Sol on silent baffles, the
+quiet below finally felt like peace.
+
+#(Wait)
+WAIT 4200
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(End of faction epilogue)

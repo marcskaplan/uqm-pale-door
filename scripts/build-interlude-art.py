@@ -13,6 +13,7 @@ ART_DIR = Path(
 )
 INTERLUDE_DIR = ROOT / "addon-src" / "pale-door" / "base" / "cutscene" / "interludes"
 INTRO_DIR = ROOT / "addon-src" / "pale-door" / "base" / "cutscene" / "intro"
+ENDING_DIR = ROOT / "addon-src" / "pale-door" / "base" / "cutscene" / "ending"
 WEB_IMG_DIR = ROOT / "public" / "img"
 
 
@@ -59,11 +60,32 @@ def main():
     (INTERLUDE_DIR / "interludes.ani").write_text("\n".join(ani_lines) + "\n", encoding="utf-8")
     print(f"  [OK] {(INTERLUDE_DIR / 'interludes.ani').relative_to(ROOT)} ({len(ani_lines)} frames)")
 
-    # Web Story Reader 640x360 thumbnails for the 5 reworked interludes
+    # Pale Drift 8.0: 6 crisp 320x200 panels for the 3 Faction-Shaped Finale Epilogues!
+    epilogue_frames = [
+        ("epilogue-000.png", "ending_v8_laleel_seal_1797928943424.jpg"),            # 0: Laleel's Seal (Safe, Trapped)
+        ("epilogue-001.png", "ending_v8_krag_bleedoff_1797928941353.jpg"),          # 1: Krag's Bleed-Off (Messy Trade Route Home)
+        ("epilogue-002.png", "ending_v8_static_lullaby_1797928943236.jpg"),         # 2: Static Cult's Lullaby (Quiet Truce Below)
+        ("epilogue-003.png", "cutscene_v7_tuning_fork_1797924109435.jpg"),          # 3: Turning off the Tuning Fork
+        ("epilogue-004.png", "cutscene_ending_coalition_1797823558075.jpg"),        # 4: Pale Drift Coalition Fleet
+        ("epilogue-005.png", "cutscene_v7_amber_graveyard_1797924113028.jpg"),      # 5: Amber Graveyard at Rest
+    ]
+
+    ep_ani = []
+    for fname, src_name in epilogue_frames:
+        save_slide_320x200(ART_DIR / src_name, ENDING_DIR / fname)
+        ep_ani.append(f"{fname} -1 -1 0 0")
+
+    (ENDING_DIR / "epilogues.ani").write_text("\n".join(ep_ani) + "\n", encoding="utf-8")
+    print(f"  [OK] {(ENDING_DIR / 'epilogues.ani').relative_to(ROOT)} ({len(ep_ani)} frames)")
+
+    # Web Story Reader 640x360 thumbnails for the 5 reworked interludes + 3 faction-shaped endings
     save_thumb_640x360(ART_DIR / "cutscene_v7_audit_cutout_1797924114344.jpg", WEB_IMG_DIR / "cutscene-anchors.jpg")
     save_thumb_640x360(ART_DIR / "cutscene_v7_amber_graveyard_1797924113028.jpg", WEB_IMG_DIR / "cutscene-intro-realms.jpg")
     save_thumb_640x360(ART_DIR / "cutscene_v7_mirror_vanguard_1797924113871.jpg", WEB_IMG_DIR / "cutscene-threshold.jpg")
     save_thumb_640x360(ART_DIR / "cutscene_v7_tuning_fork_1797924109435.jpg", WEB_IMG_DIR / "cutscene-underspace.jpg")
+    save_thumb_640x360(ART_DIR / "ending_v8_laleel_seal_1797928943424.jpg", WEB_IMG_DIR / "ending-laleel.jpg")
+    save_thumb_640x360(ART_DIR / "ending_v8_krag_bleedoff_1797928941353.jpg", WEB_IMG_DIR / "ending-krag.jpg")
+    save_thumb_640x360(ART_DIR / "ending_v8_static_lullaby_1797928943236.jpg", WEB_IMG_DIR / "ending-static.jpg")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-#(=========== Pale Door 5.0 Ending Sequence =========================)
+#(=========== Pale Door 8.0 Ending Sequence =========================)
 
 #(Clear entire screen first)
 DIMS 320 240
@@ -9,7 +9,7 @@ CLS
 #(Set sequence dimensions)
 DIMS 320 200
 
-#(Pale Door 5.0 Final Slide Show)
+#(Pale Door 8.0 Default Final Slide Show)
 CALL addons/pale-door/base/cutscene/ending/final.txt
 
 #(***************************** The End *****************************)
