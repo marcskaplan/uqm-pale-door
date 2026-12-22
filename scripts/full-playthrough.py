@@ -340,8 +340,8 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "ACT 0 • ZERO-SHORTCUT PLAYTHROUGH",
-                "UQM: Beyond the Pale Door 10.0 — Atlas & Horizon",
-                "Grounded Origin • Earned Krell Tech • Clean Outfit • Rotating Soundtrack • 502-Star Atlas",
+                "UQM: Beyond the Pale Door 10.1 — Lantern & Refinery",
+                "Solo Crossing • Equipable Arilou Drift Refinery • Clean Dialogue • 502-Star Atlas",
             )
             time.sleep(0.5 if fast else 1.5)
             page.locator("#btn-launch-main").click()
@@ -358,9 +358,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "ACT 0 • AUTO-WRAPPED GROUNDED INTRO",
-                "Precursor-Rebuilt Vanguard Mk II & The Widening Gap",
-                "Zero clipped captions • Veteran captain chosen for the Sa-Matra rift",
+                "ACT 0 • SOLO CROSSING INTRO",
+                "Precursor-Rebuilt Vanguard Mk II — Lone Ship Through the Drift",
+                "Zero clipped captions • Ancient Arilou Lantern waiting on the far side",
             )
             for _ in range(20):
                 st = page.evaluate("() => window.__uqmTest.getState()")
@@ -402,18 +402,21 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             # ================================================================
             # ACT I: Lantern Cargo Refinery + Caretaker Laleel + Vanguard Mk II
             # ================================================================
-            print("\n[1/9] Act I: Lantern Cargo Refinery, Caretaker Laleel, Outfit Mk II & Interlude I...")
+            print("\n[1/9] Act I: Equipable Drift Refinery, Caretaker Laleel, Outfit Mk II & Interlude I...")
             set_chapter_banner(
                 page,
                 "ACT I • THE LANTERN",
-                "Onboard Cargo Refinery & Damaged Vanguard Mk II",
-                "Radioactive ore refines +0.60F immediately; full bay needs Drift Refinery",
+                "Element->Fuel Requires Equipped Arilou Drift Refinery",
+                "Before outfitting at The Lantern, Cargo refuses conversion (NEED DRIFT REFINERY)",
             )
             open_cargo_from_solarsys_menu(page)
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 6, 120)")
-            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 2, 180)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 180)")
             st_c = page.evaluate("() => window.__uqmTest.getState()")
-            assert st_c["fuel"] == 5120, f"Expected 5120 fuel after refining 2kt Radioactive, got {st_c['fuel']}"
+            assert st_c["fuel"] == 5000 and "EQUIP REFINERY" in st_c["lastSISMessage"], (
+                f"Expected EQUIP REFINERY block before mounting Drift Refinery, got {st_c}"
+            )
+            page.screenshot(path=str(shots_dir / "01_ch1_needs_refinery.png"))
             time.sleep(hold * 0.4)
             exit_cargo_to_ip_flight(page)
 

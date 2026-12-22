@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v28';
+const CACHE_VERSION = 'uqm-pale-door-v29';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 

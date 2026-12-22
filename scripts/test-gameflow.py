@@ -265,27 +265,48 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st.get("unlockedHullModules") == 5, f"Ch 1 must start with 5 starter hull modules, got {st.get('unlockedHullModules')}"
 
             st_c = open_cargo_from_solarsys_menu(page)
-            print(f"  Cargo Row 0 (Common): banner='{st_c['lastSISMessage']}' status='{st_c['lastStatusMessage']}'")
-            assert "NEED DYNAMO" in st_c["lastSISMessage"], f"Expected NEED DYNAMO banner, got {st_c['lastSISMessage']}"
+            print(f"  Cargo Row 0 (Common, no Refinery): banner='{st_c['lastSISMessage']}' status='{st_c['lastStatusMessage']}'")
+            assert "NEED DRIFT REFINERY" in st_c["lastSISMessage"], f"Expected NEED DRIFT REFINERY banner, got {st_c['lastSISMessage']}"
 
-            # Press SELECT on Common -> should NOT consume Common!
+            # Press SELECT on Common -> must NOT refine without Drift Refinery!
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
             st_c = page.evaluate("() => window.__uqmTest.getState()")
-            assert st_c["cargo"][0] == 5, f"Common should stay 5kt without Refinery Core, got {st_c['cargo'][0]}"
-            assert "SHIFT=JETTISON" in st_c["lastSISMessage"], f"Unexpected banner: {st_c['lastSISMessage']}"
+            assert st_c["cargo"][0] == 5, f"Common should stay 5kt without Drift Refinery, got {st_c['cargo'][0]}"
+            assert "EQUIP REFINERY" in st_c["lastSISMessage"], f"Unexpected banner: {st_c['lastSISMessage']}"
 
-            # Move Down 6 rows to Radioactive (index 6) and refine 2 kt (+0.60F each -> +1.20F!)
+            # Move Down 6 rows to Radioactive (index 6) -> MUST ALSO require Drift Refinery!
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 6, 120)")
             st_c = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  Cargo Row 6 (Radioactive): banner='{st_c['lastSISMessage']}'")
-            assert "REFINE +0.60F" in st_c["lastSISMessage"], f"Expected REFINE +0.60F, got {st_c['lastSISMessage']}"
+            print(f"  Cargo Row 6 (Radioactive, no Refinery): banner='{st_c['lastSISMessage']}'")
+            assert "NEED DRIFT REFINERY" in st_c["lastSISMessage"], f"Expected NEED DRIFT REFINERY on Radioactive too, got {st_c['lastSISMessage']}"
 
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 2, 180)")
             st_c = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  After refining 2kt Radioactive: cargo[6]={st_c['cargo'][6]} fuel={st_c['fuel']} banner='{st_c['lastSISMessage']}'")
-            assert st_c["cargo"][6] == 3, f"Expected 3kt Radioactive left, got {st_c['cargo'][6]}"
-            assert st_c["fuel"] == 5120, f"Expected 5120 fuel (+1.20F), got {st_c['fuel']}"
-            assert "+0.60F REFINED" in st_c["lastSISMessage"]
+            assert st_c["cargo"][6] == 5 and st_c["fuel"] == 5000, f"Radioactive MUST NOT refine without Drift Refinery! got cargo={st_c['cargo'][6]} fuel={st_c['fuel']}"
+            assert "EQUIP REFINERY" in st_c["lastSISMessage"], f"Unexpected banner: {st_c['lastSISMessage']}"
+            page.screenshot(path=str(shots_dir / "01a_ch1_cargo_needs_refinery.png"))
+
+            # Now mount the Arilou Drift Refinery (DYNAMO_UNIT) and verify refining unlocks immediately!
+            exit_cargo_to_ip_flight(page)
+            page.evaluate("() => window.__uqmTest.toggleDynamo()")
+            st_ref = page.evaluate("() => window.__uqmTest.waitFor(s => s.hasRefinery, 5000)")
+            assert st_ref["hasRefinery"], "Expected hasRefinery=True after mounting Drift Refinery"
+            # Re-open Cargo (NAVIGATE -> CANCEL returns to SolarSysMenu; open Cargo)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            time.sleep(0.2)
+            st_c2 = open_cargo_from_solarsys_menu(page)
+            print(f"  Cargo Row 0 (Common, WITH Drift Refinery): banner='{st_c2['lastSISMessage']}'")
+            assert "REFINE +0.06F REF" in st_c2["lastSISMessage"], f"Expected REFINE +0.06F REF, got {st_c2['lastSISMessage']}"
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 6, 120)")
+            st_c2 = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  Cargo Row 6 (Radioactive, WITH Drift Refinery): banner='{st_c2['lastSISMessage']}'")
+            assert "REFINE +0.90F REF" in st_c2["lastSISMessage"], f"Expected REFINE +0.90F REF, got {st_c2['lastSISMessage']}"
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 2, 180)")
+            st_c2 = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  After refining 2kt Radioactive w/ Drift Refinery: cargo[6]={st_c2['cargo'][6]} fuel={st_c2['fuel']} banner='{st_c2['lastSISMessage']}'")
+            assert st_c2["cargo"][6] == 3, f"Expected 3kt Radioactive left, got {st_c2['cargo'][6]}"
+            assert st_c2["fuel"] == 5180, f"Expected 5180 fuel (+1.80F), got {st_c2['fuel']}"
+            assert "+0.90F REFINED" in st_c2["lastSISMessage"]
             page.screenshot(path=str(shots_dir / "01_ch1_cargo_refinery.png"))
 
             exit_cargo_to_ip_flight(page)
@@ -428,7 +449,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
 
             st2_c = open_cargo_from_solarsys_menu(page)
             print(f"  Ch 2 Cargo Row 0 (Common w/ Refinery): banner='{st2_c['lastSISMessage']}'")
-            assert "REFINE +0.06F DYN" in st2_c["lastSISMessage"], f"Expected REFINE +0.06F DYN, got {st2_c['lastSISMessage']}"
+            assert "REFINE +0.06F REF" in st2_c["lastSISMessage"], f"Expected REFINE +0.06F REF, got {st2_c['lastSISMessage']}"
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
             st2_c = page.evaluate("() => window.__uqmTest.getState()")
             assert st2_c["cargo"][0] == 14 and st2_c["fuel"] == 8506, f"Expected 14kt & 8506 fuel, got {st2_c['cargo'][0]}, {st2_c['fuel']}"

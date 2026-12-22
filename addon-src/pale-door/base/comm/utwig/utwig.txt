@@ -142,7 +142,7 @@ You dangle a broken shard of our sacred Anchor as a parlor trick?
 Such dissonance demands immediate silencing!
 
 #(we_are_vindicator)
-I am Captain <% state.sis.getCaptainName() %> of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>. We came through the Pale Door to stop the Stillness.
+I am the Captain of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>. We crossed the Pale Door to stop the Stillness.
 
 #(WOULD_BE_HAPPY_BUT)	utwig-026.ogg
 We grieve, Sa-Matra Captain! Factor Krag siphoned our Veshari Tuning
@@ -272,7 +272,7 @@ The Lantern Accord
 The Resonance Fleet
 
 #(name_4)
-The Drift of <% state.sis.getCaptainName() %>
+The Drift Vanguard
 
 #(HAPPY_DAYS)	utwig-041.ogg
 THE TUNING MATRIX SINGS AGAIN -- AND NOT TOO LOUDLY!! Listen to

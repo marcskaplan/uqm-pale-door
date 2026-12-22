@@ -8,31 +8,30 @@
 
 COMMANDER_OVERRIDES = {
     "ARE_YOU_SUPPLY_SHIP": (
-        "Easy, Captain -- hold your thrusters steady! You made it through the fatigue-storm!\n"
-        "I am Caretaker Laleel, keeper of the Lantern of Falayalaralfali.\n"
-        "Our QuasiSpace tether snapped mid-transit when the storm hit.\n"
-        "Sensors confirm we are no longer anywhere near the Orion Arm.\n"
-        "We have been flung forty thousand light-years from Sol into an uncharted star cluster."
+        "Easy, Captain -- hold your thrusters steady! You made it through the rift!\n"
+        "I am Caretaker Laleel, keeper of The Lantern -- an ancient Arilou waystation\n"
+        "stationed on this far edge of space long before Earth ever built starships.\n"
+        "Sensors confirm you crossed alone, forty thousand light-years from Sol,\n"
+        "into an uncharted star cluster we call the Pale Drift."
     ),
     "STARBASE_IS": (
-        "This Arilou Waystation -- The Lantern -- orbits the sapphire sanctuary world Lantern Prime.\n"
-        "We pulled it through the Pale Door alongside your Precursor flagship, Trader Krell's Bridge-Ship,\n"
-        "and one terrified Spathi stowaway who crash-landed out on Quiet Rim (the sixth planet).\n"
-        "I have already installed a prototype Pale Door Key in your Devices bay -- activate it in HyperSpace\n"
-        "for just 3 fuel to slip directly into QuasiSpace and ride our 15-portal web across the Pale Drift!\n"
+        "This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,\n"
+        "keeping watch on this side of the Pale Door for reasons my elders prefer to keep\n"
+        "quiet. Only your Precursor-rebuilt flagship came through the 2159 rift!\n"
+        "Before you depart, open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY\n"
+        "so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!\n"
         "Two Arilou Skiffs are already flying your wing."
     ),
     "HAPPENED_TO_EARTH": (
-        "I must be honest with you, Captain. Our summons was no accident, and the storm was no mere fluke.\n"
+        "I know your ship, Captain -- and your record against the Ur-Quan and Sa-Matra.\n"
         "Something ancient -- something we call the Stillness, the Voice of Below -- is bleeding into QuasiSpace.\n"
         "Watch the dark Stillness Sphere expanding on your StarMap: whole civilizations inside it go Numb,\n"
-        "losing memory and will. Every Harmonic Anchor you restore physically pushes the Stillness back!\n"
-        "We brought humanity here because human minds carry a fierce, noisy static Below cannot erase."
+        "losing memory and will. Every Harmonic Anchor you restore physically pushes the Stillness back!"
     ),
     "URQUAN_LEFT": (
         "To seal the Bleed -- and reopen the Long Door Home to Sol -- follow three clear opening leads:\n"
-        "1) Fire your Pale Door Key in HyperSpace (3 fuel) to visit the Arilou Watchers at Falayalaralfali in QuasiSpace.\n"
-        "2) Trade wildlife scans with Trader Krell at <% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %> for tech and Drift charts.\n"
+        "1) Equip our Arilou DRIFT REFINERY in OUTFIT VANGUARD so you can refine ore into fuel in deep space.\n"
+        "2) Trade wildlife scans & Rare Worlds with Trader Krell at <% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %> for tech blueprints.\n"
         "3) Seek the Mycelid Chorus at <% comm.getStarName(\"Beta Librae\", \"supox\") %> and the Veshari at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>\n"
         "to begin restoring the Five Harmonic Anchors! Tell me, Captain -- how do we answer this darkness?"
     ),
@@ -46,7 +45,7 @@ COMMANDER_OVERRIDES = {
         "We unite the lost races of the Pale Drift, forge a fleet worthy of the Precursors, and seal the Threshold for good."
     ),
     "COOK_BUTTS": (
-        "Ha! That right there -- that reckless human static -- is exactly why the Watchers bet everything on you!\n"
+        "Ha! That right there -- that reckless human grit -- is exactly what this quiet frontier needs!\n"
         "The Stillness has no idea what just fell through its ceiling."
     ),
     "OVERTHROW_ALIENS": (
@@ -54,7 +53,7 @@ COMMANDER_OVERRIDES = {
         "a careful Captain uses QuasiSpace wisely and keeps both crew and mind intact."
     ),
     "KILL_MONSTERS": (
-        "Spoken like the hero who broke the Sa-Matra. The Lantern's dockyards and refit bays are yours, Captain."
+        "Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refit bays are yours, Captain."
     ),
     "THIS_MAY_SEEM_SILLY": (
         "Before you cast off into the Pale Drift, Captain, our beacon needs a banner to broadcast\n"
@@ -64,7 +63,7 @@ COMMANDER_OVERRIDES = {
     "name_1": "The Pale Watch!",
     "name_2": "The Lantern Accord!",
     "name_3": "The Resonance Fleet!",
-    "name_4": "The Drift of <% state.sis.getCaptainName() %>!",
+    "name_4": "The Drift Vanguard!",
     "OK_THE_NAFS": (
         "The Pale Watch. A steady flame against the Numbness. I like the sound of that, Captain."
     ),
@@ -75,12 +74,12 @@ COMMANDER_OVERRIDES = {
         "The Resonance Fleet. Let the Voice of Below hear us singing all the way to the Threshold!"
     ),
     "OK_THE_NAME_IS_EMPIRE": (
-        "The Drift of <% state.sis.getCaptainName() %>! Bold, noisy, and impossible to forget. That will certainly rattle the Stillness."
+        "The Drift Vanguard! Bold, noisy, and impossible to forget. That will certainly rattle the Stillness."
     ),
     "STARBASE_WILL_BE_READY": (
         "The Lantern's shipyard, outfitters, and mineral smelters are open now -- no need to redock!\n"
-        "Remember: open Devices in HyperSpace to fire your Pale Door Key into QuasiSpace anytime (3 fuel),\n"
-        "or check the 15 anchored portals on your chart. Return anytime to sell ore or refit the Vanguard!"
+        "First, open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY onto a hull slot so your\n"
+        "cargo bay can refine mined minerals straight into HyperSpace fuel inside MANIFEST -> CARGO!"
     ),
     "VERY_IMPRESSIVE": (
         "Magnificent flying, Captain! The Lantern's harmonic array is locked in and ready.\n"
@@ -97,69 +96,71 @@ STARBASE_OVERRIDES = {
     "BEFORE_WE_GO_ON_5": "I have fresh intelligence from the outer Drift, Captain.",
     "BEFORE_WE_GO_ON_6": "Our Arilou scouts just transmitted a priority report to the Lantern.",
     "BEFORE_WE_GO_ON_7": "I know your holds are humming, Captain, but listen to this first.",
-    "NORMAL_HELLO_A": "Welcome back to the Lantern, Captain <% state.sis.getCaptainName() %>. Your static is still bright.",
-    "NORMAL_HELLO_B": "Greetings, Captain <% state.sis.getCaptainName() %>. The Lantern's cradles are ready.",
-    "NORMAL_HELLO_C": "Always a relief to see your hull clear the mist, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_HELLO_D": "Ah, Captain <% state.sis.getCaptainName() %> -- still remembering your own name? Splendid.",
-    "NORMAL_HELLO_E": "Hello, Captain <% state.sis.getCaptainName() %>. The Drift grew a little quieter while you were gone.",
-    "NORMAL_HELLO_F": "The Lantern of Falayalaralfali stands at your service, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_HELLO_G": "Good to see you in one piece, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_HELLO_H": "May the Resonance hold strong, Captain <% state.sis.getCaptainName() %>.",
+    "NORMAL_HELLO_A": "Welcome back to the Lantern, Captain. Your static is still bright.",
+    "NORMAL_HELLO_B": "Greetings, Captain. The Lantern's cradles are ready.",
+    "NORMAL_HELLO_C": "Always a relief to see your hull clear the mist, Captain.",
+    "NORMAL_HELLO_D": "Ah, Captain -- still remembering your own bearings? Splendid.",
+    "NORMAL_HELLO_E": "Hello, Captain. The Drift grew a little quieter while you were gone.",
+    "NORMAL_HELLO_F": "The Lantern of Falayalaralfali stands at your service, Captain.",
+    "NORMAL_HELLO_G": "Good to see you in one piece, Captain.",
+    "NORMAL_HELLO_H": "May the Resonance hold strong, Captain.",
     "RETURN_HELLO": "Yes, Captain? What does the Vanguard need?",
-    "NORMAL_GOODBYE_A": "Keep your hull singing, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_B": "Bring back plenty of Drift ore, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_C": "Return before the mist thickens, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_D": "Fair winds through the Pale Drift, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_E": "Try not to stare too long into the Still Zones, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_F": "The Lantern's beacon will stay lit for you, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_G": "Give the Voice of Below something noisy to chew on, Captain <% state.sis.getCaptainName() %>.",
-    "NORMAL_GOODBYE_H": "Watch the horizon, Captain <% state.sis.getCaptainName() %>.",
-    "LIGHT_LOAD_A": "Every ton of Drift ore strengthens the Vanguard against the Bleed, Captain <% state.sis.getCaptainName() %>.",
-    "LIGHT_LOAD_B": "A modest haul this run, Captain <% state.sis.getCaptainName() %>, but the smelters welcome it.",
-    "LIGHT_LOAD_C0": "Another light load, Captain <% state.sis.getCaptainName() %>.",
+    "NORMAL_GOODBYE_A": "Keep your hull singing, Captain.",
+    "NORMAL_GOODBYE_B": "Bring back plenty of Drift ore, Captain.",
+    "NORMAL_GOODBYE_C": "Return before the mist thickens, Captain.",
+    "NORMAL_GOODBYE_D": "Fair winds through the Pale Drift, Captain.",
+    "NORMAL_GOODBYE_E": "Try not to stare too long into the Still Zones, Captain.",
+    "NORMAL_GOODBYE_F": "The Lantern's beacon will stay lit for you, Captain.",
+    "NORMAL_GOODBYE_G": "Give the Voice of Below something noisy to chew on, Captain.",
+    "NORMAL_GOODBYE_H": "Watch the horizon, Captain.",
+    "LIGHT_LOAD_A": "Every ton of Drift ore strengthens the Vanguard against the Bleed, Captain.",
+    "LIGHT_LOAD_B": "A modest haul this run, Captain, but the smelters welcome it.",
+    "LIGHT_LOAD_C0": "Another light load, Captain.",
     "LIGHT_LOAD_C1": "Still, every crystal shard keeps the Lantern's tether burning.",
-    "LIGHT_LOAD_D": "Only a handful of ore, Captain <% state.sis.getCaptainName() %>? The deeper systems hold richer veins.",
-    "LIGHT_LOAD_E": "Small cargo today, Captain <% state.sis.getCaptainName() %>. Try the molten and emerald worlds out past Lantern Point.",
-    "LIGHT_LOAD_F": "Not much in the bays this trip, Captain <% state.sis.getCaptainName() %>. Better hunting on the next jump.",
-    "LIGHT_LOAD_G": "A slim harvest, Captain <% state.sis.getCaptainName() %>, yet every unit counts.",
-    "MEDIUM_LOAD_A": "Solid mining work, Captain <% state.sis.getCaptainName() %>.",
-    "MEDIUM_LOAD_B": "Well done, Captain <% state.sis.getCaptainName() %> -- the Lantern fabricators are humming.",
-    "MEDIUM_LOAD_C": "Much appreciated, Captain <% state.sis.getCaptainName() %>.",
-    "MEDIUM_LOAD_D": "Keep that ore flowing, Captain <% state.sis.getCaptainName() %>.",
-    "MEDIUM_LOAD_E": "A respectable haul, Captain <% state.sis.getCaptainName() %>. Just imagine what an extra cargo bay would bring.",
-    "MEDIUM_LOAD_F": "Good work, Captain <% state.sis.getCaptainName() %> -- we will convert every gram into Anchor-grade upgrades.",
-    "MEDIUM_LOAD_G": "A fair Drift harvest, Captain <% state.sis.getCaptainName() %>.",
-    "HEAVY_LOAD_A": "Magnificent haul, Captain <% state.sis.getCaptainName() %>! The Lantern shines brighter already!",
-    "HEAVY_LOAD_B": "Now THAT is what I call a mother lode, Captain <% state.sis.getCaptainName() %>!",
-    "HEAVY_LOAD_C": "Extraordinary work, Captain <% state.sis.getCaptainName() %>!",
-    "HEAVY_LOAD_D": "Whoa, <% state.sis.getCaptainName() %> -- your cargo bays are practically singing under that weight!",
-    "HEAVY_LOAD_E": "Keep bringing hauls like this, <% state.sis.getCaptainName() %>, and the Vanguard will outshine any Void-Shard!",
-    "HEAVY_LOAD_F": "Superb piloting and prospecting, Captain <% state.sis.getCaptainName() %>.",
-    "HEAVY_LOAD_G": "Pure Resonance fuel, Captain <% state.sis.getCaptainName() %>! Let us turn this ore into starship steel.",
+    "LIGHT_LOAD_D": "Only a handful of ore, Captain? The deeper systems hold richer veins.",
+    "LIGHT_LOAD_E": "Small cargo today, Captain. Try the molten and emerald worlds out past Lantern Point.",
+    "LIGHT_LOAD_F": "Not much in the bays this trip, Captain. Better hunting on the next jump.",
+    "LIGHT_LOAD_G": "A slim harvest, Captain, yet every unit counts.",
+    "MEDIUM_LOAD_A": "Solid mining work, Captain.",
+    "MEDIUM_LOAD_B": "Well done, Captain -- the Lantern fabricators are humming.",
+    "MEDIUM_LOAD_C": "Much appreciated, Captain.",
+    "MEDIUM_LOAD_D": "Keep that ore flowing, Captain.",
+    "MEDIUM_LOAD_E": "A respectable haul, Captain. Just imagine what an extra cargo bay would bring.",
+    "MEDIUM_LOAD_F": "Good work, Captain -- we will convert every gram into Anchor-grade upgrades.",
+    "MEDIUM_LOAD_G": "A fair Drift harvest, Captain.",
+    "HEAVY_LOAD_A": "Magnificent haul, Captain! The Lantern shines brighter already!",
+    "HEAVY_LOAD_B": "Now THAT is what I call a mother lode, Captain!",
+    "HEAVY_LOAD_C": "Extraordinary work, Captain!",
+    "HEAVY_LOAD_D": "Whoa, Captain -- your cargo bays are practically singing under that weight!",
+    "HEAVY_LOAD_E": "Keep bringing hauls like this, Captain, and the Vanguard will outshine any Void-Shard!",
+    "HEAVY_LOAD_F": "Superb piloting and prospecting, Captain.",
+    "HEAVY_LOAD_G": "Pure Resonance fuel, Captain! Let us turn this ore into starship steel.",
     "STARBASE_IS_READY": (
         "The Lantern's Precursor cradles are completely calibrated to the <% state.sis.getShipName() %>.\n"
-        "You can now refit the <% state.sis.getShipName() %>, commission allied Drift escorts in the Lantern Dockyard,\n"
-        "and offload minerals for Resource Units whenever you return."
+        "Open OUTFIT VANGUARD to equip our Arilou DRIFT REFINERY so your cargo bay can refine\n"
+        "minerals into fuel in deep space, commission escorts, or offload ore for RU anytime."
     ),
     "WHAT_KIND_OF_INFO": "Certainly, Captain. What corner of the Pale Drift shall we examine?",
-    "WHICH_FUNCTION": "The Lantern can refit the Vanguard, build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.",
-    "WHICH_HISTORY": "What part of the Drift's history -- or our exile from Sol -- do you want to review?",
+    "WHICH_FUNCTION": "The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.",
+    "WHICH_HISTORY": "What part of the Drift's history -- or The Lantern's vigil -- do you want to review?",
     "WHICH_MISSION": "What aspect of sealing the Bleed and reopening the Long Door Home shall we discuss?",
     "OK_NO_NEED_INFO": "Understood, Captain. Anything else before you undock?",
     "ABOUT_FUEL": (
         "The Lantern's siphon taps Lantern Prime's corona directly, providing pure HyperSpace fuel.\n"
-        "Always check your orange fuel gauge before crossing wide gaps in the Pale Drift.\n"
-        "If you ever run dry deep in the cluster, Trader Krell's Melnorme Bridge-Ship can sell emergency fuel."
+        "Even better: open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY (2,000 RU) onto\n"
+        "a hull slot! Once equipped, open MANIFEST -> CARGO anywhere in deep space to convert\n"
+        "mined minerals straight into HyperSpace fuel -- without it fitted, ore cannot be refined!"
     ),
     "ABOUT_MODULES": (
-        "Your Precursor flagship is modular by design. At the Lantern we can fit fusion thrusters,\n"
-        "turning jets, cargo bays, crew pods, fuel tanks, dynamos, point-defense lasers, and heavy cannons.\n"
-        "Upgrading your thrusters and dynamos early will save your skin against Stillness patrols."
+        "Your Precursor flagship is modular by design. Our Arilou drydock starts with thrusters,\n"
+        "turning jets, cargo bays, crew pods, fuel tanks, Rift Repeaters, and our signature\n"
+        "DRIFT REFINERY (required to refine mined elements into fuel inside MANIFEST -> CARGO!).\n"
+        "Trade bio-data and Rare Worlds with Trader Krell to unlock all 33 Pale Drift modules!"
     ),
     "ABOUT_CREW": (
-        "Several hundred volunteer Earth officers, Arilou technicians, and rescued Drift spacers\n"
-        "are stationed aboard the Lantern, ready to crew the <% state.sis.getShipName() %> and your escort wing.\n"
-        "Remember: each crew member you bring home alive adds human static against the Numbness."
+        "Dedicated Arilou technicians and rescued Drift spacers are stationed aboard The Lantern,\n"
+        "ready to crew the <% state.sis.getShipName() %> and your escort wing.\n"
+        "Remember: every crew member you bring home alive adds stubborn willpower against the Numbness."
     ),
     "ABOUT_SHIPS": (
         "Our automated Precursor dockyard can construct any allied ship class once that faction shares its schematics.\n"
@@ -517,12 +518,12 @@ ARILOU_OVERRIDES = {
         "Do you know how precious that stubborn static is right now? The Sleepers among us\n"
         "call it crude. We Watchers call it the only anchor left that can hold reality upright."
     ),
-    "miffed_by_hello": "You dragged my flagship 40,000 light-years from Earth without asking! Explain yourselves!",
+    "miffed_by_hello": "Why did the Arilou hide The Lantern way out here beyond the Pale Door without telling Earth?",
     "MIFFED_RESPONSE": (
         "Anger! Sharp, bright, glorious anger! Oh, how we missed talking to humans!\n"
-        "Forgive my delight, Captain. When half your own people are slipping into the Numbness,\n"
-        "righteous fury feels like warm sunlight.\n"
-        "Yes, we pulled you through the fatigue-storm. If Falayalaralfali falls to the Stillness,\n"
+        "Forgive my delight, Captain. We did not pull you through the gap -- your\n"
+        "Precursor-rebuilt flagship answered it alone. We kept The Lantern hidden\n"
+        "on this shore for centuries because if Falayalaralfali falls to the Stillness,\n"
         "the Bleed will follow our old corridors straight back to Earth. Saving the Drift saves Sol."
     ),
     "FRIENDLY_SPACE_HELLO_1": (
@@ -660,38 +661,38 @@ ARILOU_OVERRIDES = {
 
 MELNORME_OVERRIDES = {
     "HELLO_NOW_DOWN_TO_BUSINESS_1": (
-        "Ah! Another survivor of that appalling QuasiSpace fatigue-storm!\n"
-        "I am Trader Krell, Bridge-Trader of the Melnorme Guild -- currently forty thousand light-years\n"
-        "off my scheduled trade route, yet remarkably well-stocked!\n"
+        "Ah! The human ship that just tumbled alone through the Pale Door!\n"
+        "I am Trader Krell, Bridge-Trader of the Melnorme Guild -- forty thousand light-years\n"
+        "past Earth's charts, running the Guild's quiet frontier route, and remarkably well-stocked!\n"
         "Let us not waste precious fuel on shock: shall we talk Bridge Credits?"
     ),
     "HELLO_NOW_DOWN_TO_BUSINESS_2": (
         "Greetings, Captain of the Vanguard! Trader Krell at your service.\n"
-        "Stranded in the Pale Drift we may be, yet information remains the finest currency in any galaxy.\n"
+        "Even out here in the uncharted Pale Drift, information remains the finest currency in any galaxy.\n"
         "Care to inspect my Bridge-Ship inventory?"
     ),
     "HELLO_NOW_DOWN_TO_BUSINESS_3": (
         "Well met beyond the Pale Door! Trader Krell here -- sole Melnorme franchise in the Pale Drift.\n"
-        "Bring me biological scans or Precursor Beacon World coordinates, and I will sell you\n"
-        "the exact coordinates of every Harmonic Anchor in the cluster!"
+        "Bring me biological scans or Rare World coordinates, and I will sell you\n"
+        "exotic tech blueprints and the exact coordinates of every Harmonic Anchor in the cluster!"
     ),
     "KNOW_OF_YOU": (
-        "Of course I know your flagship! My Bridge-Ship was riding the same Arilou corridor when the\n"
-        "fatigue-storm tore the veil open. Watching your Precursor hull surf a QuasiSpace collapse\n"
-        "was terrifying -- and extraordinarily profitable to log!"
+        "Of course I know your flagship! My Bridge-Ship has traded quietly along these\n"
+        "uncharted QuasiSpace spurs for decades. Watching a single Precursor-rebuilt human\n"
+        "vessel tear through the Pale Door alone was terrifying -- and extraordinarily profitable to log!"
     ),
-    "how_know": "Wait -- you got pulled through the Pale Door with us, Trader Krell?",
+    "how_know": "Wait -- how is a Melnorme Bridge-Ship already operating out here in the Pale Drift, Krell?",
     "KNOW_BECAUSE": (
-        "Pulled, tossed, and spun like a coin! One second I was trading near Sol; the next,\n"
-        "my star-charts were blank and my sensors were screaming about expanding Still Zones.\n"
-        "Thankfully, my Precursor archives stayed intact -- and they recognize this cluster!"
+        "Trade routes, Captain! The Melnorme Guild mapped hidden QuasiSpace trade spurs\n"
+        "into this cluster long before your Pale Door even opened. My Precursor archives\n"
+        "know every Rainbow, Diamond, and Black World in this sector -- for a fair Credit fee!"
     ),
     "what_about_yourselves": "What does the Melnorme Guild know about the Pale Drift?",
     "NO_TALK_ABOUT_OURSELVES": (
-        "Trade secrets are never free, Captain -- even in exile!\n"
+        "Trade secrets are never free, Captain -- even forty thousand light-years from Sol!\n"
         "Still, I will tell you one thing gratis: the Melnorme have whispered for centuries about a\n"
         "lost Precursor evacuation trail leading past ten Rainbow Worlds to an Eleventh Beacon.\n"
-        "We just landed right in its backyard."
+        "You just dropped right into its backyard."
     ),
     "HELLO_AND_DOWN_TO_BUSINESS_1": "Welcome back to Krell's Bridge-Ship! Ready to trade Drift data for Precursor tech?",
     "HELLO_AND_DOWN_TO_BUSINESS_2": "Ah, my favorite noisy customer! The Stillness hasn't dulled your appetite for bargains, I hope?",
@@ -699,16 +700,16 @@ MELNORME_OVERRIDES = {
     "HELLO_AND_DOWN_TO_BUSINESS_4": "Trader Krell at your service! Still collecting biological scans and Rainbow Beacon coordinates?",
     "HELLO_AND_DOWN_TO_BUSINESS_5": "Well met in the mist, Captain! Let us balance our Bridge Credit ledgers.",
     "TRADING_INFO": (
-        "I buy Pale Drift lifeform scans and Precursor Beacon (Rainbow World) coordinates for Bridge Credits.\n"
-        "Spend your Credits on emergency fuel, Precursor flagship upgrades, or exact star coordinates\n"
-        "for all Five Harmonic Anchors, the Lattice Architects, and the Threshold!"
+        "I buy Pale Drift lifeform scans and Rare World coordinates for Bridge Credits.\n"
+        "Spend your Credits on emergency fuel, 13 tiers of exotic ship blueprints (unlocked at\n"
+        "The Lantern's Outfit bay!), or exact star coordinates across the Drift!"
     ),
     "BUY_OR_SELL": "Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?",
     "FRIENDLY_GOODBYE": "Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!",
     "name_1": "The Pale Watch",
     "name_2": "The Lantern Accord",
     "name_3": "The Resonance Fleet",
-    "name_4": "The Drift of <% state.sis.getCaptainName() %>",
+    "name_4": "The Drift Vanguard",
     "OK_BUY_EVENT_1": (
         "ANCHOR INTEL -- GREAT CHIME CRYSTALS: While <% comm.getStarName(\"Delta Gorno\", \"shofixti\") %> and "
         "<% comm.getStarName(\"Alpha Cerenkov\", \"maidens\") %> went silent under the Stillness,\n"

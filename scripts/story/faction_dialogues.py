@@ -54,8 +54,8 @@ UTWIG_OVERRIDES = {
         "Return our song -- restore the Chime -- and the Harmonic Core will be yours."
     ),
     "we_are_vindicator": (
-        "I am Captain <% state.sis.getCaptainName() %> of <% comm.getPhrase(\"name_\" .. (state.prop.get(\"NEW_ALLIANCE_NAME\") + 1)) %>. "
-        "We came through the Pale Door to stop the Stillness."
+        "I am the Captain of <% comm.getPhrase(\"name_\" .. (state.prop.get(\"NEW_ALLIANCE_NAME\") + 1)) %>. "
+        "We crossed the Pale Door to stop the Stillness."
     ),
     "WOULD_BE_HAPPY_BUT": (
         "Your voice crackles with living static! In brighter ages we would have rung every spire in welcome.\n"
@@ -121,7 +121,7 @@ UTWIG_OVERRIDES = {
     "name_1": "The Pale Watch",
     "name_2": "The Lantern Accord",
     "name_3": "The Resonance Fleet",
-    "name_4": "The Drift of <% state.sis.getCaptainName() %>",
+    "name_4": "The Drift Vanguard",
 }
 
 DRUUGE_OVERRIDES = {
@@ -204,7 +204,7 @@ SUPOX_OVERRIDES = {
     ),
     "ALLIED_HOMEWORLD_HELLO_3": "Every spore in our archive carries your story now, Captain -- the Stillness can never erase you!",
     "ALLIED_HOMEWORLD_HELLO_4": "Our agile Spore-Pods stand ready to dart through the Void-Shards at your command!",
-    "i_am": "I am Captain <% state.sis.getCaptainName() %>.",
+    "i_am": "I am Captain.",
     "WE_ARE_SUPOX": "And we are the Mycelid Chorus -- ten million root-minds speaking as one!",
     "my_ship": "We sail aboard the Precursor flagship <% state.sis.getShipName() %>.",
     "OUR_SHIP": "Our living Spore-Pods grew from the same ancient roots that watched the Precursors depart!",
@@ -254,7 +254,7 @@ SUPOX_OVERRIDES = {
     "name_1": "The Pale Watch",
     "name_2": "The Lantern Accord",
     "name_3": "The Resonance Fleet",
-    "name_4": "The Drift of <% state.sis.getCaptainName() %>",
+    "name_4": "The Drift Vanguard",
 }
 
 SYREEN_OVERRIDES = {
@@ -270,11 +270,11 @@ SYREEN_OVERRIDES = {
     "HELLO_BEFORE_AMBUSH_3": "Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.",
     "HELLO_BEFORE_AMBUSH_4": "Human signals in the Pale Drift... pinch me, Captain, before I think the Bleed is hallucinating.",
     "we_are_vindicator": (
-        "I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>. "
+        "I am Captain of the <% state.sis.getShipName() %>. "
         "We thought the Androsynth perished when the Orz appeared!"
     ),
     "WELCOME_VINDICATOR": (
-        "Most of our colonies back in Orion did, Captain <% state.sis.getCaptainName() %>.\n"
+        "Most of our colonies back in Orion did, Captain.\n"
         "When our dimensional drives tore the veil open, the Orz -- the fingers of Below -- poured through.\n"
         "Twenty-four of our ships made a blind emergency jump through QuasiSpace and crash-landed here\n"
         "in the Pale Drift. Seeing the <% state.sis.getShipName() %> alive gives us hope for the first time in decades."
@@ -488,7 +488,7 @@ ORZ_OVERRIDES = {
         "If you *stare* into *Below*, *Below* stares *RIGHT BACK*! Party is *OVER*!"
     ),
     "we_are_vindicator": (
-        "I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>, "
+        "I am Captain of the <% state.sis.getShipName() %>, "
         "seeking allies against the Stillness."
     ),
     "ANGRY_PLACE": (
@@ -504,7 +504,7 @@ ORZ_OVERRIDES = {
 SPATHI_OVERRIDES = {
     "SORRY_ABOUT_THAT": (
         "YIKES!! Don't shoot!! Please don't shoot, Captain!!\n"
-        "It's me -- Scout Clench!! I accidentally stowed away in your wake during the 2159 fatigue-storm!\n"
+        "It's me -- Scout Clench!! My Spathi survey pod got lost out in this creepy rift years ago!\n"
         "My navigation console blew out and threw my pod straight into Quiet Rim -- wait, my long-range\n"
         "panic-beacon just picked up an OLDER lost Spathi colony hiding around <% comm.getPoint(\"241.6, 368.7\", \"spathi\") %>!"
     ),
@@ -631,7 +631,7 @@ CHMMR_OVERRIDES = {
         "THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!"
     ),
     "WHO_ARE_YOU": "SPEAK YOUR NAME, HEIR WHO WOKE THE LATTICE!",
-    "i_am_captain": "I am Captain <% state.sis.getCaptainName() %> of the Precursor flagship <% state.sis.getShipName() %>.",
+    "i_am_captain": "I am Captain of the Precursor flagship <% state.sis.getShipName() %>.",
     "i_am_savior": "We are the Lantern Accord -- come through the Pale Door to seal the Threshold!",
     "i_am_silly": "Just a noisy human with a Flare Stabilizer and a lot of QuasiSpace fuel!",
     "WHY_HAVE_YOU_FREED_US": "TELL US -- HOW FAR HAS THE STILLNESS SPREAD ACROSS THE PALE DRIFT?",

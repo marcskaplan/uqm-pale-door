@@ -67,7 +67,7 @@ Halt, unidentified Drift vessel! Transmit the Secret Refuge Cypher at once!
 Final warning before we slam the tungsten shutters! What is the Secret Cypher?
 
 #(we_are_vindicator)
-Easy, Spathi! This is <% state.sis.getCaptainName() %>, Captain of the <% state.sis.getShipName() %>. Stand down!
+Easy, Spathi! This is the Captain of the <% state.sis.getShipName() %>. Stand down!
 
 #(gort_merenga)
 Uh... Pale-Door-Open-Sesame?

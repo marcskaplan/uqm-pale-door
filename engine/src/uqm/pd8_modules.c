@@ -527,7 +527,7 @@ PD8_GetModuleBannerDesc (BYTE id)
 		case STORAGE_BAY:         return "SALVAGE BAY: +500kT Ore Hold (Echo 0)";
 		case FUEL_TANK:           return "FUEL CELL: +50 Fuel Capacity (Echo 0)";
 		case HIGHEFF_FUELSYS:     return "QUASI FUELPOD: +100 Fuel (Echo +1)";
-		case DYNAMO_UNIT:         return "Regen + Fuel Refinery (Echo +1)";
+		case DYNAMO_UNIT:         return "Ore-to-Fuel Refinery + Regen";
 		case SHIVA_FURNACE:       return "High Energy Regen (Echo +2)";
 		case GUN_WEAPON:          return "Light Plasma Bolt (Echo 0)";
 		case BLASTER_WEAPON:      return "Twin Spark Bolt (Echo +2)";

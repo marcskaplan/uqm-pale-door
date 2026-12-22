@@ -114,7 +114,7 @@ THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!
 SPEAK YOUR NAME, HEIR WHO WOKE THE LATTICE!
 
 #(i_am_captain)
-I am Captain <% state.sis.getCaptainName() %> of the Precursor flagship <% state.sis.getShipName() %>.
+I am Captain of the Precursor flagship <% state.sis.getShipName() %>.
 
 #(i_am_savior)
 We are the Lantern Accord -- come through the Pale Door to seal the Threshold!

@@ -291,7 +291,6 @@ static BOOLEAN
 HasMineralRefinery (void)
 {
 	return (CountSISPieces (DYNAMO_UNIT) > 0
-			|| CountSISPieces (HIGHEFF_FUELSYS) > 0
 			|| CountSISPieces (SHIVA_FURNACE) > 0
 			|| CountSISPieces (PD8_UTIL_AMBER_CORE) > 0
 			|| CountSISPieces (PD8_UTIL_ORE_COMPRESS) > 0);
@@ -300,13 +299,13 @@ HasMineralRefinery (void)
 static DWORD
 GetMineralFuelYield (COUNT element, BOOLEAN hasRefinery)
 {
+	if (!hasRefinery || element >= NUM_ELEMENT_CATEGORIES)
+		return 0;
 	if (element == RADIOACTIVE)
-		return hasRefinery ? 90 : 60;   /* +0.90F w/ Dynamo, +0.60F base */
+		return 90;   /* +0.90F with Drift Refinery equipped */
 	if (element == EXOTIC)
-		return hasRefinery ? 270 : 180; /* +2.70F w/ Dynamo, +1.80F base */
-	if (hasRefinery && element < NUM_ELEMENT_CATEGORIES)
-		return (DWORD)GLOBAL (ElementWorth[element]) * 6; /* +0.06F..+0.36F */
-	return 0;
+		return 270;  /* +2.70F with Drift Refinery equipped */
+	return (DWORD)GLOBAL (ElementWorth[element]) * 6; /* +0.06F..+0.36F */
 }
 
 static void
@@ -324,24 +323,18 @@ DrawCargoRefineryBanner (COUNT element, const UNICODE *overrideMsg)
 
 	if (element < NUM_ELEMENT_CATEGORIES)
 	{
-		BOOLEAN hasDyn = HasMineralRefinery ();
-		DWORD yield = GetMineralFuelYield (element, hasDyn);
+		BOOLEAN hasRef = HasMineralRefinery ();
+		DWORD yield = GetMineralFuelYield (element, hasRef);
 		if (yield > 0)
 		{
-			if (hasDyn)
-				snprintf (buf, sizeof buf, "REFINE +%u.%02uF DYN | F:%u/%u",
-						(unsigned)(yield / FUEL_TANK_SCALE),
-						(unsigned)(yield % FUEL_TANK_SCALE),
-						(unsigned)fuelNow, (unsigned)fuelCap);
-			else
-				snprintf (buf, sizeof buf, "REFINE +%u.%02uF | F:%u/%u",
-						(unsigned)(yield / FUEL_TANK_SCALE),
-						(unsigned)(yield % FUEL_TANK_SCALE),
-						(unsigned)fuelNow, (unsigned)fuelCap);
+			snprintf (buf, sizeof buf, "REFINE +%u.%02uF REF | F:%u/%u",
+					(unsigned)(yield / FUEL_TANK_SCALE),
+					(unsigned)(yield % FUEL_TANK_SCALE),
+					(unsigned)fuelNow, (unsigned)fuelCap);
 		}
 		else
 		{
-			snprintf (buf, sizeof buf, "NEED DYNAMO UNIT | F:%u/%u",
+			snprintf (buf, sizeof buf, "NEED DRIFT REFINERY | F:%u/%u",
 					(unsigned)fuelNow, (unsigned)fuelCap);
 		}
 		DrawSISMessage (buf);
@@ -482,7 +475,7 @@ DoDiscardCargo (MENU_STATE *pMS)
 			if (yield == 0)
 			{
 				UNICODE msg[64];
-				snprintf (msg, sizeof msg, "NEED DYNAMO (SHIFT=JETTISON)");
+				snprintf (msg, sizeof msg, "EQUIP REFINERY (SHIFT=JETTISON)");
 				DrawCargoRefineryBanner (pMS->CurState, msg);
 				PlayMenuSound (MENU_SOUND_FAILURE);
 			}

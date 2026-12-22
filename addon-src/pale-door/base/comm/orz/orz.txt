@@ -199,7 +199,7 @@ Cut the gibberish, Orz. Tell us where the Stillness Ward is or stand aside.
 *Extra prickly campers* need *special dancing* to loosen their hull-plates! Party time!
 
 #(we_are_vindicator)
-I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>, seeking allies against the Stillness.
+I am Captain of the <% state.sis.getShipName() %>, seeking allies against the Stillness.
 
 #(NICE_TO_MEET_YOU)	orz-035.ogg
 Yes, yes! Heavy problems in *heavy space*! Let us play *spicy games* against the *Quiet*!

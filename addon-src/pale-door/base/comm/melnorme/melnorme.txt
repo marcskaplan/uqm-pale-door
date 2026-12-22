@@ -1,40 +1,40 @@
 #(HELLO_NOW_DOWN_TO_BUSINESS_1)	melnorme-000.ogg
-Ah! Another survivor of that appalling QuasiSpace fatigue-storm!
-I am Trader Krell, Bridge-Trader of the Melnorme Guild -- currently forty thousand light-years
-off my scheduled trade route, yet remarkably well-stocked!
+Ah! The human ship that just tumbled alone through the Pale Door!
+I am Trader Krell, Bridge-Trader of the Melnorme Guild -- forty thousand light-years
+past Earth's charts, running the Guild's quiet frontier route, and remarkably well-stocked!
 Let us not waste precious fuel on shock: shall we talk Bridge Credits?
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_2)	melnorme-001.ogg
 Greetings, Captain of the Vanguard! Trader Krell at your service.
-Stranded in the Pale Drift we may be, yet information remains the finest currency in any galaxy.
+Even out here in the uncharted Pale Drift, information remains the finest currency in any galaxy.
 Care to inspect my Bridge-Ship inventory?
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_3)	melnorme-002.ogg
 Well met beyond the Pale Door! Trader Krell here -- sole Melnorme franchise in the Pale Drift.
-Bring me biological scans or Precursor Beacon World coordinates, and I will sell you
-the exact coordinates of every Harmonic Anchor in the cluster!
+Bring me biological scans or Rare World coordinates, and I will sell you
+exotic tech blueprints and the exact coordinates of every Harmonic Anchor in the cluster!
 
 #(KNOW_OF_YOU)	melnorme-003.ogg
-Of course I know your flagship! My Bridge-Ship was riding the same Arilou corridor when the
-fatigue-storm tore the veil open. Watching your Precursor hull surf a QuasiSpace collapse
-was terrifying -- and extraordinarily profitable to log!
+Of course I know your flagship! My Bridge-Ship has traded quietly along these
+uncharted QuasiSpace spurs for decades. Watching a single Precursor-rebuilt human
+vessel tear through the Pale Door alone was terrifying -- and extraordinarily profitable to log!
 
 #(how_know)
-Wait -- you got pulled through the Pale Door with us, Trader Krell?
+Wait -- how is a Melnorme Bridge-Ship already operating out here in the Pale Drift, Krell?
 
 #(KNOW_BECAUSE)	melnorme-004.ogg
-Pulled, tossed, and spun like a coin! One second I was trading near Sol; the next,
-my star-charts were blank and my sensors were screaming about expanding Still Zones.
-Thankfully, my Precursor archives stayed intact -- and they recognize this cluster!
+Trade routes, Captain! The Melnorme Guild mapped hidden QuasiSpace trade spurs
+into this cluster long before your Pale Door even opened. My Precursor archives
+know every Rainbow, Diamond, and Black World in this sector -- for a fair Credit fee!
 
 #(what_about_yourselves)
 What does the Melnorme Guild know about the Pale Drift?
 
 #(NO_TALK_ABOUT_OURSELVES)	melnorme-005.ogg
-Trade secrets are never free, Captain -- even in exile!
+Trade secrets are never free, Captain -- even forty thousand light-years from Sol!
 Still, I will tell you one thing gratis: the Melnorme have whispered for centuries about a
 lost Precursor evacuation trail leading past ten Rainbow Worlds to an Eleventh Beacon.
-We just landed right in its backyard.
+You just dropped right into its backyard.
 
 #(what_factors)
 What are these 'unavoidable Guild factors' you keep hinting at, Krell?
@@ -947,7 +947,7 @@ The Lantern Accord
 The Resonance Fleet
 
 #(name_4)
-The Drift of <% state.sis.getCaptainName() %>
+The Drift Vanguard
 
 #(ENUMERATE_ONE)	melnorme-172.ogg
 one

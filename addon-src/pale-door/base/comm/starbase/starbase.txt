@@ -1,8 +1,8 @@
 #(BEFORE_WE_GO_ON_1) starbase-000.ogg
-Housekeeping note on your hull, Captain: Vanguard Mk II was rebuilt
-from your wrecked 2155 ship and Precursor artifacts, and its keel still
-resonates with the rift. Sell ore here, unlock advanced blueprints via
-Trader Krell, and remember: stronger weapons mean a LOUDER Echo.
+Housekeeping note on your hull, Captain: open OUTFIT VANGUARD and fit
+our Arilou DRIFT REFINERY onto a hull slot -- without it equipped, your
+cargo hold cannot convert mined elements into fuel! Then sell ore here
+and trade with Trader Krell to unlock advanced Drift blueprints.
 
 #(BEFORE_WE_GO_ON_2) starbase-001.ogg
 ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk
@@ -64,118 +64,118 @@ Hull looks cleaner than when you tumbled through the gap, Captain --
 though your Precursor reactor's humming a familiar 2155 note I'd rather not hear.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Check OUTFIT VANGUARD to fit
-modules -- and trade bio-data or Rainbow, Diamond, and Black Worlds
-with Trader Krell to unlock new Tech Blueprints and earn extra RU!
-Mount Stealth Dampers (Echo 3 or lower) to slip past Under-Space
-hunters, and inspect dimmed [STATIC] stars for 2155 salvage.
+The Lantern docks are green, Captain. Open OUTFIT VANGUARD to fit our
+Arilou DRIFT REFINERY so your cargo hold can convert mined minerals
+into HyperSpace fuel in deep space! Trade bio-data and Rainbow,
+Diamond, and Black Worlds with Trader Krell to unlock new blueprints,
+and mount Stealth Dampers (Echo 3 or lower) to slip past hunters.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Mind the hallway drafts, Captain. And if the hull starts humming 2155
 pitch out past the rim... please do not open the airlock.
 
 #(NORMAL_GOODBYE_B) starbase-017.ogg
-I'll keep the nightlight burning, Captain Reyes. Try not to wake the
+I'll keep the nightlight burning, Captain. Try not to wake the
 cellar with those new cannons unless you plan on finishing the job.
 
 #(NORMAL_GOODBYE_C) starbase-018.ogg
-Return before the mist thickens, Captain <% state.sis.getCaptainName() %>.
+Return before the mist thickens, Captain.
 
 #(NORMAL_GOODBYE_D) starbase-019.ogg
-Fair winds through the Pale Drift, Captain <% state.sis.getCaptainName() %>.
+Fair winds through the Pale Drift, Captain.
 
 #(NORMAL_GOODBYE_E) starbase-020.ogg
-Try not to stare too long into the Still Zones, Captain <% state.sis.getCaptainName() %>.
+Try not to stare too long into the Still Zones, Captain.
 
 #(NORMAL_GOODBYE_F) starbase-021.ogg
-The Lantern's beacon will stay lit for you, Captain <% state.sis.getCaptainName() %>.
+The Lantern's beacon will stay lit for you, Captain.
 
 #(NORMAL_GOODBYE_G) starbase-022.ogg
-Give the Voice of Below something noisy to chew on, Captain <% state.sis.getCaptainName() %>.
+Give the Voice of Below something noisy to chew on, Captain.
 
 #(NORMAL_GOODBYE_H) starbase-023.ogg
-Watch the horizon, Captain <% state.sis.getCaptainName() %>.
+Watch the horizon, Captain.
 
 #(LIGHT_LOAD_A) starbase-024.ogg
-Every ton of Drift ore strengthens the Vanguard against the Bleed, Captain <% state.sis.getCaptainName() %>.
+Every ton of Drift ore strengthens the Vanguard against the Bleed, Captain.
 
 #(LIGHT_LOAD_B) starbase-025.ogg
-A modest haul this run, Captain <% state.sis.getCaptainName() %>, but the smelters welcome it.
+A modest haul this run, Captain, but the smelters welcome it.
 
 #(LIGHT_LOAD_C0) starbase-026.ogg
-Another light load, Captain <% state.sis.getCaptainName() %>.
+Another light load, Captain.
 
 #(LIGHT_LOAD_C1) starbase-027.ogg
 Still, every crystal shard keeps the Lantern's tether burning.
 
 #(LIGHT_LOAD_D) starbase-028.ogg
-Only a handful of ore, Captain <% state.sis.getCaptainName() %>? The deeper systems hold richer veins.
+Only a handful of ore, Captain? The deeper systems hold richer veins.
 
 #(LIGHT_LOAD_E) starbase-029.ogg
-Small cargo today, Captain <% state.sis.getCaptainName() %>. Try the molten and emerald worlds out past Lantern Point.
+Small cargo today, Captain. Try the molten and emerald worlds out past Lantern Point.
 
 #(LIGHT_LOAD_F) starbase-030.ogg
-Not much in the bays this trip, Captain <% state.sis.getCaptainName() %>. Better hunting on the next jump.
+Not much in the bays this trip, Captain. Better hunting on the next jump.
 
 #(LIGHT_LOAD_G) starbase-030.ogg
-A slim harvest, Captain <% state.sis.getCaptainName() %>, yet every unit counts.
+A slim harvest, Captain, yet every unit counts.
 
 #(MEDIUM_LOAD_A) starbase-031.ogg
-Solid mining work, Captain <% state.sis.getCaptainName() %>.
+Solid mining work, Captain.
 
 #(MEDIUM_LOAD_B) starbase-032.ogg
-Well done, Captain <% state.sis.getCaptainName() %> -- the Lantern fabricators are humming.
+Well done, Captain -- the Lantern fabricators are humming.
 
 #(MEDIUM_LOAD_C) starbase-033.ogg
-Much appreciated, Captain <% state.sis.getCaptainName() %>.
+Much appreciated, Captain.
 
 #(MEDIUM_LOAD_D) starbase-034.ogg
-Keep that ore flowing, Captain <% state.sis.getCaptainName() %>.
+Keep that ore flowing, Captain.
 
 #(MEDIUM_LOAD_E) starbase-035.ogg
-A respectable haul, Captain <% state.sis.getCaptainName() %>. Just imagine what an extra cargo bay would bring.
+A respectable haul, Captain. Just imagine what an extra cargo bay would bring.
 
 #(MEDIUM_LOAD_F) starbase-036.ogg
-Good work, Captain <% state.sis.getCaptainName() %> -- we will convert every gram into Anchor-grade upgrades.
+Good work, Captain -- we will convert every gram into Anchor-grade upgrades.
 
 #(MEDIUM_LOAD_G) starbase-037.ogg
-A fair Drift harvest, Captain <% state.sis.getCaptainName() %>.
+A fair Drift harvest, Captain.
 
 #(HEAVY_LOAD_A) starbase-038.ogg
-Magnificent haul, Captain <% state.sis.getCaptainName() %>! The Lantern shines brighter already!
+Magnificent haul, Captain! The Lantern shines brighter already!
 
 #(HEAVY_LOAD_B) starbase-039.ogg
-Now THAT is what I call a mother lode, Captain <% state.sis.getCaptainName() %>!
+Now THAT is what I call a mother lode, Captain!
 
 #(HEAVY_LOAD_C) starbase-040.ogg
-Extraordinary work, Captain <% state.sis.getCaptainName() %>!
+Extraordinary work, Captain!
 
 #(HEAVY_LOAD_D) starbase-041.ogg
-Whoa, <% state.sis.getCaptainName() %> -- your cargo bays are practically singing under that weight!
+Whoa, Captain -- your cargo bays are practically singing under that weight!
 
 #(HEAVY_LOAD_E) starbase-042.ogg
-Keep bringing hauls like this, <% state.sis.getCaptainName() %>, and the Vanguard will outshine any Void-Shard!
+Keep bringing hauls like this, Captain, and the Vanguard will outshine any Void-Shard!
 
 #(HEAVY_LOAD_F) starbase-043.ogg
-Superb piloting and prospecting, Captain <% state.sis.getCaptainName() %>.
+Superb piloting and prospecting, Captain.
 
 #(HEAVY_LOAD_G) starbase-044.ogg
-Pure Resonance fuel, Captain <% state.sis.getCaptainName() %>! Let us turn this ore into starship steel.
+Pure Resonance fuel, Captain! Let us turn this ore into starship steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
-Docking clamps green, Captain. Welcome to The Lantern -- just a tired
-old lighthouse keeping the hallway lit so the cellar drafts stay put.
-I've credited 2,500 RU from our maintenance tin. Remember: every big
-Pale Drift upgrade makes Vanguard Mk II stronger -- and louder to Below.
+Docking clamps green, Captain. Welcome to The Lantern -- an old Arilou
+waystation that's kept this frontier lit long before your ship crossed.
+Don't forget our Arilou DRIFT REFINERY in OUTFIT VANGUARD (2,000 RU):
+equip it on your hull to refine mined elements into fuel in deep space!
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
 
 #(WHICH_FUNCTION) starbase-047.ogg
-The Lantern can refit the Vanguard, build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.
+The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.
 
 #(WHICH_HISTORY) starbase-048.ogg
-What part of the Drift's history -- or our exile from Sol -- do you want to review?
+What part of the Drift's history -- or The Lantern's vigil -- do you want to review?
 
 #(WHICH_MISSION) starbase-049.ogg
 What aspect of sealing the Bleed and reopening the Long Door Home shall we discuss?
@@ -185,22 +185,23 @@ Understood, Captain. Anything else before you undock?
 
 #(ABOUT_FUEL) starbase-051.ogg
 The Lantern's siphon taps Lantern Prime's corona directly, providing pure HyperSpace fuel.
-Always check your orange fuel gauge before crossing wide gaps in the Pale Drift.
-If you ever run dry deep in the cluster, Trader Krell's Melnorme Bridge-Ship can sell emergency fuel.
+Even better: open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY (2,000 RU) onto
+a hull slot! Once equipped, open MANIFEST -> CARGO anywhere in deep space to convert
+mined minerals straight into HyperSpace fuel -- without it fitted, ore cannot be refined!
 
 #(ABOUT_MODULES) starbase-052.ogg
-Our drydock fits basic starter salvage right away -- Stasis Pods,
-Salvage Bays, Fuel Cells, Drift Refineries, and Rift Repeaters.
+Our Arilou drydock fits basic starter salvage right away -- including
+our DRIFT REFINERY (2,000 RU), which you MUST equip on a hull slot to
+convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO!
 Want the full 33-module Pale Drift arsenal -- Phase Needles, Railguns,
 Prism Lances, Abyssal Maws, Phase Cloaks, Stealth Dampers, and Amber
 Cores? Survey bio-data and Rare Worlds for Trader Krell and buy his
-13 Tech Blueprints! And watch your Echo meter: Echo 3 or lower slips
-past Under-Space hunters and calms Alpha Plumbline peacefully!
+13 Tech Blueprints! And keep Echo 3 or lower to ghost past hunters!
 
 #(ABOUT_CREW) starbase-053.ogg
-Several hundred volunteer Earth officers, Arilou technicians, and rescued Drift spacers
-are stationed aboard the Lantern, ready to crew the <% state.sis.getShipName() %> and your escort wing.
-Remember: each crew member you bring home alive adds human static against the Numbness.
+Dedicated Arilou technicians and rescued Drift spacers are stationed aboard The Lantern,
+ready to crew the <% state.sis.getShipName() %> and your escort wing.
+Remember: every crew member you bring home alive adds stubborn willpower against the Numbness.
 
 #(ABOUT_SHIPS) starbase-054.ogg
 Our automated Precursor dockyard can construct any allied ship class once that faction shares its schematics.
@@ -305,11 +306,11 @@ Those ancient star-lanes fell silent before the fatigue-storm. Only empty ruins 
 
 #(ABOUT_ARILOU) starbase-079.ogg
 You're sharper than the average Orion-Arm hero, Captain, so I'll stop
-pretending. I am not just a stranded lighthouse keeper. I am a retired
-Arilou warden. The Lantern was never a beacon to guide lost ships in --
-it is a nightlight kept burning so the thing down in Under-Space won't
-look up. My conscience won't let me leave the switch... so yes, I patched
-your Precursor ship and sent you out as my exterminator. Forgive an old soul.
+pretending. The Lantern didn't wash in here by accident -- my people
+built this waystation in the Drift centuries ago. I am a retired Arilou
+warden keeping a nightlight burning so the thing down in Under-Space
+won't look up. My conscience won't let me leave the switch... so when
+your Precursor ship fell through, I patched your hull and hired you.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
 In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName("Procyon", "chmmr") %>.

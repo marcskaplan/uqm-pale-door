@@ -355,7 +355,7 @@ refresh_json_snapshot (void)
 			(unsigned)GLOBAL_SIS (TotalElementMass),
 			(unsigned)GLOBAL_SIS (TotalBioMass),
 			landerBio, landerMineral,
-			(dynamoCount > 0 || heFuelCount > 0 || shivaCount > 0
+			(dynamoCount > 0 || shivaCount > 0
 					|| CountSISPieces (PD8_UTIL_AMBER_CORE) > 0
 					|| CountSISPieces (PD8_UTIL_ORE_COMPRESS) > 0) ? "true" : "false",
 			dynamoCount, amBombCount,

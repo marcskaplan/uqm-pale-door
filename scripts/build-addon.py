@@ -560,6 +560,13 @@ def build_dialogues(z: zipfile.ZipFile):
             else:
                 new_body = normalize_outside_lua(orig_body.strip("\n"))
 
+            # Never produce "Captain Captain" when the player names themselves "Captain"
+            new_body = re.sub(
+                r"\bCaptain\s+<%[^%]*getCaptainName\s*\(\s*\)[^%]*%>",
+                "Captain",
+                new_body,
+            )
+
             # Verify Lua interpolations (allow fixing vanilla typo comm.comm. -> comm.
             # and allow adding extra dynamic comm.getStarName/getPoint/getConstellation clues!)
             new_luas = extract_luas(new_body)
