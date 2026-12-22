@@ -39,6 +39,8 @@ enum
 	PD5_TCMD_WARP_WONDER_STAR = 22,      /* a1 = kind (1=Diamond, 2=Black), a2 = slot 0..7 */
 	PD5_TCMD_SWAP_CHASSIS = 23,          /* a1 = chassisId 0..3 (unlocks if a2=1, then equips) */
 	PD5_TCMD_UNLOCK_CHASSIS = 24,        /* a1 = chassisId 0..3 (-1 = unlock all 4) */
+	PD5_TCMD_ROTATE_MUSIC = 25,          /* force immediate ambient/explore music track switch */
+	PD5_TCMD_DUMP_ATLAS = 26,            /* build exact 502-star + portal JSON atlas on main thread */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);
@@ -60,6 +62,7 @@ extern void pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 		int numResponses, const char *const *responseTexts);
 
 /* Command polling hooks for specific game loops */
+extern BOOLEAN pd5_test_has_pending_ip_command (void);
 extern BOOLEAN pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3);
 extern BOOLEAN pd5_test_poll_lander_cmd (int *outAction, int *outScanType);
 extern BOOLEAN pd5_test_poll_comm_choose (int *outIdx, char *outSubstr, int maxLen);

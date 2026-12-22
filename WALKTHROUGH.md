@@ -1,154 +1,142 @@
-# *UQM: Beyond the Pale Door* — Pale Drift 9.0 Walkthrough (*Wonders & Hulls*)
+# *UQM: Beyond the Pale Door* — Pale Drift 10.0 Walkthrough (*Atlas & Horizon*)
 
-**Edition:** Pale Drift 9.0 — *Wonders & Hulls* (`packVersion: 19`, Voices `v6`)  
+**Edition:** Pale Drift 10.0 — *Atlas & Horizon* (`packVersion: 20`, Voices `v7`)  
 **Canonical Map Seed:** `215908`  
-**Live Game:** https://uqm-web-new.web.app
+**Live Game:** https://uqm-web-new.web.app  
+**Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html  
+**Printable High-Res Star Map PNG:** https://uqm-web-new.web.app/img/stillness-frontier-atlas.png
 
 ---
 
-## 1. The Personalized Hook: Why You Get the *Vanguard Mk II*
+## 1. Grounded Origin: The Precursor-Rebuilt *Vanguard Mk II*
 
-- **The "Un-Erased" Captain:** When your original *Vindicator* shattered the Sa-Matra in **2155**, an impossible residual frequency clung to Captain Reyes's neural signature — leaving you the only living mind permanently out of phase with normal space.
-- **Built as a Tuning Fork:** Earth and the Chmmr didn't forge *Vanguard Mk II* from a second Vela drydock hull as a war monument — they built a **tuning fork**. Normal ships shredded approaching the silver scar left by the Sa-Matra; your brain is the biological key that stabilizes the drive.
-- **The Pale Door Chose You:** In **2159**, the rift snapped onto your 2155 pitch like a magnet the second you brought the drive online. The Arilou Waystation dragged into your wake (**The Lantern**) wasn't unlucky; it was trying to intercept you before you crossed the threshold. Spatial shear stripped your Orion-Arm weapons bare.
+- **The 2155 Wasteland & Widening Gap:** When your original flagship *Vanguard* shattered the Sa-Matra in **2155**, the blast didn't heal cleanly — it scoured that border sector into a dead wasteland with a silver spatial gap that has been widening ever since.
+- **Salvaged Wreck & Precursor Relics:** Earth and the Chmmr recovered the broken *Vanguard* hull from the blast zone and rebuilt her into the ***Vanguard Mk II*** using salvaged Precursor artifacts — the only alloy frame resilient enough to approach the rift without shearing apart.
+- **Why You Were Chosen:** Star Control picked you for the captain's chair because of your combat experience against the Ur-Quan and the Sa-Matra. When you steered *Vanguard Mk II* up to investigate the widening gap in **2159**, something between you and the Precursor-rebuilt ship answered the rift — pulling you across and slamming the Pale Door shut behind you. The Arilou Waystation (**The Lantern**) dragged across in your wake was trying to warn you back before the threshold closed.
 
 ---
 
-## 1B. Rare Survey Worlds (26 Total) & Trader Krell's RU Economy *(New in 9.0!)*
+## 2. Earned Tech Progression — Trader Krell's 13 Tech Tiers *(New in 10.0!)*
 
-To fund all **33 flagship hull modules** and alternate flagship chassis without endless ore grinding, explore the Pale Drift for **26 rare survey worlds** across **3 tiers** and sell their coordinates to **Trader Krell** (via `[WONDERS & RU]` or his standard Sell menu):
+You no longer unlock all 33 flagship modules on Day 1! You begin at **The Lantern** with **5 basic starter hull modules** (Lantern Ion Blaster, Point-Defense Array, Standard Crew Berth, Fuel Tank, and Storage Bay). To expand your arsenal across all **33 flagship hull modules**, hunt xenofauna bio-data and **26 Rare Worlds**, then spend Credits on **Trader Krell's `BUY TECHNOLOGY`** tiers (each purchase immediately unlocks its blueprints in **Outfit Vanguard** at The Lantern!):
+
+| Krell Tech Tier | Credit Cost | Newly Unlocked Lantern Hull Modules |
+| :---: | :---: | :--- |
+| **Starter (0/13)** | Free | Ion Blaster, Point-Defense Array, Crew Berth, Fuel Tank, Cargo Bay *(5 starter modules)* |
+| **Tier 1** | 100 Cr | **Blaster Upgrade** + **Whisper Needle** *(silent `Echo 0` rapid darts)* & **Lead-Mesh Baffle** *(`-2` Echo stealth damper)* |
+| **Tier 2** | 200 Cr | **Plasma Turret** + **Mass-Driver Rail** *(hyper-velocity railgun)* & **Bulk Compress Hold** *(1,000 kT + full refinery)* |
+| **Tier 3** | 300 Cr | **Dynamo Core** + **Arc-Ion Disruptor** *(EMP battery drain)* & **Deep-Drift MegaTank** *(150-unit zero-Echo tank)* |
+| **Tier 4** | 400 Cr | **Auto-Tracker** + **Ghost-Echo Scanner** *(silent `+aim`, `-1` Echo)* & **Xenobiology Cryo-Pod** *(75-crew zero-Echo pod)* |
+| **Tier 5** | 500 Cr | **Lander Shield** + **Static Lullaby Coil** *(`-3` Echo hush field)* & **Static Lullaby Gun** *(snare bolt, `-1` Echo)* |
+| **Tier 6** | 600 Cr | **Lander Turbo** + **Gravity Flak Pod** *(5-shard shotgun)* & **Aegis Barrier Dome** *(point-defense + `+25` armor)* |
+| **Tier 7** | 700 Cr | **Lander Rapid** + **2155 Harmonic Beam** *(instant hitscan laser)* & **Lullaby Cloak Field** *(phase evade, `-2` Echo)* |
+| **Tier 8** | 800 Cr | **Quake Shield** + **Amber Seeker Torp** *(long-range homing torpedo)* & **Orz Fold-Skin Hull** *(`-3` Echo + agility)* |
+| **Tier 9** | 900 Cr | **Storm Shield** + **EMP Shockwave Ring** *(360° EMP pulse)* |
+| **Tier 10** | 1,000 Cr | **Thermal Shield** + **Corona Nova Mortar** *(6-way incendiary burst)* |
+| **Tier 11** | 1,100 Cr | **Fusion Thruster** + **Amber Zero-Point Core** *(2× regen + refinery)* & **Lantern Fighter Bay** *(3 seeker drones)* |
+| **Tier 12** | 1,200 Cr | **Gyro Array** + **Lattice Prism Ray** *(Chmmr diamond hitscan + twin bolts)* |
+| **Tier 13** | 1,300 Cr | **Apex Forge** + **Abyssal Rift Cannon** *(8-way crimson Under-Space nova superweapon)* |
+
+*(Hover or browse any module inside **Outfit Vanguard** — Pale Drift 10.0 keeps the module card artwork completely clean and displays a clear plain-English summary across the top banner!)*
+
+---
+
+## 3. Rare Survey Worlds (26 Total) & Four Swappable Flagships
+
+Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sell their coordinates to **Trader Krell** (via `[WONDERS & RU]` or his Sell menu) to fund all 13 Krell Tech Tiers and every flagship upgrade:
 
 | Survey World Tier | Count | Visual Signature & Surface Ore | Krell Payout (Each) | Total Potential |
 | :--- | :---: | :--- | :--- | :--- |
 | **Rainbow World (*Precursor-Beacon*)** | 10 | Iridescent prismatic globe; heavy isotopes & Ozone | **+500 Cr & +2,500 RU** | 5,000 Cr · 25,000 RU |
 | **Diamond World (*Prism-Diamond World*)** | 8 | Faceted ice-white & prism-cyan crystal peaks; huge *Harmonic Helices* | **+750 Cr & +4,000 RU** | 6,000 Cr · 32,000 RU |
 | **Black World (*Obsidian Black World*)** | 8 | Light-drinking pitch-black obsidian laced with violet-gold Under-Space cracks | **+1,000 Cr & +5,500 RU** | 8,000 Cr · 44,000 RU |
-| **All 26 Wonders Combined** | **26** | Marked on the Starmap with cyan Diamond crosshairs & violet-gold Black halos | — | **19,000 Cr + 101,000 RU** |
+| **All 26 Wonders Combined** | **26** | Marked on the Starmap & Interactive Star Atlas | — | **19,000 Cr + 101,000 RU** |
 
-- **Credit → Lantern RU Exchange:** Inside Trader Krell's **`[WONDERS & RU]`** menu, cash out surplus Melnorme Credits directly into Lantern RU anytime (**`100 Cr → +1,000 RU`** or **`500 Cr → +5,000 RU`**) — turning xenofauna bio-scans and survey hunting into direct shipyard funding!
-- **Starmap Clues:** Buy up to 3 tiers of **`[CLUES]`** (`75 Cr` each) from Krell to mark exact Diamond (`[DIAMOND?]`) and Black (`[BLACK?]`) star coordinates directly on your Starmap.
+- **Credit → Lantern RU Exchange:** Inside Trader Krell's **`[WONDERS & RU]`** menu, convert surplus Credits directly into Lantern RU anytime (**`100 Cr → +1,000 RU`** or **`500 Cr → +5,000 RU`**).
+- **Four Swappable Flagships (`[HULL BAY]` at Krell or Laleel):** Swapping keeps all installed modules, cargo, and crew while changing hull visuals and performance:
+  - ***Vanguard Mk II*** (Starter · `Echo 0`): Balanced gold/teal Precursor-rebuilt flagship.
+  - ***Wraith-Drifter*** (`300 Cr` or `6,000 RU` from Krell · **`Echo -2`**): Stealth dart (`+30%` top speed, razor turning, `-10%` fuel burn).
+  - ***Aegis Bastion*** (Orbit **Black World #0: `Gamma Redwhisper 433.3 : 156.2`** · `Echo +1`): Twin-prow dreadnought (`+50%` battery regen, `+25%` armor mitigation).
+  - ***Prism Sovereign*** (Orbit **Diamond World #0: `Theta Braidstar 452.9 : 16.9`** OR sell 6+ Rare Worlds · `Echo -1`): Precursor tri-wing (`-25%` weapon energy, `-25%` HS fuel burn, `+15%` speed, `+10%` armor).
 
 ---
 
-## 1C. Four Swappable Flagship Chassis *(New in 9.0!)*
+## 4. Low-Echo Stealth Runs, Playable `[STATIC]` Stars & Rotating 23-Track Soundtrack
 
-You can unlock **3 alternate flagship chassis** and swap freely between all 4 at **Trader Krell (`[HULL BAY]`)** or **Caretaker Laleel (`[HULL BAY]` at The Lantern)**. Swapping preserves **all 16 installed hull modules, thrusters, turning jets, cargo, and crew**, while transforming your **HUD schematic, Outfit drydock blueprint, IP ship, HyperSpace ship, combat sprites, and flight/combat stats**:
+- **Low-Echo "Stealth" Runs (`Echo <= 3`):** Strip loud cannons or fit **Lead-Mesh Baffle** (`-2`), **Static Lullaby Coil** (`-3`), **Orz Fold-Skin Hull** (`-3`), or the ***Wraith-Drifter*** hull (`-2`). Inside Under-Space, hunters lose sensor lock beyond 150 units (`4×` fewer spawns), and at **Alpha Plumbline (`142.5 : 540.4`)**, `Echo <= 3` unlocks a calm, combat-free parley with your future **Mirror *Vanguard Mk II*** (`+2,000 RU`)!
+- **Playable `[STATIC]` Frontier Stars (12 Total):** Whenever *Drifting Silence* dims a frontier star, visit it for dead-quiet audio, a 1-line phantom radio hail from your destroyed 2155 flagship, glitched orbital telemetry, and a one-time surface salvage haul (**`+1,200 RU` + `5` Exotic Minerals**).
+- **Rotating 23-Track Ambient Soundtrack *(New in 10.0!)*:** Music automatically rotates smoothly to a fresh composition while exploring — **10 tracks** in HyperSpace (rotates every ~65s), **6 tracks** in Solar Systems (~65s), **5 distinct orbital suites** in Planet Orbit (~60s), and **2 tracks** in Under-Space (~70s).
 
-| Flagship Chassis | Unlock Method | Echo Mod | Signature Combat & Flight Perks |
+---
+
+## 5. Detective Witness Logs, Side-Arcs & Three Faction-Shaped Finale Epilogues
+
+- **Arc 1 — The Siphon Conspiracy:** Recover the Dead Relay audit log (**`Gamma Tidepool 500.6 : 501.1`**), confront **Factor Krag** (**`Beta Smiling Reef 364.1 : 251.2`**), and either smash OR peacefully **`[DECODE JAMMER]`** the Static Cult broadcast tower (**`Gamma Threadspin 739.5 : 168.7`**) before claiming the Harmonic Core from the **Veshari Bell-Spire** (**`Eta Longreach 620.8 : 422.9`**).
+- **Arc 2 — Detective Witness Logs & Orz *Double Camper*:** Collect all 3 conflicting **Fatigue Black Boxes** — Witness Log A (**`Eta Ephemeris 174.0 : 42.3`** exposing Laleel's 2138 Warden file), Witness Log B (**`Gamma Tidepool 500.6 : 501.1`** exposing the 2155 Arilou panic & Krag's Section 4 Accord), and Witness Log C (**`Epsilon Stingveil 629.1 : 220.8`** proving Krag secretly cooled The Lantern's reactor) — visit the **Orz Under-Space Door** (**`Alpha Ephemeris 200.4 : 44.1`**) to hear their *double camper* panic, and bring everything to **Archivist Vance** (**`Beta Sailsong 92.6 : 397.2`**).
+- **Secret Side-Arc — Trader Krell's `[CONTRABAND]` → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage to recover your scorched 2155 *Vindicator* Command Signet (`+1,000 RU`), then confront **Caretaker Laleel** at The Lantern (`[SHOW 2155 VINDICATOR SIGNET]`, `+3,000 RU`).
+- **Act III → V & 3 Faction-Shaped Epilogues:** Chart 2+ Rainbow Beacons for **Lattice Forge** (**`Delta Lattice 725.0 : 458.3`**), unmask **Alpha Plumbline (`142.5 : 540.4`)**, then plunge into Under-Space to shatter **Tethers Alpha (`576.0 : 442.0`), Beta (`424.0 : 448.0`), and Gamma (`500.0 : 390.0`)** before choosing your ending at the **True Threshold Heart (`500.0 : 615.0`)**:
+  1. **`[LALEEL'S SEAL]`** — Safe sanctuary, closed door forever.
+  2. **`[KRAG'S BLEED-OFF]`** — Messy, invoice-laden, open trade route back to Earth.
+  3. **`[STATIC CULT'S LULLABY]`** — Quiet truce with Below so silent hulls can drift home.
+
+---
+
+## 6. Complete Exact Star Atlas Coordinates (Live Seed `215908`)
+
+> **Tip:** Open the interactive zoomable/searchable map at **https://uqm-web-new.web.app/atlas.html** or download the printable 2400×1800 poster at **https://uqm-web-new.web.app/img/stillness-frontier-atlas.png**!
+
+### Main Campaign Hubs & Key Systems
+
+| Arc / Role | Star Name | Exact Coords (Seed `215908`) | Sector |
 | :--- | :--- | :---: | :--- |
-| ***Vanguard Mk II*** | Starter Flagship | `0` | Balanced gold/teal Earth-Chmmr baseline across all systems |
-| ***Wraith-Drifter*** | Buy from **Trader Krell** (`300 Cr` or `6,000 RU`) | **`-2`** | Obsidian-violet stealth dart; **+30% top speed**, razor turning, faster energy regen, `-10%` HS fuel burn |
-| ***Aegis Bastion*** | Orbit derelict **Black World #0** *(ask Krell's `[BLUEPRINTS]` for exact coords!)* | **`+1`** | Crimson-bronze twin-prow dreadnought; **+50% reactor output**, **+25% combat armor mitigation**, heavy mass |
-| ***Prism Sovereign*** | Orbit drydock **Diamond World #0** OR sell **6+ Rare Worlds** to Krell | **`-1`** | Iridescent crystal-blue Precursor tri-wing; **-25% weapon energy cost**, **-25% HyperSpace fuel burn**, **+15% speed**, `+10%` armor |
+| **Home — The Lantern Shipyard** | **Lantern** | **`503.9 : 37.3`** | Lantern Twilight Core |
+| **★ Diamond #0 (Prism Sovereign Hull!)** | **Theta Braidstar** | **`452.9 : 16.9`** | Lantern Twilight Core |
+| **★ Black #0 (Aegis Bastion Hull!)** | **Gamma Redwhisper** | **`433.3 : 156.2`** | Lantern Twilight Core |
+| **Closest Trader Krell Haunt (#2)** | **Alpha Braidstar** | **`486.1 : 26.2`** | Lantern Twilight Core |
+| **Arc 1 — Dead Relay (Witness Log B)** | **Gamma Tidepool** | **`500.6 : 501.1`** | Northern Still Zone |
+| **Arc 1 — Foundry (Factor Krag)** | **Beta Smiling Reef** | **`364.1 : 251.2`** | Central Foundry Rim |
+| **Arc 1 — Static Cult Jammer** | **Gamma Threadspin** | **`739.5 : 168.7`** | Lantern Twilight Core |
+| **Arc 1 — Veshari Bell-Spire** | **Eta Longreach** | **`620.8 : 422.9`** | Eastern Chime Reaches |
+| **Arc 2 — Amber Vault (Witness Log A)** | **Eta Ephemeris** | **`174.0 : 42.3`** | Smiling Reefs (Orz) |
+| **Arc 2 — Orz Under-Space Door** | **Alpha Ephemeris** | **`200.4 : 44.1`** | Smiling Reefs (Orz) |
+| **Arc 2 — Penitent Wreck (Witness Log C)** | **Epsilon Stingveil** | **`629.1 : 220.8`** | Lantern Twilight Core |
+| **Arc 2 — Echo Vault (Archivist Vance)** | **Beta Sailsong** | **`92.6 : 397.2`** | Western Echo Frontier |
+| **Arc 3 — Lattice Forge (Chmmr)** | **Delta Lattice** | **`725.0 : 458.3`** | Eastern Chime Reaches |
+| **Act IV — Shadow Spire (Mirror Vanguard)** | **Alpha Plumbline** | **`142.5 : 540.4`** | Northern Still Zone |
+| **Act V — Under-Space Finale** | **3 Tethers → True Heart** | **`576:442 · 424:448 · 500:390 → 500.0:615.0`** | Under-Space ("Below") |
 
----
+### All 8 Prism-Diamond Worlds (`+750 Cr` & `+4,000 RU` each)
 
-## 2. 3× Flagship Upgrade Catalog — All 33 Hull Modules (36 Total Upgrades)
+| Slot | Star Name | Coords | Special |
+| :---: | :--- | :---: | :--- |
+| **#0** | **Theta Braidstar** | **`452.9 : 16.9`** | **Unlocks *Prism Sovereign* Flagship Hull!** |
+| #1 | Delta Tidepool | `509.4 : 493.1` | Northern Still Zone |
+| #2 | Gamma Compass | `43.7 : 627.0` | Northern Still Zone |
+| #3 | Theta Veshara | `829.6 : 954.8` | Northern Still Zone |
+| #4 | Eta Herdsman | `67.2 : 286.3` | Western Echo Frontier |
+| #5 | Delta Prismis | `959.9 : 358.3` | Eastern Chime Reaches |
+| #6 | Gamma Twinwake | `489.5 : 745.8` | Northern Still Zone |
+| #7 | Gamma Pendulum | `720.8 : 700.0` | Northern Still Zone |
 
-Visit **The Lantern → Outfit Vanguard** to browse **33 hull modules** (11 classic Pale Drift modules + **22 brand-new Pale Drift 8.0 modules**) plus Thrusters, Gyro Vanes, and Drift Landers. Every hull module shifts your **Sa-Matra Echo (1–10)**: loud weapons make you hit harder while drawing Under-Space hunters, whereas **Stealth Dampers** (and the ***Wraith-Drifter*** chassis!) actively lower your Echo!
+### All 8 Obsidian Black Worlds (`+1,000 Cr` & `+5,500 RU` each)
 
-### New Pale Drift 8.0 Exotic Weapons (10)
+| Slot | Star Name | Coords | Special |
+| :---: | :--- | :---: | :--- |
+| **#0** | **Gamma Redwhisper** | **`433.3 : 156.2`** | **Unlocks *Aegis Bastion* Flagship Hull!** |
+| #1 | Zeta Rookspire | `8.3 : 997.9` | Northern Still Zone |
+| #2 | Keeper | `964.5 : 579.1` | Northern Still Zone |
+| #3 | Alpha Silverwing | `47.9 : 458.3` | Western Echo Frontier |
+| #4 | Alpha Trivector | `793.4 : 31.8` | Lantern Twilight Core |
+| #5 | Beta Throneward | `377.0 : 525.0` | Northern Still Zone |
+| #6 | Alpha Riverglass | `587.5 : 772.9` | Northern Still Zone |
+| #7 | Eta Lanthorn | `220.8 : 285.4` | Western Echo Frontier |
 
-| Module | Cost (RU) | Echo | Combat Behavior |
-| :--- | :---: | :---: | :--- |
-| **Whisper Needle** | 1,500 | `0` | Silent rapid cyan phase darts (zero Echo penalty!) |
-| **Mass-Driver Rail** | 2,500 | `+1` | Hyper-velocity kinetic rail slug |
-| **Arc-Ion Disruptor** | 3,000 | `+1` | Azure EMP bolt that drains enemy battery energy on hit |
-| **Gravity Flak Pod** | 3,500 | `+2` | 5-shard kinetic shrapnel shotgun fan |
-| **2155 Harmonic Beam** | 4,500 | `+2` | Instant hitscan 2155 resonance laser (zero travel time) |
-| **Amber Seeker Torp** | 4,500 | `+2` | Long-range amber torpedo with built-in auto-homing |
-| **Static Lullaby Gun** | 3,500 | `-1` | White-noise snare bolt that slows foes AND quiets your hull (`-1` Echo!) |
-| **Corona Nova Mortar** | 5,500 | `+3` | 6-way incendiary solar plasma burst |
-| **Lattice Prism Ray** | 6,000 | `+2` | Chmmr Architect diamond hitscan beam + twin bolts |
-| **Abyssal Rift Cannon** | 7,500 | `+3` | 8-way heavy crimson Under-Space nova superweapon |
+### All 10 Rainbow Worlds (`+500 Cr` & `+2,500 RU` each)
 
-### New Pale Drift 8.0 Tactical Specials (4)
-
-| Module | Cost (RU) | Echo | Special Ability (Right Shift / Special Key) |
-| :--- | :---: | :---: | :--- |
-| **Lullaby Cloak Field** | 4,000 | `-2` | 35-frame dimensional phase-evade shimmer + `-2` Echo! |
-| **EMP Shockwave Ring** | 4,500 | `+2` | 360° 8-spoke EMP pulse wiping missiles & draining enemies |
-| **Aegis Barrier Dome** | 4,000 | `+1` | Point-defense ring + passive +25 crew armor buffer |
-| **Lantern Fighter Bay** | 5,000 | `+2` | Launches 3 autonomous homing seeker drones |
-
-### New Pale Drift 8.0 Stealth Dampers (3) — *Key to Stealth Runs!*
-
-| Module | Cost (RU) | Echo | Effect |
-| :--- | :---: | :---: | :--- |
-| **Lead-Mesh Baffle** | 1,500 | `-2` | Archivist Vance's Faraday plating (`-2` Echo) |
-| **Static Lullaby Coil** | 2,500 | `-3` | Acoustic white-noise hush field (`-3` Echo) |
-| **Orz Fold-Skin Hull** | 4,000 | `-3` | Dimensional fold cladding (`-3` Echo + turning agility!) |
-
-### New Pale Drift 8.0 Utility Cores (5)
-
-| Module | Cost (RU) | Echo | Effect |
-| :--- | :---: | :---: | :--- |
-| **Amber Zero-Point Core** | 5,000 | `+1` | 2× battery regen + unlocks full all-mineral cargo refining |
-| **Deep-Drift MegaTank** | 2,000 | `0` | Enormous **150-unit** fuel reserve (zero Echo!) |
-| **Xenobiology Cryo-Pod** | 2,500 | `0` | High-density **75-crew** barracks (zero Echo!) |
-| **Bulk Compress Hold** | 1,500 | `0` | Massive **1,000 kT** cargo hold + full mineral refinery |
-| **Ghost-Echo Scanner** | 2,000 | `-1` | Silent tracking array (`+aim` and `-1` Echo!) |
-
----
-
-## 3. Low-Echo "Stealth" Runs (`Echo <= 3`)
-
-- **How to Go Silent:** Strip loud high-Echo cannons (`+2`/`+3`) in **Outfit Vanguard** and/or mount **Acoustic Baffles**, **Faraday Shrouds**, **Null-Echo Skin**, **Phase Needles** (`Echo 0`), or **Phase Cloaks** (`Echo -1`) until your HUD reads `ECHO:1/10` – `ECHO:3/10`.
-- **Reward 1 — Under-Space Evasion:** Inside crimson-violet Under-Space ("Below"), hunters lose sensor lock and wander blindly whenever you keep >150 units away, and random Under-Space spawns drop by **4×**!
-- **Reward 2 — Calm Mirror Parley at Alpha Plumbline:** Approaching the Shadow Spire at **Alpha Plumbline (`142.5 : 540.4`)** with `Echo <= 3` prevents the reflex firefight and unlocks a haunting, calm, combat-free dialogue with your own future **Mirror *Vanguard Mk II*** — awarding **`+2,000 RU`** and dropping the Spire shroud peacefully!
-
----
-
-## 4. Playable `[STATIC]` Stars (*Drifting Silence* Payoffs)
-
-Whenever *Drifting Silence* dims a frontier star on your Starmap into a flickering `[STATIC]` star (from Story Interludes or QuasiSpace/Under-Space jumps), **fly right into it**:
-1. **Dead-Quiet Audio + 2155 Phantom Hail:** Ambient music cuts to eerie silence and your bridge receives one of **12 unique 1-line phantom radio hails** from your destroyed 2155 *Vindicator* (`VINDICATOR-2155: "DON'T OPEN AIRLOCK 3..."`).
-2. **Glitched Orbital Scan:** Scanning any planet in a dimmed `[STATIC]` star displays corrupted telemetry (`[STATIC] 2155 ECHO ANOMALY`, `NULL/STATIC`, `-2155°`).
-3. **Surface Touchdown Glitch Payoff:** Landing on a world inside a dimmed `[STATIC]` star triggers a one-time phantom salvage haul (**`+1,200 RU`** + **`5` Exotic Minerals** per dimmed star!).
-
----
-
-## 5. Detective Witness Logs, Orz "Double Camper" & Krell's Contraband Side-Arc
-
-### Unreliable Narrators & Conflicting Arc 2 Witness Logs
-Arc 2's three **Fatigue Black Boxes** are no longer generic fetch tokens — they directly contradict each other like a sci-fi murder board synthesized by **Archivist Vance** at Echo Vault:
-- **Black Box #1 (Frozen Ark — *Witness Log A*):** Exposes **Warden File 44-Null (2138)** — Caretaker Laleel was Arilou Warden #4, signing the order to weld three expedition crews inside amber vaults to stop a rift breach.
-- **Black Box #2 (Dead Relay — *Witness Log B*):** Captures the **Arilou panicking in 2155** when *"Human Subject Reyes remained Un-Erased"* right beside **Factor Krag's Section 4 Rift Maintenance Accord** audit memo (cut short by a ping from Below).
-- **Black Box #3 (Penitent Wreck `629.1 : 220.8` — *Witness Log C*):** Contradicts both accusations — proving **Factor Krag** secretly diverted 400 tons of foundry coolant at a loss to stop The Lantern's reactor from cracking, AND that **Static Cult** white noise physically repelled Under-Space tendrils!
-
-### Orz & the Forbidden *"Double Camper"*
-At the **Orz Under-Space Door (`Eta Ephemeris`, `174.0 : 42.3`)**, the Orz react with hilarious cosmic dread to your 2155 signature and Mirror *Vanguard Mk II* — accusing you of being a forbidden ***`*double camper*` / `*folded camper*`*** who violated twelve fire codes of *`*below*`*!
-
-### Hidden Side-Arc: Trader Krell's Contraband → Secret Laleel Confession
-1. Hail **Trader Krell** (near `Alpha Braidstar`, `486.1 : 26.2`, or any Melnorme bridge-ship) and select **`[CONTRABAND]`** (*"rumors say you're fencing salvage pulled from the Amber Graveyard"*).
-2. Krell admits his grapple drones pulled a scorched **2155 *Vindicator* Bridge Command Signet** (`VIND-2155-01`) out of the Amber Graveyard — stamped **`WARDEN 04 — LALEEL — CLASSIFIED`** — and hands it over with **`+1,000 RU`** discretion rebate.
-3. Return to **The Lantern** and choose the newly unlocked **`[SHOW 2155 VINDICATOR SIGNET]`** option with Caretaker Laleel. She drops every plumbing joke, confesses diving into the Amber Graveyard in 2156 and sealing Order 44-Null out of guilt, and unlocks **`+3,000 RU`** from her private Warden vault!
-
----
-
-## 6. Three Faction-Shaped Finale Epilogues
-
-After shattering **Abyssal Tethers Alpha (`576.0 : 442.0`), Beta (`424.0 : 448.0`), and Gamma (`500.0 : 390.0`)** inside Under-Space and flying to the **True Threshold Heart (`500.0 : 615.0`)** with your Fused Harmonic Core, the Echo Translator opens a **3-way philosophical choice** before the final battle — each unlocking its own bespoke painted multi-slide epilogue:
-
-1. **Epilogue I — `[LALEEL'S SEAL]` (*Safe, Trapped*):** Slam the Pale Door airtight forever. Laleel finally turns off The Lantern's nightlight and every `[STATIC]` star rekindles, creating a permanently safe sanctuary — at the cost of never returning to Sol.
-2. **Epilogue II — `[KRAG'S BLEED-OFF]` (*Messy, Open Trade Route Home*):** Vent the Abyssal Siphon using Factor Krag's Section 4 pressure math. Valves hiss, tariffs fly, and Krag invoices you for fuel — yet the Pale Door stabilizes as a permanent trade bridge home to Earth!
-3. **Epilogue III — `[STATIC CULT'S LULLABY]` (*Quiet Truce with Below*):** Braid the Static Cult's white-noise chord through all three realms, dissolving your 2155 echo cleanly so the Amber Graveyard rests in peace and whisper-quiet hulls can drift softly back toward Sol.
-
----
-
-## 7. Quick Coordinate Atlas (Seed `215908`)
-
-| Arc | Location / Objective | Star & Coordinates | QuasiSpace Portal |
-| :--- | :--- | :--- | :--- |
-| **Start** | **The Lantern (33 Hull Modules) & Quiet Rim** | Lantern (`503.9 : 37.3`) | `456.0 : 456.0` |
-| **Side-Arc** | **Trader Krell (`[CONTRABAND]` → 2155 Signet)** | Alpha Braidstar (`486.1 : 26.2`) | Near Lantern |
-| **Arc 1** | **Dead Relay (Witness Log B + Section 4 Audit)** | Burvix Dead Relay Moon | Arc 1 Start |
-| **Arc 1** | **Factor Krag — 3-Way Resolution** | Beta Smiling Reef (`364.1 : 251.2`) | `530.0 : 528.0` |
-| **Arc 1 (Peace/Decode)** | **Static Cult Jammer (`[DECODE JAMMER]` OR Combat)** | Beta Orionis Eq. (Static Cult Tower) | Peace / Decode Path |
-| **Arc 1 (Core)** | **Veshari Bell-Spire (Harmonic Core)** | Eta Longreach (`620.8 : 422.9`) | `472.0 : 506.0` |
-| **Arc 2 (Boxes)** | **Conflicting Witness Logs A, B, C** | Frozen Ark / Dead Relay / Penitent Wreck (`629.1 : 220.8`) | `496.0 : 468.0` |
-| **Arc 2 (Key)** | **Orz Under-Space Door (*Double Camper*)** | Eta Ephemeris (`174.0 : 42.3`) | `450.0 : 520.0` |
-| **Arc 2 (Forge)** | **Archivist Vance — Detective Synthesis & Siphon** | Threshold Key (`74.2 : 226.8`) | `488.0 : 482.0` |
-| **Arc 3** | **Twin Precursor Beacons → Lattice Forge** | Any 2 Rainbow Worlds → Delta Lattice (`725.0 : 458.3`) | `476.0 : 468.0` |
-| **Act IV** | **Shadow Mirage (Calm Mirror Parley at `Echo <= 3`!)** | Alpha Plumbline (`142.5 : 540.4`) | `508.0 : 454.0` |
-| **Act V** | **Under-Space 3 Tethers & 3-Way Finale Choice** | Alpha `576:442` · Beta `424:448` · Gamma `500:390` → Heart `500.0:615.0` | Abyssal Siphon |
+| Slot | Star Name | Coords | Slot | Star Name | Coords |
+| :---: | :--- | :---: | :---: | :--- | :---: |
+| R0 | Mu Wyrmdrift | `231.0 : 870.2` | R5 | Theta Shifting | `514.5 : 695.8` |
+| R1 | Codex | `990.9 : 235.9` | R6 | Highdrift | `656.2 : 127.0` |
+| R2 | Gamma Falayward | `72.9 : 620.8` | R7 | Gamma Longreach | `612.5 : 393.7` |
+| R3 | Delta Cinderfall | `290.8 : 26.9` | R8 | Beta Scalebright | `822.9 : 804.1` |
+| R4 | Zeta Herdsman | `16.7 : 287.5` | R9 | Zeta Cranewing | `258.3 : 375.0` |

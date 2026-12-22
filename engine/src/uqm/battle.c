@@ -41,6 +41,7 @@
 #include "settings.h"
 #include "sounds.h"
 #include "pd5_testbridge.h"
+#include "pd10_music.h"
 #include "libs/async.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/log.h"
@@ -282,28 +283,38 @@ GetHyperRegionMusicKey (int region)
 void
 BattleSong (BOOLEAN DoPlay)
 {
+	const char *chosenKey = NULL;
 	if (BattleRef == 0)
 	{
 		if (inHyperSpace ())
 		{
 			curHyperRegion = GetPaleDoorHyperRegion ();
-			BattleRef = LoadMusic (GetHyperRegionMusicKey (curHyperRegion));
+			chosenKey = GetHyperRegionMusicKey (curHyperRegion);
+			BattleRef = LoadMusic (chosenKey);
 			if (BattleRef == 0)
-				BattleRef = LoadMusic (HYPERSPACE_MUSIC);
+			{
+				chosenKey = HYPERSPACE_MUSIC;
+				BattleRef = LoadMusic (chosenKey);
+			}
 			inHSpace = 1;
 		}
 		else if (inUnderSpace ())
 		{
 			curHyperRegion = -1;
-			BattleRef = LoadMusic (UNDERSPACE_MUSIC);
+			chosenKey = UNDERSPACE_MUSIC;
+			BattleRef = LoadMusic (chosenKey);
 			if (BattleRef == 0)
-				BattleRef = LoadMusic (QUASISPACE_MUSIC);
+			{
+				chosenKey = QUASISPACE_MUSIC;
+				BattleRef = LoadMusic (chosenKey);
+			}
 			inHSpace = 3;
 		}
 		else if (inQuasiSpace ())
 		{
 			curHyperRegion = -1;
-			BattleRef = LoadMusic (QUASISPACE_MUSIC);
+			chosenKey = QUASISPACE_MUSIC;
+			BattleRef = LoadMusic (chosenKey);
 			inHSpace = 2;
 		}
 		else
@@ -311,13 +322,20 @@ BattleSong (BOOLEAN DoPlay)
 			curHyperRegion = -1;
 			if (LOBYTE (GLOBAL (CurrentActivity)) == IN_LAST_BATTLE)
 			{
-				BattleRef = LoadMusic (BATTLE_MUSIC_SAMATRA);
+				chosenKey = BATTLE_MUSIC_SAMATRA;
+				BattleRef = LoadMusic (chosenKey);
 
 				if (BattleRef == 0)
-					BattleRef = LoadMusic (BATTLE_MUSIC);
+				{
+					chosenKey = BATTLE_MUSIC;
+					BattleRef = LoadMusic (chosenKey);
+				}
 			}
 			else
-				BattleRef = LoadMusic (BATTLE_MUSIC);
+			{
+				chosenKey = BATTLE_MUSIC;
+				BattleRef = LoadMusic (chosenKey);
+			}
 
 			inHSpace = 0;
 		}
@@ -326,31 +344,75 @@ BattleSong (BOOLEAN DoPlay)
 	if (DoPlay)
 	{
 		PlayMusicResume (BattleRef, NORMAL_VOLUME);
+		if (chosenKey)
+			PD10_MusicNoteStarted (chosenKey);
 	}
 }
 
 void
 UpdateHyperRegionMusic (void)
 {
-	int nextRegion;
-	MUSIC_REF nextRef;
-
-	if (!inHyperSpace () || inHSpace != 1 || BattleRef == 0)
+	if (BattleRef == 0)
 		return;
 
-	nextRegion = GetPaleDoorHyperRegion ();
-	if (nextRegion == curHyperRegion)
+	/* Pale Drift 10.0: Rotate Under-Space ambient themes smoothly over time */
+	if (inUnderSpace () && inHSpace == 3)
+	{
+		if (PD10_MusicShouldRotate (PD10_UNDER_ROTATE_TICKS))
+		{
+			const char *nextKey = PD10_PickNextUnderMusicKey (PD10_GetCurrentMusicKey ());
+			MUSIC_REF nextRef = LoadMusic (nextKey);
+			if (nextRef)
+			{
+				StopMusic ();
+				DestroyMusic (BattleRef);
+				BattleRef = nextRef;
+				FadeMusic (0, 0);
+				PlayMusicResume (BattleRef, NORMAL_VOLUME);
+				PD10_MusicNoteRotated (nextKey);
+			}
+		}
+		return;
+	}
+
+	if (!inHyperSpace () || inHSpace != 1)
 		return;
 
-	nextRef = LoadMusic (GetHyperRegionMusicKey (nextRegion));
-	if (!nextRef)
-		return;
+	{
+		int nextRegion = GetPaleDoorHyperRegion ();
+		const char *nextKey = NULL;
+		BOOLEAN rotated = FALSE;
+		MUSIC_REF nextRef;
 
-	StopMusic ();
-	DestroyMusic (BattleRef);
-	BattleRef = nextRef;
-	curHyperRegion = nextRegion;
-	PlayMusicResume (BattleRef, NORMAL_VOLUME);
+		if (nextRegion != curHyperRegion)
+		{
+			nextKey = GetHyperRegionMusicKey (nextRegion);
+			curHyperRegion = nextRegion;
+		}
+		else if (PD10_MusicShouldRotate (PD10_HYPER_ROTATE_TICKS))
+		{
+			nextKey = PD10_PickNextHyperMusicKey (curHyperRegion, PD10_GetCurrentMusicKey ());
+			rotated = TRUE;
+		}
+		else
+		{
+			return;
+		}
+
+		nextRef = LoadMusic (nextKey);
+		if (!nextRef)
+			return;
+
+		StopMusic ();
+		DestroyMusic (BattleRef);
+		BattleRef = nextRef;
+		FadeMusic (0, 0);
+		PlayMusicResume (BattleRef, NORMAL_VOLUME);
+		if (rotated)
+			PD10_MusicNoteRotated (nextKey);
+		else
+			PD10_MusicNoteStarted (nextKey);
+	}
 }
 
 void

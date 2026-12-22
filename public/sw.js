@@ -1,15 +1,18 @@
-const CACHE_VERSION = 'uqm-pale-door-v27';
+const CACHE_VERSION = 'uqm-pale-door-v28';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
 const SHELL_ASSETS = [
   '/',
   '/index.html',
+  '/atlas.html',
   '/style.css',
   '/app.js',
   '/addons.json',
+  '/atlas-data.json',
   '/story-reader-data.json',
   '/manifest.webmanifest',
+  '/img/stillness-frontier-atlas.png',
   '/img/hero-pale-door.jpg',
   '/img/vanguard-damaged.jpg',
   '/img/lantern-station.jpg',

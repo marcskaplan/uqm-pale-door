@@ -5,7 +5,7 @@ uqm_CFILES="battle.c battlecontrols.c border.c build.c cleanup.c clock.c
 		gameev.c gameinp.c gameopt.c gendef.c getchar.c globdata.c gravity.c
 		cons_res.c grpinfo.c hyper.c init.c intel.c intro.c ipdisp.c load.c
 		load_legacy.c
-		loadship.c master.c menu.c misc.c oscill.c outfit.c pd5_testbridge.c pd8_modules.c pd9_wonders.c pickship.c
+		loadship.c master.c menu.c misc.c oscill.c outfit.c pd5_testbridge.c pd8_modules.c pd9_wonders.c pd10_music.c pickship.c
 		plandata.c process.c restart.c save.c settings.c setup.c setupmenu.c
 		ship.c shipstat.c shipyard.c sis.c sounds.c starbase.c starcon.c
 		starmap.c state.c status.c tactrans.c trans.c uqmdebug.c util.c
@@ -16,7 +16,7 @@ uqm_HFILES="battlecontrols.h battle.h build.h clock.h cnctdlg.h coderes.h
 		flash.h fmv.h gameev.h gameopt.h gamestr.h gendef.h globdata.h
 		grpinfo.h hyper.h ifontres.h igfxres.h ikey_con.h imusicre.h init.h
 		intel.h ipdisp.h isndres.h istrtab.h master.h menustat.h
-		nameref.h oscill.h pd5_testbridge.h pd8_modules.h pd9_wonders.h pickship.h process.h races.h resinst.h respkg.h
+		nameref.h oscill.h pd5_testbridge.h pd8_modules.h pd9_wonders.h pd10_music.h pickship.h process.h races.h resinst.h respkg.h
 		restart.h save.h settings.h setup.h setupmenu.h shipcont.h ship.h
 		sis.h sounds.h starbase.h starcon.h state.h status.h tactrans.h
 		starmap.h

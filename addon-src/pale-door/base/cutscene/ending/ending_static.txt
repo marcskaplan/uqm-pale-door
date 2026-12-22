@@ -57,7 +57,8 @@ FONT 0
 TVA M
 
 #(Heading)
-TFI EPILOGUE III: THE LULLABY TRUCE
+TFI EPILOGUE III:
+THE LULLABY TRUCE
 
 #(Hold banner)
 WAIT 2400
@@ -97,7 +98,7 @@ WAIT 300
 #(Beat 2)
 TFI Your Fused Harmonic Core braided
 soft white noise through all three
-realms, erasing your 2155 pitch.
+realms, quieting your 2155 keel.
 
 #(Wait)
 WAIT 3800

@@ -289,11 +289,11 @@ LET ME OUT!! UNBOLT THE CONTAINMENT CLAMPS!! HELP!!
 
 #(HUMAN_PEP_TALK)	talkingpet-041.ogg
 [THE TRUE THRESHOLD HEART LOOMS AHEAD -- ALL THREE TETHERS SHATTERED!]
-Your Vanguard Mk II's hull stops vibrating at 2155 pitch for a single
+Your Vanguard Mk II's Precursor keel stops vibrating for a single
 heart-stopping second as the Fused Harmonic Core locks onto the Heart.
 Inside your helm, the Echo Translator opens a crystal-clear harmonic
-manifold: 'THREE FACTIONS TAUGHT YOU HOW THIS CELLAR WORKS, UN-ERASED
-CAPTAIN. BEFORE WE ENGAGE THE HEART AND TURN OFF THE TUNING FORK,
+manifold: 'THREE FACTIONS TAUGHT YOU HOW THIS CELLAR WORKS, CAPTAIN.
+BEFORE WE ENGAGE THE HEART AND QUIET THE PRECURSOR CORE,
 CHOOSE WHOSE PHILOSOPHY WE WRITE INTO THE SIPHON!'
 
 #(I_SENSE_MY_SLAVES)	talkingpet-042.ogg
@@ -338,14 +338,14 @@ finally dim its nightlight. You will not see Sol again, but nothing
 from Below will ever climb the stairs. NOW STRIKE THE TRUE HEART!'
 
 #(im_scared)
-[STATIC CULT'S LULLABY] Tune the Heart to the Cult's white-noise chord -- sever your 2155 echo and broker a quiet, dreaming truce with Below!
+[STATIC CULT'S LULLABY] Tune the Heart to the Cult's white-noise chord -- quiet your 2155 resonance and broker a gentle, dreaming truce with Below!
 
 #(STUPID_FOP)	talkingpet-051.ogg
 THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!
 'Zero triumphalism, zero explosions -- pure gentle snow across all
-three realms. Your 2155 echo dissolves into harmless counter-phase,
-the Amber Graveyard exhales in peace, and Below goes back to sleep
-beside a whisper-quiet Pale Door. NOW STRIKE THE TRUE HEART!'
+three realms. Your Precursor keel's resonance dissolves into calm
+counter-phase, the Amber Graveyard exhales in peace, and Below goes
+back to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'
 
 #(compel_that_ship)
 [KRAG'S BLEED-OFF] Vent the Siphon under Section 4 pressure math -- messy, loud, and tariff-ridden, but it stabilizes a permanent trade bridge home to Sol!

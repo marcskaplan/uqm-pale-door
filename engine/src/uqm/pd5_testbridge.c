@@ -13,14 +13,17 @@
 #include "sis.h"
 #include "pd8_modules.h"
 #include "pd9_wonders.h"
+#include "pd10_music.h"
 #include "starmap.h"
 #include "planets/lander.h"
 #include "planets/planets.h"
 #include "libs/reslib.h"
 #include "libs/log.h"
+#include "libs/math/random.h"
 
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #ifdef __EMSCRIPTEN__
@@ -292,7 +295,7 @@ refresh_json_snapshot (void)
 			"\"isStealthHull\":%s,\"krellRelic\":%s,\"laleelRelicShown\":%s,"
 			"\"mirrorCalmTalk\":%s,\"orzDoubleCamper\":%s,\"detectiveSynthesis\":%s,"
 			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
-			"\"totalHullModules\":%d,"
+			"\"totalHullModules\":%d,\"krellTechCount\":%d,\"unlockedHullModules\":%d,\"musicRotations\":%d,"
 			"\"rainbowFound\":%d,\"diamondFound\":%d,\"diamondSold\":%d,"
 			"\"blackFound\":%d,\"blackSold\":%d,\"hintTier\":%d,\"melnormeCredits\":%u,"
 			"\"activeChassis\":%d,\"unlockedChassisCount\":%d,\"pd9Flags\":%u,"
@@ -330,6 +333,9 @@ refresh_json_snapshot (void)
 			PD8_GetStaticVisitedCount (),
 			(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)) ? "true" : "false",
 			PD8_GetTotalHullModules (),
+			PD8_GetUnlockedKrellTechCount (),
+			PD8_GetUnlockedHullModuleCount (),
+			PD10_GetMusicRotationCount (),
 			PD9_GetRainbowFoundCount (),
 			PD9_GetDiamondFoundCount (),
 			PD9_GetDiamondSoldCount (),
@@ -368,6 +374,9 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"activeChassisName\":");
 	append_json_escaped (buf, cap, &pos,
 			PD9_GetChassisInfo (PD9_GetActiveChassis ())->name);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"musicTrackKey\":");
+	append_json_escaped (buf, cap, &pos, PD10_GetCurrentMusicKey ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"starName\":");
 	append_json_escaped (buf, cap, &pos, starName);
@@ -522,12 +531,7 @@ pd5_test_on_input_frame (void)
 				break;
 
 			case PD5_TCMD_UNLOCK_ALL_TECH:
-				GLOBAL (ModuleCost[HIGHEFF_FUELSYS]) = 1000 / MODULE_COST_SCALE;
-				GLOBAL (ModuleCost[SHIVA_FURNACE]) = 4000 / MODULE_COST_SCALE;
-				GLOBAL (ModuleCost[BLASTER_WEAPON]) = 4000 / MODULE_COST_SCALE;
-				GLOBAL (ModuleCost[CANNON_WEAPON]) = 6000 / MODULE_COST_SCALE;
-				GLOBAL (ModuleCost[TRACKING_SYSTEM]) = 5000 / MODULE_COST_SCALE;
-				GLOBAL (ModuleCost[ANTIMISSILE_DEFENSE]) = 3000 / MODULE_COST_SCALE;
+				PD8_UnlockAllKrellTech ();
 				pd5_test_complete_command ();
 				break;
 
@@ -753,6 +757,19 @@ pd5_test_on_input_frame (void)
 				pd5_test_complete_command ();
 				break;
 
+			case PD5_TCMD_ROTATE_MUSIC:
+				PD10_RequestMusicRotate ();
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_DUMP_ATLAS:
+			{
+				extern void pd5_build_atlas_json_internal (void);
+				pd5_build_atlas_json_internal ();
+				pd5_test_complete_command ();
+				break;
+			}
+
 			default:
 				/* Handled by IP or Comm loop */
 				break;
@@ -760,6 +777,170 @@ pd5_test_on_input_frame (void)
 	}
 
 	refresh_json_snapshot ();
+}
+
+static char *g_atlas_json_buf = NULL;
+static size_t g_atlas_json_cap = 0;
+
+static void
+atlas_append (char **pbuf, size_t *pcap, size_t *ppos, const char *s)
+{
+	size_t slen = strlen (s);
+	if (*ppos + slen + 64 >= *pcap)
+	{
+		size_t ncap = (*pcap == 0) ? 262144 : (*pcap * 2);
+		char *nb = (char *)realloc (*pbuf, ncap);
+		if (!nb)
+			return;
+		*pbuf = nb;
+		*pcap = ncap;
+	}
+	memcpy (*pbuf + *ppos, s, slen);
+	*ppos += slen;
+	(*pbuf)[*ppos] = '\0';
+}
+
+static void
+atlas_append_json_str (char **pbuf, size_t *pcap, size_t *ppos, const char *s)
+{
+	char tmp[256];
+	size_t tp = 0;
+	append_json_escaped (tmp, sizeof tmp, &tp, s ? s : "");
+	atlas_append (pbuf, pcap, ppos, tmp);
+}
+
+void
+pd5_build_atlas_json_internal (void)
+{
+	size_t pos = 0;
+	int i, p;
+	char line[384];
+	STAR_DESC *savedStar = CurStarDescPtr;
+	RandomContext *savedRng = SysGenRNG;
+	RandomContext *localRng = RandomContext_New ();
+
+	if (!localRng)
+		return;
+
+	if (g_atlas_json_buf)
+		g_atlas_json_buf[0] = '\0';
+
+	atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, "{\"seed\":215908,\"stars\":[");
+
+	for (i = 0; i < NUM_SOLAR_SYSTEMS; ++i)
+	{
+		STAR_DESC *sd = &star_array[i];
+		UNICODE sname[64] = "";
+		int dSlot = PD9_GetDiamondStarSlot (sd);
+		int bSlot = PD9_GetBlackStarSlot (sd);
+		int sSlot = -1;
+		int color = (int)STAR_COLOR (sd->Type);
+		int stype = (int)STAR_TYPE (sd->Type);
+		int j;
+		SOLARSYS_STATE tmpSys;
+
+		for (j = 0; j < PD5_MAX_SILENCE_STARS; ++j)
+		{
+			if (PD5_GetDimmedStar (j) == sd)
+			{
+				sSlot = j;
+				break;
+			}
+		}
+
+		GetClusterName (sd, sname);
+
+		if (i > 0)
+			atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, ",");
+
+		snprintf (line, sizeof line,
+				"{\"idx\":%d,\"x\":%d,\"y\":%d,\"plot\":%d,\"color\":%d,\"size\":%d,"
+				"\"diamond\":%d,\"black\":%d,\"silence\":%d,\"name\":",
+				i, (int)sd->star_pt.x, (int)sd->star_pt.y, (int)sd->Index,
+				color, stype, dSlot, bSlot, sSlot);
+		atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, line);
+		atlas_append_json_str (&g_atlas_json_buf, &g_atlas_json_cap, &pos, sname);
+		atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, ",\"planets\":[");
+
+		/* Inspect actual procedural planets for this star via FillOrbits (side-effect free) */
+		CurStarDescPtr = sd;
+		SysGenRNG = localRng;
+		RandomContext_SeedRandom (localRng, GetRandomSeedForStar (sd));
+		memset (&tmpSys, 0, sizeof tmpSys);
+		tmpSys.SunDesc[0].rand_seed = RandomContext_Random (localRng);
+		tmpSys.SunDesc[0].data_index = STAR_TYPE (sd->Type);
+		FillOrbits (&tmpSys, (BYTE)~0, tmpSys.PlanetDesc, FALSE);
+
+		if (sd->Index >= RAINBOW0_DEFINED && sd->Index <= RAINBOW9_DEFINED)
+		{
+			atlas_append_json_str (&g_atlas_json_buf, &g_atlas_json_cap, &pos, "Rainbow World");
+		}
+		else
+		{
+			int nPlan = (int)tmpSys.SunDesc[0].NumPlanets;
+			if (nPlan > MAX_PLANETS)
+				nPlan = MAX_PLANETS;
+			for (p = 0; p < nPlan; ++p)
+			{
+				const char *ptName = "World";
+				if (p == 0 && dSlot >= 0)
+					ptName = "Prism-Diamond World";
+				else if (p == 0 && bSlot >= 0)
+					ptName = "Obsidian Black World";
+				else
+				{
+					BYTE pt = tmpSys.PlanetDesc[p].data_index & ~PLANET_SHIELDED;
+					if (pt < FIRST_GAS_GIANT)
+						ptName = GAME_STRING (SCAN_STRING_BASE + 4 + pt);
+					else if (pt < NUMBER_OF_PLANET_TYPES)
+						ptName = GAME_STRING (SCAN_STRING_BASE + 4 + 2 + pt);
+				}
+				if (p > 0)
+					atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, ",");
+				atlas_append_json_str (&g_atlas_json_buf, &g_atlas_json_cap, &pos, ptName);
+			}
+		}
+
+		atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, "]}");
+	}
+
+	CurStarDescPtr = savedStar;
+	SysGenRNG = savedRng;
+	RandomContext_Delete (localRng);
+
+	atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, "],\"portals\":[");
+	for (i = 0; i < NUM_HYPER_VORTICES; ++i)
+	{
+		UNICODE nearName[64] = "";
+		if (portal_map[i].nearest_star)
+			GetClusterName (portal_map[i].nearest_star, nearName);
+		if (i > 0)
+			atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, ",");
+		snprintf (line, sizeof line, "{\"id\":%d,\"x\":%d,\"y\":%d,\"near\":",
+				i, (int)portal_map[i].star_pt.x, (int)portal_map[i].star_pt.y);
+		atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, line);
+		atlas_append_json_str (&g_atlas_json_buf, &g_atlas_json_cap, &pos, nearName);
+		atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, "}");
+	}
+	atlas_append (&g_atlas_json_buf, &g_atlas_json_cap, &pos, "]}");
+	log_add (log_Info, "Pale Drift 10.0: Built exact 502-star Galaxy Atlas JSON (%u bytes)",
+			(unsigned)pos);
+}
+
+BOOLEAN
+pd5_test_has_pending_ip_command (void)
+{
+	int seq, done;
+	if (!pd5_test_is_enabled ())
+		return FALSE;
+
+	seq = __atomic_load_n (&g_cmd_seq, __ATOMIC_ACQUIRE);
+	done = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
+	if (seq == done)
+		return FALSE;
+
+	return (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD
+			|| g_cmd_type == PD5_TCMD_START_SKIRMISH) ? TRUE : FALSE;
 }
 
 BOOLEAN
@@ -865,6 +1046,14 @@ pd5_test_get_state_json (void)
 	if (g_json_buf[idx][0] == '\0')
 		return "{\"enabled\":false,\"tick\":0}";
 	return g_json_buf[idx];
+}
+
+PD5_EXPORT const char *
+pd5_test_get_atlas_json (void)
+{
+	if (!g_atlas_json_buf || g_atlas_json_buf[0] == '\0')
+		return "{\"stars\":[],\"portals\":[]}";
+	return g_atlas_json_buf;
 }
 
 PD5_EXPORT int

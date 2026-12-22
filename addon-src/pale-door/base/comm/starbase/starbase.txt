@@ -1,8 +1,8 @@
 #(BEFORE_WE_GO_ON_1) starbase-000.ogg
-Housekeeping note on your hull, Captain: Vanguard Mk II is an acoustic
-tuning fork keyed to your 2155 neural echo. Sell minerals here, refine
-fuel directly inside MANIFEST -> CARGO, or mount Drift-Core Refineries.
-Just know upgrades are a double-edged sword: stronger means LOUDER.
+Housekeeping note on your hull, Captain: Vanguard Mk II was rebuilt
+from your wrecked 2155 ship and Precursor artifacts, and its keel still
+resonates with the rift. Sell ore here, unlock advanced blueprints via
+Trader Krell, and remember: stronger weapons mean a LOUDER Echo.
 
 #(BEFORE_WE_GO_ON_2) starbase-001.ogg
 ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk
@@ -17,10 +17,10 @@ Membrane from Eta Ephemeris. Archivist Vance at Echo Vault can forge
 Portal Spawner #2 -- though every QuasiSpace jump dims another frontier star.
 
 #(BEFORE_WE_GO_ON_4) starbase-003.ogg
-ARC 3 -- THE MIRROR LOOP & TUNING FORK: Orbit two Rainbow Beacons to
+ARC 3 -- THE MIRROR LOOP & TRUE HEART: Orbit two Rainbow Beacons to
 wake the Lattice Architects and fuse your Harmonic Core. Inspect Alpha
 Plumbline to unmask the Shadow Mirage -- then descend into Under-Space
-to break 3 Abyssal Tethers and finally turn off the tuning fork.
+to break 3 Abyssal Tethers and finally quiet the Precursor core.
 
 #(BEFORE_WE_GO_ON_5) starbase-004.ogg
 I have fresh intelligence from the outer Drift, Captain.
@@ -40,8 +40,8 @@ Coffee's lukewarm and the cellar floorboards are creaking, Captain.
 Please tell me you didn't poke any dark corners without caulking first.
 
 #(NORMAL_HELLO_C) starbase-009.ogg
-Ah, my favorite walking tuning fork returns. My teacup actually
-rattled on the console three seconds before your ship dropped from warp.
+Ah, my favorite Sa-Matra veteran returns. My teacup actually rattled
+on the console three seconds before your Precursor keel dropped from warp.
 
 #(NORMAL_HELLO_D) starbase-010.ogg
 Docking bay's open, Captain. Half the Drift thinks I'm just an eccentric
@@ -53,23 +53,22 @@ passed through without taking their shoes off. What do you need refitted?
 
 #(NORMAL_HELLO_F) starbase-012.ogg
 Good timing, Captain. My nightlight filament flickered twice while you
-were out. Your 2155 resonance is carrying farther every week.
+were out. Your Precursor keel's 2155 resonance is carrying farther every week.
 
 #(NORMAL_HELLO_G) starbase-013.ogg
 Welcome home to The Lantern, Captain. Sell your ore, tune your bays,
 and tell me what's knocking beneath the floorboards this time.
 
 #(NORMAL_HELLO_H) starbase-014.ogg
-Hull looks cleaner than when you tumbled through the draft, Captain --
-though your reactor's humming a familiar 2155 note I'd rather not hear.
+Hull looks cleaner than when you tumbled through the gap, Captain --
+though your Precursor reactor's humming a familiar 2155 note I'd rather not hear.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Check OUTFIT VANGUARD to browse
-all 33 Pale Drift hull modules -- go loud with exotic heavy weapons,
-or strip down and mount Stealth Dampers (Echo 3 or lower) to slip
-past Under-Space hunters and parley calmly at Alpha Plumbline. And
-if a frontier star dims to [STATIC], try visiting it -- your 2155
-Vindicator still leaves ghosts on those dead frequencies.
+The Lantern docks are green, Captain. Check OUTFIT VANGUARD to fit
+modules -- and trade bio-data or Rainbow, Diamond, and Black Worlds
+with Trader Krell to unlock new Tech Blueprints and earn extra RU!
+Mount Stealth Dampers (Echo 3 or lower) to slip past Under-Space
+hunters, and inspect dimmed [STATIC] stars for 2155 salvage.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Mind the hallway drafts, Captain. And if the hull starts humming 2155
@@ -190,14 +189,13 @@ Always check your orange fuel gauge before crossing wide gaps in the Pale Drift.
 If you ever run dry deep in the cluster, Trader Krell's Melnorme Bridge-Ship can sell emergency fuel.
 
 #(ABOUT_MODULES) starbase-052.ogg
-Good news from drydock, Captain: we tripled your refit catalog to
-THIRTY-THREE hull modules! Alongside Hellfire Plasma and Antimatter
-Bombs, you can cycle right through Phase Needles, Echo Beams, Ion
-Disruptors, Graviton Flak, Void Torpedoes, Chmmr Prism Lances,
-Abyssal Maws, Phase Cloaks, EMP Novas, Drone Bays, and Cryo-Pods!
-Even better -- bolt on Acoustic Baffles, Faraday Shrouds, or Null-
-Echo Skin to DROP your Sa-Matra Echo to 3 or lower. A silent hull
-slips past Under-Space hunters and calms Alpha Plumbline peacefully!
+Our drydock fits basic starter salvage right away -- Stasis Pods,
+Salvage Bays, Fuel Cells, Drift Refineries, and Rift Repeaters.
+Want the full 33-module Pale Drift arsenal -- Phase Needles, Railguns,
+Prism Lances, Abyssal Maws, Phase Cloaks, Stealth Dampers, and Amber
+Cores? Survey bio-data and Rare Worlds for Trader Krell and buy his
+13 Tech Blueprints! And watch your Echo meter: Echo 3 or lower slips
+past Under-Space hunters and calms Alpha Plumbline peacefully!
 
 #(ABOUT_CREW) starbase-053.ogg
 Several hundred volunteer Earth officers, Arilou technicians, and rescued Drift spacers
@@ -311,7 +309,7 @@ pretending. I am not just a stranded lighthouse keeper. I am a retired
 Arilou warden. The Lantern was never a beacon to guide lost ships in --
 it is a nightlight kept burning so the thing down in Under-Space won't
 look up. My conscience won't let me leave the switch... so yes, I patched
-your tuning fork and sent you out as my exterminator. Forgive an old soul.
+your Precursor ship and sent you out as my exterminator. Forgive an old soul.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
 In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName("Procyon", "chmmr") %>.
@@ -379,19 +377,20 @@ forged the Stillness Ward -- visit the Orz at <% comm.getStarName("Gamma Vulpecu
 off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
 
 Yes. In 2156 -- a year after you shattered the Sa-Matra -- pieces of
-your original Vindicator fell straight through the cracked floor of
+your original Vanguard fell straight through the cracked floor of
 QuasiSpace and froze in the Amber Graveyard. I was Warden Four back
 then. I went down in an unshielded skiff, pulled your bridge signet
 off the amber shelf, and stamped Order 44-Null over the whole incident
 so Earth would never see how badly the ceiling had split.
 
-When the Pale Door snapped onto your Vanguard Mk II in 2159, I knew
-it was my fault for leaving that cellar door half-latched. I kept
-The Lantern's nightlight burning out of guilt, and I pushed you out
-into the dark because I was too scared to go back downstairs myself.
-Here -- take 3,000 RU from my locked Warden vault, and take the full
-truth with you to the True Heart. Whether you choose my Seal, Krag's
-Bleed-Off, or the Cult's Lullaby... I won't lie to you again.
+When the Pale Door pulled your Precursor-rebuilt Vanguard Mk II across
+and slammed shut behind you, I knew it was my fault for leaving that
+cellar door half-latched. I kept The Lantern's nightlight burning out
+of guilt, and I pushed you out into the dark because I was too scared
+to go back downstairs myself. Here -- take 3,000 RU from my locked
+Warden vault, and take the full truth with you to the True Heart.
+Whether you choose my Seal, Krag's Bleed-Off, or the Cult's Lullaby...
+I won't lie to you again.
 
 #(OK_ENOUGH_ANCIENT) starbase-095.ogg
 Would you like another historical entry from the Lantern library?

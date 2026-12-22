@@ -36,6 +36,7 @@
 #include "uqm/oscill.h"
 #include "uqm/controls.h"
 #include "uqm/races.h"
+#include "uqm/pd8_modules.h"
 #include "uqm/pd9_wonders.h"
 #include "libs/sound/trackplayer.h"
 #include <stdio.h>
@@ -1217,6 +1218,9 @@ TryFuelAgain:
 		// Did the player just attempt to buy a tech?
 		if (PLAYER_SAID (R, buy_new_tech))
 		{
+			UNICODE bpBuf[256];
+			const char *bonus;
+
 			nextTech = GetNextTechForSale ();
 			if (!nextTech)
 				goto BuyBuyBuy; // No tech left to buy
@@ -1227,6 +1231,14 @@ TryFuelAgain:
 			// Make the sale
 			GrantTech (nextTech->techId);
 			NPCPhrase (nextTech->sold_line);
+			bonus = PD8_GetKrellTechBonusDesc ((int)nextTech->techId);
+			if (bonus && bonus[0] != '\0')
+			{
+				snprintf (bpBuf, sizeof bpBuf,
+						"\n[LANTERN OUTFIT UNLOCKED (%d/13)]: %s!",
+						PD8_GetUnlockedKrellTechCount (), bonus);
+				SpliceTrack (NULL, bpBuf, NULL, NULL);
+			}
 		}
 
 		nextTech = GetNextTechForSale ();
@@ -1237,6 +1249,17 @@ TryFuelAgain:
 		}
 
 		NPCPhrase (nextTech->sale_line);
+		{
+			UNICODE nextBpBuf[256];
+			const char *nextBonus = PD8_GetKrellTechBonusDesc ((int)nextTech->techId);
+			if (nextBonus && nextBonus[0] != '\0')
+			{
+				snprintf (nextBpBuf, sizeof nextBpBuf,
+						"\n[BLUEPRINTS INCLUDED (%d Cr)]: %s.",
+						(int)nextTech->price, nextBonus);
+				SpliceTrack (NULL, nextBpBuf, NULL, NULL);
+			}
+		}
 
 		if (DIF_HARD && countTech ())
 		{

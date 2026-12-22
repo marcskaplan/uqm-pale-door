@@ -47,10 +47,10 @@ Mk II hull or taste our squelch cones!
 
 #(UNKNOWN_ZOMBIE_HELLO_4)	umgah-011.ogg
 BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.
-Why does your human brain hum with a 2155 melody, loud stranger?!
+Why does your salvaged Precursor hull hum with a 2155 note, stranger?!
 
 #(DESTROY_INTERFERER_1)	umgah-012.ogg
-NOISY TUNING FORK ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE
+NOISY PRECURSOR HULL ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE
 RELAY DRONES -- PROTECT THE STATIC BEFORE BELOW HEARS US!
 
 #(DESTROY_INTERFERER_2)	umgah-013.ogg
@@ -252,11 +252,11 @@ Wait -- what happened when you plugged in that Echo Translator from the wreck?!
 
 #(WHAT_TPET)	umgah-043.ogg
 KZZZT-- ...you actually decoded the carrier instead of shooting?!
-Listen then, Un-Erased, and feel your blood go cold. Our Static is NOT
+Listen then, Captain, and feel your blood go cold. Our Static is NOT
 sabotage -- IT IS A LULLABY! For a full century, our white-noise chord
 kept the sleepers in Under-Space dreaming quietly in the amber. IT
-WORKED! Then YOU tore through the Pale Door with your loud Vanguard
-Mk II and your 2155 Sa-Matra echo -- and YOU BROKE THE QUIET!
+WORKED! Then YOU tore through the Pale Door in that salvaged Precursor
+Vanguard Mk II -- and YOU BROKE THE QUIET!
 
 #(you_told_us)
 You literally bragged about wiring it into your HyperWave dish!
@@ -270,10 +270,10 @@ Nice try -- your oscilloscope goggles are glowing golden-violet! What's controll
 #(THEN_DIE)	umgah-045.ogg
 KZZZT-- ...well fry our filaments. An Orion-Arm hero who actually
 LISTENS instead of blowing up the radio tower! Take the Veshari Tuning
-Matrix then, Un-Erased -- no blood spilled. We'll fold our lullaby
+Matrix then, Captain -- no blood spilled. We'll fold our lullaby
 sub-carrier into Krag's Section 4 bleed-off so the frontier won't crush.
-Just promise us one thing when you go Below: TURN OFF YOUR TUNING FORK
-before your own echo wakes everything our century of static lulled!
+Just promise us one thing when you go Below: SILENCE THAT PRECURSOR CORE
+before your hull wakes everything our century of static lulled!
 
 #(bye_unknown)
 Weird... I'm backing out of orbit. Are you going to shoot?
@@ -295,16 +295,16 @@ Enough static sermons -- we're taking the Veshari Tuning Matrix by force!
 
 #(NOT_GIVE_UP)	umgah-048.ogg
 LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN
-THE TUNING FORK IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!
+THAT PRECURSOR KEEL IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!
 
 #(we_vindicator)
 We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra in 2155.
 
 #(GOOD_FOR_YOU_1)	umgah-049.ogg
-KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE UN-ERASED!! You blew up
-the Sa-Matra in 2155 and walked away ringing like a cathedral tuning
-fork! Every word out of your hull is practically screaming your address
-down into the amber graveyard!
+KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE SA-MATRA VETERAN!! You
+shattered the fortress in 2155 and rebuilt your flagship out of raw
+Precursor relics! Every signal off your hull is screaming your address
+straight down into the amber graveyard!
 
 #(come_in_peace)
 We came to fix the Pale Door, not pick a fight with radio monks.
@@ -337,7 +337,7 @@ finest noise blanket!
 You're genuinely trying to put a cosmic predator to sleep with bad poetry?
 
 #(YES_WE_ARE)	umgah-053.ogg
-MOCK US ALL YOU LIKE, UN-ERASED! Run a harmonic Fourier decode on our
+MOCK US ALL YOU LIKE, CAPTAIN! Run a harmonic Fourier decode on our
 Jammer signal right now and see who's laughing when you hear what's
 buried underneath the hiss!
 

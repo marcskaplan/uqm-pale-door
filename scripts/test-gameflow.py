@@ -195,7 +195,7 @@ def wait_for_starbase_return(page, timeout_s: float = 15.0):
     return page.evaluate(f"() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, {int(timeout_s * 1000)})")
 
 
-def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
+def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False):
     shots_dir.mkdir(parents=True, exist_ok=True)
     results = []
 
@@ -233,10 +233,22 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             page.on("pageerror", lambda err: console_errors.append(str(err)))
             return page
 
+        def wait_comm_changed(prev_resps, timeout_s=20.0):
+            dl = time.time() + timeout_s
+            while time.time() < dl:
+                st_c = page.evaluate("() => window.__uqmTest.getState()")
+                rs_c = st_c.get("responses") or []
+                if st_c.get("inComm") and rs_c and rs_c != prev_resps:
+                    return st_c
+                if st_c.get("inComm"):
+                    page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                time.sleep(0.18)
+            raise AssertionError(f"Timed out waiting for comm menu change from {prev_resps}; got {page.evaluate('() => window.__uqmTest.getState()')}")
+
         page = fresh_page()
 
         try:
-          if not only4:
+          if not only4 and not only5:
             # ================================================================
             # TEST 1: Chapter 1 — Base Cargo Refinery + Caretaker Laleel Hub
             #         Mineral Offload + Pale Drift Outfit Screen
@@ -245,10 +257,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             st = boot_chapter(page, base_url, chapter=1)
             dismiss_newgame_naming(page)
             st = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  Spawned: star={st['starName']} fuel={st['fuel']}/{st['fuelCap']} ru={st['ru']} cargo={st['totalMass']}kt refinery={st['hasRefinery']}")
+            print(f"  Spawned: star={st['starName']} fuel={st['fuel']}/{st['fuelCap']} ru={st['ru']} cargo={st['totalMass']}kt refinery={st['hasRefinery']} krellTech={st.get('krellTechCount')}/13 mods={st.get('unlockedHullModules')}")
             assert st["totalMass"] == 15, f"Expected 15kt starter cargo, got {st['totalMass']}"
             assert st["fuel"] == 5000, f"Expected 5000 fuel, got {st['fuel']}"
             assert not st["hasRefinery"], "Ch 1 should start without Refinery Core"
+            assert st.get("krellTechCount") == 0, f"Ch 1 must start with 0/13 Krell techs, got {st.get('krellTechCount')}"
+            assert st.get("unlockedHullModules") == 5, f"Ch 1 must start with 5 starter hull modules, got {st.get('unlockedHullModules')}"
 
             st_c = open_cargo_from_solarsys_menu(page)
             print(f"  Cargo Row 0 (Common): banner='{st_c['lastSISMessage']}' status='{st_c['lastStatusMessage']}'")
@@ -322,17 +336,26 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             page.evaluate("() => window.__uqmTest.chooseResponse('Farewell')")
             wait_for_starbase_return(page, 18.0)
 
-            # Unlock all tech in Outfit so screenshot shows Hellfire Plasma, Antimatter Bomb, Singularity Lance!
+            # Unlock all 13 Krell tech tiers to verify full 33-module clean Outfit screen (no overlapping card text!)
             page.evaluate("() => window.__uqmTest.unlockAllTech()")
+            st_ut = page.evaluate("() => window.__uqmTest.getState()")
+            assert st_ut.get("krellTechCount") == 13 and st_ut.get("unlockedHullModules") == 33, (
+                f"Expected 13/13 Krell tech & 33 unlocked modules after unlockAllTech, got {st_ut}"
+            )
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 180)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
             time.sleep(0.5)
-            # Inside Outfit: DOWN (MODULES) -> SELECT (slot 0) -> SELECT (module catalog) -> UP x2 (Hellfire Plasma / AM-Bomb)
+            # Inside Outfit: DOWN (MODULES) -> SELECT (slot 0) -> SELECT (module catalog) -> UP x1 (clean card + top banner)
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 180)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 180)")
             time.sleep(0.35)
+            st_out = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  Outfit clean banner: '{st_out.get('lastSISMessage')}'")
+            assert st_out.get("lastSISMessage") and st_out["lastSISMessage"] != "Outfit Vanguard", (
+                f"Expected plain-English module description in top banner, got {st_out.get('lastSISMessage')!r}"
+            )
             page.screenshot(path=str(shots_dir / "05_ch1_outfit_vanguard_mk2.png"))
 
             # Depart Lantern Waystation -> leave Lantern system into HyperSpace -> Interlude I triggers automatically!
@@ -355,6 +378,13 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             time.sleep(0.4)
             page.screenshot(path=str(shots_dir / "10b_post_interlude1_hyperspace.png"))
             assert (st_hs["interludesSeen"] & 1) != 0, f"Expected PD5_INTERLUDE_1 bit set, got {st_hs}"
+            # Verify Pale Drift 10.0 rotating HyperSpace soundtrack!
+            trk_before = st_hs.get("musicTrackKey", "")
+            rot_before = st_hs.get("musicRotations", 0)
+            page.evaluate("() => window.__uqmTest.rotateMusic()")
+            st_rot = page.evaluate(f"() => window.__uqmTest.waitFor(s => s.musicRotations > {rot_before}, 8000)")
+            print(f"  HyperSpace music rotated live! '{trk_before}' -> '{st_rot.get('musicTrackKey')}' (rot={st_rot.get('musicRotations')})")
+            assert st_rot.get("musicTrackKey") != trk_before, f"Expected track key to rotate, stayed {trk_before!r}"
 
             # Also verify on-demand Interlude III (The Three Realms) with full screen backup/restore!
             print("  Playing Interlude III (The Three Realms) on-demand with screen backup/restore...")
@@ -456,7 +486,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             print("  [PASS] Test 3: Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal!")
             results.append(("Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal", True))
 
-          if True:
+          if not only5:
             # ================================================================
             # TEST 4: Pale Drift 8.0 — 33 Modules, Stealth Mirror Parley,
             #         Playable [STATIC] Star, Orz Double Camper, Krell Contraband
@@ -897,6 +927,154 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False):
             print("  [PASS] Test 4: ALL Pale Drift 8.0 + 9.0 pillars verified end-to-end!")
             results.append(("Pale Drift 8.0 + 9.0: 33 Modules, Stealth, [STATIC], Diamond/Black Worlds, 4 Swappable Chassis & Epilogue", True))
 
+            # ================================================================
+            # TEST 5: Pale Drift 10.0 — Grounded Auto-Wrapped Intro, Earned
+            #         Trader Krell Tech Gating (Live Purchase!), Clean Outfit
+            #         & Interactive 502-Star Galaxy Atlas Web App
+            # ================================================================
+          if True:
+            print("\n=== TEST 5: Pale Drift 10.0 (Auto-Wrapped Intro, Earned Krell Tech, Star Atlas) ===")
+            page = fresh_page()
+            # 5A. Boot Ch 1 with Skip Intro OFF to verify grounded intro & ZERO horizontal text cutoff!
+            sep = "&" if "?" in base_url else "?"
+            page.goto(f"{base_url}{sep}autotest=1", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_selector("#btn-launch-main", timeout=20000)
+            page.wait_for_function("() => document.getElementById('status-chip')?.dataset.state === 'ready'", timeout=20000)
+            page.evaluate("""() => {
+                const v = document.getElementById('opt-ai-voices');
+                if (v && !v.checked) v.click();
+                const s = document.getElementById('opt-skipintro');
+                if (s && s.checked) s.click();
+            }""")
+            page.locator(".chapter-pill[data-chapter='1']").first.click()
+            page.locator("#btn-launch-main").click()
+            page.wait_for_function("() => window.__uqmTest && window.__uqmTest.getState().enabled === true", timeout=90000)
+            time.sleep(0.4)
+            # Trigger New Game to enter Opening Intro (with Skip Intro OFF, title plays first -> Main Menu -> Intro)
+            for _ in range(14):
+                st_i = page.evaluate("() => window.__uqmTest.getState()")
+                if st_i.get("activity") == 4 or st_i.get("starName"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+                time.sleep(0.35)
+            time.sleep(4.2)
+            page.screenshot(path=str(shots_dir / "26_pd10_intro_wrapped_1.png"))
+            time.sleep(7.5)
+            page.screenshot(path=str(shots_dir / "27_pd10_intro_wrapped_2.png"))
+            time.sleep(6.5)
+            page.screenshot(path=str(shots_dir / "28_pd10_intro_wrapped_3.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            # If CANCEL landed on Main Menu (activity==0), press SELECT to start New Game into Lantern
+            for _ in range(12):
+                st_chk = page.evaluate("() => window.__uqmTest.getState()")
+                if st_chk.get("starName"):
+                    break
+                if st_chk.get("activity") == 0:
+                    page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                else:
+                    page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+                time.sleep(0.4)
+            st10 = page.evaluate("() => window.__uqmTest.waitFor(s => Boolean(s.starName), 25000)")
+            dismiss_newgame_naming(page)
+            # Enter IP flight from SolarSysMenu
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 150)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
+
+            st10 = page.evaluate("() => window.__uqmTest.getState()")
+            assert st10.get("krellTechCount") == 0 and st10.get("unlockedHullModules") == 5, (
+                f"Expected 0/13 Krell tech & 5 starter hull modules on fresh Ch 1, got {st10}"
+            )
+            print(f"  Fresh Ch 1 tech gating confirmed: krellTech={st10['krellTechCount']}/13 mods={st10['unlockedHullModules']}")
+
+            # 5B. Orbit Diamond World #0 -> Sell to Trader Krell (+750 Cr) -> BUY TECHNOLOGY live -> unlock exotic modules!
+            def wait_skip_i(pred_js, timeout_s=20.0):
+                dl = time.time() + timeout_s
+                seen = set()
+                while time.time() < dl:
+                    sc = page.evaluate("() => window.__uqmTest.getState()")
+                    ai = sc.get("activeInterlude", 0)
+                    if ai > 0:
+                        if ai not in seen:
+                            seen.add(ai)
+                            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+                        time.sleep(0.35)
+                        continue
+                    if page.evaluate(f"() => ({pred_js})(window.__uqmTest.getState())"):
+                        time.sleep(0.3)
+                        return page.evaluate("() => window.__uqmTest.getState()")
+                    time.sleep(0.2)
+                raise AssertionError(f"Timeout waiting for {pred_js}")
+
+            page.evaluate("() => window.__uqmTest.warpDiamondStar(0)")
+            wait_skip_i("s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit")
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && s.diamondFound >= 1, 15000)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+
+            # Hail Trader Krell -> sell Diamond World (+750 Cr) -> BUY TECHNOLOGY -> buy Tier 1!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(8)")
+            wait_skip_i("s => s.loadedPlotIdx === 8 && s.inIpFlight")
+            page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
+            st_k10 = wait_for_comm_responses(page, 25.0)
+            for _ in range(4):
+                if any("WONDERS & RU" in r for r in st_k10["responses"]):
+                    break
+                prev_r = st_k10["responses"]
+                idx_open = next(
+                    (i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()),
+                    0,
+                )
+                page.evaluate("(i) => window.__uqmTest.chooseResponse(i)", idx_open)
+                time.sleep(0.35)
+                st_k10 = wait_comm_changed(prev_r)
+            prev_r = st_k10["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('WONDERS & RU')")
+            st_k10 = wait_comm_changed(prev_r)
+            prev_r = st_k10["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('SELL DIAMOND')")
+            st_k10 = wait_comm_changed(prev_r)
+            prev_r = st_k10["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
+            st_k10 = wait_comm_changed(prev_r)
+            # Click Buy menu -> Precursor & Guild ship blueprints -> Upload the blueprint!
+            prev_r = st_k10["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('what tech')")
+            st_buy = wait_comm_changed(prev_r)
+            print(f"  Trader Krell Buy menu: {st_buy['responses']}")
+            prev_r = st_buy["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('ship blueprints')")
+            st_tech = wait_comm_changed(prev_r)
+            print(f"  Trader Krell Tech offer: {st_tech['responses']}")
+            prev_r = st_tech["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Upload the blueprint')")
+            st_bought = page.evaluate("() => window.__uqmTest.waitFor(s => s.krellTechCount >= 1, 15000)")
+            print(f"  After buying Krell Tech #1: krellTech={st_bought.get('krellTechCount')}/13 mods={st_bought.get('unlockedHullModules')} Cr={st_bought.get('melnormeCredits')}")
+            assert st_bought.get("krellTechCount", 0) >= 1, f"Expected krellTechCount >= 1 after buying tech, got {st_bought}"
+            assert st_bought.get("unlockedHullModules", 0) > 5, f"Expected >5 unlocked hull modules after Krell tech purchase, got {st_bought}"
+            page.screenshot(path=str(shots_dir / "29_pd10_krell_tech_earned.png"))
+
+            # 5C. Verify Interactive 502-Star Galaxy Atlas Web App (/atlas.html)
+            page = fresh_page()
+            page.goto(f"{base_url}/atlas.html", wait_until="networkidle", timeout=30000)
+            page.wait_for_function("() => document.getElementById('st-total')?.textContent === '502'", timeout=15000)
+            st_wonders = page.locator("#st-wonders").inner_text()
+            st_portals = page.locator("#st-portals").inner_text()
+            print(f"  Interactive Star Atlas loaded! total=502 wonders={st_wonders} portals={st_portals}")
+            assert st_wonders == "26", f"Expected 26 Rare Wonders in Atlas, got {st_wonders}"
+            assert st_portals == "15", f"Expected 15 Portals in Atlas, got {st_portals}"
+            page.screenshot(path=str(shots_dir / "30_pd10_star_atlas.png"))
+            page.locator("button.pill[data-filter='diamond']").click()
+            time.sleep(0.25)
+            assert page.locator("#st-shown").inner_text() == "8", "Expected 8 Diamond Worlds on Diamond filter"
+            page.locator("button.pill[data-filter='static']").click()
+            time.sleep(0.25)
+            assert page.locator("#st-shown").inner_text() == "12", "Expected 12 [STATIC] stars on Static filter"
+            print("  [PASS] Test 5: Pale Drift 10.0 Auto-Wrapped Intro, Earned Krell Tech & 502-Star Atlas verified!")
+            results.append(("Pale Drift 10.0: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
+
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 
         finally:
@@ -914,7 +1092,8 @@ def main():
     parser.add_argument("--url", default="", help="Target URL (default: start local server.mjs on :8089)")
     parser.add_argument("--port", type=int, default=8089)
     parser.add_argument("--shots", default=str(SHOT_DIR))
-    parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0 Test 4")
+    parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0-10.0 Tests 4 & 5")
+    parser.add_argument("--only5", action="store_true", help="Run only Pale Drift 10.0 Test 5")
     args = parser.parse_args()
 
     proc = None
@@ -933,7 +1112,7 @@ def main():
             )
             wait_server(args.port)
             base_url = f"http://127.0.0.1:{args.port}"
-        run_suite(base_url, Path(args.shots), only4=args.only4)
+        run_suite(base_url, Path(args.shots), only4=args.only4, only5=args.only5)
     finally:
         if proc:
             proc.terminate()

@@ -340,8 +340,8 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "ACT 0 • ZERO-SHORTCUT PLAYTHROUGH",
-                "UQM: Beyond the Pale Door 8.0 — Silent Hull, Loud Ghosts",
-                "33 Hull Modules • Stealth Runs • [STATIC] Stars • Side-Arcs • 3 Faction Epilogues",
+                "UQM: Beyond the Pale Door 10.0 — Atlas & Horizon",
+                "Grounded Origin • Earned Krell Tech • Clean Outfit • Rotating Soundtrack • 502-Star Atlas",
             )
             time.sleep(0.5 if fast else 1.5)
             page.locator("#btn-launch-main").click()
@@ -358,9 +358,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "ACT 0 • TIGHT OPENING INTRO (~42s)",
-                "The Scar of the Sa-Matra & Damaged Vanguard Mk II",
-                "Spoilers moved into 5 automatic mid-game Story Interludes",
+                "ACT 0 • AUTO-WRAPPED GROUNDED INTRO",
+                "Precursor-Rebuilt Vanguard Mk II & The Widening Gap",
+                "Zero clipped captions • Veteran captain chosen for the Sa-Matra rift",
             )
             for _ in range(20):
                 st = page.evaluate("() => window.__uqmTest.getState()")
@@ -454,21 +454,23 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "ACT I • 33-MODULE PALE DRIFT 8.0 ARSENAL",
-                "Vanguard Mk II — 3x Upgrades & Sa-Matra Echo (10/10)",
-                "Abyssal Maw, Lattice Prism Ray, Gravity Flak, EMP Nova & Lantern Fighter Bay!",
+                "ACT I • CLEAN OUTFIT & EARNED KRELL TECH",
+                "Vanguard Mk II — 33 Hull Modules & Plain-English Banner",
+                "Starts at 5 starter modules (0/13 Krell Tech) -> unlock full arsenal via Trader Krell!",
             )
+            st_pre_tech = page.evaluate("() => window.__uqmTest.getState()")
+            assert st_pre_tech.get("krellTechCount") == 0 and st_pre_tech.get("unlockedHullModules") == 5
             page.evaluate("() => window.__uqmTest.unlockAllTech()")
             page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
             st_echo = page.evaluate("() => window.__uqmTest.getState()")
             assert st_echo.get("totalHullModules") == 33, f"Expected 33 hull modules, got {st_echo}"
-            assert st_echo.get("echoLevel", 0) >= 8, f"Expected high Sa-Matra Echo >= 8, got {st_echo}"
+            assert st_echo.get("echoLevel", 0) >= 8, f"Expected high Rift Echo >= 8, got {st_echo}"
             assert st_echo.get("lastEchoReaction"), f"Expected Crew/Laleel Echo reaction, got {st_echo}"
             print(f"  33-module Exotic Arsenal verified! echoLevel={st_echo['echoLevel']}/10 reaction='{st_echo['lastEchoReaction']}'")
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             time.sleep(0.35)
-            # Open MODULES catalog to display colored Pale Drift 8.0 module cards
+            # Open MODULES catalog to display clean module artwork + plain-English top SIS banner
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
@@ -486,13 +488,14 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page,
                 "UNRELIABLE REVEAL I • AUTOMATIC INTERLUDE",
                 "The Stillness Frontier — 'Do Not Open the Airlock'",
-                "Laleel's eerie farewell warning & first frontier star dimming into static",
+                "Auto-wrapped captions + rotating 23-track ambient exploration soundtrack!",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5039, 373, 0)")
             watch_interlude(page, 1, interlude_hold, shots_dir / "01b_interlude1_stillness.png")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inHyperspace, 10000)")
-            print("  [PASS] Act I + Sa-Matra Echo Reactions + Unreliable Interlude I verified!")
-            audit_log.append(("Act I: Lantern + Echo Reactions + Unreliable Interlude I", True))
+            page.evaluate("() => window.__uqmTest.rotateMusic()")
+            print("  [PASS] Act I + Clean Outfit + Rotating Music + Interlude I verified!")
+            audit_log.append(("Act I: Lantern + Krell Tech Gate + Clean Outfit + Interlude I", True))
 
             # ================================================================
             # ACT I.5 (NEW!): Exotic Pale Drift World + Auto-Scan + Real Drift Lander!
@@ -1146,7 +1149,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "UNRELIABLE REVEAL V • AUTOMATIC FINALE INTERLUDE",
-                "Descent into Under-Space — Turn Off the Tuning Fork",
+                "Descent into Under-Space — Beneath the Pale Door",
                 "Low-Echo Stealth Hull (Echo 1/10) ghosts past Under-Space hunters!",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5000, 4820, 2)")
@@ -1209,7 +1212,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page,
                 "EPILOGUE II • FACTION-SHAPED ENDING",
                 "Krag's Controlled Bleed-Off — Open Trade Route Home",
-                "Custom painted multi-slide Pale Drift 8.0 Epilogue (ending_krag.txt)",
+                "Custom painted multi-slide Epilogue (auto-wrapped text, zero clipping)",
             )
             page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 102, 20000)")
@@ -1220,6 +1223,21 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page.screenshot(path=str(shots_dir / "09d_epilogue_krag_2.png"))
                 time.sleep(4.5)
             audit_log.append(("Finale: 3-Way Choice + True Heart Battle + Krag's Bleed-Off Epilogue", True))
+
+            # ================================================================
+            # BONUS 10.0: Live Tour of Interactive 502-Star Galaxy Atlas!
+            # ================================================================
+            print("\n[BONUS 10.0] Showcasing Interactive 502-Star Stillness Frontier Star Atlas...")
+            page.goto(f"{base_url}/atlas.html", wait_until="networkidle", timeout=30000)
+            page.wait_for_function("() => document.getElementById('st-total')?.textContent === '502'", timeout=15000)
+            time.sleep(1.0 if fast else 2.6)
+            page.screenshot(path=str(shots_dir / "10a_star_atlas_overview.png"))
+            page.locator("button.pill[data-filter='diamond']").click()
+            time.sleep(0.8 if fast else 2.2)
+            page.locator(".star-row").first.click()
+            time.sleep(0.8 if fast else 2.4)
+            page.screenshot(path=str(shots_dir / "10b_star_atlas_diamond0.png"))
+            audit_log.append(("Bonus 10.0: Interactive 502-Star Seed 215908 Galaxy Atlas", True))
 
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 

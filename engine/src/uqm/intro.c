@@ -71,7 +71,7 @@ typedef struct
 #define MAX_TEXT_LINES 15
 	TEXT TextLines[MAX_TEXT_LINES];
 	COUNT LinesCount;
-	char Buffer[512];
+	char Buffer[1024];
 	int MovieFrame;
 	int MovieEndFrame;
 	int InterframeDelay;
@@ -146,20 +146,93 @@ DrawTextEffect (TEXT *pText, Color Fore, Color Back, int Effect)
 	}
 }
 
-static COUNT
-ParseTextLines (TEXT *Lines, COUNT MaxLines, char* Buffer)
+static SIZE
+MeasureLineWidth (const char *Str)
 {
-	COUNT i;
-	const char* pEnd = Buffer + strlen (Buffer);
+	TEXT probe;
+	RECT r;
+	probe.align = ALIGN_LEFT;
+	probe.baseline.x = 0;
+	probe.baseline.y = 0;
+	probe.pStr = Str;
+	probe.CharCount = (COUNT)~0;
+	r = font_GetTextRect (&probe);
+	return r.extent.width;
+}
 
-	for (i = 0; i < MaxLines && Buffer < pEnd; ++i, ++Lines)
+static COUNT
+ParseTextLines (TEXT *Lines, COUNT MaxLines, char *Buffer, SIZE MaxWidth)
+{
+	COUNT i = 0;
+	char *pEnd = Buffer + strlen (Buffer);
+
+	while (i < MaxLines && Buffer < pEnd)
 	{
-		char* pTerm = strchr (Buffer, '\n');
+		char *pTerm = strchr (Buffer, '\n');
+		char *segEnd;
+		char *lineStart;
+
 		if (!pTerm)
 			pTerm = Buffer + strlen (Buffer);
-		*pTerm = '\0'; /* terminate string */
-		Lines->pStr = Buffer;
-		Lines->CharCount = ~0;
+		*pTerm = '\0'; /* terminate paragraph */
+		segEnd = pTerm;
+		lineStart = Buffer;
+
+		/* Word-wrap paragraph cleanly if pixel width exceeds MaxWidth */
+		while (i < MaxLines)
+		{
+			while (*lineStart == ' ')
+				++lineStart;
+
+			if (MaxWidth <= 0 || *lineStart == '\0'
+					|| MeasureLineWidth (lineStart) <= MaxWidth)
+			{
+				Lines[i].pStr = lineStart;
+				Lines[i].CharCount = (COUNT)~0;
+				++i;
+				break;
+			}
+			else
+			{
+				char *scan = lineStart;
+				char *lastGoodSpace = NULL;
+
+				while (scan < segEnd)
+				{
+					char *sp = strchr (scan, ' ');
+					if (!sp || sp >= segEnd)
+						break;
+					*sp = '\0';
+					if (MeasureLineWidth (lineStart) <= MaxWidth)
+					{
+						lastGoodSpace = sp;
+						*sp = ' ';
+						scan = sp + 1;
+					}
+					else
+					{
+						*sp = ' ';
+						break;
+					}
+				}
+
+				if (lastGoodSpace == NULL)
+				{
+					/* Single unbreakable token — emit as-is */
+					Lines[i].pStr = lineStart;
+					Lines[i].CharCount = (COUNT)~0;
+					++i;
+					break;
+				}
+
+				*lastGoodSpace = '\0';
+				Lines[i].pStr = lineStart;
+				Lines[i].CharCount = (COUNT)~0;
+				++i;
+				lineStart = lastGoodSpace + 1;
+			}
+		}
+
 		Buffer = pTerm + 1;
 	}
 	return i;
@@ -1112,12 +1185,17 @@ DoPresentation (void *pIS)
 		else if (strcmp (Opcode, "TFI") == 0)
 		{	/* text fade-in */
 			SIZE leading;
+			SIZE maxTextWidth;
 			COUNT i;
 			COORD y;
 			
 			utf8StringCopy (pPIS->Buffer, sizeof (pPIS->Buffer), pStr);
+			maxTextWidth = (pPIS->clip_r.extent.width > 0)
+					? pPIS->clip_r.extent.width : SCREEN_WIDTH;
+			if (maxTextWidth > RES_SCALE (24))
+				maxTextWidth -= RES_SCALE (24);
 			pPIS->LinesCount = ParseTextLines (pPIS->TextLines,
-					MAX_TEXT_LINES, pPIS->Buffer);
+					MAX_TEXT_LINES, pPIS->Buffer, maxTextWidth);
 			
 			Present_UnbatchGraphics (pPIS, TRUE);
 

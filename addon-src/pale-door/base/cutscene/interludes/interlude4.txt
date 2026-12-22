@@ -57,7 +57,8 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE IV: THE SHADOW MIRAGE
+TFI INTERLUDE IV:
+THE SHADOW MIRAGE
 
 #(Hold banner)
 WAIT 2200
@@ -78,8 +79,8 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI When the dark Spire above Alpha
-Plumbline shatters like heat shimmer,
+TFI When the Spire above Alpha
+Plumbline shatters like shimmer,
 it does not reveal a monster.
 
 #(Wait)
@@ -95,9 +96,9 @@ DRAW 6
 WAIT 300
 
 #(Beat 2)
-TFI It mirrors VANGUARD MK II -- plate
-for scorched plate, down to your own
-hull number and 2155 pitch.
+TFI It mirrors VANGUARD MK II --
+plate for scorched plate, down
+to your salvaged Precursor core.
 
 #(Wait)
 WAIT 3800
@@ -130,8 +131,8 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI The mirage is a future echo of your
-own ship, trapped in a closed loop
+TFI The mirage is a future echo of
+your own ship, trapped in a loop
 by an earlier Captain Reyes...
 
 #(Wait)
@@ -147,9 +148,9 @@ DRAW 6
 WAIT 300
 
 #(Beat 2)
-TFI ...who tried to slam the Pale Door
-shut from the inside. Force won't
-break this loop. Only tuning will.
+TFI ...who tried to force the Pale
+Door shut from inside. Force
+fails. Only tuning breaks it.
 
 #(Wait)
 WAIT 4000

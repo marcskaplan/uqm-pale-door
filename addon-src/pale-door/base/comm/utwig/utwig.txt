@@ -145,7 +145,7 @@ Such dissonance demands immediate silencing!
 I am Captain <% state.sis.getCaptainName() %> of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>. We came through the Pale Door to stop the Stillness.
 
 #(WOULD_BE_HAPPY_BUT)	utwig-026.ogg
-We grieve, Un-Erased Captain! Factor Krag siphoned our Veshari Tuning
+We grieve, Sa-Matra Captain! Factor Krag siphoned our Veshari Tuning
 Matrix to balance his frantic pressure-bleed spreadsheets, and the
 Static Cult locked it inside their lullaby jammer at Beta Orionis!
 Check the Dead Relay audit log, settle with Krag or decode the Cult's
@@ -279,8 +279,8 @@ THE TUNING MATRIX SINGS AGAIN -- AND NOT TOO LOUDLY!! Listen to
 Bell-Spire balance Krag's pressure bleed without waking Below! As
 promised, we transfer the Precursor HARMONIC CORE from
 <% comm.getStarName("Zeta Hyades", "bomb") %> directly aboard your
-Vanguard Mk II right now! Yet beware, Captain: your own hull rings at
-2155 pitch. The stronger you grow, the clearer Under-Space hears you!
+Vanguard Mk II right now! Yet beware, Captain: your salvaged keel rings
+at 2155 pitch. The stronger you grow, the clearer Under-Space hears you!
 
 #(OK_ATTACK_KOHRAH)	utwig-042.ogg
 WAIT!! LISTEN TO THAT CHORD!!

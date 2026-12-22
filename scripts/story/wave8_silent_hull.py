@@ -21,11 +21,11 @@ WAVE8_LANDER_OVERLAYS = {
             "and 3, then bring your evidence to Archivist Vance at Echo Vault!"
         ),
         (
-            "---- WITNESS LOG A2 -- VELA DRYDOCK INTERCEPT ----\n"
+            "---- WITNESS LOG A2 -- PRECURSOR SALVAGE INTERCEPT ----\n"
             "Encrypted Androsynth telemetry piggybacked on Warden 44-Null:\n"
-            "'Why did the Arilou panic in 2155? Because Captain Reyes survived\n"
-            "the Sa-Matra detonation out of phase. Vela built Vanguard Mk II as\n"
-            "a tuning fork -- and Laleel waited by the cellar door with a net.'"
+            "'Why did the Arilou panic in 2159? Because Earth salvaged the\n"
+            "wrecked Vanguard with Precursor relics and sent the Sa-Matra\n"
+            "veteran into the widening gap -- and Laleel waited with a net.'"
         ),
         (
             "---- ARCHIVIST VANCE -- DETECTIVE BOARD CALLOUT ----\n"
@@ -116,7 +116,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "stripped the loud cannons off Vanguard Mk II before coming here?!\n"
             "Look at your hull monitor, Captain Reyes. I'm not a Stillness warden.\n"
             "I'm YOU -- six months downstream, trapped in the Alpha Plumbline loop.\n"
-            "Every time I showed up guns blazing at Echo ten, my own tuning fork\n"
+            "Every time I showed up guns blazing at Echo ten, my own Precursor core\n"
             "triggered a reflex firefight. Thank god one version of us finally\n"
             "learned how to walk into a dark room quietly."
         ),
@@ -125,9 +125,9 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and\n"
             "Antimatter Bombs onto every bay, rang at Echo ten across the Drift,\n"
             "and tried to slam the Pale Door shut from the inside by brute force.\n"
-            "The rift bounced my own 2155 resonance right back at me and pinned\n"
-            "our hull in amber phase above Alpha Plumbline. Because you came in\n"
-            "silent -- Echo three or lower -- the loop can finally let go."
+            "The rift bounced our salvaged Precursor resonance right back at me and\n"
+            "pinned our hull in amber phase above Alpha Plumbline. Because you came\n"
+            "in silent -- Echo three or lower -- the loop can finally let go."
         ),
         "what_happens_now": "How do I break the loop permanently when I dive into Under-Space?",
         "HAPPENS_NOW": (
@@ -135,7 +135,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "Below go half-blind when your Echo stays at three or under! Shatter\n"
             "Abyssal Tethers Alpha, Beta, and Gamma, then fly to the True Heart\n"
             "at 500.0 : 615.0. Don't just detonate the Harmonic Core -- you'll\n"
-            "choose HOW to turn off the tuning fork: Laleel's airtight Seal,\n"
+            "choose HOW to quiet the Precursor core: Laleel's airtight Seal,\n"
             "Krag's messy Bleed-Off trade bridge, or the Static Cult's Lullaby."
         ),
         "what_about_you": "What happens to you -- my mirror hull -- once I leave Alpha Plumbline?",
@@ -146,7 +146,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "signet ring he fished out of the Amber Graveyard, BUY IT and show it\n"
             "to Caretaker Laleel. You deserve to hear her drop the plumbing jokes."
         ),
-        "bye_wars_over": "Standing down weapons, Mirror Reyes. I'll turn off the tuning fork the right way.",
+        "bye_wars_over": "Standing down weapons, Mirror Reyes. I'll quiet the Precursor core the right way.",
         "GOODBYE_WARS_OVER": (
             "Good flying, quiet me. Transmitting +2,000 RU and dropping the Spire\n"
             "projection now -- zero shots fired. Give Laleel, Krag, and the Cult\n"
@@ -173,10 +173,10 @@ WAVE8_DIALOGUE_OVERLAYS = {
         ),
         "FRIENDLY_EXPLANATION": (
             "Let Orz explain with *small nervous fingers*! Normal *campers* only\n"
-            "exist ONCE in *above space*! When you blew up the *big spiky toy*\n"
-            "in 2155, your brain stayed *sideways*, and now a *FOLDED CAMPER* copy\n"
-            "of your own ship is rattling Alpha Plumbline! Even the *sleepy teeth*\n"
-            "in the *amber museum* think a *double camper* is VERY RUDE!"
+            "exist ONCE in *above space*! When you rebuilt your *broken camper*\n"
+            "out of *Precursor toys* after 2155, a *FOLDED CAMPER* copy of your\n"
+            "ship got stuck rattling Alpha Plumbline! Even the *sleepy teeth* in\n"
+            "the *amber museum* think a *double camper* is VERY RUDE!"
         ),
         "SURE_LAND": (
             "YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!\n"
@@ -237,7 +237,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
     },
 
     # -------------------------------------------------------------------------
-    # CARETAKER LALEEL: SECRET 2155 RELIC CONFRONTATION + 33-MODULE BRIEFING
+    # CARETAKER LALEEL: SECRET 2155 RELIC CONFRONTATION + KRELL TECH BRIEFING
     # -------------------------------------------------------------------------
     "STARBASE_OVERRIDES": {
         "aliens_on_earth": "[SHOW 2155 VINDICATOR SIGNET] Krell fished my old 2155 bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.",
@@ -245,36 +245,35 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "...Set the ring on the table, Captain Reyes. Let me turn the kettle\n"
             "off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'\n\n"
             "Yes. In 2156 -- a year after you shattered the Sa-Matra -- pieces of\n"
-            "your original Vindicator fell straight through the cracked floor of\n"
+            "your original Vanguard fell straight through the cracked floor of\n"
             "QuasiSpace and froze in the Amber Graveyard. I was Warden Four back\n"
             "then. I went down in an unshielded skiff, pulled your bridge signet\n"
             "off the amber shelf, and stamped Order 44-Null over the whole incident\n"
             "so Earth would never see how badly the ceiling had split.\n\n"
-            "When the Pale Door snapped onto your Vanguard Mk II in 2159, I knew\n"
-            "it was my fault for leaving that cellar door half-latched. I kept\n"
-            "The Lantern's nightlight burning out of guilt, and I pushed you out\n"
-            "into the dark because I was too scared to go back downstairs myself.\n"
-            "Here -- take 3,000 RU from my locked Warden vault, and take the full\n"
-            "truth with you to the True Heart. Whether you choose my Seal, Krag's\n"
-            "Bleed-Off, or the Cult's Lullaby... I won't lie to you again."
+            "When the Pale Door pulled your Precursor-rebuilt Vanguard Mk II across\n"
+            "and slammed shut behind you, I knew it was my fault for leaving that\n"
+            "cellar door half-latched. I kept The Lantern's nightlight burning out\n"
+            "of guilt, and I pushed you out into the dark because I was too scared\n"
+            "to go back downstairs myself. Here -- take 3,000 RU from my locked\n"
+            "Warden vault, and take the full truth with you to the True Heart.\n"
+            "Whether you choose my Seal, Krag's Bleed-Off, or the Cult's Lullaby...\n"
+            "I won't lie to you again."
         ),
         "ABOUT_MODULES": (
-            "Good news from drydock, Captain: we tripled your refit catalog to\n"
-            "THIRTY-THREE hull modules! Alongside Hellfire Plasma and Antimatter\n"
-            "Bombs, you can cycle right through Phase Needles, Echo Beams, Ion\n"
-            "Disruptors, Graviton Flak, Void Torpedoes, Chmmr Prism Lances,\n"
-            "Abyssal Maws, Phase Cloaks, EMP Novas, Drone Bays, and Cryo-Pods!\n"
-            "Even better -- bolt on Acoustic Baffles, Faraday Shrouds, or Null-\n"
-            "Echo Skin to DROP your Sa-Matra Echo to 3 or lower. A silent hull\n"
-            "slips past Under-Space hunters and calms Alpha Plumbline peacefully!"
+            "Our drydock fits basic starter salvage right away -- Stasis Pods,\n"
+            "Salvage Bays, Fuel Cells, Drift Refineries, and Rift Repeaters.\n"
+            "Want the full 33-module Pale Drift arsenal -- Phase Needles, Railguns,\n"
+            "Prism Lances, Abyssal Maws, Phase Cloaks, Stealth Dampers, and Amber\n"
+            "Cores? Survey bio-data and Rare Worlds for Trader Krell and buy his\n"
+            "13 Tech Blueprints! And watch your Echo meter: Echo 3 or lower slips\n"
+            "past Under-Space hunters and calms Alpha Plumbline peacefully!"
         ),
         "RETURN_HELLO": (
-            "The Lantern docks are green, Captain. Check OUTFIT VANGUARD to browse\n"
-            "all 33 Pale Drift hull modules -- go loud with exotic heavy weapons,\n"
-            "or strip down and mount Stealth Dampers (Echo 3 or lower) to slip\n"
-            "past Under-Space hunters and parley calmly at Alpha Plumbline. And\n"
-            "if a frontier star dims to [STATIC], try visiting it -- your 2155\n"
-            "Vindicator still leaves ghosts on those dead frequencies."
+            "The Lantern docks are green, Captain. Check OUTFIT VANGUARD to fit\n"
+            "modules -- and trade bio-data or Rainbow, Diamond, and Black Worlds\n"
+            "with Trader Krell to unlock new Tech Blueprints and earn extra RU!\n"
+            "Mount Stealth Dampers (Echo 3 or lower) to slip past Under-Space\n"
+            "hunters, and inspect dimmed [STATIC] stars for 2155 salvage."
         ),
     },
 
@@ -290,19 +289,19 @@ WAVE8_DIALOGUE_OVERLAYS = {
         ),
         "HELLO_BEFORE_AMBUSH_2": (
             "Frozen Ark's Box #1 exposes Laleel's 2138 Warden cover-up. Dead\n"
-            "Relay's Box #2 catches the Arilou panicking over your 2155 Un-Erased\n"
-            "echo right beside Krag's Section 4 audit. And Penitent Wreck's Box #3\n"
-            "proves Krag secretly cooled The Lantern at a loss while Static Cult\n"
-            "noise held Under-Space back! Bring me 2+ Boxes + the Orz Membrane!"
+            "Relay's Box #2 catches the Arilou panicking over your salvaged\n"
+            "Precursor ship right beside Krag's Section 4 audit. And Penitent\n"
+            "Wreck's Box #3 proves Krag secretly cooled The Lantern at a loss while\n"
+            "Static Cult noise held Below back! Bring 2+ Boxes + the Orz Membrane!"
         ),
         "whats_my_reward": "[SYNTHESIZE EVIDENCE] We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!",
         "HERES_REWARD": (
             "Brilliant detective work, Captain Reyes! Lay those conflicting tapes\n"
             "side by side and the whole conspiracy snaps into focus: Laleel welded\n"
-            "the amber floor shut out of guilt, the Arilou panicked when your 2155\n"
-            "signature stayed Un-Erased, Krag's stingy spreadsheets were actually\n"
-            "subsidizing The Lantern's coolant, and the Static Cult's absurd poetry\n"
-            "was the only lullaby keeping Under-Space asleep!\n\n"
+            "the amber floor shut out of guilt, the Arilou panicked when your\n"
+            "rebuilt Precursor hull answered the widening gap, Krag's stingy\n"
+            "spreadsheets were actually subsidizing The Lantern's coolant, and the\n"
+            "Static Cult's absurd poetry was the only lullaby keeping Below asleep!\n\n"
             "Step into Faraday Chamber Zero -- we're braiding that Orz Phase\n"
             "Membrane into Portal Spawner #2: THE ABYSSAL SIPHON!"
         ),
@@ -323,11 +322,11 @@ WAVE8_DIALOGUE_OVERLAYS = {
     "TALKINGPET_OVERRIDES": {
         "HUMAN_PEP_TALK": (
             "[THE TRUE THRESHOLD HEART LOOMS AHEAD -- ALL THREE TETHERS SHATTERED!]\n"
-            "Your Vanguard Mk II's hull stops vibrating at 2155 pitch for a single\n"
+            "Your Vanguard Mk II's Precursor keel stops vibrating for a single\n"
             "heart-stopping second as the Fused Harmonic Core locks onto the Heart.\n"
             "Inside your helm, the Echo Translator opens a crystal-clear harmonic\n"
-            "manifold: 'THREE FACTIONS TAUGHT YOU HOW THIS CELLAR WORKS, UN-ERASED\n"
-            "CAPTAIN. BEFORE WE ENGAGE THE HEART AND TURN OFF THE TUNING FORK,\n"
+            "manifold: 'THREE FACTIONS TAUGHT YOU HOW THIS CELLAR WORKS, CAPTAIN.\n"
+            "BEFORE WE ENGAGE THE HEART AND QUIET THE PRECURSOR CORE,\n"
             "CHOOSE WHOSE PHILOSOPHY WE WRITE INTO THE SIPHON!'"
         ),
         "compel_urquan": "[LALEEL'S SEAL] Lock the Pale Door permanently -- seal Under-Space airtight so the Drift stays safe forever, even if we stay trapped here.",
@@ -347,13 +346,13 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "the Pale Door stays open as a working bridge home to Earth!\n"
             "NOW STRIKE THE TRUE HEART AND OPEN THE LANE!'"
         ),
-        "im_scared": "[STATIC CULT'S LULLABY] Tune the Heart to the Cult's white-noise chord -- sever your 2155 echo and broker a quiet, dreaming truce with Below!",
+        "im_scared": "[STATIC CULT'S LULLABY] Tune the Heart to the Cult's white-noise chord -- quiet your 2155 resonance and broker a gentle, dreaming truce with Below!",
         "STUPID_FOP": (
             "THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!\n"
             "'Zero triumphalism, zero explosions -- pure gentle snow across all\n"
-            "three realms. Your 2155 echo dissolves into harmless counter-phase,\n"
-            "the Amber Graveyard exhales in peace, and Below goes back to sleep\n"
-            "beside a whisper-quiet Pale Door. NOW STRIKE THE TRUE HEART!'"
+            "three realms. Your Precursor keel's resonance dissolves into calm\n"
+            "counter-phase, the Amber Graveyard exhales in peace, and Below goes\n"
+            "back to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'"
         ),
     },
 }
@@ -366,17 +365,17 @@ FACTION_EPILOGUES = [
     {
         "slug": "ending_laleel",
         "title": "Epilogue I — Laleel's Seal (Safe, Trapped)",
-        "wave": "Pale Drift 8.0 · Ending A",
+        "wave": "Pale Drift 10.0 · Ending A",
         "image": "/img/ending-laleel.jpg",
         "music": "addons/pale-door/base/music/space-sanctuary.ogg",
         "panels": [
             {
-                "frame": 3,  # epilogue-003.png (Turning off the Tuning Fork)
+                "frame": 3,  # epilogue-003.png (Silencing the Precursor Core)
                 "tfc": "FCA030",
-                "heading": "EPILOGUE I: LALEEL'S SEAL",
+                "heading": "EPILOGUE I:\nLALEEL'S SEAL",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou chose Caretaker Laleel's path:\nclose the cellar door for good.", 3800),
-                    ("The Fused Harmonic Core collapsed\nyour 2155 tuning-fork pitch into\nan unbreakable amber-gold lock.", 3800),
+                    ("The Fused Harmonic Core collapsed\nyour Precursor keel's resonance\ninto an amber-gold lock.", 3800),
                 ],
             },
             {
@@ -401,14 +400,14 @@ FACTION_EPILOGUES = [
     {
         "slug": "ending_krag",
         "title": "Epilogue II — Krag's Controlled Bleed-Off (Open Trade Route Home)",
-        "wave": "Pale Drift 8.0 · Ending B",
+        "wave": "Pale Drift 10.0 · Ending B",
         "image": "/img/ending-krag.jpg",
         "music": "addons/pale-door/base/cutscene/ending/victoryf.ogg",
         "panels": [
             {
-                "frame": 3,  # epilogue-003.png (Tuning Fork rewriting the Siphon)
+                "frame": 3,  # epilogue-003.png (Rewriting the Siphon)
                 "tfc": "E87828",
-                "heading": "EPILOGUE II: KRAG'S BLEED-OFF",
+                "heading": "EPILOGUE II:\nKRAG'S BLEED-OFF",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou trusted Factor Krag's frantic\nSection 4 pressure spreadsheets.", 3800),
                     ("Instead of slamming the rift shut,\nyou rewrote the Abyssal Siphon as\na permanent vented highway.", 3800),
@@ -427,7 +426,7 @@ FACTION_EPILOGUES = [
                 "frame": 4,  # epilogue-004.png (Coalition Crossing Home)
                 "tfc": "50A8E8",
                 "beats": [
-                    ("Your 2155 echo vanished, the\nAmber Graveyard stabilized, and\nVanguard Mk II flew home to Sol!", 4000),
+                    ("Your Precursor core fell silent,\nthe Amber Graveyard steadied, and\nVanguard Mk II flew home to Sol!", 4000),
                     ("Not a spotless miracle -- just a\nworking, tariff-laden bridge kept\nrunning by stubborn engineers.", 4200),
                 ],
             },
@@ -436,17 +435,17 @@ FACTION_EPILOGUES = [
     {
         "slug": "ending_static",
         "title": "Epilogue III — The Static Cult's Lullaby (Quiet Truce Below)",
-        "wave": "Pale Drift 8.0 · Ending C",
+        "wave": "Pale Drift 10.0 · Ending C",
         "image": "/img/ending-static.jpg",
         "music": "addons/pale-door/base/music/space-abyss.ogg",
         "panels": [
             {
                 "frame": 5,  # epilogue-005.png (Amber Graveyard at Rest)
                 "tfc": "7860C8",
-                "heading": "EPILOGUE III: THE LULLABY TRUCE",
+                "heading": "EPILOGUE III:\nTHE LULLABY TRUCE",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou chose neither blast nor wall\n-- you chose the Cult's lullaby.", 3800),
-                    ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, erasing your 2155 pitch.", 3800),
+                    ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, quieting your 2155 keel.", 3800),
                 ],
             },
             {

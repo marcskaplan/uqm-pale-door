@@ -449,10 +449,10 @@ Falayalaralfali
 devices
 
 #(Quasi Portal)
-Pale Door Key
+Pale Key
 
 #(Talking Pet)
-Echo Translator
+Echo Link
 
 #(Utwig Bomb)
 Harmonic Core
@@ -464,22 +464,22 @@ Abyssal Siphon
 Chime Sphere
 
 #(Aqua Helix)
-Resonance Helix
+Echo Helix
 
 #(Clear Spindle)
 Crystal Spindle
 
 #(Broken Ultron)
-Tuning Fragment
+Tuning Shard
 
 #(Broken Ultron)
-Tuning Fragment
+Tuning Shard
 
 #(Broken Ultron)
-Tuning Fragment
+Tuning Shard
 
 #(Perfect Ultron)
-Veshari Tuning Matrix
+Tuning Matrix
 
 #(Shofixti Maidens)
 Spore Pod
@@ -488,46 +488,46 @@ Spore Pod
 Static Beacon
 
 #(Burvix Caster)
-Korrak Carrier Log
+Korrak Log
 
 #(1 DataPlate)
-Anchor Log I
+Anchor Log1
 
 #(2 DataPlate)
-Anchor Log II
+Anchor Log2
 
 #(3 DataPlate)
-Anchor Log III
+Anchor Log3
 
 #(Taalo Shield)
-Orz Phase Membrane
+Orz Membrane
 
 #(Egg Case)
-Fatigue Black Box
+Black Box
 
 #(Egg Case)
-Fatigue Black Box
+Black Box
 
 #(Egg Case)
-Fatigue Black Box
+Black Box
 
 #(Syreen Shuttle)
 Echo Shuttle
 
 #(VUX Beast)
-Drift Specimen
+Drift Sample
 
 #(Destruct Code)
-Override Cipher
+Cipher Key
 
 #(Warp Pod)
 Anchor Core
 
 #(Wimbli's Trident)
-Precursor Tuning
+Rift Tuning
 
 #(Glowing Rod)
-Rift Filament
+Rift Coil
 
 #(Moon Base)
 Rift Relay

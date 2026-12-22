@@ -244,7 +244,7 @@ def build_reader_json():
         ("interlude2",    "Interlude II — Act II: The Siphon Conspiracy",         "base/cutscene/interludes/interlude2.txt",    "Mid-Game Act II","/img/cutscene-anchors.jpg"),
         ("interlude3",    "Interlude III — Act II Climax: The Amber Graveyard",   "base/cutscene/interludes/interlude3.txt",    "Big Reveal",     "/img/cutscene-intro-realms.jpg"),
         ("interlude4",    "Interlude IV — Act III: The Shadow Mirage",            "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
-        ("interlude5",    "Interlude V — Finale: Turn Off the Tuning Fork",       "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
+        ("interlude5",    "Interlude V — Finale: Silence the Precursor Core",       "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
         ("ending_laleel", "Epilogue I — Laleel's Seal (Safe, Trapped)",           "base/cutscene/ending/ending_laleel.txt",     "Ending A · 8.0", "/img/ending-laleel.jpg"),
         ("ending_krag",   "Epilogue II — Krag's Bleed-Off (Open Trade Route)",    "base/cutscene/ending/ending_krag.txt",       "Ending B · 8.0", "/img/ending-krag.jpg"),
         ("ending_static", "Epilogue III — Static Cult's Lullaby (Quiet Truce)",   "base/cutscene/ending/ending_static.txt",     "Ending C · 8.0", "/img/ending-static.jpg"),

@@ -163,7 +163,7 @@ You pulled humanity 40,000 light-years out of Sol like lab mice! You're no bette
 Would humanity have kept its sanity if we admitted our own skiffs rot
 in an amber graveyard directly beneath QuasiSpace? Laleel chose exile
 at The Lantern to tend the nightlight. We chose silence -- until your
-loud little tuning fork dragged every skeleton out of the cellar.
+salvaged Precursor hull dragged every skeleton out of the cellar.
 
 #(bug_eyed_fruitcakes)
 Enough riddles! You silver-eyed meddlers dragged my crew across the galaxy for the last time!
@@ -329,7 +329,7 @@ Magnificent! Look at that un-dimmed Precursor alloy -- still thrumming with Anch
 The Sleepers are waking up already! Hold steady while we anchor Falayalaralfali and tune your coils...
 
 #(GIVE_PORTAL)	arilou-049.ogg
-Take this silver Portal Spawner, Un-Erased Captain -- and know the
+Take this silver Portal Spawner, Sa-Matra Captain -- and know the
 price we hid from Sol. Every jump you abuse through QuasiSpace shakes
 the amber ceiling and dims another frontier star into static.
 

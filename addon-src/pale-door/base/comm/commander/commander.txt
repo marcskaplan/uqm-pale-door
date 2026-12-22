@@ -12,7 +12,7 @@ Transferring emergency fuel now.
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
 Easy, Captain -- wipe your boots on the airlock mat and hold fire!
 Caretaker Laleel here, minding The Lantern. You just rattled every pipe
-in the sector tearing through that draft from forty thousand light-years
+in the sector tearing through that gap from forty thousand light-years
 away. Spatial shear peeled your Orion-Arm weapons clean off the ribs.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
@@ -100,19 +100,19 @@ for just 3 fuel to slip directly into QuasiSpace and ride our 15-portal web acro
 Two Arilou Skiffs are already flying your wing.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-Don't play modest with an old housekeeper, Captain. When you shattered
-the Sa-Matra back in 2155, a sliver of that blast stayed stuck behind
-your ears -- permanently out of phase with normal space. Earth and the
-Chmmr didn't build Vanguard Mk II as a monument in Vela; they built a
-tuning fork, and your skull is the biological key stabilizing its drive.
+I know your ship, Captain -- and I know your record against the Ur-Quan
+and the Sa-Matra in 2155. When that blast left a dead wasteland and a
+widening gap in space, Earth salvaged your shattered Vanguard wreck and
+fused it with Precursor artifacts to rebuild Vanguard Mk II -- then
+picked the one veteran captain seasoned enough to investigate the tear.
 
 #(URQUAN_LEFT) commander-026.ogg
-In 2159, the Pale Door didn't grab you by bad luck -- it snapped onto
-your 2155 pitch like a magnet the second you lit the drive. Our Arilou
-Waystation wasn't caught by accident either; we tried to intercept you
-before you crossed the cellar threshold, and got dragged right in with
-you. Now we've got drafts in the ceiling and houseguests who refuse to
-take their shoes off.
+Only the Pale Door didn't wait for a polite survey! Something about YOU
+and that Precursor-rebuilt hull answered the widening gap the moment you
+approached. It pulled Vanguard Mk II straight through and slammed shut
+behind you! Our Arilou Waystation tried to intercept you at the rim and
+got dragged right across in your wake. Now we've got drafts in the
+ceiling and houseguests who refuse to take their shoes off.
 
 #(BASE_ON_MOON) commander-027.ogg
 To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.
@@ -197,9 +197,9 @@ Fair winds, Captain -- report back once you've surveyed the Tether.
 #(STARBASE_WILL_BE_READY) commander-047.ogg
 Come dock at The Lantern, have a mug of warm tea, and let me patch the
 plumbing on your Mk II hull. You can sell mined ore here, refine fuel
-inside MANIFEST -> CARGO, or bolt on loud Drift weapons -- though fair
-warning: the louder you outfit that tuning fork, the easier it is for
-downstairs to hear you. Start with the Dead Relay and Factor Krag.
+inside MANIFEST -> CARGO, and unlock exotic Drift blueprints by trading
+with Trader Krell -- though fair warning: the louder you outfit that
+Precursor keel, the easier it is for downstairs to hear you.
 
 #(overthrow_evil_aliens) 
 We will outthink the Bleed, Laleel. Ride QuasiSpace, gather the Five Anchors, and learn every secret this Drift hides.

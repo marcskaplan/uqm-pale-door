@@ -76,8 +76,8 @@ DRAW 1
 WAIT 250
 
 #(Title beat 2)
-TFI Pale Drift 8.0 -- Silent Hull, Loud Ghosts
-An original sequel on UQM MegaMod 0.8.5
+TFI Pale Drift 10.0 -- Atlas & Horizon
+An original sequel on UQM 0.8.5
 
 #(Wait)
 WAIT 2800
@@ -126,12 +126,12 @@ DRAW 0
 FTC 600
 
 #(Beat 1)
-TFI Year 2155. When your Vindicator
-shattered the Sa-Matra, an impossible
-echo clung to your neural signature.
+TFI Year 2155. The Sa-Matra
+shattered -- leaving that sector
+a scarred, dead wasteland.
 
 #(Wait)
-WAIT 3800
+WAIT 3600
 
 #(Fade text)
 TFO
@@ -143,9 +143,9 @@ DRAW 0
 WAIT 350
 
 #(Beat 2)
-TFI You are the Un-Erased: the only
-living mind permanently out of phase
-with normal space.
+TFI In the wreckage, a pale silver
+gap slowly began widening,
+swallowing every survey probe.
 
 #(Wait)
 WAIT 3600
@@ -172,9 +172,9 @@ DRAW 1
 FTC 600
 
 #(Beat 1)
-TFI In Vela, Earth and the Chmmr did not
-build a monument -- they built a
-tuning fork: VANGUARD MK II.
+TFI Earth salvaged your ruined
+Vanguard and fused it with
+Precursor relics: VANGUARD MK II.
 
 #(Wait)
 WAIT 3800
@@ -189,9 +189,9 @@ DRAW 1
 WAIT 350
 
 #(Beat 2)
-TFI In 2159, the rift did not grab you
-by accident. It snapped onto your
-frequency like a magnet.
+TFI Your veteran instincts from the
+Ur-Quan war made you the only
+captain trusted to explore it.
 
 #(Wait)
 WAIT 3800
@@ -218,9 +218,9 @@ DRAW 2
 FTC 600
 
 #(Beat 1)
-TFI The Arilou Waystation dragged into
-your wake wasn't unlucky -- it was
-trying to intercept you first.
+TFI As you probed the widening gap,
+it surged -- answering something
+in you and the Precursor hull.
 
 #(Wait)
 WAIT 3800
@@ -235,9 +235,9 @@ DRAW 2
 WAIT 350
 
 #(Beat 2)
-TFI Spatial shear tore your Orion-Arm
-weapons bare, hurling your scarred
-hull forty thousand light-years.
+TFI The Pale Door pulled you across,
+slammed shut behind you, and
+sheared your weapons bare.
 
 #(Wait)
 WAIT 3600
@@ -264,9 +264,9 @@ DRAW 3
 FTC 600
 
 #(Beat 1)
-TFI Only one warm, amber nightlight
-shone in the uncharted dark ahead:
-THE LANTERN.
+TFI Forty thousand light-years from
+home, one warm amber light
+shone ahead: THE LANTERN.
 
 #(Wait)
 WAIT 3600
@@ -281,9 +281,9 @@ DRAW 3
 WAIT 350
 
 #(Beat 2)
-TFI Dock with its tired keeper. Rebuild
-the tuning fork. And learn why
-something downstairs knows your pitch.
+TFI Dock with its tired keeper.
+Rebuild your ship. And learn
+why the gap chose your hull.
 
 #(Wait)
 WAIT 3800

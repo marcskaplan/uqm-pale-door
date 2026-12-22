@@ -688,8 +688,7 @@ InitGameStructures (void)
 	GLOBAL (ModuleCost[FUEL_TANK]) = 500 / MODULE_COST_SCALE;
 	GLOBAL (ModuleCost[DYNAMO_UNIT]) = 2000 / MODULE_COST_SCALE;
 	GLOBAL (ModuleCost[GUN_WEAPON]) = 2000 / MODULE_COST_SCALE;
-	/* Pale Drift 5.0: Antimatter Bomb Thrower + Aegis Arc engineered at The Lantern! */
-	GLOBAL (ModuleCost[ANTIMISSILE_DEFENSE]) = 3000 / MODULE_COST_SCALE;
+	/* Pale Drift 10.0: Start on basic Lantern salvage; earn exotic tech by trading with Trader Krell! */
 
 	GLOBAL_SIS (NumLanders) = 2;
 
@@ -734,12 +733,23 @@ InitGameStructures (void)
 			SET_GAME_STATE (STARBASE_AVAILABLE, 1);
 			SET_GAME_STATE (STARBASE_VISITS, 1);
 
-			/* Unlock Krell's exotic Pale Drift blueprints for mid/late chapters */
+			/* Stage Trader Krell Tech Blueprints cleanly across Chapters 2..5 */
 			GLOBAL (ModuleCost[BLASTER_WEAPON]) = 4000 / MODULE_COST_SCALE;
-			GLOBAL (ModuleCost[CANNON_WEAPON]) = 6000 / MODULE_COST_SCALE;
-			GLOBAL (ModuleCost[TRACKING_SYSTEM]) = 5000 / MODULE_COST_SCALE;
-			GLOBAL (ModuleCost[HIGHEFF_FUELSYS]) = 1000 / MODULE_COST_SCALE;
-			GLOBAL (ModuleCost[SHIVA_FURNACE]) = 4000 / MODULE_COST_SCALE;
+			SET_GAME_STATE (IMPROVED_LANDER_SPEED, 1);
+			GLOBAL (ModuleCost[ANTIMISSILE_DEFENSE]) = 4000 / MODULE_COST_SCALE;
+			if (chap >= 3)
+			{
+				GLOBAL (ModuleCost[HIGHEFF_FUELSYS]) = 1000 / MODULE_COST_SCALE;
+				GLOBAL (ModuleCost[TRACKING_SYSTEM]) = 5000 / MODULE_COST_SCALE;
+				SET_GAME_STATE (IMPROVED_LANDER_CARGO, 1);
+				SET_GAME_STATE (IMPROVED_LANDER_SHOT, 1);
+				SET_GAME_STATE (LANDER_SHIELDS,
+						(1 << BIOLOGICAL_DISASTER) | (1 << EARTHQUAKE_DISASTER));
+			}
+			if (chap >= 4)
+			{
+				PD8_UnlockAllKrellTech ();
+			}
 
 			if (chap == 2)
 			{
@@ -1318,7 +1328,7 @@ PD5_CheckHyperSpaceEcho (void)
 		return NULL;
 
 	if (inUnderSpace ())
-		whisper = "..2155.. WE HEAR THE TUNING FORK..";
+		whisper = "..2155.. WE HEAR THE PRECURSOR KEEL..";
 	else if (echo >= 8)
 		whisper = "..STATIC FAILING.. ECHO TOO LOUD..";
 	else if (echo >= 6)
@@ -1394,7 +1404,7 @@ PD8_GetStaticPhantomHail (int slot)
 {
 	static const char *const hails[PD5_MAX_SILENCE_STARS] =
 	{
-		"2155: REYES.. NEVER LEFT VELA..",
+		"2155: REYES.. THE GAP CLOSED..",
 		"2155: SA-MATRA STILL RINGING..",
 		"2155: WHO KNOCKED AIRLOCK 2?",
 		"2155: LALEEL SEALED IT IN 2138",
@@ -1404,7 +1414,7 @@ PD8_GetStaticPhantomHail (int slot)
 		"2155: KRAG KEPT VALVES OPEN..",
 		"2155: BELOW HEARS LOUD HULLS..",
 		"2155: NOT TWO CAMPERS, ORZ..",
-		"2155: TURN OFF THE TUNING FORK",
+		"2155: QUIET THE PRECURSOR CORE",
 		"2155: ..CARRIER LOST.. SILENCE"
 	};
 	int idx = slot;

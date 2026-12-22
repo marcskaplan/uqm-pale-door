@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --panel: #0c1226;
+      --panel-2: #111936;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --cyan: #38bdf8;
+      --violet: #c084fc;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      background: radial-gradient(circle at 25% 15%, #0e1633 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(8, 12, 28, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle, #fde68a, #f59e0b 65%, transparent);
+      box-shadow: 0 0 12px #fbbf24;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); transition: 0.15s ease;
+    }
+    .btn:hover { border-color: rgba(148, 163, 184, 0.55); background: #182348; }
+    .btn-gold { border-color: rgba(251, 191, 36, 0.5); color: #fde68a; background: rgba(251, 191, 36, 0.12); }
+    .btn-cyan { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      min-height: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      html, body { height: auto; overflow: auto; }
+      .layout { grid-template-columns: 1fr; overflow: visible; }
+      aside { max-height: 46vh; }
+      main { height: 65vh; }
+    }
+
+    aside {
+      background: rgba(10, 15, 32, 0.94);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .controls {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #060a18;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+    .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill {
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: #0a1024; color: var(--muted);
+      cursor: pointer; transition: 0.15s;
+    }
+    .pill.active { color: #fff; background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); }
+    .pill[data-filter="diamond"].active { background: rgba(56, 189, 248, 0.28); border-color: #67e8f9; color: #cffafe; }
+    .pill[data-filter="black"].active { background: rgba(192, 132, 252, 0.26); border-color: #c084fc; color: #f3e8ff; }
+    .pill[data-filter="rainbow"].active { background: rgba(251, 191, 36, 0.24); border-color: #fbbf24; color: #fef3c7; }
+    .pill[data-filter="plot"].active { background: rgba(52, 211, 153, 0.24); border-color: #34d399; color: #d1fae5; }
+    .pill[data-filter="krell"].active { background: rgba(251, 146, 60, 0.24); border-color: #fb923c; color: #ffedd5; }
+
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      font-size: 11px; text-align: center;
+    }
+    .stat-box {
+      background: rgba(15, 23, 48, 0.85); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 4px;
+    }
+    .stat-box strong { display: block; font-size: 13px; color: #fff; }
+    .stat-box span { color: var(--muted); font-size: 10px; }
+
+    .star-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .star-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(15, 23, 46, 0.58);
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .star-row:hover { border-color: rgba(148, 163, 184, 0.35); background: rgba(24, 35, 68, 0.82); }
+    .star-row.selected { border-color: var(--cyan); background: rgba(14, 116, 144, 0.25); }
+    .star-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .star-name { font-weight: 700; font-size: 13px; color: #f8fafc; }
+    .star-coord { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--gold); }
+    .star-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .badge {
+      display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;
+      margin-right: 4px; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .b-diamond { background: rgba(34, 211, 238, 0.22); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
+    .b-black { background: rgba(192, 132, 252, 0.22); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+    .b-rainbow { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .b-plot { background: rgba(52, 211, 153, 0.20); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .b-krell { background: rgba(251, 146, 60, 0.22); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.45); }
+    .b-static { background: rgba(148, 163, 184, 0.20); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.45); }
+    .b-cool { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #030611;
+    }
+    #atlas-canvas {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      display: block;
+      cursor: grab;
+    }
+    #atlas-canvas:active { cursor: grabbing; }
+
+    .map-overlay-top {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .legend {
+      pointer-events: auto;
+      background: rgba(7, 11, 26, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex; flex-wrap: wrap; gap: 10px 14px;
+      font-size: 11px; color: #cbd5e1;
+      backdrop-filter: blur(6px);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .zoom-controls {
+      pointer-events: auto;
+      display: flex; gap: 6px;
+    }
+    .zoom-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(10, 15, 32, 0.9);
+      color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .zoom-btn:hover { border-color: var(--cyan); }
+
+    .inspector {
+      position: absolute; bottom: 14px; right: 14px; width: min(390px, calc(100% - 28px));
+      background: rgba(9, 14, 30, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+    }
+    .inspector h2 { font-size: 16px; color: #fff; margin-bottom: 2px; display: flex; justify-content: space-between; align-items: baseline; }
+    .inspector .coords { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--gold); }
+    .inspector .meta { font-size: 12px; color: var(--muted); margin: 5px 0 9px; line-height: 1.45; }
+    .inspector .reward {
+      font-size: 12px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 7px;
+      padding: 6px 9px; margin-bottom: 9px;
+    }
+    .planet-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .p-chip {
+      font-size: 11px; padding: 3px 7px; border-radius: 6px;
+      background: rgba(30, 41, 75, 0.85); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    .p-chip.rare { border-color: #67e8f9; color: #cffafe; background: rgba(8, 145, 178, 0.28); font-weight: 600; }
+    .p-chip.obsidian { border-color: #c084fc; color: #f3e8ff; background: rgba(126, 34, 206, 0.32); font-weight: 600; }
+    .p-chip.rainbow { border-color: #fbbf24; color: #fef3c7; background: rgba(217, 119, 6, 0.32); font-weight: 600; }
+    .p-chip.rich { border-color: #34d399; color: #d1fae5; background: rgba(16, 185, 129, 0.22); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Stillness Frontier Star Atlas</h1>
+        <p>UQM: Beyond the Pale Door 10.0 · Live Seed 215908 · All 502 Systems, 26 Rare Worlds &amp; Story Hubs</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-cyan" href="/img/stillness-frontier-atlas.png" download="Stillness_Frontier_Star_Atlas_Seed_215908.png">Download High-Res PNG Map</a>
+      <a class="btn btn-gold" href="/">Launch Game</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div class="controls">
+        <input id="search" class="search-box" type="search" placeholder="Search star, planet type (Emerald, Treasure, Diamond...), or coord..." />
+        <div class="filters" id="filter-bar">
+          <button class="pill active" data-filter="cool">Highlights &amp; Cool Worlds</button>
+          <button class="pill" data-filter="diamond">Diamond (8)</button>
+          <button class="pill" data-filter="black">Black (8)</button>
+          <button class="pill" data-filter="rainbow">Rainbow (10)</button>
+          <button class="pill" data-filter="plot">Story &amp; Factions</button>
+          <button class="pill" data-filter="krell">Trader Krell</button>
+          <button class="pill" data-filter="rich">Rich / Gem Worlds</button>
+          <button class="pill" data-filter="static">[STATIC] (12)</button>
+          <button class="pill" data-filter="all">All 502 Stars</button>
+        </div>
+        <div class="stats-strip" id="stats-strip">
+          <div class="stat-box"><strong id="st-total">502</strong><span>Systems</span></div>
+          <div class="stat-box"><strong id="st-wonders">26</strong><span>Rare Wonders</span></div>
+          <div class="stat-box"><strong id="st-shown">0</strong><span>Filtered</span></div>
+          <div class="stat-box"><strong id="st-portals">15</strong><span>QS Portals</span></div>
+        </div>
+      </div>
+      <div class="star-list" id="star-list">Loading Stillness Frontier telemetry...</div>
+    </aside>
+
+    <main>
+      <canvas id="atlas-canvas"></canvas>
+      <div class="map-overlay-top">
+        <div class="legend">
+          <span class="leg-item"><span class="leg-swatch" style="background:#34d399;box-shadow:0 0 6px #34d399;"></span>Story / Faction Hub</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>Prism-Diamond World (+750 Cr / +4k RU)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#c084fc;box-shadow:0 0 6px #c084fc;"></span>Obsidian Black World (+1k Cr / +5.5k RU)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>Rainbow World (+500 Cr / +2.5k RU)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#fb923c;"></span>Trader Krell</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#60a5fa;border:1px solid #fff;"></span>QuasiSpace Portal</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>[STATIC] Frontier</span>
+        </div>
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+          <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+          <button class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="width:auto;padding:0 10px;font-size:12px;">Reset</button>
+        </div>
+      </div>
+
+      <div class="inspector" id="inspector">
+        <h2><span id="ins-name">Select any star system</span><span class="coords" id="ins-coords">000.0 : 000.0</span></h2>
+        <div id="ins-badges"></div>
+        <div class="meta" id="ins-desc">Click any star on the chart or list to inspect its exact Seed 215908 coordinates, planets, Trader Krell payouts, hull blueprint unlocks, and story significance. Scroll to zoom · Drag to pan.</div>
+        <div class="reward" id="ins-reward" style="display:none;"></div>
+        <div class="planet-chips" id="ins-planets"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STAR_COLORS = ['#60a5fa', '#4ade80', '#fb923c', '#f87171', '#f8fafc', '#facc15', '#22d3ee'];
+    const RICH_TYPES = new Set([
+      'Lattice-Sapphire', 'Crimson-Quartz', 'Pale-Opal', 'Gilded-Vein',
+      'Precursor-Relic', 'Aether-Bloom', 'Viridian-Reef', 'Pelagic-Drift',
+      'Luminous-Brine', 'Stillness-Touched', 'Rift-Glass', 'Resonant-Loam',
+      'Abyssal-Azure', 'Mycelial-Spore', 'Spore-Canopy',
+      'Rainbow World', 'Prism-Diamond World', 'Obsidian Black World'
+    ]);
+
+    let atlas = null;
+    let currentFilter = 'cool';
+    let searchQuery = '';
+    let selectedStar = null;
+    let hoveredStar = null;
+
+    // Camera state in universe coordinates [0..10000]
+    let cam = { cx: 5000, cy: 5000, zoom: 1.0 };
+    let drag = { active: false, x: 0, y: 0, cx: 5000, cy: 5000, moved: false };
+
+    const canvas = document.getElementById('atlas-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function fmtCoord(x, y) {
+      return `${(x / 10).toFixed(1)} : ${(y / 10).toFixed(1)}`;
+    }
+
+    function matchesFilter(s) {
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        const hay = `${s.name} ${s.role || ''} ${s.notes || ''} ${s.region || ''} ${fmtCoord(s.x, s.y)} ${(s.planets || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'diamond') return s.diamond >= 0;
+      if (currentFilter === 'black') return s.black >= 0;
+      if (currentFilter === 'rainbow') return s.category === 'rainbow';
+      if (currentFilter === 'plot') return s.category === 'plot' || s.category === 'faction';
+      if (currentFilter === 'krell') return s.category === 'krell';
+      if (currentFilter === 'static') return s.silence >= 0;
+      if (currentFilter === 'rich') return s.hasRichWorld || s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow';
+      // 'cool' highlights
+      return s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'plot' || s.category === 'faction' || s.category === 'krell' || s.silence >= 0;
+    }
+
+    function starPriority(s) {
+      if (s.plot === 1) return 0; // The Lantern
+      if (s.diamond === 0 || s.black === 0) return 1; // Hull unlock wonders
+      if (s.category === 'plot') return 2;
+      if (s.category === 'faction') return 3;
+      if (s.diamond >= 0) return 4;
+      if (s.black >= 0) return 5;
+      if (s.category === 'rainbow') return 6;
+      if (s.category === 'krell') return 7;
+      if (s.silence >= 0) return 8;
+      if (s.hasRichWorld) return 9;
+      return 10;
+    }
+
+    function worldToScreen(wx, wy) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const pad = 48;
+      const scale = Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
+      const sx = w / 2 + (wx - cam.cx) * scale;
+      // UQM Y grows UPWARD (0=bottom, 10000=top)
+      const sy = h / 2 - (wy - cam.cy) * scale;
+      return { x: sx, y: sy, scale };
+    }
+
+    function screenToWorld(sx, sy) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const pad = 48;
+      const scale = Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
+      return {
+        x: cam.cx + (sx - w / 2) / scale,
+        y: cam.cy - (sy - h / 2) / scale,
+        scale,
+      };
+    }
+
+    function draw() {
+      if (!atlas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#030611';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle sector nebulae matching battle.c regional music sectors
+      const regions = [
+        { name: 'NORTHERN STILL ZONE', x0: 0, y0: 4700, x1: 10000, y1: 10000, fill: 'rgba(136, 19, 55, 0.08)', stroke: 'rgba(251, 113, 133, 0.16)' },
+        { name: 'EASTERN CHIME REACHES', x0: 5500, y0: 2400, x1: 10000, y1: 4700, fill: 'rgba(16, 185, 129, 0.06)', stroke: 'rgba(52, 211, 153, 0.15)' },
+        { name: 'CENTRAL FOUNDRY RIM', x0: 2900, y0: 1700, x1: 5500, y1: 4700, fill: 'rgba(245, 158, 11, 0.06)', stroke: 'rgba(251, 191, 36, 0.15)' },
+        { name: 'WESTERN ECHO FRONTIER', x0: 0, y0: 2000, x1: 2900, y1: 4700, fill: 'rgba(139, 92, 246, 0.07)', stroke: 'rgba(167, 139, 250, 0.16)' },
+        { name: 'SMILING REEFS (ORZ)', x0: 0, y0: 0, x1: 2800, y1: 2000, fill: 'rgba(236, 72, 153, 0.06)', stroke: 'rgba(244, 114, 182, 0.15)' },
+        { name: 'LANTERN TWILIGHT CORE', x0: 2800, y0: 0, x1: 10000, y1: 1700, fill: 'rgba(56, 189, 248, 0.05)', stroke: 'rgba(56, 189, 248, 0.13)' },
+      ];
+      for (const rg of regions) {
+        const p0 = worldToScreen(rg.x0, rg.y1);
+        const p1 = worldToScreen(rg.x1, rg.y0);
+        ctx.fillStyle = rg.fill;
+        ctx.fillRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+        ctx.strokeStyle = rg.stroke;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.34)';
+        ctx.font = '600 10px Inter, system-ui, sans-serif';
+        ctx.fillText(rg.name, p0.x + 8, p0.y + 15);
+      }
+
+      // Coordinate grid every 100.0 units
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 10000; g += 1000) {
+        const vx0 = worldToScreen(g, 0), vx1 = worldToScreen(g, 10000);
+        ctx.beginPath(); ctx.moveTo(vx0.x, vx0.y); ctx.lineTo(vx1.x, vx1.y); ctx.stroke();
+        const hy0 = worldToScreen(0, g), hy1 = worldToScreen(10000, g);
+        ctx.beginPath(); ctx.moveTo(hy0.x, hy0.y); ctx.lineTo(hy1.x, hy1.y); ctx.stroke();
+        if (g < 10000) {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+          ctx.font = '10px ui-monospace, Menlo, monospace';
+          ctx.fillText(`${(g / 10).toFixed(0)}`, vx0.x + 3, vx0.y - 4);
+          ctx.fillText(`${(g / 10).toFixed(0)}`, hy0.x + 4, hy0.y - 3);
+        }
+      }
+
+      // QuasiSpace Portals
+      for (const pt of atlas.portals || []) {
+        const p = worldToScreen(pt.x, pt.y);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(147, 197, 253, 0.85)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw all 502 stars (dim non-matching when filtering)
+      const filteredSet = new Set(atlas.stars.filter(matchesFilter).map(s => s.idx));
+      for (const s of atlas.stars) {
+        const p = worldToScreen(s.x, s.y);
+        if (p.x < -30 || p.x > w + 30 || p.y < -30 || p.y > h + 30) continue;
+        const active = filteredSet.has(s.idx);
+        const isSel = selectedStar && selectedStar.idx === s.idx;
+        const isHov = hoveredStar && hoveredStar.idx === s.idx;
+        const baseColor = STAR_COLORS[s.color] || '#e2e8f0';
+
+        ctx.save();
+        ctx.globalAlpha = active ? 1.0 : 0.16;
+
+        // Special halo markers
+        if (s.diamond >= 0) {
+          ctx.strokeStyle = '#22d3ee';
+          ctx.lineWidth = s.diamond === 0 ? 2.2 : 1.5;
+          const r = s.diamond === 0 ? 9 : 6.5;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x + r, p.y);
+          ctx.lineTo(p.x, p.y + r); ctx.lineTo(p.x - r, p.y); ctx.closePath();
+          ctx.stroke();
+          ctx.fillStyle = '#67e8f9';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        } else if (s.black >= 0) {
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = s.black === 0 ? 2.2 : 1.5;
+          const r = s.black === 0 ? 8.5 : 6.5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#090714';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.stroke();
+        } else if (s.category === 'rainbow') {
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.7;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2); ctx.fill();
+        } else if (s.category === 'plot' || s.category === 'faction') {
+          ctx.strokeStyle = s.plot === 1 ? '#fbbf24' : '#34d399';
+          ctx.lineWidth = s.plot === 1 ? 2.4 : 1.6;
+          ctx.beginPath(); ctx.arc(p.x, p.y, s.plot === 1 ? 9.5 : 6.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = s.plot === 1 ? '#fde68a' : '#6ee7b7';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.4, 0, Math.PI * 2); ctx.fill();
+        } else if (s.category === 'krell') {
+          ctx.strokeStyle = '#fb923c';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(p.x - 5, p.y - 5, 10, 10);
+          ctx.fillStyle = '#fdba74';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill();
+        } else if (s.silence >= 0) {
+          ctx.setLineDash([2, 2]);
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          const rad = s.size === 2 ? 3.0 : (s.size === 1 ? 2.2 : 1.6);
+          ctx.fillStyle = baseColor;
+          ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Labels for key worlds or zoomed view
+        const showLabel = isSel || isHov || (active && (
+          s.plot === 1 || s.diamond === 0 || s.black === 0 ||
+          s.category === 'plot' || s.category === 'faction' ||
+          (currentFilter !== 'all' && currentFilter !== 'rich' && (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'krell')) ||
+          cam.zoom >= 2.2
+        ));
+        if (showLabel) {
+          ctx.font = (isSel || s.plot === 1 || s.diamond === 0 || s.black === 0)
+            ? '700 11px Inter, system-ui, sans-serif'
+            : '600 10px Inter, system-ui, sans-serif';
+          const lbl = s.shortLabel || s.name;
+          ctx.fillStyle = 'rgba(3, 6, 17, 0.78)';
+          const tw = ctx.measureText(lbl).width;
+          ctx.fillRect(p.x + 8, p.y - 7, tw + 6, 14);
+          ctx.fillStyle = isSel ? '#fff' : (s.diamond >= 0 ? '#67e8f9' : s.black >= 0 ? '#e9d5ff' : s.category === 'rainbow' ? '#fde68a' : '#e2e8f0');
+          ctx.fillText(lbl, p.x + 11, p.y + 3);
+        }
+
+        if (isSel || isHov) {
+          ctx.strokeStyle = isSel ? '#ffffff' : 'rgba(255,255,255,0.6)';
+          ctx.lineWidth = isSel ? 2 : 1.2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function renderBadges(s) {
+      const out = [];
+      if (s.diamond === 0) out.push('<span class="badge b-diamond">Diamond #0 · Prism Hull</span>');
+      else if (s.diamond > 0) out.push(`<span class="badge b-diamond">Diamond #${s.diamond}</span>`);
+      if (s.black === 0) out.push('<span class="badge b-black">Black #0 · Aegis Hull</span>');
+      else if (s.black > 0) out.push(`<span class="badge b-black">Black #${s.black}</span>`);
+      if (s.category === 'rainbow') out.push('<span class="badge b-rainbow">Rainbow Beacon</span>');
+      if (s.category === 'plot') out.push('<span class="badge b-plot">Story Hub</span>');
+      if (s.category === 'faction') out.push('<span class="badge b-plot">Faction World</span>');
+      if (s.category === 'krell') out.push('<span class="badge b-krell">Trader Krell</span>');
+      if (s.silence >= 0) out.push(`<span class="badge b-static">[STATIC] #${s.silence + 1}</span>`);
+      if (s.hasRichWorld && s.diamond < 0 && s.black < 0 && s.category !== 'rainbow') {
+        out.push('<span class="badge b-cool">Rich World</span>');
+      }
+      return out.join('');
+    }
+
+    function selectStar(s, panTo = false) {
+      selectedStar = s;
+      if (panTo && s) {
+        cam.cx = s.x;
+        cam.cy = s.y;
+        if (cam.zoom < 1.8) cam.zoom = 1.8;
+      }
+      document.getElementById('ins-name').textContent = s.name;
+      document.getElementById('ins-coords').textContent = fmtCoord(s.x, s.y);
+      document.getElementById('ins-badges').innerHTML = renderBadges(s);
+      const descParts = [];
+      if (s.role) descParts.push(s.role);
+      if (s.notes) descParts.push(s.notes);
+      descParts.push(`Sector: ${s.region || 'Stillness Frontier'} · ${(s.planets || []).length} planet(s).`);
+      document.getElementById('ins-desc').textContent = descParts.join(' ');
+      const rew = document.getElementById('ins-reward');
+      if (s.reward) {
+        rew.style.display = 'block';
+        rew.textContent = s.reward;
+      } else {
+        rew.style.display = 'none';
+      }
+      const pWrap = document.getElementById('ins-planets');
+      pWrap.innerHTML = (s.planets || []).map((pt, idx) => {
+        let cls = 'p-chip';
+        if (pt === 'Prism-Diamond World') cls += ' rare';
+        else if (pt === 'Obsidian Black World') cls += ' obsidian';
+        else if (pt === 'Rainbow World') cls += ' rainbow';
+        else if (RICH_TYPES.has(pt)) cls += ' rich';
+        const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][idx] || `${idx + 1}`;
+        return `<span class="${cls}">${roman}: ${pt}</span>`;
+      }).join('');
+
+      document.querySelectorAll('.star-row').forEach(el => {
+        el.classList.toggle('selected', Number(el.dataset.idx) === s.idx);
+      });
+      draw();
+    }
+
+    function renderList() {
+      if (!atlas) return;
+      const list = atlas.stars.filter(matchesFilter).sort((a, b) => {
+        const d = starPriority(a) - starPriority(b);
+        return d !== 0 ? d : a.name.localeCompare(b.name);
+      });
+      document.getElementById('st-shown').textContent = list.length;
+      const box = document.getElementById('star-list');
+      box.innerHTML = list.slice(0, 260).map(s => `
+        <div class="star-row ${selectedStar && selectedStar.idx === s.idx ? 'selected' : ''}" data-idx="${s.idx}">
+          <div class="star-row-top">
+            <span class="star-name">${s.name}</span>
+            <span class="star-coord">${fmtCoord(s.x, s.y)}</span>
+          </div>
+          <div class="star-sub">${renderBadges(s)}${s.role || (s.planets || []).slice(0, 3).join(', ')}</div>
+        </div>
+      `).join('') + (list.length > 260 ? `<div class="star-sub" style="padding:8px;text-align:center;">Showing first 260 of ${list.length} systems — use search to narrow.</div>` : '');
+    }
+
+    document.getElementById('star-list').addEventListener('click', (ev) => {
+      const row = ev.target.closest('.star-row');
+      if (!row || !atlas) return;
+      const idx = Number(row.dataset.idx);
+      const s = atlas.stars.find(x => x.idx === idx);
+      if (s) selectStar(s, true);
+    });
+
+    document.getElementById('filter-bar').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.pill');
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('#filter-bar .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderList();
+      draw();
+    });
+
+    document.getElementById('search').addEventListener('input', (ev) => {
+      searchQuery = ev.target.value || '';
+      renderList();
+      draw();
+    });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => { cam.zoom = Math.min(8, cam.zoom * 1.35); draw(); });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => { cam.zoom = Math.max(0.75, cam.zoom / 1.35); draw(); });
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => { cam = { cx: 5000, cy: 5000, zoom: 1.0 }; draw(); });
+
+    canvas.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      const before = screenToWorld(mx, my);
+      const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18;
+      cam.zoom = Math.max(0.75, Math.min(9, cam.zoom * factor));
+      const after = screenToWorld(mx, my);
+      cam.cx += before.x - after.x;
+      cam.cy += before.y - after.y;
+      draw();
+    }, { passive: false });
+
+    canvas.addEventListener('mousedown', (ev) => {
+      drag = { active: true, x: ev.clientX, y: ev.clientY, cx: cam.cx, cy: cam.cy, moved: false };
+    });
+    window.addEventListener('mousemove', (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      if (drag.active) {
+        const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+        if (Math.hypot(dx, dy) > 4) drag.moved = true;
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const scale = Math.min((w - 96) / 10000, (h - 96) / 10000) * cam.zoom;
+        cam.cx = drag.cx - dx / scale;
+        cam.cy = drag.cy + dy / scale;
+        draw();
+        return;
+      }
+      if (!atlas || mx < 0 || my < 0 || mx > rect.width || my > rect.height) return;
+      let nearest = null, bestD = 16;
+      for (const s of atlas.stars) {
+        const p = worldToScreen(s.x, s.y);
+        const d = Math.hypot(p.x - mx, p.y - my);
+        if (d < bestD) { bestD = d; nearest = s; }
+      }
+      if (nearest !== hoveredStar) { hoveredStar = nearest; draw(); }
+    });
+    window.addEventListener('mouseup', () => {
+      if (drag.active && !drag.moved && hoveredStar) {
+        selectStar(hoveredStar, false);
+      }
+      drag.active = false;
+    });
+    window.addEventListener('resize', draw);
+
+    fetch('/atlas-data.json')
+      .then(r => r.json())
+      .then(data => {
+        atlas = data;
+        document.getElementById('st-total').textContent = data.stars.length;
+        document.getElementById('st-portals').textContent = (data.portals || []).length;
+        const wonders = data.stars.filter(s => s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow').length;
+        document.getElementById('st-wonders').textContent = wonders;
+        renderList();
+        const lantern = data.stars.find(s => s.plot === 1) || data.stars[0];
+        if (lantern) selectStar(lantern, false);
+        draw();
+      })
+      .catch(err => {
+        document.getElementById('star-list').textContent = 'Failed to load /atlas-data.json: ' + err;
+      });
+  </script>
+</body>
+</html>

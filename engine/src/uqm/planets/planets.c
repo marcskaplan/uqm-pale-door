@@ -36,6 +36,7 @@
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
 #include "../gendef.h"
+#include "../pd10_music.h"
 #include "uqm/gamestr.h"
 
 
@@ -545,7 +546,12 @@ LoadPlanet (FRAME SurfDefFrame)
 
 	if (!PLRPlaying ((MUSIC_REF)~0))
 	{
-		PlayMusicResume (LanderMusic, NORMAL_VOLUME);
+		int orbitSeed = (int)(pPlanetDesc->data_index & ~PLANET_SHIELDED)
+				+ (CurStarDescPtr ? (int)(CurStarDescPtr - star_array) : 0);
+		PD10_StartOrbitMusic (orbitSeed);
+		if (!PLRPlaying ((MUSIC_REF)~0)
+				&& !(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)))
+			PlayMusicResume (LanderMusic, NORMAL_VOLUME);
 	}
 
 	if (WaitMode)
@@ -570,6 +576,7 @@ FreePlanet (void)
 
 	SetMusicPosition ();
 
+	PD10_FreeOrbitMusic ();
 	StopMusic ();
 
 	for (i = 0; i < ARRAY_SIZE (pSolarSysState->PlanetSideFrame); ++i)
@@ -731,7 +738,10 @@ static void
 on_input_frame (void)
 {
 	if (!(GLOBAL(CurrentActivity) & CHECK_ABORT))
+	{
 		RotatePlanetSphere (TRUE, NULL);
+		PD10_MaybeRotateOrbitMusic ();
+	}
 }
 
 void
