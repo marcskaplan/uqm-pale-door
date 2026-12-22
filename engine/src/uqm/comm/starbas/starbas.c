@@ -1779,9 +1779,6 @@ SellMinerals (RESPONSE_REF R)
 static void
 Intro (void)
 {
-	if (IS_HD)// To smooth out HD blink animation
-		/* custom Laleel portrait */
-
 	NormalStarbase (0);
 }
 

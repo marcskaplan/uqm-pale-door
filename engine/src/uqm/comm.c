@@ -51,7 +51,9 @@
 
 #include <ctype.h>
 
-#define MAX_RESPONSES 8
+#define MAX_RESPONSES 9
+#define PD5_BARTER_RESPONSE_REF ((RESPONSE_REF)0xFFFE)
+static UNICODE pd5_barter_label[128];
 
 // Oscilloscope frame rate
 // Should be <= COMM_ANIM_RATE
@@ -1472,11 +1474,183 @@ ClearResponses (ENCOUNTER_STATE *pES)
 	}
 }
 
+/* Beyond the Pale Door 5.0: Deep-Space Mineral-for-Fuel Barter.
+ * Allows trading raw minerals directly for HyperSpace fuel (+ leftover RU)
+ * with friendly & trading Pale Drift ships without leaving the conversation. */
+static BOOLEAN
+CanBarterMineralsInComm (void)
+{
+	if (IsDarkMode || GLOBAL_SIS (TotalElementMass) == 0)
+		return FALSE;
+
+	switch (CommData.AlienConv)
+	{
+		case DRUUGE_CONVERSATION:
+		case MELNORME_CONVERSATION:
+		case ARILOU_CONVERSATION:
+		case SYREEN_CONVERSATION:
+		case UTWIG_CONVERSATION:
+		case SUPOX_CONVERSATION:
+		case ORZ_CONVERSATION:
+		case CHMMR_CONVERSATION:
+		case SPATHI_CONVERSATION:
+		case PKUNK_CONVERSATION:
+		case ZOQFOTPIK_CONVERSATION:
+		case SHOFIXTI_CONVERSATION:
+		case YEHAT_CONVERSATION:
+		case YEHAT_REBEL_CONVERSATION:
+		case THRADD_CONVERSATION:
+		case SLYLANDRO_HOME_CONVERSATION:
+			return TRUE;
+		default:
+			return FALSE;
+	}
+}
+
+static void
+CalcCargoBarter (DWORD *outFuelUnits, DWORD *outRuLeft)
+{
+	COUNT i;
+	DWORD ruTotal = 0;
+	DWORD rate = (CommData.AlienConv == DRUUGE_CONVERSATION
+			|| CommData.AlienConv == MELNORME_CONVERSATION) ? 15 : 20;
+	DWORD cap = GetFuelTankCapacity ();
+	DWORD fuelRoom = (cap > GLOBAL_SIS (FuelOnBoard))
+			? (cap - GLOBAL_SIS (FuelOnBoard)) : 0;
+	DWORD maxFuelFromCargo;
+	DWORD fuelGain;
+	DWORD ruSpent;
+
+	for (i = 0; i < NUM_ELEMENT_CATEGORIES; ++i)
+		ruTotal += (DWORD)GLOBAL_SIS (ElementAmounts[i])
+				* (DWORD)GLOBAL (ElementWorth[i]);
+
+	maxFuelFromCargo = (ruTotal * FUEL_TANK_SCALE) / rate;
+	fuelGain = (fuelRoom < maxFuelFromCargo) ? fuelRoom : maxFuelFromCargo;
+	ruSpent = (fuelGain * rate + FUEL_TANK_SCALE - 1) / FUEL_TANK_SCALE;
+	if (ruSpent > ruTotal)
+		ruSpent = ruTotal;
+
+	*outFuelUnits = fuelGain;
+	*outRuLeft = ruTotal - ruSpent;
+}
+
+static void
+MaybeAppendBarterResponse (ENCOUNTER_STATE *pES)
+{
+	BYTE i;
+	DWORD fuelGain = 0, ruLeft = 0;
+	COUNT mass = GLOBAL_SIS (TotalElementMass);
+	RESPONSE_ENTRY *pEntry;
+
+	if (!CanBarterMineralsInComm ()
+			|| pES->num_responses == 0
+			|| pES->num_responses >= MAX_RESPONSES)
+		return;
+
+	for (i = 0; i < pES->num_responses; ++i)
+	{
+		if (pES->response_list[i].response_ref == PD5_BARTER_RESPONSE_REF)
+			return;
+	}
+
+	CalcCargoBarter (&fuelGain, &ruLeft);
+	if (fuelGain == 0 && ruLeft == 0)
+		return;
+
+	if (fuelGain > 0 && ruLeft > 0)
+		snprintf (pd5_barter_label, sizeof pd5_barter_label,
+				"[TRADE] Barter %u kt minerals -> +%u.%u Fuel, +%u RU",
+				(unsigned)mass,
+				(unsigned)(fuelGain / FUEL_TANK_SCALE),
+				(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10),
+				(unsigned)ruLeft);
+	else if (fuelGain > 0)
+		snprintf (pd5_barter_label, sizeof pd5_barter_label,
+				"[TRADE] Barter %u kt minerals -> +%u.%u Fuel",
+				(unsigned)mass,
+				(unsigned)(fuelGain / FUEL_TANK_SCALE),
+				(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10));
+	else
+		snprintf (pd5_barter_label, sizeof pd5_barter_label,
+				"[TRADE] Sell %u kt minerals -> +%u RU",
+				(unsigned)mass,
+				(unsigned)ruLeft);
+
+	pEntry = &pES->response_list[pES->num_responses];
+	pEntry->response_ref = PD5_BARTER_RESPONSE_REF;
+	pEntry->response_text.pStr = pd5_barter_label;
+	pEntry->response_text.CharCount = (COUNT)~0;
+	pEntry->response_func = NULL;
+	pEntry->allocedResponse = NULL;
+	++pES->num_responses;
+}
+
 // Called when the player presses the select button on a response.
 static void
 SelectResponse (ENCOUNTER_STATE *pES)
 {
-	TEXT *response_text =
+	TEXT *response_text;
+
+	if (pES->response_list[pES->cur_response].response_ref == PD5_BARTER_RESPONSE_REF)
+	{
+		DWORD fuelGain = 0, ruLeft = 0;
+		COUNT mass = GLOBAL_SIS (TotalElementMass);
+
+		if (mass > 0)
+		{
+			COUNT i;
+			UNICODE msg[96];
+			StatMsgMode prevMode;
+
+			CalcCargoBarter (&fuelGain, &ruLeft);
+			for (i = 0; i < NUM_ELEMENT_CATEGORIES; ++i)
+				GLOBAL_SIS (ElementAmounts[i]) = 0;
+			GLOBAL_SIS (TotalElementMass) = 0;
+
+			prevMode = SetStatusMessageMode (SMM_RES_UNITS);
+			if (ruLeft > 0)
+				GLOBAL_SIS (ResUnits) += ruLeft;
+			if (fuelGain > 0)
+				DeltaSISGauges (0, (SDWORD)fuelGain, 0);
+			else
+				DrawStatusMessage (NULL);
+			SetStatusMessageMode (prevMode);
+
+			if (fuelGain > 0 && ruLeft > 0)
+				snprintf (msg, sizeof msg, "TRADED: +%u.%uF & +%u RU!",
+						(unsigned)(fuelGain / FUEL_TANK_SCALE),
+						(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10),
+						(unsigned)ruLeft);
+			else if (fuelGain > 0)
+				snprintf (msg, sizeof msg, "TRADED: +%u.%u FUEL!",
+						(unsigned)(fuelGain / FUEL_TANK_SCALE),
+						(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10));
+			else
+				snprintf (msg, sizeof msg, "TRADED CARGO: +%u RU!",
+						(unsigned)ruLeft);
+
+			DrawSISMessage (msg);
+			PlayMenuSound (MENU_SOUND_SUCCESS);
+			log_add (log_Info, "Pale Door 5.0: Bartered %u kt minerals (+%u.%u Fuel, +%u RU)",
+					(unsigned)mass,
+					(unsigned)(fuelGain / FUEL_TANK_SCALE),
+					(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10),
+					(unsigned)ruLeft);
+		}
+
+		/* Remove [TRADE] option cleanly without exiting alien dialogue */
+		if (pES->num_responses > 0)
+			--pES->num_responses;
+		if (pES->cur_response >= pES->num_responses && pES->num_responses > 0)
+			pES->cur_response = (BYTE)(pES->num_responses - 1);
+		if (pES->top_response > pES->cur_response)
+			pES->top_response = 0;
+		RefreshResponses (pES);
+		return;
+	}
+
+	response_text =
 			&pES->response_list[pES->cur_response].response_text;
 	utf8StringCopy (pES->phrase_buf, sizeof pES->phrase_buf,
 			response_text->pStr);
@@ -1544,6 +1718,7 @@ PlayerResponseInput (ENCOUNTER_STATE *pES)
 
 	if (pES->top_response == (BYTE)~0)
 	{
+		MaybeAppendBarterResponse (pES);
 		pES->top_response = 0;
 		RefreshResponses (pES);
 	}

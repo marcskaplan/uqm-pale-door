@@ -643,6 +643,14 @@ InitGameStructures (void)
 	GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
 	GLOBAL_SIS (FuelOnBoard) = 50 * FUEL_TANK_SCALE;
 
+	/* Initial Pale Drift debris survey sample recovered across the Pale Door:
+	 * lets players test Caretaker Laleel's Lantern mineral offload or the
+	 * shipboard Cargo Fuel Refinery right from minute 1. */
+	GLOBAL_SIS (ElementAmounts[COMMON]) = 5;
+	GLOBAL_SIS (ElementAmounts[PRECIOUS]) = 5;
+	GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 5;
+	GLOBAL_SIS (TotalElementMass) = 15;
+
 	/* Beyond the Pale Door: skip vanilla Sol tutorial gates AND start with the
 	 * Arilou Pale Door Key (QuasiSpace Portal Spawner) already mounted on Vanguard! */
 	SET_GAME_STATE (PROBE_MESSAGE_DELIVERED, 1);
@@ -737,9 +745,13 @@ InitGameStructures (void)
 				GLOBAL_SIS (ModuleSlots[14]) = BLASTER_WEAPON;
 				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;
 				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY * 2;
-				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
+				GLOBAL_SIS (FuelOnBoard) = 85 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 12000;
 				GLOBAL_SIS (NumLanders) = 3;
+				GLOBAL_SIS (ElementAmounts[COMMON]) = 15;
+				GLOBAL_SIS (ElementAmounts[PRECIOUS]) = 15;
+				GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 10;
+				GLOBAL_SIS (TotalElementMass) = 40;
 
 				PD5_SET (PD5_CLUE_RELAY_LOG);
 				SET_GAME_STATE (BURV_BROADCASTERS, 1);
@@ -823,6 +835,8 @@ InitGameStructures (void)
 				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 38000;
 				GLOBAL_SIS (NumLanders) = 4;
+				for (k = 0; k < NUM_ELEMENT_CATEGORIES; ++k) GLOBAL_SIS (ElementAmounts[k]) = 0;
+				GLOBAL_SIS (TotalElementMass) = 0;
 
 				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
@@ -888,6 +902,8 @@ InitGameStructures (void)
 				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 50000;
 				GLOBAL_SIS (NumLanders) = 4;
+				for (k = 0; k < NUM_ELEMENT_CATEGORIES; ++k) GLOBAL_SIS (ElementAmounts[k]) = 0;
+				GLOBAL_SIS (TotalElementMass) = 0;
 
 				PD5_SET (PD5_IN_UNDERSPACE | PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3

@@ -24,6 +24,16 @@ In **2159**, the Scar erupted into **The Pale Door**, hurling your refitted flag
 
 ---
 
+## Mineral & Fuel Economy (3 Ways to Convert Minerals)
+
+1. **Offload at Caretaker Laleel's Lantern Starbase (`TALK TO COMMANDER`):** Sell any mined cargo directly to Caretaker Laleel for 100% RU value, then refuel, expand bays, or commission escorts at The Lantern (`Lantern 503.9 : 37.3`, Planet I Moon).
+2. **Shipboard Mineral-to-Fuel Refinery (`MANIFEST → CARGO`):**
+   - **Built-in *Vanguard* Core (Day 1):** Highlight **Radioactives** (`+0.60 Fuel/kt`) or **Exotics** (`+1.80 Fuel/kt`) and press **Enter** to refine cargo straight into HyperSpace fuel in the field (press **Shift** to jettison 1 kt if desired).
+   - **Dynamo / Fuel-Core Upgrade (`Dynamo Unit`, `High-Efficiency Fuel System`, or `Shiva Furnace`):** Unlocks **full-spectrum refining across ALL 8 mineral categories** (`Common` through `Exotic`) AND grants a **+50% yield boost** (`Radioactives +0.90F/kt`, `Exotics +2.70F/kt`, `Common..Precious +0.06F..+0.36F/kt`)!
+3. **Deep-Space Alien Fuel Barter (`[TRADE]` in Comms):** Whenever you carry mined minerals while speaking with any friendly or trading Pale Drift ship (Factor Krag, Pale Broker, Veshari, Mycelids, Echoes, Arilou, Orz, Chmmr, Spathi, etc.), a **`[TRADE]`** option appears right at the bottom of the dialogue menu — swapping cargo straight into HyperSpace Fuel (at **15 RU/Fuel** with Factor Krag & Pale Broker, **20 RU/Fuel** with other Drift ships) and paying any overflow in RU without leaving the conversation!
+
+---
+
 ## Quick Coordinate Atlas (Seed `215908` + Under-Space)
 
 ### HyperSpace & QuasiSpace
