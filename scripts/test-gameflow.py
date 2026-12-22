@@ -49,9 +49,9 @@ def wait_server(port: int, timeout: float = 10.0):
 def boot_chapter(page, base_url: str, chapter: int, skip_intro: bool = True):
     sep = "&" if "?" in base_url else "?"
     url = f"{base_url}{sep}autotest=1"
-    page.goto(url, wait_until="networkidle", timeout=60000)
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
 
-    # Clear service worker caches only on first navigation if needed
+    # Ensure fresh assets without SW interference
     page.evaluate("""async () => {
         if ('serviceWorker' in navigator) {
             const regs = await navigator.serviceWorker.getRegistrations();
@@ -307,6 +307,9 @@ def run_suite(base_url: str, shots_dir: Path):
             # TEST 2: Chapter 2 — Dynamo Refinery + Factor Krag [TRADE] Barter
             # ================================================================
             print("\n=== TEST 2: Ch 2 Dynamo Refinery + Factor Krag [TRADE] Fuel Barter ===")
+            page.close()
+            page = context.new_page()
+            page.on("pageerror", lambda err: console_errors.append(str(err)))
             st2 = boot_chapter(page, base_url, chapter=2)
             dismiss_newgame_naming(page)
             st2 = page.evaluate("() => window.__uqmTest.getState()")
@@ -355,6 +358,9 @@ def run_suite(base_url: str, shots_dir: Path):
             # TEST 3: Chapter 5 — Direct Under-Space Spawn + Endgame Arsenal
             # ================================================================
             print("\n=== TEST 3: Ch 5 Direct Under-Space Spawn + Hellfire/AM-Bomb Loadout ===")
+            page.close()
+            page = context.new_page()
+            page.on("pageerror", lambda err: console_errors.append(str(err)))
             st5 = boot_chapter(page, base_url, chapter=5)
             print(f"  Spawned Ch 5: inUnderSpace={st5['inUnderSpace']} banner='{st5['lastSISMessage']}' amBombs={st5['amBombCount']} weapons={st5['weapons']}")
             assert st5["inUnderSpace"], f"Expected inUnderSpace=True, got {st5}"
