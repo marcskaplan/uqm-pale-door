@@ -36,7 +36,7 @@ Every spore in our archive carries your story now, Captain -- the Stillness can 
 Our agile Spore-Pods stand ready to dart through the Void-Shards at your command!
 
 #(i_am)
-I am Captain <% state.sis.getCaptainName() %>.
+I am Captain.
 
 #(WE_ARE_SUPOX)	supox-010.ogg
 And we are the Mycelid Chorus -- ten million root-minds speaking as one!
@@ -338,7 +338,7 @@ The Lantern Accord
 The Resonance Fleet
 
 #(name_4)
-The Drift of <% state.sis.getCaptainName() %>
+The Drift Vanguard
 
 #(OUT_TAKES)	supox-056.ogg
 Phew! That was exhausting -- ten thousand lines of poetic soil metaphors!

@@ -104,8 +104,8 @@ KOHRAH_WAVE1_OVERRIDES = {
     "guess_thats_all": "I understand now... and it's still a lie. We're leaving.",
     "THEN_DIE": (
         "No -- hear the final chord before your hull falls silent.\n"
-        "The Arilou Watchers dragged humanity forty thousand light-years across the Pale Door\n"
-        "because your minds are raw, stubborn, and messy -- full of grief you refuse to drop,\n"
+        "The widening gap pulled your Precursor-rebuilt ship forty thousand light-years across\n"
+        "the Pale Door because human minds are raw, stubborn, and messy -- full of grief you refuse to drop,\n"
         "loves you refuse to forget, and music that scrapes against Below like jagged glass.\n"
         "They called you a weapon. We see you as a creature thrashing in a fever, terrified of sleep.\n"
         "You have heard the truth of the Threshold, Captain.\n"

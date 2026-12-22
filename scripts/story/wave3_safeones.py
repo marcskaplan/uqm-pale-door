@@ -50,7 +50,7 @@ SAFEONES_WAVE3 = {
     ),
     "WHAT_IS_PASSWORD": "Halt, unidentified Drift vessel! Transmit the Secret Refuge Cypher at once!",
     "WHAT_IS_PASSWORD_AGAIN": "Final warning before we slam the tungsten shutters! What is the Secret Cypher?",
-    "we_are_vindicator": "Easy, Spathi! This is <% state.sis.getCaptainName() %>, Captain of the <% state.sis.getShipName() %>. Stand down!",
+    "we_are_vindicator": "Easy, Spathi! This is the Captain of the <% state.sis.getShipName() %>. Stand down!",
     "gort_merenga": "Uh... Pale-Door-Open-Sesame?",
     "guph_florp": "Er... Florp-Blurt-Lantern-Tuppa?",
     "pleeese": "How about 'Pleeeeeze don't shoot, we brought snacks'?",

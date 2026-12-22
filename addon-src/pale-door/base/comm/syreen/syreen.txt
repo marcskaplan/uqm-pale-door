@@ -34,10 +34,10 @@ Don't misunderstand me, Captain: your arrogance is practically a shield generato
 Keep it burning.
 
 #(we_are_vindicator)
-I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>. We thought the Androsynth perished when the Orz appeared!
+I am Captain of the <% state.sis.getShipName() %>. We thought the Androsynth perished when the Orz appeared!
 
 #(WELCOME_VINDICATOR)	syreen-006.ogg
-Most of our colonies back in Orion did, Captain <% state.sis.getCaptainName() %>.
+Most of our colonies back in Orion did, Captain.
 When our dimensional drives tore the veil open, the Orz -- the fingers of Below -- poured through.
 Twenty-four of our ships made a blind emergency jump through QuasiSpace and crash-landed here
 in the Pale Drift. Seeing the <% state.sis.getShipName() %> alive gives us hope for the first time in decades.

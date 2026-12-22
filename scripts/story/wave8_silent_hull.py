@@ -39,9 +39,9 @@ WAVE8_LANDER_OVERLAYS = {
         (
             "---- WITNESS LOG B -- ARILOU 2155 PANIC & SECTION 4 ----\n"
             "FATIGUE BLACK BOX 2 RECOVERED! Two clashing feeds share this tape:\n"
-            "FEED 1 (ARILOU EMERGENCY DISPATCH, 2155): 'CRITICAL BREACH! HUMAN\n"
-            "SUBJECT REYES REMAINED UN-ERASED AFTER SA-MATRA NOVA! QUASISPACE\n"
-            "FLOOR CRACKING! INTERCEPT MK II BEFORE IT RINGS DOWNSTAIRS!'\n\n"
+            "FEED 1 (ARILOU LONG-WATCH DISPATCH, 2155): 'CRITICAL BREACH! THE\n"
+            "SA-MATRA NOVA CRACKED THE QUASISPACE FLOOR! KEEP THE LANTERN\n"
+            "NIGHTLIGHT STEADY — IF THE HUMAN VANGUARD CROSSES, STAND WATCH!'\n\n"
             "FEED 2 (KRAG AUDIT MEMO 99-B): 'THE STATIC CULT VIOLATED SECTION 4\n"
             "OF THE RIFT MAINTENANCE ACCORD! SHUTTING OFF THE SIPHON ABRUPTLY\n"
             "CRUSHES THE FRONTIER LIKE A TIN CAN!'\n"
@@ -260,20 +260,20 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "I won't lie to you again."
         ),
         "ABOUT_MODULES": (
-            "Our drydock fits basic starter salvage right away -- Stasis Pods,\n"
-            "Salvage Bays, Fuel Cells, Drift Refineries, and Rift Repeaters.\n"
+            "Our Arilou drydock fits basic starter salvage right away -- including\n"
+            "our DRIFT REFINERY (2,000 RU), which you MUST equip on a hull slot to\n"
+            "convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO!\n"
             "Want the full 33-module Pale Drift arsenal -- Phase Needles, Railguns,\n"
             "Prism Lances, Abyssal Maws, Phase Cloaks, Stealth Dampers, and Amber\n"
             "Cores? Survey bio-data and Rare Worlds for Trader Krell and buy his\n"
-            "13 Tech Blueprints! And watch your Echo meter: Echo 3 or lower slips\n"
-            "past Under-Space hunters and calms Alpha Plumbline peacefully!"
+            "13 Tech Blueprints! And keep Echo 3 or lower to ghost past hunters!"
         ),
         "RETURN_HELLO": (
-            "The Lantern docks are green, Captain. Check OUTFIT VANGUARD to fit\n"
-            "modules -- and trade bio-data or Rainbow, Diamond, and Black Worlds\n"
-            "with Trader Krell to unlock new Tech Blueprints and earn extra RU!\n"
-            "Mount Stealth Dampers (Echo 3 or lower) to slip past Under-Space\n"
-            "hunters, and inspect dimmed [STATIC] stars for 2155 salvage."
+            "The Lantern docks are green, Captain. Open OUTFIT VANGUARD to fit our\n"
+            "Arilou DRIFT REFINERY so your cargo hold can convert mined minerals\n"
+            "into HyperSpace fuel in deep space! Trade bio-data and Rainbow,\n"
+            "Diamond, and Black Worlds with Trader Krell to unlock new blueprints,\n"
+            "and mount Stealth Dampers (Echo 3 or lower) to slip past hunters."
         ),
     },
 

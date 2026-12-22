@@ -11,20 +11,20 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door 10.0 \u2014 Atlas & Horizon Pack",
+    "name": "Beyond the Pale Door 10.1 \u2014 Lantern & Refinery Pack",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=20",
-    "packVersion": 20,
-    "sizeBytes": 15814833,
+    "url": "/assets/pale-door.uqm?v=21",
+    "packVersion": 21,
+    "sizeBytes": 15814496,
     "required": true
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door 10.0 \u2014 17-Race Neural AI Spoken Voice Pack",
+    "name": "Beyond the Pale Door 10.1 \u2014 17-Race Neural AI Spoken Voice Pack",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=7",
-    "packVersion": 7,
-    "sizeBytes": 55783152,
+    "url": "/assets/pale-door-voices.uqm?v=8",
+    "packVersion": 8,
+    "sizeBytes": 55103889,
     "required": false
   },
   "addons": [

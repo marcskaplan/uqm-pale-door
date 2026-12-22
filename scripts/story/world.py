@@ -459,7 +459,7 @@ SHIP_TEXT_OVERRIDES = {
 # Mid- and late-game unreliable reveals trigger dynamically via STORY_INTERLUDES below.
 INTRO_TITLE_BEATS = [
     ("THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR", 2600),
-    ("Pale Drift 10.0 -- Atlas & Horizon\nAn original sequel on UQM 0.8.5", 2800),
+    ("Pale Drift 10.1 -- Lantern & Refinery\nAn original sequel on UQM 0.8.5", 2800),
     ("Honoring the open-source legacy\nof Fred Ford & Paul Reiche III", 2400),
 ]
 
@@ -485,15 +485,15 @@ INTRO_SCENES = [
         "tfc": "7828A8",
         "beats": [
             ("As you probed the widening gap,\nit surged -- answering something\nin you and the Precursor hull.", 3800),
-            ("The Pale Door pulled you across,\nslammed shut behind you, and\nsheared your weapons bare.", 3600),
+            ("It pulled your ship through\nalone, slammed shut behind you,\nand sheared your weapons bare.", 3600),
         ],
     },
     {
-        "frame": 3,  # intro-004.png (The Lantern ahead)
+        "frame": 3,  # intro-004.png (The Lantern ahead — already here!)
         "tfc": "FCA030",
         "beats": [
-            ("Forty thousand light-years from\nhome, one warm amber light\nshone ahead: THE LANTERN.", 3600),
-            ("Dock with its tired keeper.\nRebuild your ship. And learn\nwhy the gap chose your hull.", 3800),
+            ("Alone forty thousand light-years\nfrom home, you found an Arilou\nwaystation already here: THE LANTERN.", 3800),
+            ("Why did the Arilou hide it\nout here all along? Dock, refit,\nand uncover the Pale Drift.", 3800),
         ],
     },
 ]

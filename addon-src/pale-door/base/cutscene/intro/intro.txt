@@ -76,7 +76,7 @@ DRAW 1
 WAIT 250
 
 #(Title beat 2)
-TFI Pale Drift 10.0 -- Atlas & Horizon
+TFI Pale Drift 10.1 -- Lantern & Refinery
 An original sequel on UQM 0.8.5
 
 #(Wait)
@@ -235,9 +235,9 @@ DRAW 2
 WAIT 350
 
 #(Beat 2)
-TFI The Pale Door pulled you across,
-slammed shut behind you, and
-sheared your weapons bare.
+TFI It pulled your ship through
+alone, slammed shut behind you,
+and sheared your weapons bare.
 
 #(Wait)
 WAIT 3600
@@ -264,12 +264,12 @@ DRAW 3
 FTC 600
 
 #(Beat 1)
-TFI Forty thousand light-years from
-home, one warm amber light
-shone ahead: THE LANTERN.
+TFI Alone forty thousand light-years
+from home, you found an Arilou
+waystation already here: THE LANTERN.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -281,9 +281,9 @@ DRAW 3
 WAIT 350
 
 #(Beat 2)
-TFI Dock with its tired keeper.
-Rebuild your ship. And learn
-why the gap chose your hull.
+TFI Why did the Arilou hide it
+out here all along? Dock, refit,
+and uncover the Pale Drift.
 
 #(Wait)
 WAIT 3800

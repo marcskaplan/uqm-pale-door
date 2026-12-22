@@ -1,6 +1,6 @@
-# *UQM: Beyond the Pale Door* — Pale Drift 10.0 Walkthrough (*Atlas & Horizon*)
+# *UQM: Beyond the Pale Door* — Pale Drift 10.1 Walkthrough (*Lantern & Refinery*)
 
-**Edition:** Pale Drift 10.0 — *Atlas & Horizon* (`packVersion: 20`, Voices `v7`)  
+**Edition:** Pale Drift 10.1 — *Lantern & Refinery* (`packVersion: 21`, Voices `v8`)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app  
 **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html  
@@ -8,21 +8,22 @@
 
 ---
 
-## 1. Grounded Origin: The Precursor-Rebuilt *Vanguard Mk II*
+## 1. Grounded Origin: Alone Through the Pale Door
 
-- **The 2155 Wasteland & Widening Gap:** When your original flagship *Vanguard* shattered the Sa-Matra in **2155**, the blast didn't heal cleanly — it scoured that border sector into a dead wasteland with a silver spatial gap that has been widening ever since.
-- **Salvaged Wreck & Precursor Relics:** Earth and the Chmmr recovered the broken *Vanguard* hull from the blast zone and rebuilt her into the ***Vanguard Mk II*** using salvaged Precursor artifacts — the only alloy frame resilient enough to approach the rift without shearing apart.
-- **Why You Were Chosen:** Star Control picked you for the captain's chair because of your combat experience against the Ur-Quan and the Sa-Matra. When you steered *Vanguard Mk II* up to investigate the widening gap in **2159**, something between you and the Precursor-rebuilt ship answered the rift — pulling you across and slamming the Pale Door shut behind you. The Arilou Waystation (**The Lantern**) dragged across in your wake was trying to warn you back before the threshold closed.
+- **The 2155 Wasteland & Widening Gap:** When your original flagship *Vanguard* shattered the Sa-Matra in **2155**, the blast scoured that border sector into a dead wasteland with a silver spatial gap that has been widening ever since.
+- **Salvaged Wreck & Precursor Relics:** Earth and the Chmmr recovered the broken *Vanguard* hull from the blast zone and rebuilt her into the ***Vanguard Mk II*** using salvaged Precursor artifacts.
+- **Alone Across the Threshold — and an Arilou Mystery:** Chosen for your experience against the Ur-Quan and Sa-Matra, you probed the widening gap in **2159** — something between you and the Precursor-rebuilt ship answered it, pulling *Vanguard Mk II* across **alone** before slamming the Pale Door shut behind you. Waiting forty thousand light-years from home is **The Lantern** — an ancient Arilou waystation that has ALREADY been stationed out here for centuries for guarded, mysterious reasons of their own.
 
 ---
 
-## 2. Earned Tech Progression — Trader Krell's 13 Tech Tiers *(New in 10.0!)*
+## 2. Arilou Drift Refinery & Trader Krell's 13 Tech Tiers
 
-You no longer unlock all 33 flagship modules on Day 1! You begin at **The Lantern** with **5 basic starter hull modules** (Lantern Ion Blaster, Point-Defense Array, Standard Crew Berth, Fuel Tank, and Storage Bay). To expand your arsenal across all **33 flagship hull modules**, hunt xenofauna bio-data and **26 Rare Worlds**, then spend Credits on **Trader Krell's `BUY TECHNOLOGY`** tiers (each purchase immediately unlocks its blueprints in **Outfit Vanguard** at The Lantern!):
+- **Equipping the Arilou Drift Refinery *(Required for Ore-to-Fuel!)*:** At game start, your damaged *Vanguard Mk II* cannot convert minerals into fuel. Dock at **The Lantern**, hear Caretaker Laleel's briefing, and open **Outfit Vanguard** to mount the Arilou **Drift Refinery** (`2,000 RU`, stocked on Day 1 alongside Stasis Pod, Salvage Bay, Fuel Cell, and Rift Repeater). Once equipped on a hull slot, open **Manifest → Cargo** anywhere in deep space to refine ALL 8 mineral classes directly into HyperSpace fuel (`+0.06F` Common up to `+0.90F` Radioactive and `+2.70F` Exotic)!
+- **Earned Exotic Tech via Trader Krell:** To unlock all **33 flagship hull modules**, hunt xenofauna bio-data and **26 Rare Worlds**, then spend Credits on **Trader Krell's `BUY TECHNOLOGY`** tiers (each purchase immediately unlocks its blueprints in **Outfit Vanguard** at The Lantern!):
 
 | Krell Tech Tier | Credit Cost | Newly Unlocked Lantern Hull Modules |
 | :---: | :---: | :--- |
-| **Starter (0/13)** | Free | Ion Blaster, Point-Defense Array, Crew Berth, Fuel Tank, Cargo Bay *(5 starter modules)* |
+| **Starter (0/13)** | Free at Lantern | **Drift Refinery (Ore→Fuel!)**, Rift Repeater, Stasis Pod, Fuel Cell, Salvage Bay *(5 starter modules)* |
 | **Tier 1** | 100 Cr | **Blaster Upgrade** + **Whisper Needle** *(silent `Echo 0` rapid darts)* & **Lead-Mesh Baffle** *(`-2` Echo stealth damper)* |
 | **Tier 2** | 200 Cr | **Plasma Turret** + **Mass-Driver Rail** *(hyper-velocity railgun)* & **Bulk Compress Hold** *(1,000 kT + full refinery)* |
 | **Tier 3** | 300 Cr | **Dynamo Core** + **Arc-Ion Disruptor** *(EMP battery drain)* & **Deep-Drift MegaTank** *(150-unit zero-Echo tank)* |

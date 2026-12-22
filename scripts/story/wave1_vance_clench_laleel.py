@@ -217,7 +217,7 @@ SYREEN_WAVE1_OVERRIDES = {
     # --- FARADAY CHAMBER ZERO: CLASSIFIED BLACK-BOX BRIEFING (replaces vanilla Syreen lights-off scene!) ---
     "MORE_COMFORTABLE": (
         "Locking the three-foot lead bulkhead... cutting primary lamps and bridge telemetry.\n"
-        "There, <% state.sis.getCaptainName() %> -- now we're completely invisible to QuasiSpace.\n"
+        "There, Captain -- now we're completely invisible to QuasiSpace.\n"
         "Take off your comm headset; Below cannot hear unamplified voices inside Faraday Chamber Zero."
     ),
     "in_the_spirit": "All right, Vance -- we're off the grid. Show me what you hid in the dark.",
@@ -263,7 +263,7 @@ SYREEN_WAVE1_OVERRIDES = {
     "JUST_RELAX": "Steady, Captain. The Faraday cage is airtight -- just watch the final sixty seconds of the tape.",
     "what_happens_if_i_touch_this": "Wait -- what's that secondary harmonic dial beside the Threshold spike?",
     "THIS_HAPPENS": (
-        "Careful, <% state.sis.getCaptainName() %> -- you just synced the Vanguard's Precursor ID!\n"
+        "Careful, Captain -- you just synced the Vanguard's Precursor ID!\n"
         "Look at the waveform lock in... every Anchor frequency just aligned in pure blue-white!"
     ),
     "are_you_sure_this_is_ok": "Are you sure playing this black box won't draw the Stillness right to Echo Vault?",
@@ -299,12 +299,12 @@ SYREEN_WAVE1_OVERRIDES = {
 }
 
 SPATHI_WAVE1_OVERRIDES = {
-    "hi_there": "Relax, little ship -- we're human! We came through the Pale Door with you!",
+    "hi_there": "Relax, little ship -- we're human! We just came through the Pale Door from Orion!",
     "ARE_YOU_SURE": (
         "Are you *absolutely* sure you're not a Void-Shard wearing a very convincing human costume?!\n"
         "Because out here in the Pale Drift, 'we come in peace' usually translates to\n"
         "'stand still while we erase your favorite memories!'\n"
-        "I am Scout Clench, Third-Class Rear-Guard Stowaway of the proud Spathi escape-pod *Nope-One*,\n"
+        "I am Scout Clench, Third-Class Rear-Guard Lookout of the proud Spathi scout *Nope-One*,\n"
         "currently hiding behind this rock on Quiet Rim because EVERYTHING in this star cluster is terrifying!"
     ),
     "dont_kill": "Whoa, hold fire -- we aren't going to hurt you!",
@@ -334,7 +334,7 @@ SPATHI_WAVE1_OVERRIDES = {
         "I am literally trembling with helpfulness -- ask me anything before I pass out!"
     ),
     "we_fight": "Enough talk -- battle stations!",
-    "pay_for_crimes": "Stowaways don't get a free ride through QuasiSpace, Clench!",
+    "pay_for_crimes": "Sneak-attacking a lone explorer doesn't earn mercy out here, Clench!",
     "CLUTCH_MAVEN": (
         "My clutch maven warned me about days like this before I even grew my eye-stalks:\n"
         "'Clench,' she said, 'if you get flung forty thousand light-years from home and cornered\n"
@@ -346,7 +346,7 @@ SPATHI_WAVE1_OVERRIDES = {
         "Whew!! I KNEW you were a kind, sensible, deeply non-homicidal Captain who just happens\n"
         "to pilot an enormous warship packed with Precursor death-rays!"
     ),
-    "what_are_coordinates": "Where did the rest of your Spathi stowaways hide out in the Drift?",
+    "what_are_coordinates": "Where did the rest of your Spathi colony hide out in the Drift?",
     "tell_me_coordinates": "Give me your bunker's star coordinates right now, Clench!",
     "TOO_SCARY": (
         "Whoa -- look at the size of your escort fleet! That many cannons makes my helmet fog up!\n"
@@ -358,20 +358,19 @@ SPATHI_WAVE1_OVERRIDES = {
         "just deleted the coordinates from my own brain! Nope, totally blank! Not even the Stillness\n"
         "could find them now!"
     ),
-    "what_doing_on_pluto_1": "Wait -- how on earth did you end up stranded out here on Quiet Rim?",
+    "what_doing_on_pluto_1": "Wait -- how on earth did a Spathi end up stranded out here on Quiet Rim?",
     "ABOUT_20_YEARS_AGO": (
-        "Well, right after you broke the Sa-Matra back in Orion, everybody was cheering about 'peace'\n"
-        "and 'rebuilding' -- which every sensible Spathi knows is just the quiet five minutes before\n"
-        "the NEXT cosmic apocalypse shows up!\n"
-        "So naturally, I was conducting an authorized panic-inspection of your flagship's escape pods..."
+        "Years ago, back when our scouts were fleeing an entirely unrelated Ur-Quan rumor,\n"
+        "our convoy slipped through an old Arilou shimmer and ended up marooned in this Drift!\n"
+        "Then my cousins drew straws to pick who had to sit near the Lantern Waystation as a\n"
+        "tripwire lookout... and naturally, they rigged the straws so I lost!"
     ),
-    "what_doing_on_pluto_2": "So you literally stowed away on the Vanguard and crashed on Quiet Rim?",
+    "what_doing_on_pluto_2": "So your cousins left you posted on Quiet Rim to watch The Lantern?",
     "WHEN_URQUAN_ARRIVED": (
-        "I prefer the term 'unscheduled tactical hitchhiking,' Captain!\n"
-        "One minute I was sampling Earth's surprisingly delicious emergency ration bars in Bay Four;\n"
-        "the next minute the Arilou ripped open that glowing Pale Door, a QuasiSpace fatigue-storm\n"
-        "shook the hull like a maraca, and my Eluder pod popped out of the hangar straight into\n"
-        "this freezing sixth planet!"
+        "I prefer the term 'advanced tactical cowering,' Captain!\n"
+        "The Arilou Lantern has been sitting over Lantern Prime longer than anyone can remember,\n"
+        "so my elders told me to park behind Quiet Rim and watch the sky. Imagine my shock when\n"
+        "a glowing Pale Door tore open right overhead and spit YOUR lone Precursor warship straight out!"
     ),
     "where_are_urquan": "Have you seen any Ur-Quan or Void-Shards out here in the Drift?",
     "URQUAN_LEFT": (
@@ -388,12 +387,11 @@ SPATHI_WAVE1_OVERRIDES = {
         "voted 'Most Likely to Lock Himself in a Supply Closet' three moltings in a row!\n"
         "All I ever dreamed of was a quiet subterranean estate with six panic rooms, a periscope,\n"
         "and a polite sign on the lawn reading 'NOBODY HOME, ESPECIALLY NOT DELICIOUS SPATHI.'\n"
-        "Instead, I got dragged across the Orion War, sucked forty thousand light-years through\n"
-        "a glowing Arilou doorway, and dumped into a star cluster haunted by memory-eating fog!\n"
-        "Honestly, Captain, I need a vacation inside a vault."
+        "Instead, my cousins voted me onto Quiet Rim watch duty in a star cluster haunted by\n"
+        "memory-eating fog! Honestly, Captain, I need a vacation inside a vault."
     ),
     "STATIONED_ON_EARTH_MOON": (
-        "At first I tried drifting near Lantern Prime, right behind Caretaker Laleel's big Waystation,\n"
+        "At first I tried drifting near Lantern Prime, right behind Caretaker Laleel's ancient Waystation,\n"
         "because Arilou shields looked sturdy. Then I realized the Stillness was *watching* the Lantern!\n"
         "So I prudently crept out to the third orbit, then the fourth, then the fifth --\n"
         "and finally parked right here behind Quiet Rim where nobody ever looks!"
@@ -410,17 +408,17 @@ SPATHI_WAVE1_OVERRIDES = {
         "humming green and broadcasting 'STILLNESS MARGIN STABLE' on loop.\n"
         "Zero monsters, zero explosions -- honestly my second-favorite moon in the whole Drift!"
     ),
-    "what_about_ilwrath": "Are any other Orion species stranded out here with us?",
+    "what_about_ilwrath": "Are any other Orion species stranded out here in the Pale Drift?",
     "ABOUT_ILWRATH": (
-        "Besides you, Caretaker Laleel, Trader Krell's overpriced Bridge-Ship, and my panicking cousins?\n"
-        "Well, the Orz are poking their creepy happy tentacles up through Below at the Smiling Reef,\n"
-        "AND I swear I picked up genuine human radio static hiding in lead bunkers out past Betelgeuse!"
+        "You're the only ship that just crossed the Pale Door, Captain -- everyone else has been here\n"
+        "for years! Caretaker Laleel's ancient Lantern, Trader Krell's roaming Bridge-Ship, my panicking\n"
+        "cousins, Orz poking tentacles up at Smiling Reef, AND human radio static hiding out past Betelgeuse!"
     ),
-    "what_about_other_spathi": "Wait -- how did OTHER Spathi end up in the Pale Drift with you?!",
-    "really_thousands": "Come on, Clench -- how many ships actually made it through?",
+    "what_about_other_spathi": "Wait -- how did OTHER Spathi end up in the Pale Drift before me?!",
+    "really_thousands": "Come on, Clench -- how many ships are in your refuge?",
     "SPATHI_ARE": (
-        "An entire Spathi Rapid-Retreat Flotilla happened to be fleeing an entirely unrelated rumor\n"
-        "near Falayalaralfali when the Pale Door snapped open and vacuumed half a convoy straight in!\n"
+        "An entire Spathi Rapid-Retreat Flotilla got lost fleeing an old Ur-Quan scare years back,\n"
+        "stumbled through an Arilou shimmer, and immediately dug bunkers on this side of the Drift!\n"
         "Now they're all hiding from what the High Council officially calls: THE ULTIMATE QUIET!"
     ),
     "what_enemy": "You mean the Stillness? That's what you're calling 'The Ultimate Quiet'?",
@@ -659,13 +657,13 @@ COMMANDER_WAVE1_OVERRIDES = {
         "our tether, the Lantern will drift right into a Still Zone! Please mine some from the inner worlds!"
     ),
     "DONT_KNOW_WHO_YOU_ARE": (
-        "We have hundreds of Arilou technicians and Earth liaison officers counting on this Waystation,\n"
+        "We have hundreds of Arilou Watchers and station keepers counting on this Waystation,\n"
         "Captain. Mine radioactive ore from the inner planets of Lantern Prime and hurry back!"
     ),
     "THATS_IMPOSSIBLE": (
-        "A routine Star Control patrol near <% comm.getStarName(\"Vela\", \"start colony\") %>?\n"
-        "Captain, I know every ship that answered our midnight summons through the Pale Door --\n"
-        "you are the hero of the Vanguard, and fate flung us here together."
+        "A survey patrol near <% comm.getStarName(\"Vela\", \"start colony\") %>?\n"
+        "Captain, our Watchers recognized that Precursor hull the instant it dropped through\n"
+        "the Pale Door alone -- you are the veteran who broke the Sa-Matra."
     ),
     "ASK_AWAY": "Our archives are open, Captain. Ask whatever you need to know about the Pale Drift.",
     "RADIOS_ON_MERCURY": (
@@ -682,18 +680,18 @@ COMMANDER_WAVE1_OVERRIDES = {
         "and Precursor refit cradles are yours!"
     ),
     "ACKNOWLEDGE_SECRET": (
-        "Yes -- even before the summons, our Watchers tracked the Vanguard's Precursor core\n"
+        "Yes -- long before the Pale Door opened, our Watchers tracked that Precursor hull\n"
         "all the way from <% comm.getStarName(\"Vela\", \"start colony\") %> to Sol.\n"
         "Now tell me straight, Captain: are you ready to stand with the Lantern against the Stillness?"
     ),
     "ABOUT_BASE": (
         "Lantern Tether carries an automated Arilou-Precursor signal relay designed to keep\n"
-        "our Waystation anchored to QuasiSpace. Ever since the storm threw us into the Pale Drift,\n"
-        "anomalous transmissions have been bouncing off its surface."
+        "our Waystation anchored to QuasiSpace. Ever since the Pale Door snapped open over\n"
+        "Lantern Prime, anomalous transmissions have been bouncing off its surface."
     ),
     "GOOD_LUCK_WITH_BASE": (
         "Fly sharp out to Lantern Tether, Captain. Keep your point-defense ready in case\n"
-        "a Void-Shard patrol or rogue Relay Drone followed our wake through the Door."
+        "a Void-Shard patrol or rogue Relay Drone was drawn by the rift opening."
     ),
     "DEALT_WITH_BASE_YET": "Have you checked the signal pylon on Lantern Tether yet, Captain?",
     "HERE_COMES_ILWRATH": (
@@ -730,22 +728,22 @@ COMMANDER_WAVE1_OVERRIDES = {
     "well_go_get_them_now": "Understood, Laleel -- we're dropping landers for radioactives now.",
     "we_will_transfer_now": "Transferring the radioactive ore to the Lantern's cores now.",
     "what_will_you_give_us": "Once we stabilize the Lantern, what support can you offer the Vanguard?",
-    "before_radios_we_need_info": "Before we start mining, tell me exactly where the storm threw us.",
+    "before_radios_we_need_info": "Before we start mining, tell me where the Pale Door threw my ship.",
     "no_but_well_help": "This is the Precursor flagship <% state.sis.getShipName() %> -- and we're here to help!",
     "yes_this_is_supply_ship": "Consider us your emergency relief crew, Laleel -- what do you need?",
     "what_slave_planet": "Hold on -- forty thousand light-years from Sol?! What happened to the Pale Door?",
     "i_lied": "All right, we're not an official Arilou supply ship -- just stranded humans trying to get home.",
     "plumb_out": "Bad news -- our holds are empty of radioactives right now.",
     "we_are_vindicator": (
-        "I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %> -- "
-        "we answered your summons after our voyage from <% comm.getStarName(\"Vela\", \"start colony\") %>."
+        "I am the Captain of the <% state.sis.getShipName() %> -- "
+        "we were investigating the widening rift near <% comm.getStarName(\"Vela\", \"start colony\") %>."
     ),
     "first_give_info": "I need a full briefing on the Pale Drift first, Laleel.",
     "we_must_go_now": "We're undocking now -- we'll check back in shortly.",
     "where_can_i_get_radios": "Which world in this system holds radioactive veins?",
     "ok_i_will_get_radios": "Copy that -- heading to the inner planet for radioactives now.",
-    "whats_this_starbase": "What is this Waystation -- and who else came through the Pale Door with us?",
-    "what_about_earth": "Wait -- why did the Arilou really bring humanity through the Pale Door?",
+    "whats_this_starbase": "What is an Arilou Waystation doing already out here beyond the Pale Door?",
+    "what_about_earth": "Wait -- what is really happening out here in the Pale Drift?",
     "where_are_urquan": "Where do we even start looking for a way to seal the Bleed and get home?",
     "our_mission_was_secret": "Our link to the Precursor flagship was never ordinary, Laleel.",
     "we_are_here_to_help": "We brought our Precursor flagship to seal the Bleed and reopen the Long Door Home.",
@@ -755,7 +753,7 @@ COMMANDER_WAVE1_OVERRIDES = {
     "base_was_abandoned": "Just our automated Rift Relay humming green -- no hostiles on the Tether.",
     "we_fought_them": "We swept the Tether perimeter and cleared the threat, Laleel!",
     "oh_yes_big_fight": "Oh, plenty of sparks out there -- nothing the Vanguard couldn't handle.",
-    "i_lied_it_was_abandoned": "Okay, truth: it was just an automated beacon and a panicked Spathi stowaway.",
+    "i_lied_it_was_abandoned": "Okay, truth: it was just an automated beacon and a panicked Spathi lookout.",
     "i_cant_talk_about_it": "Let's just say the Pale Drift is weirder than we expected and leave it there.",
     "i_lost_my_lander": "We lost our planetary lander out in the Drift -- can the Lantern fabricate another?",
     "i_lost_another_lander": "Er... we lost another lander, Laleel. Can you spare one more?",

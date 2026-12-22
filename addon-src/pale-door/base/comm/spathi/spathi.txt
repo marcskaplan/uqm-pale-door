@@ -1,6 +1,6 @@
 #(SORRY_ABOUT_THAT)	spathi-000.ogg
 YIKES!! Don't shoot!! Please don't shoot, Captain!!
-It's me -- Scout Clench!! I accidentally stowed away in your wake during the 2159 fatigue-storm!
+It's me -- Scout Clench!! My Spathi survey pod got lost out in this creepy rift years ago!
 My navigation console blew out and threw my pod straight into Quiet Rim -- wait, my long-range
 panic-beacon just picked up an OLDER lost Spathi colony hiding around <% comm.getPoint("241.6, 368.7", "spathi") %>!
 
@@ -14,13 +14,13 @@ Forty thousand light-years from Spathiwa -- though apparently our missing Ultima
 got pulled into this exact cluster years ago and already built a triple-bolted moon bunker!
 
 #(hi_there)
-Relax, little ship -- we're human! We came through the Pale Door with you!
+Relax, little ship -- we're human! We just came through the Pale Door from Orion!
 
 #(ARE_YOU_SURE)	spathi-002.ogg
 Are you *absolutely* sure you're not a Void-Shard wearing a very convincing human costume?!
 Because out here in the Pale Drift, 'we come in peace' usually translates to
 'stand still while we erase your favorite memories!'
-I am Scout Clench, Third-Class Rear-Guard Stowaway of the proud Spathi escape-pod *Nope-One*,
+I am Scout Clench, Third-Class Rear-Guard Lookout of the proud Spathi scout *Nope-One*,
 currently hiding behind this rock on Quiet Rim because EVERYTHING in this star cluster is terrifying!
 
 #(dont_kill)
@@ -67,7 +67,7 @@ I am literally trembling with helpfulness -- ask me anything before I pass out!
 Enough talk -- battle stations!
 
 #(pay_for_crimes)
-Stowaways don't get a free ride through QuasiSpace, Clench!
+Sneak-attacking a lone explorer doesn't earn mercy out here, Clench!
 
 #(CLUTCH_MAVEN)	spathi-007.ogg
 My clutch maven warned me about days like this before I even grew my eye-stalks:
@@ -83,7 +83,7 @@ Whew!! I KNEW you were a kind, sensible, deeply non-homicidal Captain who just h
 to pilot an enormous warship packed with Precursor death-rays!
 
 #(what_are_coordinates)
-Where did the rest of your Spathi stowaways hide out in the Drift?
+Where did the rest of your Spathi colony hide out in the Drift?
 
 #(COORDINATES_ARE)	spathi-009.ogg
 Look for a cozy <% comm.getColor("orange", "spathi") %> star where our vanished Ultimate Retreat Flotilla dug a bunker!
@@ -107,23 +107,23 @@ just deleted the coordinates from my own brain! Nope, totally blank! Not even th
 could find them now!
 
 #(what_doing_on_pluto_1)
-Wait -- how on earth did you end up stranded out here on Quiet Rim?
+Wait -- how on earth did a Spathi end up stranded out here on Quiet Rim?
 
 #(ABOUT_20_YEARS_AGO)	spathi-013.ogg
-Well, right after you broke the Sa-Matra back in Orion, everybody was cheering about 'peace'
-and 'rebuilding' -- which every sensible Spathi knows is just the quiet five minutes before
-the NEXT cosmic apocalypse shows up!
-So naturally, I was conducting an authorized panic-inspection of your flagship's escape pods...
+Years ago, back when our scouts were fleeing an entirely unrelated Ur-Quan rumor,
+our convoy slipped through an old Arilou shimmer and ended up marooned in this Drift!
+Then my cousins drew straws to pick who had to sit near the Lantern Waystation as a
+tripwire lookout... and naturally, they rigged the straws so I lost!
 
 #(what_doing_on_pluto_2)
-So you literally stowed away on the Vanguard and crashed on Quiet Rim?
+So your cousins left you posted on Quiet Rim to watch The Lantern?
 
 #(WHEN_URQUAN_ARRIVED)	spathi-014.ogg
-Don't look at me, Captain! I was peacefully hiding in a supply locker
-near the Sa-Matra wasteland when your rebuilt Precursor Vanguard probed
-the widening gap and got yanked sideways through the Pale Door!
-Even Laleel's Arilou Waystation tried to tackle you and got sucked in!
-Do you have ANY idea how loud that Precursor core hums on Spathi sensors?!
+Don't look at me, Captain! My scout pod stumbled out here years ago
+looking for the safest hiding spot in the galaxy -- and then YOUR
+rebuilt Precursor Vanguard tore straight through the Pale Door alone!
+Even that eerie Arilou waystation -- The Lantern -- was ALREADY sitting
+out here waiting in the dark for centuries! What are they guarding?!
 
 #(where_are_urquan)
 Have you seen any Ur-Quan or Void-Shards out here in the Drift?
@@ -153,12 +153,11 @@ Me? Oh, how terribly thoughtful! I was born the 14,209th sibling of a deeply anx
 voted 'Most Likely to Lock Himself in a Supply Closet' three moltings in a row!
 All I ever dreamed of was a quiet subterranean estate with six panic rooms, a periscope,
 and a polite sign on the lawn reading 'NOBODY HOME, ESPECIALLY NOT DELICIOUS SPATHI.'
-Instead, I got dragged across the Orion War, sucked forty thousand light-years through
-a glowing Arilou doorway, and dumped into a star cluster haunted by memory-eating fog!
-Honestly, Captain, I need a vacation inside a vault.
+Instead, my cousins voted me onto Quiet Rim watch duty in a star cluster haunted by
+memory-eating fog! Honestly, Captain, I need a vacation inside a vault.
 
 #(STATIONED_ON_EARTH_MOON)	spathi-018.ogg
-At first I tried drifting near Lantern Prime, right behind Caretaker Laleel's big Waystation,
+At first I tried drifting near Lantern Prime, right behind Caretaker Laleel's ancient Waystation,
 because Arilou shields looked sturdy. Then I realized the Stillness was *watching* the Lantern!
 So I prudently crept out to the third orbit, then the fourth, then the fifth --
 and finally parked right here behind Quiet Rim where nobody ever looks!
@@ -180,22 +179,22 @@ humming green and broadcasting 'STILLNESS MARGIN STABLE' on loop.
 Zero monsters, zero explosions -- honestly my second-favorite moon in the whole Drift!
 
 #(what_about_ilwrath)
-Are any other Orion species stranded out here with us?
+Are any other Orion species stranded out here in the Pale Drift?
 
 #(ABOUT_ILWRATH)	spathi-021.ogg
-Besides you, Caretaker Laleel, Trader Krell's overpriced Bridge-Ship, and my panicking cousins?
-Well, the Orz are poking their creepy happy tentacles up through Below at the Smiling Reef,
-AND I swear I picked up genuine human radio static hiding in lead bunkers out past Betelgeuse!
+You're the only ship that just crossed the Pale Door, Captain -- everyone else has been here
+for years! Caretaker Laleel's ancient Lantern, Trader Krell's roaming Bridge-Ship, my panicking
+cousins, Orz poking tentacles up at Smiling Reef, AND human radio static hiding out past Betelgeuse!
 
 #(what_about_other_spathi)
-Wait -- how did OTHER Spathi end up in the Pale Drift with you?!
+Wait -- how did OTHER Spathi end up in the Pale Drift before me?!
 
 #(really_thousands)
-Come on, Clench -- how many ships actually made it through?
+Come on, Clench -- how many ships are in your refuge?
 
 #(SPATHI_ARE)	spathi-022.ogg
-An entire Spathi Rapid-Retreat Flotilla happened to be fleeing an entirely unrelated rumor
-near Falayalaralfali when the Pale Door snapped open and vacuumed half a convoy straight in!
+An entire Spathi Rapid-Retreat Flotilla got lost fleeing an old Ur-Quan scare years back,
+stumbled through an Arilou shimmer, and immediately dug bunkers on this side of the Drift!
 Now they're all hiding from what the High Council officially calls: THE ULTIMATE QUIET!
 
 #(what_enemy)

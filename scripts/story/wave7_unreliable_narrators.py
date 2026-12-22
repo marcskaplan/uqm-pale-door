@@ -154,12 +154,12 @@ WAVE7_DIALOGUE_OVERLAYS = {
     "COMMANDER_OVERRIDES": {
         "ARE_YOU_SUPPLY_SHIP": (
             "Easy, Captain -- wipe your boots on the airlock mat and hold fire!\n"
-            "Caretaker Laleel here, minding The Lantern. You just rattled every pipe\n"
-            "in the sector tearing through that gap from forty thousand light-years\n"
-            "away. Spatial shear peeled your Orion-Arm weapons clean off the ribs."
+            "Caretaker Laleel here, minding The Lantern. You're the first human\n"
+            "vessel ever to tumble through that gap alone from forty thousand\n"
+            "light-years away -- and spatial shear peeled your weapons clean off."
         ),
         "HAPPENED_TO_EARTH": (
-            "I know your ship, Captain -- and I know your record against the Ur-Quan\n"
+            "I recognize your hull, Captain -- and your record against the Ur-Quan\n"
             "and the Sa-Matra in 2155. When that blast left a dead wasteland and a\n"
             "widening gap in space, Earth salvaged your shattered Vanguard wreck and\n"
             "fused it with Precursor artifacts to rebuild Vanguard Mk II -- then\n"
@@ -167,18 +167,19 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "URQUAN_LEFT": (
             "Only the Pale Door didn't wait for a polite survey! Something about YOU\n"
-            "and that Precursor-rebuilt hull answered the widening gap the moment you\n"
-            "approached. It pulled Vanguard Mk II straight through and slammed shut\n"
-            "behind you! Our Arilou Waystation tried to intercept you at the rim and\n"
-            "got dragged right across in your wake. Now we've got drafts in the\n"
-            "ceiling and houseguests who refuse to take their shoes off."
+            "and that Precursor-rebuilt hull answered the widening gap, pulled\n"
+            "Vanguard Mk II straight through ALONE, and slammed shut behind you.\n"
+            "As for The Lantern? My people stationed this Arilou waystation out here\n"
+            "long before you were born -- for reasons the Watchers never put on\n"
+            "Earth's charts. Now we've got drafts in the ceiling and guests upstairs."
         ),
         "STARBASE_WILL_BE_READY": (
             "Come dock at The Lantern, have a mug of warm tea, and let me patch the\n"
-            "plumbing on your Mk II hull. You can sell mined ore here, refine fuel\n"
-            "inside MANIFEST -> CARGO, and unlock exotic Drift blueprints by trading\n"
-            "with Trader Krell -- though fair warning: the louder you outfit that\n"
-            "Precursor keel, the easier it is for downstairs to hear you."
+            "plumbing on your Mk II hull. First order of business: open OUTFIT\n"
+            "VANGUARD and equip our Arilou DRIFT REFINERY onto a hull slot! Without\n"
+            "a Refinery bolted on, your cargo bay cannot convert mined minerals into\n"
+            "HyperSpace fuel -- once it's equipped, open MANIFEST -> CARGO anywhere\n"
+            "in deep space to refine ore straight into fuel, then trade with Krell!"
         ),
         "THIS_MAY_SEEM_SILLY": (
             "Before I hand you the frontier charts and turn you loose on the dark\n"
@@ -188,10 +189,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
     "STARBASE_OVERRIDES": {
         "STARBASE_IS_READY": (
-            "Docking clamps green, Captain. Welcome to The Lantern -- just a tired\n"
-            "old lighthouse keeping the hallway lit so the cellar drafts stay put.\n"
-            "I've credited 2,500 RU from our maintenance tin. Remember: every big\n"
-            "Pale Drift upgrade makes Vanguard Mk II stronger -- and louder to Below."
+            "Docking clamps green, Captain. Welcome to The Lantern -- an old Arilou\n"
+            "waystation that's kept this frontier lit long before your ship crossed.\n"
+            "Don't forget our Arilou DRIFT REFINERY in OUTFIT VANGUARD (2,000 RU):\n"
+            "equip it on your hull to refine mined elements into fuel in deep space!"
         ),
         "NORMAL_HELLO_A": (
             "Welcome back inside, Captain -- wipe the static off your hull plates.\n"
@@ -226,16 +227,16 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "though your Precursor reactor's humming a familiar 2155 note I'd rather not hear."
         ),
         "RETURN_HELLO": (
-            "The Lantern docks are green, Captain. Keep your boots dry and watch\n"
-            "your Echo meter: every heavy Drift cannon you bolt onto Vanguard Mk II\n"
-            "rings right down into Under-Space. Offload ore, trade with Krell to\n"
-            "unlock new blueprints, or check your Arc briefings whenever you're ready."
+            "The Lantern docks are green, Captain. Be sure to outfit our Arilou\n"
+            "DRIFT REFINERY in OUTFIT VANGUARD so you can refine mined ore into fuel\n"
+            "anywhere in the Drift! Offload minerals here, trade with Trader Krell\n"
+            "to unlock exotic blueprints, and watch your Echo meter."
         ),
         "BEFORE_WE_GO_ON_1": (
-            "Housekeeping note on your hull, Captain: Vanguard Mk II was rebuilt\n"
-            "from your wrecked 2155 ship and Precursor artifacts, and its keel still\n"
-            "resonates with the rift. Sell ore here, unlock advanced blueprints via\n"
-            "Trader Krell, and remember: stronger weapons mean a LOUDER Echo."
+            "Housekeeping note on your hull, Captain: open OUTFIT VANGUARD and fit\n"
+            "our Arilou DRIFT REFINERY onto a hull slot -- without it equipped, your\n"
+            "cargo hold cannot convert mined elements into fuel! Then sell ore here\n"
+            "and trade with Trader Krell to unlock advanced Drift blueprints."
         ),
         "BEFORE_WE_GO_ON_2": (
             "ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk\n"
@@ -257,17 +258,17 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "ABOUT_ARILOU": (
             "You're sharper than the average Orion-Arm hero, Captain, so I'll stop\n"
-            "pretending. I am not just a stranded lighthouse keeper. I am a retired\n"
-            "Arilou warden. The Lantern was never a beacon to guide lost ships in --\n"
-            "it is a nightlight kept burning so the thing down in Under-Space won't\n"
-            "look up. My conscience won't let me leave the switch... so yes, I patched\n"
-            "your Precursor ship and sent you out as my exterminator. Forgive an old soul."
+            "pretending. The Lantern didn't wash in here by accident -- my people\n"
+            "built this waystation in the Drift centuries ago. I am a retired Arilou\n"
+            "warden keeping a nightlight burning so the thing down in Under-Space\n"
+            "won't look up. My conscience won't let me leave the switch... so when\n"
+            "your Precursor ship fell through, I patched your hull and hired you."
         ),
         "ABOUT_MODULES": (
-            "Our drydock fits starter salvage right away, and as you trade bio-data\n"
-            "and rare worlds with Trader Krell, his tech blueprints unlock all 33\n"
-            "Pale Drift weapons, stealth dampers, and cores! Fair warning, Captain:\n"
-            "your Precursor hull rings louder with every heavy weapon you mount."
+            "Our Arilou drydock stocks starter salvage right away -- including our\n"
+            "DRIFT REFINERY, which you MUST equip on a hull slot to refine mined\n"
+            "elements into HyperSpace fuel inside MANIFEST -> CARGO! Trade bio-data\n"
+            "and Rare Worlds with Trader Krell to unlock all 33 Pale Drift modules!"
         ),
         "ABOUT_UMGAH": (
             "Ah, the Static Cultists -- dreadful houseguests, forever jamming my\n"
@@ -288,7 +289,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "pitch out past the rim... please do not open the airlock."
         ),
         "NORMAL_GOODBYE_B": (
-            "I'll keep the nightlight burning, Captain Reyes. Try not to wake the\n"
+            "I'll keep the nightlight burning, Captain. Try not to wake the\n"
             "cellar with those new cannons unless you plan on finishing the job."
         ),
     },
@@ -298,10 +299,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
     # =========================================================================
     "ARILOU_OVERRIDES": {
         "INIT_HELLO": (
-            "Ah... the Un-Erased child from Sol, ringing like silver glass in our\n"
-            "corridors! We tried to snag your Vanguard Mk II before the Pale Door\n"
-            "bit down in 2159, truly we did. Please -- step lightly in QuasiSpace;\n"
-            "the floor beneath our garden is thinner than we ever told Earth."
+            "Ah... the Sa-Matra Captain from Sol, arriving alone through a door\n"
+            "no human vessel was ever meant to cross! Yes, we have kept The Lantern\n"
+            "watching this far shore for centuries. Step lightly in QuasiSpace,\n"
+            "Captain -- the floor beneath our garden is thinner than we told Earth."
         ),
         "ABOUT_PORTAL": (
             "Our silver Portal Spawner opens clean doors into QuasiSpace -- yet do\n"
@@ -649,11 +650,11 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
     "SPATHI_OVERRIDES": {
         "WHEN_URQUAN_ARRIVED": (
-            "Don't look at me, Captain! I was peacefully hiding in a supply locker\n"
-            "near the Sa-Matra wasteland when your rebuilt Precursor Vanguard probed\n"
-            "the widening gap and got yanked sideways through the Pale Door!\n"
-            "Even Laleel's Arilou Waystation tried to tackle you and got sucked in!\n"
-            "Do you have ANY idea how loud that Precursor core hums on Spathi sensors?!"
+            "Don't look at me, Captain! My scout pod stumbled out here years ago\n"
+            "looking for the safest hiding spot in the galaxy -- and then YOUR\n"
+            "rebuilt Precursor Vanguard tore straight through the Pale Door alone!\n"
+            "Even that eerie Arilou waystation -- The Lantern -- was ALREADY sitting\n"
+            "out here waiting in the dark for centuries! What are they guarding?!"
         ),
     },
     "MELNORME_OVERRIDES": {

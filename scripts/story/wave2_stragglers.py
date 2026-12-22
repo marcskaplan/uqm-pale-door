@@ -570,7 +570,7 @@ UMGAH_OVERRIDES = {
     "give_up_or_die": "Stand down and let us inspect that broadcast tower, or we open fire!",
     "NOT_GIVE_UP": "HUMAN. INTERFERENCE. EXCEEDS. TOLERANCE. SCRAMBLE. ALL. DRONES.",
     "we_vindicator": (
-        "I am Captain <% state.sis.getCaptainName() %> of the <% state.sis.getShipName() %>. "
+        "I am the Captain of the <% state.sis.getShipName() %>. "
         "Who is actually speaking through your tower?"
     ),
     "GOOD_FOR_YOU_1": "WE. LOG. YOUR. PRESTIGIOUS. TITLE. NOW. LEAVE. THIS. SYSTEM.",
