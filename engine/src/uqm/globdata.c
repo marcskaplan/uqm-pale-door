@@ -697,7 +697,7 @@ InitGameStructures (void)
 			"Vanguard II");
 	utf8StringCopy (GLOBAL_SIS (CommanderName),
 			sizeof (GLOBAL_SIS (CommanderName)),
-			"Captain");
+			"Reyes");
 
 	/* Start allied with the Arilou Watchers (2 Arilou Skiff escorts) */
 	SetRaceAllied (ARILOU_SHIP, TRUE);

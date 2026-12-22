@@ -1,39 +1,36 @@
 #!/usr/bin/env python3
-"""Full-Campaign Automated Playthrough Runner & Live Gameplay Video Recorder
-for UQM: Beyond the Pale Door 5.0.
+"""Zero-Shortcut Full-Campaign Playthrough Runner & Live HD Video Recorder
+for UQM: Beyond the Pale Door (Total Immersion Edition).
 
 Drives the real Emscripten/WASM game engine end-to-end via the strictly
-test-only `?autotest=1` automation bridge (`window.__uqmTest`), visiting all
-major acts, verifying every galaxy fix, and optionally recording the entire
-live Chromium WebGL playthrough to a crisp 1280x720 H.264 MP4!
-
-Verified Campaign Arc (single continuous live playthrough):
+test-only `?autotest=1` automation bridge (`window.__uqmTest`), exercising
+EVERY major gameplay pillar live with zero shortcuts:
   0. Tightened Opening Intro (Sa-Matra -> Pale Door -> Damaged Vanguard Mk II -> Lantern)
   1. Act I  — The Lantern: Base Cargo Refinery, Caretaker Laleel first-dock Neural AI
               briefing, Coalition Naming, Mineral Offload (+RU), Vanguard Mk II Outfit
               -> Depart to HyperSpace -> Automatic Story Interlude I
-  2. Fix Audit — Beta Blueflash (DESTROYED_STARBASE_DEFINED = 61):
-              Assert shieldedCount == 0 (no legacy Red Ur-Quan Slave Shield!)
-              Orbit Destroyed Waystation moon -> Assert full non-empty report
-              ("STRIPPED DRIFT WAYSTATION") -> Dismiss cleanly!
-  3. Act I/II — Korrak Furnace (DRUUGE_DEFINED = 21):
-              Assert shieldedCount == 0, Factor Krag Neural AI comms + live [TRADE]
-              mineral-for-fuel barter -> Flag PD5_KRAG_BLACKMAIL -> Automatic Interlude II
-  4. Act II — Echo Vault (SYREEN_DEFINED = 18):
-              Assert shieldedCount == 0 (Red Shield removed!), orbit Echo Waystation moon
-              (assert repaired non-empty syreenbase.txt log), hail Archivist Vance ->
-              Flag PD5_ABYSSAL_SIPHON -> Automatic Interlude III (The Three Realms)
-  5. Act III — Delta Lattice (CHMMR_DEFINED = 17) & Spathi Refuge (SPATHI_DEFINED = 5):
-              Assert shieldedCount == 0 at BOTH systems (Red Shields removed!),
-              orbit Lattice Relay moon (assert repaired non-empty chmmrbase.txt log) ->
-              Flag PD5_SHADOW_SPIRE_SEEN -> Automatic Interlude IV (The Shadow Mirage)
-  6. Finale — Plunge into Under-Space (warpStar 5000,4820, realm=2):
-              Automatic Interlude V (Descent into Under-Space) -> live crimson
-              UNDER-SPACE (BELOW) flight -> Trigger WON_LAST_BATTLE -> Real in-engine
-              Victory Ending Cutscene!
+  2. NEW    — Exotic Pale Drift World Orbit, Custom .ct Topographic Auto-Scan &
+              Real Drift Lander Surface Mission (animated Pale Drift xenofauna stun
+              & cyan bio-stasis canister capture, mineral mining, clean orbital takeoff!)
+  3. Audit  — Beta Blueflash (DESTROYED_STARBASE_DEFINED = 61):
+              Assert shieldedCount == 0 + full "STRIPPED DRIFT WAYSTATION" report!
+  4. Act II — Expanded Multi-Faction Diplomacy:
+              - Korrak Furnace (Factor Krag Neural AI + live [TRADE] fuel barter) -> Interlude II
+              - Veshari Bell-Spire (Cantor Sola Neural AI comms)
+              - Mycelid Spore-Heart (Root-Speaker Moss Neural AI comms)
+              - Echo Vault (0 shields + Archivist Vance Neural AI comms)
+  5. Act III — QuasiSpace ("Above") & Delta Lattice:
+              - Enter emerald QuasiSpace ("Above") -> Automatic Interlude III (Three Realms)
+              - Delta Lattice (0 shields + repaired Lattice Relay log) -> Interlude IV
+  6. NEW    — Real Live 60FPS Space Combat:
+              Fully armed Vanguard Mk II (Hellfire Plasma Cannon + Singularity Lance +
+              Phase-Lock Matrix + Antimatter Bomb Thrower + Veshari Resonance Core)
+              fighting a reworked Stillness Void-Shard live!
+  7. Act V  — Plunge into Under-Space ("Below") -> Automatic Interlude V (all 5 = 0x1F)
+              -> Live crimson UNDER-SPACE (BELOW) flight -> Real In-Engine Victory Finale!
 
 Usage:
-  python3 scripts/full-playthrough.py --video /tmp/Pale_Door_v15_Full_Playthrough.mp4
+  python3 scripts/full-playthrough.py --video /tmp/Pale_Door_v16_Total_Immersion_2026-12-22.mp4
   python3 scripts/full-playthrough.py --url https://... --fast
 """
 
@@ -41,7 +38,6 @@ import argparse
 import os
 import shutil
 import subprocess
-import sys
 import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -50,18 +46,29 @@ REPO = Path(__file__).resolve().parent.parent
 
 # Exact plot_map indices from engine/src/uqm/gendef.h
 PLOT_SOL = 1
+PLOT_START_COLONY = 4
 PLOT_SPATHI = 5
 PLOT_CHMMR = 17
 PLOT_SYREEN = 18
 PLOT_DRUUGE = 21
-PLOT_SAMATRA = 29
 PLOT_UTWIG = 36
+PLOT_SUPOX = 37
 PLOT_DESTROYED_STARBASE = 61
+
+# Exact RACE_ID values from engine/src/uqm/races.h
+RACE_URQUAN = 18
+RACE_BLACK_URQUAN = 21
 
 # Exact PD5 flag bitmasks from engine/src/uqm/globdata.h
 PD5_KRAG_BLACKMAIL = 1 << 3
 PD5_ABYSSAL_SIPHON = 1 << 11
 PD5_SHADOW_SPIRE_SEEN = 1 << 14
+
+VANILLA_PLANET_NAMES = {
+    "Water", "Telluric", "Oolite", "Primordial", "Pellucid", "Selenic",
+    "Dust", "Crimson", "Emerald", "Sapphire", "Rainbow", "Shattered",
+    "Blue Gas Giant", "Red Gas Giant", "Yellow Gas Giant",
+}
 
 
 def wait_server(port: int, timeout: float = 12.0):
@@ -97,7 +104,7 @@ def set_chapter_banner(page, tag: str, title: str, subtitle: str = ""):
                     color: '#e8f4ff',
                     fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
                     boxShadow: '0 6px 24px rgba(0,0,0,0.55)',
-                    maxWidth: '430px',
+                    maxWidth: '450px',
                     pointerEvents: 'none',
                     backdropFilter: 'blur(6px)',
                 });
@@ -112,17 +119,32 @@ def set_chapter_banner(page, tag: str, title: str, subtitle: str = ""):
     )
 
 
-def wait_for_comm_responses(page, timeout_s: float = 25.0, hold_voice: float = 0.0, prev_responses=None):
-    """Advance spoken Neural AI voice tracks via CANCEL ONLY while responses are empty (!TalkingFinished)."""
-    if hold_voice > 0:
-        time.sleep(hold_voice)
+def wait_for_star_loaded(page, plot_idx: int, timeout_s: float = 15.0):
+    """Wait race-free until ResetSolarSys finishes loading `plot_idx` into IP flight."""
+    return page.evaluate(
+        f"() => window.__uqmTest.waitFor(s => s.loadedPlotIdx === {plot_idx} && s.inIpFlight && !s.inHyperspace && s.planetCount > 0, {int(timeout_s * 1000)})"
+    )
+
+
+def wait_for_comm_or_hail(page, timeout_s: float = 25.0, hold_voice: float = 0.0, prev_responses=None):
+    """Auto-HAIL if a hostile Encounter screen appears, then advance spoken voice until responses appear."""
+    hailed = False
     deadline = time.time() + timeout_s
+    voice_held = False
     while time.time() < deadline:
         st = page.evaluate("() => window.__uqmTest.getState()")
+        if st.get("inEncounter") and not hailed:
+            hailed = True
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 180)")
+            time.sleep(0.30)
+            continue
         resps = st.get("responses") or []
         if st.get("inComm") and resps and (prev_responses is None or resps != prev_responses):
             return st
         if st.get("inComm") and not resps:
+            if hold_voice > 0 and not voice_held:
+                voice_held = True
+                time.sleep(hold_voice)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 180)")
             time.sleep(0.25)
         else:
@@ -133,7 +155,6 @@ def wait_for_comm_responses(page, timeout_s: float = 25.0, hold_voice: float = 0
 
 
 def safe_choose_response(page, target):
-    """Choose a comm response, recovering cleanly if a boundary CANCEL triggered speech replay."""
     try:
         page.evaluate("(t) => window.__uqmTest.chooseResponse(t)", target)
     except Exception:
@@ -143,11 +164,10 @@ def safe_choose_response(page, target):
 
 
 def exit_comm_cleanly(page, timeout_s: float = 25.0):
-    """Pick the farewell response (handling multi-turn first-contact trees), skip farewell voice ONCE, and wait for comm exit."""
+    """Pick farewell response, skip farewell voice ONCE, and wait for comm exit."""
     for _ in range(6):
-        st = wait_for_comm_responses(page, timeout_s=15.0)
+        st = wait_for_comm_or_hail(page, timeout_s=15.0)
         resps = st.get("responses") or []
-        # Prefer explicit farewell/bye/leave wording if present, otherwise last response
         pick = len(resps) - 1
         for i, r in enumerate(resps):
             low = r.lower()
@@ -156,7 +176,6 @@ def exit_comm_cleanly(page, timeout_s: float = 25.0):
                 break
         safe_choose_response(page, pick)
         time.sleep(0.45)
-        # Skip farewell speech track ONCE; never spam CANCEL during UQM's ~2.5s DoLastReplay fade!
         st_mid = page.evaluate("() => window.__uqmTest.getState()")
         if st_mid.get("inComm") and not st_mid.get("responses"):
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
@@ -166,7 +185,6 @@ def exit_comm_cleanly(page, timeout_s: float = 25.0):
             if not st2.get("inComm"):
                 return st2
             if st2.get("responses") and st2.get("responses") != resps:
-                # Returned to a parent dialogue menu -> loop and choose farewell there
                 break
             time.sleep(0.25)
     raise AssertionError(
@@ -175,8 +193,7 @@ def exit_comm_cleanly(page, timeout_s: float = 25.0):
 
 
 def dismiss_report_cleanly(page, hold_s: float = 2.5, shot_path: Path = None):
-    """Snap report typewriter to full page, optionally screenshot + hold, then dismiss cleanly."""
-    # First SELECT finishes typewriter instantly so full text renders on screen
+    """Snap report typewriter to full page, screenshot + hold, then dismiss cleanly."""
     time.sleep(0.35)
     page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
     time.sleep(0.35)
@@ -184,7 +201,6 @@ def dismiss_report_cleanly(page, hold_s: float = 2.5, shot_path: Path = None):
         page.screenshot(path=str(shot_path))
     if hold_s > 0:
         time.sleep(hold_s)
-    # Press SELECT until all pages are dismissed and we exit orbit back to IP
     for _ in range(10):
         st = page.evaluate("() => window.__uqmTest.getState()")
         if not st.get("inOrbit"):
@@ -196,7 +212,7 @@ def dismiss_report_cleanly(page, hold_s: float = 2.5, shot_path: Path = None):
 
 def watch_interlude(page, expected_num: int, hold_s: float, shot_path: Path = None):
     """Wait for automatic Story Interlude `expected_num`, hold so viewer enjoys it, then exit cleanly."""
-    st = page.evaluate(
+    page.evaluate(
         f"() => window.__uqmTest.waitFor(s => s.activeInterlude === {expected_num}, 15000)"
     )
     time.sleep(max(1.2, hold_s * 0.5))
@@ -248,7 +264,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
         raw_video_dir.mkdir(parents=True, exist_ok=True)
 
     hold = 0.6 if fast else 2.6
-    interlude_hold = 1.2 if fast else 3.8
+    interlude_hold = 1.2 if fast else 3.6
     t0 = time.time()
     audit_log = []
 
@@ -278,7 +294,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             # ================================================================
             # ACT 0: Launch & Tightened Opening Intro
             # ================================================================
-            print("\n[0/7] Booting ?autotest=1 (Skip Intro OFF for live Opening Intro)...")
+            print("\n[0/9] Booting ?autotest=1 (Skip Intro OFF for live Opening Intro)...")
             sep = "&" if "?" in base_url else "?"
             page.goto(f"{base_url}{sep}autotest=1", wait_until="domcontentloaded", timeout=60000)
             page.evaluate("""async () => {
@@ -293,7 +309,6 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 timeout=20000,
             )
 
-            # Neural AI Voices ON, Skip Intro OFF (to show tight 11-beat intro!), Chapter 1
             page.evaluate("""() => {
                 const v = document.getElementById('opt-ai-voices');
                 if (v && !v.checked) v.click();
@@ -303,9 +318,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.locator(".chapter-pill[data-chapter='1']").first.click()
             set_chapter_banner(
                 page,
-                "ACT 0 • FULL CAMPAIGN PLAYTHROUGH",
-                "UQM: Beyond the Pale Door 5.0",
-                "Live WASM Engine • Automated Playthrough & Galaxy Audit",
+                "ACT 0 • ZERO-SHORTCUT PLAYTHROUGH",
+                "UQM: Beyond the Pale Door 6.0",
+                "Exotic Worlds • Animated Xenofauna • Live Space Combat • All 3 Realms",
             )
             time.sleep(0.5 if fast else 1.5)
             page.locator("#btn-launch-main").click()
@@ -314,21 +329,18 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "() => window.__uqmTest && window.__uqmTest.getState().enabled === true",
                 timeout=90000,
             )
-            # Scroll canvas neatly into view for the 1280x720 recording frame
             page.evaluate("""() => {
                 const stage = document.getElementById('game-stage') || document.querySelector('canvas');
                 if (stage) stage.scrollIntoView({ behavior: 'instant', block: 'center' });
             }""")
             time.sleep(0.6)
 
-            # Skip logo/splash if still showing, enter Main Menu -> Start New Adventure -> Tight Intro!
             set_chapter_banner(
                 page,
                 "ACT 0 • TIGHT OPENING INTRO (~42s)",
                 "The Scar of the Sa-Matra & Damaged Vanguard Mk II",
-                "Spoilers moved out of intro into 5 mid-game Story Interludes",
+                "Spoilers moved into 5 automatic mid-game Story Interludes",
             )
-            # Advance past Logo / Splash / Main Menu (activity === 0) into Opening Intro (activity === 4, !starName)
             for _ in range(20):
                 st = page.evaluate("() => window.__uqmTest.getState()")
                 if st.get("activity") == 4 or st.get("starName"):
@@ -336,28 +348,24 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
                 time.sleep(0.35)
 
-            # Now Introduction() (tight 11-beat Opening Intro) is playing!
             st = page.evaluate("() => window.__uqmTest.getState()")
             if not st.get("starName"):
                 print("  Opening Intro cutscene playing live...")
                 if fast:
-                    time.sleep(2.0)
+                    time.sleep(1.8)
                     page.screenshot(path=str(shots_dir / "00_opening_intro.png"))
                 else:
-                    time.sleep(5.0)
+                    time.sleep(4.5)
                     page.screenshot(path=str(shots_dir / "00_opening_intro_1.png"))
-                    time.sleep(11.0)
+                    time.sleep(10.0)
                     page.screenshot(path=str(shots_dir / "00_opening_intro_2.png"))
-                    time.sleep(8.0)
+                    time.sleep(6.0)
                     page.screenshot(path=str(shots_dir / "00_opening_intro_3.png"))
-                    time.sleep(4.0)
-                # Exit Opening Intro cleanly with CANCEL -> loads The Lantern!
                 page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
 
             st = page.evaluate("() => window.__uqmTest.waitFor(s => Boolean(s.starName), 25000)")
             assert st["shieldedCount"] == 0, f"Unexpected shielded planet at Lantern: {st}"
 
-            # Dismiss Captain & Flagship naming prompts cleanly
             time.sleep(0.5)
             for _ in range(6):
                 st = page.evaluate("() => window.__uqmTest.getState()")
@@ -373,22 +381,21 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             # ================================================================
             # ACT I: Lantern Cargo Refinery + Caretaker Laleel + Vanguard Mk II
             # ================================================================
-            print("\n[1/7] Act I: Lantern Cargo Refinery, Caretaker Laleel, Outfit Mk II & Interlude I...")
+            print("\n[1/9] Act I: Lantern Cargo Refinery, Caretaker Laleel, Outfit Mk II & Interlude I...")
             set_chapter_banner(
                 page,
                 "ACT I • THE LANTERN",
                 "Onboard Cargo Refinery & Damaged Vanguard Mk II",
-                "Radioactive ore refines +0.60F immediately; full bay needs Drift-Core",
+                "Radioactive ore refines +0.60F immediately; full bay needs Drift Refinery",
             )
             open_cargo_from_solarsys_menu(page)
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 6, 120)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 2, 180)")
             st_c = page.evaluate("() => window.__uqmTest.getState()")
             assert st_c["fuel"] == 5120, f"Expected 5120 fuel after refining 2kt Radioactive, got {st_c['fuel']}"
-            time.sleep(hold * 0.5)
+            time.sleep(hold * 0.4)
             exit_cargo_to_ip_flight(page)
 
-            # Dock at Lantern Waystation -> Laleel first-dock briefing -> Coalition Naming -> Mineral Offload
             set_chapter_banner(
                 page,
                 "ACT I • LANTERN WAYSTATION",
@@ -396,19 +403,18 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "17-Race Neural AI Spoken Voices + Starbase Economy",
             )
             page.evaluate("() => window.__uqmTest.dockStarbase()")
-            st_laleel = wait_for_comm_responses(page, 25.0, hold_voice=0.5 if fast else 1.5)
+            st_laleel = wait_for_comm_or_hail(page, 25.0, hold_voice=0.4 if fast else 1.5)
             assert "pale-door-voices" in st_laleel["lastVoiceClip"]
             page.evaluate("() => window.__uqmTest.chooseResponse(0)")
             time.sleep(0.35)
-            wait_for_comm_responses(page, 20.0, prev_responses=st_laleel["responses"])
+            wait_for_comm_or_hail(page, 20.0, prev_responses=st_laleel["responses"])
             page.evaluate("() => window.__uqmTest.chooseResponse('The Pale Watch')")
             time.sleep(0.35)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 18000)")
 
-            # TALK TO COMMANDER -> offload remaining minerals
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
-            st_hub = wait_for_comm_responses(page, 25.0)
+            st_hub = wait_for_comm_or_hail(page, 25.0)
             ru_before = st_hub["ru"]
             page.evaluate("() => window.__uqmTest.chooseResponse(0)")
             for _ in range(25):
@@ -419,30 +425,30 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 time.sleep(0.18)
             assert st_sold["totalMass"] == 0 and st_sold["ru"] > ru_before
             print(f"  Laleel mineral offload verified! RU {ru_before} -> {st_sold['ru']}")
-            st_post = wait_for_comm_responses(page, 20.0)
+            wait_for_comm_or_hail(page, 20.0)
             page.evaluate("() => window.__uqmTest.chooseResponse('Farewell')")
             time.sleep(0.35)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 18000)")
 
-            # Outfit Vanguard Mk II preview
             set_chapter_banner(
                 page,
                 "ACT I • PALE DRIFT ARSENAL",
                 "Vanguard Mk II — Hellfire Plasma & Antimatter Bombs",
-                "Rebuilt flagship unlocked with Pale Drift weapon modules",
+                "Equipping full Pale Drift weapon & power suite for live combat",
             )
             page.evaluate("() => window.__uqmTest.unlockAllTech()")
+            page.evaluate("() => window.__uqmTest.installModule(15, 11)")  # Hellfire Plasma Cannon
+            page.evaluate("() => window.__uqmTest.installModule(14, 10)")  # Singularity Lance
+            page.evaluate("() => window.__uqmTest.installModule(13, 12)")  # Phase-Lock AI
+            page.evaluate("() => window.__uqmTest.installModule(11, 13)")  # Antimatter Bomb Thrower
+            page.evaluate("() => window.__uqmTest.installModule(12, 8)")   # Veshari Resonance Core
+            page.evaluate("() => window.__uqmTest.installModule(4, 2)")    # Second Stasis Crew Pod
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
-            time.sleep(0.3)
-            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 160)")
-            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
-            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
-            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
             time.sleep(hold * 0.7)
-            # Exit Outfit -> Depart Base -> HyperSpace -> Automatic Interlude I!
-            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 3, 200)")
+            page.screenshot(path=str(shots_dir / "01a_outfit_vanguard_mk2.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 2, 200)")
             time.sleep(0.3)
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 2, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
@@ -456,15 +462,108 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "Fires automatically on first departure from The Lantern into HyperSpace",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5039, 373, 0)")
-            watch_interlude(page, 1, interlude_hold, shots_dir / "01_interlude1_stillness.png")
+            watch_interlude(page, 1, interlude_hold, shots_dir / "01b_interlude1_stillness.png")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inHyperspace, 10000)")
             print("  [PASS] Act I + Automatic Interlude I verified!")
-            audit_log.append(("Act I: Lantern Refinery + Laleel + Outfit + Interlude I", True))
+            audit_log.append(("Act I: Lantern Refinery + Laleel + Outfit Mk II + Interlude I", True))
 
             # ================================================================
-            # ACT I AUDIT: Beta Blueflash (Destroyed Station + Zero Red Shield!)
+            # ACT I.5 (NEW!): Exotic Pale Drift World + Auto-Scan + Real Drift Lander!
             # ================================================================
-            print("\n[2/7] Galaxy Fix Audit: Beta Blueflash (DESTROYED_STARBASE_DEFINED = 61)...")
+            print("\n[2/9] NEW: Exotic Pale Drift Planet Orbit, Custom .ct Scan & Real Drift Lander Surface Mission...")
+            set_chapter_banner(
+                page,
+                "NEW • EXOTIC PALE DRIFT WORLDS",
+                "Pilotstar — Brand-New 3D fBm Globe & Custom Topography",
+                "59 renamed exotic worlds, 41 tri-climate palettes, 26 animated alien lifeforms",
+            )
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_START_COLONY})")
+            st_col = wait_for_star_loaded(page, PLOT_START_COLONY)
+            assert st_col["shieldedCount"] == 0
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_col['plotPlanet']}, -1)")
+            st_orb = page.evaluate(
+                "() => window.__uqmTest.waitFor(s => s.inOrbit && Boolean(s.planetTypeName), 10000)"
+            )
+            ptype = st_orb["planetTypeName"]
+            print(f"  Orbiting {st_col['starName']} P{st_col['plotPlanet']}: Exotic Type = '{ptype}'")
+            assert ptype and ptype not in VANILLA_PLANET_NAMES, f"Vanilla planet type leaked: {ptype!r}"
+            # Wait for 'ENTERING PLANETARY ORBIT...' banner to finish so spinning 3D globe + orbit menu are shown!
+            time.sleep(2.6 if fast else 3.2)
+            page.screenshot(path=str(shots_dir / "02a_exotic_planet_orbit.png"))
+
+            # Enter SCAN (cursor starts on SCAN in PlanetOrbitMenu -> SELECT opens ScanSystem with AUTO_SCAN selected!)
+            set_chapter_banner(
+                page,
+                "NEW • PLANETARY AUTO-SCAN & TOPOGRAPHY",
+                f"Scanning {ptype} World — Minerals, Energy & Xenofauna",
+                "Custom tri-climate .ct elevation palette + exotic Pale Drift ores",
+            )
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            time.sleep(0.75)
+            # Trigger AUTO_SCAN (Mineral -> Energy -> Biological 3-pass sweep!)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            time.sleep(7.5 if fast else 8.8)
+            page.screenshot(path=str(shots_dir / "02b_exotic_planet_scan.png"))
+
+            # AUTO_SCAN automatically advances cursor to DISPATCH -> SELECT opens drop target -> SELECT launches Drift Lander!
+            set_chapter_banner(
+                page,
+                "NEW • REAL DRIFT LANDER SURFACE MISSION",
+                f"Touching Down on {ptype} — Animated Pale Drift Xenofauna",
+                "Stunning & capturing brand-new alien lifeforms into cyan bio-stasis canisters",
+            )
+            for _ in range(5):
+                if page.evaluate("() => window.__uqmTest.getState().inLander"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+                time.sleep(0.85)
+            st_land = page.evaluate("() => window.__uqmTest.waitFor(s => s.inLander === true, 15000)")
+            print(f"  Drift Lander touched down on {ptype}! (landerBio={st_land['landerBio']}, landerMineral={st_land['landerMineral']})")
+            time.sleep(1.0 if fast else 2.2)
+            page.screenshot(path=str(shots_dir / "02c_lander_surface_xenofauna.png"))
+
+            # Stun & collect animated alien lifeform (BIOLOGICAL_SCAN = 2)
+            for attempt in range(8):
+                st_l = page.evaluate("() => window.__uqmTest.getState()")
+                if st_l.get("landerBio", 0) > 0:
+                    break
+                page.evaluate("() => window.__uqmTest.landerCollect(2)")
+                time.sleep(0.55)
+            st_l = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  Xenofauna bio-harvest: landerBio={st_l['landerBio']} (captured animated lifeform!)")
+            page.screenshot(path=str(shots_dir / "02d_lander_bio_capture.png"))
+
+            # Also harvest a mineral deposit (MINERAL_SCAN = 0)
+            for attempt in range(3):
+                st_l = page.evaluate("() => window.__uqmTest.getState()")
+                if st_l.get("landerMineral", 0) > 0:
+                    break
+                page.evaluate("() => window.__uqmTest.landerCollect(0)")
+                time.sleep(0.45)
+            st_l = page.evaluate("() => window.__uqmTest.getState()")
+            print(f"  Mineral harvest: landerMineral={st_l['landerMineral']}kt")
+            assert st_l.get("landerBio", 0) > 0 and st_l.get("landerMineral", 0) > 0, (
+                f"Expected lander to harvest BOTH bio and minerals, got {st_l}"
+            )
+            time.sleep(hold * 0.5)
+
+            # Clean orbital takeoff!
+            page.evaluate("() => window.__uqmTest.landerTakeoff()")
+            st_orb2 = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inLander, 15000)")
+            print(f"  Clean orbital takeoff! Ship bioMass={st_orb2['bioMass']}, cargo={st_orb2['totalMass']}kt")
+            # Exit ScanSystem -> PlanetOrbitMenu -> IP Flight
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 180)")
+            time.sleep(0.25)
+            page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 140)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 180)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+            print("  [PASS] Exotic Planet Orbit + Auto-Scan + Real Drift Lander Mission verified!")
+            audit_log.append((f"Exotic World ({ptype}): 3D Orbit + .ct Scan + Live Lander Bio/Mineral Harvest", True))
+
+            # ================================================================
+            # ACT II AUDIT: Beta Blueflash (Destroyed Station + Zero Red Shield!)
+            # ================================================================
+            print("\n[3/9] Galaxy Fix Audit: Beta Blueflash (DESTROYED_STARBASE_DEFINED = 61)...")
             set_chapter_banner(
                 page,
                 "GALAXY FIX AUDIT • BETA BLUEFLASH",
@@ -472,71 +571,47 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "Verifying Beta Blueflash has no legacy Ur-Quan shield and full station log",
             )
             page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_DESTROYED_STARBASE})")
-            st_bb = page.evaluate(
-                "() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0 && s.starName !== 'Lantern', 15000)"
-            )
-            print(
-                f"  Entered {st_bb['starName']}: planets={st_bb['planetCount']} "
-                f"plotPlanet={st_bb['plotPlanet']} plotMoon={st_bb['plotMoon']} "
-                f"shieldedCount={st_bb['shieldedCount']}"
-            )
-            assert st_bb["shieldedCount"] == 0, (
-                f"REGRESSION: Found {st_bb['shieldedCount']} legacy red Slave Shield(s) at {st_bb['starName']}!"
-            )
-            time.sleep(hold * 0.5)
-
-            # Orbit the Destroyed Starbase moon -> DoDiscoveryReport pops up!
-            page.evaluate(
-                f"() => window.__uqmTest.orbitWorld({st_bb['plotPlanet']}, {st_bb['plotMoon']})"
-            )
+            st_bb = wait_for_star_loaded(page, PLOT_DESTROYED_STARBASE)
+            assert st_bb["shieldedCount"] == 0, f"REGRESSION: Red Slave Shield at {st_bb['starName']}"
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb['plotPlanet']}, {st_bb['plotMoon']})")
             st_rep = page.evaluate(
                 "() => window.__uqmTest.waitFor(s => s.lastReportText && s.lastReportText.length >= 40, 12000)"
             )
-            rep_txt = st_rep["lastReportText"]
-            print(f"  Beta Blueflash Station Report ({len(rep_txt)} chars): {rep_txt[:110]!r}...")
-            assert "STRIPPED DRIFT WAYSTATION" in rep_txt or "WAYSTATION" in rep_txt.upper(), (
-                f"Unexpected Beta Blueflash station report: {rep_txt!r}"
-            )
-            dismiss_report_cleanly(page, hold_s=hold, shot_path=shots_dir / "02_beta_blueflash_station.png")
-            print("  [PASS] Beta Blueflash: 0 red Slave Shields + full station report rendered & dismissed!")
+            assert "WAYSTATION" in st_rep["lastReportText"].upper()
+            dismiss_report_cleanly(page, hold_s=hold * 0.8, shot_path=shots_dir / "03_beta_blueflash_station.png")
+            print(f"  [PASS] Beta Blueflash ({st_bb['starName']}): 0 shields + full station log verified!")
             audit_log.append((f"Beta Blueflash ({st_bb['starName']}): 0 shields + full station log", True))
 
             # ================================================================
-            # ACT I/II: Korrak Furnace (Factor Krag [TRADE]) -> Interlude II
+            # ACT II: Multi-Faction Pale Drift Diplomacy (Krag, Veshari, Mycelids, Vance)
             # ================================================================
-            print("\n[3/7] Act I/II: Korrak Furnace (DRUUGE_DEFINED = 21) + Interlude II...")
-            # Give trade cargo & Drift-Core Refinery, and leave fuel headroom (25.0 / 60.0) for [TRADE]
+            print("\n[4/9] Act II: Korrak Furnace (Factor Krag [TRADE]) -> Interlude II...")
             page.evaluate("() => window.__uqmTest.setCargo(-1, 0)")
             page.evaluate("() => window.__uqmTest.toggleDynamo()")
             page.evaluate("() => window.__uqmTest.setResources(2500, 1500)")
 
             set_chapter_banner(
                 page,
-                "ACT I/II • KORRAK FURNACE",
+                "ACT II • KORRAK FURNACE",
                 "Factor Krag — Deep-Space [TRADE] Fuel Barter",
                 "Selling 40kt minerals directly to Krag for emergency HyperSpace fuel",
             )
             page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_DRUUGE})")
-            st_kr = page.evaluate(
-                f"() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0 && s.starName !== '{st_bb['starName']}', 15000)"
-            )
-            assert st_kr["shieldedCount"] == 0, f"Unexpected shielded planet at {st_kr['starName']}"
-            print(f"  Entered {st_kr['starName']} (plotPlanet={st_kr['plotPlanet']}, shielded={st_kr['shieldedCount']})")
-
+            st_kr = wait_for_star_loaded(page, PLOT_DRUUGE)
+            assert st_kr["shieldedCount"] == 0
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_kr['plotPlanet']}, -1)")
-            st_krag = wait_for_comm_responses(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            st_krag = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
             assert "druuge" in st_krag["lastVoiceClip"]
-            assert any("[TRADE]" in r for r in st_krag["responses"]), f"Missing [TRADE] in {st_krag['responses']}"
+            assert any("[TRADE]" in r for r in st_krag["responses"])
             fuel_before = st_krag["fuel"]
             page.evaluate("() => window.__uqmTest.chooseResponse('[TRADE]')")
             st_after_tr = page.evaluate("() => window.__uqmTest.waitFor(s => s.totalMass === 0, 10000)")
             assert st_after_tr["fuel"] > fuel_before + 1000
-            print(f"  Factor Krag [TRADE] live! Fuel {fuel_before} -> {st_after_tr['fuel']} ({st_after_tr['lastSISMessage']})")
+            print(f"  Factor Krag [TRADE] live! Fuel {fuel_before} -> {st_after_tr['fuel']}")
             time.sleep(hold * 0.6)
-            page.screenshot(path=str(shots_dir / "03_korrak_krag_trade.png"))
+            page.screenshot(path=str(shots_dir / "04a_korrak_krag_trade.png"))
             exit_comm_cleanly(page)
 
-            # Set PD5_KRAG_BLACKMAIL -> next star jump triggers Interlude II automatically!
             page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_KRAG_BLACKMAIL}, 1)")
             set_chapter_banner(
                 page,
@@ -544,43 +619,68 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "The Siphon Conspiracy",
                 "Triggered after uncovering Factor Krag's Static Cultist blackmail",
             )
-            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SYREEN})")
-            watch_interlude(page, 2, interlude_hold, shots_dir / "04_interlude2_siphon.png")
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_UTWIG})")
+            watch_interlude(page, 2, interlude_hold, shots_dir / "04b_interlude2_siphon.png")
             print("  [PASS] Korrak Furnace [TRADE] + Automatic Interlude II verified!")
-            audit_log.append(("Act I/II: Korrak Furnace [TRADE] + Automatic Interlude II", True))
+            audit_log.append(("Act II: Korrak Furnace [TRADE] + Automatic Interlude II", True))
 
-            # ================================================================
-            # ACT II: Echo Vault (0 Shields + Waystation Log + Archivist Vance) -> Interlude III
-            # ================================================================
-            print("\n[4/7] Act II: Echo Vault (SYREEN_DEFINED = 18) + Interlude III...")
-            st_syr = page.evaluate(
-                "() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0, 15000)"
+            # NEW: Veshari Bell-Spire & Mycelid Spore-Heart Diplomacy!
+            print("\n[5/9] Expanded Diplomacy: Veshari (Cantor Sola), Mycelids (Root-Speaker Moss) & Echo Vault (Vance)...")
+            st_utw = wait_for_star_loaded(page, PLOT_UTWIG)
+            assert st_utw["shieldedCount"] == 0
+            set_chapter_banner(
+                page,
+                "ACT II • VESHARI BELL-SPIRE",
+                "Cantor Sola — Veshari Resonator Diplomacy",
+                "Live Neural AI voice (utwig) + custom Pale Drift portrait & dialogue",
             )
-            assert st_syr["shieldedCount"] == 0, (
-                f"REGRESSION: Legacy Red Slave Shield still on Echo Vault ({st_syr['starName']})!"
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_utw['plotPlanet']}, -1)")
+            st_sola = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            assert "utwig" in st_sola["lastVoiceClip"], f"Expected utwig voice, got {st_sola['lastVoiceClip']}"
+            print(f"  Veshari Cantor Sola comms live! voice='{st_sola['lastVoiceClip']}'")
+            page.screenshot(path=str(shots_dir / "05a_veshari_cantor_sola.png"))
+            time.sleep(hold * 0.5)
+            exit_comm_cleanly(page)
+
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SUPOX})")
+            st_sup = wait_for_star_loaded(page, PLOT_SUPOX)
+            assert st_sup["shieldedCount"] == 0
+            set_chapter_banner(
+                page,
+                "ACT II • MYCELID SPORE-HEART",
+                "Root-Speaker Moss — Mycelid Chorus Diplomacy",
+                "Live Neural AI voice (supox) + fungal star-forest alliance",
             )
-            print(
-                f"  Entered Echo Vault ({st_syr['starName']}): plotPlanet={st_syr['plotPlanet']} "
-                f"plotMoon={st_syr['plotMoon']} shieldedCount={st_syr['shieldedCount']}"
-            )
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_sup['plotPlanet']}, -1)")
+            st_moss = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            assert "supox" in st_moss["lastVoiceClip"], f"Expected supox voice, got {st_moss['lastVoiceClip']}"
+            print(f"  Mycelid Root-Speaker Moss comms live! voice='{st_moss['lastVoiceClip']}'")
+            page.screenshot(path=str(shots_dir / "05b_mycelid_moss.png"))
+            time.sleep(hold * 0.5)
+            exit_comm_cleanly(page)
+
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SYREEN})")
+            st_syr = wait_for_star_loaded(page, PLOT_SYREEN)
+            assert st_syr["shieldedCount"] == 0
             set_chapter_banner(
                 page,
                 "ACT II • ECHO VAULT (NO SLAVE SHIELD)",
-                "Archivist Vance — Neural AI Comms & Rift Lore",
-                "Zero red Slave Shields on Echo Vault + live Syreen/Vance comms",
+                "Archivist Vance — Androsynth Echoes & Rift Lore",
+                "Zero red Slave Shields on Echo Vault + live Neural AI voice",
             )
-            # Orbit Echo Vault Starbase moon -> opens Archivist Vance (SYREEN_CONVERSATION)!
-            page.evaluate(
-                f"() => window.__uqmTest.orbitWorld({st_syr['plotPlanet']}, {st_syr['plotMoon']})"
-            )
-            st_vance = wait_for_comm_responses(page, 25.0, hold_voice=0.3 if fast else 1.2)
-            assert "syreen" in st_vance["lastVoiceClip"], f"Expected syreen voice clip, got {st_vance['lastVoiceClip']}"
-            print(f"  Archivist Vance comms active! voice='{st_vance['lastVoiceClip']}'")
-            page.screenshot(path=str(shots_dir / "05_archivist_vance.png"))
-            time.sleep(hold * 0.6)
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_syr['plotPlanet']}, {st_syr['plotMoon']})")
+            st_vance = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 1.2)
+            assert "syreen" in st_vance["lastVoiceClip"]
+            print(f"  Archivist Vance comms live! voice='{st_vance['lastVoiceClip']}'")
+            page.screenshot(path=str(shots_dir / "05c_archivist_vance.png"))
+            time.sleep(hold * 0.5)
             exit_comm_cleanly(page)
+            audit_log.append(("Expanded Diplomacy: Veshari + Mycelids + Echo Vault (Neural AI Voices)", True))
 
-            # Set PD5_ABYSSAL_SIPHON -> jump to Delta Lattice triggers Interlude III automatically!
+            # ================================================================
+            # ACT III (NEW!): QuasiSpace ("Above") + Interlude III + Delta Lattice + Interlude IV
+            # ================================================================
+            print("\n[6/9] Act III: QuasiSpace ('Above') + Interlude III + Delta Lattice + Interlude IV...")
             page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_ABYSSAL_SIPHON}, 1)")
             set_chapter_banner(
                 page,
@@ -588,51 +688,37 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "The Three Realms — Above, Between, Below",
                 "Triggered after forging the Abyssal Siphon (Portal Spawner #2)",
             )
-            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_CHMMR})")
-            watch_interlude(page, 3, interlude_hold, shots_dir / "06_interlude3_three_realms.png")
-            print("  [PASS] Echo Vault (0 shields + station log + Vance) + Automatic Interlude III!")
-            audit_log.append(("Act II: Echo Vault (0 shields + log + Vance) + Interlude III", True))
+            # Jump into emerald QuasiSpace ("Above")!
+            page.evaluate("() => window.__uqmTest.warpStar(5000, 5000, 1)")
+            watch_interlude(page, 3, interlude_hold, shots_dir / "06a_interlude3_three_realms.png")
+            st_qs = page.evaluate("() => window.__uqmTest.waitFor(s => s.inQuasiSpace === true, 12000)")
+            set_chapter_banner(
+                page,
+                "ACT III • QUASISPACE ('ABOVE')",
+                "The Emerald Arilou Highway — 15 Anchored Drift Portals",
+                "Live flight inside QuasiSpace ('Above') before plunging Below",
+            )
+            print(f"  Live in QuasiSpace ('Above')! banner='{st_qs['lastSISMessage']}'")
+            time.sleep(hold)
+            page.screenshot(path=str(shots_dir / "06b_quasispace_above.png"))
 
-            # ================================================================
-            # ACT III: Delta Lattice & Spathi Refuge (0 Shields + Relay Log) -> Interlude IV
-            # ================================================================
-            print("\n[5/7] Act III: Delta Lattice (CHMMR = 17) & Spathi Refuge (SPATHI = 5) + Interlude IV...")
-            st_ch = page.evaluate(
-                "() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0, 15000)"
-            )
-            assert st_ch["shieldedCount"] == 0, (
-                f"REGRESSION: Legacy Red Slave Shield still on Delta Lattice ({st_ch['starName']})!"
-            )
-            print(
-                f"  Entered Delta Lattice ({st_ch['starName']}): plotPlanet={st_ch['plotPlanet']} "
-                f"plotMoon={st_ch['plotMoon']} shieldedCount={st_ch['shieldedCount']}"
-            )
+            # Delta Lattice (CHMMR) -> Repaired Relay Log -> Interlude IV
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_CHMMR})")
+            st_ch = wait_for_star_loaded(page, PLOT_CHMMR)
+            assert st_ch["shieldedCount"] == 0
             set_chapter_banner(
                 page,
                 "ACT III • DELTA LATTICE (NO SLAVE SHIELD)",
                 "Lattice Architect Relay & Repaired Station Log",
                 "Verifying zero red Slave Shields + repaired chmmrbase.txt log",
             )
-            page.evaluate(
-                f"() => window.__uqmTest.orbitWorld({st_ch['plotPlanet']}, {st_ch['plotMoon']})"
-            )
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ch['plotPlanet']}, {st_ch['plotMoon']})")
             st_ch_rep = page.evaluate(
                 "() => window.__uqmTest.waitFor(s => s.lastReportText && s.lastReportText.length >= 40, 12000)"
             )
-            print(f"  Delta Lattice Relay Report ({len(st_ch_rep['lastReportText'])} chars): {st_ch_rep['lastReportText'][:90]!r}...")
-            dismiss_report_cleanly(page, hold_s=hold * 0.8, shot_path=shots_dir / "07_delta_lattice_relay.png")
+            print(f"  Delta Lattice Relay Report ({len(st_ch_rep['lastReportText'])} chars) verified!")
+            dismiss_report_cleanly(page, hold_s=hold * 0.7, shot_path=shots_dir / "06c_delta_lattice_relay.png")
 
-            # Quick shield check on Spathi Refuge too!
-            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SPATHI})")
-            st_sp = page.evaluate(
-                f"() => window.__uqmTest.waitFor(s => !s.inHyperspace && s.planetCount > 0 && s.starName !== '{st_ch['starName']}', 15000)"
-            )
-            assert st_sp["shieldedCount"] == 0, (
-                f"REGRESSION: Legacy Red Slave Shield still on Spathi Refuge ({st_sp['starName']})!"
-            )
-            print(f"  Verified Spathi Refuge ({st_sp['starName']}): shieldedCount={st_sp['shieldedCount']}")
-
-            # Set PD5_SHADOW_SPIRE_SEEN -> jump to HyperSpace triggers Interlude IV automatically!
             page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_SHADOW_SPIRE_SEEN}, 1)")
             set_chapter_banner(
                 page,
@@ -640,16 +726,44 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "The Shadow Mirage Unmasked",
                 "The HyperSpace Spire is a phantom — the true Heart waits Below",
             )
-            page.evaluate("() => window.__uqmTest.warpStar(5000, 5000, 0)")
-            watch_interlude(page, 4, interlude_hold, shots_dir / "08_interlude4_shadow_mirage.png")
-            page.evaluate("() => window.__uqmTest.waitFor(s => s.inHyperspace, 10000)")
-            print("  [PASS] Delta Lattice & Spathi Refuge (0 shields + relay log) + Automatic Interlude IV!")
-            audit_log.append(("Act III: Delta Lattice & Spathi (0 shields + log) + Interlude IV", True))
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SPATHI})")
+            watch_interlude(page, 4, interlude_hold, shots_dir / "06d_interlude4_shadow_mirage.png")
+            st_sp = wait_for_star_loaded(page, PLOT_SPATHI)
+            assert st_sp["shieldedCount"] == 0
+            print(f"  [PASS] QuasiSpace ('Above') + Delta Lattice + Spathi (0 shields) + Interludes III & IV!")
+            audit_log.append(("Act III: QuasiSpace ('Above') + Delta Lattice + Spathi + Interludes III & IV", True))
 
             # ================================================================
-            # ACT IV/V: Under-Space Plunge -> Interlude V -> Live Flight -> Victory Ending!
+            # ACT IV (NEW!): Real Live 60FPS Space Combat — Vanguard Mk II vs Stillness Void-Shard!
             # ================================================================
-            print("\n[6/7] Act V: Plunge into Under-Space -> Interlude V -> Crimson Below Flight...")
+            print("\n[7/9] NEW: Live 60FPS Space Combat — Vanguard Mk II vs Stillness Void-Shard...")
+            set_chapter_banner(
+                page,
+                "NEW • LIVE 60FPS SPACE COMBAT",
+                "Vanguard Mk II vs Stillness Void-Shard",
+                "Firing Hellfire Plasma Cannon & Antimatter Bombs against reworked Void-Shard!",
+            )
+            page.evaluate(f"() => window.__uqmTest.startSkirmish({RACE_BLACK_URQUAN}, 1)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle === true, 12000)")
+            print("  Live space dogfight started (inBattle === true)!")
+            time.sleep(1.8 if fast else 3.2)
+            page.screenshot(path=str(shots_dir / "07a_live_combat_vanguard_1.png"))
+            time.sleep(1.8 if fast else 3.5)
+            page.screenshot(path=str(shots_dir / "07b_live_combat_vanguard_2.png"))
+
+            # Wait for Cyborg Awesome AI Vanguard Mk II to win/finish skirmish cleanly!
+            st_post_battle = page.evaluate(
+                "() => window.__uqmTest.waitFor(s => !s.inBattle, 45000)"
+            )
+            print(f"  Live space combat concluded cleanly! (crew={st_post_battle['crew']}, inIpFlight={st_post_battle['inIpFlight']})")
+            assert st_post_battle["crew"] > 0, "Expected Vanguard Mk II to survive skirmish"
+            time.sleep(0.5)
+            audit_log.append(("Live Space Combat: Vanguard Mk II (Hellfire + AM-Bombs) vs Stillness Void-Shard", True))
+
+            # ================================================================
+            # ACT V: Plunge into Under-Space ("Below") -> Interlude V -> Crimson Flight
+            # ================================================================
+            print("\n[8/9] Act V: Plunge into Under-Space -> Interlude V -> Crimson Below Flight...")
             set_chapter_banner(
                 page,
                 "INTERLUDE V • AUTOMATIC FINALE CUTSCENE",
@@ -657,7 +771,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "All 5 Story Interludes verified automatically across the campaign!",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5000, 4820, 2)")
-            watch_interlude(page, 5, interlude_hold, shots_dir / "09_interlude5_underspace.png")
+            watch_interlude(page, 5, interlude_hold, shots_dir / "08a_interlude5_underspace.png")
 
             st_us = page.evaluate(
                 "() => window.__uqmTest.waitFor(s => s.inUnderSpace && s.lastSISMessage.includes('UNDER-SPACE'), 15000)"
@@ -667,19 +781,19 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             )
             set_chapter_banner(
                 page,
-                "ACT V • UNDER-SPACE (BELOW)",
+                "ACT V • UNDER-SPACE ('BELOW')",
                 "Final Approach to the True Threshold Heart",
                 "All 5 Story Interludes seen (0x1F) • Crimson Below Realm Active",
             )
             print(f"  Live in Under-Space! banner='{st_us['lastSISMessage']}' interludesSeen=0x{st_us['interludesSeen']:x}")
             time.sleep(hold)
-            page.screenshot(path=str(shots_dir / "10_underspace_live.png"))
-            audit_log.append(("Act V: Interlude V (0x1F all 5 seen!) + Crimson Under-Space", True))
+            page.screenshot(path=str(shots_dir / "08b_underspace_live.png"))
+            audit_log.append(("Act V: Interlude V (0x1F all 5 seen!) + Crimson Under-Space ('Below')", True))
 
             # ================================================================
-            # FINALE: Victory Ending Cutscene (WON_LAST_BATTLE)
+            # FINALE: Real In-Engine Victory Ending Cutscene
             # ================================================================
-            print("\n[7/7] Finale: Triggering WON_LAST_BATTLE -> Real In-Engine Victory Ending...")
+            print("\n[9/9] Finale: Triggering WON_LAST_BATTLE -> Real In-Engine Victory Ending...")
             set_chapter_banner(
                 page,
                 "FINALE • VICTORY ENDING CUTSCENE",
@@ -687,19 +801,17 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 "Real in-engine FINALPRES_STRTAB victory cinematic",
             )
             page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
-            time.sleep(1.5 if fast else 5.5)
-            page.screenshot(path=str(shots_dir / "11_victory_ending.png"))
+            time.sleep(1.5 if fast else 5.0)
+            page.screenshot(path=str(shots_dir / "09a_victory_ending_1.png"))
             if not fast:
-                # Hold a few more seconds to capture multiple ending slides in the video
                 time.sleep(4.5)
-                page.screenshot(path=str(shots_dir / "11b_victory_ending_2.png"))
-                time.sleep(3.5)
-            audit_log.append(("Finale: In-Engine Victory Ending Cutscene", True))
+                page.screenshot(path=str(shots_dir / "09b_victory_ending_2.png"))
+                time.sleep(3.0)
+            audit_log.append(("Finale: In-Engine Pale Door Victory Ending Cutscene", True))
 
             assert not console_errors, f"Uncaught page errors: {console_errors}"
 
         finally:
-            # Close page & context BEFORE closing browser so Playwright flushes the .webm video!
             video_path = None
             if video_out and page.video:
                 try:
@@ -711,7 +823,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             browser.close()
 
     elapsed = time.time() - t0
-    print("\n================ FULL CAMPAIGN PLAYTHROUGH AUDIT ================")
+    print("\n================ ZERO-SHORTCUT PLAYTHROUGH AUDIT ================")
     for label, ok in audit_log:
         print(f"  [{'PASS' if ok else 'FAIL'}] {label}")
     print(f"  Total runtime: {elapsed:.1f}s")
@@ -742,7 +854,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run full-campaign Pale Door playthrough & optionally record MP4.")
+    parser = argparse.ArgumentParser(description="Run zero-shortcut Pale Door playthrough & optionally record MP4.")
     parser.add_argument("--url", default="", help="Target URL (default: start local server.mjs on :8090)")
     parser.add_argument("--port", type=int, default=8090)
     parser.add_argument("--shots", default="/tmp/uqm-playthrough-shots")

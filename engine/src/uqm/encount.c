@@ -40,6 +40,7 @@
 #include "settings.h"
 #include "setup.h"
 #include "sounds.h"
+#include "pd5_testbridge.h"
 #include "util.h" // JMS: For SaveContextFrame()
 #include "libs/graphics/gfx_common.h"
 #include "libs/log.h"
@@ -58,7 +59,8 @@ static BOOLEAN
 DoSelectAction (MENU_STATE *pMS)
 {
 	SetMenuSounds (MENU_SOUND_ARROWS, MENU_SOUND_SELECT);
-	if (GLOBAL (CurrentActivity) & CHECK_ABORT)
+	if ((GLOBAL (CurrentActivity) & CHECK_ABORT)
+			|| (pd5_test_is_enabled () && (GLOBAL (CurrentActivity) & CHECK_LOAD)))
 	{
 		pMS->CurState = ATTACK + 1;
 		return (FALSE);
@@ -335,7 +337,8 @@ InitEncounter (void)
 	MR = LoadMusic (REDALERT_MUSIC);
 	PlayMusic (MR, FALSE, 1);
 	SegueFrame = GetStarBackGround (TRUE);
-	WaitForSoundEnd (TFBSOUND_WAIT_ALL);
+	if (!pd5_test_is_enabled ())
+		WaitForSoundEnd (TFBSOUND_WAIT_ALL);
 	StopMusic ();
 	DestroyMusic (MR);
 	s.origin.x = s.origin.y = 0;
@@ -466,7 +469,9 @@ InitEncounter (void)
 		DrawMenuStateStrings (PM_CONVERSE, MenuState.CurState = HAIL);
 		SetFlashRect (SFR_MENU_3DO, FALSE);
 
+		pd5_test_set_in_encounter (TRUE);
 		DoInput (&MenuState, TRUE);
+		pd5_test_set_in_encounter (FALSE);
 
 		SetFlashRect (NULL, FALSE);
 

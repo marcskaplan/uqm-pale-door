@@ -38,6 +38,7 @@
 #include "libs/log.h"
 #include "options.h"
 #include "uqm/menustat.h"
+#include "../pd5_testbridge.h"
 #include "../util.h"
 
 //define SPIN_ON_LAUNCH to let the planet spin while
@@ -75,79 +76,80 @@ MUSIC_REF LanderMusic;
 static CONTEXT PCLanderContext;
 static MUSIC_REF OrbitMusic[NUM_ORBIT_THEMES];
 
+/* Pale Drift 6.0 Xenofauna: 23 procedural + 3 special apex alien lifeforms */
 LIFEFORM_DESC CreatureData[] =
 {
-	{SPEED_MOTIONLESS | DANGER_HARMLESS, MAKE_BYTE (1, 1)},
-			// Roto-Dendron
-	{SPEED_MOTIONLESS | DANGER_HARMLESS, MAKE_BYTE (6, 1)},
-			// Macrocillia
-	{SPEED_MOTIONLESS | DANGER_WEAK, MAKE_BYTE (3, 1)},
-			// Splort Wort
-	{SPEED_MOTIONLESS | DANGER_NORMAL, MAKE_BYTE (5, 3)},
-			// Whackin' Bush
-	{SPEED_MOTIONLESS | DANGER_HARMLESS, MAKE_BYTE (2, 10)},
-			// Slot Machine Tree
+	{SPEED_MOTIONLESS | DANGER_HARMLESS, MAKE_BYTE (2, 1)},
+			// 0: Lumen-Coral
+	{SPEED_MOTIONLESS | DANGER_HARMLESS, MAKE_BYTE (6, 2)},
+			// 1: Aether-Frond
+	{SPEED_MOTIONLESS | DANGER_WEAK, MAKE_BYTE (4, 2)},
+			// 2: Spore-Vent
+	{SPEED_MOTIONLESS | DANGER_NORMAL, MAKE_BYTE (6, 3)},
+			// 3: Thorn-Lasher
+	{SPEED_MOTIONLESS | DANGER_HARMLESS, MAKE_BYTE (4, 8)},
+			// 4: Prism-Monolith
 	{BEHAVIOR_UNPREDICTABLE | SPEED_SLOW | DANGER_HARMLESS,
-			MAKE_BYTE (1, 2)},
-			// Neon Worm
+			MAKE_BYTE (2, 2)},
+			// 5: Phase-Ribbon
 	{BEHAVIOR_FLEE | AWARENESS_MEDIUM | SPEED_SLOW | DANGER_HARMLESS,
 			MAKE_BYTE (8, 5)},
-			// Stiletto Urchin
+			// 6: Glass-Urchin
 	{BEHAVIOR_HUNT | AWARENESS_LOW | SPEED_SLOW | DANGER_WEAK,
-			MAKE_BYTE (2, 2)},
-			// Deluxe Blob
+			MAKE_BYTE (3, 2)},
+			// 7: Gloom-Ooze
 	{BEHAVIOR_UNPREDICTABLE | SPEED_SLOW | DANGER_NORMAL,
-			MAKE_BYTE (3, 8)},
-			// Glowing Medusa
+			MAKE_BYTE (5, 7)},
+			// 8: Choral-Jelly
 	{BEHAVIOR_HUNT | AWARENESS_MEDIUM | SPEED_SLOW | DANGER_MONSTROUS,
-			MAKE_BYTE (10, 15)},
-			// Carousel Beast
+			MAKE_BYTE (12, 14)},
+			// 9: Rift-Stalker
 	{BEHAVIOR_HUNT | AWARENESS_MEDIUM | SPEED_MEDIUM | DANGER_WEAK,
-			MAKE_BYTE (3, 3)},
-			// Mysterious Bees
+			MAKE_BYTE (4, 3)},
+			// 10: Static-Swarm
 	{BEHAVIOR_FLEE | AWARENESS_MEDIUM | SPEED_MEDIUM | DANGER_HARMLESS,
-			MAKE_BYTE (2, 1)},
-			// Hopping Blobby
-	{BEHAVIOR_UNPREDICTABLE | SPEED_MEDIUM | DANGER_WEAK,
-			MAKE_BYTE (2, 2)},
-			// Blood Monkey
-	{BEHAVIOR_HUNT | AWARENESS_HIGH | SPEED_MEDIUM | DANGER_NORMAL,
-			MAKE_BYTE (4, 6)},
-			// Yompin Yiminy
-	{BEHAVIOR_UNPREDICTABLE | SPEED_MEDIUM | DANGER_MONSTROUS,
-			MAKE_BYTE (9, 12)},
-			// Amorphous Trandicula
-	{BEHAVIOR_HUNT | AWARENESS_HIGH | SPEED_FAST | DANGER_WEAK,
 			MAKE_BYTE (3, 1)},
-			// Crazy Weasel
-	{BEHAVIOR_FLEE | AWARENESS_HIGH | SPEED_FAST | DANGER_HARMLESS,
-			MAKE_BYTE (1, 1)},
-			// Merry Whumpet
-	{BEHAVIOR_HUNT | AWARENESS_LOW | SPEED_FAST | DANGER_NORMAL,
-			MAKE_BYTE (7, 8)},
-			// Fungal Squid
-	{BEHAVIOR_FLEE | AWARENESS_HIGH | SPEED_FAST | DANGER_WEAK,
-			MAKE_BYTE (15, 2)},
-			// Penguin Cyclops
-	{BEHAVIOR_FLEE | AWARENESS_LOW | SPEED_FAST | DANGER_WEAK,
-			MAKE_BYTE (1, 1)},
-			// Chicken
-	{BEHAVIOR_UNPREDICTABLE | SPEED_SLOW | DANGER_WEAK, MAKE_BYTE (6, 2)},
-			// Bubble Vine
-	{BEHAVIOR_FLEE | AWARENESS_HIGH | SPEED_SLOW | DANGER_WEAK,
+			// 11: Pulse-Hopper
+	{BEHAVIOR_UNPREDICTABLE | SPEED_MEDIUM | DANGER_WEAK,
+			MAKE_BYTE (3, 2)},
+			// 12: Cinder-Mite
+	{BEHAVIOR_HUNT | AWARENESS_HIGH | SPEED_MEDIUM | DANGER_NORMAL,
+			MAKE_BYTE (6, 6)},
+			// 13: Shard-Hound
+	{BEHAVIOR_UNPREDICTABLE | SPEED_MEDIUM | DANGER_MONSTROUS,
+			MAKE_BYTE (11, 12)},
+			// 14: Void-Manta
+	{BEHAVIOR_HUNT | AWARENESS_HIGH | SPEED_FAST | DANGER_WEAK,
 			MAKE_BYTE (4, 2)},
-			// Bug-Eyed Bait
+			// 15: Spark-Dart
+	{BEHAVIOR_FLEE | AWARENESS_HIGH | SPEED_FAST | DANGER_HARMLESS,
+			MAKE_BYTE (2, 1)},
+			// 16: Drift-Moth
+	{BEHAVIOR_HUNT | AWARENESS_LOW | SPEED_FAST | DANGER_NORMAL,
+			MAKE_BYTE (8, 8)},
+			// 17: Mycelid-Squid
+	{BEHAVIOR_FLEE | AWARENESS_HIGH | SPEED_FAST | DANGER_WEAK,
+			MAKE_BYTE (15, 3)},
+			// 18: Ocular-Strider
+	{BEHAVIOR_FLEE | AWARENESS_LOW | SPEED_FAST | DANGER_WEAK,
+			MAKE_BYTE (2, 1)},
+			// 19: Ash-Fowl
+	{BEHAVIOR_UNPREDICTABLE | SPEED_SLOW | DANGER_WEAK, MAKE_BYTE (6, 2)},
+			// 20: Resonance-Vine
+	{BEHAVIOR_FLEE | AWARENESS_HIGH | SPEED_SLOW | DANGER_WEAK,
+			MAKE_BYTE (5, 2)},
+			// 21: Lure-Polyp
 	{SPEED_MOTIONLESS | DANGER_WEAK, MAKE_BYTE (8, 5)},
-			// Goo Burger
+			// 22: Amber-Cyst
 
-	{SPEED_MOTIONLESS | DANGER_MONSTROUS, MAKE_BYTE (1, 1)},
-			// Evil One
+	{SPEED_MOTIONLESS | DANGER_MONSTROUS, MAKE_BYTE (3, 1)},
+			// 23: Stillness-Wisp
 	{BEHAVIOR_UNPREDICTABLE | SPEED_SLOW | DANGER_HARMLESS,
-			MAKE_BYTE (1, 1)}, // ? was 0, 1
-			// Brainbox Bulldozers
+			MAKE_BYTE (4, 2)},
+			// 24: Relic-Golem
 	{BEHAVIOR_HUNT | AWARENESS_HIGH | SPEED_FAST | DANGER_MONSTROUS,
 			MAKE_BYTE (15, 15)},
-			// Zex's Beauty
+			// 25: Abyssal-Leviathan
 };
 
 extern PRIM_LINKS DisplayLinks;
@@ -2101,8 +2103,57 @@ DoPlanetSide (LanderInputState *pMS)
 	SIZE dy = 0;
 
 #define SHUTTLE_TURN_WAIT (isPC (optSuperPC) ? 1 : 3)
-	if (GLOBAL (CurrentActivity) & CHECK_ABORT)
+	if ((GLOBAL (CurrentActivity) & CHECK_ABORT)
+			|| (pd5_test_is_enabled () && (GLOBAL (CurrentActivity) & CHECK_LOAD)))
 		return (FALSE);
+
+	if (pMS->Initialized && crew_left)
+	{
+		int lAct = 0, lScan = 0;
+		if (pd5_test_poll_lander_cmd (&lAct, &lScan))
+		{
+			if (lAct == 1)
+			{
+				SetLanderTakeoff ();
+				return FALSE;
+			}
+			else if (lAct == 2)
+			{
+				HELEMENT hEl, hNext;
+				for (hEl = GetHeadElement (); hEl; hEl = hNext)
+				{
+					ELEMENT *ePtr;
+					LockElement (hEl, &ePtr);
+					hNext = GetSuccElement (ePtr);
+					if (ePtr->scan_node != 0
+							&& LOBYTE (ePtr->scan_node) == (BYTE)lScan
+							&& !(ePtr->state_flags & DISAPPEARING))
+					{
+						if (lScan == BIOLOGICAL_SCAN && ePtr->hit_points > 0)
+						{
+							/* Position safely beside live xenofauna, face it, and stun into cyan stasis canister */
+							curLanderLoc.x = ePtr->next.location.x - RES_SCALE (24);
+							if (curLanderLoc.x < 0)
+								curLanderLoc.x += (SCALED_MAP_WIDTH << MAG_SHIFT);
+							curLanderLoc.y = ePtr->next.location.y;
+							if (ePtr->hit_points > 1)
+								ePtr->hit_points = 1;
+							LanderFrame[0] = SetAbsFrameIndex (LanderFrame[0], 4);
+							LanderFire (4);
+						}
+						else
+						{
+							/* Position directly over mineral / energy relic / stunned bio canister to harvest */
+							curLanderLoc = ePtr->next.location;
+						}
+						UnlockElement (hEl);
+						break;
+					}
+					UnlockElement (hEl);
+				}
+			}
+		}
+	}
 
 	if (!pMS->Initialized)
 	{

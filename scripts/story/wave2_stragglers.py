@@ -144,9 +144,9 @@ TALKINGPET_OVERRIDES = {
     "hard_to_believe": "Convenient story -- except you've lied to me three times in five minutes.",
     "ITS_TRUE": (
         "Oh, every syllable is sacred truth! Why, twenty millennia ago my people lived peacefully\n"
-        "on our homeworld until the cruel, brutal Ur-Quan and their stone-shelled Taalo thugs\n"
+        "on our homeworld until the cruel, brutal Ur-Quan and their stone-shelled Lattice wardens\n"
         "invaded us out of sheer jealousy! We fought bravely with only our delicate, gentle psychic\n"
-        "humming, until the wicked Taalo forged that awful static-shield torus to block our voices\n"
+        "humming, until those wicked wardens forged that awful static-shield torus to block our voices\n"
         "and the Ur-Quan locked our minds inside dampened cages forever! Pure tragedy, Captain!"
     ),
     "bullshit": "Save the crocodile tears! History says YOUR species enslaved the Ur-Quan for millennia!",

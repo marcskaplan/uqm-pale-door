@@ -293,8 +293,8 @@ SYREEN_WAVE1_OVERRIDES = {
         "When the Long Door Home opens, save a berth at Sol Station for the Androsynth Echoes."
     ),
     "OUT_TAKES": (
-        "Archivist Vance here -- and before anyone asks, NO, I am NOT putting on the classic\n"
-        "Syreen bodysuit! Do you have any idea how cold a lead-lined bunker gets?!"
+        "Archivist Vance here -- and before anyone asks, NO, I am NOT putting on the vintage\n"
+        "silver Starbase jumpsuit! Do you have any idea how cold a lead-lined bunker gets?!"
     ),
 }
 

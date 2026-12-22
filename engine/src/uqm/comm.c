@@ -1870,7 +1870,8 @@ typedef struct last_replay_state
 static BOOLEAN
 DoLastReplay (LAST_REPLAY_STATE *pLRS)
 {
-	if (GLOBAL (CurrentActivity) & CHECK_ABORT)
+	if ((GLOBAL (CurrentActivity) & CHECK_ABORT)
+			|| (pd5_test_is_enabled () && (GLOBAL (CurrentActivity) & CHECK_LOAD)))
 		return FALSE;
 
 	if (GetTimeCounter () > pLRS->TimeOut)
@@ -1903,6 +1904,9 @@ DoCommunication (ENCOUNTER_STATE *pES)
 	if (!IsDarkMode)
 		SetMenuSounds (MENU_SOUND_UP | MENU_SOUND_DOWN, MENU_SOUND_SELECT);
 
+	if (pd5_test_is_enabled () && (GLOBAL (CurrentActivity) & CHECK_LOAD))
+		TalkingFinished = TRUE;
+
 	// First, finish playing all queued tracks if not done yet
 	if (!TalkingFinished)
 	{
@@ -1911,7 +1915,8 @@ DoCommunication (ENCOUNTER_STATE *pES)
 		return TRUE;
 	}
 
-	if (GLOBAL (CurrentActivity) & CHECK_ABORT)
+	if ((GLOBAL (CurrentActivity) & CHECK_ABORT)
+			|| (pd5_test_is_enabled () && (GLOBAL (CurrentActivity) & CHECK_LOAD)))
 		UninitOscilloscope ();
 	else if (pES->num_responses == 0)
 	{

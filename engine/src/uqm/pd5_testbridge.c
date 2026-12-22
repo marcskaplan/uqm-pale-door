@@ -4,12 +4,14 @@
 #include "pd5_testbridge.h"
 
 #include "controls.h"
+#include "gamestr.h"
 #include "gendef.h"
 #include "globdata.h"
 #include "hyper.h"
 #include "save.h"
 #include "sis.h"
 #include "starmap.h"
+#include "planets/lander.h"
 #include "planets/planets.h"
 #include "libs/reslib.h"
 #include "libs/log.h"
@@ -40,6 +42,9 @@ static char g_last_report_text[256] = "";
 static BOOLEAN g_in_cargo = FALSE;
 static BOOLEAN g_in_starbase = FALSE;
 static BOOLEAN g_in_comm = FALSE;
+static BOOLEAN g_in_battle = FALSE;
+static BOOLEAN g_in_encounter = FALSE;
+static int g_loaded_plot_idx = -1;
 static int g_active_interlude = 0;
 static int g_last_interlude = 0;
 static int g_comm_race = -1;
@@ -136,6 +141,24 @@ pd5_test_set_in_starbase (BOOLEAN active)
 }
 
 void
+pd5_test_set_in_battle (BOOLEAN active)
+{
+	g_in_battle = active;
+}
+
+void
+pd5_test_set_in_encounter (BOOLEAN active)
+{
+	g_in_encounter = active;
+}
+
+void
+pd5_test_on_star_loaded (int plotIdx)
+{
+	g_loaded_plot_idx = plotIdx;
+}
+
+void
 pd5_test_set_interlude_state (int activeInterlude)
 {
 	g_active_interlude = activeInterlude;
@@ -209,13 +232,19 @@ refresh_json_snapshot (void)
 	int plotPlanet = 0;
 	int plotMoon = 0;
 	int shieldedCount = 0;
+	int plotIdx = CurStarDescPtr ? (int)CurStarDescPtr->Index : -1;
 	BOOLEAN inOrbit = FALSE;
+	BOOLEAN inIpFlight = (pSolarSysState != NULL && pSolarSysState->InIpFlight);
+	BOOLEAN inLander = (planetSideDesc != NULL);
+	unsigned landerBio = planetSideDesc ? (unsigned)planetSideDesc->BiologicalLevel : 0;
+	unsigned landerMineral = planetSideDesc ? (unsigned)planetSideDesc->ElementLevel : 0;
 	int dynamoCount = (int)CountSISPieces (DYNAMO_UNIT);
 	int heFuelCount = (int)CountSISPieces (HIGHEFF_FUELSYS);
 	int shivaCount = (int)CountSISPieces (SHIVA_FURNACE);
 	int amBombCount = (int)CountSISPieces (ANTIMISSILE_DEFENSE);
 	int doneSeq = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
 	UNICODE starName[64] = "";
+	const char *planetTypeName = "";
 
 	if (CurStarDescPtr)
 		GetClusterName (CurStarDescPtr, starName);
@@ -231,17 +260,27 @@ refresh_json_snapshot (void)
 			if (pSolarSysState->PlanetDesc[i].data_index & PLANET_SHIELDED)
 				++shieldedCount;
 		}
+		if (inOrbit && pSolarSysState->pOrbitalDesc)
+		{
+			BYTE pt = pSolarSysState->pOrbitalDesc->data_index & ~PLANET_SHIELDED;
+			if (pt < FIRST_GAS_GIANT)
+				planetTypeName = GAME_STRING (SCAN_STRING_BASE + 4 + pt);
+			else if (pt < NUMBER_OF_PLANET_TYPES)
+				planetTypeName = GAME_STRING (SCAN_STRING_BASE + 4 + 2 + pt);
+		}
 	}
 
 	pos += (size_t)snprintf (buf + pos, cap - pos,
 			"{\"enabled\":true,\"tick\":%u,\"cmdDone\":%d,\"activity\":%d,"
 			"\"inHyperspace\":%s,\"inQuasiSpace\":%s,\"inUnderSpace\":%s,"
-			"\"inStarbase\":%s,\"inOrbit\":%s,\"inComm\":%s,\"inCargo\":%s,"
+			"\"inStarbase\":%s,\"inIpFlight\":%s,\"inOrbit\":%s,\"inLander\":%s,"
+			"\"inEncounter\":%s,\"inBattle\":%s,\"inComm\":%s,\"inCargo\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
-			"\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
+			"\"plotIdx\":%d,\"loadedPlotIdx\":%d,\"starX\":%d,\"starY\":%d,\"planetCount\":%d,"
 			"\"plotPlanet\":%d,\"plotMoon\":%d,\"shieldedCount\":%d,"
 			"\"fuel\":%u,\"fuelCap\":%u,\"ru\":%u,\"crew\":%u,"
-			"\"totalMass\":%u,\"hasRefinery\":%s,\"dynamoCount\":%d,"
+			"\"totalMass\":%u,\"bioMass\":%u,\"landerBio\":%u,\"landerMineral\":%u,"
+			"\"hasRefinery\":%s,\"dynamoCount\":%d,"
 			"\"amBombCount\":%d,\"pd5Flags\":%u,\"commRace\":%d,"
 			"\"weapons\":[%d,%d,%d,%d],\"cargo\":[",
 			++g_tick, doneSeq, act,
@@ -249,18 +288,24 @@ refresh_json_snapshot (void)
 			(inQuasiSpace () && !inUnderSpace ()) ? "true" : "false",
 			inUnderSpace () ? "true" : "false",
 			g_in_starbase ? "true" : "false",
+			inIpFlight ? "true" : "false",
 			inOrbit ? "true" : "false",
+			inLander ? "true" : "false",
+			g_in_encounter ? "true" : "false",
+			g_in_battle ? "true" : "false",
 			g_in_comm ? "true" : "false",
 			g_in_cargo ? "true" : "false",
 			g_active_interlude, g_last_interlude,
 			(unsigned)((GET_GAME_STATE (RESERVED) & PD5_INTERLUDES_MASK) >> PD5_INTERLUDES_SHIFT),
-			starX, starY, numPlanets,
+			plotIdx, g_loaded_plot_idx, starX, starY, numPlanets,
 			plotPlanet, plotMoon, shieldedCount,
 			(unsigned)GLOBAL_SIS (FuelOnBoard),
 			(unsigned)GetFuelTankCapacity (),
 			(unsigned)GLOBAL_SIS (ResUnits),
 			(unsigned)GLOBAL_SIS (CrewEnlisted),
 			(unsigned)GLOBAL_SIS (TotalElementMass),
+			(unsigned)GLOBAL_SIS (TotalBioMass),
+			landerBio, landerMineral,
 			(dynamoCount > 0 || heFuelCount > 0 || shivaCount > 0) ? "true" : "false",
 			dynamoCount, amBombCount,
 			(unsigned)GET_GAME_STATE (RESERVED),
@@ -276,6 +321,9 @@ refresh_json_snapshot (void)
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"starName\":");
 	append_json_escaped (buf, cap, &pos, starName);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"planetTypeName\":");
+	append_json_escaped (buf, cap, &pos, planetTypeName);
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastSISMessage\":");
 	append_json_escaped (buf, cap, &pos, g_last_sis_msg);
@@ -442,6 +490,7 @@ pd5_test_on_input_frame (void)
 					sd = FindStar (NULL, &pt, 0, 0);
 					if (sd)
 					{
+						g_loaded_plot_idx = -1;
 						g_last_report_text[0] = '\0';
 						CurStarDescPtr = sd;
 						GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (sd->star_pt.x);
@@ -500,12 +549,35 @@ pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3)
 	if (seq == done)
 		return FALSE;
 
-	if (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD)
+	if (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD
+			|| g_cmd_type == PD5_TCMD_START_SKIRMISH)
 	{
 		*outCmd = g_cmd_type;
 		*outA1 = g_cmd_a1;
 		*outA2 = g_cmd_a2;
 		*outA3 = g_cmd_a3;
+		pd5_test_complete_command ();
+		return TRUE;
+	}
+	return FALSE;
+}
+
+BOOLEAN
+pd5_test_poll_lander_cmd (int *outAction, int *outScanType)
+{
+	int seq, done;
+	if (!pd5_test_is_enabled ())
+		return FALSE;
+
+	seq = __atomic_load_n (&g_cmd_seq, __ATOMIC_ACQUIRE);
+	done = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
+	if (seq == done)
+		return FALSE;
+
+	if (g_cmd_type == PD5_TCMD_LANDER_ACTION)
+	{
+		*outAction = g_cmd_a1;
+		*outScanType = g_cmd_a2;
 		pd5_test_complete_command ();
 		return TRUE;
 	}

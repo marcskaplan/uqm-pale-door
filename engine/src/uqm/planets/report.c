@@ -306,6 +306,9 @@ MakeReport (SOUND ReadOutSounds, UNICODE *pStr, COUNT StrLen)
 				UnbatchGraphics ();
 			}
 
+			if (pd5_test_is_enabled () && (GLOBAL (CurrentActivity) & CHECK_LOAD))
+				break;
+
 			if (!WaitForActButton (TRUE, WAIT_INFINITE, FALSE))
 				break;
 
