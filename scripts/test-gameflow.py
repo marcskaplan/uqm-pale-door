@@ -195,7 +195,7 @@ def wait_for_starbase_return(page, timeout_s: float = 15.0):
     return page.evaluate(f"() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, {int(timeout_s * 1000)})")
 
 
-def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False, only6: bool = False):
+def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False, only6: bool = False, only7: bool = False):
     shots_dir.mkdir(parents=True, exist_ok=True)
     results = []
 
@@ -248,7 +248,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
         page = fresh_page()
 
         try:
-          if not only4 and not only5 and not only6:
+          if not only4 and not only5 and not only6 and not only7:
             # ================================================================
             # TEST 1: Chapter 1 — Base Cargo Refinery + Caretaker Laleel Hub
             #         Mineral Offload + Pale Drift Outfit Screen
@@ -553,7 +553,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print("  [PASS] Test 3: Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal!")
             results.append(("Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal", True))
 
-          if not only5 and not only6:
+          if not only5 and not only6 and not only7:
             # ================================================================
             # TEST 4: Pale Drift 8.0 — 33 Modules, Stealth Mirror Parley,
             #         Playable [STATIC] Star, Orz Double Camper, Krell Contraband
@@ -1062,7 +1062,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             #         Trader Krell Tech Gating (Live Purchase!), Clean Outfit
             #         & Interactive 502-Star Galaxy Atlas Web App
             # ================================================================
-          if not only6:
+          if not only6 and not only7:
             print("\n=== TEST 5: Pale Drift 10.0 (Auto-Wrapped Intro, Earned Krell Tech, Star Atlas) ===")
             page = fresh_page()
             # 5A. Boot Ch 1 with Skip Intro OFF to verify grounded intro & ZERO horizontal text cutoff!
@@ -1230,7 +1230,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st_wonders == "26", f"Expected 26 Rare Wonders in Atlas, got {st_wonders}"
             assert st_portals == "15", f"Expected 15 Portals in Atlas, got {st_portals}"
             assert page.locator("#minimap-canvas").is_visible(), "Expected live tactical minimap canvas"
-            # Click a Diamond World in list to verify live Route Planner & Fuel Calculator + smooth fly-to!
+            # Click a Diamond World in list to verify live Route Planner, Fuel Calculator, LRS & smooth fly-to!
             page.locator("button.pill[data-filter='diamond']").click()
             time.sleep(0.25)
             assert page.locator("#st-shown").inner_text() == "8", "Expected 8 Diamond Worlds on Diamond filter"
@@ -1239,200 +1239,290 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             route_txt = page.locator("#ins-route").inner_text()
             assert "Fuel" in route_txt and "ly" in route_txt, f"Expected live fuel route calculation, got: {route_txt}"
             page.screenshot(path=str(shots_dir / "30_pd10_star_atlas.png"))
-            # Verify Explorer Mode toggle hides spoilers cleanly, then switch back off
-            page.locator("#btn-explorer-mode").click()
+            # Verify 3-Mode View Bar (Fog-of-War hides unvisited wonders, Clean declutters, Full reveals)
+            page.locator("#view-mode-bar .seg-btn[data-mode='fog']").click()
             time.sleep(0.2)
-            assert "ON" in page.locator("#btn-explorer-mode").inner_text()
-            page.locator("#btn-explorer-mode").click()
+            assert page.locator("#view-mode-bar .seg-btn[data-mode='fog'].active").count() == 1
+            page.locator("#view-mode-bar .seg-btn[data-mode='clean']").click()
+            time.sleep(0.2)
+            assert page.locator("#view-mode-bar .seg-btn[data-mode='clean'].active").count() == 1
+            page.locator("#view-mode-bar .seg-btn[data-mode='full']").click()
             time.sleep(0.2)
             page.locator("button.pill[data-filter='static']").click()
             time.sleep(0.25)
             assert page.locator("#st-shown").inner_text() == "12", "Expected 12 Static stars on Static filter"
-            print("  [PASS] Test 5: Pale Drift 0.21 Auto-Wrapped Intro, Earned Krell Tech & Interactive Star Atlas verified!")
-            results.append(("Pale Drift 0.21: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
+            print("  [PASS] Test 5: Pale Drift 0.22 Auto-Wrapped Intro, Earned Krell Tech & Interactive Star Atlas verified!")
+            results.append(("Pale Drift 0.22: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
 
           # ================================================================
           # TEST 6: Pale Drift 0.21 — Active Mirror Clues, Living Taalo
           #         Enclave, 20,000-Year Taalo-Ur-Quan Reunion, Mirror
           #         Wingman, Archon Vael-Orr, Earned Precursor Accord & Dynamic Epilogue!
           # ================================================================
-          print("\n=== TEST 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue) ===")
+          if not only7:
+            print("\n=== TEST 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue) ===")
+            page = fresh_page()
+            st11 = boot_chapter(page, base_url, chapter=2)
+            dismiss_newgame_naming(page)
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 150)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
+
+            def wait_skip_i11(pred_js: str, timeout_s: float = 20.0):
+                deadline = time.time() + timeout_s
+                cancelled = set()
+                while time.time() < deadline:
+                    cur = page.evaluate("() => window.__uqmTest.getState()")
+                    ai = cur.get("activeInterlude", 0)
+                    if ai > 0:
+                        if ai not in cancelled:
+                            cancelled.add(ai)
+                            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+                        time.sleep(0.35)
+                        continue
+                    if page.evaluate(f"() => ({pred_js})(window.__uqmTest.getState())"):
+                        time.sleep(0.3)
+                        return page.evaluate("() => window.__uqmTest.getState()")
+                    time.sleep(0.2)
+                raise AssertionError(f"Timed out waiting for {pred_js}; last={page.evaluate('() => window.__uqmTest.getState()')}")
+
+            # 6A. Mirror Footprints: Beta Blueflash crashed future lander + Factor Krag future invoice -> mirrorClues >= 2!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(61)")
+            st_bb11 = wait_skip_i11("s => s.loadedPlotIdx === 61 && s.inIpFlight && s.planetCount > 0")
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb11['plotPlanet']}, {st_bb11['plotMoon']})")
+            st_bb_rep = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 1 && s.lastReportText.length >= 40, 15000)")
+            assert "SIX CYCLES IN THE FUTURE" in st_bb_rep["lastReportText"], f"Expected future Mirror lander in Beta Blueflash log: {st_bb_rep['lastReportText']!r}"
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+            for _ in range(6):
+                if page.evaluate("() => window.__uqmTest.getState().inIpFlight && !window.__uqmTest.getState().inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                time.sleep(0.25)
+
+            page.evaluate("() => window.__uqmTest.enterPlotStar(21)")
+            st_k_sys = wait_skip_i11("s => s.loadedPlotIdx === 21 && s.inIpFlight && s.planetCount > 0")
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            st_k_clue = wait_for_comm_responses(page, 25.0)
+            assert any("unpaid ledger" in r for r in st_k_clue["responses"]), f"Expected unpaid ledger option, got {st_k_clue['responses']}"
+            page.evaluate("() => window.__uqmTest.chooseResponse('unpaid ledger')")
+            st_k_clue = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 2, 15000)")
+            st_k_clue = wait_for_comm_responses(page, 15.0)
+            print(f"  Active Mirror Footprints verified! mirrorClues={st_k_clue['mirrorClues']}/5")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Wrapping up')")
+            time.sleep(0.4)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+
+            # 6B. Living Taalo Enclave (Stone-Speaker Korrath) on Eta Ephemeris main planet (plot 25)!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(25)")
+            st_ee = wait_skip_i11("s => s.loadedPlotIdx === 25 && s.inIpFlight && s.planetCount > 0")
+            ru_before_taalo = st_ee["ru"]
+            echo_before_taalo = st_ee["echoLevel"]
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, -1)")
+            st_taalo = wait_for_comm_responses(page, 25.0)
+            print(f"  Stone-Speaker Korrath (Living Taalo) comms live! voice='{st_taalo['lastVoiceClip']}' taaloMet={st_taalo['taaloMet']} echo={echo_before_taalo}->{st_taalo['echoLevel']} RU={ru_before_taalo}->{st_taalo['ru']}")
+            assert st_taalo.get("taaloMet") is True, f"Expected taaloMet=True, got {st_taalo}"
+            assert st_taalo.get("hasTaaloDevice") is True, f"Expected Taalo Stone in DEVICES after meeting Korrath, got {st_taalo}"
+            assert "slylandro" in st_taalo.get("lastVoiceClip", ""), f"Expected slylandro (Taalo) Neural AI voice, got {st_taalo['lastVoiceClip']}"
+            assert st_taalo["ru"] >= ru_before_taalo + 1500, f"Expected +1500 RU from Taalo, got {ru_before_taalo}->{st_taalo['ru']}"
+            assert st_taalo["echoLevel"] <= max(0, echo_before_taalo - 1), f"Expected Taalo -2 Echo shield, got {echo_before_taalo}->{st_taalo['echoLevel']}"
+            page.screenshot(path=str(shots_dir / "31_pd11_taalo_korrath.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('Thank you, Stone-Speaker')")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+            # Leave main planet orbit cleanly
+            for _ in range(6):
+                if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                time.sleep(0.25)
+
+            # 6C. 20,000-Year Taalo-Ur-Quan Reunion with Warden Kael on Eta Ephemeris Moon!
+            ru_before_reunion = page.evaluate("() => window.__uqmTest.getState().ru")
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, {st_ee['plotMoon']})")
+            st_kael = wait_for_comm_responses(page, 25.0)
+            print(f"  Warden Kael at Eta Ephemeris moon! responses={st_kael['responses']}")
+            assert any("Resonance Stone" in r for r in st_kael["responses"]), (
+                f"Expected Resonance Stone reunion option, got {st_kael['responses']}"
+            )
+            page.screenshot(path=str(shots_dir / "31b_pd11_taalo_urquan_reunion.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('Resonance Stone')")
+            time.sleep(0.55)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_healed = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.taaloUrquanHealed, 20000)")
+            assert st_healed["ru"] >= ru_before_reunion + 3000, f"Expected +3000 RU reunion reward, got {ru_before_reunion}->{st_healed['ru']}"
+            print(f"  20,000-Year Taalo-Ur-Quan Reunion verified (0 combat, RU {ru_before_reunion} -> {st_healed['ru']})!")
+            for _ in range(6):
+                if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                time.sleep(0.25)
+
+            # 6D. Mirror Paradox Wingman at Alpha Plumbline (WITH LOUD WEAPONS — unlocked by Mirror Clues & Taalo Stone!)
+            page.evaluate("() => window.__uqmTest.unlockAllTech()")
+            page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+            page.evaluate("() => window.__uqmTest.enterPlotStar(29)")
+            st_ap11 = wait_skip_i11("s => s.loadedPlotIdx === 29 && s.inIpFlight && s.planetCount > 0")
+            ru_before_ally = st_ap11["ru"]
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap11['plotPlanet']}, {st_ap11['plotMoon']})")
+            st_mir11 = wait_for_comm_responses(page, 25.0)
+            print(f"  Mirror Paradox parley (loud hull unlocked via clues/Taalo)! responses={st_mir11['responses']}")
+            assert any("Synchronize our timelines" in r for r in st_mir11["responses"]), (
+                f"Expected Synchronize our timelines wingman option, got {st_mir11['responses']}"
+            )
+            page.screenshot(path=str(shots_dir / "32_pd11_mirror_paradox.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('Synchronize our timelines')")
+            time.sleep(0.55)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_mir_ally = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorAllied, 20000)")
+            assert st_mir_ally["ru"] >= ru_before_ally + 2500, f"Expected +2500 RU wingman bonus, got {ru_before_ally}->{st_mir_ally['ru']}"
+            print(f"  Mirror Paradox Wingman recruited! mirrorAllied=True RU={ru_before_ally}->{st_mir_ally['ru']}")
+            for _ in range(8):
+                st_tmp = page.evaluate("() => window.__uqmTest.getState()")
+                if st_tmp.get("inIpFlight") and not st_tmp.get("inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+                time.sleep(0.25)
+
+            # 6E. Archon Vael-Orr — The Last Living Precursor (Under-Space Amber Sanctuary 500.0 : 540.0)!
+            ru_before_prec = page.evaluate("() => window.__uqmTest.getState().ru")
+            page.evaluate("() => window.__uqmTest.hailPrecursor()")
+            st_prec = wait_for_comm_responses(page, 25.0)
+            print(f"  Archon Vael-Orr (Last Precursor) comms live! voice='{st_prec['lastVoiceClip']}' precursorMet={st_prec['precursorMet']} RU={ru_before_prec}->{st_prec['ru']}")
+            assert st_prec.get("precursorMet") is True, f"Expected precursorMet=True, got {st_prec}"
+            assert "pkunk" in st_prec.get("lastVoiceClip", ""), f"Expected pkunk (Precursor) Neural AI voice, got {st_prec['lastVoiceClip']}"
+            assert st_prec["ru"] >= ru_before_prec + 4000, f"Expected +4000 RU from Archon Vael-Orr, got {ru_before_prec}->{st_prec['ru']}"
+            page.screenshot(path=str(shots_dir / "33_pd11_precursor_vaelorr.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            time.sleep(0.35)
+            page.evaluate("() => window.__uqmTest.chooseResponse('Hold steady, Archon')")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+
+            # 6F. v0.21 Earned Precursor Accord (mask=10: Accord + Krag unlocked; Laleel & Static LOCKED!)
+            #     + Dedicated Voiced CYBORG_PEP_TALK Launch + Bittersweet Epilogue + 2-Page Dynamic Ledger!
+            page.evaluate("() => window.__uqmTest.startHeartFinale()")
+            st_fin4 = wait_for_comm_responses(page, 25.0)
+            print(f"  True Heart Earned Accord responses (mask={st_fin4.get('unlockedEndingsMask')}): {st_fin4['responses']}")
+            assert st_fin4.get("unlockedEndingsMask") == 10, f"Expected mask=10 (Accord+Krag unlocked, Laleel+Static locked), got {st_fin4.get('unlockedEndingsMask')}"
+            assert len(st_fin4["responses"]) == 2, f"Expected exactly 2 earned choices (Accord + Krag), got {st_fin4['responses']}"
+            assert any("Precursor Accord" in r for r in st_fin4["responses"]), f"Missing The Precursor Accord: {st_fin4['responses']}"
+            assert any("Krag's Bleed-Off" in r for r in st_fin4["responses"]), f"Missing Krag's Bleed-Off: {st_fin4['responses']}"
+            page.screenshot(path=str(shots_dir / "34a_pd11_four_way_finale.png"))
+            page.evaluate("() => window.__uqmTest.chooseResponse('Precursor Accord')")
+            time.sleep(0.55)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            st_fin4_done = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 4 && !s.inComm, 15000)")
+            for _ in range(8):
+                if page.evaluate("() => window.__uqmTest.getState().inBattle"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle, 12000)")
+            page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
+            st_ep4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 104, 20000)")
+            time.sleep(2.0)
+            page.screenshot(path=str(shots_dir / "34_pd11_ending_precursor.png"))
+            # Advance past Precursor Accord slides into 2-Page Dynamic Campaign Epilogue Ledger (124)!
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            st_led4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 124, 15000)")
+            time.sleep(0.6)
+            page.screenshot(path=str(shots_dir / "34b_pd12_epilogue_accord_p1.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('RIGHT', 1, 220)")
+            time.sleep(0.45)
+            page.screenshot(path=str(shots_dir / "34c_pd12_epilogue_accord_p2.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            print(f"  4th Secret Earned Finale (The Precursor Accord) + Dynamic Epilogue Ledger verified! activeInterlude={st_ep4['activeInterlude']} -> {st_led4['activeInterlude']}")
+            print("  [PASS] Test 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Mirror Wingman, Last Precursor, Earned Accord & Dynamic Epilogue)!")
+            results.append(("Pale Drift 0.21: Mirror Mystery, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue", True))
+
+          # ================================================================
+          # TEST 7: Pale Drift 0.22 — In-Game Tactical StarMap (Clean Mode,
+          #         Progressive Zoom Labels, Native Long-Range Scanner) +
+          #         Live-Synced Embedded Web Star Atlas & 2-Way Autopilot!
+          # ================================================================
+          print("\n=== TEST 7: Pale Drift 0.22 (In-Game StarMap Zoom/Clean/LRS + Live-Synced Tactical Atlas & 2-Way Autopilot) ===")
           page = fresh_page()
-          st11 = boot_chapter(page, base_url, chapter=2)
+          boot_chapter(page, base_url, chapter=1)
           dismiss_newgame_naming(page)
-          page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 150)")
-          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
-          page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
 
-          def wait_skip_i11(pred_js: str, timeout_s: float = 20.0):
-              deadline = time.time() + timeout_s
-              cancelled = set()
-              while time.time() < deadline:
-                  cur = page.evaluate("() => window.__uqmTest.getState()")
-                  ai = cur.get("activeInterlude", 0)
-                  if ai > 0:
-                      if ai not in cancelled:
-                          cancelled.add(ai)
-                          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-                      time.sleep(0.35)
-                      continue
-                  if page.evaluate(f"() => ({pred_js})(window.__uqmTest.getState())"):
-                      time.sleep(0.3)
-                      return page.evaluate("() => window.__uqmTest.getState()")
-                  time.sleep(0.2)
-              raise AssertionError(f"Timed out waiting for {pred_js}; last={page.evaluate('() => window.__uqmTest.getState()')}")
+          # Verify always-on live navigation telemetry bridge (works even without ?autotest=1!)
+          nav0 = page.evaluate("() => window.__uqmNav.getNavState()")
+          assert nav0.get("active") is True, f"Expected live nav bridge active, got: {nav0}"
+          assert nav0.get("shipName") == "Vindicator", f"Expected Vindicator in live nav, got: {nav0.get('shipName')}"
+          assert nav0.get("scannerRange") == 1200, f"Expected 1200 base LRS range, got: {nav0.get('scannerRange')}"
 
-          # 6A. Mirror Footprints: Beta Blueflash crashed future lander + Factor Krag future invoice -> mirrorClues >= 2!
-          page.evaluate("() => window.__uqmTest.enterPlotStar(61)")
-          st_bb11 = wait_skip_i11("s => s.loadedPlotIdx === 61 && s.inIpFlight && s.planetCount > 0")
-          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb11['plotPlanet']}, {st_bb11['plotMoon']})")
-          st_bb_rep = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 1 && s.lastReportText.length >= 40, 15000)")
-          assert "SIX CYCLES IN THE FUTURE" in st_bb_rep["lastReportText"], f"Expected future Mirror lander in Beta Blueflash log: {st_bb_rep['lastReportText']!r}"
-          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
-          for _ in range(6):
-              if page.evaluate("() => window.__uqmTest.getState().inIpFlight && !window.__uqmTest.getState().inOrbit"):
-                  break
-              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
-              time.sleep(0.25)
-
-          page.evaluate("() => window.__uqmTest.enterPlotStar(21)")
-          st_k_sys = wait_skip_i11("s => s.loadedPlotIdx === 21 && s.inIpFlight && s.planetCount > 0")
-          page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
-          st_k_clue = wait_for_comm_responses(page, 25.0)
-          assert any("unpaid ledger" in r for r in st_k_clue["responses"]), f"Expected unpaid ledger option, got {st_k_clue['responses']}"
-          page.evaluate("() => window.__uqmTest.chooseResponse('unpaid ledger')")
-          st_k_clue = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 2, 15000)")
-          st_k_clue = wait_for_comm_responses(page, 15.0)
-          print(f"  Active Mirror Footprints verified! mirrorClues={st_k_clue['mirrorClues']}/5")
-          page.evaluate("() => window.__uqmTest.chooseResponse('Wrapping up')")
-          time.sleep(0.4)
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
-
-          # 6B. Living Taalo Enclave (Stone-Speaker Korrath) on Eta Ephemeris main planet (plot 25)!
-          page.evaluate("() => window.__uqmTest.enterPlotStar(25)")
-          st_ee = wait_skip_i11("s => s.loadedPlotIdx === 25 && s.inIpFlight && s.planetCount > 0")
-          ru_before_taalo = st_ee["ru"]
-          echo_before_taalo = st_ee["echoLevel"]
-          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, -1)")
-          st_taalo = wait_for_comm_responses(page, 25.0)
-          print(f"  Stone-Speaker Korrath (Living Taalo) comms live! voice='{st_taalo['lastVoiceClip']}' taaloMet={st_taalo['taaloMet']} echo={echo_before_taalo}->{st_taalo['echoLevel']} RU={ru_before_taalo}->{st_taalo['ru']}")
-          assert st_taalo.get("taaloMet") is True, f"Expected taaloMet=True, got {st_taalo}"
-          assert st_taalo.get("hasTaaloDevice") is True, f"Expected Taalo Stone in DEVICES after meeting Korrath, got {st_taalo}"
-          assert "slylandro" in st_taalo.get("lastVoiceClip", ""), f"Expected slylandro (Taalo) Neural AI voice, got {st_taalo['lastVoiceClip']}"
-          assert st_taalo["ru"] >= ru_before_taalo + 1500, f"Expected +1500 RU from Taalo, got {ru_before_taalo}->{st_taalo['ru']}"
-          assert st_taalo["echoLevel"] <= max(0, echo_before_taalo - 1), f"Expected Taalo -2 Echo shield, got {echo_before_taalo}->{st_taalo['echoLevel']}"
-          page.screenshot(path=str(shots_dir / "31_pd11_taalo_korrath.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('Thank you, Stone-Speaker')")
-          time.sleep(0.45)
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
-          # Leave main planet orbit cleanly
-          for _ in range(6):
-              if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
-                  break
-              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
-              time.sleep(0.25)
-
-          # 6C. 20,000-Year Taalo-Ur-Quan Reunion with Warden Kael on Eta Ephemeris Moon!
-          ru_before_reunion = page.evaluate("() => window.__uqmTest.getState().ru")
-          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, {st_ee['plotMoon']})")
-          st_kael = wait_for_comm_responses(page, 25.0)
-          print(f"  Warden Kael at Eta Ephemeris moon! responses={st_kael['responses']}")
-          assert any("Resonance Stone" in r for r in st_kael["responses"]), (
-              f"Expected Resonance Stone reunion option, got {st_kael['responses']}"
-          )
-          page.screenshot(path=str(shots_dir / "31b_pd11_taalo_urquan_reunion.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('Resonance Stone')")
-          time.sleep(0.55)
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-          st_healed = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.taaloUrquanHealed, 20000)")
-          assert st_healed["ru"] >= ru_before_reunion + 3000, f"Expected +3000 RU reunion reward, got {ru_before_reunion}->{st_healed['ru']}"
-          print(f"  20,000-Year Taalo-Ur-Quan Reunion verified (0 combat, RU {ru_before_reunion} -> {st_healed['ru']})!")
-          for _ in range(6):
-              if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
-                  break
-              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
-              time.sleep(0.25)
-
-          # 6D. Mirror Paradox Wingman at Alpha Plumbline (WITH LOUD WEAPONS — unlocked by Mirror Clues & Taalo Stone!)
-          page.evaluate("() => window.__uqmTest.unlockAllTech()")
-          page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
-          page.evaluate("() => window.__uqmTest.enterPlotStar(29)")
-          st_ap11 = wait_skip_i11("s => s.loadedPlotIdx === 29 && s.inIpFlight && s.planetCount > 0")
-          ru_before_ally = st_ap11["ru"]
-          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap11['plotPlanet']}, {st_ap11['plotMoon']})")
-          st_mir11 = wait_for_comm_responses(page, 25.0)
-          print(f"  Mirror Paradox parley (loud hull unlocked via clues/Taalo)! responses={st_mir11['responses']}")
-          assert any("Synchronize our timelines" in r for r in st_mir11["responses"]), (
-              f"Expected Synchronize our timelines wingman option, got {st_mir11['responses']}"
-          )
-          page.screenshot(path=str(shots_dir / "32_pd11_mirror_paradox.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('Synchronize our timelines')")
-          time.sleep(0.55)
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-          st_mir_ally = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorAllied, 20000)")
-          assert st_mir_ally["ru"] >= ru_before_ally + 2500, f"Expected +2500 RU wingman bonus, got {ru_before_ally}->{st_mir_ally['ru']}"
-          print(f"  Mirror Paradox Wingman recruited! mirrorAllied=True RU={ru_before_ally}->{st_mir_ally['ru']}")
-          for _ in range(8):
-              st_tmp = page.evaluate("() => window.__uqmTest.getState()")
-              if st_tmp.get("inIpFlight") and not st_tmp.get("inOrbit"):
-                  break
-              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
-              time.sleep(0.25)
-
-          # 6E. Archon Vael-Orr — The Last Living Precursor (Under-Space Amber Sanctuary 500.0 : 540.0)!
-          ru_before_prec = page.evaluate("() => window.__uqmTest.getState().ru")
-          page.evaluate("() => window.__uqmTest.hailPrecursor()")
-          st_prec = wait_for_comm_responses(page, 25.0)
-          print(f"  Archon Vael-Orr (Last Precursor) comms live! voice='{st_prec['lastVoiceClip']}' precursorMet={st_prec['precursorMet']} RU={ru_before_prec}->{st_prec['ru']}")
-          assert st_prec.get("precursorMet") is True, f"Expected precursorMet=True, got {st_prec}"
-          assert "pkunk" in st_prec.get("lastVoiceClip", ""), f"Expected pkunk (Precursor) Neural AI voice, got {st_prec['lastVoiceClip']}"
-          assert st_prec["ru"] >= ru_before_prec + 4000, f"Expected +4000 RU from Archon Vael-Orr, got {ru_before_prec}->{st_prec['ru']}"
-          page.screenshot(path=str(shots_dir / "33_pd11_precursor_vaelorr.png"))
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+          # Open in-game StarMap (SolarSysMenu cursor starts on STARMAP=0 -> SELECT!)
+          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 260)")
+          st_map0 = page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarMap === true, 12000)")
+          assert st_map0["starmapDeclutter"] is True, "Expected Clean declutter mode enabled by default on StarMap"
+          assert st_map0["starmapZoom"] == 0, f"Expected initial 1x zoom (0), got {st_map0['starmapZoom']}"
           time.sleep(0.35)
-          page.evaluate("() => window.__uqmTest.chooseResponse('Hold steady, Archon')")
-          time.sleep(0.45)
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+          page.screenshot(path=str(shots_dir / "35a_v22_ingame_starmap_clean.png"))
+          print(f"  In-Game StarMap Clean 1x verified! declutter={st_map0['starmapDeclutter']} zoom={st_map0['starmapZoom']}")
 
-          # 6F. v0.21 Earned Precursor Accord (mask=10: Accord + Krag unlocked; Laleel & Static LOCKED!)
-          #     + Dedicated Voiced CYBORG_PEP_TALK Launch + Bittersweet Epilogue + 2-Page Dynamic Ledger!
-          page.evaluate("() => window.__uqmTest.startHeartFinale()")
-          st_fin4 = wait_for_comm_responses(page, 25.0)
-          print(f"  True Heart Earned Accord responses (mask={st_fin4.get('unlockedEndingsMask')}): {st_fin4['responses']}")
-          assert st_fin4.get("unlockedEndingsMask") == 10, f"Expected mask=10 (Accord+Krag unlocked, Laleel+Static locked), got {st_fin4.get('unlockedEndingsMask')}"
-          assert len(st_fin4["responses"]) == 2, f"Expected exactly 2 earned choices (Accord + Krag), got {st_fin4['responses']}"
-          assert any("Precursor Accord" in r for r in st_fin4["responses"]), f"Missing The Precursor Accord: {st_fin4['responses']}"
-          assert any("Krag's Bleed-Off" in r for r in st_fin4["responses"]), f"Missing Krag's Bleed-Off: {st_fin4['responses']}"
-          page.screenshot(path=str(shots_dir / "34a_pd11_four_way_finale.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('Precursor Accord')")
-          time.sleep(0.55)
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-          st_fin4_done = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 4 && !s.inComm, 15000)")
-          for _ in range(8):
-              if page.evaluate("() => window.__uqmTest.getState().inBattle"):
-                  break
-              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
-              time.sleep(0.45)
-          page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle, 12000)")
-          page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
-          st_ep4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 104, 20000)")
-          time.sleep(2.0)
-          page.screenshot(path=str(shots_dir / "34_pd11_ending_precursor.png"))
-          # Advance past Precursor Accord slides into 2-Page Dynamic Campaign Epilogue Ledger (124)!
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
-          st_led4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 124, 15000)")
-          time.sleep(0.6)
-          page.screenshot(path=str(shots_dir / "34b_pd12_epilogue_accord_p1.png"))
-          page.evaluate("() => window.__uqmTest.pulseMenu('RIGHT', 1, 220)")
+          # Progressive Zoom: 1x -> 2x -> 4x with de-collided star labels!
+          page.evaluate("() => window.__uqmTest.starmapAction(1, 0)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapZoom === 1, 6000)")
+          page.evaluate("() => window.__uqmTest.starmapAction(1, 0)")
+          st_map4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapZoom === 2, 6000)")
+          time.sleep(0.35)
+          page.screenshot(path=str(shots_dir / "35b_v22_ingame_starmap_zoom4x.png"))
+          print(f"  In-Game StarMap 4x progressive zoom verified! zoom={st_map4['starmapZoom']}")
+
+          # Open In-Game Long-Range Scanner modal (action=4), inspect orbital diagram, cycle nearby star, lock autopilot!
+          page.evaluate("() => window.__uqmTest.starmapAction(4, 0)")
+          st_lrs1 = page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapLrsOpen === true, 8000)")
+          first_lrs_idx = st_lrs1["starmapLrsStarIdx"]
+          time.sleep(0.4)
+          page.screenshot(path=str(shots_dir / "35c_v22_ingame_lrs_scanner.png"))
+          page.evaluate("() => window.__uqmTest.starmapAction(6, 1)")
+          st_lrs2 = page.evaluate(f"() => window.__uqmTest.waitFor(s => s.starmapLrsOpen && s.starmapLrsStarIdx !== {first_lrs_idx}, 6000)")
+          print(f"  In-Game Long-Range Scanner verified! starIdx {first_lrs_idx} -> {st_lrs2['starmapLrsStarIdx']}")
+          page.evaluate("() => window.__uqmTest.starmapAction(7, 0)")
+          st_ap1 = page.evaluate("() => window.__uqmTest.waitFor(s => !s.starmapLrsOpen && s.autopilotX >= 0, 8000)")
+          print(f"  In-Game LRS Autopilot locked! autopilot=({st_ap1['autopilotX']}, {st_ap1['autopilotY']})")
+
+          # Open Live-Synced Embedded Tactical Star Atlas Drawer directly over the running game!
+          page.locator("#btn-star-atlas").click()
+          page.locator("#atlas-modal").wait_for(state="visible", timeout=8000)
+          frame = page.frame_locator("#atlas-iframe")
+          frame.locator("#live-sync-pill.online").wait_for(state="visible", timeout=15000)
+          live_txt = frame.locator("#live-sync-text").inner_text()
+          assert "LIVE" in live_txt and "Vindicator" in live_txt, f"Expected LIVE Vindicator badge, got: {live_txt}"
+          assert frame.locator("#view-mode-bar .seg-btn[data-mode='fog'].active").count() == 1, "Expected Fog-of-War default when live-synced!"
+          time.sleep(0.5)
+          page.screenshot(path=str(shots_dir / "36a_v22_live_atlas_drawer_fog.png"))
+          print(f"  Live-Synced Embedded Atlas Drawer verified (Fog-of-War default)! badge='{live_txt}'")
+
+          # Switch to Full Atlas, select Diamond #0 (Theta Braidstar), open Web Long-Range Scanner + 7x Orbital Zoom, and Plot Autopilot into Game!
+          frame.locator("#view-mode-bar .seg-btn[data-mode='full']").click()
+          time.sleep(0.25)
+          frame.locator("button.pill[data-filter='diamond']").click()
+          time.sleep(0.25)
+          frame.locator("#star-list .star-row").first.click()
           time.sleep(0.45)
-          page.screenshot(path=str(shots_dir / "34c_pd12_epilogue_accord_p2.png"))
-          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
-          print(f"  4th Secret Earned Finale (The Precursor Accord) + Dynamic Epilogue Ledger verified! activeInterlude={st_ep4['activeInterlude']} -> {st_led4['activeInterlude']}")
-          print("  [PASS] Test 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Mirror Wingman, Last Precursor, Earned Accord & Dynamic Epilogue)!")
-          results.append(("Pale Drift 0.21: Mirror Mystery, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue", True))
+          frame.locator("#btn-ins-lrs").click()
+          frame.locator("#lrs-deck").wait_for(state="visible", timeout=6000)
+          frame.locator("#btn-lrs-zoom-in").click()
+          frame.locator("#zoom-tier-badge.orbital").wait_for(state="visible", timeout=5000)
+          time.sleep(0.25)
+          tier_txt = frame.locator("#zoom-tier-badge").inner_text()
+          assert tier_txt == "ORBITAL", f"Expected ORBITAL zoom tier at 7x, got: {tier_txt}"
+          page.screenshot(path=str(shots_dir / "36b_v22_live_atlas_lrs_orbital.png"))
+          frame.locator("#btn-lrs-autopilot").click()
+          st_ap2 = page.evaluate("() => window.__uqmTest.waitFor(s => s.autopilotX === 4529 && s.autopilotY === 169, 8000)")
+          print(f"  2-Way Live Autopilot Sync verified! Theta Braidstar -> WASM autopilot=({st_ap2['autopilotX']}, {st_ap2['autopilotY']})")
+
+          # Close embedded drawer and confirm in-game StarMap auto-redrew with Theta Braidstar locked!
+          frame.locator("#btn-close-embedded").click()
+          page.locator("#atlas-modal").wait_for(state="hidden", timeout=6000)
+          time.sleep(0.4)
+          page.screenshot(path=str(shots_dir / "36c_v22_ingame_autopilot_synced.png"))
+          print("  [PASS] Test 7: Pale Drift 0.22 In-Game StarMap, Long-Range Scanner & Live-Synced Tactical Atlas verified!")
+          results.append(("Pale Drift 0.22: In-Game StarMap Clean/Zoom/LRS + Live-Synced Tactical Atlas & 2-Way Autopilot", True))
 
           assert not console_errors, f"Uncaught page errors: {console_errors}"
 
@@ -1453,7 +1543,8 @@ def main():
     parser.add_argument("--shots", default=str(SHOT_DIR))
     parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0-11.0 Tests 4-6")
     parser.add_argument("--only5", action="store_true", help="Run only Pale Drift 10.0-11.0 Tests 5-6")
-    parser.add_argument("--only6", action="store_true", help="Run only Pale Drift 11.0 Test 6")
+    parser.add_argument("--only6", action="store_true", help="Run only Pale Drift 0.21-0.22 Tests 6-7")
+    parser.add_argument("--only7", action="store_true", help="Run only Pale Drift 0.22 Test 7")
     args = parser.parse_args()
 
     proc = None
@@ -1472,7 +1563,7 @@ def main():
             )
             wait_server(args.port)
             base_url = f"http://127.0.0.1:{args.port}"
-        run_suite(base_url, Path(args.shots), only4=args.only4, only5=args.only5, only6=args.only6)
+        run_suite(base_url, Path(args.shots), only4=args.only4, only5=args.only5, only6=args.only6, only7=args.only7)
     finally:
         if proc:
             proc.terminate()

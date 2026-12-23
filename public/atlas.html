@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door</title>
+  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door v0.22</title>
   <style>
     :root {
-      --bg: #050814;
-      --panel: #0c1226;
-      --panel-2: #111936;
-      --border: rgba(148, 163, 184, 0.22);
+      --bg: #040711;
+      --panel: rgba(9, 14, 30, 0.94);
+      --panel-solid: #0a1022;
+      --panel-2: #121c38;
+      --border: rgba(148, 163, 184, 0.20);
+      --border-hi: rgba(56, 189, 248, 0.48);
       --text: #e2e8f0;
       --muted: #94a3b8;
       --gold: #fbbf24;
       --cyan: #38bdf8;
+      --teal: #2dd4bf;
       --violet: #c084fc;
       --emerald: #34d399;
       --rose: #fb7185;
@@ -22,7 +25,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; overflow: hidden; }
     body {
-      background: radial-gradient(circle at 25% 15%, #0e1633 0%, var(--bg) 70%);
+      background: var(--bg);
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       height: 100vh;
@@ -31,105 +34,189 @@
       overflow: hidden;
       user-select: none;
     }
+
+    /* Slim Top Command Header */
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 18px;
-      background: rgba(8, 12, 28, 0.94);
+      padding: 8px 14px;
+      background: rgba(6, 10, 22, 0.96);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       flex-shrink: 0;
-      z-index: 30;
+      z-index: 40;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--text); font-size: 15px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: 0.14s ease;
+    }
+    .icon-btn:hover { border-color: var(--cyan); color: #fff; background: #19274d; }
+    .icon-btn.active { border-color: var(--cyan); color: #7dd3fc; background: rgba(56, 189, 248, 0.18); }
+
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-dot {
-      width: 13px; height: 13px; border-radius: 50%;
+      width: 11px; height: 11px; border-radius: 50%;
       background: radial-gradient(circle, #fde68a, #f59e0b 65%, transparent);
-      box-shadow: 0 0 12px #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
-    .brand p { font-size: 11.5px; color: var(--muted); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .brand p { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(15, 23, 48, 0.85); color: var(--muted);
+      white-space: nowrap;
+    }
+    .live-pill.online {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #64748b;
+    }
+    .live-pill.online .live-dot {
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Segmented View Mode Control */
+    .seg-group {
+      display: inline-flex;
+      background: #060a18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 4px 8px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 11px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .seg-btn:hover { color: #e2e8f0; }
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.62);
+      color: #e0f2fe;
+    }
+    .seg-btn[data-mode="clean"].active {
+      background: rgba(45, 212, 191, 0.22);
+      border-color: rgba(45, 212, 191, 0.58);
+      color: #ccfbf1;
+    }
+    .seg-btn[data-mode="full"].active {
+      background: rgba(251, 191, 36, 0.20);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+    }
+
     .btn {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 600;
       text-decoration: none; cursor: pointer; border: 1px solid var(--border);
-      background: var(--panel-2); color: var(--text); transition: 0.15s ease;
+      background: var(--panel-2); color: var(--text); transition: 0.14s ease;
+      white-space: nowrap;
     }
-    .btn:hover { border-color: rgba(148, 163, 184, 0.55); background: #182348; }
+    .btn:hover { border-color: rgba(148, 163, 184, 0.55); background: #19264c; }
     .btn.active { border-color: var(--emerald); color: #d1fae5; background: rgba(16, 185, 129, 0.22); }
     .btn-gold { border-color: rgba(251, 191, 36, 0.5); color: #fde68a; background: rgba(251, 191, 36, 0.12); }
-    .btn-cyan { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+    .btn-cyan { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; background: rgba(56, 189, 248, 0.14); }
+    .btn-emerald { border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0; background: rgba(16, 185, 129, 0.24); }
+    .btn-emerald:hover { background: rgba(16, 185, 129, 0.36); color: #fff; }
     .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+    .hidden { display: none !important; }
 
+    /* Main Workspace Layout */
     .layout {
       flex: 1;
       display: grid;
-      grid-template-columns: 356px 1fr;
+      grid-template-columns: 306px 1fr;
       min-height: 0;
       overflow: hidden;
+      transition: grid-template-columns 0.18s ease;
+    }
+    .layout.sidebar-collapsed {
+      grid-template-columns: 0px 1fr;
     }
     @media (max-width: 960px) {
-      html, body { height: auto; overflow: auto; }
-      .layout { grid-template-columns: 1fr; overflow: visible; }
-      aside { max-height: 45vh; }
-      main { height: 70vh; }
+      .layout { grid-template-columns: 1fr; }
+      aside { position: absolute; left: 0; top: 47px; bottom: 0; width: 300px; z-index: 35; box-shadow: 12px 0 36px rgba(0,0,0,0.7); }
+      .layout.sidebar-collapsed aside { transform: translateX(-105%); }
       .minimap-wrap { display: none; }
     }
 
+    /* Collapsible Left Star Index Sidebar */
     aside {
-      background: rgba(10, 15, 32, 0.95);
+      background: rgba(8, 12, 26, 0.96);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       min-height: 0;
       height: 100%;
       overflow: hidden;
+      transition: transform 0.18s ease;
     }
+    .layout.sidebar-collapsed aside { border-right-color: transparent; }
+
     .controls {
-      padding: 11px 13px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
-    .search-row { display: flex; gap: 6px; align-items: center; }
+    .search-row { display: flex; gap: 5px; align-items: center; }
     .search-box {
       flex: 1;
-      padding: 7px 10px;
-      border-radius: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: #060a18;
+      background: #050916;
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       outline: none;
       user-select: text;
     }
     .search-box:focus { border-color: var(--cyan); }
     .sort-select {
-      padding: 7px 7px;
-      border-radius: 8px;
+      padding: 6px 6px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: #060a18;
+      background: #050916;
       color: var(--muted);
       font-size: 11px;
       font-weight: 600;
       outline: none;
       cursor: pointer;
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 4px; }
     .pill {
-      padding: 4px 8.5px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      border: 1px solid var(--border); background: #0a1024; color: var(--muted);
-      cursor: pointer; transition: 0.15s;
+      padding: 3px 7.5px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+      border: 1px solid var(--border); background: #091024; color: var(--muted);
+      cursor: pointer; transition: 0.13s;
     }
     .pill:hover { border-color: rgba(148, 163, 184, 0.5); color: #e2e8f0; }
     .pill.active { color: #fff; background: rgba(56, 189, 248, 0.24); border-color: var(--cyan); }
-    .pill[data-filter="diamond"].active { background: rgba(56, 189, 248, 0.28); border-color: #67e8f9; color: #cffafe; }
+    .pill[data-filter="lrs"].active { background: rgba(45, 212, 191, 0.26); border-color: #2dd4bf; color: #ccfbf1; }
+    .pill[data-filter="diamond"].active { background: rgba(34, 211, 238, 0.28); border-color: #67e8f9; color: #cffafe; }
     .pill[data-filter="black"].active { background: rgba(192, 132, 252, 0.26); border-color: #c084fc; color: #f3e8ff; }
     .pill[data-filter="rainbow"].active { background: rgba(251, 191, 36, 0.24); border-color: #fbbf24; color: #fef3c7; }
     .pill[data-filter="plot"].active { background: rgba(52, 211, 153, 0.24); border-color: #34d399; color: #d1fae5; }
@@ -137,43 +224,43 @@
     .pill[data-filter="visited"].active { background: rgba(250, 204, 21, 0.22); border-color: #facc15; color: #fef9c3; }
 
     .stats-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-      font-size: 11px; text-align: center;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      font-size: 10.5px; text-align: center;
     }
     .stat-box {
-      background: rgba(15, 23, 48, 0.85); border: 1px solid var(--border);
-      border-radius: 7px; padding: 4px 4px;
+      background: rgba(15, 23, 48, 0.72); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 3px;
     }
-    .stat-box strong { display: block; font-size: 13px; color: #fff; }
-    .stat-box span { color: var(--muted); font-size: 10px; }
+    .stat-box strong { display: block; font-size: 12.5px; color: #fff; }
+    .stat-box span { color: var(--muted); font-size: 9.5px; }
 
     .star-list {
       flex: 1;
       overflow-y: auto;
-      padding: 7px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
     .star-row {
-      padding: 7px 9px;
-      border-radius: 8px;
+      padding: 7px 8px;
+      border-radius: 7px;
       border: 1px solid transparent;
-      background: rgba(15, 23, 46, 0.56);
+      background: rgba(14, 21, 42, 0.56);
       cursor: pointer;
       transition: 0.12s;
     }
-    .star-row:hover { border-color: rgba(148, 163, 184, 0.35); background: rgba(24, 35, 68, 0.85); }
+    .star-row:hover { border-color: rgba(148, 163, 184, 0.35); background: rgba(23, 34, 66, 0.85); }
     .star-row.selected { border-color: var(--cyan); background: rgba(14, 116, 144, 0.28); }
     .star-row.is-origin { border-left: 3px solid var(--emerald); }
-    .star-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-    .star-name { font-weight: 700; font-size: 12.5px; color: #f8fafc; }
-    .star-coord { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--gold); white-space: nowrap; }
-    .star-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-    .dist-tag { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #7dd3fc; margin-left: 5px; }
+    .star-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; }
+    .star-name { font-weight: 700; font-size: 12px; color: #f8fafc; }
+    .star-coord { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: var(--gold); white-space: nowrap; }
+    .star-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .dist-tag { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #7dd3fc; margin-left: 4px; }
 
     .badge {
-      display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 9.5px; font-weight: 700;
+      display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 9px; font-weight: 700;
       margin-right: 4px; text-transform: uppercase; letter-spacing: 0.03em;
     }
     .b-diamond { background: rgba(34, 211, 238, 0.22); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
@@ -184,7 +271,9 @@
     .b-static { background: rgba(148, 163, 184, 0.20); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.45); }
     .b-cool { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
     .b-visited { background: rgba(250, 204, 21, 0.22); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.48); }
+    .b-lrs { background: rgba(45, 212, 191, 0.20); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.48); }
 
+    /* Full-Bleed Star Chart Stage */
     main {
       position: relative;
       display: flex;
@@ -192,7 +281,7 @@
       min-height: 0;
       height: 100%;
       overflow: hidden;
-      background: #030611;
+      background: #02050e;
     }
     #atlas-canvas {
       width: 100%;
@@ -203,94 +292,142 @@
     }
     #atlas-canvas:active { cursor: grabbing; }
 
-    .map-overlay-top {
+    /* Single Sleek Floating Top Map Bar (No 3-tier clutter!) */
+    .map-top-bar {
       position: absolute; top: 10px; left: 10px; right: 10px;
       pointer-events: none;
-      display: flex; flex-direction: column; gap: 7px;
-      z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      z-index: 15;
     }
-    .nav-toolbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .sector-jumps {
+    .bar-pill {
       pointer-events: auto;
       display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
-      background: rgba(7, 11, 26, 0.88);
+      background: rgba(6, 11, 25, 0.88);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 5px 8px;
-      backdrop-filter: blur(6px);
+      padding: 4px 7px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
     .jump-btn {
-      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
-      border: 1px solid transparent; background: rgba(24, 35, 68, 0.65); color: #cbd5e1;
+      padding: 3.5px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      border: 1px solid transparent; background: rgba(20, 30, 58, 0.65); color: #cbd5e1;
       cursor: pointer; transition: 0.12s;
     }
     .jump-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(14, 116, 144, 0.35); }
-    .jump-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(251, 191, 36, 0.18); }
+    .jump-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(251, 191, 36, 0.16); }
+    .jump-btn.ship-jump { border-color: rgba(52, 211, 153, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.16); }
 
-    .map-tools {
-      pointer-events: auto;
-      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
-      background: rgba(7, 11, 26, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 8px;
-      backdrop-filter: blur(6px);
+    .lrs-cta {
+      padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid rgba(45, 212, 191, 0.6);
+      background: rgba(20, 184, 166, 0.20);
+      color: #99f6e4; cursor: pointer; transition: 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .tool-label { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-right: 2px; }
+    .lrs-cta:hover { background: rgba(20, 184, 166, 0.34); color: #fff; box-shadow: 0 0 14px rgba(45, 212, 191, 0.35); }
+    .lrs-cta.active { background: rgba(45, 212, 191, 0.36); color: #fff; border-color: #5eead4; }
+
+    /* Layers & Legend Popover */
+    .layers-wrap { position: relative; }
+    .layers-popover {
+      position: absolute; top: 38px; right: 0; width: 268px;
+      background: rgba(8, 13, 29, 0.97);
+      border: 1px solid var(--border-hi);
+      border-radius: 11px;
+      padding: 11px 13px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.72);
+      backdrop-filter: blur(12px);
+      z-index: 30;
+      display: flex; flex-direction: column; gap: 7px;
+      font-size: 11.5px;
+    }
+    .layers-popover h4 {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--cyan); margin-bottom: 2px;
+    }
+    .layer-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      color: #cbd5e1; cursor: pointer; padding: 2px 0;
+    }
+    .layer-row input[type="checkbox"] { accent-color: #38bdf8; cursor: pointer; }
     .ring-select {
       background: #060a18; color: #7dd3fc; border: 1px solid var(--border);
-      border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+      border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 600;
+    }
+    .pop-divider { height: 1px; background: var(--border); margin: 3px 0; }
+    .legend-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; font-size: 10.5px; color: #cbd5e1;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Right-Edge Vertical Zoom Rail */
+    .zoom-rail {
+      position: absolute; right: 12px; top: 58px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      background: rgba(6, 11, 25, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 6px;
+      backdrop-filter: blur(8px);
+      z-index: 14;
+    }
+    .zoom-tier-badge {
+      font-family: ui-monospace, Menlo, monospace; font-size: 9px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 2px 5px; border-radius: 4px;
+      background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
+      text-transform: uppercase;
+    }
+    .zoom-tier-badge.orbital {
+      background: rgba(45, 212, 191, 0.25); color: #5eead4;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.35);
     }
     .zoom-btn {
-      min-width: 28px; height: 26px; padding: 0 7px; border-radius: 6px;
+      width: 28px; height: 26px; border-radius: 6px;
       border: 1px solid var(--border); background: rgba(15, 23, 48, 0.92);
-      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .zoom-btn:hover { border-color: var(--cyan); color: #7dd3fc; }
-    .zoom-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(251, 191, 36, 0.16); }
-
-    .legend {
-      pointer-events: auto;
-      align-self: flex-start;
-      background: rgba(7, 11, 26, 0.86);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 11px;
-      display: flex; flex-wrap: wrap; gap: 6px 13px;
-      font-size: 11px; color: #cbd5e1;
-      backdrop-filter: blur(6px);
+    .zoom-slider-wrap {
+      height: 86px; width: 24px; display: flex; align-items: center; justify-content: center;
     }
-    .legend.hidden { display: none; }
-    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
-    .leg-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    #zoom-slider {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 18px; height: 80px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .zoom-readout {
+      font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: var(--muted);
+    }
 
-    /* Bottom-left Minimap & Live Telemetry HUD */
+    /* Bottom-Left Minimap & Telemetry */
     .bottom-left-hud {
       position: absolute; bottom: 12px; left: 12px;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex; flex-direction: column; gap: 5px;
       z-index: 12; pointer-events: none;
     }
     .cursor-hud {
       pointer-events: auto;
-      background: rgba(7, 11, 26, 0.90);
+      background: rgba(6, 11, 25, 0.90);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       font-family: ui-monospace, Menlo, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #93c5fd;
       backdrop-filter: blur(6px);
-      display: flex; gap: 10px; align-items: center;
+      display: flex; gap: 9px; align-items: center;
     }
     .minimap-wrap {
       pointer-events: auto;
       position: relative;
-      width: 150px; height: 150px;
-      background: rgba(5, 9, 22, 0.94);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 10px;
+      width: 134px; height: 134px;
+      background: rgba(4, 8, 20, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 9px;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(0,0,0,0.55);
       cursor: crosshair;
@@ -298,75 +435,82 @@
     #minimap-canvas { width: 100%; height: 100%; display: block; }
     .minimap-tag {
       position: absolute; top: 3px; left: 6px;
-      font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+      font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em;
       color: rgba(148, 163, 184, 0.72); pointer-events: none;
     }
 
-    /* Floating Hover Tooltip */
+    /* Hover Tooltip */
     .hover-tooltip {
       position: absolute;
       pointer-events: none;
-      z-index: 25;
+      z-index: 28;
       max-width: 260px;
-      background: rgba(8, 13, 29, 0.96);
+      background: rgba(7, 12, 26, 0.96);
       border: 1px solid rgba(56, 189, 248, 0.55);
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-      font-size: 11.5px;
+      font-size: 11px;
       display: none;
     }
-    .hover-tooltip .tt-title { font-weight: 700; color: #fff; font-size: 12.5px; }
-    .hover-tooltip .tt-coord { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--gold); margin-top: 1px; }
+    .hover-tooltip .tt-title { font-weight: 700; color: #fff; font-size: 12px; }
+    .hover-tooltip .tt-coord { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: var(--gold); margin-top: 1px; }
     .hover-tooltip .tt-meta { color: var(--muted); margin-top: 3px; line-height: 1.35; }
-    .hover-tooltip .tt-fuel { color: #6ee7b7; margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; }
+    .hover-tooltip .tt-fuel { color: #6ee7b7; margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 10px; }
 
-    /* Bottom-right Inspector + Route Planner + Captain Notes */
+    /* Compact Floating Inspector Card (Dismissible!) */
     .inspector {
-      position: absolute; bottom: 12px; right: 12px; width: min(410px, calc(100% - 24px));
-      background: rgba(9, 14, 30, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      position: absolute; bottom: 12px; right: 12px; width: min(392px, calc(100% - 24px));
+      background: rgba(8, 13, 29, 0.95);
+      border: 1px solid var(--border-hi);
       border-radius: 12px;
-      padding: 13px 15px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      z-index: 15;
-      max-height: 58vh;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.70);
+      backdrop-filter: blur(10px);
+      z-index: 16;
+      max-height: 54vh;
       overflow-y: auto;
       user-select: text;
     }
-    .inspector h2 {
-      font-size: 15.5px; color: #fff; margin-bottom: 3px;
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    .ins-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px;
     }
-    .inspector .coords { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--gold); white-space: nowrap; }
-    .inspector .meta { font-size: 11.8px; color: var(--muted); margin: 5px 0 8px; line-height: 1.45; }
+    .ins-head h2 { font-size: 15px; color: #fff; line-height: 1.2; }
+    .ins-head-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .inspector .coords { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--gold); white-space: nowrap; }
+    .close-x {
+      width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--border);
+      background: rgba(15, 23, 48, 0.9); color: var(--muted); cursor: pointer; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .close-x:hover { color: #fff; border-color: var(--rose); }
+    .inspector .meta { font-size: 11.5px; color: var(--muted); margin: 5px 0 7px; line-height: 1.45; }
     .inspector .reward {
-      font-size: 11.5px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
+      font-size: 11px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
       border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 7px;
-      padding: 5px 8px; margin-bottom: 8px;
+      padding: 5px 8px; margin-bottom: 7px;
     }
     .route-box {
       background: rgba(14, 116, 144, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.38);
       border-radius: 8px;
-      padding: 7px 9px;
-      margin-bottom: 8px;
-      font-size: 11.5px;
+      padding: 6px 9px;
+      margin-bottom: 7px;
+      font-size: 11px;
       line-height: 1.45;
     }
     .route-box strong { color: #7dd3fc; }
-    .route-qs { color: #a7f3d0; font-size: 11px; margin-top: 3px; }
-    .ins-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 8px; }
+    .route-qs { color: #a7f3d0; font-size: 10.5px; margin-top: 3px; }
+    .ins-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
     .note-input {
       width: 100%;
       margin-top: 7px;
-      padding: 6px 8px;
-      border-radius: 7px;
+      padding: 5px 8px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #060a18;
+      background: #050916;
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 11px;
       outline: none;
     }
     .note-input:focus { border-color: var(--gold); }
@@ -374,35 +518,155 @@
     .p-chip {
       font-size: 10.5px; padding: 2.5px 6.5px; border-radius: 6px;
       background: rgba(30, 41, 75, 0.85); border: 1px solid var(--border); color: #e2e8f0;
+      cursor: pointer; transition: 0.12s;
     }
+    .p-chip:hover { border-color: var(--cyan); color: #fff; }
     .p-chip.rare { border-color: #67e8f9; color: #cffafe; background: rgba(8, 145, 178, 0.28); font-weight: 600; }
     .p-chip.obsidian { border-color: #c084fc; color: #f3e8ff; background: rgba(126, 34, 206, 0.32); font-weight: 600; }
     .p-chip.rainbow { border-color: #fbbf24; color: #fef3c7; background: rgba(217, 119, 6, 0.32); font-weight: 600; }
     .p-chip.rich { border-color: #34d399; color: #d1fae5; background: rgba(16, 185, 129, 0.22); }
-    .kbd-hint { font-size: 10px; color: rgba(148, 163, 184, 0.68); margin-top: 6px; }
+
+    /* Interactive Long-Range Scanner Tactical Deck Modal */
+    .lrs-deck {
+      position: absolute;
+      top: 58px;
+      right: 84px;
+      width: min(550px, calc(100% - 104px));
+      max-height: calc(100% - 76px);
+      background: rgba(6, 11, 24, 0.97);
+      border: 1px solid rgba(45, 212, 191, 0.62);
+      border-radius: 14px;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.82), 0 0 28px rgba(45, 212, 191, 0.12);
+      backdrop-filter: blur(14px);
+      z-index: 26;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .lrs-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, rgba(13, 148, 136, 0.20), rgba(14, 116, 144, 0.14));
+      border-bottom: 1px solid rgba(45, 212, 191, 0.30);
+    }
+    .lrs-eyebrow {
+      font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.1em; color: #5eead4; text-transform: uppercase;
+    }
+    .lrs-title { font-size: 15px; font-weight: 700; color: #fff; margin-top: 1px; }
+    .lrs-nav-btns { display: flex; align-items: center; gap: 5px; }
+
+    .lrs-body {
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      gap: 12px;
+      padding: 12px 14px;
+      overflow-y: auto;
+    }
+    @media (max-width: 700px) {
+      .lrs-deck { right: 10px; width: calc(100% - 20px); }
+      .lrs-body { grid-template-columns: 1fr; }
+    }
+    .lrs-scope-wrap {
+      position: relative;
+      width: 236px; height: 236px;
+      margin: 0 auto;
+      border-radius: 11px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: radial-gradient(circle at center, #081529 0%, #030712 100%);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    #lrs-canvas { width: 100%; height: 100%; display: block; }
+    .lrs-scope-caption {
+      position: absolute; bottom: 5px; left: 8px; right: 8px;
+      text-align: center; font-family: ui-monospace, Menlo, monospace;
+      font-size: 9.5px; color: #5eead4; pointer-events: none;
+    }
+
+    .lrs-manifest { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .lrs-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .lrs-kpi {
+      background: rgba(15, 23, 46, 0.85); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 6px;
+    }
+    .lrs-kpi span { display: block; font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+    .lrs-kpi strong { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #f8fafc; }
+
+    .lrs-planet-list { display: flex; flex-direction: column; gap: 4px; max-height: 124px; overflow-y: auto; }
+    .lrs-planet-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px; border-radius: 7px; font-size: 11.5px;
+      background: rgba(15, 23, 48, 0.65); border: 1px solid transparent; cursor: pointer;
+    }
+    .lrs-planet-row:hover { border-color: rgba(56, 189, 248, 0.4); }
+    .lrs-planet-row.active { border-color: #2dd4bf; background: rgba(20, 184, 166, 0.18); color: #fff; }
+    .lrs-planet-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .lrs-planet-card {
+      background: rgba(12, 20, 42, 0.90); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px; padding: 8px 10px; font-size: 11px; line-height: 1.45;
+    }
+    .lrs-planet-card h5 { font-size: 12px; color: #fff; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .meter-row { display: flex; align-items: center; gap: 7px; margin: 3px 0; font-size: 10.5px; color: var(--muted); }
+    .meter-bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 99px; }
+
+    .lrs-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 9, 20, 0.95);
+    }
+
+    /* Toast Notification */
+    .atlas-toast {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      padding: 7px 14px; border-radius: 9px;
+      background: rgba(6, 78, 59, 0.94); border: 1px solid #34d399;
+      color: #ecfdf5; font-size: 12px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 50; pointer-events: none;
+      opacity: 0; transition: opacity 0.18s ease;
+    }
+    .atlas-toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <div class="brand-dot"></div>
-      <div>
-        <h1>Stillness Frontier Star Atlas</h1>
-        <p>UQM: Beyond the Pale Door v0.21 · Live Seed 215908 · Interactive Navigation Deck &amp; Fuel Route Planner</p>
+    <div class="header-left">
+      <button class="icon-btn active" id="btn-sidebar-toggle" title="Collapse / Expand Star Directory (B)">&#9776;</button>
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>Stillness Frontier Star Atlas</h1>
+          <p>Beyond the Pale Door v0.22 · Seed 215908</p>
+        </div>
+      </div>
+      <div class="live-pill" id="live-sync-pill" title="Automatically syncs live ship position, fuel, visited stars &amp; discovered spheres when the game is open">
+        <span class="live-dot"></span>
+        <span id="live-sync-text">STANDALONE · Seed 215908</span>
       </div>
     </div>
+
     <div class="header-actions">
-      <button class="btn" id="btn-explorer-mode" title="Hide unvisited Rare World &amp; Story spoilers while keeping route planning, fuel rings &amp; notes">Explorer Mode: OFF</button>
-      <a class="btn btn-cyan" href="/img/stillness-frontier-atlas.png" download="Stillness_Frontier_Star_Atlas_Seed_215908.png">Download PNG Map</a>
-      <a class="btn btn-gold" href="/">Launch Game</a>
+      <div class="seg-group" id="view-mode-bar" role="group" aria-label="Map Detail Mode">
+        <button class="seg-btn" data-mode="fog" title="Fog-of-War aware: reveals visited systems, discovered spheres &amp; stars within your Long-Range Scanner">Fog-of-War</button>
+        <button class="seg-btn" data-mode="clean" title="Decluttered minimal chart: hides grid, sector boxes &amp; mundane background stars">Clean</button>
+        <button class="seg-btn active" data-mode="full" title="Reveal-All Atlas: shows every Rare Wonder, Story Hub, Krell Haunt &amp; QS Portal">Full Atlas</button>
+      </div>
+      <a class="btn btn-cyan" href="/img/stillness-frontier-atlas.png" download="Stillness_Frontier_Star_Atlas_Seed_215908.png">PNG Map</a>
+      <a class="btn btn-gold" id="btn-header-launch" href="/">Launch Game</a>
+      <a class="btn hidden" id="btn-popout-tab" href="/atlas.html" target="_blank" rel="noopener">Pop Out &#8599;</a>
+      <button class="btn btn-gold hidden" id="btn-close-embedded">Return to Flight (Esc)</button>
     </div>
   </header>
 
-  <div class="layout">
+  <div class="layout" id="main-layout">
     <aside>
       <div class="controls">
         <div class="search-row">
-          <input id="search" class="search-box" type="search" placeholder="Search star, planet type, or coord (press /)" />
+          <input id="search" class="search-box" type="search" placeholder="Search star, world, or coord (/)" />
           <select id="sort-mode" class="sort-select" title="Sort star list">
             <option value="priority">Sort: Key</option>
             <option value="distance">Sort: Nearest</option>
@@ -411,22 +675,22 @@
         </div>
         <div class="filters" id="filter-bar">
           <button class="pill active" data-filter="cool">Highlights</button>
+          <button class="pill" data-filter="lrs">In LRS</button>
           <button class="pill" data-filter="diamond">Diamond (8)</button>
           <button class="pill" data-filter="black">Black (8)</button>
           <button class="pill" data-filter="rainbow">Rainbow (10)</button>
-          <button class="pill" data-filter="plot">Story &amp; Factions</button>
-          <button class="pill" data-filter="krell">Trader Krell</button>
-          <button class="pill" data-filter="supergiant">Supergiants</button>
-          <button class="pill" data-filter="rich">Rich Worlds</button>
+          <button class="pill" data-filter="plot">Story</button>
+          <button class="pill" data-filter="krell">Krell</button>
+          <button class="pill" data-filter="rich">Rich</button>
           <button class="pill" data-filter="static">Static (12)</button>
           <button class="pill" data-filter="visited">Visited (<span id="st-visited-pill">0</span>)</button>
           <button class="pill" data-filter="all">All 502</button>
         </div>
         <div class="stats-strip" id="stats-strip">
           <div class="stat-box"><strong id="st-total">502</strong><span>Systems</span></div>
-          <div class="stat-box"><strong id="st-wonders">26</strong><span>Rare Wonders</span></div>
-          <div class="stat-box"><strong id="st-shown">0</strong><span>Filtered</span></div>
-          <div class="stat-box"><strong id="st-portals">15</strong><span>QS Portals</span></div>
+          <div class="stat-box"><strong id="st-wonders">26</strong><span>Wonders</span></div>
+          <div class="stat-box"><strong id="st-shown">0</strong><span>Shown</span></div>
+          <div class="stat-box"><strong id="st-portals">15</strong><span>Portals</span></div>
         </div>
       </div>
       <div class="star-list" id="star-list">Loading Stillness Frontier telemetry...</div>
@@ -435,52 +699,79 @@
     <main>
       <canvas id="atlas-canvas"></canvas>
 
-      <div class="map-overlay-top">
-        <div class="nav-toolbar">
-          <div class="sector-jumps" id="sector-jumps">
-            <span class="tool-label">Jump:</span>
-            <button class="jump-btn active" data-jump="galaxy">Full Map</button>
-            <button class="jump-btn" data-jump="lantern">Lantern</button>
-            <button class="jump-btn" data-jump="still">Still Zone</button>
-            <button class="jump-btn" data-jump="chime">Chime East</button>
-            <button class="jump-btn" data-jump="foundry">Foundry</button>
-            <button class="jump-btn" data-jump="echo">Echo West</button>
-            <button class="jump-btn" data-jump="reefs">Reefs SW</button>
-            <button class="jump-btn" data-jump="nearest-krell">Nearest Krell</button>
-          </div>
+      <div class="atlas-toast" id="atlas-toast"></div>
 
-          <div class="map-tools">
-            <span class="tool-label">Fuel Ring:</span>
-            <select id="fuel-ring" class="ring-select" title="Draw HyperSpace 1-way &amp; Safe Round-Trip fuel rings around Route Start">
-              <option value="0">Off</option>
-              <option value="50">50 Fuel</option>
-              <option value="100" selected>100 Fuel</option>
-              <option value="150">150 Fuel</option>
-              <option value="250">250 Fuel</option>
-            </select>
-            <button class="zoom-btn" id="btn-legend-toggle" title="Toggle Legend">Legend</button>
-            <button class="zoom-btn" id="btn-zoom-in" title="Zoom In (+)">+</button>
-            <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out (-)">&minus;</button>
-            <button class="zoom-btn" id="btn-zoom-reset" title="Reset View (0)">Reset</button>
-          </div>
+      <div class="map-top-bar">
+        <div class="bar-pill" id="sector-jumps">
+          <button class="jump-btn ship-jump hidden" id="btn-jump-ship" data-jump="ship">&#10148; My Ship</button>
+          <button class="jump-btn active" data-jump="galaxy">Full Map</button>
+          <button class="jump-btn" data-jump="lantern">Lantern</button>
+          <button class="jump-btn" data-jump="still">Still Zone</button>
+          <button class="jump-btn" data-jump="chime">Chime</button>
+          <button class="jump-btn" data-jump="foundry">Foundry</button>
+          <button class="jump-btn" data-jump="echo">Echo</button>
+          <button class="jump-btn" data-jump="reefs">Reefs</button>
+          <button class="jump-btn" data-jump="nearest-krell">Nearest Krell</button>
         </div>
 
-        <div class="legend" id="map-legend">
-          <span class="leg-item"><span class="leg-swatch" style="background:#34d399;box-shadow:0 0 6px #34d399;"></span>Story / Faction</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>Diamond (+750Cr/+4k RU)</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#c084fc;box-shadow:0 0 6px #c084fc;"></span>Black (+1kCr/+5.5k RU)</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>Rainbow (+500Cr/+2.5k RU)</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#fb923c;"></span>Trader Krell</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#60a5fa;border:1px solid #fff;"></span>QS Portal</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>Static Frontier</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:transparent;border:1.5px dashed #38bdf8;"></span>1-Way / Safe Return Fuel</span>
+        <div class="bar-pill">
+          <button class="lrs-cta" id="btn-lrs-toggle" title="Call up Long-Range Scanner for selected star (L)">
+            <span>&#9678;</span> Long-Range Scanner
+          </button>
+          <div class="layers-wrap">
+            <button class="jump-btn" id="btn-layers-toggle" title="Customize map layers &amp; legend">Layers &#9662;</button>
+            <div class="layers-popover hidden" id="layers-popover">
+              <h4>Map Layers &amp; Declutter</h4>
+              <label class="layer-row"><span>Sector Regions</span><input type="checkbox" id="lay-regions" checked /></label>
+              <label class="layer-row"><span>Coordinate Grid</span><input type="checkbox" id="lay-grid" checked /></label>
+              <label class="layer-row"><span>Fuel Range Rings</span><input type="checkbox" id="lay-fuel" checked /></label>
+              <label class="layer-row"><span>LRS Radar Sweep</span><input type="checkbox" id="lay-lrs" checked /></label>
+              <label class="layer-row"><span>QuasiSpace Portals</span><input type="checkbox" id="lay-portals" checked /></label>
+              <label class="layer-row"><span>Alien Territories</span><input type="checkbox" id="lay-spheres" checked /></label>
+              <label class="layer-row"><span>Star Labels</span><input type="checkbox" id="lay-labels" checked /></label>
+              <label class="layer-row">
+                <span>Manual Fuel Ring</span>
+                <select id="fuel-ring" class="ring-select">
+                  <option value="0">Off</option>
+                  <option value="50">50 F</option>
+                  <option value="100" selected>100 F</option>
+                  <option value="150">150 F</option>
+                  <option value="250">250 F</option>
+                </select>
+              </label>
+              <div class="pop-divider"></div>
+              <h4>Icon Legend</h4>
+              <div class="legend-grid">
+                <span class="leg-item"><span class="leg-swatch" style="background:#34d399;"></span>Story / Hub</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#22d3ee;"></span>Diamond (+4k)</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#c084fc;"></span>Black (+5.5k)</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24;"></span>Rainbow (+2.5k)</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#fb923c;"></span>Trader Krell</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#60a5fa;border:1px solid #fff;"></span>QS Portal</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#2dd4bf;"></span>LRS Sweep</span>
+                <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>Static Star</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Vertical Zoom Rail with Live Zoom Tier -->
+      <div class="zoom-rail" aria-label="Zoom Controls">
+        <span class="zoom-tier-badge" id="zoom-tier-badge">GALAXY</span>
+        <button class="zoom-btn" id="btn-zoom-in" title="Zoom In (+)">+</button>
+        <div class="zoom-slider-wrap">
+          <input type="range" id="zoom-slider" min="8" max="140" value="10" title="Zoom level (0.8x to 14.0x — zoom >= 4.5x reveals orbital diagrams!)" />
+        </div>
+        <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out (-)">&minus;</button>
+        <button class="zoom-btn" id="btn-zoom-reset" title="Reset View (0)" style="font-size:10px;">FIT</button>
+        <span class="zoom-readout" id="hud-zoom">1.0x</span>
       </div>
 
       <div class="bottom-left-hud">
         <div class="cursor-hud" id="cursor-hud">
-          <span id="hud-coord">CURSOR: 500.0 : 500.0</span>
-          <span id="hud-zoom">ZOOM: 1.0x</span>
+          <span id="hud-coord">500.0 : 500.0</span>
+          <span id="hud-lrs-stat" style="color:#5eead4;">LRS 120ly</span>
         </div>
         <div class="minimap-wrap" id="minimap-wrap" title="Click or drag minimap to pan">
           <canvas id="minimap-canvas"></canvas>
@@ -490,27 +781,82 @@
 
       <div class="hover-tooltip" id="hover-tooltip"></div>
 
-      <div class="inspector" id="inspector">
-        <h2><span id="ins-name">Select any star system</span><span class="coords" id="ins-coords">000.0 : 000.0</span></h2>
-        <div id="ins-badges"></div>
+      <!-- Dismissible Bottom-Right Star Inspector -->
+      <div class="inspector hidden" id="inspector">
+        <div class="ins-head">
+          <div>
+            <h2 id="ins-name">Select any star system</h2>
+            <div id="ins-badges" style="margin-top:3px;"></div>
+          </div>
+          <div class="ins-head-right">
+            <span class="coords" id="ins-coords">000.0 : 000.0</span>
+            <button class="close-x" id="btn-close-inspector" title="Dismiss card">&times;</button>
+          </div>
+        </div>
         <div class="ins-actions">
-          <button class="btn btn-sm btn-cyan" id="btn-set-origin" title="Set this star as Route Planner origin &amp; fuel ring center">Set Route Start</button>
-          <button class="btn btn-sm" id="btn-copy-coords">Copy Coords</button>
-          <button class="btn btn-sm" id="btn-toggle-visited">Mark Visited</button>
-          <button class="btn btn-sm" id="btn-focus-star">Fly To</button>
+          <button class="btn btn-sm btn-emerald hidden" id="btn-set-autopilot" title="Lock this star as your live ship Autopilot in the running game">Plot Autopilot</button>
+          <button class="btn btn-sm btn-cyan" id="btn-ins-lrs" title="Open Long-Range Scanner orbital breakdown (L)">&#9678; LRS Scan</button>
+          <button class="btn btn-sm" id="btn-orbit-zoom" title="Zoom straight into live orbital view (7x)">Zoom Orbit</button>
+          <button class="btn btn-sm" id="btn-set-origin" title="Set Route Start">Route Start</button>
+          <button class="btn btn-sm" id="btn-toggle-visited">Visited</button>
+          <button class="btn btn-sm" id="btn-copy-coords">Copy</button>
         </div>
         <div class="route-box" id="ins-route" style="display:none;"></div>
-        <div class="meta" id="ins-desc">Click any star on the chart or list to inspect coordinates, planets, and fuel routes. Scroll to zoom · Drag or WASD/Arrows to pan · Shift+Click to set Route Start.</div>
+        <div class="meta" id="ins-desc"></div>
         <div class="reward" id="ins-reward" style="display:none;"></div>
         <div class="planet-chips" id="ins-planets"></div>
-        <input id="ins-note" class="note-input" type="text" placeholder="Add captain's note for this star (saved in browser)..." />
-        <div class="kbd-hint">Keys: WASD/Arrows pan · +/- zoom · 0 reset · / search · Shift+Click sets Route Origin</div>
+        <input id="ins-note" class="note-input" type="text" placeholder="Captain's note for this star (saved in browser)..." />
+      </div>
+
+      <!-- Dedicated Interactive Long-Range Scanner Deck -->
+      <div class="lrs-deck hidden" id="lrs-deck" role="dialog" aria-label="Long-Range Scanner">
+        <div class="lrs-header">
+          <div>
+            <div class="lrs-eyebrow" id="lrs-eyebrow">LONG-RANGE SCANNER · ACTIVE ORBITAL TELEMETRY</div>
+            <div class="lrs-title" id="lrs-title">Lantern (503.9 : 37.3)</div>
+          </div>
+          <div class="lrs-nav-btns">
+            <button class="btn btn-sm" id="btn-lrs-prev" title="Scan previous nearby star ([)">&larr; Nearby</button>
+            <button class="btn btn-sm" id="btn-lrs-next" title="Scan next nearby star (])">Nearby &rarr;</button>
+            <button class="close-x" id="btn-lrs-close" title="Close Long-Range Scanner (Esc / L)">&times;</button>
+          </div>
+        </div>
+
+        <div class="lrs-body">
+          <div class="lrs-scope-wrap" title="Click any orbiting planet to inspect surface &amp; mineral telemetry">
+            <canvas id="lrs-canvas"></canvas>
+            <div class="lrs-scope-caption" id="lrs-scope-caption">Click any planet in orbit</div>
+          </div>
+
+          <div class="lrs-manifest">
+            <div class="lrs-kpi-row">
+              <div class="lrs-kpi"><span>Distance</span><strong id="lrs-kpi-dist">0.0 ly</strong></div>
+              <div class="lrs-kpi"><span>1-Way / RT</span><strong id="lrs-kpi-fuel">0.0F</strong></div>
+              <div class="lrs-kpi"><span>Spectral</span><strong id="lrs-kpi-spec">Yellow Dwarf</strong></div>
+            </div>
+            <div class="lrs-planet-list" id="lrs-planet-list"></div>
+            <div class="lrs-planet-card" id="lrs-planet-card"></div>
+          </div>
+        </div>
+
+        <div class="lrs-footer">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-emerald hidden" id="btn-lrs-autopilot">Plot Autopilot in Game</button>
+            <button class="btn btn-sm btn-cyan" id="btn-lrs-zoom-in">Zoom Star (7x)</button>
+            <button class="btn btn-sm" id="btn-lrs-pin">Pin Star</button>
+            <button class="btn btn-sm btn-gold hidden" id="btn-lrs-reveal-all">Switch to Full Atlas</button>
+          </div>
+          <span style="font-size:10.5px;color:var(--muted);" id="lrs-footer-hint">L toggles Scanner · [ / ] cycles cluster</span>
+        </div>
       </div>
     </main>
   </div>
 
   <script>
     const STAR_COLORS = ['#60a5fa', '#4ade80', '#fb923c', '#f87171', '#f8fafc', '#facc15', '#22d3ee'];
+    const COLOR_NAMES = ['Blue', 'Green', 'Orange', 'Red', 'White', 'Yellow', 'Cyan'];
+    const SIZE_NAMES = ['Dwarf', 'Giant', 'Supergiant'];
+    const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
     const RICH_TYPES = new Set([
       'Lattice-Sapphire', 'Crimson-Quartz', 'Pale-Opal', 'Gilded-Vein',
       'Precursor-Relic', 'Aether-Bloom', 'Viridian-Reef', 'Pelagic-Drift',
@@ -519,20 +865,49 @@
       'Rainbow World', 'Prism-Diamond World', 'Obsidian Black World'
     ]);
     const STORAGE_KEY = 'uqm_pale_door_atlas_v11';
+    const LIVE_NAV_KEY = 'uqm_pale_door_live_nav';
+    const NAV_CHANNEL_NAME = 'uqm-pale-door-nav';
+    const IS_EMBEDDED = new URLSearchParams(window.location.search).get('embedded') === '1';
 
     let atlas = null;
     let currentFilter = 'cool';
     let sortMode = 'priority';
     let searchQuery = '';
-    let explorerMode = false;
+    let viewMode = 'full';        // 'fog' | 'clean' | 'full'
+    let userPickedMode = false;
     let fuelRingAmount = 100;
+
+    let layers = {
+      regions: true,
+      grid: true,
+      fuel: true,
+      lrs: true,
+      portals: true,
+      spheres: true,
+      labels: true,
+    };
 
     let selectedStar = null;
     let originStar = null;
     let hoveredStar = null;
     let hoveredPortal = null;
 
-    // Persisted visited stars & personal notes
+    // Long-Range Scanner modal state
+    let lrsOpen = false;
+    let lrsCluster = [];
+    let lrsClusterPos = 0;
+    let lrsSelectedPlanet = 0;
+    let lrsPlanetHitTargets = [];
+    let sweepAngle = 0;
+
+    // Live game telemetry snapshot (synced via BroadcastChannel / postMessage / localStorage)
+    let liveNav = null;
+    let liveNavLastAt = 0;
+    let liveVisitedSet = new Set();
+    let liveMarkedSet = new Set();
+    let liveDimmedSet = new Set();
+
+    // Persisted local visited stars & notes
     let savedState = { visited: {}, notes: {} };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -561,7 +936,33 @@
     const ctx = canvas.getContext('2d');
     const miniCanvas = document.getElementById('minimap-canvas');
     const mctx = miniCanvas.getContext('2d');
+    const lrsCanvas = document.getElementById('lrs-canvas');
+    const lctx = lrsCanvas.getContext('2d');
     const tooltipEl = document.getElementById('hover-tooltip');
+    const toastEl = document.getElementById('atlas-toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function isLiveConnected() {
+      return Boolean(liveNav && liveNav.active && (Date.now() - liveNavLastAt) < 12000);
+    }
+
+    function getShipPoint() {
+      if (isLiveConnected()) return { x: liveNav.shipX, y: liveNav.shipY };
+      if (originStar) return { x: originStar.x, y: originStar.y };
+      return { x: 5039, y: 373 };
+    }
+
+    function getScannerRangeUnits() {
+      if (isLiveConnected() && liveNav.scannerRange) return liveNav.scannerRange;
+      return 1200; // 120.0 ly baseline
+    }
 
     function fmtCoord(x, y) {
       return `${(x / 10).toFixed(1)} : ${(y / 10).toFixed(1)}`;
@@ -571,50 +972,154 @@
       return Math.hypot(a.x - b.x, a.y - b.y) / 10;
     }
 
-    function fuelCost(distLy, prismDiscount = false) {
-      // UQM HyperSpace burns ~1.0 fuel per 10.0 ly (100 universe units)
-      const base = distLy / 10;
-      return prismDiscount ? base * 0.75 : base;
+    function fuelCost(distLy, burnPct = 100) {
+      return (distLy / 10) * (burnPct / 100);
     }
 
     function isVisited(s) {
-      return Boolean(s && savedState.visited[s.idx]);
+      if (!s) return false;
+      return Boolean(savedState.visited[s.idx] || liveVisitedSet.has(s.idx) || s.plot === 1);
+    }
+
+    function isPinned(s) {
+      return Boolean(s && liveMarkedSet.has(s.idx));
+    }
+
+    function isInLrsRange(s) {
+      if (!s) return false;
+      const ship = getShipPoint();
+      const range = getScannerRangeUnits();
+      return Math.hypot(s.x - ship.x, s.y - ship.y) <= range;
+    }
+
+    function isFogActive() {
+      return viewMode === 'fog';
+    }
+
+    function isSystemScanned(s) {
+      if (!s) return false;
+      if (viewMode === 'full') return true;
+      if (s.plot === 1 || isVisited(s) || isInLrsRange(s)) return true;
+      if (isLiveConnected()) {
+        if (s.diamond >= 0 && (liveNav.diamondMask & (1 << s.diamond))) return true;
+        if (s.black >= 0 && (liveNav.blackMask & (1 << s.black))) return true;
+        if (s.category === 'rainbow' && (liveNav.rainbowMask & (1 << (s.plot - 42)))) return true;
+      }
+      return false;
     }
 
     function isSpoiledHidden(s) {
-      if (!explorerMode || !s) return false;
-      if (s.plot === 1 || isVisited(s)) return false;
-      return (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'plot' || s.category === 'faction' || s.silence >= 0);
+      if (!isFogActive() || !s) return false;
+      if (isSystemScanned(s)) return false;
+      return (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow'
+        || s.category === 'plot' || s.category === 'faction' || s.silence >= 0);
+    }
+
+    function planetVisual(ptName) {
+      const n = String(ptName || '');
+      if (n === 'Prism-Diamond World') return { color: '#22d3ee', ring: '#a5f3fc', r: 6.5, min: 96, bio: 52, tag: 'Prism-Diamond Wonder', note: 'Super-crystalline wonder world. Worth +750 Cr & +4,000 RU at Trader Krell.' };
+      if (n === 'Obsidian Black World') return { color: '#c084fc', ring: '#fbbf24', r: 6.5, min: 98, bio: 24, tag: 'Obsidian Black Wonder', note: 'Under-Space fissured obsidian anomaly. Worth +1,000 Cr & +5,500 RU at Trader Krell.' };
+      if (n === 'Rainbow World') return { color: '#fbbf24', ring: '#ec4899', r: 6.2, min: 70, bio: 80, tag: 'Precursor Rainbow Beacon', note: 'Iridescent Precursor beacon world (+500 Cr & +2,500 RU at Trader Krell).' };
+      if (n.includes('Giant')) return { color: '#60a5fa', ring: '#93c5fd', r: 7.5, min: 0, bio: 0, tag: 'Gas Giant (Unlandable)', note: 'Dense hydrogen-helium gas giant. Too high pressure for standard surface landers.' };
+      if (n.includes('Lantern Prime')) return { color: '#34d399', ring: '#fde047', r: 6.0, min: 45, bio: 65, tag: 'Home Sanctuary', note: 'Caretaker Laleel\'s Arilou waystation orbits here: Outfit Shipyard, Hull Bay & RU Trade.' };
+      if (RICH_TYPES.has(n)) return { color: '#34d399', ring: '#6ee7b7', r: 5.2, min: 82, bio: 78, tag: 'Rich Frontier World', note: 'High-yield mineral veins and exotic xenofauna signatures for Trader Krell.' };
+      if (/Searing|Magma|Sulfur|Ash|Pyro|Inferno/i.test(n)) return { color: '#fb923c', ring: '#fed7aa', r: 4.5, min: 68, bio: 18, tag: 'Thermal / Volcanic World', note: 'Heavy core metals with elevated surface thermal hazard.' };
+      if (/Water|Pelagic|Brine|Azure|Ocean|Viridian/i.test(n)) return { color: '#38bdf8', ring: '#bae6fd', r: 4.8, min: 42, bio: 86, tag: 'Oceanic / Bio World', note: 'Abundant liquid hydrosphere supporting high-value biological diversity.' };
+      return { color: '#cbd5e1', ring: '#94a3b8', r: 4.2, min: 44, bio: 30, tag: 'Terrestrial World', note: 'Standard planetary body — deploy lander for mineral and lifeform survey.' };
     }
 
     function updateVisitedPill() {
-      const count = Object.keys(savedState.visited).filter(k => savedState.visited[k]).length;
+      const merged = new Set(liveVisitedSet);
+      Object.keys(savedState.visited).forEach(k => { if (savedState.visited[k]) merged.add(Number(k)); });
       const el = document.getElementById('st-visited-pill');
-      if (el) el.textContent = count;
+      if (el) el.textContent = merged.size;
     }
 
-    function flyTo(tx, ty, tzoom, durationMs = 420) {
-      anim = {
-        sx: cam.cx, sy: cam.cy, sz: cam.zoom,
-        tx: Math.max(0, Math.min(10000, tx)),
-        ty: Math.max(0, Math.min(10000, ty)),
-        tz: Math.max(0.75, Math.min(9, tzoom)),
-        start: performance.now(),
-        dur: durationMs,
-      };
-      requestAnimationFrame(stepAnim);
+    function setViewMode(mode, byUser = true) {
+      if (byUser) userPickedMode = true;
+      viewMode = mode;
+      document.querySelectorAll('#view-mode-bar .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      const expBtn = document.getElementById('btn-explorer-mode');
+      if (expBtn) {
+        expBtn.textContent = mode === 'fog' ? 'Explorer Mode: ON' : 'Explorer Mode: OFF';
+        expBtn.classList.toggle('active', mode === 'fog');
+      }
+      renderList();
+      if (selectedStar) selectStar(selectedStar, false, false);
+      if (lrsOpen && lrsCluster.length) renderLrsDetails();
+      draw();
     }
 
-    function stepAnim(now) {
-      if (!anim) return;
-      const t = Math.min(1, (now - anim.start) / anim.dur);
+    let animTimer = null;
+    function stepAnim() {
+      if (!anim) {
+        if (animTimer) { clearInterval(animTimer); animTimer = null; }
+        return false;
+      }
+      const elapsed = Math.max(0, performance.now() - anim.start);
+      const t = anim.dur <= 0 ? 1 : Math.min(1, elapsed / anim.dur);
       const ease = 1 - Math.pow(1 - t, 3);
       cam.cx = anim.sx + (anim.tx - anim.sx) * ease;
       cam.cy = anim.sy + (anim.ty - anim.sy) * ease;
       cam.zoom = anim.sz + (anim.tz - anim.sz) * ease;
-      draw();
-      if (t < 1) requestAnimationFrame(stepAnim);
-      else anim = null;
+      if (t >= 1) {
+        cam.cx = anim.tx;
+        cam.cy = anim.ty;
+        cam.zoom = anim.tz;
+        anim = null;
+        if (animTimer) { clearInterval(animTimer); animTimer = null; }
+      }
+      if (atlas) draw();
+      return true;
+    }
+
+    function flyTo(tx, ty, tzoom, durationMs = 340) {
+      anim = {
+        sx: cam.cx, sy: cam.cy, sz: cam.zoom,
+        tx: Math.max(0, Math.min(10000, tx)),
+        ty: Math.max(0, Math.min(10000, ty)),
+        tz: Math.max(0.8, Math.min(14, tzoom)),
+        start: performance.now(),
+        dur: durationMs,
+      };
+      if (animTimer) clearInterval(animTimer);
+      animTimer = setInterval(stepAnim, 32);
+      stepAnim();
+    }
+
+    function getMapScale() {
+      const w = canvas.clientWidth || 800, h = canvas.clientHeight || 600;
+      const pad = 38;
+      return Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
+    }
+
+    function worldToScreen(wx, wy) {
+      const w = canvas.clientWidth || 800, h = canvas.clientHeight || 600;
+      const scale = getMapScale();
+      return { x: w / 2 + (wx - cam.cx) * scale, y: h / 2 - (wy - cam.cy) * scale, scale };
+    }
+
+    function screenToWorld(sx, sy) {
+      const w = canvas.clientWidth || 800, h = canvas.clientHeight || 600;
+      const scale = getMapScale();
+      return { x: cam.cx + (sx - w / 2) / scale, y: cam.cy - (sy - h / 2) / scale, scale };
+    }
+
+    function findBestPortalShortcut(fromPt, toStar) {
+      if (!atlas || !atlas.portals || !atlas.portals.length) return null;
+      let best = null;
+      const knownMask = isLiveConnected() ? liveNav.knownPortals : 0xFFFF;
+      for (const pt of atlas.portals) {
+        if (isFogActive() && isLiveConnected() && !(knownMask & (1 << pt.id))) continue;
+        const dAfter = Math.hypot(pt.x - toStar.x, pt.y - toStar.y) / 10;
+        const fAfter = fuelCost(dAfter, isLiveConnected() ? liveNav.fuelBurnPct : 100);
+        if (!best || fAfter < best.fuelAfter) {
+          best = { portal: pt, distAfter: dAfter, fuelAfter: fAfter };
+        }
+      }
+      return best;
     }
 
     function matchesFilter(s) {
@@ -628,12 +1133,13 @@
         if (!hay.includes(q)) return false;
       }
       if (currentFilter === 'all') return true;
+      if (currentFilter === 'lrs') return isInLrsRange(s);
       if (currentFilter === 'visited') return isVisited(s);
-      if (currentFilter === 'supergiant') return s.size === 2;
       if (currentFilter === 'krell') return s.category === 'krell';
-      if (explorerMode && isSpoiledHidden(s)) {
+      if (isFogActive() && isSpoiledHidden(s)) {
         if (currentFilter === 'rich') return false;
-        if (currentFilter === 'cool') return s.category === 'krell' || s.size === 2 || isVisited(s);
+        if (currentFilter === 'cool') return s.category === 'krell' || s.size === 2 || isVisited(s) || isInLrsRange(s) || isPinned(s);
+        if (currentFilter === 'diamond' || currentFilter === 'black' || currentFilter === 'rainbow' || currentFilter === 'plot' || currentFilter === 'static') return false;
       }
       if (currentFilter === 'diamond') return s.diamond >= 0;
       if (currentFilter === 'black') return s.black >= 0;
@@ -641,11 +1147,14 @@
       if (currentFilter === 'plot') return s.category === 'plot' || s.category === 'faction';
       if (currentFilter === 'static') return s.silence >= 0;
       if (currentFilter === 'rich') return s.hasRichWorld || s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow';
-      return s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'plot' || s.category === 'faction' || s.category === 'krell' || s.silence >= 0;
+      return s.plot === 1 || s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow'
+        || s.category === 'plot' || s.category === 'faction' || s.category === 'krell'
+        || s.silence >= 0 || isPinned(s);
     }
 
     function starPriority(s) {
       if (s.plot === 1) return 0;
+      if (isPinned(s)) return 0.5;
       if (isSpoiledHidden(s)) return 9;
       if (s.diamond === 0 || s.black === 0) return 1;
       if (s.category === 'plot') return 2;
@@ -659,49 +1168,29 @@
       return 10;
     }
 
-    function getMapScale() {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      const pad = 42;
-      return Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
-    }
-
-    function worldToScreen(wx, wy) {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      const scale = getMapScale();
-      return {
-        x: w / 2 + (wx - cam.cx) * scale,
-        y: h / 2 - (wy - cam.cy) * scale,
-        scale,
-      };
-    }
-
-    function screenToWorld(sx, sy) {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      const scale = getMapScale();
-      return {
-        x: cam.cx + (sx - w / 2) / scale,
-        y: cam.cy - (sy - h / 2) / scale,
-        scale,
-      };
-    }
-
-    function findBestPortalShortcut(fromStar, toStar) {
-      if (!atlas || !atlas.portals || !atlas.portals.length) return null;
-      let best = null;
-      for (const pt of atlas.portals) {
-        const dAfter = Math.hypot(pt.x - toStar.x, pt.y - toStar.y) / 10;
-        const fAfter = fuelCost(dAfter);
-        if (!best || fAfter < best.fuelAfter) {
-          best = { portal: pt, distAfter: dAfter, fuelAfter: fAfter };
+    function updateZoomHUD() {
+      document.getElementById('hud-zoom').textContent = `${cam.zoom.toFixed(1)}x`;
+      const slider = document.getElementById('zoom-slider');
+      if (slider) slider.value = String(Math.round(cam.zoom * 10));
+      const badge = document.getElementById('zoom-tier-badge');
+      if (badge) {
+        if (cam.zoom >= 4.5) {
+          badge.textContent = 'ORBITAL';
+          badge.classList.add('orbital');
+        } else if (cam.zoom >= 1.8) {
+          badge.textContent = 'SECTOR';
+          badge.classList.remove('orbital');
+        } else {
+          badge.textContent = 'GALAXY';
+          badge.classList.remove('orbital');
         }
       }
-      return best;
     }
 
     function drawMinimap() {
       if (!atlas) return;
       const dpr = window.devicePixelRatio || 1;
-      const mw = miniCanvas.clientWidth || 150, mh = miniCanvas.clientHeight || 150;
+      const mw = miniCanvas.clientWidth || 134, mh = miniCanvas.clientHeight || 134;
       if (miniCanvas.width !== Math.round(mw * dpr) || miniCanvas.height !== Math.round(mh * dpr)) {
         miniCanvas.width = Math.round(mw * dpr);
         miniCanvas.height = Math.round(mh * dpr);
@@ -710,53 +1199,41 @@
       mctx.fillStyle = '#040816';
       mctx.fillRect(0, 0, mw, mh);
 
-      // Faint grid
-      mctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      mctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
       mctx.lineWidth = 0.7;
       for (let g = 2500; g < 10000; g += 2500) {
-        const gx = (g / 10000) * mw;
-        const gy = mh - (g / 10000) * mh;
+        const gx = (g / 10000) * mw, gy = mh - (g / 10000) * mh;
         mctx.beginPath(); mctx.moveTo(gx, 0); mctx.lineTo(gx, mh); mctx.stroke();
         mctx.beginPath(); mctx.moveTo(0, gy); mctx.lineTo(mw, gy); mctx.stroke();
       }
 
       for (const s of atlas.stars) {
-        const mx = (s.x / 10000) * mw;
-        const my = mh - (s.y / 10000) * mh;
+        const mx = (s.x / 10000) * mw, my = mh - (s.y / 10000) * mh;
         const hidden = isSpoiledHidden(s);
-        let col = 'rgba(148, 163, 184, 0.42)';
-        let r = 1.0;
+        let col = 'rgba(148, 163, 184, 0.36)', r = 0.9;
         if (!hidden) {
-          if (s.plot === 1) { col = '#fbbf24'; r = 2.6; }
-          else if (s.diamond >= 0) { col = '#22d3ee'; r = 2.0; }
-          else if (s.black >= 0) { col = '#c084fc'; r = 2.0; }
-          else if (s.category === 'rainbow') { col = '#fde047'; r = 1.9; }
-          else if (s.category === 'plot' || s.category === 'faction') { col = '#34d399'; r = 2.0; }
-          else if (s.category === 'krell') { col = '#fb923c'; r = 1.8; }
+          if (s.plot === 1) { col = '#fbbf24'; r = 2.4; }
+          else if (s.diamond >= 0) { col = '#22d3ee'; r = 1.9; }
+          else if (s.black >= 0) { col = '#c084fc'; r = 1.9; }
+          else if (s.category === 'rainbow') { col = '#fde047'; r = 1.8; }
+          else if (s.category === 'plot' || s.category === 'faction') { col = '#34d399'; r = 1.8; }
+          else if (s.category === 'krell') { col = '#fb923c'; r = 1.6; }
         }
         mctx.fillStyle = col;
         mctx.beginPath(); mctx.arc(mx, my, r, 0, Math.PI * 2); mctx.fill();
       }
 
-      // Route line on minimap
-      if (originStar && selectedStar && originStar.idx !== selectedStar.idx) {
-        mctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        mctx.lineWidth = 1.2;
-        mctx.beginPath();
-        mctx.moveTo((originStar.x / 10000) * mw, mh - (originStar.y / 10000) * mh);
-        mctx.lineTo((selectedStar.x / 10000) * mw, mh - (selectedStar.y / 10000) * mh);
-        mctx.stroke();
+      if (isLiveConnected()) {
+        const sx = (liveNav.shipX / 10000) * mw, sy = mh - (liveNav.shipY / 10000) * mh;
+        mctx.fillStyle = '#34d399';
+        mctx.beginPath(); mctx.arc(sx, sy, 3.0, 0, Math.PI * 2); mctx.fill();
       }
 
-      // Current viewport box
-      const tl = screenToWorld(0, 0);
-      const br = screenToWorld(canvas.clientWidth, canvas.clientHeight);
-      const vx0 = Math.max(0, (tl.x / 10000) * mw);
-      const vx1 = Math.min(mw, (br.x / 10000) * mw);
-      const vy0 = Math.max(0, mh - (tl.y / 10000) * mh);
-      const vy1 = Math.min(mh, mh - (br.y / 10000) * mh);
+      const tl = screenToWorld(0, 0), br = screenToWorld(canvas.clientWidth, canvas.clientHeight);
+      const vx0 = Math.max(0, (tl.x / 10000) * mw), vx1 = Math.min(mw, (br.x / 10000) * mw);
+      const vy0 = Math.max(0, mh - (tl.y / 10000) * mh), vy1 = Math.min(mh, mh - (br.y / 10000) * mh);
       mctx.strokeStyle = '#38bdf8';
-      mctx.lineWidth = 1.5;
+      mctx.lineWidth = 1.4;
       mctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
       mctx.fillRect(vx0, vy0, Math.max(4, vx1 - vx0), Math.max(4, vy1 - vy0));
       mctx.strokeRect(vx0, vy0, Math.max(4, vx1 - vx0), Math.max(4, vy1 - vy0));
@@ -765,323 +1242,503 @@
     function draw() {
       if (!atlas) return;
       const dpr = window.devicePixelRatio || 1;
-      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const w = canvas.clientWidth || 800, h = canvas.clientHeight || 600;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#030611';
+      ctx.fillStyle = '#02050e';
       ctx.fillRect(0, 0, w, h);
 
-      document.getElementById('hud-zoom').textContent = `ZOOM: ${cam.zoom.toFixed(1)}x`;
+      updateZoomHUD();
+      const isClean = viewMode === 'clean';
+      const shipPt = getShipPoint();
+      const lrsRange = getScannerRangeUnits();
+      const showRegions = layers.regions && !isClean;
+      const showGrid = layers.grid && !isClean;
 
-      // Regional nebulae matching battle.c regional music sectors
-      const regions = [
-        { name: 'NORTHERN STILL ZONE', x0: 0, y0: 4700, x1: 10000, y1: 10000, fill: 'rgba(136, 19, 55, 0.08)', stroke: 'rgba(251, 113, 133, 0.16)' },
-        { name: 'EASTERN CHIME REACHES', x0: 5500, y0: 2400, x1: 10000, y1: 4700, fill: 'rgba(16, 185, 129, 0.06)', stroke: 'rgba(52, 211, 153, 0.15)' },
-        { name: 'CENTRAL FOUNDRY RIM', x0: 2900, y0: 1700, x1: 5500, y1: 4700, fill: 'rgba(245, 158, 11, 0.06)', stroke: 'rgba(251, 191, 36, 0.15)' },
-        { name: 'WESTERN ECHO FRONTIER', x0: 0, y0: 2000, x1: 2900, y1: 4700, fill: 'rgba(139, 92, 246, 0.07)', stroke: 'rgba(167, 139, 250, 0.16)' },
-        { name: 'SMILING REEFS (ORZ)', x0: 0, y0: 0, x1: 2800, y1: 2000, fill: 'rgba(236, 72, 153, 0.06)', stroke: 'rgba(244, 114, 182, 0.15)' },
-        { name: 'LANTERN TWILIGHT CORE', x0: 2800, y0: 0, x1: 10000, y1: 1700, fill: 'rgba(56, 189, 248, 0.05)', stroke: 'rgba(56, 189, 248, 0.13)' },
-      ];
-      for (const rg of regions) {
-        const p0 = worldToScreen(rg.x0, rg.y1);
-        const p1 = worldToScreen(rg.x1, rg.y0);
-        ctx.fillStyle = rg.fill;
-        ctx.fillRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-        ctx.strokeStyle = rg.stroke;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.32)';
-        ctx.font = '600 10px Inter, system-ui, sans-serif';
-        ctx.fillText(rg.name, p0.x + 8, p0.y + 15);
-      }
-
-      // Coordinate grid every 100.0 units (50.0 units when zoomed >= 2.2)
-      const step = cam.zoom >= 2.2 ? 500 : 1000;
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
-      ctx.lineWidth = 1;
-      for (let g = 0; g <= 10000; g += step) {
-        const vx0 = worldToScreen(g, 0), vx1 = worldToScreen(g, 10000);
-        ctx.beginPath(); ctx.moveTo(vx0.x, vx0.y); ctx.lineTo(vx1.x, vx1.y); ctx.stroke();
-        const hy0 = worldToScreen(0, g), hy1 = worldToScreen(10000, g);
-        ctx.beginPath(); ctx.moveTo(hy0.x, hy0.y); ctx.lineTo(hy1.x, hy1.y); ctx.stroke();
-        if (g < 10000 && (g % 1000 === 0 || cam.zoom >= 3.0)) {
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
-          ctx.font = '10px ui-monospace, Menlo, monospace';
-          ctx.fillText(`${(g / 10).toFixed(0)}`, vx0.x + 3, vx0.y - 4);
-          ctx.fillText(`${(g / 10).toFixed(0)}`, hy0.x + 4, hy0.y - 3);
+      // 1. Subtle Sector Regions (hidden in Clean mode for instant declutter)
+      if (showRegions) {
+        const regions = [
+          { name: 'NORTHERN STILL ZONE', x0: 0, y0: 4700, x1: 10000, y1: 10000, fill: 'rgba(136, 19, 55, 0.05)', stroke: 'rgba(251, 113, 133, 0.13)' },
+          { name: 'EASTERN CHIME REACHES', x0: 5500, y0: 2400, x1: 10000, y1: 4700, fill: 'rgba(16, 185, 129, 0.04)', stroke: 'rgba(52, 211, 153, 0.12)' },
+          { name: 'CENTRAL FOUNDRY RIM', x0: 2900, y0: 1700, x1: 5500, y1: 4700, fill: 'rgba(245, 158, 11, 0.04)', stroke: 'rgba(251, 191, 36, 0.12)' },
+          { name: 'WESTERN ECHO FRONTIER', x0: 0, y0: 2000, x1: 2900, y1: 4700, fill: 'rgba(139, 92, 246, 0.05)', stroke: 'rgba(167, 139, 250, 0.13)' },
+          { name: 'SMILING REEFS (ORZ)', x0: 0, y0: 0, x1: 2800, y1: 2000, fill: 'rgba(236, 72, 153, 0.04)', stroke: 'rgba(244, 114, 182, 0.12)' },
+          { name: 'LANTERN TWILIGHT CORE', x0: 2800, y0: 0, x1: 10000, y1: 1700, fill: 'rgba(56, 189, 248, 0.04)', stroke: 'rgba(56, 189, 248, 0.11)' },
+        ];
+        for (const rg of regions) {
+          const p0 = worldToScreen(rg.x0, rg.y1);
+          const p1 = worldToScreen(rg.x1, rg.y0);
+          ctx.fillStyle = rg.fill;
+          ctx.fillRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+          ctx.strokeStyle = rg.stroke;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+          if (cam.zoom < 3.6) {
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+            ctx.font = '600 9.5px Inter, system-ui, sans-serif';
+            ctx.fillText(rg.name, p0.x + 8, p0.y + 14);
+          }
         }
       }
 
-      // Adjustable Fuel Range Rings centered on originStar
-      if (fuelRingAmount > 0 && originStar) {
-        const op = worldToScreen(originStar.x, originStar.y);
-        const rOneWay = fuelRingAmount * 100 * op.scale;
+      // 2. Progressive Coordinate Grid (major 200.0 at 1x, 100.0 at 1.4x+, 50.0 at 2.5x+)
+      if (showGrid) {
+        const step = cam.zoom >= 2.5 ? 500 : (cam.zoom >= 1.3 ? 1000 : 2000);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.075)';
+        ctx.lineWidth = 1;
+        for (let g = 0; g <= 10000; g += step) {
+          const vx0 = worldToScreen(g, 0), vx1 = worldToScreen(g, 10000);
+          ctx.beginPath(); ctx.moveTo(vx0.x, vx0.y); ctx.lineTo(vx1.x, vx1.y); ctx.stroke();
+          const hy0 = worldToScreen(0, g), hy1 = worldToScreen(10000, g);
+          ctx.beginPath(); ctx.moveTo(hy0.x, hy0.y); ctx.lineTo(hy1.x, hy1.y); ctx.stroke();
+          if (g > 0 && g < 10000 && (g % 1000 === 0 || cam.zoom >= 3.0)) {
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.30)';
+            ctx.font = '9.5px ui-monospace, Menlo, monospace';
+            ctx.fillText(`${(g / 10).toFixed(0)}`, vx0.x + 3, vx0.y - 4);
+            ctx.fillText(`${(g / 10).toFixed(0)}`, hy0.x + 4, hy0.y - 3);
+          }
+        }
+      }
+
+      // 3. Discovered Alien Spheres of Influence (pulled live from running game!)
+      if (layers.spheres && isLiveConnected() && Array.isArray(liveNav.spheres)) {
+        for (const sp of liveNav.spheres) {
+          const p = worldToScreen(sp.x, sp.y);
+          const rad = Math.max(8, sp.r * p.scale);
+          ctx.save();
+          ctx.strokeStyle = sp.color || '#38bdf8';
+          ctx.globalAlpha = 0.48;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = sp.color || '#38bdf8';
+          ctx.globalAlpha = 0.06;
+          ctx.fill();
+          ctx.globalAlpha = 0.85;
+          ctx.font = '700 10.5px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sp.name, p.x, p.y + 4);
+          ctx.restore();
+        }
+      }
+
+      // 4. Fuel Range Rings (live ship fuel & burn rate when connected, or manual ring)
+      const effectiveFuel = isLiveConnected()
+        ? (liveNav.fuel / 100) / ((liveNav.fuelBurnPct || 100) / 100)
+        : fuelRingAmount;
+      const ringCenter = isLiveConnected() ? shipPt : originStar;
+      if (layers.fuel && effectiveFuel > 0 && ringCenter) {
+        const op = worldToScreen(ringCenter.x, ringCenter.y);
+        const rOneWay = effectiveFuel * 100 * op.scale;
         const rRoundTrip = rOneWay * 0.5;
         ctx.save();
-        // Safe Round-Trip Zone
-        ctx.fillStyle = 'rgba(52, 211, 153, 0.045)';
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
-        ctx.lineWidth = 1.2;
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.032)';
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.34)';
+        ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.arc(op.x, op.y, rRoundTrip, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // 1-Way Max Range Ring
         ctx.setLineDash([5, 5]);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.46)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.34)';
         ctx.beginPath(); ctx.arc(op.x, op.y, rOneWay, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = '600 10px ui-monospace, Menlo, monospace';
-        ctx.fillStyle = 'rgba(110, 231, 183, 0.85)';
-        ctx.fillText(`SAFE RETURN (${fuelRingAmount}F)`, op.x - 48, op.y - rRoundTrip + 13);
-        ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
-        ctx.fillText(`1-WAY MAX (${fuelRingAmount}F)`, op.x - 42, op.y - rOneWay - 5);
+        if (rRoundTrip > 36) {
+          ctx.font = '600 9.5px ui-monospace, Menlo, monospace';
+          ctx.fillStyle = 'rgba(110, 231, 183, 0.78)';
+          ctx.textAlign = 'center';
+          ctx.fillText(`SAFE RETURN (${isLiveConnected() ? (liveNav.fuel / 100).toFixed(0) : fuelRingAmount}F)`, op.x, op.y - rRoundTrip + 12);
+        }
         ctx.restore();
       }
 
-      // Interactive Route Line & Best QuasiSpace Shortcut visualization
-      if (originStar && selectedStar && originStar.idx !== selectedStar.idx) {
-        const a = worldToScreen(originStar.x, originStar.y);
+      // 5. Animated Long-Range Scanner Radar Sweep Ring around Ship
+      if (layers.lrs && ringCenter) {
+        const sp = worldToScreen(shipPt.x, shipPt.y);
+        const rLrs = lrsRange * sp.scale;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.52)';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, rLrs, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        // Soft rotating radar wedge
+        const grad = ctx.createRadialGradient(sp.x, sp.y, 4, sp.x, sp.y, rLrs);
+        grad.addColorStop(0, 'rgba(45, 212, 191, 0.02)');
+        grad.addColorStop(1, 'rgba(45, 212, 191, 0.14)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(sp.x, sp.y);
+        ctx.arc(sp.x, sp.y, rLrs, sweepAngle - 0.38, sweepAngle);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(94, 234, 212, 0.45)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(sp.x, sp.y);
+        ctx.lineTo(sp.x + Math.cos(sweepAngle) * rLrs, sp.y + Math.sin(sweepAngle) * rLrs);
+        ctx.stroke();
+        if (rLrs > 28) {
+          ctx.font = '600 9px ui-monospace, Menlo, monospace';
+          ctx.fillStyle = 'rgba(94, 234, 212, 0.85)';
+          ctx.textAlign = 'center';
+          ctx.fillText(`LRS ${lrsRange / 10} LY`, sp.x, sp.y + rLrs + 11);
+        }
+        ctx.restore();
+      }
+
+      // 6. Live Game Autopilot Vector Line
+      if (isLiveConnected() && liveNav.autopilotX >= 0 && liveNav.autopilotY >= 0) {
+        const a = worldToScreen(liveNav.shipX, liveNav.shipY);
+        const b = worldToScreen(liveNav.autopilotX, liveNav.autopilotY);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.88)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.strokeStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(b.x, b.y, 9, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7. Interactive Route Planner Line & QuasiSpace Shortcut
+      const routeStartPt = originStar || (isLiveConnected() ? { name: liveNav.shipName, x: liveNav.shipX, y: liveNav.shipY, idx: -1 } : null);
+      if (routeStartPt && selectedStar && routeStartPt.idx !== selectedStar.idx) {
+        const a = worldToScreen(routeStartPt.x, routeStartPt.y);
         const b = worldToScreen(selectedStar.x, selectedStar.y);
-        const dLy = distUnits(originStar, selectedStar);
-        const fDirect = fuelCost(dLy);
+        const dLy = distUnits(routeStartPt, selectedStar);
+        const burn = isLiveConnected() ? (liveNav.fuelBurnPct || 100) : 100;
+        const fDirect = fuelCost(dLy, burn);
         ctx.save();
         ctx.setLineDash([7, 5]);
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.9;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         ctx.setLineDash([]);
 
-        // Midpoint flight badge
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
         const tag = `${dLy.toFixed(1)} ly · ${fDirect.toFixed(1)}F`;
-        ctx.font = '700 10.5px ui-monospace, Menlo, monospace';
+        ctx.font = '700 10px ui-monospace, Menlo, monospace';
         const tw = ctx.measureText(tag).width;
-        ctx.fillStyle = 'rgba(6, 12, 28, 0.92)';
+        ctx.fillStyle = 'rgba(5, 10, 24, 0.92)';
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
         ctx.lineWidth = 1;
-        ctx.fillRect(mx - tw / 2 - 6, my - 9, tw + 12, 18);
-        ctx.strokeRect(mx - tw / 2 - 6, my - 9, tw + 12, 18);
+        ctx.fillRect(mx - tw / 2 - 6, my - 9, tw + 12, 17);
+        ctx.strokeRect(mx - tw / 2 - 6, my - 9, tw + 12, 17);
         ctx.fillStyle = '#7dd3fc';
-        ctx.fillText(tag, mx - tw / 2, my + 4);
+        ctx.fillText(tag, mx - tw / 2, my + 3);
 
-        // Highlight best QuasiSpace exit portal if it saves > 4 fuel
-        const qs = findBestPortalShortcut(originStar, selectedStar);
+        const qs = findBestPortalShortcut(routeStartPt, selectedStar);
         if (qs && (qs.fuelAfter + 1.0) < fDirect - 4) {
           const qp = worldToScreen(qs.portal.x, qs.portal.y);
           ctx.setLineDash([3, 4]);
           ctx.strokeStyle = 'rgba(52, 211, 153, 0.78)';
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(qp.x, qp.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           ctx.setLineDash([]);
         }
         ctx.restore();
       }
 
-      // QuasiSpace Portals
-      for (const pt of atlas.portals || []) {
-        const p = worldToScreen(pt.x, pt.y);
-        if (p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20) continue;
-        const isHovP = hoveredPortal && hoveredPortal.id === pt.id;
-        ctx.save();
-        ctx.strokeStyle = isHovP ? '#ffffff' : 'rgba(96, 165, 250, 0.7)';
-        ctx.lineWidth = isHovP ? 2 : 1.4;
-        ctx.beginPath(); ctx.arc(p.x, p.y, isHovP ? 7 : 5.2, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = 'rgba(147, 197, 253, 0.9)';
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
-        if (cam.zoom >= 1.7 || isHovP) {
-          ctx.font = '600 9.5px ui-monospace, Menlo, monospace';
-          ctx.fillStyle = '#93c5fd';
-          ctx.fillText(`QS-${String.fromCharCode(65 + pt.id)}`, p.x + 8, p.y + 3);
+      // 8. QuasiSpace Portals
+      if (layers.portals) {
+        const knownMask = isLiveConnected() ? liveNav.knownPortals : 0xFFFF;
+        for (const pt of atlas.portals || []) {
+          if (isFogActive() && isLiveConnected() && !(knownMask & (1 << pt.id))) continue;
+          const p = worldToScreen(pt.x, pt.y);
+          if (p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20) continue;
+          const isHovP = hoveredPortal && hoveredPortal.id === pt.id;
+          ctx.save();
+          ctx.strokeStyle = isHovP ? '#ffffff' : 'rgba(96, 165, 250, 0.68)';
+          ctx.lineWidth = isHovP ? 2 : 1.3;
+          ctx.beginPath(); ctx.arc(p.x, p.y, isHovP ? 7 : 4.8, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = 'rgba(147, 197, 253, 0.9)';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+          if (cam.zoom >= 1.8 || isHovP) {
+            ctx.font = '600 9.5px ui-monospace, Menlo, monospace';
+            ctx.fillStyle = '#93c5fd';
+            ctx.fillText(`QS-${String.fromCharCode(65 + pt.id)}`, p.x + 8, p.y + 3);
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
 
-      // Draw all 502 stars + smart label de-collision
+      // 9. Draw All 502 Stars + Progressive Semantic Zoom Orbital Diagrams (>= 4.5x!)
       const filteredSet = new Set(atlas.stars.filter(matchesFilter).map(s => s.idx));
       const placedLabels = [];
       const labelsQueue = [];
+      const orbitalZoom = cam.zoom >= 4.5;
 
       for (const s of atlas.stars) {
         const p = worldToScreen(s.x, s.y);
-        if (p.x < -30 || p.x > w + 30 || p.y < -30 || p.y > h + 30) continue;
+        if (p.x < -80 || p.x > w + 80 || p.y < -80 || p.y > h + 80) continue;
         const active = filteredSet.has(s.idx);
         const hidden = isSpoiledHidden(s);
+        const scanned = isSystemScanned(s);
         const isSel = selectedStar && selectedStar.idx === s.idx;
         const isOrg = originStar && originStar.idx === s.idx;
         const isHov = hoveredStar && hoveredStar.idx === s.idx;
+        const dimmedNow = liveDimmedSet.has(s.idx);
         const baseColor = STAR_COLORS[s.color] || '#e2e8f0';
 
-        ctx.save();
-        ctx.globalAlpha = (active || isSel || isOrg || isHov) ? 1.0 : 0.16;
+        // In Clean mode at Galaxy zoom, dim ordinary unfiltered stars heavily to declutter
+        const ordinary = (!isSel && !isOrg && !isHov && !isPinned(s) && s.plot === 0
+          && (hidden || (s.diamond < 0 && s.black < 0 && s.category === 'star' && s.silence < 0)));
+        if (isClean && ordinary && cam.zoom < 2.2) {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.12)';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.1, 0, Math.PI * 2); ctx.fill();
+          continue;
+        }
 
-        if (!hidden && s.diamond >= 0) {
+        ctx.save();
+        ctx.globalAlpha = (active || isSel || isOrg || isHov || isPinned(s)) ? 1.0 : (isClean ? 0.08 : 0.15);
+
+        // Deep Orbital Zoom (>= 4.5x): live miniature animated solar-system orrery directly on chart!
+        if (orbitalZoom && scanned && (s.planets || []).length > 0) {
+          const nP = s.planets.length;
+          const maxOrbitPx = Math.min(72, 16 + cam.zoom * 5.2);
+          for (let pi = 0; pi < nP; pi++) {
+            const orad = nP === 1 ? maxOrbitPx * 0.52 : (13 + (pi / (nP - 1)) * (maxOrbitPx - 13));
+            const pv = planetVisual(s.planets[pi]);
+            const ang = ((s.x * 0.07 + pi * 1.45) + sweepAngle * (0.28 / (1 + pi * 0.45)));
+            const px = p.x + Math.cos(ang) * orad;
+            const py = p.y + Math.sin(ang) * orad;
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.arc(p.x, p.y, orad, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = pv.color;
+            ctx.beginPath(); ctx.arc(px, py, Math.max(2.3, pv.r * 0.58), 0, Math.PI * 2); ctx.fill();
+            if (cam.zoom >= 7.0 && (isSel || isHov || pi === 0)) {
+              ctx.font = '600 8.5px Inter, system-ui, sans-serif';
+              ctx.fillStyle = pv.ring;
+              ctx.fillText(`${ROMAN[pi]} ${s.planets[pi].split(' ')[0]}`, px + 5, py + 3);
+            }
+          }
+        } else if (cam.zoom >= 2.0 && scanned && (s.planets || []).length > 0 && (isSel || isHov || active)) {
+          // Sector Zoom: subtle orbital planet-count pips around scanned stars
+          const nP = Math.min(6, s.planets.length);
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+          for (let pi = 0; pi < nP; pi++) {
+            const a = -Math.PI / 2 + (pi / nP) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.arc(p.x + Math.cos(a) * 9.5, p.y + Math.sin(a) * 9.5, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Star Marker Icon
+        if (dimmedNow || (!hidden && s.silence >= 0 && !isLiveConnected())) {
+          ctx.setLineDash([2, 2]);
+          ctx.strokeStyle = dimmedNow ? '#c084fc' : '#94a3b8';
+          ctx.lineWidth = dimmedNow ? 1.6 : 1.1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = dimmedNow ? '#e9d5ff' : '#cbd5e1';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+        } else if (!hidden && s.diamond >= 0) {
           ctx.strokeStyle = '#22d3ee';
-          ctx.lineWidth = s.diamond === 0 ? 2.2 : 1.5;
-          const r = s.diamond === 0 ? 9 : 6.5;
+          ctx.lineWidth = s.diamond === 0 ? 2.1 : 1.4;
+          const r = s.diamond === 0 ? 8.5 : 6.2;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x + r, p.y);
           ctx.lineTo(p.x, p.y + r); ctx.lineTo(p.x - r, p.y); ctx.closePath();
           ctx.stroke();
           ctx.fillStyle = '#67e8f9';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2); ctx.fill();
         } else if (!hidden && s.black >= 0) {
           ctx.strokeStyle = '#c084fc';
-          ctx.lineWidth = s.black === 0 ? 2.2 : 1.5;
-          const r = s.black === 0 ? 8.5 : 6.5;
+          ctx.lineWidth = s.black === 0 ? 2.1 : 1.4;
+          const r = s.black === 0 ? 8.0 : 6.0;
           ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#090714';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.3, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.3, 0, Math.PI * 2); ctx.stroke();
         } else if (!hidden && s.category === 'rainbow') {
           ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 1.7;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
         } else if (!hidden && (s.category === 'plot' || s.category === 'faction')) {
           ctx.strokeStyle = s.plot === 1 ? '#fbbf24' : '#34d399';
-          ctx.lineWidth = s.plot === 1 ? 2.4 : 1.6;
-          ctx.beginPath(); ctx.arc(p.x, p.y, s.plot === 1 ? 9.5 : 6.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = s.plot === 1 ? 2.3 : 1.5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, s.plot === 1 ? 9 : 6.2, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = s.plot === 1 ? '#fde68a' : '#6ee7b7';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 3.4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
         } else if (s.category === 'krell') {
           ctx.strokeStyle = '#fb923c';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(p.x - 5, p.y - 5, 10, 10);
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(p.x - 4.5, p.y - 4.5, 9, 9);
           ctx.fillStyle = '#fdba74';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill();
-        } else if (!hidden && s.silence >= 0) {
-          ctx.setLineDash([2, 2]);
-          ctx.strokeStyle = '#94a3b8';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = '#cbd5e1';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
         } else {
-          const rad = s.size === 2 ? 3.2 : (s.size === 1 ? 2.2 : 1.6);
+          const rad = (s.size === 2 ? 3.2 : (s.size === 1 ? 2.2 : 1.5)) * (cam.zoom >= 4.5 ? 1.35 : 1);
+          if (cam.zoom >= 2.2) {
+            ctx.fillStyle = baseColor;
+            ctx.globalAlpha *= 0.22;
+            ctx.beginPath(); ctx.arc(p.x, p.y, rad * 2.4, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = (active || isSel || isOrg || isHov) ? 1.0 : 0.2;
+          }
           ctx.fillStyle = baseColor;
           ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
           if (s.size === 2) {
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
             ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(p.x, p.y, 5.4, 0, Math.PI * 2); ctx.stroke();
           }
         }
 
-        // Visited gold checkmark dot
-        if (isVisited(s)) {
+        if (isVisited(s) && s.plot !== 1) {
           ctx.fillStyle = '#facc15';
-          ctx.beginPath(); ctx.arc(p.x - 6, p.y - 6, 2.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x - 5.5, p.y - 5.5, 2.1, 0, Math.PI * 2); ctx.fill();
         }
-
-        // Origin ring
+        if (isPinned(s)) {
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 10.5, 0, Math.PI * 2); ctx.stroke();
+        }
         if (isOrg) {
           ctx.strokeStyle = '#34d399';
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.9;
           ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, Math.PI * 2); ctx.stroke();
         }
-        // Selection / Hover ring
         if (isSel || isHov) {
           ctx.strokeStyle = isSel ? '#ffffff' : 'rgba(255,255,255,0.65)';
-          ctx.lineWidth = isSel ? 2.1 : 1.3;
+          ctx.lineWidth = isSel ? 2.0 : 1.2;
           ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, Math.PI * 2); ctx.stroke();
         }
         ctx.restore();
 
-        const wantLabel = isSel || isOrg || isHov || (active && !hidden && (
+        const wantLabel = isSel || isOrg || isHov || isPinned(s) || (layers.labels && active && !hidden && (
           s.plot === 1 || s.diamond === 0 || s.black === 0 ||
-          s.category === 'plot' || s.category === 'faction' ||
-          (currentFilter !== 'all' && currentFilter !== 'rich' && (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'krell')) ||
-          cam.zoom >= 2.2
-        )) || (active && hidden && cam.zoom >= 2.5);
+          (!isClean && (s.category === 'plot' || (currentFilter !== 'cool' && currentFilter !== 'all' && currentFilter !== 'rich'))) ||
+          cam.zoom >= 1.9
+        )) || (layers.labels && active && hidden && cam.zoom >= 2.2);
 
         if (wantLabel) {
           labelsQueue.push({ s, p, isSel, isOrg, isHov, hidden, prio: isSel ? -3 : (isOrg ? -2 : (isHov ? -1 : starPriority(s))) });
         }
       }
 
-      // Draw labels in priority order with bounding-box de-collision
+      // 10. Live Flagship Beacon Icon
+      if (isLiveConnected()) {
+        const sp = worldToScreen(liveNav.shipX, liveNav.shipY);
+        const pulse = 10 + Math.sin(sweepAngle * 3) * 2.5;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, pulse, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#34d399';
+        ctx.strokeStyle = '#022c22';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(sp.x, sp.y - 7);
+        ctx.lineTo(sp.x + 5.5, sp.y + 5.5);
+        ctx.lineTo(sp.x, sp.y + 2.5);
+        ctx.lineTo(sp.x - 5.5, sp.y + 5.5);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.font = '700 10.5px Inter, system-ui, sans-serif';
+        const tag = `${liveNav.shipName || 'Vindicator'} (${(liveNav.fuel / 100).toFixed(0)}F)`;
+        const tw = ctx.measureText(tag).width + 8;
+        ctx.fillStyle = 'rgba(6, 78, 59, 0.90)';
+        ctx.fillRect(sp.x - tw / 2, sp.y - 24, tw, 15);
+        ctx.fillStyle = '#a7f3d0';
+        ctx.textAlign = 'center';
+        ctx.fillText(tag, sp.x, sp.y - 13);
+        ctx.restore();
+      }
+
+      // 11. Priority De-Collided Labels
       labelsQueue.sort((a, b) => a.prio - b.prio);
       for (const item of labelsQueue) {
         const { s, p, isSel, isOrg, isHov, hidden } = item;
-        const lbl = isOrg ? `START: ${s.shortLabel || s.name}` : (s.shortLabel || s.name);
+        const lbl = hidden ? s.name : (s.shortLabel || s.name);
         ctx.font = (isSel || isOrg || s.plot === 1 || (!hidden && (s.diamond === 0 || s.black === 0)))
           ? '700 11px Inter, system-ui, sans-serif'
           : '600 10px Inter, system-ui, sans-serif';
         const tw = ctx.measureText(lbl).width + 6;
-        const bx = p.x + 8, by = p.y - 7, bh = 14;
+        const bx = p.x + 9, by = p.y - 7, bh = 14;
         const mustShow = isSel || isOrg || isHov || s.plot === 1;
         if (!mustShow) {
-          const overlaps = placedLabels.some(r => !(bx + tw < r.x || bx > r.x + r.w || by + bh < r.y || by > r.y + r.h));
+          const overlaps = placedLabels.some(r => !(bx + tw + 4 < r.x || bx > r.x + r.w + 4 || by + bh + 2 < r.y || by > r.y + r.h + 2));
           if (overlaps) continue;
         }
         placedLabels.push({ x: bx, y: by, w: tw, h: bh });
-        ctx.fillStyle = isSel ? 'rgba(14, 116, 144, 0.92)' : 'rgba(3, 6, 17, 0.80)';
+        ctx.fillStyle = isSel ? 'rgba(14, 116, 144, 0.94)' : 'rgba(3, 6, 17, 0.78)';
         ctx.fillRect(bx, by, tw, bh);
         ctx.fillStyle = isSel ? '#fff' : (isOrg ? '#6ee7b7' : (!hidden && s.diamond >= 0) ? '#67e8f9' : (!hidden && s.black >= 0) ? '#e9d5ff' : (!hidden && s.category === 'rainbow') ? '#fde68a' : '#e2e8f0');
         ctx.fillText(lbl, bx + 3, p.y + 3);
       }
 
       drawMinimap();
+      if (lrsOpen && lrsCluster.length) drawLrsScope();
     }
 
     function renderBadges(s) {
       const out = [];
       if (isVisited(s)) out.push('<span class="badge b-visited">Visited</span>');
+      if (isInLrsRange(s)) out.push('<span class="badge b-lrs">In LRS</span>');
+      if (isPinned(s)) out.push('<span class="badge b-plot">Pinned</span>');
       if (isSpoiledHidden(s)) {
-        out.push('<span class="badge b-static">Uncharted (Explorer Mode)</span>');
+        out.push('<span class="badge b-static">Uncharted (Fog)</span>');
         return out.join('');
       }
       if (s.diamond === 0) out.push('<span class="badge b-diamond">Diamond · Prism Hull</span>');
-      else if (s.diamond > 0) out.push(`<span class="badge b-diamond">Diamond World</span>`);
+      else if (s.diamond > 0) out.push('<span class="badge b-diamond">Diamond</span>');
       if (s.black === 0) out.push('<span class="badge b-black">Black · Aegis Hull</span>');
-      else if (s.black > 0) out.push(`<span class="badge b-black">Black World</span>`);
-      if (s.category === 'rainbow') out.push('<span class="badge b-rainbow">Rainbow Beacon</span>');
+      else if (s.black > 0) out.push('<span class="badge b-black">Black</span>');
+      if (s.category === 'rainbow') out.push('<span class="badge b-rainbow">Rainbow</span>');
       if (s.category === 'plot') out.push('<span class="badge b-plot">Story Hub</span>');
-      if (s.category === 'faction') out.push('<span class="badge b-plot">Faction World</span>');
+      if (s.category === 'faction') out.push('<span class="badge b-plot">Faction</span>');
       if (s.category === 'krell') out.push('<span class="badge b-krell">Trader Krell</span>');
       if (s.silence >= 0) out.push(`<span class="badge b-static">Static #${s.silence + 1}</span>`);
       if (s.size === 2 && s.category !== 'krell') out.push('<span class="badge b-krell">Supergiant</span>');
       if (s.hasRichWorld && s.diamond < 0 && s.black < 0 && s.category !== 'rainbow') {
-        out.push('<span class="badge b-cool">Rich World</span>');
+        out.push('<span class="badge b-cool">Rich</span>');
       }
       return out.join('');
     }
 
     function updateRouteBox(s) {
       const box = document.getElementById('ins-route');
-      if (!s || !originStar || s.idx === originStar.idx) {
-        if (s && originStar && s.idx === originStar.idx) {
+      const ref = originStar || (isLiveConnected() ? { name: liveNav.shipName || 'Ship', x: liveNav.shipX, y: liveNav.shipY, idx: -1 } : null);
+      if (!s || !ref || s.idx === ref.idx) {
+        if (s && ref && s.idx === ref.idx) {
           box.style.display = 'block';
-          box.innerHTML = `<strong>Route Origin Active:</strong> ${s.name} (${fmtCoord(s.x, s.y)}). Click any other star to calculate distance, fuel &amp; QuasiSpace shortcuts.`;
+          box.innerHTML = `<strong>Route Origin:</strong> ${s.name} (${fmtCoord(s.x, s.y)}). Click any other star for distance, fuel &amp; QuasiSpace shortcuts.`;
         } else {
           box.style.display = 'none';
         }
         return;
       }
-      const dLy = distUnits(originStar, s);
-      const fOne = fuelCost(dLy, false);
+      const dLy = distUnits(ref, s);
+      const burn = isLiveConnected() ? (liveNav.fuelBurnPct || 100) : 100;
+      const fOne = fuelCost(dLy, burn);
       const fRound = fOne * 2;
-      const fPrism = fuelCost(dLy, true);
-      const qs = findBestPortalShortcut(originStar, s);
+      const fPrism = fuelCost(dLy, 75);
+      const qs = findBestPortalShortcut(ref, s);
       let qsLine = '';
       if (qs && (qs.fuelAfter + 1.0) < fOne - 3) {
-        qsLine = `<div class="route-qs">QuasiSpace Shortcut: Exit Portal QS-${String.fromCharCode(65 + qs.portal.id)} (${fmtCoord(qs.portal.x, qs.portal.y)}, near ${qs.portal.near}) &rarr; only <strong>${(qs.fuelAfter + 1.0).toFixed(1)}F</strong> (1F key) or <strong>${(qs.fuelAfter + 3.0).toFixed(1)}F</strong> (3F key) — saves ~${Math.max(0, fOne - (qs.fuelAfter + 1.0)).toFixed(1)}F!</div>`;
+        qsLine = `<div class="route-qs">QuasiSpace Portal QS-${String.fromCharCode(65 + qs.portal.id)} (${fmtCoord(qs.portal.x, qs.portal.y)}): <strong>${(qs.fuelAfter + 1.0).toFixed(1)}F</strong> — saves ~${Math.max(0, fOne - (qs.fuelAfter + 1.0)).toFixed(1)}F!</div>`;
+      }
+      let liveStatus = '';
+      if (isLiveConnected()) {
+        const curF = liveNav.fuel / 100;
+        if (curF >= fRound) liveStatus = ' · <span style="color:#6ee7b7;font-weight:700;">Safe Return</span>';
+        else if (curF >= fOne) liveStatus = ' · <span style="color:#fbbf24;font-weight:700;">1-Way Fuel Only</span>';
+        else liveStatus = ' · <span style="color:#fb7185;font-weight:700;">Insufficient Fuel</span>';
       }
       box.style.display = 'block';
-      box.innerHTML = `<div><strong>Route from ${originStar.name}:</strong> ${dLy.toFixed(1)} ly &middot; <strong>${fOne.toFixed(1)} Fuel</strong> 1-way (${fRound.toFixed(1)}F round-trip &middot; ${fPrism.toFixed(1)}F on Prism hull)</div>${qsLine}`;
+      box.innerHTML = `<div><strong>From ${ref.name}:</strong> ${dLy.toFixed(1)} ly &middot; <strong>${fOne.toFixed(1)} Fuel</strong> 1-way (${fRound.toFixed(1)}F RT${burn === 100 ? ` · ${fPrism.toFixed(1)}F Prism` : ''})${liveStatus}</div>${qsLine}`;
     }
 
-    function selectStar(s, panTo = false) {
+    function selectStar(s, panTo = false, showCard = true) {
       selectedStar = s;
-      if (panTo && s) {
-        flyTo(s.x, s.y, Math.max(cam.zoom, 2.2), 400);
-      }
+      if (panTo && s) flyTo(s.x, s.y, Math.max(cam.zoom, 2.4), 400);
+      const ins = document.getElementById('inspector');
+      if (showCard && !lrsOpen) ins.classList.remove('hidden');
+
       const hidden = isSpoiledHidden(s);
       document.getElementById('ins-name').textContent = s.name;
       document.getElementById('ins-coords').textContent = fmtCoord(s.x, s.y);
@@ -1089,26 +1746,24 @@
       document.getElementById('btn-toggle-visited').textContent = isVisited(s) ? '★ Visited' : 'Mark Visited';
       document.getElementById('btn-toggle-visited').classList.toggle('active', isVisited(s));
       document.getElementById('ins-note').value = savedState.notes[s.idx] || '';
+      document.getElementById('btn-set-autopilot').classList.toggle('hidden', !isLiveConnected());
 
       updateRouteBox(s);
 
       if (hidden) {
-        document.getElementById('ins-desc').textContent = `Explorer Mode active — mark this star Visited or disable Explorer Mode to reveal hidden planetary telemetry. Sector: ${s.region || 'Stillness Frontier'}.`;
+        document.getElementById('ins-desc').textContent = `Fog-of-War active — fly within ${getScannerRangeUnits() / 10} ly for Long-Range Scanner telemetry, mark Visited, or switch to Full Atlas. Sector: ${s.region}.`;
         document.getElementById('ins-reward').style.display = 'none';
-        document.getElementById('ins-planets').innerHTML = `<span class="p-chip">${(s.planets || []).length} uncharted planet(s)</span>`;
+        document.getElementById('ins-planets').innerHTML = `<span class="p-chip">${(s.planets || []).length} unscanned orbit(s)</span>`;
       } else {
         const descParts = [];
         if (s.role) descParts.push(s.role);
         if (s.notes) descParts.push(s.notes);
-        descParts.push(`Sector: ${s.region || 'Stillness Frontier'} · ${(s.planets || []).length} planet(s).`);
+        descParts.push(`${COLOR_NAMES[s.color] || 'White'} ${SIZE_NAMES[s.size] || 'Dwarf'} · ${s.region} · ${(s.planets || []).length} world(s).`);
         document.getElementById('ins-desc').textContent = descParts.join(' ');
         const rew = document.getElementById('ins-reward');
-        if (s.reward) {
-          rew.style.display = 'block';
-          rew.textContent = s.reward;
-        } else {
-          rew.style.display = 'none';
-        }
+        if (s.reward) { rew.style.display = 'block'; rew.textContent = s.reward; }
+        else rew.style.display = 'none';
+
         const pWrap = document.getElementById('ins-planets');
         pWrap.innerHTML = (s.planets || []).map((pt, idx) => {
           let cls = 'p-chip';
@@ -1116,8 +1771,7 @@
           else if (pt === 'Obsidian Black World') cls += ' obsidian';
           else if (pt === 'Rainbow World') cls += ' rainbow';
           else if (RICH_TYPES.has(pt)) cls += ' rich';
-          const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][idx] || `${idx + 1}`;
-          return `<span class="${cls}">${roman}: ${pt}</span>`;
+          return `<span class="${cls}" data-pidx="${idx}" title="Click to inspect in Long-Range Scanner">${ROMAN[idx] || idx + 1}: ${pt}</span>`;
         }).join('');
       }
 
@@ -1128,12 +1782,202 @@
       draw();
     }
 
+    /* ==================== Interactive Long-Range Scanner Deck ==================== */
+    function openLrsForStar(star, planetIdx = 0) {
+      if (!atlas || !star) return;
+      selectedStar = star;
+      lrsCluster = [star, ...atlas.stars
+        .filter(x => x.idx !== star.idx)
+        .sort((a, b) => distUnits(star, a) - distUnits(star, b))
+        .slice(0, 7)];
+      lrsClusterPos = 0;
+      lrsSelectedPlanet = planetIdx;
+      lrsOpen = true;
+      document.getElementById('lrs-deck').classList.remove('hidden');
+      document.getElementById('inspector').classList.add('hidden');
+      document.getElementById('btn-lrs-toggle').classList.add('active');
+      renderLrsDetails();
+      draw();
+    }
+
+    function closeLrs() {
+      lrsOpen = false;
+      document.getElementById('lrs-deck').classList.add('hidden');
+      document.getElementById('btn-lrs-toggle').classList.remove('active');
+      if (selectedStar) document.getElementById('inspector').classList.remove('hidden');
+    }
+
+    function renderLrsDetails() {
+      const s = lrsCluster[lrsClusterPos];
+      if (!s) return;
+      selectedStar = s;
+      const scanned = isSystemScanned(s);
+      const ref = getShipPoint();
+      const dLy = distUnits(ref, s);
+      const burn = isLiveConnected() ? (liveNav.fuelBurnPct || 100) : 100;
+      const fOne = fuelCost(dLy, burn);
+      const spec = `${COLOR_NAMES[s.color] || 'White'} ${SIZE_NAMES[s.size] || 'Dwarf'}`;
+      const rangeLy = getScannerRangeUnits() / 10;
+
+      document.getElementById('lrs-eyebrow').textContent = scanned
+        ? `LONG-RANGE SCANNER · ACTIVE LOCK (${lrsClusterPos + 1}/${lrsCluster.length}) · ${s.region.toUpperCase()}`
+        : `LONG-RANGE SCANNER · BEYOND ${rangeLy} LY RANGE (${lrsClusterPos + 1}/${lrsCluster.length})`;
+      document.getElementById('lrs-title').textContent = `${s.name} (${fmtCoord(s.x, s.y)})`;
+      document.getElementById('lrs-kpi-dist').textContent = `${dLy.toFixed(1)} ly`;
+      document.getElementById('lrs-kpi-fuel').textContent = `${fOne.toFixed(1)}F / ${(fOne * 2).toFixed(1)}F`;
+      document.getElementById('lrs-kpi-spec').textContent = spec;
+
+      document.getElementById('btn-lrs-autopilot').classList.toggle('hidden', !isLiveConnected());
+      document.getElementById('btn-lrs-reveal-all').classList.toggle('hidden', scanned);
+      document.getElementById('btn-lrs-pin').textContent = isPinned(s) ? '★ Unpin Star' : 'Pin Star';
+
+      const pList = document.getElementById('lrs-planet-list');
+      const pCard = document.getElementById('lrs-planet-card');
+
+      if (!scanned) {
+        document.getElementById('lrs-scope-caption').textContent = `Signal attenuated beyond ${rangeLy} ly LRS radius`;
+        pList.innerHTML = `<div class="lrs-planet-row" style="color:#fbbf24;cursor:default;">Orbital manifest locked under Fog-of-War</div>`;
+        pCard.innerHTML = `
+          <h5><span>Signal Beyond LRS Perimeter</span><span style="color:#fbbf24;">${dLy.toFixed(1)} ly &gt; ${rangeLy} ly</span></h5>
+          <p style="color:var(--muted);">Fly within <strong>${rangeLy} ly</strong> (or install <strong>Precursor Astrolabe Mk I / Mk II</strong> at Trader Krell to extend LRS to 180 / 240 ly) for live orbital mineral &amp; anomaly telemetry — or switch to <strong>Full Atlas</strong>.</p>
+        `;
+        drawLrsScope();
+        return;
+      }
+
+      const planets = s.planets || [];
+      if (lrsSelectedPlanet >= planets.length) lrsSelectedPlanet = 0;
+      document.getElementById('lrs-scope-caption').textContent = planets.length
+        ? `${planets.length} orbit(s) locked · Click any world to inspect`
+        : 'Empty stellar orbit — no planetary bodies';
+
+      pList.innerHTML = planets.length
+        ? planets.map((pt, i) => {
+            const pv = planetVisual(pt);
+            return `
+              <div class="lrs-planet-row ${i === lrsSelectedPlanet ? 'active' : ''}" data-lrs-p="${i}">
+                <span style="display:flex;align-items:center;gap:7px;">
+                  <span class="lrs-planet-dot" style="background:${pv.color};box-shadow:0 0 6px ${pv.color};"></span>
+                  <strong>${ROMAN[i] || i + 1}:</strong> ${pt}
+                </span>
+                <span style="font-size:10px;color:var(--muted);">${pv.min > 75 ? 'RICH' : (pv.min === 0 ? 'GAS' : 'STD')}</span>
+              </div>
+            `;
+          }).join('')
+        : `<div class="lrs-planet-row" style="cursor:default;color:var(--muted);">No planets orbiting this star.</div>`;
+
+      if (planets.length > 0) {
+        const pt = planets[lrsSelectedPlanet];
+        const pv = planetVisual(pt);
+        const extra = (lrsSelectedPlanet === 0 && s.reward) ? `<div style="margin-top:5px;color:#fde68a;">${s.reward}</div>` : '';
+        pCard.innerHTML = `
+          <h5><span>${ROMAN[lrsSelectedPlanet]} · ${pt}</span><span style="color:${pv.color};font-size:10.5px;">${pv.tag}</span></h5>
+          <div class="meter-row"><span style="width:54px;">Minerals</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.min}%;background:#38bdf8;"></div></div><span>${pv.min}%</span></div>
+          <div class="meter-row"><span style="width:54px;">Bio-Data</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.bio}%;background:#34d399;"></div></div><span>${pv.bio}%</span></div>
+          <div style="color:var(--muted);margin-top:4px;">${pv.note}</div>
+          ${extra}
+        `;
+      } else {
+        pCard.innerHTML = `<h5><span>${s.name}</span><span>${spec}</span></h5><div style="color:var(--muted);">${s.notes || 'Deep-space navigational waypoint.'}</div>`;
+      }
+      drawLrsScope();
+    }
+
+    function drawLrsScope() {
+      const s = lrsCluster[lrsClusterPos];
+      if (!s || !lrsOpen) return;
+      const dpr = window.devicePixelRatio || 1;
+      const sw = lrsCanvas.clientWidth || 236, sh = lrsCanvas.clientHeight || 236;
+      if (lrsCanvas.width !== Math.round(sw * dpr) || lrsCanvas.height !== Math.round(sh * dpr)) {
+        lrsCanvas.width = Math.round(sw * dpr);
+        lrsCanvas.height = Math.round(sh * dpr);
+      }
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.clearRect(0, 0, sw, sh);
+
+      const cx = sw / 2, cy = sh / 2 - 4;
+      const scanned = isSystemScanned(s);
+      const starCol = STAR_COLORS[s.color] || '#f8fafc';
+      const starR = s.size === 2 ? 15 : (s.size === 1 ? 11 : 8);
+
+      // Crosshair & scope reticle
+      lctx.strokeStyle = 'rgba(45, 212, 191, 0.14)';
+      lctx.lineWidth = 1;
+      lctx.beginPath(); lctx.moveTo(cx - 102, cy); lctx.lineTo(cx + 102, cy); lctx.stroke();
+      lctx.beginPath(); lctx.moveTo(cx, cy - 102); lctx.lineTo(cx, cy + 102); lctx.stroke();
+      lctx.strokeStyle = 'rgba(45, 212, 191, 0.28)';
+      lctx.beginPath(); lctx.arc(cx, cy, 100, 0, Math.PI * 2); lctx.stroke();
+
+      // Rotating radar sweep wedge
+      lctx.save();
+      const g = lctx.createRadialGradient(cx, cy, 6, cx, cy, 100);
+      g.addColorStop(0, 'rgba(45, 212, 191, 0.02)');
+      g.addColorStop(1, scanned ? 'rgba(45, 212, 191, 0.18)' : 'rgba(251, 191, 36, 0.16)');
+      lctx.fillStyle = g;
+      lctx.beginPath();
+      lctx.moveTo(cx, cy);
+      lctx.arc(cx, cy, 100, sweepAngle * 1.4 - 0.55, sweepAngle * 1.4);
+      lctx.closePath();
+      lctx.fill();
+      lctx.restore();
+
+      lrsPlanetHitTargets = [];
+
+      if (scanned) {
+        const planets = s.planets || [];
+        for (let i = 0; i < planets.length; i++) {
+          const orad = planets.length === 1 ? 54 : (28 + (i / (planets.length - 1)) * 66);
+          const pv = planetVisual(planets[i]);
+          const isSelP = i === lrsSelectedPlanet;
+          const ang = (s.x * 0.05 + i * 1.52) + sweepAngle * (0.24 / (1 + i * 0.35));
+          const px = cx + Math.cos(ang) * orad;
+          const py = cy + Math.sin(ang) * orad;
+
+          lctx.strokeStyle = isSelP ? 'rgba(94, 234, 212, 0.72)' : 'rgba(148, 163, 184, 0.22)';
+          lctx.lineWidth = isSelP ? 1.5 : 1;
+          lctx.beginPath(); lctx.arc(cx, cy, orad, 0, Math.PI * 2); lctx.stroke();
+
+          if (isSelP) {
+            lctx.strokeStyle = '#ffffff';
+            lctx.lineWidth = 1.6;
+            lctx.beginPath(); lctx.arc(px, py, pv.r + 4.5, 0, Math.PI * 2); lctx.stroke();
+          }
+          lctx.fillStyle = pv.color;
+          lctx.beginPath(); lctx.arc(px, py, pv.r, 0, Math.PI * 2); lctx.fill();
+          lctx.strokeStyle = pv.ring;
+          lctx.lineWidth = 1;
+          lctx.beginPath(); lctx.arc(px, py, pv.r, 0, Math.PI * 2); lctx.stroke();
+
+          lctx.font = '700 9px ui-monospace, Menlo, monospace';
+          lctx.fillStyle = isSelP ? '#fff' : '#cbd5e1';
+          lctx.fillText(ROMAN[i] || String(i + 1), px + pv.r + 3, py + 3);
+          lrsPlanetHitTargets.push({ i, x: px, y: py, r: pv.r + 8 });
+        }
+      } else {
+        for (const rr of [34, 66]) {
+          lctx.strokeStyle = 'rgba(251, 191, 36, 0.22)';
+          lctx.setLineDash([4, 4]);
+          lctx.beginPath(); lctx.arc(cx, cy, rr, 0, Math.PI * 2); lctx.stroke();
+          lctx.setLineDash([]);
+        }
+      }
+
+      // Star Corona + Core
+      const sg = lctx.createRadialGradient(cx, cy, 1, cx, cy, starR * 2.2);
+      sg.addColorStop(0, '#ffffff');
+      sg.addColorStop(0.4, starCol);
+      sg.addColorStop(1, 'transparent');
+      lctx.fillStyle = sg;
+      lctx.beginPath(); lctx.arc(cx, cy, starR * 2.2, 0, Math.PI * 2); lctx.fill();
+      lctx.fillStyle = starCol;
+      lctx.beginPath(); lctx.arc(cx, cy, starR, 0, Math.PI * 2); lctx.fill();
+    }
+
     function renderList() {
       if (!atlas) return;
+      const refPt = isLiveConnected() ? getShipPoint() : originStar;
       const list = atlas.stars.filter(matchesFilter).sort((a, b) => {
-        if (sortMode === 'distance' && originStar) {
-          return distUnits(originStar, a) - distUnits(originStar, b);
-        }
+        if (sortMode === 'distance' && refPt) return distUnits(refPt, a) - distUnits(refPt, b);
         if (sortMode === 'name') return a.name.localeCompare(b.name);
         const d = starPriority(a) - starPriority(b);
         return d !== 0 ? d : a.name.localeCompare(b.name);
@@ -1141,7 +1985,7 @@
       document.getElementById('st-shown').textContent = list.length;
       const box = document.getElementById('star-list');
       box.innerHTML = list.slice(0, 260).map(s => {
-        const distHtml = originStar ? `<span class="dist-tag">${distUnits(originStar, s).toFixed(0)}ly</span>` : '';
+        const distHtml = refPt ? `<span class="dist-tag">${distUnits(refPt, s).toFixed(0)}ly</span>` : '';
         const hidden = isSpoiledHidden(s);
         const subText = hidden ? `${s.region || 'Uncharted Frontier'}` : (s.role || (s.planets || []).slice(0, 3).join(', '));
         return `
@@ -1153,49 +1997,256 @@
             <div class="star-sub">${renderBadges(s)}${subText}</div>
           </div>
         `;
-      }).join('') + (list.length > 260 ? `<div class="star-sub" style="padding:8px;text-align:center;">Showing first 260 of ${list.length} systems — use search to narrow.</div>` : '');
+      }).join('') + (list.length > 260 ? `<div class="star-sub" style="padding:8px;text-align:center;">Showing first 260 of ${list.length} — use search to narrow.</div>` : '');
     }
 
     function showTooltip(mx, my, star, portal) {
-      if (!star && !portal) {
-        tooltipEl.style.display = 'none';
-        return;
-      }
+      if (!star && !portal) { tooltipEl.style.display = 'none'; return; }
       const rect = canvas.getBoundingClientRect();
       let html = '';
       if (star) {
         const hidden = isSpoiledHidden(star);
-        const dLine = originStar && originStar.idx !== star.idx
-          ? `<div class="tt-fuel">From ${originStar.name}: ${distUnits(originStar, star).toFixed(1)} ly · ${fuelCost(distUnits(originStar, star)).toFixed(1)} Fuel</div>`
+        const ref = isLiveConnected() ? { name: liveNav.shipName || 'Ship', x: liveNav.shipX, y: liveNav.shipY, idx: -1 } : originStar;
+        const dLine = ref && ref.idx !== star.idx
+          ? `<div class="tt-fuel">From ${ref.name}: ${distUnits(ref, star).toFixed(1)} ly · ${fuelCost(distUnits(ref, star), isLiveConnected() ? (liveNav.fuelBurnPct || 100) : 100).toFixed(1)}F</div>`
           : '';
         html = `
           <div class="tt-title">${star.name}</div>
-          <div class="tt-coord">${fmtCoord(star.x, star.y)} · ${star.region || 'Stillness Frontier'}</div>
-          <div class="tt-meta">${hidden ? 'Explorer Mode: Uncharted System' : (star.role || (star.planets || []).slice(0, 3).join(', '))}</div>
+          <div class="tt-coord">${fmtCoord(star.x, star.y)} · ${COLOR_NAMES[star.color]} ${SIZE_NAMES[star.size]}</div>
+          <div class="tt-meta">${hidden ? 'Fog-of-War: Click or press L for Long-Range Scanner' : (star.role || (star.planets || []).slice(0, 3).join(', '))}</div>
           ${dLine}
         `;
       } else if (portal) {
         html = `
           <div class="tt-title">QuasiSpace Portal QS-${String.fromCharCode(65 + portal.id)}</div>
           <div class="tt-coord">${fmtCoord(portal.x, portal.y)}</div>
-          <div class="tt-meta">Near ${portal.near}. Enter via Pale Door Key (1F with Anchor Core / 3F prototype).</div>
+          <div class="tt-meta">Near ${portal.near}. Exit shortcut via Pale Door Key.</div>
         `;
       }
       tooltipEl.innerHTML = html;
       tooltipEl.style.display = 'block';
-      const left = Math.min(rect.width - 270, Math.max(10, mx + 16));
-      const top = Math.min(rect.height - 110, Math.max(10, my - 12));
-      tooltipEl.style.left = `${left}px`;
-      tooltipEl.style.top = `${top}px`;
+      tooltipEl.style.left = `${Math.min(rect.width - 270, Math.max(10, mx + 16))}px`;
+      tooltipEl.style.top = `${Math.min(rect.height - 110, Math.max(10, my - 12))}px`;
     }
 
-    // Sidebar & Inspector events
+    /* ==================== Live 2-Way Game Sync Channel ==================== */
+    let navChannel = null;
+    try { navChannel = new BroadcastChannel(NAV_CHANNEL_NAME); } catch (_) {}
+
+    function sendGameCommand(payload) {
+      if (navChannel) navChannel.postMessage(payload);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(payload, window.location.origin);
+      }
+    }
+
+    function applyLiveNavSnapshot(data) {
+      if (!data || typeof data !== 'object') return;
+      const wasConnected = isLiveConnected();
+      liveNav = data;
+      liveNavLastAt = Date.now();
+      liveVisitedSet = new Set(Array.isArray(data.visited) ? data.visited : []);
+      liveMarkedSet = new Set(Array.isArray(data.marked) ? data.marked : []);
+      liveDimmedSet = new Set(Array.isArray(data.dimmed) ? data.dimmed : []);
+
+      const pill = document.getElementById('live-sync-pill');
+      const txt = document.getElementById('live-sync-text');
+      const shipJumpBtn = document.getElementById('btn-jump-ship');
+      const hudLrs = document.getElementById('hud-lrs-stat');
+
+      if (data.active) {
+        pill.classList.add('online');
+        const fNow = (data.fuel / 100).toFixed(1);
+        const fCap = (data.fuelCap / 100).toFixed(0);
+        const lrsLy = Math.round((data.scannerRange || 1200) / 10);
+        txt.textContent = `LIVE · ${data.shipName || 'Vindicator'} · ${data.hudDateStr || ''} · ${fNow}/${fCap}F · LRS ${lrsLy}ly`;
+        if (hudLrs) hudLrs.textContent = `LRS ${lrsLy}ly${data.astrolabeLevel >= 2 ? ' (Mk II)' : (data.astrolabeLevel === 1 ? ' (Mk I)' : '')}`;
+        shipJumpBtn.classList.remove('hidden');
+
+        if (!wasConnected) {
+          // Default to Fog-of-War when synced with a live campaign (unless user manually picked a mode)
+          if (!userPickedMode) setViewMode('fog', false);
+          if (atlas && data.curStarIdx >= 0) {
+            const curS = atlas.stars.find(x => x.idx === data.curStarIdx);
+            if (curS) originStar = curS;
+          }
+        }
+        updateVisitedPill();
+        document.getElementById('btn-set-autopilot').classList.toggle('hidden', false);
+        document.getElementById('btn-lrs-autopilot').classList.toggle('hidden', false);
+        if (selectedStar) updateRouteBox(selectedStar);
+        if (lrsOpen && lrsCluster.length) renderLrsDetails();
+      } else {
+        pill.classList.remove('online');
+        txt.textContent = 'STANDALONE · Seed 215908';
+        shipJumpBtn.classList.add('hidden');
+      }
+    }
+
+    if (navChannel) {
+      navChannel.onmessage = (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'nav-state') applyLiveNavSnapshot(msg.data);
+        else if (msg.type === 'nav-ack' && msg.message) showToast(msg.message);
+      };
+    }
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== window.location.origin) return;
+      const msg = ev.data || {};
+      if (msg.type === 'nav-state') applyLiveNavSnapshot(msg.data);
+      else if (msg.type === 'nav-ack' && msg.message) showToast(msg.message);
+    });
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === LIVE_NAV_KEY && ev.newValue) {
+        try {
+          const parsed = JSON.parse(ev.newValue);
+          if (parsed && parsed.ts && (Date.now() - parsed.ts) < 10000) applyLiveNavSnapshot(parsed.data);
+        } catch (_) {}
+      }
+    });
+
+    // Embedded drawer UI adaptation
+    if (IS_EMBEDDED) {
+      document.getElementById('btn-header-launch').classList.add('hidden');
+      document.getElementById('btn-popout-tab').classList.remove('hidden');
+      document.getElementById('btn-close-embedded').classList.remove('hidden');
+      document.getElementById('btn-close-embedded').addEventListener('click', () => {
+        sendGameCommand({ type: 'close-atlas-drawer' });
+      });
+      setViewMode('fog', false);
+    }
+
+    /* ==================== Event Listeners ==================== */
+    document.getElementById('btn-sidebar-toggle').addEventListener('click', (ev) => {
+      const lay = document.getElementById('main-layout');
+      lay.classList.toggle('sidebar-collapsed');
+      ev.currentTarget.classList.toggle('active', !lay.classList.contains('sidebar-collapsed'));
+      setTimeout(draw, 200);
+    });
+
+    document.getElementById('view-mode-bar').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.seg-btn');
+      if (btn) setViewMode(btn.dataset.mode, true);
+    });
+
+    document.getElementById('btn-layers-toggle').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      document.getElementById('layers-popover').classList.toggle('hidden');
+    });
+    document.addEventListener('click', (ev) => {
+      if (!ev.target.closest('.layers-wrap')) {
+        document.getElementById('layers-popover').classList.add('hidden');
+      }
+    });
+
+    ['regions', 'grid', 'fuel', 'lrs', 'portals', 'spheres', 'labels'].forEach(key => {
+      document.getElementById(`lay-${key}`).addEventListener('change', (ev) => {
+        layers[key] = ev.target.checked;
+        draw();
+      });
+    });
+
+    document.getElementById('fuel-ring').addEventListener('change', (ev) => {
+      fuelRingAmount = Number(ev.target.value) || 0;
+      draw();
+    });
+
+    document.getElementById('btn-lrs-toggle').addEventListener('click', () => {
+      if (lrsOpen) closeLrs();
+      else {
+        const target = selectedStar || originStar || (atlas && atlas.stars[0]);
+        if (target) openLrsForStar(target, 0);
+      }
+    });
+    document.getElementById('btn-ins-lrs').addEventListener('click', () => {
+      if (selectedStar) openLrsForStar(selectedStar, 0);
+    });
+    document.getElementById('btn-lrs-close').addEventListener('click', closeLrs);
+    document.getElementById('btn-lrs-prev').addEventListener('click', () => {
+      if (!lrsCluster.length) return;
+      lrsClusterPos = (lrsClusterPos + lrsCluster.length - 1) % lrsCluster.length;
+      lrsSelectedPlanet = 0;
+      renderLrsDetails();
+      flyTo(lrsCluster[lrsClusterPos].x, lrsCluster[lrsClusterPos].y, Math.max(cam.zoom, 3.0), 320);
+    });
+    document.getElementById('btn-lrs-next').addEventListener('click', () => {
+      if (!lrsCluster.length) return;
+      lrsClusterPos = (lrsClusterPos + 1) % lrsCluster.length;
+      lrsSelectedPlanet = 0;
+      renderLrsDetails();
+      flyTo(lrsCluster[lrsClusterPos].x, lrsCluster[lrsClusterPos].y, Math.max(cam.zoom, 3.0), 320);
+    });
+    document.getElementById('btn-lrs-zoom-in').addEventListener('click', () => {
+      const s = lrsCluster[lrsClusterPos];
+      if (s) flyTo(s.x, s.y, 7.2, 420);
+    });
+    document.getElementById('btn-lrs-reveal-all').addEventListener('click', () => {
+      setViewMode('full', true);
+      showToast('Full Atlas enabled — all orbital scans revealed');
+    });
+    document.getElementById('lrs-planet-list').addEventListener('click', (ev) => {
+      const row = ev.target.closest('.lrs-planet-row[data-lrs-p]');
+      if (!row) return;
+      lrsSelectedPlanet = Number(row.dataset.lrsP);
+      renderLrsDetails();
+    });
+    lrsCanvas.addEventListener('click', (ev) => {
+      const r = lrsCanvas.getBoundingClientRect();
+      const mx = ev.clientX - r.left, my = ev.clientY - r.top;
+      for (const t of lrsPlanetHitTargets) {
+        if (Math.hypot(mx - t.x, my - t.y) <= t.r) {
+          lrsSelectedPlanet = t.i;
+          renderLrsDetails();
+          break;
+        }
+      }
+    });
+
+    function plotAutopilotInGame(s) {
+      if (!s) return;
+      sendGameCommand({ type: 'set-autopilot', x: s.x, y: s.y, name: s.name });
+      showToast(`Autopilot plotted in game: ${s.name} (${fmtCoord(s.x, s.y)})`);
+    }
+    document.getElementById('btn-set-autopilot').addEventListener('click', () => plotAutopilotInGame(selectedStar));
+    document.getElementById('btn-lrs-autopilot').addEventListener('click', () => plotAutopilotInGame(lrsCluster[lrsClusterPos]));
+
+    function togglePinInGame(s) {
+      if (!s) return;
+      if (isLiveConnected()) {
+        sendGameCommand({ type: 'toggle-marker', starIdx: s.idx, name: s.name });
+        if (liveMarkedSet.has(s.idx)) liveMarkedSet.delete(s.idx);
+        else liveMarkedSet.add(s.idx);
+        showToast(`${liveMarkedSet.has(s.idx) ? 'Pinned' : 'Unpinned'} ${s.name} on in-game StarMap`);
+      } else {
+        if (liveMarkedSet.has(s.idx)) liveMarkedSet.delete(s.idx);
+        else liveMarkedSet.add(s.idx);
+        showToast(`${liveMarkedSet.has(s.idx) ? 'Pinned' : 'Unpinned'} ${s.name}`);
+      }
+      renderList();
+      if (lrsOpen) renderLrsDetails();
+      draw();
+    }
+    document.getElementById('btn-lrs-pin').addEventListener('click', () => togglePinInGame(lrsCluster[lrsClusterPos]));
+
+    document.getElementById('btn-close-inspector').addEventListener('click', () => {
+      document.getElementById('inspector').classList.add('hidden');
+    });
+    document.getElementById('btn-orbit-zoom').addEventListener('click', () => {
+      if (selectedStar) flyTo(selectedStar.x, selectedStar.y, 7.2, 420);
+    });
+    document.getElementById('ins-planets').addEventListener('click', (ev) => {
+      const chip = ev.target.closest('.p-chip[data-pidx]');
+      if (chip && selectedStar) openLrsForStar(selectedStar, Number(chip.dataset.pidx));
+    });
+
     document.getElementById('star-list').addEventListener('click', (ev) => {
       const row = ev.target.closest('.star-row');
       if (!row || !atlas) return;
-      const idx = Number(row.dataset.idx);
-      const s = atlas.stars.find(x => x.idx === idx);
-      if (s) selectStar(s, true);
+      const s = atlas.stars.find(x => x.idx === Number(row.dataset.idx));
+      if (s) {
+        selectStar(s, true, !lrsOpen);
+        if (lrsOpen) openLrsForStar(s, 0);
+      }
     });
 
     document.getElementById('filter-bar').addEventListener('click', (ev) => {
@@ -1207,69 +2258,29 @@
       draw();
     });
 
-    document.getElementById('sort-mode').addEventListener('change', (ev) => {
-      sortMode = ev.target.value;
-      renderList();
-    });
-
-    document.getElementById('search').addEventListener('input', (ev) => {
-      searchQuery = ev.target.value || '';
-      renderList();
-      draw();
-    });
-
-    document.getElementById('fuel-ring').addEventListener('change', (ev) => {
-      fuelRingAmount = Number(ev.target.value) || 0;
-      draw();
-    });
-
-    document.getElementById('btn-legend-toggle').addEventListener('click', (ev) => {
-      const lg = document.getElementById('map-legend');
-      lg.classList.toggle('hidden');
-      ev.currentTarget.classList.toggle('active', !lg.classList.contains('hidden'));
-    });
-
-    document.getElementById('btn-explorer-mode').addEventListener('click', (ev) => {
-      explorerMode = !explorerMode;
-      ev.currentTarget.textContent = explorerMode ? 'Explorer Mode: ON' : 'Explorer Mode: OFF';
-      ev.currentTarget.classList.toggle('active', explorerMode);
-      renderList();
-      if (selectedStar) selectStar(selectedStar, false);
-      draw();
-    });
+    document.getElementById('sort-mode').addEventListener('change', (ev) => { sortMode = ev.target.value; renderList(); });
+    document.getElementById('search').addEventListener('input', (ev) => { searchQuery = ev.target.value || ''; renderList(); draw(); });
 
     document.getElementById('btn-set-origin').addEventListener('click', () => {
       if (!selectedStar) return;
       originStar = selectedStar;
       renderList();
-      selectStar(selectedStar, false);
+      selectStar(selectedStar, false, true);
     });
-
     document.getElementById('btn-copy-coords').addEventListener('click', (ev) => {
       if (!selectedStar) return;
       const txt = `${selectedStar.name} (${fmtCoord(selectedStar.x, selectedStar.y)})`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      }
-      const b = ev.currentTarget;
-      const old = b.textContent;
-      b.textContent = 'Copied!';
-      setTimeout(() => { b.textContent = old; }, 1100);
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast(`Copied ${txt}`);
     });
-
     document.getElementById('btn-toggle-visited').addEventListener('click', () => {
       if (!selectedStar) return;
       if (savedState.visited[selectedStar.idx]) delete savedState.visited[selectedStar.idx];
       else savedState.visited[selectedStar.idx] = true;
       persistState();
       renderList();
-      selectStar(selectedStar, false);
+      selectStar(selectedStar, false, true);
     });
-
-    document.getElementById('btn-focus-star').addEventListener('click', () => {
-      if (selectedStar) flyTo(selectedStar.x, selectedStar.y, Math.max(cam.zoom, 2.8), 380);
-    });
-
     document.getElementById('ins-note').addEventListener('input', (ev) => {
       if (!selectedStar) return;
       const v = ev.target.value;
@@ -1278,67 +2289,71 @@
       persistState();
     });
 
-    // Quick-Jump Sector Buttons
     document.getElementById('sector-jumps').addEventListener('click', (ev) => {
       const btn = ev.target.closest('.jump-btn');
       if (!btn || !atlas) return;
       const key = btn.dataset.jump;
       document.querySelectorAll('#sector-jumps .jump-btn').forEach(b => b.classList.toggle('active', b === btn));
-      if (key === 'galaxy') flyTo(5000, 5000, 1.0);
+      if (key === 'ship' && isLiveConnected()) flyTo(liveNav.shipX, liveNav.shipY, 3.2);
+      else if (key === 'galaxy') flyTo(5000, 5000, 1.0);
       else if (key === 'lantern') {
         const l = atlas.stars.find(s => s.plot === 1);
-        if (l) { selectStar(l, false); flyTo(l.x, l.y, 2.5); }
+        if (l) { selectStar(l, false, true); flyTo(l.x, l.y, 2.8); }
       }
-      else if (key === 'still') flyTo(5000, 7400, 1.85);
-      else if (key === 'chime') flyTo(7800, 3550, 2.0);
-      else if (key === 'foundry') flyTo(4200, 3200, 2.1);
-      else if (key === 'echo') flyTo(1450, 3350, 2.0);
-      else if (key === 'reefs') flyTo(1400, 1000, 2.2);
+      else if (key === 'still') flyTo(5000, 7400, 1.9);
+      else if (key === 'chime') flyTo(7800, 3550, 2.1);
+      else if (key === 'foundry') flyTo(4200, 3200, 2.2);
+      else if (key === 'echo') flyTo(1450, 3350, 2.1);
+      else if (key === 'reefs') flyTo(1400, 1000, 2.3);
       else if (key === 'nearest-krell') {
-        const ref = selectedStar || originStar || { x: 1752, y: 1450 };
-        const krells = atlas.stars.filter(s => s.category === 'krell');
-        krells.sort((a, b) => distUnits(ref, a) - distUnits(ref, b));
-        if (krells[0]) selectStar(krells[0], true);
+        const ref = getShipPoint();
+        const krells = atlas.stars.filter(s => s.category === 'krell').sort((a, b) => distUnits(ref, a) - distUnits(ref, b));
+        if (krells[0]) selectStar(krells[0], true, true);
       }
     });
 
-    document.getElementById('btn-zoom-in').addEventListener('click', () => flyTo(cam.cx, cam.cy, cam.zoom * 1.45, 220));
-    document.getElementById('btn-zoom-out').addEventListener('click', () => flyTo(cam.cx, cam.cy, cam.zoom / 1.45, 220));
+    document.getElementById('btn-zoom-in').addEventListener('click', () => flyTo(cam.cx, cam.cy, cam.zoom * 1.5, 220));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => flyTo(cam.cx, cam.cy, cam.zoom / 1.5, 220));
     document.getElementById('btn-zoom-reset').addEventListener('click', () => flyTo(5000, 5000, 1.0, 320));
+    document.getElementById('zoom-slider').addEventListener('input', (ev) => {
+      anim = null;
+      cam.zoom = Math.max(0.8, Math.min(14, Number(ev.target.value) / 10));
+      draw();
+    });
 
-    // Wheel zoom centered on cursor
     canvas.addEventListener('wheel', (ev) => {
       ev.preventDefault();
       anim = null;
       const rect = canvas.getBoundingClientRect();
       const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
       const before = screenToWorld(mx, my);
-      const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18;
-      cam.zoom = Math.max(0.75, Math.min(9, cam.zoom * factor));
+      const factor = ev.deltaY < 0 ? 1.2 : 1 / 1.2;
+      cam.zoom = Math.max(0.8, Math.min(14, cam.zoom * factor));
       const after = screenToWorld(mx, my);
       cam.cx = Math.max(0, Math.min(10000, cam.cx + before.x - after.x));
       cam.cy = Math.max(0, Math.min(10000, cam.cy + before.y - after.y));
       draw();
     }, { passive: false });
 
-    // Double-click canvas to zoom smoothly into location
     canvas.addEventListener('dblclick', (ev) => {
       const rect = canvas.getBoundingClientRect();
-      const wpt = screenToWorld(ev.clientX - rect.left, ev.clientY - rect.top);
-      flyTo(wpt.x, wpt.y, Math.min(8, cam.zoom * 1.85), 320);
+      const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      if (hoveredStar) {
+        flyTo(hoveredStar.x, hoveredStar.y, Math.max(6.5, cam.zoom * 1.6), 360);
+        openLrsForStar(hoveredStar, 0);
+      } else {
+        const wpt = screenToWorld(mx, my);
+        flyTo(wpt.x, wpt.y, Math.min(12, cam.zoom * 1.9), 320);
+      }
     });
 
-    // Drag pan + hover detection
     canvas.addEventListener('mousedown', (ev) => {
       anim = null;
       drag = { active: true, x: ev.clientX, y: ev.clientY, cx: cam.cx, cy: cam.cy, moved: false, shift: ev.shiftKey };
     });
 
     window.addEventListener('mousemove', (ev) => {
-      if (miniDrag) {
-        panFromMinimap(ev);
-        return;
-      }
+      if (miniDrag) { panFromMinimap(ev); return; }
       const rect = canvas.getBoundingClientRect();
       const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
       if (drag.active) {
@@ -1348,7 +2363,6 @@
         cam.cx = Math.max(0, Math.min(10000, drag.cx - dx / scale));
         cam.cy = Math.max(0, Math.min(10000, drag.cy + dy / scale));
         tooltipEl.style.display = 'none';
-        draw();
         return;
       }
       if (!atlas || mx < 0 || my < 0 || mx > rect.width || my > rect.height) {
@@ -1356,9 +2370,7 @@
         return;
       }
       const wpt = screenToWorld(mx, my);
-      const cx = Math.max(0, Math.min(10000, wpt.x));
-      const cy = Math.max(0, Math.min(10000, wpt.y));
-      document.getElementById('hud-coord').textContent = `CURSOR: ${fmtCoord(cx, cy)}`;
+      document.getElementById('hud-coord').textContent = fmtCoord(Math.max(0, Math.min(10000, wpt.x)), Math.max(0, Math.min(10000, wpt.y)));
 
       let nearest = null, bestD = 16;
       for (const s of atlas.stars) {
@@ -1367,7 +2379,7 @@
         if (d < bestD) { bestD = d; nearest = s; }
       }
       let nearPortal = null;
-      if (!nearest) {
+      if (!nearest && layers.portals) {
         let bestP = 12;
         for (const pt of atlas.portals || []) {
           const p = worldToScreen(pt.x, pt.y);
@@ -1375,11 +2387,9 @@
           if (d < bestP) { bestP = d; nearPortal = pt; }
         }
       }
-      const changed = (nearest !== hoveredStar || nearPortal !== hoveredPortal);
       hoveredStar = nearest;
       hoveredPortal = nearPortal;
       showTooltip(mx, my, hoveredStar, hoveredPortal);
-      if (changed) draw();
     });
 
     window.addEventListener('mouseup', (ev) => {
@@ -1389,12 +2399,12 @@
           originStar = hoveredStar;
           renderList();
         }
-        selectStar(hoveredStar, false);
+        selectStar(hoveredStar, false, !lrsOpen);
+        if (lrsOpen) openLrsForStar(hoveredStar, 0);
       }
       drag.active = false;
     });
 
-    // Minimap click/drag pan
     function panFromMinimap(ev) {
       const r = miniCanvas.getBoundingClientRect();
       const nx = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
@@ -1402,68 +2412,95 @@
       anim = null;
       cam.cx = nx * 10000;
       cam.cy = (1 - ny) * 10000;
-      draw();
     }
     miniCanvas.addEventListener('mousedown', (ev) => { miniDrag = true; panFromMinimap(ev); });
 
-    // Keyboard shortcuts (WASD / Arrow pan, +/- zoom, 0 reset, / search)
     window.addEventListener('keydown', (ev) => {
-      if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'SELECT')) {
+      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
         if (ev.key === 'Escape') document.activeElement.blur();
         return;
       }
-      if (ev.key === '/') {
-        ev.preventDefault();
-        document.getElementById('search').focus();
+      if (ev.key === 'Escape') {
+        if (lrsOpen) { closeLrs(); return; }
+        if (IS_EMBEDDED) { sendGameCommand({ type: 'close-atlas-drawer' }); return; }
+        document.getElementById('inspector').classList.add('hidden');
         return;
       }
-      if (ev.key === '+' || ev.key === '=') { flyTo(cam.cx, cam.cy, cam.zoom * 1.35, 180); return; }
-      if (ev.key === '-' || ev.key === '_') { flyTo(cam.cx, cam.cy, cam.zoom / 1.35, 180); return; }
+      if (ev.key === '/') { ev.preventDefault(); document.getElementById('search').focus(); return; }
+      if (ev.key === '+' || ev.key === '=') { flyTo(cam.cx, cam.cy, cam.zoom * 1.4, 180); return; }
+      if (ev.key === '-' || ev.key === '_') { flyTo(cam.cx, cam.cy, cam.zoom / 1.4, 180); return; }
       if (ev.key === '0' || ev.key.toLowerCase() === 'r') { flyTo(5000, 5000, 1.0, 280); return; }
+      if (ev.key.toLowerCase() === 'l') {
+        if (lrsOpen) closeLrs();
+        else if (selectedStar || originStar) openLrsForStar(selectedStar || originStar, 0);
+        return;
+      }
+      if (ev.key.toLowerCase() === 'b') { document.getElementById('btn-sidebar-toggle').click(); return; }
+      if (lrsOpen && ev.key === '[') { document.getElementById('btn-lrs-prev').click(); return; }
+      if (lrsOpen && ev.key === ']') { document.getElementById('btn-lrs-next').click(); return; }
       const k = ev.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
         ev.preventDefault();
         keysDown.add(k);
-        startKeyPanLoop();
       }
     });
     window.addEventListener('keyup', (ev) => { keysDown.delete(ev.key.toLowerCase()); });
 
-    let keyLoopActive = false;
-    function startKeyPanLoop() {
-      if (keyLoopActive) return;
-      keyLoopActive = true;
-      function tick() {
-        if (keysDown.size === 0) { keyLoopActive = false; return; }
+    // Smooth animation loop (full rate while animating/panning, ~18fps idle sweep to spare CPU alongside WASM)
+    let lastFrameTs = performance.now();
+    let lastIdleDrawTs = 0;
+    function frameLoop(now) {
+      const perfNow = performance.now();
+      const dt = Math.min(0.1, Math.max(0, (perfNow - lastFrameTs) / 1000));
+      lastFrameTs = perfNow;
+      sweepAngle = (sweepAngle + dt * 0.9) % (Math.PI * 2);
+
+      const activeMotion = Boolean(anim || drag.active || miniDrag || keysDown.size > 0);
+      if (anim) stepAnim();
+      if (keysDown.size > 0) {
         anim = null;
-        const spd = 110 / cam.zoom;
+        if (animTimer) { clearInterval(animTimer); animTimer = null; }
+        const spd = (2400 / cam.zoom) * dt;
         if (keysDown.has('w') || keysDown.has('arrowup')) cam.cy = Math.min(10000, cam.cy + spd);
         if (keysDown.has('s') || keysDown.has('arrowdown')) cam.cy = Math.max(0, cam.cy - spd);
         if (keysDown.has('a') || keysDown.has('arrowleft')) cam.cx = Math.max(0, cam.cx - spd);
         if (keysDown.has('d') || keysDown.has('arrowright')) cam.cx = Math.min(10000, cam.cx + spd);
-        draw();
-        requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+      if (atlas && (activeMotion || (perfNow - lastIdleDrawTs) >= 55)) {
+        lastIdleDrawTs = perfNow;
+        draw();
+      }
+      requestAnimationFrame(frameLoop);
     }
 
-    window.addEventListener('resize', draw);
-
-    // Boot
+    // Boot Atlas
     fetch('/atlas-data.json')
       .then(r => r.json())
       .then(data => {
         atlas = data;
         document.getElementById('st-total').textContent = data.stars.length;
         document.getElementById('st-portals').textContent = (data.portals || []).length;
-        const wonders = data.stars.filter(s => s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow').length;
-        document.getElementById('st-wonders').textContent = wonders;
+        document.getElementById('st-wonders').textContent = data.stars.filter(s => s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow').length;
         updateVisitedPill();
         const lantern = data.stars.find(s => s.plot === 1) || data.stars[0];
         originStar = lantern;
+        selectedStar = lantern;
+
+        // Check if a live game session already broadcast a fresh nav snapshot
+        try {
+          const cached = localStorage.getItem(LIVE_NAV_KEY);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.ts && (Date.now() - parsed.ts) < 10000 && parsed.data?.active) {
+              applyLiveNavSnapshot(parsed.data);
+            }
+          }
+        } catch (_) {}
+        sendGameCommand({ type: 'request-nav-state' });
+
         renderList();
-        if (lantern) selectStar(lantern, false);
-        draw();
+        if (lantern) selectStar(lantern, false, false); // Start clean/uncluttered without blocking bottom-right canvas!
+        requestAnimationFrame(frameLoop);
       })
       .catch(err => {
         document.getElementById('star-list').textContent = 'Failed to load /atlas-data.json: ' + err;

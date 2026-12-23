@@ -1,6 +1,6 @@
-# *UQM: Beyond the Pale Door* — Alpha/Beta `v0.21` Walkthrough
+# *UQM: Beyond the Pale Door* — Alpha/Beta `v0.22` Walkthrough
 
-**Release:** `v0.21` (Alpha/Beta — **`v0.20` Canon Pass** + **`v0.21` Earned Endings & Dynamic Epilogue**, `packVersion: 28`, Voices `v15`, 19 Neural AI Voices)  
+**Release:** `v0.22` (Alpha/Beta — **`v0.20` Canon Pass** + **`v0.21` Earned Endings** + **`v0.22` Tactical StarMap, Long-Range Scanner & Live-Synced Star Atlas**, `packVersion: 28`, Voices `v15`, 19 Neural AI Voices)  
 **Canonical Lore Bible:** [`docs/CANON.md`](docs/CANON.md)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app  
@@ -107,9 +107,11 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 
 ---
 
-## 6. Complete Exact Star Atlas Coordinates (Live Seed `215908`)
+## 6. Tactical StarMap, Long-Range Scanner & Exact Star Atlas Coordinates (`v0.22` · Seed `215908`)
 
-> **Tip:** Open the interactive zoomable/searchable map at **https://uqm-web-new.web.app/atlas.html** or download the printable 2400×1800 poster at **https://uqm-web-new.web.app/img/stillness-frontier-atlas.png**!
+- **In-Game UQM StarMap (`v0.22`):** Opens in decluttered **Clean** mode (`C`/`G` toggles classic grid) with your active **Long-Range Scanner perimeter ring** (`120 ly` Base · `180 ly` Astrolabe Mk I · `240 ly` Astrolabe Mk II). Press **`+`/`-`/`0`** to zoom `1x`–`16x` with priority de-collided star labels, **`L`** (or `Home`) to open the **Native Long-Range Scanner** (live orbital diagram, planet classes, fuel reach computer, `< LEFT/RIGHT >` cluster sweep, `Enter` to lock Autopilot, `P` to pin), and **`M`** to cycle map layers.
+- **2-Way Live-Synced Star Atlas Drawer:** Click **`Star Atlas`** in the top bar while flying (or open **https://uqm-web-new.web.app/atlas.html** in a second tab). Defaults to **Fog-of-War** synced with your live ship position, fuel, visited stars, discovered alien spheres, and LRS range — switch to **Clean** or **Full Atlas** anytime, zoom past `4.5x` for live animated **Orbital System Views**, open the interactive **Long-Range Scanner Deck**, and click **`Plot Autopilot in Game`** to lock your course directly into the running engine!
+- **Printable High-Res Poster:** Download the 2400×1800 chart at **https://uqm-web-new.web.app/img/stillness-frontier-atlas.png**.
 
 ### Main Campaign Hubs & Key Systems
 

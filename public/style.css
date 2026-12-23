@@ -1861,3 +1861,34 @@ kbd {
   .music-dropzone { flex-direction: column; align-items: flex-start; }
   .lander-grid { grid-template-columns: 1fr; }
 }
+
+/* Live-Synced In-Game Tactical Star Atlas Overlay Drawer (v0.22) */
+.atlas-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(2, 6, 16, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.atlas-modal-frame {
+  width: min(1440px, 100%);
+  height: min(92vh, 920px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(45, 212, 191, 0.14);
+  background: #040711;
+}
+
+.atlas-modal-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+

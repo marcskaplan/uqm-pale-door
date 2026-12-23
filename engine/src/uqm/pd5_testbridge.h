@@ -43,6 +43,7 @@ enum
 	PD5_TCMD_DUMP_ATLAS = 26,            /* build exact 502-star + portal JSON atlas on main thread */
 	PD5_TCMD_HAIL_PRECURSOR = 27,        /* jump straight to Under-Space Amber Sanctuary (Archon Vael-Orr) */
 	PD5_TCMD_SET_PD8_FLAG = 28,          /* a1 = PD8/PD11 bitmask, a2 = 1 set / 0 clr */
+	PD5_TCMD_STARMAP_ACTION = 29,        /* a1 = 1 zoomIn, 2 zoomOut, 3 toggleClean, 4 openLRS, 5 closeLRS, 6 cycleLRS, 7 lockLRS */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);
@@ -62,6 +63,13 @@ extern void pd5_test_on_star_loaded (int plotIdx);
 extern void pd5_test_set_interlude_state (int activeInterlude);
 extern void pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 		int numResponses, const char *const *responseTexts);
+
+/* Always-on live navigation telemetry & StarMap sync hooks (v0.22) */
+extern void pd12_set_starmap_state (BOOLEAN inStarMap, int zoom, int mode,
+		BOOLEAN declutter, BOOLEAN lrsOpen, int lrsStarIdx,
+		int cursorX, int cursorY);
+extern BOOLEAN pd12_consume_starmap_dirty (void);
+extern BOOLEAN pd5_test_poll_starmap_action (int *outAction, int *outArg);
 
 /* Command polling hooks for specific game loops */
 extern BOOLEAN pd5_test_has_pending_ip_command (void);
