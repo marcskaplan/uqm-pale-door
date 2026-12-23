@@ -104,7 +104,8 @@ if our Great Chime cannot be mended, the vault must stay shut until the end.
 Where did the Veshari find this Precursor Harmonic Core?
 
 #(GENERAL_INFO_BOMB_1)	utwig-020.ogg
-Long before the Stillness crept across the Drift, our bell-scouts surveyed a hollow Precursor vault on this world.
+Long before the Stillness crept across the Drift, our bell-scouts surveyed a hollow Precursor vault on
+this world.
 Its racks were mostly stripped clean, as if the Precursors departed in haste through the Pale Door.
 Yet inside the deepest tuning cradle lay this singing crystalline sphere --
 a Harmonic Core engineered to shatter dimensional resonance locks.
@@ -147,7 +148,7 @@ I am the Captain of <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_N
 #(WOULD_BE_HAPPY_BUT)	utwig-026.ogg
 We grieve, Sa-Matra Captain! Factor Krag siphoned our Veshari Tuning
 Matrix to balance his frantic pressure-bleed spreadsheets, and the
-Static Cult locked it inside their lullaby jammer at Beta Orionis!
+Static Cult locked it inside their lullaby jammer at Beta Shoalstar!
 Check the Dead Relay audit log, settle with Krag or decode the Cult's
 static -- return our intact Tuning Matrix and the Harmonic Core is yours!
 
@@ -212,21 +213,22 @@ until Korrak thieves pried loose its three crystal nodes and cracked the Anchor 
 Who are your closest allies in the Pale Drift?
 
 #(ABOUT_US_3)	utwig-033.ogg
-The Mycelid Chorus at <% comm.getStarName("Beta Librae", "supox") %> are our oldest partners --
-their roots remember the songs our bells ring! And our sacred Harmonic Core rests at <% comm.getStarName("Zeta Hyades", "bomb") %>.
+The Mycelid Chorus at <% comm.getStarName("Cunning", "supox") %> are our oldest partners --
+their roots remember the songs our bells ring! And our sacred Harmonic Core rests at <% comm.getStarName("Delta Longreach", "bomb") %>.
 
 #(what_about_urquan_1)
 What do you know about the Iron Penitents?
 
 #(ABOUT_URQUAN_1)	utwig-034.ogg
-Grim, armored wardens who arrived from afar and took up watch near <% comm.getConstellation("Arcturus", "burvixese") %>. They follow the Path of the Anchor --
+Grim, armored wardens who arrived from afar and took up watch near <% comm.getConstellation("Tidepool", "burvixese") %> .
+They follow the Path of the Anchor --
 they do not hate us, yet they trust no one until the Threshold is sealed.
 
 #(what_about_urquan_2)
 What do you know about the Stillness and the Threshold?
 
 #(ABOUT_URQUAN_2)	utwig-035.ogg
-Void-Shards gather like icicles around <% comm.getConstellation("Crateris", "samatra") %>.
+Void-Shards gather like icicles around <% comm.getConstellation("Plumbline", "samatra") %>.
 Wherever their hush spreads, stars grow dim and people forget their own children's names.
 
 #(got_ultron)
@@ -278,7 +280,7 @@ The Drift Vanguard
 THE TUNING MATRIX SINGS AGAIN -- AND NOT TOO LOUDLY!! Listen to
 Bell-Spire balance Krag's pressure bleed without waking Below! As
 promised, we transfer the Precursor HARMONIC CORE from
-<% comm.getStarName("Zeta Hyades", "bomb") %> directly aboard your
+<% comm.getStarName("Delta Longreach", "bomb") %> directly aboard your
 Vanguard Mk II right now! Yet beware, Captain: your salvaged keel rings
 at 2155 pitch. The stronger you grow, the clearer Under-Space hears you!
 
@@ -298,7 +300,7 @@ We launch at once to push the Stillness Sphere back and buy you precious months 
 How did the Veshari-Mycelid offensive against the Stillness go?
 
 #(GENERAL_INFO_AFTER_SPACE_1)	utwig-043.ogg
-Our combined fleets swept into <% comm.getConstellation("Horologii", "samatra") %> with bells blazing!
+Our combined fleets swept into <% comm.getConstellation("Plumbline", "samatra") %> with bells blazing!
 Our Resonator shields absorbed the Void-Shards' jagged rift-disks and freezing stasis coronas,
 opening lanes for the Mycelid Spore-Pods to dart inside and shatter dozens of obsidian hulls.
 We pushed the Stillness back across the sector -- yet the price was steep.
@@ -331,7 +333,8 @@ Glad to see Bell-Spire singing again! What's your fleet doing next?
 
 #(GENERAL_INFO_BEFORE_SPACE_1)	utwig-047.ogg
 Every spire on Bell-Spire vibrates with renewed clarity!
-The Great Chime's restored resonance reveals how fast the Stillness Sphere is spreading from the Threshold.
+The Great Chime's restored resonance reveals how fast the Stillness Sphere is spreading from the
+Threshold.
 We are mustering a grand Veshari and Mycelid harmony-armada to strike the Void-Shard patrols directly
 and keep the Drift loud and alive while you gather the remaining Harmonic Anchors!
 
@@ -344,7 +347,7 @@ Our fleet will tip the balance just long enough for you to assemble the coalitio
 Does the Great Chime point to our next step?
 
 #(DO_THIS_BEFORE_SPACE)	utwig-049.ogg
-Claim the Harmonic Core from <% comm.getStarName("Zeta Hyades", "bomb") %> while our Resonators
+Claim the Harmonic Core from <% comm.getStarName("Delta Longreach", "bomb") %> while our Resonators
 and the Mycelid Chorus strike the Void-Shard patrols guarding the Threshold!
 
 #(bye_before_space)
@@ -379,7 +382,7 @@ a rift-engine pulsing straight from Below. If the Void-Shards stabilize it compl
 the Pale Silence will sweep across every star in the cluster in one breath.
 
 #(FLEET_ON_WAY)	utwig-054.ogg
-Our Veshari Resonators are already sweeping toward <% comm.getConstellation("Horologii", "samatra") %>
+Our Veshari Resonators are already sweeping toward <% comm.getConstellation("Plumbline", "samatra") %>
 to lure the Void-Shards away from the Threshold!
 
 #(learn_new_info)
@@ -390,8 +393,8 @@ Our Bell-Makers are still re-tuning our ears to the Chime's upper harmonics.
 Once the spire resonance settles completely, we will share every new overtone we hear.
 
 #(SAMATRA)	utwig-056.ogg
-Our scouts confirm the Threshold rift pulses at <% comm.getStarName("Delta Crateris", "samatra") %>
-in the heart of <% comm.getConstellation("Crateris", "samatra") %>. Strike true with the Harmonic Core!
+Our scouts confirm the Threshold rift pulses at <% comm.getStarName("Alpha Plumbline", "samatra") %>
+in the heart of <% comm.getConstellation("Plumbline", "samatra") %>. Strike true with the Harmonic Core!
 
 #(what_now_homeworld)
 What does the Great Chime advise we do next?
@@ -406,7 +409,8 @@ How is Bell-Spire holding up now that the Great Chime is whole again?
 #(ULTRON_IS_GREAT)	utwig-058.ogg
 If etiquette permitted, I would strap on the Mask of Unrestrained Crystal Cartwheels right now!
 The Great Chime has pushed the Numbness completely off our atmosphere --
-children are singing in the quartz canyons again, and the Mycelids say our overtones reach all the way to Spore-Heart!
+children are singing in the quartz canyons again, and the Mycelids say our overtones reach all the way to
+Spore-Heart!
 Every bell on this world rings your name, Captain.
 
 #(bye_allied_homeworld)
@@ -430,7 +434,8 @@ Resonance and light to you, Captain of the Vanguard!
 
 #(HELLO_BEFORE_KOHRAH_SPACE_1)	utwig-064.ogg
 Oh! Forgive my trembling mask -- it is the Harmonic Savior of Bell-Spire!
-Wait until you see the ceremonial Mask of Eternal Accord our artisans are carving for your Vanguard's bridge!
+Wait until you see the ceremonial Mask of Eternal Accord our artisans are carving for your Vanguard's
+bridge!
 Made from spun singing quartz and Mycelid silver-moss -- it will take years to polish,
 but we already practice saluting it every morning!
 
@@ -445,7 +450,8 @@ Void-Shards and Iron Penitents are trading heavy fire across this whole sector.
 Let our Resonators hold the front while you finish assembling the Anchors!
 
 #(HELLO_DURING_KOHRAH_SPACE_2)	utwig-067.ogg
-Heavy rift-fire ahead, Captain! Our Veshari-Mycelid wing is pinning down the Void-Shard advance right here.
+Heavy rift-fire ahead, Captain! Our Veshari-Mycelid wing is pinning down the Void-Shard advance right
+here.
 We're doing everything we can to stall the Stillness -- get your flagship to the Lattice Forge!
 
 #(HELLO_AFTER_KOHRAH_SPACE_1)	utwig-068.ogg
@@ -477,7 +483,8 @@ The Great Chime rings four clear notes of assent!
 Four Veshari Resonators are breaking orbit right now to join your escort wing!
 
 #(NO_ULTRON_AT_BOMB)	utwig-074.ogg
-Do not bring the Great Chime here -- take it straight to our elders at <% comm.getStarName("Beta Aquarii", "utwig") %> so Bell-Spire can sing again!
+Do not bring the Great Chime here -- take it straight to our elders at <% comm.getStarName("Eta Longreach", "utwig") %> so Bell-Spire can
+sing again!
 
 #(OUT_TAKES)	utwig-075.ogg
 Hello again, bright savior of Bell-Spire!

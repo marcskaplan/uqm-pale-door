@@ -76,8 +76,8 @@ DRAW 1
 WAIT 250
 
 #(Title beat 2)
-TFI Pale Drift 10.1 -- Lantern & Refinery
-An original sequel on UQM 0.8.5
+TFI An original sequel on UQM 0.8.5
+Forty thousand light-years from Sol
 
 #(Wait)
 WAIT 2800

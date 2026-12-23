@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 1: Act I — The Stillness Frontier)
+#(Beyond the Pale Door 5.0 -- Story Interlude 1: Telepathic Call — The Stillness Frontier)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE I:
+TFI ARILOU TELEPATHY:
 THE STILLNESS FRONTIER
 
 #(Hold banner)
@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI As The Lantern shrinks astern,
-its golden light stops feeling
-like a harbor -- more like a ward.
+TFI The moment Vanguard Mk II slips
+into HyperSpace, a quiet voice
+brushes the edge of your mind.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI Along the rim, frontier stars
-are dimming into grey static,
-one by one, as the Drift wakes.
+TFI 'Do not be startled, Captain.
+It is Laleel. Arilou thoughts
+carry farther than radio here.'
 
 #(Wait)
 WAIT 3800
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Right before the airlock sealed,
-Caretaker Laleel lowered her mug
-and gave one quiet warning:
+TFI 'Watch the frontier rim closely:
+stars are dimming into silence
+one by one as something wakes.'
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI 'If your Precursor keel starts
-humming the 2155 note, Captain,
-do not open the airlock.'
+TFI 'And if your Precursor hull
+begins humming the 2155 note,
+Captain -- do not answer it.'
 
 #(Wait)
 WAIT 4000

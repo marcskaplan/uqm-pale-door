@@ -47,7 +47,7 @@ static LOCDATA spahome_desc =
 		SPAHOME_MUSIC, /* AlienAltSong */
 	},
 	SPATHI_HOME_CONVERSATION_PHRASES, /* PlayerPhrases */
-	0, /* NumAnimations (custom Scout Clench Refuge portrait) */
+	14, /* NumAnimations */
 	{ /* AlienAmbientArray (ambient animations) */
 		{
 			1, /* StartIndex */
@@ -173,12 +173,12 @@ static LOCDATA spahome_desc =
 		0, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	{ /* AlienTalkDesc */
-		1, /* StartIndex */
-		3, /* NumFrames */
+	{ /* AlienTalkDesc - empty */
+		0, /* StartIndex */
+		0, /* NumFrames */
 		0, /* AnimFlags */
-		ONE_SECOND / 15, 0, /* FrameRate */
-		ONE_SECOND / 12, 0, /* RestartRate */
+		0, 0, /* FrameRate */
+		0, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
 	NULL, /* AlienNumberSpeech - none */

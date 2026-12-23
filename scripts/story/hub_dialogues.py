@@ -31,8 +31,8 @@ COMMANDER_OVERRIDES = {
     "URQUAN_LEFT": (
         "To seal the Bleed -- and reopen the Long Door Home to Sol -- follow three clear opening leads:\n"
         "1) Equip our Arilou DRIFT REFINERY in OUTFIT VANGUARD so you can refine ore into fuel in deep space.\n"
-        "2) Trade wildlife scans & Rare Worlds with Trader Krell at <% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %> for tech blueprints.\n"
-        "3) Seek the Mycelid Chorus at <% comm.getStarName(\"Beta Librae\", \"supox\") %> and the Veshari at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>\n"
+        "2) Trade wildlife scans & Rare Worlds with Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %> for tech blueprints.\n"
+        "3) Seek the Mycelid Chorus at <% comm.getStarName(\"Cunning\", \"supox\") %> and the Veshari at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>\n"
         "to begin restoring the Five Harmonic Anchors! Tell me, Captain -- how do we answer this darkness?"
     ),
     "cook_their_butts": (
@@ -214,24 +214,24 @@ STARBASE_OVERRIDES = {
     "ALLY_LIKE_SO": (
         "Follow our five Anchor trails in order:\n"
         "1) Fire your Pale Door Key into QuasiSpace to visit the Arilou Watchers at Falayalaralfali.\n"
-        "2) Meet the Mycelids at <% comm.getStarName(\"Beta Librae\", \"supox\") %> & Veshari at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>.\n"
-        "3) Aid Archivist Vance's Androsynth Echoes at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %> and visit Trader Krell at <% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %>!"
+        "2) Meet the Mycelids at <% comm.getStarName(\"Cunning\", \"supox\") %> & Veshari at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>.\n"
+        "3) Aid Archivist Vance's Androsynth Echoes at <% comm.getStarName(\"Threshold Key\", \"syreen\") %> and visit Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>!"
     ),
     "STRONG_LIKE_SO": (
-        "Mine exotic worlds for RU, trade bio-scans to Trader Krell at <% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %> for Precursor hull tech,\n"
+        "Mine exotic worlds for RU, trade bio-scans to Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %> for Precursor hull tech,\n"
         "and unlock allied shipyards by helping the factions of the Pale Drift."
     ),
     "ABOUT_OTHER": (
-        "Several outer constellations near <% comm.getConstellation(\"Giclas\", \"pkunk\") %>, "
+        "Several outer constellations near <% comm.getConstellation(\"Coilreach\", \"pkunk\") %>, "
         "<% comm.swapIfSeeded(\"directly coreward \", \"near the \") %>"
-        "<% comm.getConstellation(\"from\", \"zoqfot\") %>"
-        "<% comm.swapIfSeeded(\" Procyon\", \" constellation\") %>, and "
-        "<% comm.getConstellation(\"Draconis\", \"thraddash\") %> went completely quiet before we arrived.\n"
-        "Their worlds now hold only silent Precursor ruins -- including the Crystal Spindle at <% comm.getStarName(\"Gamma Krueger\", \"pkunk\") %>\n"
-        "and the Resonance Helix at <% comm.getStarName(\"Zeta Draconis\", \"aqua helix\") %>!"
+        "<% comm.getConstellation(\"Lanthorn\", \"zoqfot\") %>"
+        "<% comm.swapIfSeeded(\" Lattice\", \" constellation\") %>, and "
+        "<% comm.getConstellation(\"Shifting\", \"thraddash\") %> went completely quiet before we arrived.\n"
+        "Their worlds now hold only silent Precursor ruins -- including the Crystal Spindle at <% comm.getStarName(\"Beta Coilreach\", \"pkunk\") %>\n"
+        "and the Resonance Helix at <% comm.getStarName(\"Iota Shifting\", \"aqua helix\") %>!"
     ),
     "ABOUT_SHOFIXTI": (
-        "The old outpost near <% comm.getStarName(\"Delta Gorno\", \"shofixti\") %> fell silent to the Bleed long ago.\n"
+        "The old outpost near <% comm.getStarName(\"Iota Wyrmdrift\", \"shofixti\") %> fell silent to the Bleed long ago.\n"
         "Focus on our living allies across the Pale Drift instead, Captain."
     ),
     "ABOUT_YEHAT": (
@@ -240,21 +240,21 @@ STARBASE_OVERRIDES = {
     "ABOUT_ARILOU": (
         "My own people, Captain -- and I will not lie to you about us.\n"
         "Fire your Pale Door Key in HyperSpace to visit Falayalaralfali inside QuasiSpace.\n"
-        "Bring them the Anchor Core from <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> to cut your Key cost to 1 fuel\n"
+        "Bring them the Anchor Core from <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> to cut your Key cost to 1 fuel\n"
         "and claim the Precursor Flare Stabilizer!"
     ),
     "ABOUT_CHENJESU": (
-        "In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName(\"Procyon\", \"chmmr\") %>.\n"
+        "In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %>.\n"
         "Activate the Arilou's Flare Stabilizer in orbit there to awaken them and fuse the Harmonic Core!"
     ),
     "ABOUT_MMRNMHRM": (
-        "The Lattice Architects at <% comm.getStarName(\"Procyon\", \"chmmr\") %> build heavy Conduit sentinels\n"
+        "The Lattice Architects at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> build heavy Conduit sentinels\n"
         "whose Precursor crystal-matrix shares deep roots with your own Vanguard."
     ),
     "ABOUT_SYREEN": (
-        "Archivist Vance and the Androsynth Echoes hide in lead-lined bunkers at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>!\n"
+        "Archivist Vance and the Androsynth Echoes hide in lead-lined bunkers at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>!\n"
         "They escaped the Orz purge through QuasiSpace and hold the Echo Shuttle needed to unlock the Stabilizer Vault\n"
-        "at <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>!"
+        "at <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>!"
     ),
     "ABOUT_URQUAN": (
         "The Iron Penitents! A lost Ur-Quan splinter who swore a Third Doctrine: the Path of the Anchor.\n"
@@ -265,7 +265,7 @@ STARBASE_OVERRIDES = {
         "Those volcanic systems fell silent to the Bleed long ago -- only unguarded Precursor relics remain."
     ),
     "ABOUT_SPATHI": (
-        "Scout Clench's stowaway pod crashed out on Quiet Rim (Planet 6 in this very Lantern system)!\n"
+        "Scout Clench's lookout pod crashed out on Quiet Rim (Planet 6 in this very Lantern system)!\n"
         "Pick him up safely whenever you're ready for a nervous extra escort."
     ),
     "ABOUT_UMGAH": (
@@ -273,24 +273,24 @@ STARBASE_OVERRIDES = {
     ),
     "ABOUT_ANDROSYNTH": (
         "Back in Orion, the Androsynth vanished overnight when their dimensional drives drew the Orz.\n"
-        "Check the ruins near <% comm.getStarName(\"Eta Vulpeculae\", \"androsynth\") %> -- or fly straight to\n"
-        "Archivist Vance's surviving Echo Vault at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>!"
+        "Check the ruins near <% comm.getStarName(\"Gamma Ephemeris\", \"androsynth\") %> -- or fly straight to\n"
+        "Archivist Vance's surviving Echo Vault at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>!"
     ),
     "ABOUT_VUX": (
         "Only silent, Numb ruins remain in those outer lanes. Focus on the living Drift factions instead."
     ),
     "ABOUT_ILWRATH": (
-        "The raiders who once prowled near the Lattice Forge are long gone -- the Forge at <% comm.getStarName(\"Procyon\", \"chmmr\") %> is clear."
+        "The raiders who once prowled near the Lattice Forge are long gone -- the Forge at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> is clear."
     ),
     "ABOUT_PRECURSORS": (
         "Two hundred thousand years ago, the Precursors built ten Rainbow Beacons and Five Harmonic Anchors\n"
-        "to hold back the Stillness. Trader Krell at <% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %>\n"
+        "to hold back the Stillness. Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>\n"
         "pays handsomely for Rainbow World coordinates and sells exact Drift intelligence!"
     ),
     "ABOUT_OLD_RACES": (
-        "Before the Drift fell quiet, an elder race near <% comm.getConstellation(\"Vulpeculae\", \"taalo protector\") %>\n"
-        "forged the Stillness Ward -- visit the Orz at <% comm.getStarName(\"Gamma Vulpeculae\", \"orz\") %> or check\n"
-        "<% comm.getStarName(\"Delta Vulpeculae\", \"taalo protector\") %> to recover it!"
+        "Before the Drift fell quiet, an elder race near <% comm.getConstellation(\"Ephemeris\", \"taalo protector\") %>\n"
+        "forged the Stillness Ward -- visit the Orz at <% comm.getStarName(\"Alpha Ephemeris\", \"orz\") %> or check\n"
+        "<% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %> to recover it!"
     ),
     "ABOUT_ALIENS_ON_EARTH": (
         "For ten thousand years, the Arilou slipped into human skies in silver skiffs -- nudging your curiosity,\n"
@@ -299,17 +299,17 @@ STARBASE_OVERRIDES = {
     ),
     "URQUAN_STARTED_WAR": (
         "The Bleed began long before our fatigue-storm. Centuries ago, a fissure opened near\n"
-        "<% comm.getConstellation(\"Orionis\", \"talking pet\") %>, leaking a cold silence across the outer Drift.\n"
+        "<% comm.getConstellation(\"Shoalstar\", \"talking pet\") %>, leaking a cold silence across the outer Drift.\n"
         "One by one, starfaring cultures forgot why they built starships."
     ),
     "WAR_WAS_LIKE_SO": (
-        "The Iron Penitents fought a desperate holding action across <% comm.getConstellation(\"Luyten\", \"vux\") %>\n"
-        "and <% comm.getConstellation(\"Brahe\", \"mycon\") %>, trying to wall off the expanding Still Zones.\n"
+        "The Iron Penitents fought a desperate holding action across <% comm.getConstellation(\"Alabaster\", \"vux\") %>\n"
+        "and <% comm.getConstellation(\"Shale\", \"mycon\") %>, trying to wall off the expanding Still Zones.\n"
         "Without the Five Harmonic Anchors, even their Anchorite dreadnoughts could only slow the tide."
     ),
     "LOST_WAR_BECAUSE": (
-        "When the Veshari's Great Chime cracked and the signals from <% comm.getStarName(\"Vela\", \"start colony\") %>\n"
-        "and <% comm.getStarName(\"Procyon\", \"chmmr\") %> went dark, Falayalaralfali itself began slipping out of QuasiSpace.\n"
+        "When the Veshari's Great Chime cracked and the signals from <% comm.getStarName(\"Pilotstar\", \"start colony\") %>\n"
+        "and <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> went dark, Falayalaralfali itself began slipping out of QuasiSpace.\n"
         "That is when the Arilou Watchers opened the Pale Door and called your flagship."
     ),
     "AFTER_WAR": (
@@ -341,12 +341,12 @@ STARBASE_OVERRIDES = {
         "Our Skiff bays are fully stocked and ready to fly at your wing, Captain."
     ),
     "STARBASE_BULLETIN_7": (
-        "Priority distress signal! An allied outpost at <% comm.getStarName(\"Alpha Tucanae\", \"zoqfot\") %>\n"
+        "Priority distress signal! An allied outpost at <% comm.getStarName(\"Theta Lanthorn\", \"zoqfot\") %>\n"
         "reports encroaching Stillness raiders and requests immediate Vanguard assistance!"
     ),
     "STARBASE_BULLETIN_8": (
         "Trader Krell's Melnorme Bridge-Ship has broadcast a commercial beacon from\n"
-        "<% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %>. He says he survived the fatigue-storm\n"
+        "<% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>. He says he survived the fatigue-storm\n"
         "with his entire cargo of Precursor tech intact -- and is eager to trade for Drift bio-data!"
     ),
     "STARBASE_BULLETIN_9": (
@@ -362,7 +362,7 @@ STARBASE_OVERRIDES = {
         "Typical Spathi nerves... they may need a stern pep-talk if we want their ships back."
     ),
     "STARBASE_BULLETIN_12": (
-        "We are receiving a broad-beam harmonic transmission from the direction of <% comm.getStarName(\"Rigel\", \"zoq scout\") %>.\n"
+        "We are receiving a broad-beam harmonic transmission from the direction of <% comm.getStarName(\"Epsilon Chisel\", \"zoq scout\") %>.\n"
         "Someone out there is answering the Lantern Accord's call!"
     ),
     "STARBASE_BULLETIN_13": (
@@ -385,7 +385,7 @@ STARBASE_OVERRIDES = {
         "At full resonance, it will shatter the Threshold and seal the Voice of Below forever!"
     ),
     "STARBASE_BULLETIN_22": (
-        "Somber news, Captain. Stillness patrols have overrun the border near <% comm.getConstellation(\"Tucanae\", \"zoqfot\") %>.\n"
+        "Somber news, Captain. Stillness patrols have overrun the border near <% comm.getConstellation(\"Lanthorn\", \"zoqfot\") %>.\n"
         "Time is running short before the Bleed reaches Lantern Point."
     ),
     "ABOUT_PORTAL": (
@@ -424,7 +424,7 @@ STARBASE_OVERRIDES = {
     ),
     "ABOUT_ULTRON_1": (
         "SUBJECT: Great Chime (Partially Restored). DATA: One resonant crystal is seated! Seek the remaining\n"
-        "components -- or consult the Lattice Architects near <% comm.getStarName(\"Procyon\", \"chmmr\") %>."
+        "components -- or consult the Lattice Architects near <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %>."
     ),
     "ABOUT_ULTRON_2": (
         "SUBJECT: Great Chime (Nearly Complete). DATA: Two crystals are singing in unison. Only one final\n"
@@ -490,7 +490,7 @@ STARBASE_OVERRIDES = {
     "what_about_hierarchy": "The Penitents, Stillness & Outer Enclaves.",
     "syreen": "The Androsynth Echoes (Archivist Vance).",
     "urquan": "The Iron Penitents (Third Doctrine).",
-    "spathi": "Scout Clench & the Spathi Stowaways.",
+    "spathi": "Scout Clench & the Spathi Refuge.",
     "new_devices": "Can the Lantern's scholars analyze the Anchors and relics we found?",
     "what_do_now": "Laleel, what should our next move in the Pale Drift be?",
 }
@@ -588,53 +588,53 @@ ARILOU_OVERRIDES = {
     ),
     "give_me_info_2": "What else can you tell us about the other races in the Pale Drift?",
     "ARILOU_HINTS_2": (
-        "Seek the Mycelid Chorus at <% comm.getStarName(\"Beta Librae\", \"supox\") %> for the Cracked Chime\n"
-        "and mend it for the Veshari bell-makers at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>."
+        "Seek the Mycelid Chorus at <% comm.getStarName(\"Cunning\", \"supox\") %> for the Cracked Chime\n"
+        "and mend it for the Veshari bell-makers at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>."
     ),
     "ARILOU_HINTS_3": (
         "Do not confuse the Iron Penitents with the old Ur-Quan masters of Orion.\n"
         "Show them Anchor proof (Stillness Ward, Vault Seal, or Harmonic Core) and swear the Oath of the Anchor!"
     ),
     "ARILOU_HINTS_4": (
-        "Seek Archivist Vance's Androsynth Echoes at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>,\n"
-        "and check the Smiling Reef at <% comm.getStarName(\"Gamma Vulpeculae\", \"orz\") %> for news of the Stillness Ward."
+        "Seek Archivist Vance's Androsynth Echoes at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>,\n"
+        "and check the Smiling Reef at <% comm.getStarName(\"Alpha Ephemeris\", \"orz\") %> for news of the Stillness Ward."
     ),
     "GOT_PART_YET_1": (
-        "Have you recovered the Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>?\n"
+        "Have you recovered the Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>?\n"
         "Bring it through QuasiSpace to Falayalaralfali and we will tune your Key and grant the Flare Stabilizer!"
     ),
     "GOT_PART_YET_2": (
-        "Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>?"
+        "Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>?"
     ),
     "ABOUT_WAR": (
         "While you fought for Sol, the first Still Zones were already dimming stars near "
-        "<% comm.getStarName(\"Delta Gorno\", \"shofixti\") %>. When the fatigue-storm struck,\n"
+        "<% comm.getStarName(\"Iota Wyrmdrift\", \"shofixti\") %>. When the fatigue-storm struck,\n"
         "we seized the only moment we had to pull your Precursor flagship through the Door."
     ),
     "ABOUT_URQUAN": (
-        "The Iron Penitents guard the old vaults near <% comm.getStarName(\"Betelgeuse\", \"syreen\") %> "
-        "and patrol the edge of the Threshold. Their fallen dreadnought at <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> holds an intact Anchor Core."
+        "The Iron Penitents guard the old vaults near <% comm.getStarName(\"Threshold Key\", \"syreen\") %> "
+        "and patrol the edge of the Threshold. Their fallen dreadnought at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> holds an intact Anchor Core."
     ),
     "UMGAH_UNDER_COMPULSION": (
-        "Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName(\"Beta Orionis\", \"talking pet\") %>,\n"
+        "Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>,\n"
         "though only silent glass ruins remain there now."
     ),
     "GO_FIND_OUT": (
-        "Do not waste fuel on dead ruins near <% comm.getStarName(\"Beta Orionis\", \"talking pet\") %>, Captain!\n"
-        "Focus on the Five Harmonic Anchors -- every Anchor restored physically shrinks the Bleed!"
+        "Do not waste fuel chasing static ghosts near <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>, Captain!\n"
+        "Focus on the Harmonic Anchors and Vance's Abyssal Siphon -- every step weakens the Bleed!"
     ),
     "ABOUT_PORTAL": (
         "Your prototype Pale Door Key works, Captain, yet it burns 3 fuel per jump and Falayalaralfali is still\n"
         "drifting! Salvage the intact Precursor Anchor Core from the fallen Penitent dreadnought at\n"
-        "<% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> and bring it here through QuasiSpace.\n"
+        "<% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> and bring it here through QuasiSpace.\n"
         "We will stabilize our eddy, tune your Key to 1 fuel per jump, and grant you the Flare Stabilizer!"
     ),
     "ABOUT_TPET": (
-        "Forget old Orion tricks near <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> -- salvage the Anchor Core there instead,\n"
+        "Forget old Orion tricks near <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> -- salvage the Anchor Core there instead,\n"
         "and win the Iron Penitents honorably with Anchor proof and the Oath of the Anchor!"
     ),
     "PORTAL_AGAIN": (
-        "Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>,\n"
+        "Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>,\n"
         "and we Watchers will upgrade your Pale Door Key to 1 fuel and give you the Flare Stabilizer!"
     ),
     "got_it": "We salvaged the intact Anchor Core from the Penitent dreadnought wreck!",
@@ -645,11 +645,11 @@ ARILOU_OVERRIDES = {
     "GIVE_PORTAL": (
         "It is done! Falayalaralfali is anchored -- the Stillness Sphere is shrinking already!\n"
         "Your Pale Door Key now opens QuasiSpace for just 1 FUEL per jump, AND we have mounted our\n"
-        "Precursor Flare Stabilizer in your Devices bay! Fly to the Lattice Forge at <% comm.getStarName(\"Procyon\", \"chmmr\") %>\n"
+        "Precursor Flare Stabilizer in your Devices bay! Fly to the Lattice Forge at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %>\n"
         "and activate the Flare Stabilizer in orbit to awaken the Lattice Architects!"
     ),
     "APOLOGIZE_AT_HOMEWORLD": (
-        "Even when you strike in confusion, we remember why we brought you here.\n"
+        "Even when you strike in confusion, we remember what draws you across the Drift.\n"
         "Come speak with us peacefully at Falayalaralfali -- enter through your Pale Door Key or the natural\n"
         "Pale Door at <% comm.getPoint(\"43.8 : 637.2\", \"arilou\") %> (open 8 days every month starting the 14th!)."
     ),
@@ -661,48 +661,55 @@ ARILOU_OVERRIDES = {
 
 MELNORME_OVERRIDES = {
     "HELLO_NOW_DOWN_TO_BUSINESS_1": (
-        "Ah! The human ship that just tumbled alone through the Pale Door!\n"
-        "I am Trader Krell, Bridge-Trader of the Melnorme Guild -- forty thousand light-years\n"
-        "past Earth's charts, running the Guild's quiet frontier route, and remarkably well-stocked!\n"
-        "Let us not waste precious fuel on shock: shall we talk Bridge Credits?"
+        "Ah! The lone human vessel that just crossed the Pale Door!\n"
+        "I am Trader Krell, Senior Bridge-Trader of the Melnorme Guild's Deep-Rim Branch.\n"
+        "Notice my sleeker Bridge-Ship and advanced optics? Our Guild spans vast stretches of the galaxy --\n"
+        "the modest trading skiffs Earth met in Orion were merely a frontier outpost.\n"
+        "Now, forty thousand light-years from Sol, shall we talk Bridge Credits?"
     ),
     "HELLO_NOW_DOWN_TO_BUSINESS_2": (
-        "Greetings, Captain of the Vanguard! Trader Krell at your service.\n"
-        "Even out here in the uncharted Pale Drift, information remains the finest currency in any galaxy.\n"
+        "Greetings, Captain of the Vanguard! Trader Krell of the Deep-Rim Melnorme Directorate.\n"
+        "Our Guild is far larger and more widely traveled than humanity ever saw near Sol --\n"
+        "and out here in the Pale Drift, information remains the finest currency in any galaxy.\n"
         "Care to inspect my Bridge-Ship inventory?"
     ),
     "HELLO_NOW_DOWN_TO_BUSINESS_3": (
-        "Well met beyond the Pale Door! Trader Krell here -- sole Melnorme franchise in the Pale Drift.\n"
-        "Bring me biological scans or Rare World coordinates, and I will sell you\n"
-        "exotic tech blueprints and the exact coordinates of every Harmonic Anchor in the cluster!"
+        "Well met beyond the Pale Door! Trader Krell here -- Senior Deep-Rim Melnorme franchise.\n"
+        "Our vessels out here carry far more advanced Precursor archives than our Orion-Arm cousins!\n"
+        "Bring me biological scans or Rare World coordinates, and I will unlock exotic tech blueprints\n"
+        "and exact star coordinates across the entire Pale Drift!"
     ),
     "KNOW_OF_YOU": (
-        "Of course I know your flagship! My Bridge-Ship has traded quietly along these\n"
-        "uncharted QuasiSpace spurs for decades. Watching a single Precursor-rebuilt human\n"
-        "vessel tear through the Pale Door alone was terrifying -- and extraordinarily profitable to log!"
+        "Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race\n"
+        "spread across multiple spiral arms, far beyond the frontier traders Earth met in 2155.\n"
+        "My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --\n"
+        "and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!"
     ),
-    "how_know": "Wait -- how is a Melnorme Bridge-Ship already operating out here in the Pale Drift, Krell?",
+    "how_know": "You're Melnorme -- yet your Bridge-Ship and gear look far more advanced than in Orion!",
     "KNOW_BECAUSE": (
-        "Trade routes, Captain! The Melnorme Guild mapped hidden QuasiSpace trade spurs\n"
-        "into this cluster long before your Pale Door even opened. My Precursor archives\n"
-        "know every Rainbow, Diamond, and Black World in this sector -- for a fair Credit fee!"
+        "Sharp eyes, Captain! Humanity only ever encountered our modest Orion-Arm trading skiffs.\n"
+        "The Melnorme Trader Guild spans tens of thousands of light-years across the galaxy,\n"
+        "and our Deep-Rim Directorate mapped these QuasiSpace spurs long before your rift opened.\n"
+        "Out here we fly next-generation Bridge-Ships -- and stock far rarer Precursor blueprints!"
     ),
-    "what_about_yourselves": "What does the Melnorme Guild know about the Pale Drift?",
+    "what_about_yourselves": "How far does the Melnorme Guild reach -- and what do you know about the Drift?",
     "NO_TALK_ABOUT_OURSELVES": (
-        "Trade secrets are never free, Captain -- even forty thousand light-years from Sol!\n"
-        "Still, I will tell you one thing gratis: the Melnorme have whispered for centuries about a\n"
-        "lost Precursor evacuation trail leading past ten Rainbow Worlds to an Eleventh Beacon.\n"
-        "You just dropped right into its backyard."
+        "Our Guild spreads across spiral arms Earth never charted, Captain -- trade routes older\n"
+        "than human spaceflight! Most Deep-Rim Guild secrets cost Bridge Credits, of course,\n"
+        "yet I will tell you one thing gratis: our senior archivists have whispered for centuries\n"
+        "about ten Rainbow Beacons leading past this cluster to an Eleventh Beacon!"
     ),
     "HELLO_AND_DOWN_TO_BUSINESS_1": "Welcome back to Krell's Bridge-Ship! Ready to trade Drift data for Precursor tech?",
     "HELLO_AND_DOWN_TO_BUSINESS_2": "Ah, my favorite noisy customer! The Stillness hasn't dulled your appetite for bargains, I hope?",
     "HELLO_AND_DOWN_TO_BUSINESS_3": "Greetings, Captain! Fresh Pale Drift charts and rare Anchor telemetry await.",
-    "HELLO_AND_DOWN_TO_BUSINESS_4": "Trader Krell at your service! Still collecting biological scans and Rainbow Beacon coordinates?",
+    "HELLO_AND_DOWN_TO_BUSINESS_4": "Trader Krell at your service! Still collecting biological scans and Rare World coordinates?",
     "HELLO_AND_DOWN_TO_BUSINESS_5": "Well met in the mist, Captain! Let us balance our Bridge Credit ledgers.",
     "TRADING_INFO": (
-        "I buy Pale Drift lifeform scans and Rare World coordinates for Bridge Credits.\n"
-        "Spend your Credits on emergency fuel, 13 tiers of exotic ship blueprints (unlocked at\n"
-        "The Lantern's Outfit bay!), or exact star coordinates across the Drift!"
+        "I buy Pale Drift bio-scans plus all twenty-six rare survey worlds!\n"
+        "Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.\n"
+        "Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.\n"
+        "Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.\n"
+        "Open WONDERS & RU for clues or Credit exchange -- or HULL BAY to swap hulls!"
     ),
     "BUY_OR_SELL": "Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?",
     "FRIENDLY_GOODBYE": "Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!",
@@ -711,74 +718,72 @@ MELNORME_OVERRIDES = {
     "name_3": "The Resonance Fleet",
     "name_4": "The Drift Vanguard",
     "OK_BUY_EVENT_1": (
-        "ANCHOR INTEL -- GREAT CHIME CRYSTALS: While <% comm.getStarName(\"Delta Gorno\", \"shofixti\") %> and "
-        "<% comm.getStarName(\"Alpha Cerenkov\", \"maidens\") %> went silent under the Stillness,\n"
-        "two missing Great Chime crystals lie unguarded in silent ruins at <% comm.getStarName(\"Gamma Krueger\", \"pkunk\") %> (Crystal Spindle)\n"
-        "and <% comm.getStarName(\"Zeta Draconis\", \"aqua helix\") %> (Resonance Helix) -- both near QuasiSpace portals!"
+        "SIPHON INTEL -- THE DEAD RELAY: Before judging Factor Krag at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>,\n"
+        "land on the ruined listening relay at <% comm.getStarName(\"Gamma Tidepool\", \"burvixese\") %>.\n"
+        "Its black-box carrier log exposes why the Veshari Tuning Matrix was siphoned -- and who forced Krag's hand!"
     ),
     "OK_BUY_EVENT_2": (
-        "ANCHOR INTEL -- THE THRESHOLD: The epicentre of the Bleed -- THE THRESHOLD --\n"
-        "is anchored at <% comm.getStarName(\"Delta Crateris\", \"samatra\") %> inside the <% comm.getConstellation(\"Crateris\", \"samatra\") %> constellation.\n"
-        "Do not assault it without the amplified Harmonic Core and the Iron Penitents' Oath!"
+        "THRESHOLD INTEL -- ALPHA PLUMBLINE: The visible spire of the Bleed\n"
+        "looms at <% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %> inside <% comm.getConstellation(\"Plumbline\", \"samatra\") %>.\n"
+        "Yet my Deep-Rim sensors read it as a hollow projection cast up from Under-Space itself!"
     ),
     "OK_BUY_EVENT_3": (
-        "ANCHOR INTEL -- STILLNESS WARD & OATH: Forget the dead ruins at <% comm.getConstellation(\"Orionis\", \"talking pet\") %>.\n"
-        "Recover the Stillness Ward at <% comm.getStarName(\"Delta Vulpeculae\", \"taalo protector\") %> (near the Smiling Reef)\n"
-        "and present Anchor proof to any Iron Penitent patrol to swear the Oath of the Anchor!"
+        "WARD & MEMBRANE INTEL: The Static Cult runs its Hijack Jammer from <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>.\n"
+        "Meanwhile, over at <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %>, an Iron Penitent patrol guards an Orz door\n"
+        "holding the Phase Membrane Archivist Vance needs to forge your second Portal Spawner!"
     ),
     "OK_BUY_EVENT_4": (
-        "ANCHOR INTEL -- QUASISPACE HIGHWAY: You already carry the prototype Pale Door Key (3 fuel/jump)!\n"
-        "Jump straight into QuasiSpace to visit Falayalaralfali -- or use the natural Pale Door "
-        "<% comm.swapIfSeeded(\"between the \", \"near the \") %>"
-        "<% comm.getConstellation(\"Chandrasekhar and Columbae\", \"arilou\") %>"
-        "<% comm.swapIfSeeded(\" constellations\", \" constellation\") %> (open 8 days monthly starting the 14th)!"
+        "QUASISPACE HIGHWAY: You already carry the prototype Pale Door Key (3 fuel per jump)!\n"
+        "Jump into QuasiSpace to visit Falayalaralfali -- or use the natural Pale Door\n"
+        "near <% comm.getConstellation(\"Falayward\", \"arilou\") %> (open 8 days every month starting the 14th)!"
     ),
     "OK_BUY_EVENT_5": (
-        "ANCHOR INTEL -- ANCHOR CORE & FLARE STABILIZER: A fallen Penitent dreadnought at "
-        "<% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> holds an intact Anchor Core.\n"
-        "Deliver it through QuasiSpace to Falayalaralfali to cut Pale Door Key jumps to 1 fuel AND gain the Flare Stabilizer!"
+        "BLACK BOX & ANCHOR CORE: A fallen Iron Penitent dreadnought at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>\n"
+        "holds BOTH a Fatigue Black Box for Archivist Vance AND an intact Precursor Anchor Core.\n"
+        "Deliver the Anchor Core to Falayalaralfali to cut Pale Door Key jumps down to 1 fuel!"
     ),
     "OK_BUY_EVENT_6": (
-        "ANCHOR INTEL -- LATTICE ARCHITECTS: While <% comm.getStarName(\"Beta Corvi\", \"slylandro\") %> fell silent,\n"
-        "the Precursor Lattice Architects wait in stasis at <% comm.getStarName(\"Procyon\", \"chmmr\") %>.\n"
-        "Activate the Arilou's Flare Stabilizer in orbit there to wake them and fuse the Harmonic Core!"
+        "LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers wait in orbit at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %>.\n"
+        "Orbit any TWO Precursor Rainbow Worlds across the Drift to capture Twin Lattice Frequencies --\n"
+        "that signal wakes the Architects automatically so they can fuse your Harmonic Core!"
     ),
     "OK_BUY_EVENT_7": (
-        "ANCHOR INTEL -- GREAT CHIME & HARMONIC CORE: Get the Cracked Chime from the Mycelids at <% comm.getStarName(\"Beta Librae\", \"supox\") %>,\n"
-        "buy the Chime Sphere on Korrak Prime in <% comm.swapIfSeeded(\"Algol, Almagest, and the \", \"the \") %>"
-        "<% comm.getConstellation(\"Persei\", \"druuge\") %> (<% comm.getStarName(\"Zeta Persei\", \"druuge\") %>, 2,500 RU), collect Spindle & Helix,\n"
-        "then bring the restored Chime to <% comm.getConstellation(\"Aquarii\", \"utwig\") %> to unlock the Harmonic Core at <% comm.getStarName(\"Zeta Hyades\", \"bomb\") %>!"
+        "VESHARI TUNING MATRIX & CORE: Check the Dead Relay at <% comm.getStarName(\"Gamma Tidepool\", \"burvixese\") %>,\n"
+        "confront Factor Krag at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>, then settle with the Static Cult\n"
+        "at <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %> -- or deal with Krag directly.\n"
+        "Return the Tuning Matrix to <% comm.getConstellation(\"Longreach\", \"utwig\") %> to claim the Harmonic Core at <% comm.getStarName(\"Delta Longreach\", \"bomb\") %>!"
     ),
     "OK_BUY_EVENT_8": (
-        "ANCHOR INTEL -- ANDROSYNTH ECHOES & VAULT: Visit Archivist Vance at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>,\n"
-        "verify the Iron Penitent Stabilizer Vault at <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>,\n"
-        "and return with her Echo Shuttle to unseal it -- while the Veshari at <% comm.getConstellation(\"Aquarii\", \"utwig\") %> rally your fleet!"
+        "ANDROSYNTH ECHOES & ABYSSAL SIPHON: Visit Archivist Vance at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>\n"
+        "and inspect the Frozen Ark at <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %> plus Echo Vault at <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>.\n"
+        "Bring Vance 2 Fatigue Black Boxes and the Orz Phase Membrane to forge the Abyssal Siphon!"
     ),
     "OK_BUY_ALIEN_RACE_5": (
-        "KORRAK SYNDICATE: Loud scrap-lords at <% comm.getStarName(\"Zeta Persei\", \"druuge\") %>.\n"
-        "They hold the Veshari Chime Sphere and will sell it cleanly for 2,500 RU -- zero crew lost!"
+        "KORRAK SYNDICATE: Bureaucratic smelter-brokers at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>.\n"
+        "Factor Krag hoards fuel and quotes Section 4 tariffs -- yet his ledgers may be the only valve\n"
+        "keeping the Stillness Frontier from collapsing under Siphon pressure!"
     ),
     "OK_BUY_ALIEN_RACE_8": (
-        "LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers at <% comm.getStarName(\"Procyon\", \"chmmr\") %>.\n"
-        "Awaken them with the Arilou's Flare Stabilizer so they can fuse the Harmonic Core into your Vanguard!"
+        "LATTICE ARCHITECTS: Dormant crystalline Precursor caretakers at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %>.\n"
+        "Sync two Rainbow Beacon Worlds to wake them and fuse the Harmonic Core onto your flagship!"
     ),
     "OK_BUY_ALIEN_RACE_11": (
-        "ARILOU WATCHERS: Their TrueSpace sanctuary Falayalaralfali lies inside QuasiSpace (natural door near "
-        "<% comm.getConstellation(\"Columbae\", \"arilou\") %>).\n"
-        "Bring them the Anchor Core from <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> for 1-fuel jumps and the Flare Stabilizer!"
+        "ARILOU WATCHERS: Their sanctuary Falayalaralfali sits inside QuasiSpace, reachable via your Pale Door Key\n"
+        "or the monthly rift near <% comm.getConstellation(\"Falayward\", \"arilou\") %>.\n"
+        "Bring them the Anchor Core from <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> for 1-fuel jumps!"
     ),
     "OK_BUY_ALIEN_RACE_14": (
-        "SPATHI REFUGE: An older Spathi Retreat Flotilla holed up on a moon near "
-        "<% comm.getStarName(\"Epsilon Gruis\", \"spathi\") %>, broadcasting fake max-power warning buoys -- "
-        "and brand-new 2159 stowaway Scout Clench crashed on Quiet Rim!"
+        "SPATHI REFUGE: An older Spathi Retreat Flotilla slipped through a shimmer years ago and dug bunkers\n"
+        "near <% comm.getStarName(\"Delta Threshold\", \"spathi\") %> -- posting poor Scout Clench on Quiet Rim as their lookout!"
     ),
     "OK_BUY_ALIEN_RACE_15": (
-        "ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>.\n"
-        "They hold the Echo Shuttle to unseal the Stabilizer Vault at <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>!"
+        "ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>.\n"
+        "Bring her two Fatigue Black Boxes and an Orz Phase Membrane so she can open Faraday Chamber Zero\n"
+        "and braid Portal Spawner #2 -- the Abyssal Siphon!"
     ),
     "OK_BUY_HISTORY_1": (
         "PRECURSOR EVACUATION TRAIL: Two hundred thousand years ago, the Precursors did not vanish by whim.\n"
-        "They detected the first hairline fracture into Below and seeded ten Rainbow Beacons across our arm --\n"
+        "They detected the first hairline fracture into Below and seeded ten Rainbow Beacons across space --\n"
         "leading outward toward an Eleventh Rainbow World beyond the Pale Drift."
     ),
     "OK_BUY_HISTORY_2": (
@@ -792,13 +797,13 @@ MELNORME_OVERRIDES = {
         "Witnessing the Bleed, they swore a Third Doctrine: the Path of the Anchor."
     ),
     "OK_BUY_HISTORY_4": (
-        "THE STILLNESS WARD: An extinct Drift civilization at <% comm.getStarName(\"Delta Vulpeculae\", \"taalo protector\") %>\n"
-        "crafted a neural-static torus that renders starship crews immune to Below's mental hush --\n"
-        "and proves your Oath to the Iron Penitents and Lattice Architects!"
+        "THE UNDER-SPACE DOOR: Over at <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %>,\n"
+        "Iron Penitents quarantine an ancient rift seam where the Orz slip upward from Below.\n"
+        "Clear that patrol and the Orz will grant you the Phase Membrane needed to survive Under-Space!"
     ),
     "OK_BUY_HISTORY_9": (
-        "THE THRESHOLD: Inside <% comm.getConstellation(\"Crateris\", \"samatra\") %> (<% comm.getStarName(\"Delta Crateris\", \"samatra\") %>)\n"
-        "lies the corrupted containment spire. Unite the Five Anchors and fuse the Harmonic Core to seal Below forever!"
+        "THE THRESHOLD: Inside <% comm.getConstellation(\"Plumbline\", \"samatra\") %> (<% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %>)\n"
+        "hangs the Shadow Mirage -- while the True Threshold Heart waits deep inside Under-Space at 500.0 : 615.0!"
     ),
 }
 

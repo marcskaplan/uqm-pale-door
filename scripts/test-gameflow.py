@@ -833,7 +833,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st_w["hintTier"] == 1, f"Expected hintTier=1, got {st_w}"
             # Cash 500 Guild Credits -> +5,000 Lantern RU!
             ru_pre_cash = st_w["ru"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('Cash 500')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('500 Credits')")
             time.sleep(0.5)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
             page.evaluate(f"() => window.__uqmTest.waitFor(s => s.ru >= {ru_pre_cash + 5000}, 12000)")
@@ -1035,22 +1035,35 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
 
-            # Hail Trader Krell -> sell Diamond World (+750 Cr) -> BUY TECHNOLOGY -> buy Tier 1!
+            # Hail Trader Krell -> verify Deep-Rim Melnorme greeting/lore, paginated Trade Menu, sell Diamond World & buy Tech #1!
             page.evaluate("() => window.__uqmTest.enterPlotStar(8)")
             wait_skip_i("s => s.loadedPlotIdx === 8 && s.inIpFlight")
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
             st_k10 = wait_for_comm_responses(page, 25.0)
+            print(f"  Trader Krell first-meet responses: {st_k10['responses']}")
+            assert any("Melnorme Guild" in r for r in st_k10["responses"]), f"Missing Deep-Rim Melnorme option: {st_k10['responses']}"
+            prev_r = st_k10["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Melnorme Guild')")
+            st_k10 = wait_comm_changed(prev_r)
+            page.screenshot(path=str(shots_dir / "29a_pd10_2_krell_deeprim.png"))
+            print("  Verified Deep-Rim Melnorme Guild lore explanation!")
             for _ in range(4):
                 if any("WONDERS & RU" in r for r in st_k10["responses"]):
                     break
                 prev_r = st_k10["responses"]
+                if any("far more advanced" in r for r in prev_r):
+                    page.evaluate("() => window.__uqmTest.chooseResponse('far more advanced')")
+                    st_k10 = wait_comm_changed(prev_r)
+                    print("  Verified Krell Bridge-Ship vs Orion-Arm skiff lore!")
+                    continue
                 idx_open = next(
-                    (i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()),
+                    (i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower() or "hail in peace" in r.lower()),
                     0,
                 )
                 page.evaluate("(i) => window.__uqmTest.chooseResponse(i)", idx_open)
                 time.sleep(0.35)
                 st_k10 = wait_comm_changed(prev_r)
+            page.screenshot(path=str(shots_dir / "29b_pd10_2_krell_trade_menu.png"))
             prev_r = st_k10["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('WONDERS & RU')")
             st_k10 = wait_comm_changed(prev_r)
@@ -1069,6 +1082,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.chooseResponse('ship blueprints')")
             st_tech = wait_comm_changed(prev_r)
             print(f"  Trader Krell Tech offer: {st_tech['responses']}")
+            page.screenshot(path=str(shots_dir / "29c_pd10_2_krell_buy_tech.png"))
             prev_r = st_tech["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Upload the blueprint')")
             st_bought = page.evaluate("() => window.__uqmTest.waitFor(s => s.krellTechCount >= 1, 15000)")
@@ -1076,6 +1090,23 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st_bought.get("krellTechCount", 0) >= 1, f"Expected krellTechCount >= 1 after buying tech, got {st_bought}"
             assert st_bought.get("unlockedHullModules", 0) > 5, f"Expected >5 unlocked hull modules after Krell tech purchase, got {st_bought}"
             page.screenshot(path=str(shots_dir / "29_pd10_krell_tech_earned.png"))
+            # Exit Krell cleanly (skip next tech offer if shown -> Time to cast off) and verify classic Spathi Refuge!
+            st_post_buy = wait_for_comm_responses(page, 18.0)
+            if any("Skip that blueprint" in r for r in st_post_buy["responses"]):
+                prev_r = st_post_buy["responses"]
+                page.evaluate("() => window.__uqmTest.chooseResponse('Skip that blueprint')")
+                st_post_buy = wait_comm_changed(prev_r)
+            page.evaluate("() => window.__uqmTest.chooseResponse('Time to cast off')")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+            # Visit classic Spathi Refuge (plot 5 = Delta Threshold) to confirm restored classic portrait & animations!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(5)")
+            st_sp_sys = wait_skip_i("s => s.loadedPlotIdx === 5 && s.inIpFlight && s.planetCount > 0")
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_sp_sys['plotPlanet']}, {st_sp_sys['plotMoon']})")
+            st_sp = wait_for_comm_responses(page, 25.0)
+            print(f"  Classic Spathi Refuge comms active! voice='{st_sp['lastVoiceClip']}' responses={len(st_sp['responses'])}")
+            page.screenshot(path=str(shots_dir / "29d_pd10_2_classic_spathi.png"))
 
             # 5C. Verify Interactive 502-Star Galaxy Atlas Web App (/atlas.html)
             page = fresh_page()

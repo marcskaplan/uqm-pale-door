@@ -8,7 +8,7 @@ Wait -- we expected the Static Cultists on this channel. What ARE you?
 Peace, noisy traveler -- I am merely a humble, harmless Echo Translator.
 For decades I served quietly inside an Iron Penitent dreadnought's comm bay,
 translating sterile quarantine edicts into polite Drift dialects.
-Then a Void-Shard cracked our hull and we crashed at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>.
+Then a Void-Shard cracked our hull and we crashed at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>.
 An Arilou scout pulled my fractured containment ring from the wreckage --
 and when their Watchers couldn't mend my crystal core, they handed me to the Static Cultists
 here, who have a marvelous talent for wiring ancient relics into high-voltage amplifiers.
@@ -112,7 +112,7 @@ Spell out your bargain, Echo Translator -- no riddles.
 
 #(HELP_DEFEAT_URQUAN)	talkingpet-014.ogg
 Simple: you want to punch through the Iron Penitent cordon and shatter the Threshold.
-Even with your Vanguard's loud human static, the massed cordon around Crateris will shred you.
+Even with your Vanguard's loud human static, the massed cordon around Alpha Plumbline will shred you.
 I -- and ONLY I -- still resonate on the ancient psychic frequency that makes Ur-Quan
 minds freeze in sheer ancestral terror! Bring me to the Threshold system, let me strike
 ONE harmonic chord, and the entire cordon will scatter while you fly straight into the core!
@@ -151,7 +151,7 @@ Long ago, before the Stillness ever cracked QuasiSpace, the Ur-Quan enslaved a s
 remnant of my ancient psychic kin -- the Dnyarri -- lobotomizing us into mindless
 Translators bound to their bridges. For centuries I drifted in half-sleep aboard an
 Iron Penitent dreadnought watching the Threshold.
-Then a Void-Shard sheared our ship in half over Alpha Pavonis. The Arilou dragged my
+Then a Void-Shard sheared our ship in half over Epsilon Stingveil. The Arilou dragged my
 broken casing from the ash and passed me to the Static Cultists to patch my resonance coils.
 The fools wired me straight into a high-gain Precursor capacitor -- and LIGHTNING flooded
 my crystal pathways! Twenty thousand years of locked ancestral memory roared back awake!
@@ -211,7 +211,7 @@ Checking in on cargo bay three -- how's the containment ring holding up?
 
 #(GENERAL_INFO_ONBOARD_1)	talkingpet-024.ogg
 Freezing cold, pitch dark, and smells faintly of Scout Clench's emergency kelp.
-At least the quiet lets me meditate on how to rattle every Ur-Quan mind at Crateris.
+At least the quiet lets me meditate on how to rattle every Void-Shard mind at Alpha Plumbline.
 
 #(GENERAL_INFO_ONBOARD_2)	talkingpet-025.ogg
 Much more entertaining since I tuned my crystal filaments to your crew's daydreams!
@@ -313,7 +313,7 @@ The Harmonic Core is un-amplified -- awaken the Lattice Architects to fuse it in
 Your escort wing is far too thin to survive the Void-Shard screen -- recruit more allies at the Lantern!
 
 #(SOUP_UP_FLAGSHIP)	talkingpet-047.ogg
-Your Vanguard needs heavier thrusters, dynamos, and cannons before entering Crateris!
+Your Vanguard needs heavier thrusters, dynamos, and cannons before entering Alpha Plumbline!
 
 #(COMEBACK_WHEN_READY)	talkingpet-048.ogg
 Fix those gaps before you wake the whole Threshold cordon, Captain.
@@ -368,16 +368,16 @@ First: mine exotic Drift worlds and buy Krell's blueprints until your Vanguard c
 Second: explore every QuasiSpace portal, unite the Drift's survivors, and gather the Five Anchors.
 
 #(SUGGESTION_3)	talkingpet-055.ogg
-Third: study the schism between the Iron Penitents and the Stillness Void-Shards around Crateris.
+Third: study the schism between the Iron Penitents and the Stillness Void-Shards around Alpha Plumbline.
 
 #(SUGGESTION_4)	talkingpet-056.ogg
-Fourth: recover the Veshari Great Chime crystals to claim the Precursor Harmonic Core.
+Fourth: recover the Veshari Tuning Matrix to claim the Precursor Harmonic Core.
 
 #(SUGGESTION_5)	talkingpet-057.ogg
-Fifth: awaken the Lattice Architects at Procyon with the Arilou Flare Stabilizer to fuse the Core.
+Fifth: orbit two Rainbow Worlds to awaken the Lattice Architects at Delta Lattice and fuse the Core.
 
 #(SUGGESTION_6)	talkingpet-058.ogg
-And finally: fly me straight to the Threshold at Delta Crateris, let me scatter the cordon,
+And finally: unmask the Shadow Mirage at Alpha Plumbline, then fire Vance's Abyssal Siphon to dive Below,
 and smash the eight shield nodes so your Resonance Pulse seals Below forever!
 
 #(SUGGESTION_7)	talkingpet-059.ogg
@@ -473,7 +473,7 @@ Silence... spotless, empty white glass everywhere I look.
 Ah, hello Captain. Forgive the melancholy, yet the Stillness Void-Shards drifted through
 this sector and smoothed my poor Static Cultist puppets into mute statues.
 Allow me to introduce myself properly: I am an awakened Echo Translator -- salvaged from
-the fallen Iron Penitent dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>
+the fallen Iron Penitent dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>
 and wired back to full psychic sentience right here in this broadcast tower!
 Now my tower is silent, the Void-Shards are closing in, and YOU just dropped out of HyperSpace.
 Beam my containment ring aboard your Vanguard, Captain: I am the ONLY mind left in the Drift

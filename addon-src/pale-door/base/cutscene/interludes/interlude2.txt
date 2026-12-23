@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 2: Act II — The Siphon Conspiracy)
+#(Beyond the Pale Door 5.0 -- Story Interlude 2: The Siphon Conspiracy)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE II:
+TFI RECOVERED LOG:
 THE SIPHON CONSPIRACY
 
 #(Hold banner)

@@ -40,8 +40,8 @@ WAVE7_LANDER_OVERLAYS = {
             "CONTROLLED BLEED-OFF -- DO NOT SEND SOME FANCY ORION-ARM HERO TO...'\n\n"
             "[SIGNAL CUTOUT -- 4.2 SECONDS OF DEAD SILENCE]\n"
             "At timestamp 04:19, an unknown ping answers from BELOW -- matching\n"
-            "your salvaged Precursor hull's 2155 resonance. Confront Krag at Korrak\n"
-            "Furnace or decode the Static Cult Jammer at Beta Orionis! (Box logged.)"
+            "your salvaged Precursor hull's 2155 resonance. Confront Krag at Beta\n"
+            "Smiling Reef or decode the Static Cult Jammer at Beta Shoalstar! (Box logged.)"
         ),
     ],
     "base/lander/energy/urquanbase.txt": [
@@ -239,21 +239,21 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "and trade with Trader Krell to unlock advanced Drift blueprints."
         ),
         "BEFORE_WE_GO_ON_2": (
-            "ARC 1 -- THE SIPHON CONSPIRACY: Pull the Dead Relay audit log and talk\n"
-            "to Factor Krag at Korrak Furnace. Don't assume he's the villain -- his\n"
-            "spreadsheets might be the only valve keeping this frontier pressurized!\n"
-            "Then visit the Static Cult at Beta Orionis: smash OR decode their Jammer."
+            "THE SIPHON CONSPIRACY: Pull the Dead Relay audit log at Gamma Tidepool\n"
+            "and talk to Factor Krag at Beta Smiling Reef. Don't assume he's the\n"
+            "villain -- his spreadsheets might be keeping this frontier pressurized!\n"
+            "Then visit the Static Cult at Beta Shoalstar: smash OR decode their Jammer."
         ),
         "BEFORE_WE_GO_ON_3": (
-            "ARC 2 -- THE AMBER GRAVEYARD & ABYSSAL SIPHON: Gather two Fatigue Black\n"
-            "Boxes (Frozen Ark, Dead Relay, or Penitent Wreck) plus an Orz Phase\n"
-            "Membrane from Eta Ephemeris. Archivist Vance at Echo Vault can forge\n"
-            "Portal Spawner #2 -- though every QuasiSpace jump dims another frontier star."
+            "THE AMBER GRAVEYARD & ABYSSAL SIPHON: Gather two Fatigue Black Boxes\n"
+            "(Frozen Ark, Dead Relay, or Penitent Wreck) plus an Orz Phase Membrane\n"
+            "from Eta Ephemeris. Archivist Vance at Threshold Key can forge Portal\n"
+            "Spawner #2 -- though every QuasiSpace jump dims another frontier star."
         ),
         "BEFORE_WE_GO_ON_4": (
-            "ARC 3 -- THE MIRROR LOOP & TRUE HEART: Orbit two Rainbow Beacons to\n"
-            "wake the Lattice Architects and fuse your Harmonic Core. Inspect Alpha\n"
-            "Plumbline to unmask the Shadow Mirage -- then descend into Under-Space\n"
+            "THE MIRROR LOOP & TRUE HEART: Orbit two Rainbow Beacons to wake the\n"
+            "Lattice Architects at Delta Lattice and fuse your Harmonic Core. Inspect\n"
+            "Alpha Plumbline to unmask the Shadow Mirage -- then dive into Under-Space\n"
             "to break 3 Abyssal Tethers and finally quiet the Precursor core."
         ),
         "ABOUT_ARILOU": (
@@ -274,7 +274,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Ah, the Static Cultists -- dreadful houseguests, forever jamming my\n"
             "porch radio with white noise and blank requisition forms. They claim\n"
             "meaning is a parasite and loud species invite cellar-dwellers upstairs.\n"
-            "Before you blast their Jammer at Beta Orionis, try decoding its carrier."
+            "Before you blast their Jammer at Beta Shoalstar, try decoding its carrier."
         ),
         "ABOUT_PRECURSORS": (
             "Between you and me, Captain, the Precursors and my own Arilou elders\n"
@@ -282,7 +282,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "sweeping failed rescues under the amber floorboards downstairs. Watch\n"
             "your Starmap: every milestone or QuasiSpace jump lets Drifting Silence\n"
             "dim another minor frontier star into grey static. Ask Trader Krell near\n"
-            "<% comm.getStarName(\"Alpha Centauri\", \"melnorme 1\") %> for the receipts."
+            "<% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %> for the receipts."
         ),
         "NORMAL_GOODBYE_A": (
             "Mind the hallway drafts, Captain. And if the hull starts humming 2155\n"
@@ -306,7 +306,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "ABOUT_PORTAL": (
             "Our silver Portal Spawner opens clean doors into QuasiSpace -- yet do\n"
-            "not linger near <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>\n"
+            "not linger near <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>\n"
             "or ask why old Arilou skiffs vanish when a portal collapses. Some\n"
             "failed rescues belong sealed in amber, far below human sight."
         ),
@@ -348,7 +348,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "channel four, and now a fancy Orion-Arm hero shows up without an appointment!"
         ),
         "SSQ_TRADE_WORLD_HELLO_1": (
-            "Back again, Captain Reyes? Please tell me you brought signed customs\n"
+            "Back again, Captain? Please tell me you brought signed customs\n"
             "manifests -- or at least enough ore to balance my pressure-bleed ledger."
         ),
         "SSQ_TRADE_WORLD_HELLO_2": (
@@ -373,7 +373,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "violates Section 4 of the Rift Maintenance Accord and will implode the\n"
             "Stillness Frontier like a crushed tin can! I've been hoarding fuel and\n"
             "minerals to fund a controlled pressure bleed-off! Now you can fly to\n"
-            "Beta Orionis and settle with the Cult (smash OR decode their Jammer so\n"
+            "Beta Shoalstar and settle with the Cult (smash OR decode their Jammer so\n"
             "Veshari, Mycelids, and Korrak share the load) -- OR pay 2,500 RU for my\n"
             "backup Tuning Matrix plus two Dredgers so my books don't bleed red!"
         ),
@@ -391,14 +391,14 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "valves with a pencil stub and three overworked smelter clerks!"
         ),
         "GEN_INFO_AT_TRADE_WORLD_3": (
-            "The Static Cult at Beta Orionis kept spamming our compliance queue\n"
+            "The Static Cult at Beta Shoalstar kept spamming our compliance queue\n"
             "with blank paperwork and butchered sonnets to starve the Siphon of\n"
             "meaning. Frankly, their blank forms passed audit better than half my\n"
             "subcontractors -- right up until something Below answered our ping."
         ),
         "GEN_INFO_AT_TRADE_WORLD_4": (
             "Look, Captain: whether you decode those Cultists' lullaby at Beta\n"
-            "Orionis or buy my backup Tuning Matrix for 2,500 RU, promise me ONE\n"
+            "Shoalstar or buy my backup Tuning Matrix for 2,500 RU, promise me ONE\n"
             "thing when you dive Below: bleed the Siphon gradually! Don't blow up\n"
             "another Sa-Matra and wreck my Q4 forecast!"
         ),
@@ -409,7 +409,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Finally, an Orion-Arm captain who respects a balanced ledger! Remit\n"
             "2,500 RU to cover my bleed-off escrow and I'll transfer the intact\n"
             "Veshari Tuning Matrix plus two Korrak Dredgers right now -- zero Cult\n"
-            "dogfight, though Root-Speaker Moss will be furious we skipped Beta Orionis."
+            "dogfight, though Root-Speaker Moss will be furious we skipped Beta Shoalstar."
         ),
         "SPHERE_IS": (
             "It's the complete Veshari Tuning Matrix -- insured, calibrated, and\n"
@@ -422,7 +422,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Sola -- and for mercy's sake, keep my spreadsheets intact down Below!"
         ),
         "BYE_FROM_TRADE_WORLD_1": (
-            "Clear lanes, Captain Reyes -- and if you wake anything downstairs,\n"
+            "Clear lanes, Captain -- and if you wake anything downstairs,\n"
             "kindly file a Section 4 Variance before it eats my shipping lanes!"
         ),
         "BYE_FROM_TRADE_WORLD_2": (
@@ -432,12 +432,12 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
 
     # =========================================================================
-    # THE STATIC CULTISTS (Beta Orionis Jammer)
+    # THE STATIC CULTISTS (Beta Shoalstar Jammer)
     # =========================================================================
     "UMGAH_OVERRIDES": {
         "UNKNOWN_ZOMBIE_HELLO_1": (
             "KZZZT-- HUSH, NOISY ORION-ARM PARASITE! YOU ARE BROADCASTING MEANING\n"
-            "AT TWELVE DECIBELS OVER LEGAL STATIC! Welcome to the Beta Orionis\n"
+            "AT TWELVE DECIBELS OVER LEGAL STATIC! Welcome to the Beta Shoalstar\n"
             "Jammer Abbey. Please submit three blank forms and forget a noun."
         ),
         "UNKNOWN_ZOMBIE_HELLO_2": (
@@ -569,7 +569,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         "WOULD_BE_HAPPY_BUT": (
             "We grieve, Sa-Matra Captain! Factor Krag siphoned our Veshari Tuning\n"
             "Matrix to balance his frantic pressure-bleed spreadsheets, and the\n"
-            "Static Cult locked it inside their lullaby jammer at Beta Orionis!\n"
+            "Static Cult locked it inside their lullaby jammer at Beta Shoalstar!\n"
             "Check the Dead Relay audit log, settle with Krag or decode the Cult's\n"
             "static -- return our intact Tuning Matrix and the Harmonic Core is yours!"
         ),
@@ -577,7 +577,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "THE TUNING MATRIX SINGS AGAIN -- AND NOT TOO LOUDLY!! Listen to\n"
             "Bell-Spire balance Krag's pressure bleed without waking Below! As\n"
             "promised, we transfer the Precursor HARMONIC CORE from\n"
-            "<% comm.getStarName(\"Zeta Hyades\", \"bomb\") %> directly aboard your\n"
+            "<% comm.getStarName(\"Delta Longreach\", \"bomb\") %> directly aboard your\n"
             "Vanguard Mk II right now! Yet beware, Captain: your salvaged keel rings\n"
             "at 2155 pitch. The stronger you grow, the clearer Under-Space hears you!"
         ),

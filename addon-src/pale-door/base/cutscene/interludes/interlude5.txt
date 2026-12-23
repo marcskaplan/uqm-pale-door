@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 5: Finale — Silence the Precursor Core)
+#(Beyond the Pale Door 5.0 -- Story Interlude 5: Descent into Under-Space)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,8 +57,8 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE V:
-DESCENT INTO UNDER-SPACE
+TFI THRESHOLD DESCENT:
+INTO UNDER-SPACE
 
 #(Hold banner)
 WAIT 2200

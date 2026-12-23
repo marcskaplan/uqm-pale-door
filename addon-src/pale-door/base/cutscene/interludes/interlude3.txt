@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 3: Act II Climax — The Amber Graveyard)
+#(Beyond the Pale Door 5.0 -- Story Interlude 3: The Amber Graveyard)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,7 +57,7 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI INTERLUDE III:
+TFI BELOW QUASISPACE:
 THE THREE REALMS
 
 #(Hold banner)

@@ -153,7 +153,7 @@ UTWIG_WAVE3 = {
     ),
     "whats_up_after_space": "How did the Veshari-Mycelid offensive against the Stillness go?",
     "GENERAL_INFO_AFTER_SPACE_1": (
-        "Our combined fleets swept into <% comm.getConstellation(\"Horologii\", \"samatra\") %> with bells blazing!\n"
+        "Our combined fleets swept into <% comm.getConstellation(\"Plumbline\", \"samatra\") %> with bells blazing!\n"
         "Our Resonator shields absorbed the Void-Shards' jagged rift-disks and freezing stasis coronas,\n"
         "opening lanes for the Mycelid Spore-Pods to dart inside and shatter dozens of obsidian hulls.\n"
         "We pushed the Stillness back across the sector -- yet the price was steep.\n"
@@ -390,7 +390,7 @@ SUPOX_WAVE3 = {
     "whats_up_before_space": "What is the Mycelid fleet preparing for right now?",
     "GENERAL_INFO_BEFORE_SPACE_1": (
         "The restored Great Chime has rallied our whole canopy!\n"
-        "Our Spore-Pods are racing toward <% comm.getConstellation(\"Antares\", \"samatra\") %> beside the Veshari to clash with the Void-Shards!"
+        "Our Spore-Pods are racing toward <% comm.getConstellation(\"Plumbline\", \"samatra\") %> beside the Veshari to clash with the Void-Shards!"
     ),
     "GENERAL_INFO_BEFORE_SPACE_2": "Every root-pod in our fleet is heading out to push back the Stillness Sphere!",
     "what_now_before_space": "Should the Vanguard join your fleet in battle?",
@@ -401,7 +401,7 @@ SUPOX_WAVE3 = {
     ),
     "bye_before_space": "Good luck out there, Mycelids! Keep those Spore-Pods agile!",
     "GOODBYE_BEFORE_SPACE": "May the living Drift sing behind your thrusters, Captain!",
-    "how_went_war": "Tell me what happened during the push into <% comm.getConstellation(\"Antares\", \"samatra\") %>.",
+    "how_went_war": "Tell me what happened during the push into <% comm.getConstellation(\"Plumbline\", \"samatra\") %>.",
     "how_goes_war": "How is the battle against the Void-Shards going?",
     "BATTLE_HAPPENS_1": (
         "Fierce, Captain -- fiercely cold! Those Void-Shard blades slice through space itself,\n"
@@ -414,7 +414,7 @@ SUPOX_WAVE3 = {
         "and our Spore-Pods strafe sideways into the gap before the enemy recharges!"
     ),
     "FLEET_ON_WAY": (
-        "Right now, our combined Veshari and Mycelid wings are streaking toward <% comm.getConstellation(\"Horologii\", \"samatra\") %>\n"
+        "Right now, our combined Veshari and Mycelid wings are streaking toward <% comm.getConstellation(\"Plumbline\", \"samatra\") %>\n"
         "to break the Void-Shard advance!"
     ),
     "learn_new_info": "Did your scouts uncover any new secrets near the Threshold?",
@@ -575,7 +575,7 @@ DRUUGE_WAVE3 = {
     "GENERAL_INFO_IN_SPACE_4": (
         "Want to know why Korrak Prime hasn't been hushed by the Stillness yet?\n"
         "Years back, an old survey outpost warned us that pale Void-Shard scouts were zeroing in on our broadcast beacon\n"
-        "right here at <% comm.getStarName(\"Zeta Persei\", \"druuge\") %>.\n"
+        "right here at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>.\n"
         "So we strapped our loudest relay transmitter onto a derelict ore-barge and launched it straight toward the rim!\n"
         "Bought our foundries decades of peace -- pure Korrak engineering!"
     ),

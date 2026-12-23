@@ -46,7 +46,7 @@ static LOCDATA spathi_desc =
 		FWIFFO_MUSIC, /* AlienAltSong */
 	},
 	SPATHI_CONVERSATION_PHRASES, /* PlayerPhrases */
-	0, /* NumAnimations (custom Scout Clench portrait) */
+	8, /* NumAnimations */
 	{ /* AlienAmbientArray (ambient animations) */
 		{
 			1, /* StartIndex */
@@ -116,15 +116,15 @@ static LOCDATA spathi_desc =
 		},
 	},
 	{ /* AlienTransitionDesc */
-		0, /* StartIndex */
-		0, /* NumFrames */
+		29, /* StartIndex */
+		2, /* NumFrames */
 		0, /* AnimFlags */
-		0, 0, /* FrameRate */
+		ONE_SECOND / 15, 0, /* FrameRate */
 		0, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
 	{ /* AlienTalkDesc */
-		1, /* StartIndex */
+		31, /* StartIndex */
 		3, /* NumFrames */
 		0, /* AnimFlags */
 		ONE_SECOND / 15, 0, /* FrameRate */

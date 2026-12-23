@@ -776,10 +776,10 @@ Root-Speaker Moss -- Mycelid Chorus
 Factor Krag -- Korrak Syndicate
 Warden Kael -- Iron Penitents
 The Choir of Silence -- The Stillness
-Scout Clench -- 2159 Spathi Stowaway
+Scout Clench -- Quiet Rim Spathi Lookout
 Spathi Refuge Council -- Ultimate Retreat Flotilla
-The Lattice Architects -- Procyon Forge
-Trader Krell -- Drift Merchant
+The Lattice Architects -- Delta Lattice Forge
+Trader Krell -- Deep-Rim Melnorme Directorate
 Orz Unmasked -- The Smiling Reef
 Arilou Watchers -- Falayalaralfali
 The Static Cultists & Corrupted Relay Drones

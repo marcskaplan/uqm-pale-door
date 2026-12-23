@@ -77,7 +77,7 @@ We have hundreds of Arilou Watchers and station keepers counting on this Waystat
 Captain. Mine radioactive ore from the inner planets of Lantern Prime and hurry back!
 
 #(THATS_IMPOSSIBLE) commander-020.ogg
-A survey patrol near <% comm.getStarName("Vela", "start colony") %>?
+A survey patrol near <% comm.getStarName("Pilotstar", "start colony") %>?
 Captain, our Watchers recognized that Precursor hull the instant it dropped through
 the Pale Door alone -- you are the veteran who broke the Sa-Matra.
 
@@ -124,7 +124,7 @@ and Precursor refit cradles are yours!
 
 #(ACKNOWLEDGE_SECRET) commander-028.ogg
 Yes -- long before the Pale Door opened, our Watchers tracked that Precursor hull
-all the way from <% comm.getStarName("Vela", "start colony") %> to Sol.
+all the way from <% comm.getStarName("Pilotstar", "start colony") %> to Sol.
 Now tell me straight, Captain: are you ready to stand with the Lantern against the Stillness?
 
 #(ABOUT_BASE) commander-029.ogg
@@ -242,7 +242,7 @@ All right, we're not an official Arilou supply ship -- just stranded humans tryi
 Bad news -- our holds are empty of radioactives right now.
 
 #(we_are_vindicator)
-I am the Captain of the <% state.sis.getShipName() %> -- we were investigating the widening rift near <% comm.getStarName("Vela", "start colony") %>.
+I am the Captain of the <% state.sis.getShipName() %> -- we were investigating the widening rift near <% comm.getStarName("Pilotstar", "start colony") %>.
 
 #(first_give_info)
 I need a full briefing on the Pale Drift first, Laleel.

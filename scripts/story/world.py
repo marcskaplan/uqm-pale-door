@@ -459,7 +459,7 @@ SHIP_TEXT_OVERRIDES = {
 # Mid- and late-game unreliable reveals trigger dynamically via STORY_INTERLUDES below.
 INTRO_TITLE_BEATS = [
     ("THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR", 2600),
-    ("Pale Drift 10.1 -- Lantern & Refinery\nAn original sequel on UQM 0.8.5", 2800),
+    ("An original sequel on UQM 0.8.5\nForty thousand light-years from Sol", 2800),
     ("Honoring the open-source legacy\nof Fred Ford & Paul Reiche III", 2400),
 ]
 
@@ -504,32 +504,32 @@ INTRO_TFI_REPLACEMENTS = (
     + [txt for sc in INTRO_SCENES for txt, _ in sc["beats"]]
 )
 
-# 5 Interspersed Mid-Game Story Interludes — Unreliable Reveals (triggered automatically!)
+# 5 Interspersed Mid-Game Story Cutscenes (triggered automatically as the story unfolds!)
 STORY_INTERLUDES = [
     {
         "id": 1,
         "slug": "interlude1",
-        "title": "Act I — The Stillness Frontier",
-        "trigger": "First departure from The Lantern into HyperSpace",
-        "wave": "Unreliable Reveal I",
+        "title": "Telepathic Call — The Stillness Frontier",
+        "trigger": "First departure from the Lantern system into HyperSpace",
+        "wave": "Arilou Telepathy",
         "image": "/img/cutscene-stillness.jpg",
         "music": "addons/pale-door/base/music/hyper-stillzone.ogg",
         "panels": [
             {
                 "frame": 0,  # interlude-000.png (Stillness Frontier)
                 "tfc": "801830",
-                "heading": "INTERLUDE I:\nTHE STILLNESS FRONTIER",
+                "heading": "ARILOU TELEPATHY:\nTHE STILLNESS FRONTIER",
                 "beats": [
-                    ("As The Lantern shrinks astern,\nits golden light stops feeling\nlike a harbor -- more like a ward.", 3800),
-                    ("Along the rim, frontier stars\nare dimming into grey static,\none by one, as the Drift wakes.", 3800),
+                    ("The moment Vanguard Mk II slips\ninto HyperSpace, a quiet voice\nbrushes the edge of your mind.", 3800),
+                    ("'Do not be startled, Captain.\nIt is Laleel. Arilou thoughts\ncarry farther than radio here.'", 3800),
                 ],
             },
             {
                 "frame": 1,  # interlude-001.png (Scarred Vanguard humming 2155 pitch)
                 "tfc": "FCA030",
                 "beats": [
-                    ("Right before the airlock sealed,\nCaretaker Laleel lowered her mug\nand gave one quiet warning:", 3800),
-                    ("'If your Precursor keel starts\nhumming the 2155 note, Captain,\ndo not open the airlock.'", 4000),
+                    ("'Watch the frontier rim closely:\nstars are dimming into silence\none by one as something wakes.'", 3800),
+                    ("'And if your Precursor hull\nbegins humming the 2155 note,\nCaptain -- do not answer it.'", 4000),
                 ],
             },
         ],
@@ -537,16 +537,16 @@ STORY_INTERLUDES = [
     {
         "id": 2,
         "slug": "interlude2",
-        "title": "Act II — The Siphon Conspiracy",
+        "title": "The Siphon Conspiracy",
         "trigger": "Uncovering the Dead Relay Audit Log / Factor Krag / Static Cult",
-        "wave": "Unreliable Reveal II",
+        "wave": "Recovered Audit",
         "image": "/img/cutscene-anchors.jpg",
         "music": "addons/pale-door/base/music/hyper-korrak.ogg",
         "panels": [
             {
                 "frame": 2,  # interlude-002.png (Krag Section 4 audit cutout!)
                 "tfc": "D07828",
-                "heading": "INTERLUDE II:\nTHE SIPHON CONSPIRACY",
+                "heading": "RECOVERED LOG:\nTHE SIPHON CONSPIRACY",
                 "beats": [
                     ("You braced for a syndicate plot\ninside the Dead Relay. Instead:\nFactor Krag's frantic audit logs.", 3800),
                     ("Krag is fuming in triplicate\nthat the Static Cult broke\nSection 4 of the Rift Accord...", 3800),
@@ -565,16 +565,16 @@ STORY_INTERLUDES = [
     {
         "id": 3,
         "slug": "interlude3",
-        "title": "Act II Climax — The Amber Graveyard",
+        "title": "The Amber Graveyard",
         "trigger": "First breach of QuasiSpace or forging Portal Spawner #2 (Abyssal Siphon)",
-        "wave": "Unreliable Reveal III",
+        "wave": "Below QuasiSpace",
         "image": "/img/cutscene-intro-realms.jpg",
         "music": "addons/pale-door/base/music/hyper-chime.ogg",
         "panels": [
             {
                 "frame": 4,  # interlude-004.png (Amber Graveyard of ancient Arilou skiffs!)
                 "tfc": "C88830",
-                "heading": "INTERLUDE III:\nTHE THREE REALMS",
+                "heading": "BELOW QUASISPACE:\nTHE THREE REALMS",
                 "beats": [
                     ("Below the cracked floor of\nQuasiSpace, Under-Space is more\nthan a crimson battlefield --", 3800),
                     ("It is a graveyard of failed\nrescues: pre-war ships and old\nArilou skiffs frozen in amber.", 4000),
@@ -593,16 +593,16 @@ STORY_INTERLUDES = [
     {
         "id": 4,
         "slug": "interlude4",
-        "title": "Act III — The Shadow Mirage",
+        "title": "The Shadow Mirage",
         "trigger": "Unmasking the Shadow Spire at Alpha Plumbline or fusing the Harmonic Core",
-        "wave": "Unreliable Reveal IV",
+        "wave": "Alpha Plumbline",
         "image": "/img/cutscene-threshold.jpg",
         "music": "addons/pale-door/base/music/space-abyss.ogg",
         "panels": [
             {
                 "frame": 6,  # interlude-006.png (Mirror-loop Vanguard Mk II!)
                 "tfc": "5890D8",
-                "heading": "INTERLUDE IV:\nTHE SHADOW MIRAGE",
+                "heading": "ALPHA PLUMBLINE:\nTHE SHADOW MIRAGE",
                 "beats": [
                     ("When the Spire above Alpha\nPlumbline shatters like shimmer,\nit does not reveal a monster.", 3800),
                     ("It mirrors VANGUARD MK II --\nplate for scorched plate, down\nto your salvaged Precursor core.", 3800),
@@ -612,7 +612,7 @@ STORY_INTERLUDES = [
                 "frame": 6,  # Hold the haunting mirror echo!
                 "tfc": "A83888",
                 "beats": [
-                    ("The mirage is a future echo of\nyour own ship, trapped in a loop\nby an earlier Captain Reyes...", 3800),
+                    ("The mirage is a future echo of\nyour own ship, trapped in a loop\nby an earlier version of you...", 3800),
                     ("...who tried to force the Pale\nDoor shut from inside. Force\nfails. Only tuning breaks it.", 4000),
                 ],
             },
@@ -621,16 +621,16 @@ STORY_INTERLUDES = [
     {
         "id": 5,
         "slug": "interlude5",
-        "title": "Finale — Silence the Precursor Core",
+        "title": "Descent into Under-Space",
         "trigger": "First plunge into Under-Space ('Below')",
-        "wave": "Unreliable Reveal V",
+        "wave": "Threshold Descent",
         "image": "/img/cutscene-underspace.jpg",
         "music": "addons/pale-door/base/music/underspace.ogg",
         "panels": [
             {
                 "frame": 7,  # interlude-007.png (Vanguard Mk II plunging Below!)
                 "tfc": "B82848",
-                "heading": "INTERLUDE V:\nDESCENT INTO UNDER-SPACE",
+                "heading": "THRESHOLD DESCENT:\nINTO UNDER-SPACE",
                 "beats": [
                     ("You are not diving Below to\nblow up another Sa-Matra. Your\nsalvaged Precursor keel rings.", 3800),
                     ("Every heavy weapon bolted onto\nVanguard Mk II made you stronger\n-- and louder to what sleeps.", 3800),
@@ -720,9 +720,9 @@ LANDER_TEXT_OVERRIDES = {
     "base/lander/energy/stele.txt": [
         "IRON PENITENT OATH-STELE:\n"
         "Carved into solid neutronium in archaic Ur-Quan script:\n"
-        "'We are neither Kzer-Za nor Kohr-Ah. We rejected both the Slave Shield\n"
-        "and the Eternal Cleansing. We chose the Third Doctrine: THE PATH OF\n"
-        "THE ANCHOR. Until the Bleed is sealed, we hold the Threshold Watch.'",
+        "'We are neither slavers nor destroyers. We rejected both eternal bondage\n"
+        "and the Cleansing. We chose the Third Doctrine: THE PATH OF THE ANCHOR.\n"
+        "Until the Bleed is sealed, we hold the Threshold Watch.'",
     ],
     "base/lander/energy/ultron.txt": [
         "THE CRACKED GREAT CHIME:\n"

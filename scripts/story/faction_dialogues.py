@@ -64,7 +64,7 @@ UTWIG_OVERRIDES = {
     "why_sad": "What happened to the Veshari Great Chime?",
     "ULTRON_BROKE": (
         "The Korrak scrap-lords tricked us in trade and pried three resonant crystals from our Great Chime!\n"
-        "Our partners -- the Mycelid Chorus at <% comm.getStarName(\"Beta Librae\", \"supox\") %> -- rescued the cracked husk\n"
+        "Our partners -- the Mycelid Chorus at <% comm.getStarName(\"Cunning\", \"supox\") %> -- rescued the cracked husk\n"
         "and remember where all three missing crystals now lie. Speak with them, Captain!"
     ),
     "what_ultron": "What exactly is the Great Chime?",
@@ -74,19 +74,19 @@ UTWIG_OVERRIDES = {
     ),
     "what_about_you_3": "Who are your closest allies in the Pale Drift?",
     "ABOUT_US_3": (
-        "The Mycelid Chorus at <% comm.getStarName(\"Beta Librae\", \"supox\") %> are our oldest partners --\n"
+        "The Mycelid Chorus at <% comm.getStarName(\"Cunning\", \"supox\") %> are our oldest partners --\n"
         "their roots remember the songs our bells ring! And our sacred Harmonic Core rests at "
-        "<% comm.getStarName(\"Zeta Hyades\", \"bomb\") %>."
+        "<% comm.getStarName(\"Delta Longreach\", \"bomb\") %>."
     ),
     "what_about_urquan_1": "What do you know about the Iron Penitents?",
     "ABOUT_URQUAN_1": (
         "Grim, armored wardens who arrived from afar and took up watch near "
-        "<% comm.getConstellation(\"Arcturus\", \"burvixese\") %>. They follow the Path of the Anchor --\n"
+        "<% comm.getConstellation(\"Tidepool\", \"burvixese\") %>. They follow the Path of the Anchor --\n"
         "they do not hate us, yet they trust no one until the Threshold is sealed."
     ),
     "what_about_urquan_2": "What do you know about the Stillness and the Threshold?",
     "ABOUT_URQUAN_2": (
-        "Void-Shards gather like icicles around <% comm.getConstellation(\"Crateris\", \"samatra\") %>.\n"
+        "Void-Shards gather like icicles around <% comm.getConstellation(\"Plumbline\", \"samatra\") %>.\n"
         "Wherever their hush spreads, stars grow dim and people forget their own children's names."
     ),
     "got_ultron": "Wait -- we found and restored your Great Chime! Listen to it sing!",
@@ -95,28 +95,28 @@ UTWIG_OVERRIDES = {
         "OH!! DO YOU HEAR THAT OVERTONE?!\n"
         "THE GREAT CHIME LIVES!! Every crystal spire on Bell-Spire is ringing in pure gold!\n"
         "The Stillness Sphere is retreating! Captain, claim the Precursor Harmonic Core at "
-        "<% comm.getStarName(\"Zeta Hyades\", \"bomb\") %> with our eternal blessing --\n"
-        "then carry it to the Lattice Architects at <% comm.getStarName(\"Procyon\", \"chmmr\") %> for final fusion!"
+        "<% comm.getStarName(\"Delta Longreach\", \"bomb\") %> with our eternal blessing --\n"
+        "then carry it to the Lattice Architects at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> for final fusion!"
     ),
     "ALLIED_HOMEWORLD_HELLO_1": "Bell-Spire rings in glory! Welcome back, harmonic savior of the Veshari!",
     "ALLIED_HOMEWORLD_HELLO_2": "Our crystal towers sing your name across the Pale Drift, Captain!",
     "ALLIED_HOMEWORLD_HELLO_3": "The Great Chime holds the Stillness back! How can the Veshari choir aid you?",
     "ALLIED_HOMEWORLD_HELLO_4": "Resonance and light to you, Captain of the Vanguard!",
     "DO_THIS_BEFORE_SPACE": (
-        "Claim the Harmonic Core from <% comm.getStarName(\"Zeta Hyades\", \"bomb\") %> while our Resonators\n"
+        "Claim the Harmonic Core from <% comm.getStarName(\"Delta Longreach\", \"bomb\") %> while our Resonators\n"
         "and the Mycelid Chorus strike the Void-Shard patrols guarding the Threshold!"
     ),
     "FLEET_ON_WAY": (
-        "Our Veshari Resonators are already sweeping toward <% comm.getConstellation(\"Horologii\", \"samatra\") %>\n"
+        "Our Veshari Resonators are already sweeping toward <% comm.getConstellation(\"Plumbline\", \"samatra\") %>\n"
         "to lure the Void-Shards away from the Threshold!"
     ),
     "SAMATRA": (
-        "Our scouts confirm the Threshold rift pulses at <% comm.getStarName(\"Delta Crateris\", \"samatra\") %>\n"
-        "in the heart of <% comm.getConstellation(\"Crateris\", \"samatra\") %>. Strike true with the Harmonic Core!"
+        "Our scouts confirm the Threshold rift pulses at <% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %>\n"
+        "in the heart of <% comm.getConstellation(\"Plumbline\", \"samatra\") %>. Strike true with the Harmonic Core!"
     ),
     "NO_ULTRON_AT_BOMB": (
         "Do not bring the Great Chime here -- take it straight to our elders at "
-        "<% comm.getStarName(\"Beta Aquarii\", \"utwig\") %> so Bell-Spire can sing again!"
+        "<% comm.getStarName(\"Eta Longreach\", \"utwig\") %> so Bell-Spire can sing again!"
     ),
     "name_1": "The Pale Watch",
     "name_2": "The Lantern Accord",
@@ -129,7 +129,7 @@ DRUUGE_OVERRIDES = {
         "Oi! Hold your thrusters, shiny hull! That's Precursor alloy you're flying!\n"
         "We are the Korrak Syndicate -- sovereign scrap-lords of the Pale Drift!\n"
         "If you want rare Precursor salvage, haul your cargo down to our smelter-hub at "
-        "<% comm.getStarName(\"Zeta Persei\", \"druuge\") %>!"
+        "<% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>!"
     ),
     "SUBSEQUENT_SPACE_HELLO": "Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime?",
     "INITIAL_TRADE_WORLD_HELLO": (
@@ -162,8 +162,8 @@ DRUUGE_OVERRIDES = {
     ),
     "GEN_INFO_AT_TRADE_WORLD_2": (
         "The Veshari bell-makers went completely silent after we stripped their Great Chime.\n"
-        "Heard the other two crystals drifted to silent ruins at <% comm.getStarName(\"Gamma Krueger\", \"pkunk\") %>\n"
-        "and <% comm.getStarName(\"Zeta Draconis\", \"aqua helix\") %>!"
+        "Heard the other two crystals drifted to silent ruins at <% comm.getStarName(\"Beta Coilreach\", \"pkunk\") %>\n"
+        "and <% comm.getStarName(\"Iota Shifting\", \"aqua helix\") %>!"
     ),
     "GEN_INFO_AT_TRADE_WORLD_3": (
         "Don't bother trying to rob the Iron Penitents -- their Anchorite dreadnoughts shoot first,\n"
@@ -171,7 +171,7 @@ DRUUGE_OVERRIDES = {
     ),
     "GEN_INFO_AT_TRADE_WORLD_4": (
         "Heard a rumor about surviving humans -- 'Androsynth Echoes' -- hiding in lead bunkers\n"
-        "at <% comm.getStarName(\"Betelgeuse\", \"syreen\") %>! Secrets like theirs fetch a fortune!"
+        "at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>! Secrets like theirs fetch a fortune!"
     ),
     "INIT_BOMB_WORLD_HELLO": (
         "Back off, shiny ship! The Veshari dropped their guard, so this Precursor Harmonic Core\n"
@@ -217,7 +217,7 @@ SUPOX_OVERRIDES = {
         "the Pale Drift is not truly forgotten."
     ),
     "UTWIG_NEARBY": (
-        "Our dearest partners are the Veshari bell-makers at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>!\n"
+        "Our dearest partners are the Veshari bell-makers at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>!\n"
         "Their crystal bells vibrate through our soil, keeping the Numbness out of our spore-beds."
     ),
     "BROKE_ULTRON": (
@@ -227,28 +227,28 @@ SUPOX_OVERRIDES = {
     "TAKE_ULTRON": (
         "We rescued the cracked husk of the Great Chime from the ashes! Please -- take it, Captain!\n"
         "Our root-archive tracked all three missing crystals across the Pale Drift:\n"
-        "1) Chime Sphere: Korrak Prime at <% comm.getStarName(\"Zeta Persei\", \"druuge\") %> (2,500 RU).\n"
-        "2) Crystal Spindle: Silent ruins at <% comm.getStarName(\"Gamma Krueger\", \"pkunk\") %>.\n"
-        "3) Resonance Helix: Unguarded ruins at <% comm.getStarName(\"Zeta Draconis\", \"aqua helix\") %>."
+        "1) Chime Sphere: Korrak Prime at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %> (2,500 RU).\n"
+        "2) Crystal Spindle: Silent ruins at <% comm.getStarName(\"Beta Coilreach\", \"pkunk\") %>.\n"
+        "3) Resonance Helix: Unguarded ruins at <% comm.getStarName(\"Iota Shifting\", \"aqua helix\") %>."
     ),
     "ANCIENT_RHYME": (
         "Our root-archive remembers the exact coordinates for the three Great Chime crystals:\n"
-        "A Chime Sphere sold at <% comm.getStarName(\"Zeta Persei\", \"druuge\") %> (Korrak Prime, 2,500 RU),\n"
-        "A Crystal Spindle in silent ruins at <% comm.getStarName(\"Gamma Krueger\", \"pkunk\") %>,\n"
-        "A Resonance Helix waiting at <% comm.getStarName(\"Zeta Draconis\", \"aqua helix\") %> --\n"
-        "Unite all three and bring the restored Chime to the Veshari at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>!"
+        "A Chime Sphere sold at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %> (Korrak Prime, 2,500 RU),\n"
+        "A Crystal Spindle in silent ruins at <% comm.getStarName(\"Beta Coilreach\", \"pkunk\") %>,\n"
+        "A Resonance Helix waiting at <% comm.getStarName(\"Iota Shifting\", \"aqua helix\") %> --\n"
+        "Unite all three and bring the restored Chime to the Veshari at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>!"
     ),
     "GOOD_GIVE_TO_UTWIG": (
         "OH! Listen to the soil hum beneath our <% comm.getColor(\"green\", \"supox\") %> star!\n"
-        "The Great Chime is whole! Hurry -- carry it to the Veshari elders at <% comm.getStarName(\"Beta Aquarii\", \"utwig\") %>!"
+        "The Great Chime is whole! Hurry -- carry it to the Veshari elders at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>!"
     ),
     "GOOD_HINTS": (
         "Our deepest roots recall a Precursor Beacon World orbiting an <% comm.getColor(\"orange\", \"rainbow 7\") %> sun\n"
-        "at <% comm.getStarName(\"Beta Leporis\", \"rainbow 7\") %> -- one stepping-stone on the "
+        "at <% comm.getStarName(\"Gamma Longreach\", \"rainbow 7\") %> -- one stepping-stone on the "
         "<% comm.swapIfSeeded(\"long\", \"pale\") %> evacuation trail toward the Eleventh Rainbow World!"
     ),
     "SAMATRA": (
-        "Our Spore-Pods traced the Bleed's deepest taproot directly to <% comm.getStarName(\"the Crateris stars\", \"samatra\") %>.\n"
+        "Our Spore-Pods traced the Bleed's deepest taproot directly to <% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %>.\n"
         "That is where the Threshold waits!"
     ),
     "name_1": "The Pale Watch",
@@ -283,7 +283,7 @@ SYREEN_OVERRIDES = {
     "ABOUT_HOMEWORLD": (
         "The Orz aren't an alien empire, Captain -- they're projections from a deeper reality Below QuasiSpace!\n"
         "And the Stillness is what happens when Below leans too close to our universe.\n"
-        "We tracked its fungal resonance signatures back toward <% comm.getStarName(\"Beta Copernicus\", \"egg case 0\") %>."
+        "We tracked its fungal resonance signatures back toward <% comm.getStarName(\"Theta Shale\", \"egg case 0\") %>."
     ),
     "what_doing_here": "How have the Androsynth Echoes survived the Stillness so long?",
     "OUR_NEW_WORLD": (
@@ -298,38 +298,38 @@ SYREEN_OVERRIDES = {
     ),
     "DONT_KNOW_WHERE": (
         "Our long-range scans pinpointed the Iron Penitent Stabilizer Vault orbiting a <% comm.getColor(\"either red or orange\", \"ship vault\") %> star\n"
-        "at <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>!\n"
+        "at <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>!\n"
         "Fly there to verify the seal, report back to me, and I will hand over the Echo Shuttle immediately."
     ),
-    "been_there": "We already found the Iron Penitent Stabilizer Vault at <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>!",
-    "found_vault": "We located the Stabilizer Vault at <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>!",
+    "been_there": "We already found the Iron Penitent Stabilizer Vault at <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>!",
+    "found_vault": "We located the Stabilizer Vault at <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>!",
     "GIVE_SHUTTLE": (
         "Outstanding! Transferring the lead-shielded Echo Shuttle to your Vanguard's hangar now.\n"
-        "Fly straight back to <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>, unlock the Stabilizer Vault,\n"
+        "Fly straight back to <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>, unlock the Stabilizer Vault,\n"
         "and our Echo fleet will immediately join the Lantern Accord and push back the Stillness Sphere!"
     ),
     "OK_FOUND_VAULT": (
         "The Stabilizer Vault is unsealed and our lead-shielded Echo fleet is airborne!\n"
-        "You can feel the Stillness retreating from <% comm.getStarName(\"Organon\", \"mycon trap\") %> already --\n"
-        "our patrols around <% comm.getStarName(\"Organon\", \"mycon trap\") %> are locked in, and Echo craft are now unlocked in the Lantern Dockyard!"
+        "You can feel the Stillness retreating from <% comm.getStarName(\"Alpha Nightgap\", \"mycon trap\") %> already --\n"
+        "our patrols around <% comm.getStarName(\"Alpha Nightgap\", \"mycon trap\") %> are locked in, and Echo craft are now unlocked in the Lantern Dockyard!"
     ),
     "HELLO_AFTER_AMBUSH_1": (
-        "Our Echoes are flying free across the Drift -- even past <% comm.getStarName(\"Organon\", \"mycon trap\") %>!\n"
+        "Our Echoes are flying free across the Drift -- even past <% comm.getStarName(\"Alpha Nightgap\", \"mycon trap\") %>!\n"
         "Archivist Vance reporting: our lead-shielded fleet stands ready for the final push to the Threshold!"
     ),
     "HELLO_AFTER_AMBUSH_2": "Archivist Vance standing by, Captain. Our lead-shielded Echoes have your flank.",
     "HELLO_AFTER_AMBUSH_3": "Together we'll prove to the Voice of Below that humanity refuses to go quiet!",
     "HELLO_AFTER_AMBUSH_4": "Echo Vault sensors are locked onto the Threshold. Ready when you are, Captain!",
     "GENERAL_INFO_AFTER_AMBUSH_2": (
-        "Long-range arrays show heavy Void-Shard density shifting near <% comm.getConstellation(\"Horologii\", \"samatra\") %>.\n"
-        "The Threshold is right behind that screen at <% comm.getStarName(\"Delta Crateris\", \"samatra\") %>."
+        "Long-range arrays show heavy Void-Shard density shifting near <% comm.getConstellation(\"Plumbline\", \"samatra\") %>.\n"
+        "The Threshold is right behind that screen at <% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %>."
     ),
     "OK_HINT": (
-        "Check the <% comm.getColor(\"red or maybe orange\", \"ship vault\") %> star <% comm.getStarName(\"Epsilon Camelopardalis\", \"ship vault\") %>\n"
+        "Check the <% comm.getColor(\"red or maybe orange\", \"ship vault\") %> star <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>\n"
         "for the Iron Penitent Stabilizer Vault -- there is a QuasiSpace portal right nearby!"
     ),
     "OK_REPEAT_PLAN": (
-        "With the Stabilizer Vault open and our patrols guarding <% comm.getStarName(\"Organon\", \"mycon trap\") %>,\n"
+        "With the Stabilizer Vault open and our patrols guarding <% comm.getStarName(\"Alpha Nightgap\", \"mycon trap\") %>,\n"
         "our Echo ships are yours at the Lantern Dockyard whenever you're ready for the Threshold!"
     ),
     "what_about_us": "Archivist Vance -- once we seal the Threshold, will the Androsynth Echoes come home to Earth?",
@@ -492,7 +492,7 @@ ORZ_OVERRIDES = {
         "seeking allies against the Stillness."
     ),
     "ANGRY_PLACE": (
-        "This reef belongs to *Orz*! Go away to <% comm.getStarName(\"Gamma Vulpeculae\", \"orz\") %>\n"
+        "This reef belongs to *Orz*! Go away to <% comm.getStarName(\"Alpha Ephemeris\", \"orz\") %>\n"
         "before we *pinch* your hull!"
     ),
     "CANT_ALLY_HERE": (
@@ -517,7 +517,7 @@ SPATHI_OVERRIDES = {
     ),
     "ABOUT_OTHER_RACES": (
         "This whole Pale Drift is a nightmare! Giant crystal bells, angry scrap-lords, whispering darkness,\n"
-        "and rumor has it lead-bunker humans hiding out past <% comm.getConstellation(\"BugSquirt\", \"syreen\") %>!\n"
+        "and rumor has it lead-bunker humans hiding out past <% comm.getConstellation(\"Key\", \"syreen\") %>!\n"
         "I just want to curl up in a cargo bay with twelve locking bulkheads!"
     ),
     "COORDINATES_ARE": (
@@ -533,7 +533,7 @@ SPATHI_OVERRIDES = {
     "GENERAL_INFO_SPACE_2": (
         "Psst! My long-range coward-sensors picked up the natural Arilou Pale Door "
         "<% comm.swapIfSeeded(\"between the \", \"by the \") %>"
-        "<% comm.getConstellation(\"Circini and Chandrasekhar\", \"arilou\") %>"
+        "<% comm.getConstellation(\"Falayward\", \"arilou\") %>"
         "<% comm.swapIfSeeded(\" star clusters\", \" star system\") %>!\n"
         "Opens for 8 whole days every month starting the 14th -- or just fire your Pale Door Key!"
     ),
@@ -551,15 +551,15 @@ SAFEONES_OVERRIDES = {
     ),
     "HELLO_ALLIES_3": "Hello Captain! Have you sealed the Pale Drift yet so our whole Retreat Flotilla can go home to Spathiwa?",
     "ABOUT_HIERARCHY": (
-        "The Iron Penitents near <% comm.getConstellation(\"Draconis\", \"thraddash\") %> are big and scary,\n"
+        "The Iron Penitents near <% comm.getConstellation(\"Shifting\", \"thraddash\") %> are big and scary,\n"
         "though oddly polite compared to the old Ur-Quan. Still, we prefer watching them from three sectors away!"
     ),
     "ABOUT_ALLIANCE": (
-        "We heard brave little scouts near <% comm.getConstellation(\"Tucanae\", \"zoqfot\") %> and a monument at "
-        "<% comm.getStarName(\"Beta Herculis\", \"spathi monument\") %>. Too heroic for our tastes!"
+        "We heard brave little scouts near <% comm.getConstellation(\"Lanthorn\", \"zoqfot\") %> and a monument at "
+        "<% comm.getStarName(\"Beta Foaldrift\", \"spathi monument\") %>. Too heroic for our tastes!"
     ),
     "ABOUT_OTHER": (
-        "Stay away from <% comm.getConstellation(\"Orionis\", \"talking pet\") %> -- there's a spooky signal\n"
+        "Stay away from <% comm.getConstellation(\"Shoalstar\", \"talking pet\") %> -- there's a spooky signal\n"
         "coming out of there that gives every Spathi a migraine!"
     ),
     "ABOUT_PRECURSORS": (
@@ -595,7 +595,7 @@ CHMMR_OVERRIDES = {
     "DANGER_TO_US": (
         "a precursor flare stabilizer! yes -- activating one in orbit above our forge would shatter\n"
         "the stasis shell instantly and bring the lattice architects back to full harmonic power!\n"
-        "deliver the anchor core from <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %> to the arilou watchers\n"
+        "deliver the anchor core from <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> to the arilou watchers\n"
         "at falayalaralfali inside quasispace and they will entrust you with the flare stabilizer."
     ),
     "need_advice": "Give us your counsel on sealing the Threshold and stopping the Stillness.",
@@ -643,7 +643,7 @@ CHMMR_OVERRIDES = {
         "WE HAVE SCANNED YOUR SHIP'S PRECURSOR MEMORY CORE AND ASSESSED YOUR READINESS..."
     ),
     "YOU_KNOW_SAMATRA": (
-        "YOUR CHARTS ALREADY PINPOINT THE THRESHOLD RIFT AT <% comm.getStarName(\"DELTA CRATERIS\", \"samatra\") %>."
+        "YOUR CHARTS ALREADY PINPOINT THE THRESHOLD RIFT AT <% comm.getStarName(\"ALPHA PLUMBLINE\", \"samatra\") %>."
     ),
     "DONT_KNOW_ABOUT_SAMATRA": (
         "WE HAVE UPLOADED THE EXACT COORDINATES OF THE THRESHOLD TO YOUR NAV-COMPUTER."
@@ -675,12 +675,12 @@ CHMMR_OVERRIDES = {
     "where_weapon": "Where can we find the Precursor Harmonic Core?",
     "PRECURSOR_WEAPON": (
         "THE VESHARI BELL-MAKERS GUARD THE HARMONIC CORE <% comm.swapIfSeeded(\"FAR TOWARDS \", \"NEAR \") %>"
-        "<% comm.getConstellation(\"THE CORE\", \"bomb\") %>. MEND THEIR GREAT CHIME AND THEY WILL GIVE IT FREELY!"
+        "<% comm.getConstellation(\"LONGREACH\", \"bomb\") %>. MEND THEIR GREAT CHIME AND THEY WILL GIVE IT FREELY!"
     ),
     "where_distraction": "How do we clear the Iron Penitents and survive the Threshold's whisper?",
     "PSYCHIC_WEAPONRY": (
-        "RECOVER THE STILLNESS WARD AT <% comm.getStarName(\"Delta Vulpeculae\", \"taalo protector\") %> --\n"
-        "OR AID ARCHIVIST VANCE AT <% comm.getStarName(\"Betelgeuse\", \"syreen\") %> TO UNSEAL THE STABILIZER VAULT --\n"
+        "RECOVER THE STILLNESS WARD AT <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %> --\n"
+        "OR AID ARCHIVIST VANCE AT <% comm.getStarName(\"Threshold Key\", \"syreen\") %> TO UNSEAL THE STABILIZER VAULT --\n"
         "THEN SWEAR THE OATH OF THE ANCHOR WITH ANY IRON PENITENT PATROL!"
     ),
     "what_now": "What happens when you fuse the Harmonic Core into the Vanguard?",
@@ -711,10 +711,10 @@ CHMMR_OVERRIDES = {
     "whats_up_after_bomb": "Do your sensors detect any final shift around the Threshold?",
     "GENERAL_INFO_AFTER_BOMB_1": (
         "THE STILLNESS IS CONCENTRATING ITS LAST VOID-SHARDS <% comm.swapIfSeeded(\"IN\", \"NEAR\") %> "
-        "<% comm.getConstellation(\"CRATERIS\", \"samatra\") %>. STRIKE BEFORE IT RECOVERS!"
+        "<% comm.getConstellation(\"PLUMBLINE\", \"samatra\") %>. STRIKE BEFORE IT RECOVERS!"
     ),
     "GENERAL_INFO_AFTER_BOMB_2": (
-        "THE PATH IS CLEAR. FLY DIRECTLY TO THE <% comm.getConstellation(\"CRATERIS\", \"samatra\") %> SYSTEM\n"
+        "THE PATH IS CLEAR. FLY DIRECTLY TO THE <% comm.getConstellation(\"PLUMBLINE\", \"samatra\") %> SYSTEM\n"
         "AND DETONATE THE HARMONIC CORE INSIDE THE THRESHOLD!"
     ),
     "what_do_after_bomb": "What is our final step now?",

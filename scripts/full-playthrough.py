@@ -339,9 +339,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.locator(".chapter-pill[data-chapter='1']").first.click()
             set_chapter_banner(
                 page,
-                "ACT 0 • ZERO-SHORTCUT PLAYTHROUGH",
-                "UQM: Beyond the Pale Door 10.1 — Lantern & Refinery",
-                "Solo Crossing • Equipable Arilou Drift Refinery • Clean Dialogue • 502-Star Atlas",
+                "ZERO-SHORTCUT PLAYTHROUGH",
+                "UQM: Beyond the Pale Door 10.2 — Story & Voices Polish",
+                "Paginated Krell Trade • Deep-Rim Melnorme • Classic Spathi • Arilou Telepathy • True Star Names",
             )
             time.sleep(0.5 if fast else 1.5)
             page.locator("#btn-launch-main").click()

@@ -323,6 +323,7 @@ GetTimeStamps (UNICODE *TimeStamps, sint32 *time_stamps)
 }
 
 #define TEXT_SPEED 80
+#define MAX_SUB_PAGE_CHARS 130
 // Returns number of parsed pages
 static int
 SplitSubPages (UNICODE *text, UNICODE *pages[], sint32 timestamp[], int size)
@@ -334,9 +335,53 @@ SplitSubPages (UNICODE *text, UNICODE *pages[], sint32 timestamp[], int size)
 	{
 		int aft_ellips;
 		int pos;
+		int hard_eol = 1;
 
 		// seek to EOL or end of the string
 		pos = strcspn (text, "\r\n");
+
+		// Pale Drift 10.2: auto-paginate overlong lines so comm subtitles
+		// never overflow the portrait/subtitle area on screen.
+		if (pos > MAX_SUB_PAGE_CHARS && (int)page + 1 < size)
+		{
+			int split = -1;
+			int k;
+			// Prefer a sentence or clause boundary between chars 55..MAX_SUB_PAGE_CHARS
+			for (k = MAX_SUB_PAGE_CHARS; k >= 55; --k)
+			{
+				if (text[k] == ' ' && k > 0 &&
+						(text[k - 1] == '.' || text[k - 1] == '!' ||
+						 text[k - 1] == '?' || text[k - 1] == '|' ||
+						 text[k - 1] == ';'))
+				{
+					split = k;
+					break;
+				}
+				if (k >= 2 && text[k] == ' ' && text[k - 1] == '-' && text[k - 2] == '-')
+				{
+					split = k;
+					break;
+				}
+			}
+			// Fall back to last whitespace <= MAX_SUB_PAGE_CHARS
+			if (split < 0)
+			{
+				for (k = MAX_SUB_PAGE_CHARS; k >= 40; --k)
+				{
+					if (text[k] == ' ')
+					{
+						split = k;
+						break;
+					}
+				}
+			}
+			if (split > 0)
+			{
+				pos = split;
+				hard_eol = 0;
+			}
+		}
+
 		// XXX: this will only work when ASCII punctuation and spaces
 		//   are used exclusively
 		aft_ellips = 3 * (text[pos] != '\0' && pos > 0 &&
@@ -365,8 +410,10 @@ SplitSubPages (UNICODE *text, UNICODE *pages[], sint32 timestamp[], int size)
 		}
 		lead_ellips = aft_ellips ? 3 : 0;
 		text += pos;
-		// Skip any EOL
-		text += strspn (text, "\r\n");
+		if (hard_eol)
+			text += strspn (text, "\r\n");
+		else
+			text += strspn (text, " \t");
 	}
 
 	return page;

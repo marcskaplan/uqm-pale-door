@@ -75,7 +75,7 @@ SAFEONES_WAVE3 = {
     ),
     "spathi_on_pluto": "We rescued Scout Clench stranded out on Quiet Rim -- he practically begged to share it!",
     "WHERE_SPATHI": (
-        "Wait -- a brand-new Spathi stowaway just arrived from 2159 Sol?! Poor Clench!!\n"
+        "Wait -- our Quiet Rim lookout Scout Clench actually hailed a human flagship?! Poor Clench!!\n"
         "Judging by that heroic gleam in your eye, you probably dragged him straight into a Void-Shard nebula!"
     ),
     "hostage": "Scout Clench is safe and sound in our escort bay -- he sends his regards!",

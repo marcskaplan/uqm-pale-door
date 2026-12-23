@@ -139,7 +139,7 @@ What else have your long-range coward-sensors picked up across the Drift?
 
 #(ABOUT_OTHER_RACES)	spathi-016.ogg
 This whole Pale Drift is a nightmare! Giant crystal bells, angry scrap-lords, whispering darkness,
-and rumor has it lead-bunker humans hiding out past <% comm.getConstellation("BugSquirt", "syreen") %>!
+and rumor has it lead-bunker humans hiding out past <% comm.getConstellation("Key", "syreen") %>!
 I just want to curl up in a cargo bay with twelve locking bulkheads!
 
 #(what_doing_on_pluto_3)
@@ -166,9 +166,9 @@ and finally parked right here behind Quiet Rim where nobody ever looks!
 Wait -- what did you hear about the old worlds out past the rim?
 
 #(BLAZE_IS)	spathi-019.ogg
-My scanners caught echoes of a garrison out at Delta Gorno that blew up their OWN sun
-just to singe an approaching Stillness armada! Can you imagine?!
-Blowing up your own star instead of running away at maximum warp?! Pure lunacy! (Snork!)
+My scanners caught echoes of a garrison out at <% comm.getStarName("Gamma Helioshard", "maidens") %> that overloaded their OWN
+relay core just to singe an approaching Stillness armada! Can you imagine?!
+Blowing up your own station instead of running away at maximum warp?! Pure lunacy! (Snork!)
 
 #(what_about_moonbase)
 Did you check out that glowing Rift Relay on Lantern Tether?
@@ -183,8 +183,8 @@ Are any other Orion species stranded out here in the Pale Drift?
 
 #(ABOUT_ILWRATH)	spathi-021.ogg
 You're the only ship that just crossed the Pale Door, Captain -- everyone else has been here
-for years! Caretaker Laleel's ancient Lantern, Trader Krell's roaming Bridge-Ship, my panicking
-cousins, Orz poking tentacles up at Smiling Reef, AND human radio static hiding out past Betelgeuse!
+for years! Caretaker Laleel's ancient Lantern, Trader Krell's Deep-Rim Bridge-Ship, my panicking
+cousins, Orz poking tentacles up at Alpha Ephemeris, AND human radio static out at <% comm.getStarName("Threshold Key", "syreen") %>!
 
 #(what_about_other_spathi)
 Wait -- how did OTHER Spathi end up in the Pale Drift before me?!
@@ -226,13 +226,13 @@ How many Spathi are actually crammed inside that Eluder?
 
 #(JUST_ME)	spathi-026.ogg
 All right, all right, you caught me! My tactical bluff has collapsed!
-Normally an Eluder carries a full nervous crew, yet right now it's just me, my twin
-forward blasters, my double rear homing torpedoes, and three crates of emergency comfort-kelp!
+Normally an Eluder carries a full nervous crew, yet right now it's just me, my trusty
+forward blaster, my rear B.U.T.T. homing torpedoes, and three crates of emergency comfort-kelp!
 Being all alone in the Pale Drift is deeply bad for my blood pressure, Captain!
 
 #(THOUSANDS)	spathi-027.ogg
 Dozens -- nay, HUNDREDS of elite, battle-hardened Spathi commandos pacing these corridors,
-all waiting for my word to unleash twin blasters and double rear torpedoes!
+all waiting for my word to unleash our forward blaster and rear B.U.T.T. torpedoes!
 (Please don't run a bioscan, Captain...)
 
 #(full_of_monsters)
@@ -400,7 +400,7 @@ If you're so terrified of the Drift, how did your ships survive out here at all?
 #(UMGAH_TRICK)	spathi-056.ogg
 Pure, weaponized cowardice, Captain!
 Years ago when the Ultimate Retreat Flotilla tumbled into the Pale Drift, our High Council immediately
-upgraded their Eluders with twin blasters and DOUBLE rear homing torpedoes --
+kept their trusty Eluders tuned with forward blasters and rear B.U.T.T. homing torpedoes --
 and cranked their orbital warning buoys to 400 percent power to fake a huge territory circle!
 Plus we never, EVER answer creepy whispers from Below. Works like a charm!
 
@@ -439,7 +439,7 @@ Darn tootin'! Look around the Pale Drift, Captain: half the brave heroic civiliz
 went Numb, while the panicking Spathi are still kicking and fully caffeinated!
 
 #(wanna_fight)
-Want to test those new double rear torpedoes against us?
+Want to test those rear B.U.T.T. torpedoes against us?
 
 #(YES_WE_DO)	spathi-062.ogg
 Er... sure! Totally fearless! Ready to rumble!
@@ -468,7 +468,8 @@ I knew we should have stayed inside the bunker!!
 Hey Clench -- any fresh QuasiSpace or Drift rumors?
 
 #(GENERAL_INFO_SPACE_2)	spathi-066.ogg
-Psst! My long-range coward-sensors picked up the natural Arilou Pale Door <% comm.swapIfSeeded("between the ", "by the ") %><% comm.getConstellation("Circini and Chandrasekhar", "arilou") %><% comm.swapIfSeeded(" star clusters", " star system") %>!
+Psst! My long-range coward-sensors picked up the natural Arilou Pale Door <% comm.swapIfSeeded("between the ", "by the ") %> <% comm.getConstellation("Falayward", "arilou") %>
+<% comm.swapIfSeeded(" star clusters", " star system") %> !
 Opens for 8 whole days every month starting the 14th -- or just fire your Pale Door Key!
 
 #(give_us_info_from_space)

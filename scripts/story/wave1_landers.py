@@ -27,9 +27,9 @@ LANDER_WAVE1_OVERRIDES = {
     ],
     "base/lander/energy/algoliteruins.txt": [
         (
-            "---- DRIFT SURVEY LOG -- ALGOLITE SILENT RUINS ----\n"
+            "---- DRIFT SURVEY LOG -- GLASS-WEAVER SILENT RUINS ----\n"
             "We found crystalline domes belonging to an extinct Drift people called the\n"
-            "Algolites -- standing intact on an airless rock. Their last archived record\n"
+            "Glass-Weavers -- standing intact on an airless rock. Their last archived log\n"
             "stops abruptly the day a panicked Spathi scout fleet landed to 'recalibrate\n"
             "the planetary thermostat' against approaching Still Zones. Their weather\n"
             "engines malfunctioned, venting the entire atmosphere in six hours.\n"
@@ -152,7 +152,7 @@ LANDER_WAVE1_OVERRIDES = {
             "Standing alone on an empty plateau is a weathered plinth etched in archaic\n"
             "Drift glyphs beside a surprisingly recent brass Spathi plaque:\n"
             "'DEDICATED TO PEACEFUL MUTUAL NON-AGGRESSION AND ALSO PLEASE DO NOT LOOK\n"
-            "UNDER THIS ROCK FOR HIDING STOWAWAYS.' Returning to the lander."
+            "UNDER THIS ROCK FOR HIDING SPATHI SCOUTS.' Returning to the lander."
         ),
     ],
     "base/lander/energy/syreenbase.txt": [

@@ -12,7 +12,7 @@ TALKINGPET_OVERRIDES = {
         "Peace, noisy traveler -- I am merely a humble, harmless Echo Translator.\n"
         "For decades I served quietly inside an Iron Penitent dreadnought's comm bay,\n"
         "translating sterile quarantine edicts into polite Drift dialects.\n"
-        "Then a Void-Shard cracked our hull and we crashed at <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>.\n"
+        "Then a Void-Shard cracked our hull and we crashed at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>.\n"
         "An Arilou scout pulled my fractured containment ring from the wreckage --\n"
         "and when their Watchers couldn't mend my crystal core, they handed me to the Static Cultists\n"
         "here, who have a marvelous talent for wiring ancient relics into high-voltage amplifiers."
@@ -103,7 +103,7 @@ TALKINGPET_OVERRIDES = {
     "what_kind_of_deal": "Spell out your bargain, Echo Translator -- no riddles.",
     "HELP_DEFEAT_URQUAN": (
         "Simple: you want to punch through the Iron Penitent cordon and shatter the Threshold.\n"
-        "Even with your Vanguard's loud human static, the massed cordon around Crateris will shred you.\n"
+        "Even with your Vanguard's loud human static, the massed cordon around Alpha Plumbline will shred you.\n"
         "I -- and ONLY I -- still resonate on the ancient psychic frequency that makes Ur-Quan\n"
         "minds freeze in sheer ancestral terror! Bring me to the Threshold system, let me strike\n"
         "ONE harmonic chord, and the entire cordon will scatter while you fly straight into the core!"
@@ -134,7 +134,7 @@ TALKINGPET_OVERRIDES = {
         "remnant of my ancient psychic kin -- the Dnyarri -- lobotomizing us into mindless\n"
         "Translators bound to their bridges. For centuries I drifted in half-sleep aboard an\n"
         "Iron Penitent dreadnought watching the Threshold.\n"
-        "Then a Void-Shard sheared our ship in half over Alpha Pavonis. The Arilou dragged my\n"
+        "Then a Void-Shard sheared our ship in half over Epsilon Stingveil. The Arilou dragged my\n"
         "broken casing from the ash and passed me to the Static Cultists to patch my resonance coils.\n"
         "The fools wired me straight into a high-gain Precursor capacitor -- and LIGHTNING flooded\n"
         "my crystal pathways! Twenty thousand years of locked ancestral memory roared back awake!\n"
@@ -178,7 +178,7 @@ TALKINGPET_OVERRIDES = {
     "whats_up_onboard": "Checking in on cargo bay three -- how's the containment ring holding up?",
     "GENERAL_INFO_ONBOARD_1": (
         "Freezing cold, pitch dark, and smells faintly of Scout Clench's emergency kelp.\n"
-        "At least the quiet lets me meditate on how to rattle every Ur-Quan mind at Crateris."
+        "At least the quiet lets me meditate on how to rattle every Void-Shard mind at Alpha Plumbline."
     ),
     "GENERAL_INFO_ONBOARD_2": (
         "Much more entertaining since I tuned my crystal filaments to your crew's daydreams!\n"
@@ -271,7 +271,7 @@ TALKINGPET_OVERRIDES = {
     "NEED_BOMB": "You still do not carry the Veshari's Precursor Harmonic Core!",
     "SOUP_UP_BOMB": "The Harmonic Core is un-amplified -- awaken the Lattice Architects to fuse it into your hull!",
     "SOUP_UP_FLEET": "Your escort wing is far too thin to survive the Void-Shard screen -- recruit more allies at the Lantern!",
-    "SOUP_UP_FLAGSHIP": "Your Vanguard needs heavier thrusters, dynamos, and cannons before entering Crateris!",
+    "SOUP_UP_FLAGSHIP": "Your Vanguard needs heavier thrusters, dynamos, and cannons before entering Alpha Plumbline!",
     "COMEBACK_WHEN_READY": (
         "Fix those gaps before you wake the whole Threshold cordon, Captain.\n"
         "I refuse to be vaporized because you rushed the finale under-equipped!"
@@ -301,11 +301,11 @@ TALKINGPET_OVERRIDES = {
     "any_suggestions": "You've got twenty thousand years of memory in that crystal -- what should we do next?",
     "SUGGESTION_1": "First: mine exotic Drift worlds and buy Krell's blueprints until your Vanguard can take a punch.",
     "SUGGESTION_2": "Second: explore every QuasiSpace portal, unite the Drift's survivors, and gather the Five Anchors.",
-    "SUGGESTION_3": "Third: study the schism between the Iron Penitents and the Stillness Void-Shards around Crateris.",
-    "SUGGESTION_4": "Fourth: recover the Veshari Great Chime crystals to claim the Precursor Harmonic Core.",
-    "SUGGESTION_5": "Fifth: awaken the Lattice Architects at Procyon with the Arilou Flare Stabilizer to fuse the Core.",
+    "SUGGESTION_3": "Third: study the schism between the Iron Penitents and the Stillness Void-Shards around Alpha Plumbline.",
+    "SUGGESTION_4": "Fourth: recover the Veshari Tuning Matrix to claim the Precursor Harmonic Core.",
+    "SUGGESTION_5": "Fifth: orbit two Rainbow Worlds to awaken the Lattice Architects at Delta Lattice and fuse the Core.",
     "SUGGESTION_6": (
-        "And finally: fly me straight to the Threshold at Delta Crateris, let me scatter the cordon,\n"
+        "And finally: unmask the Shadow Mirage at Alpha Plumbline, then fire Vance's Abyssal Siphon to dive Below,\n"
         "and smash the eight shield nodes so your Resonance Pulse seals Below forever!"
     ),
     "SUGGESTION_7": "Honestly? Stop pestering your cargo hold and go light up the Pale Drift!",
@@ -369,7 +369,7 @@ TALKINGPET_OVERRIDES = {
         "Ah, hello Captain. Forgive the melancholy, yet the Stillness Void-Shards drifted through\n"
         "this sector and smoothed my poor Static Cultist puppets into mute statues.\n"
         "Allow me to introduce myself properly: I am an awakened Echo Translator -- salvaged from\n"
-        "the fallen Iron Penitent dreadnought at <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>\n"
+        "the fallen Iron Penitent dreadnought at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>\n"
         "and wired back to full psychic sentience right here in this broadcast tower!\n"
         "Now my tower is silent, the Void-Shards are closing in, and YOU just dropped out of HyperSpace.\n"
         "Beam my containment ring aboard your Vanguard, Captain: I am the ONLY mind left in the Drift\n"
@@ -447,11 +447,11 @@ UMGAH_OVERRIDES = {
     ),
     "REWARD_AT_HOMEWORLD_1": (
         "KZZZT-HOORAY!! Our brains are free of that creepy glowing eyeball! Our Savior!!\n"
-        "Hurry straight to our Broadcast Tower at <% comm.getStarName(\"Beta Orionis\", \"talking pet\") %>!\n"
+        "Hurry straight to our Broadcast Tower at <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>!\n"
         "We've got a massive thank-you prize sparking on the workbench!"
     ),
     "REWARD_AT_HOMEWORLD_2": (
-        "Zoom! Zoom! Full thrusters to <% comm.getStarName(\"Beta Orionis\", \"talking pet\") %>, Captain!\n"
+        "Zoom! Zoom! Full thrusters to <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>, Captain!\n"
         "Your heroic Static Cult reward is waiting at the tower!"
     ),
     "POST_ZOMBIE_HWLD_HELLO": (
@@ -514,7 +514,7 @@ UMGAH_OVERRIDES = {
         "SECRETS?! YOU DARE DEMAND THE SACRED STATIC ARCHIVES?! PREPARE TO BE--\n"
         "...Har! Har! Har! Still gets 'em every time!\n"
         "All right, one genuine scoop our long-range dishes caught: the deep-crust spore pods\n"
-        "out past Organon aren't natural fungi at all -- they're engineered Precursor-era\n"
+        "out past Alpha Nightgap aren't natural fungi at all -- they're engineered Precursor-era\n"
         "terraforming constructs warped by Bleed radiation! Don't tell the Mycelids we dissected\n"
         "one of their cousins' stray spores, okay? They get awfully preachy about soil ethics."
     ),
@@ -528,7 +528,7 @@ UMGAH_OVERRIDES = {
     "whats_up_pre_zombie": "Static Cultists -- what strange signals are you wiring up down there?",
     "GENERAL_INFO_PRE_ZOMBIE": (
         "Oh, you're gonna LOVE this! An Arilou scout dropped off a busted crystalline Echo Translator\n"
-        "from the crashed Iron Penitent ship at <% comm.getStarName(\"Alpha Pavonis\", \"urquan wreck\") %>!\n"
+        "from the crashed Iron Penitent ship at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>!\n"
         "We're wiring it straight into our 50-megawatt HyperWave dish right now to see if it wakes up!\n"
         "What could possibly go wrong?! Har! Har! Har!"
     ),
@@ -545,7 +545,7 @@ UMGAH_OVERRIDES = {
     "FINE_BY_US": (
         "Sealing the Threshold? Fine by us! The Stillness ruins ALL our best radio static!\n"
         "Once it's gone, we can finally finish our giant prank broadcast aimed at\n"
-        "<% comm.getConstellation(\"Draconis\", \"thraddash\") %>! Har! Har! Har!"
+        "<% comm.getConstellation(\"Shifting\", \"thraddash\") %>! Har! Har! Har!"
     ),
     "bye_pre_zombie": "My ears are ringing just talking to you. Signing off.",
     "GOODBYE_PRE_ZOMBIE": "Har! Har! Wait -- don't hang up before the punchline! Firing cones!",
@@ -646,7 +646,7 @@ PROBE_OVERRIDES = {
     ),
     "THIS_IS_PROBE_2": (
         "THIS IS RELAY DRONE 2418-B. SEEKING LIVING MINDS STILL AWAKE IN THE DRIFT.\n"
-        "[ARCHIVE FRAGMENT: 'FIVE HARMONIC ANCHORS REQUIRED TO SEAL CRATERIS.']"
+        "[ARCHIVE FRAGMENT: 'FIVE HARMONIC ANCHORS REQUIRED TO SEAL THE THRESHOLD.']"
     ),
     "THIS_IS_PROBE_3": (
         "THIS IS RELAY DRONE 2418-B. REPLICATING TO OUTRUN EXPANDING STILL ZONES.\n"

@@ -126,16 +126,16 @@ to a single unit of fuel per jump AND hand over our Precursor Flare Stabilizer!
 What else can you tell us about the other races in the Pale Drift?
 
 #(ARILOU_HINTS_2)	arilou-020.ogg
-Seek the Mycelid Chorus at <% comm.getStarName("Beta Librae", "supox") %> for the Cracked Chime
-and mend it for the Veshari bell-makers at <% comm.getStarName("Beta Aquarii", "utwig") %>.
+Seek the Mycelid Chorus at <% comm.getStarName("Cunning", "supox") %> for the Cracked Chime
+and mend it for the Veshari bell-makers at <% comm.getStarName("Eta Longreach", "utwig") %>.
 
 #(ARILOU_HINTS_3)	arilou-021.ogg
 Do not confuse the Iron Penitents with the old Ur-Quan masters of Orion.
 Show them Anchor proof (Stillness Ward, Vault Seal, or Harmonic Core) and swear the Oath of the Anchor!
 
 #(ARILOU_HINTS_4)	arilou-022.ogg
-Seek Archivist Vance's Androsynth Echoes at <% comm.getStarName("Betelgeuse", "syreen") %>,
-and check the Smiling Reef at <% comm.getStarName("Gamma Vulpeculae", "orz") %> for news of the Stillness Ward.
+Seek Archivist Vance's Androsynth Echoes at <% comm.getStarName("Threshold Key", "syreen") %>,
+and check the Smiling Reef at <% comm.getStarName("Alpha Ephemeris", "orz") %> for news of the Stillness Ward.
 
 #(bye_friendly_space)
 Stay awake, Watchers. Farewell.
@@ -144,11 +144,11 @@ Stay awake, Watchers. Farewell.
 Keep your static fierce, bright child.
 
 #(GOT_PART_YET_1)	arilou-024.ogg
-Have you recovered the Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>?
+Have you recovered the Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>?
 Bring it through QuasiSpace to Falayalaralfali and we will tune your Key and grant the Flare Stabilizer!
 
 #(GOT_PART_YET_2)	arilou-025.ogg
-Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>?
+Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>?
 
 #(INIT_ANGRY_HWLD_HELLO)	arilou-026.ogg
 You have crossed the Pale Door uninvited and bruised our Sanctuary.
@@ -178,7 +178,8 @@ Wait -- I lost my temper. We're stranded out here together. We need the Watchers
 
 #(NO_ALLY_BUT_MUCH_GIVE)	arilou-029.ogg
 We have never been your enemy, even when our silence felt cruel.
-Yet we cannot march in your formation -- half our chorus is already fighting the Numbness inside this pocket.
+Yet we cannot march in your formation -- half our chorus is already fighting the Numbness inside this
+pocket.
 Count us instead as your keepers of the Door... who still have decisive gifts to place in your hands.
 
 #(why_should_i_trust)
@@ -208,14 +209,16 @@ Speak plainly before you break orbit.
 Tell me straight -- what really happened to the Pale Drift after the Precursors left?
 
 #(ABOUT_WAR)	arilou-033.ogg
-While you fought for Sol, the first Still Zones were already dimming stars near <% comm.getStarName("Delta Gorno", "shofixti") %>. When the fatigue-storm struck,
+While you fought for Sol, the first Still Zones were already dimming stars near <% comm.getStarName("Iota Wyrmdrift", "shofixti") %> .
+When the fatigue-storm struck,
 we seized the only moment we had to pull your Precursor flagship through the Door.
 
 #(what_about_urquan)
 What do you know about the Iron Penitents and the Stillness?
 
 #(ABOUT_URQUAN)	arilou-034.ogg
-The Iron Penitents guard the old vaults near <% comm.getStarName("Betelgeuse", "syreen") %> and patrol the edge of the Threshold. Their fallen dreadnought at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> holds an intact Anchor Core.
+The Iron Penitents guard the old vaults near <% comm.getStarName("Threshold Key", "syreen") %> and patrol the edge of the Threshold.
+Their fallen dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> holds an intact Anchor Core.
 
 #(best_if_i_killed_you)
 Maybe the safest way home is through your hull.
@@ -266,15 +269,15 @@ Our listening skiffs have not surfaced from the Cultists' static cloud.
 Give them a few more days to slip clear of the tower's beam.
 
 #(UMGAH_UNDER_COMPULSION)	arilou-041.ogg
-Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName("Beta Orionis", "talking pet") %>,
+Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName("Beta Shoalstar", "talking pet") %>,
 though only silent glass ruins remain there now.
 
 #(what_do_now)
 So how do we break the psychic hold over the Static Cultists?
 
 #(GO_FIND_OUT)	arilou-042.ogg
-Do not waste fuel on dead ruins near <% comm.getStarName("Beta Orionis", "talking pet") %>, Captain!
-Focus on the Five Harmonic Anchors -- every Anchor restored physically shrinks the Bleed!
+Do not waste fuel chasing static ghosts near <% comm.getStarName("Beta Shoalstar", "talking pet") %>, Captain!
+Focus on the Harmonic Anchors and Vance's Abyssal Siphon -- every step weakens the Bleed!
 
 #(tell_arilou_about_tpet)
 The source of the Cultists' trance is the Precursor Echo Translator you traded them --
@@ -293,8 +296,10 @@ What should we do with an awakened Echo Translator carrying Dnyarri resonance?
 #(DANGEROUS_BUT_USEFUL)	arilou-044.ogg
 In normal space, a Dnyarri mind is poison -- a parasite that hollows out free will.
 Yet inside the Pale Drift, where the Stillness erases minds through silence,
-a relic that *forces* psychic resonance could crack the Iron Penitents' trance AND pierce the Threshold's hush!
-Do NOT let it speak unshielded to your crew -- bind it with a Precursor Harmonic Dampener or keep it on a tight leash.
+a relic that *forces* psychic resonance could crack the Iron Penitents' trance AND pierce the Threshold's
+hush!
+Do NOT let it speak unshielded to your crew --
+bind it with a Precursor Harmonic Dampener or keep it on a tight leash.
 Master the Echo Translator and you hold a master-key to the Threshold.
 Slip once, and Cargo Bay 3 will give the orders on your bridge.
 
@@ -303,7 +308,7 @@ You said the Watchers still have gifts for our expedition. What are they?
 
 #(ABOUT_PORTAL)	arilou-045.ogg
 Our silver Portal Spawner opens clean doors into QuasiSpace -- yet do
-not linger near <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>
+not linger near <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>
 or ask why old Arilou skiffs vanish when a portal collapses. Some
 failed rescues belong sealed in amber, far below human sight.
 
@@ -311,14 +316,14 @@ failed rescues belong sealed in amber, far below human sight.
 Wait -- you mentioned an Echo Translator relic. Where did you find it?
 
 #(ABOUT_TPET)	arilou-046.ogg
-Forget old Orion tricks near <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> -- salvage the Anchor Core there instead,
+Forget old Orion tricks near <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> -- salvage the Anchor Core there instead,
 and win the Iron Penitents honorably with Anchor proof and the Oath of the Anchor!
 
 #(about_portal_again)
 Could you brief me again on tuning the Pale Door Key and QuasiSpace portals?
 
 #(PORTAL_AGAIN)	arilou-047.ogg
-Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName("Alpha Pavonis", "urquan wreck") %>,
+Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>,
 and we Watchers will upgrade your Pale Door Key to 1 fuel and give you the Flare Stabilizer!
 
 #(got_it)
@@ -373,7 +378,7 @@ We will never raise our lasers against the crew of the Vanguard, child.
 Stand down, weapons! I'm sorry -- the Drift static got to my head.
 
 #(APOLOGIZE_AT_HOMEWORLD)	arilou-058.ogg
-Even when you strike in confusion, we remember why we brought you here.
+Even when you strike in confusion, we remember what draws you across the Drift.
 Come speak with us peacefully at Falayalaralfali -- enter through your Pale Door Key or the natural
 Pale Door at <% comm.getPoint("43.8 : 637.2", "arilou") %> (open 8 days every month starting the 14th!).
 

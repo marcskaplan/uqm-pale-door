@@ -41,7 +41,7 @@ What if we brought a Precursor Flare Stabilizer to flood your stasis shell with 
 #(DANGER_TO_US)	chmmr-007.ogg
 a precursor flare stabilizer! yes -- activating one in orbit above our forge would shatter
 the stasis shell instantly and bring the lattice architects back to full harmonic power!
-deliver the anchor core from <% comm.getStarName("Alpha Pavonis", "urquan wreck") %> to the arilou watchers
+deliver the anchor core from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> to the arilou watchers
 at falayalaralfali inside quasispace and they will entrust you with the flare stabilizer.
 
 #(need_advice)
@@ -139,7 +139,7 @@ YOUR STATIC BURNS LIKE A NEWBORN STAR, CAPTAIN.
 WE HAVE SCANNED YOUR SHIP'S PRECURSOR MEMORY CORE AND ASSESSED YOUR READINESS...
 
 #(YOU_KNOW_SAMATRA)	chmmr-020.ogg
-YOUR CHARTS ALREADY PINPOINT THE THRESHOLD RIFT AT <% comm.getStarName("DELTA CRATERIS", "samatra") %>.
+YOUR CHARTS ALREADY PINPOINT THE THRESHOLD RIFT AT <% comm.getStarName("ALPHA PLUMBLINE", "samatra") %>.
 
 #(DONT_KNOW_ABOUT_SAMATRA)	chmmr-021.ogg
 WE HAVE UPLOADED THE EXACT COORDINATES OF THE THRESHOLD TO YOUR NAV-COMPUTER.
@@ -182,14 +182,15 @@ THEIR TWIN HARMONIC BEAMS WILL SHRED STILLNESS VOID-SHARDS!
 Where can we find the Precursor Harmonic Core?
 
 #(PRECURSOR_WEAPON)	chmmr-030.ogg
-THE VESHARI BELL-MAKERS GUARD THE HARMONIC CORE <% comm.swapIfSeeded("FAR TOWARDS ", "NEAR ") %><% comm.getConstellation("THE CORE", "bomb") %>. MEND THEIR GREAT CHIME AND THEY WILL GIVE IT FREELY!
+THE VESHARI BELL-MAKERS GUARD THE HARMONIC CORE <% comm.swapIfSeeded("FAR TOWARDS ", "NEAR ") %> <% comm.getConstellation("LONGREACH", "bomb") %> .
+MEND THEIR GREAT CHIME AND THEY WILL GIVE IT FREELY!
 
 #(where_distraction)
 How do we clear the Iron Penitents and survive the Threshold's whisper?
 
 #(PSYCHIC_WEAPONRY)	chmmr-031.ogg
-RECOVER THE STILLNESS WARD AT <% comm.getStarName("Delta Vulpeculae", "taalo protector") %> --
-OR AID ARCHIVIST VANCE AT <% comm.getStarName("Betelgeuse", "syreen") %> TO UNSEAL THE STABILIZER VAULT --
+RECOVER THE STILLNESS WARD AT <% comm.getStarName("Eta Ephemeris", "taalo protector") %> --
+OR AID ARCHIVIST VANCE AT <% comm.getStarName("Threshold Key", "syreen") %> TO UNSEAL THE STABILIZER VAULT --
 THEN SWEAR THE OATH OF THE ANCHOR WITH ANY IRON PENITENT PATROL!
 
 #(what_now)
@@ -239,10 +240,10 @@ THE LATTICE ARCHITECTS STAND WITH YOU, CAPTAIN. HOW MAY WE ASSIST?
 Do your sensors detect any final shift around the Threshold?
 
 #(GENERAL_INFO_AFTER_BOMB_1)	chmmr-040.ogg
-THE STILLNESS IS CONCENTRATING ITS LAST VOID-SHARDS <% comm.swapIfSeeded("IN", "NEAR") %> <% comm.getConstellation("CRATERIS", "samatra") %>. STRIKE BEFORE IT RECOVERS!
+THE STILLNESS IS CONCENTRATING ITS LAST VOID-SHARDS <% comm.swapIfSeeded("IN", "NEAR") %> <% comm.getConstellation("PLUMBLINE", "samatra") %>. STRIKE BEFORE IT RECOVERS!
 
 #(GENERAL_INFO_AFTER_BOMB_2)	chmmr-041.ogg
-THE PATH IS CLEAR. FLY DIRECTLY TO THE <% comm.getConstellation("CRATERIS", "samatra") %> SYSTEM
+THE PATH IS CLEAR. FLY DIRECTLY TO THE <% comm.getConstellation("PLUMBLINE", "samatra") %> SYSTEM
 AND DETONATE THE HARMONIC CORE INSIDE THE THRESHOLD!
 
 #(what_do_after_bomb)
