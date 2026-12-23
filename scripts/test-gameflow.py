@@ -414,12 +414,17 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert (st_hs["interludesSeen"] & 1) != 0, f"Expected PD5_INTERLUDE_1 bit set, got {st_hs}"
             assert st_hs.get("knownSphereCount") == 0, f"Ch 1 HyperSpace must still have 0 alien territory spheres, got {st_hs.get('knownSphereCount')}"
 
-            # Verify Pale Drift 10.0 rotating HyperSpace soundtrack!
+            # Verify Pale Drift 11.2 rotating HyperSpace soundtrack with 3-second silent pause!
             trk_before = st_hs.get("musicTrackKey", "")
             rot_before = st_hs.get("musicRotations", 0)
+            t_rot_start = time.time()
             page.evaluate("() => window.__uqmTest.rotateMusic()")
-            st_rot = page.evaluate(f"() => window.__uqmTest.waitFor(s => s.musicRotations > {rot_before}, 8000)")
-            print(f"  HyperSpace music rotated live! '{trk_before}' -> '{st_rot.get('musicTrackKey')}' (rot={st_rot.get('musicRotations')})")
+            st_pause = page.evaluate("() => window.__uqmTest.waitFor(s => s.musicSwitchPaused === true, 4000)")
+            assert st_pause.get("musicRotations", 0) == rot_before, "Music must pause 3s before completing rotation"
+            st_rot = page.evaluate(f"() => window.__uqmTest.waitFor(s => s.musicRotations > {rot_before} && !s.musicSwitchPaused, 8000)")
+            elapsed_rot = time.time() - t_rot_start
+            print(f"  HyperSpace music paused {elapsed_rot:.2f}s then rotated! '{trk_before}' -> '{st_rot.get('musicTrackKey')}' (rot={st_rot.get('musicRotations')})")
+            assert elapsed_rot >= 2.3, f"Expected ~3s silent music switch pause, got {elapsed_rot:.2f}s"
             assert st_rot.get("musicTrackKey") != trk_before, f"Expected track key to rotate, stayed {trk_before!r}"
 
             # Also verify on-demand Interlude III (The Three Realms) with full screen backup/restore!
@@ -860,11 +865,11 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.chooseResponse('Black World(s)')")
             st_w = wait_comm_changed(prev)
             assert st_w["blackSold"] == 1, f"Expected blackSold=1, got {st_w}"
-            # Buy Starmap Clues (75 Cr -> hintTier=1)
-            prev = st_w["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('World coordinates')")
-            st_w = wait_comm_changed(prev)
-            assert st_w["hintTier"] == 1, f"Expected hintTier=1, got {st_w}"
+            # Verify Krell is strictly a pure consumer of rare worlds (NO coordinate hint selling!)
+            assert not any("World coordinates" in r or "clue" in r.lower() for r in st_w["responses"]), (
+                f"Pure-consumer Krell must NOT sell rare-world coordinates/clues: {st_w['responses']}"
+            )
+            assert st_w["hintTier"] == 0, f"Expected hintTier=0 (hints removed), got {st_w}"
             # Cash 500 Guild Credits -> +5,000 Lantern RU!
             ru_pre_cash = st_w["ru"]
             page.evaluate("() => window.__uqmTest.chooseResponse('500 Credits')")
@@ -872,7 +877,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
             page.evaluate(f"() => window.__uqmTest.waitFor(s => s.ru >= {ru_pre_cash + 5000}, 12000)")
             st_w2 = wait_for_comm_responses(page, 15.0)
-            print(f"  Krell Wonders & Exchange verified! RU {ru_before_wonders} -> {st_w2['ru']} Cr={st_w2['melnormeCredits']} hintTier={st_w2['hintTier']}")
+            print(f"  Krell Pure-Consumer Wonders & Exchange verified! RU {ru_before_wonders} -> {st_w2['ru']} Cr={st_w2['melnormeCredits']}")
             assert st_w2["ru"] >= ru_before_wonders + 14500, f"Expected +14,500 RU (4k+5.5k+5k), got {ru_before_wonders} -> {st_w2['ru']}"
 
             # Return to Krell Main Menu -> Open Ship Blueprints -> Inspect Interactive Viewer -> Buy Wraith-Drifter Blueprint!
@@ -882,6 +887,9 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             prev = st_km["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Ship Blueprints')")
             st_hb = wait_comm_changed(prev)
+            assert not any("Where can I find" in r for r in st_hb["responses"]), (
+                f"Krell Blueprints menu must NOT spoil world coordinates: {st_hb['responses']}"
+            )
 
             # Open Interactive Blueprint Viewer and cycle LEFT/RIGHT across ship designs!
             page.evaluate("() => window.__uqmTest.chooseResponse('Inspect Ship Blueprints')")
@@ -967,7 +975,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.chooseResponse('Prism Sovereign')")
             st_lh2 = wait_comm_changed(prev)
             assert st_lh2["activeChassis"] == 3, f"Expected Prism Sovereign active (3), got {st_lh2}"
-            print(f"  Lantern Hull Bay swapped to Prism Sovereign! active='{st_lh2['activeChassisName']}'")
+            assert st_lh2.get("astrolabeLevel") == 2, f"Expected Precursor Astrolabe Mk II (2) on Prism Sovereign, got {st_lh2}"
+            print(f"  Lantern Hull Bay swapped to Prism Sovereign! active='{st_lh2['activeChassisName']}' astrolabe=Mk{st_lh2.get('astrolabeLevel')}")
             prev = st_lh2["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Return to Caretaker')")
             wait_comm_changed(prev)
@@ -987,6 +996,16 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 2, 160)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
+            time.sleep(0.35)
+            # Open in-game Starmap (CANCEL -> Starmap is menu item 0 -> SELECT) to visually verify Astrolabe Mk II!
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            time.sleep(0.35)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
+            time.sleep(0.6)
+            page.screenshot(path=str(shots_dir / "25b_pd11_2_starmap_astrolabe_mk2.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            time.sleep(0.35)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
             time.sleep(0.35)
 
             # 4F. True Threshold Heart 3-Way Finale Philosophy Choice & Faction-Shaped Epilogue!
@@ -1115,12 +1134,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
             st_k10 = wait_for_comm_responses(page, 25.0)
             print(f"  Trader Krell first-meet responses: {st_k10['responses']}")
-            assert any("Melnorme Guild" in r for r in st_k10["responses"]), f"Missing Deep-Rim Melnorme option: {st_k10['responses']}"
+            assert any("Melnorme trader" in r for r in st_k10["responses"]), f"Missing Deep-Rim Melnorme option: {st_k10['responses']}"
             prev_r = st_k10["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('Melnorme Guild')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Melnorme trader')")
             st_k10 = wait_comm_changed(prev_r)
             page.screenshot(path=str(shots_dir / "29a_pd10_2_krell_deeprim.png"))
-            print("  Verified Deep-Rim Melnorme Guild lore explanation!")
+            print("  Verified non-repetitive Deep-Rim Melnorme response!")
             for _ in range(4):
                 if any("Rare World" in r for r in st_k10["responses"]):
                     break
@@ -1194,15 +1213,27 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Interactive Star Atlas loaded! total=502 wonders={st_wonders} portals={st_portals}")
             assert st_wonders == "26", f"Expected 26 Rare Wonders in Atlas, got {st_wonders}"
             assert st_portals == "15", f"Expected 15 Portals in Atlas, got {st_portals}"
-            page.screenshot(path=str(shots_dir / "30_pd10_star_atlas.png"))
+            assert page.locator("#minimap-canvas").is_visible(), "Expected live tactical minimap canvas"
+            # Click a Diamond World in list to verify live Route Planner & Fuel Calculator + smooth fly-to!
             page.locator("button.pill[data-filter='diamond']").click()
             time.sleep(0.25)
             assert page.locator("#st-shown").inner_text() == "8", "Expected 8 Diamond Worlds on Diamond filter"
+            page.locator("#star-list .star-row").first.click()
+            time.sleep(0.55)
+            route_txt = page.locator("#ins-route").inner_text()
+            assert "Fuel" in route_txt and "ly" in route_txt, f"Expected live fuel route calculation, got: {route_txt}"
+            page.screenshot(path=str(shots_dir / "30_pd10_star_atlas.png"))
+            # Verify Explorer Mode toggle hides spoilers cleanly, then switch back off
+            page.locator("#btn-explorer-mode").click()
+            time.sleep(0.2)
+            assert "ON" in page.locator("#btn-explorer-mode").inner_text()
+            page.locator("#btn-explorer-mode").click()
+            time.sleep(0.2)
             page.locator("button.pill[data-filter='static']").click()
             time.sleep(0.25)
             assert page.locator("#st-shown").inner_text() == "12", "Expected 12 Static stars on Static filter"
-            print("  [PASS] Test 5: Pale Drift 10.0 Auto-Wrapped Intro, Earned Krell Tech & 502-Star Atlas verified!")
-            results.append(("Pale Drift 10.0: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
+            print("  [PASS] Test 5: Pale Drift 11.2 Auto-Wrapped Intro, Earned Krell Tech & Interactive Star Atlas verified!")
+            results.append(("Pale Drift 11.2: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
 
           # ================================================================
           # TEST 6: Pale Drift 11.0 — Active Mirror Clues, Living Taalo
@@ -1343,6 +1374,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           assert "pkunk" in st_prec.get("lastVoiceClip", ""), f"Expected pkunk (Precursor) Neural AI voice, got {st_prec['lastVoiceClip']}"
           assert st_prec["ru"] >= ru_before_prec + 4000, f"Expected +4000 RU from Archon Vael-Orr, got {ru_before_prec}->{st_prec['ru']}"
           page.screenshot(path=str(shots_dir / "33_pd11_precursor_vaelorr.png"))
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+          time.sleep(0.35)
           page.evaluate("() => window.__uqmTest.chooseResponse('Hold steady, Archon')")
           time.sleep(0.45)
           page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")

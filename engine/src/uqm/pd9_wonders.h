@@ -32,10 +32,12 @@ extern "C" {
 #define PD9_HINT_COST_CR         75
 #define PD9_MAX_HINT_TIERS       3
 
-/* Wonder planet kinds returned by PD9_GetWonderPlanetType() */
+/* Wonder planet kinds returned by PD9_GetWonderPlanetType() / Astrolabe */
 #define PD9_WONDER_NONE          0
 #define PD9_WONDER_DIAMOND       1
 #define PD9_WONDER_BLACK         2
+#define PD9_WONDER_RAINBOW       3
+#define PD9_ASTROLABE_SCAN_RANGE 2400
 
 /* Swappable Flagship Chassis IDs */
 #define PD9_CHASSIS_VANGUARD     0
@@ -99,6 +101,8 @@ extern const STAR_DESC *PD9_GetDiamondStar (int slot);
 extern const STAR_DESC *PD9_GetBlackStar (int slot);
 extern int PD9_GetWonderPlanetType (const STAR_DESC *star, const PLANET_DESC *planet);
 extern BOOLEAN PD9_IsStarHinted (const STAR_DESC *star, int *outKind);
+extern BOOLEAN PD9_IsStarDetectedByAstrolabe (const STAR_DESC *star,
+		POINT shipLoc, int *outKind);
 
 /* Discovery, sale & hint tracking */
 extern BOOLEAN PD9_IsDiamondFound (int slot);

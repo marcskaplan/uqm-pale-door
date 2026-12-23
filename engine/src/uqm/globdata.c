@@ -478,23 +478,30 @@ LoadFleetInfo (void)
 				case ILWRATH_SHIP:
 				case VUX_SHIP:
 				case MYCON_SHIP:
-				case SLYLANDRO_SHIP:
 				case CHENJESU_SHIP:
 				case MMRNMHRM_SHIP:
 				case ANDROSYNTH_SHIP:
 					FleetPtr->actual_strength = 0;
 					FleetPtr->allied_state = DEAD_GUY;
 					break;
-				case UMGAH_SHIP: /* Static Cultists: Hijack Jammer Relay (Arc 1) */
-					FleetPtr->actual_strength = 45;
+				case SLYLANDRO_SHIP: /* Pale Drift 11.2: Runaway Drift Relay Hunter-Drones */
+					FleetPtr->actual_strength = INFINITE_RADIUS;
 					FleetPtr->allied_state = BAD_GUY;
 					break;
-				case BLACK_URQUAN_SHIP: /* The Stillness: live expanding Still Zone */
-					FleetPtr->actual_strength = 280;
+				case UMGAH_SHIP: /* Static Cult Raiders: wide frontier raiding zone */
+					FleetPtr->actual_strength = 185;
+					FleetPtr->allied_state = BAD_GUY;
+					break;
+				case DRUUGE_SHIP: /* Korrak Syndicate Claim-Jumpers */
+					FleetPtr->actual_strength = 190;
+					FleetPtr->allied_state = BAD_GUY;
+					break;
+				case BLACK_URQUAN_SHIP: /* The Stillness Void-Shards: expanding Still Zone */
+					FleetPtr->actual_strength = 290;
 					FleetPtr->allied_state = BAD_GUY;
 					break;
 				case URQUAN_SHIP: /* The Iron Penitents */
-					FleetPtr->actual_strength = 240;
+					FleetPtr->actual_strength = 265;
 					FleetPtr->allied_state = BAD_GUY;
 					break;
 				case CHMMR_SHIP: /* Lattice Architects */
@@ -661,6 +668,8 @@ InitGameStructures (void)
 	SET_GAME_STATE (ARILOU_VISITS, 0);
 	SET_GAME_STATE (PORTAL_SPAWNER, 1);
 	SET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP, 1);
+	/* Pale Drift 11.2: Activate Runaway Relay Hunter-Drones across deep Drift space */
+	SET_GAME_STATE (SLYLANDRO_MULTIPLIER, 1);
 
 	loadGameCheats ();
 	pd5_test_init ();

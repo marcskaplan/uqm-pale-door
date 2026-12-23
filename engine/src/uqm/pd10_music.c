@@ -23,6 +23,12 @@ static int g_pd10_space_cursor = 0;
 static int g_pd10_orbit_cursor = 0;
 static MUSIC_REF g_pd10_orbit_ref = 0;
 
+/* Pale Drift 11.2: Pending 3-second silent gap between song transitions */
+static PD10_SwitchDomain g_pd10_pending_domain = PD10_SWITCH_NONE;
+static TimeCount g_pd10_pending_start_at = 0;
+static char g_pd10_pending_key[64] = "";
+static BOOLEAN g_pd10_pending_is_rotation = FALSE;
+
 /* 10-track HyperSpace rotation pool (4 roaming suites + 6 regional themes) */
 static const char *const g_hyper_pool[] =
 {
@@ -63,8 +69,24 @@ static const char *const g_orbit_pool[] =
 #define ORBIT_POOL_LEN ((int)(sizeof (g_orbit_pool) / sizeof (g_orbit_pool[0])))
 
 void
+PD10_CancelPendingSwitch (void)
+{
+	g_pd10_pending_domain = PD10_SWITCH_NONE;
+	g_pd10_pending_start_at = 0;
+	g_pd10_pending_key[0] = '\0';
+	g_pd10_pending_is_rotation = FALSE;
+}
+
+BOOLEAN
+PD10_IsMusicPausedForSwitch (void)
+{
+	return (g_pd10_pending_domain != PD10_SWITCH_NONE) ? TRUE : FALSE;
+}
+
+void
 PD10_MusicNoteStarted (const char *key)
 {
+	PD10_CancelPendingSwitch ();
 	g_pd10_music_started_at = GetTimeCounter ();
 	if (key && key[0] != '\0')
 	{
@@ -78,14 +100,79 @@ PD10_MusicNoteRotated (const char *key)
 {
 	PD10_MusicNoteStarted (key);
 	++g_pd10_rotations;
-	log_add (log_Info, "Pale Drift 10.0: Rotated ambient music -> %s (rotations=%d)",
+	log_add (log_Info, "Pale Drift 11.2: Rotated ambient music -> %s (rotations=%d)",
 			key ? key : "", g_pd10_rotations);
+}
+
+void
+PD10_QueueMusicSwitch (PD10_SwitchDomain domain,
+		const char *nextKey, BOOLEAN isRotation)
+{
+	BOOLEAN alreadyWaitingSameDomain;
+
+	if (!nextKey || nextKey[0] == '\0' || domain == PD10_SWITCH_NONE)
+		return;
+
+	alreadyWaitingSameDomain = (g_pd10_pending_domain == domain);
+	if (!alreadyWaitingSameDomain)
+	{
+		StopMusic ();
+		g_pd10_pending_domain = domain;
+		g_pd10_pending_start_at = GetTimeCounter () + PD10_MUSIC_SWITCH_PAUSE_TICKS;
+	}
+
+	strncpy (g_pd10_pending_key, nextKey, sizeof (g_pd10_pending_key) - 1);
+	g_pd10_pending_key[sizeof (g_pd10_pending_key) - 1] = '\0';
+	g_pd10_pending_is_rotation = isRotation;
+	log_add (log_Info, "Pale Drift 11.2: Pausing 3s before switching music -> %s",
+			g_pd10_pending_key);
+}
+
+BOOLEAN
+PD10_PollMusicSwitch (PD10_SwitchDomain domain, MUSIC_REF *pMusicRef)
+{
+	char keyBuf[64];
+	BOOLEAN wasRot;
+	MUSIC_REF nextRef;
+
+	if (g_pd10_pending_domain != domain)
+		return FALSE;
+
+	if (GetTimeCounter () < g_pd10_pending_start_at)
+		return TRUE; /* Still holding 3-second silent gap */
+
+	strncpy (keyBuf, g_pd10_pending_key, sizeof (keyBuf) - 1);
+	keyBuf[sizeof (keyBuf) - 1] = '\0';
+	wasRot = g_pd10_pending_is_rotation;
+	PD10_CancelPendingSwitch ();
+
+	if (!pMusicRef)
+		return TRUE;
+
+	nextRef = LoadMusic (keyBuf);
+	if (!nextRef)
+		return TRUE;
+
+	StopMusic ();
+	if (*pMusicRef)
+		DestroyMusic (*pMusicRef);
+	*pMusicRef = nextRef;
+	FadeMusic (0, 0);
+	PlayMusicResume (*pMusicRef, NORMAL_VOLUME);
+	if (wasRot)
+		PD10_MusicNoteRotated (keyBuf);
+	else
+		PD10_MusicNoteStarted (keyBuf);
+
+	return TRUE;
 }
 
 BOOLEAN
 PD10_MusicShouldRotate (TimeCount intervalTicks)
 {
 	TimeCount now;
+	if (g_pd10_pending_domain != PD10_SWITCH_NONE)
+		return FALSE;
 	if (g_pd10_force_rotate)
 	{
 		g_pd10_force_rotate = FALSE;
@@ -179,29 +266,21 @@ void
 PD10_MaybeRotateSpaceMusic (MUSIC_REF *pSpaceMusic)
 {
 	const char *nextKey;
-	MUSIC_REF nextRef;
 
 	if (!pSpaceMusic || *pSpaceMusic == 0)
 		return;
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		PD10_CancelPendingSwitch ();
+		return;
+	}
+	if (PD10_PollMusicSwitch (PD10_SWITCH_SPACE, pSpaceMusic))
 		return;
 	if (!PD10_MusicShouldRotate (PD10_SPACE_ROTATE_TICKS))
 		return;
 
 	nextKey = PD10_PickNextSpaceMusicKey (g_pd10_cur_music_key);
-	nextRef = LoadMusic (nextKey);
-	if (!nextRef)
-		return;
-
-	StopMusic ();
-	DestroyMusic (*pSpaceMusic);
-	*pSpaceMusic = nextRef;
-	FadeMusic (0, 0);
-	PlayMusicResume (*pSpaceMusic, NORMAL_VOLUME);
-	PD10_MusicNoteStarted (nextKey);
-	++g_pd10_rotations;
-	log_add (log_Info, "Pale Drift 10.0: Rotated Solar System music -> %s (rotations=%d)",
-			nextKey, g_pd10_rotations);
+	PD10_QueueMusicSwitch (PD10_SWITCH_SPACE, nextKey, TRUE);
 }
 
 void
@@ -209,6 +288,8 @@ PD10_StartOrbitMusic (int planetSeed)
 {
 	const char *key;
 	MUSIC_REF ref;
+
+	PD10_CancelPendingSwitch ();
 
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
@@ -232,34 +313,27 @@ void
 PD10_MaybeRotateOrbitMusic (void)
 {
 	const char *nextKey;
-	MUSIC_REF nextRef;
 
 	if (g_pd10_orbit_ref == 0)
 		return;
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		PD10_CancelPendingSwitch ();
+		return;
+	}
+	if (PD10_PollMusicSwitch (PD10_SWITCH_ORBIT, &g_pd10_orbit_ref))
 		return;
 	if (!PD10_MusicShouldRotate (PD10_ORBIT_ROTATE_TICKS))
 		return;
 
 	nextKey = PD10_PickOrbitMusicKey (0, TRUE);
-	nextRef = LoadMusic (nextKey);
-	if (!nextRef)
-		return;
-
-	StopMusic ();
-	DestroyMusic (g_pd10_orbit_ref);
-	g_pd10_orbit_ref = nextRef;
-	FadeMusic (0, 0);
-	PlayMusicResume (g_pd10_orbit_ref, NORMAL_VOLUME);
-	PD10_MusicNoteStarted (nextKey);
-	++g_pd10_rotations;
-	log_add (log_Info, "Pale Drift 10.0: Rotated Orbit music -> %s (rotations=%d)",
-			nextKey, g_pd10_rotations);
+	PD10_QueueMusicSwitch (PD10_SWITCH_ORBIT, nextKey, TRUE);
 }
 
 void
 PD10_FreeOrbitMusic (void)
 {
+	PD10_CancelPendingSwitch ();
 	if (g_pd10_orbit_ref)
 	{
 		StopMusic ();

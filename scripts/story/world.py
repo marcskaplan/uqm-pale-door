@@ -208,7 +208,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     420: "Pale Moon",
     # Key story locations & UI strings (indices 437..475)
     437: "The Threshold",
-    438: "New Sol",
+    438: "Echo Vault",
     439: "Rift Relay",
     440: "Spire-Home",
     441: "The Source",

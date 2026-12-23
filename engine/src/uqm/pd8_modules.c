@@ -3,6 +3,7 @@
  */
 
 #include "pd8_modules.h"
+#include "pd9_wonders.h"
 #include "globdata.h"
 #include "planets/planets.h"
 #include "libs/graphics/gfx_common.h"
@@ -273,10 +274,10 @@ static const PD8_ModuleDef g_pd8_modules[PD8_MOD_COUNT] =
 		"Ghost-Echo Scanner",
 		"ECHO SCANNER",
 		"gscan",
-		"STEALTH TRACKER",
+		"ASTROLABE II",
 		"+AIM ECHO:-1",
-		"Stealth Homing Aim (Echo -1)",
-		"TAC: GHOST-ECHO TRACKER LOCKS SILENTLY (ECHO -1).",
+		"Astrolabe II + Aim (Echo -1)",
+		"TAC: ECHO SCANNER + ASTROLABE MK II STARMAP ONLINE!",
 		TRACKING_SYSTEM, 130, 255, 235, 2000, -1, FALSE, KTECH_TRACKING
 	},
 };
@@ -660,4 +661,36 @@ PD8_NextOutfitModule (BYTE cur, int dir, COUNT slotIndex)
 		return cand;
 	}
 	return cur;
+}
+
+int
+PD8_GetAstrolabeLevel (void)
+{
+	int level = 0;
+	int i;
+
+	if (PD9_GetActiveChassis () == PD9_CHASSIS_PRISM)
+		return 2;
+
+	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
+	{
+		BYTE m = GLOBAL_SIS (ModuleSlots[i]);
+		if (m == TRACKING_SYSTEM
+				|| m == PD8_UTIL_SCAN_ARRAY
+				|| m == PD8_UTIL_AMBER_CORE)
+		{
+			return 2;
+		}
+		if (m == DYNAMO_UNIT
+				|| m == SHIVA_FURNACE
+				|| m == HIGHEFF_FUELSYS
+				|| m == PD8_UTIL_QUASI_TANK
+				|| m == PD8_UTIL_ORE_COMPRESS)
+		{
+			if (level < 1)
+				level = 1;
+		}
+	}
+
+	return level;
 }

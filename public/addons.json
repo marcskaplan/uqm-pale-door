@@ -11,20 +11,20 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door 11.1 \u2014 Uncharted Frontier, Blueprints & Artifacts",
+    "name": "Beyond the Pale Door 11.2 \u2014 Hostile Frontier, Astrolabe & Atlas",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=26",
-    "packVersion": 26,
-    "sizeBytes": 15962586,
+    "url": "/assets/pale-door.uqm?v=27",
+    "packVersion": 27,
+    "sizeBytes": 15962461,
     "required": true
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door 11.1 \u2014 19-Race Neural AI Spoken Voice Pack",
+    "name": "Beyond the Pale Door 11.2 \u2014 19-Race Neural AI Spoken Voice Pack",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=13",
-    "packVersion": 13,
-    "sizeBytes": 53794838,
+    "url": "/assets/pale-door-voices.uqm?v=14",
+    "packVersion": 14,
+    "sizeBytes": 53535660,
     "required": false
   },
   "addons": [

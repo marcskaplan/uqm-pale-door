@@ -221,6 +221,26 @@ BuildGroups (void)
 	BYTE EncounterPercent[] = { RACE_INTERPLANETARY_PERCENT };
 
 	EncounterPercent[SLYLANDRO_SHIP] *= GET_GAME_STATE (SLYLANDRO_MULTIPLIER);
+	if (!GET_GAME_STATE (STARBASE_AVAILABLE)
+			|| CurStarDescPtr->Index == SOL_DEFINED
+			|| CurStarDescPtr->Index == ARILOU_DEFINED
+			|| CurStarDescPtr->Index == CHMMR_DEFINED
+			|| CurStarDescPtr->Index == SYREEN_DEFINED
+			|| CurStarDescPtr->Index == SPATHI_DEFINED
+			|| (CurStarDescPtr->Index >= MELNORME0_DEFINED
+				&& CurStarDescPtr->Index <= MELNORME8_DEFINED))
+	{
+		EncounterPercent[SLYLANDRO_SHIP] = 0;
+	}
+	else
+	{
+		SIZE sdx = CurStarDescPtr->star_pt.x - plot_map[SOL_DEFINED].star_pt.x;
+		SIZE sdy = CurStarDescPtr->star_pt.y - plot_map[SOL_DEFINED].star_pt.y;
+		if (sdx < 0) sdx = -sdx;
+		if (sdy < 0) sdy = -sdy;
+		if ((DWORD)sdx * (DWORD)sdx + (DWORD)sdy * (DWORD)sdy < (DWORD)850 * 850)
+			EncounterPercent[SLYLANDRO_SHIP] = 0;
+	}
 
 	/* make Ur-Quan encounters impossible at the ZFP homeworld,
 	 * like their dialog claims */

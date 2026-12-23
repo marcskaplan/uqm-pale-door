@@ -26,6 +26,7 @@
 #include "../gamestr.h"
 #include "../gendef.h"
 #include "../globdata.h"
+#include "../pd8_modules.h"
 #include "../pd9_wonders.h"
 #include "../shipcont.h"
 #include "../units.h"
@@ -695,7 +696,7 @@ DrawFuelCircle (BOOLEAN secondary)
 		DrawFilledOval (&r);
 		SetContextForeGroundColor (OldColor);
 
-		if (optFuelRange > 1)
+		if (optFuelRange > 1 || PD8_GetAstrolabeLevel () >= 1)
 		{
 			OldColor =
 				SetContextForeGroundColor (STARMAP_SECONDARY_RANGE_COLOR);
@@ -1162,10 +1163,33 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 	if (which_starmap != CONSTELLATION_MAP
 		&& (race_update == 0 && which_space < 2)
 		&& !(optInfiniteFuel || GLOBAL_SIS (FuelOnBoard) == 0)
-		&& (optFuelRange == 1 || optFuelRange == 3)
+		&& (optFuelRange == 1 || optFuelRange == 3 || PD8_GetAstrolabeLevel () >= 1)
 		&& (GLOBAL (autopilot.x) != ~0 && GLOBAL (autopilot.y) != ~0))
 	{	// Draw the autopilot fuel range circle (on top of the grid)
 		DrawFuelCircle (TRUE);
+	}
+
+	/* Pale Drift 11.2: Precursor Astrolabe Mk II 240-ly Anomaly Resonance Ring */
+	if (which_starmap == NORMAL_STARMAP
+			&& race_update == 0
+			&& which_space <= 1
+			&& !PD5_HAS (PD5_IN_UNDERSPACE)
+			&& PD8_GetAstrolabeLevel () >= 2)
+	{
+		DRECT scanRect;
+		POINT shipPt;
+		Color oldCol;
+		if (!inHQSpace () && CurStarDescPtr)
+			shipPt = CurStarDescPtr->star_pt;
+		else
+		{
+			shipPt.x = LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x));
+			shipPt.y = LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y));
+		}
+		GetFuelRect (&scanRect, PD9_ASTROLABE_SCAN_RANGE << 1, shipPt);
+		oldCol = SetContextForeGroundColor (BUILD_COLOR_RGBA (0x24, 0x98, 0xAA, 0xFF));
+		DrawOval (&scanRect, 0, IS_HD);
+		SetContextForeGroundColor (oldCol);
 	}
 
 	star_frame = SetRelFrameIndex (StarMapFrame, 2);
@@ -1543,36 +1567,73 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 				DrawMarker (SDPtr->star_pt, 2);
 			}
 
-			/* Pale Drift 9.0: Sparkling cyan diamond crosshair / violet-gold Black halo */
+			/* Pale Drift 9.0 / 11.2: Wonder overlays & Precursor Astrolabe beacons */
 			if (which_starmap == NORMAL_STARMAP)
 			{
+				int astrolabeLvl = PD8_GetAstrolabeLevel ();
 				int dSlot = PD9_GetDiamondStarSlot (SDPtr);
 				int bSlot = PD9_GetBlackStarSlot (SDPtr);
 				int hKind = PD9_WONDER_NONE;
 				BOOLEAN hinted = PD9_IsStarHinted (SDPtr, &hKind);
+				BOOLEAN astDetected = FALSE;
+				if (astrolabeLvl >= 2 && !hinted)
+				{
+					POINT shipPt;
+					if (!inHQSpace () && CurStarDescPtr)
+						shipPt = CurStarDescPtr->star_pt;
+					else
+					{
+						shipPt.x = LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x));
+						shipPt.y = LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y));
+					}
+					astDetected = PD9_IsStarDetectedByAstrolabe (SDPtr, shipPt, &hKind);
+				}
+
 				if ((dSlot >= 0 && PD9_IsDiamondFound (dSlot))
-						|| (hinted && hKind == PD9_WONDER_DIAMOND))
+						|| ((hinted || astDetected) && hKind == PD9_WONDER_DIAMOND))
 				{
 					POINT dp;
 					SetContextForeGroundColor (dSlot >= 0 && PD9_IsDiamondFound (dSlot)
 							? BUILD_COLOR_RGBA (0xA8, 0xF8, 0xFF, 0xFF)
-							: BUILD_COLOR_RGBA (0x58, 0xC8, 0xFF, 0xFF));
+							: BUILD_COLOR_RGBA (0x58, 0xD8, 0xFF, 0xFF));
 					dp.x = s.origin.x; dp.y = s.origin.y - RES_SCALE (3); DrawPoint (&dp);
 					dp.y = s.origin.y + RES_SCALE (3); DrawPoint (&dp);
 					dp.x = s.origin.x - RES_SCALE (3); dp.y = s.origin.y; DrawPoint (&dp);
 					dp.x = s.origin.x + RES_SCALE (3); DrawPoint (&dp);
 				}
 				else if ((bSlot >= 0 && PD9_IsBlackFound (bSlot))
-						|| (hinted && hKind == PD9_WONDER_BLACK))
+						|| ((hinted || astDetected) && hKind == PD9_WONDER_BLACK))
 				{
 					POINT bp;
 					SetContextForeGroundColor (bSlot >= 0 && PD9_IsBlackFound (bSlot)
 							? BUILD_COLOR_RGBA (0xF8, 0xC6, 0x58, 0xFF)
-							: BUILD_COLOR_RGBA (0xB8, 0x62, 0xFF, 0xFF));
+							: BUILD_COLOR_RGBA (0xC0, 0x6E, 0xFF, 0xFF));
 					bp.x = s.origin.x - RES_SCALE (3); bp.y = s.origin.y - RES_SCALE (2); DrawPoint (&bp);
 					bp.x = s.origin.x + RES_SCALE (3); DrawPoint (&bp);
 					bp.y = s.origin.y + RES_SCALE (2); DrawPoint (&bp);
 					bp.x = s.origin.x - RES_SCALE (3); DrawPoint (&bp);
+				}
+				else if (astDetected && hKind == PD9_WONDER_RAINBOW)
+				{
+					POINT rp;
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFF, 0x86, 0xD8, 0xFF));
+					rp.x = s.origin.x - RES_SCALE (3); rp.y = s.origin.y - RES_SCALE (3); DrawPoint (&rp);
+					rp.x = s.origin.x + RES_SCALE (3); rp.y = s.origin.y + RES_SCALE (3); DrawPoint (&rp);
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x78, 0xFF, 0xB8, 0xFF));
+					rp.x = s.origin.x + RES_SCALE (3); rp.y = s.origin.y - RES_SCALE (3); DrawPoint (&rp);
+					rp.x = s.origin.x - RES_SCALE (3); rp.y = s.origin.y + RES_SCALE (3); DrawPoint (&rp);
+				}
+				else if (astrolabeLvl >= 1
+						&& STAR_TYPE (star_type) == SUPER_GIANT_STAR
+						&& !dimmedBySilence)
+				{
+					/* Astrolabe Mk I+: Subtle gold trade-beacon ticks on Supergiant stars */
+					POINT gp;
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xF0, 0xC8, 0x4A, 0xFF));
+					gp.x = s.origin.x - RES_SCALE (3); gp.y = s.origin.y - RES_SCALE (3); DrawPoint (&gp);
+					gp.x = s.origin.x + RES_SCALE (3); DrawPoint (&gp);
+					gp.y = s.origin.y + RES_SCALE (3); DrawPoint (&gp);
+					gp.x = s.origin.x - RES_SCALE (3); DrawPoint (&gp);
 				}
 			}
 
@@ -2056,10 +2117,25 @@ UpdateCursorInfo (UNICODE *prevbuf)
 			else if (!PD5_HAS (PD5_IN_UNDERSPACE)
 					&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 			{
+				int astrolabeLvl = PD8_GetAstrolabeLevel ();
 				int dSlot = PD9_GetDiamondStarSlot (BestSDPtr);
 				int bSlot = PD9_GetBlackStarSlot (BestSDPtr);
 				int hKind = PD9_WONDER_NONE;
 				BOOLEAN hinted = PD9_IsStarHinted (BestSDPtr, &hKind);
+				BOOLEAN astDetected = FALSE;
+				if (astrolabeLvl >= 2 && !hinted)
+				{
+					POINT shipPt;
+					if (!inHQSpace () && CurStarDescPtr)
+						shipPt = CurStarDescPtr->star_pt;
+					else
+					{
+						shipPt.x = LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x));
+						shipPt.y = LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y));
+					}
+					astDetected = PD9_IsStarDetectedByAstrolabe (BestSDPtr, shipPt, &hKind);
+				}
+
 				if (dSlot >= 0 && PD9_IsDiamondFound (dSlot))
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
@@ -2072,17 +2148,30 @@ UpdateCursorInfo (UNICODE *prevbuf)
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
 					snprintf (buf, sizeof buf, "%.225s (BLACK)", wBuf);
 				}
-				else if (hinted && hKind == PD9_WONDER_DIAMOND)
+				else if ((hinted || astDetected) && hKind == PD9_WONDER_DIAMOND)
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
-					snprintf (buf, sizeof buf, "%.225s (DIAMOND?)", wBuf);
+					snprintf (buf, sizeof buf, "%.215s (ANOMALY: CRYSTAL?)", wBuf);
 				}
-				else if (hinted && hKind == PD9_WONDER_BLACK)
+				else if ((hinted || astDetected) && hKind == PD9_WONDER_BLACK)
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
-					snprintf (buf, sizeof buf, "%.225s (BLACK?)", wBuf);
+					snprintf (buf, sizeof buf, "%.215s (ANOMALY: VOID?)", wBuf);
+				}
+				else if (astDetected && hKind == PD9_WONDER_RAINBOW)
+				{
+					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
+					utf8StringCopy (wBuf, sizeof (wBuf), buf);
+					snprintf (buf, sizeof buf, "%.215s (ANOMALY: PRISM?)", wBuf);
+				}
+				else if (astrolabeLvl >= 1
+						&& STAR_TYPE (BestSDPtr->Type) == SUPER_GIANT_STAR)
+				{
+					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
+					utf8StringCopy (wBuf, sizeof (wBuf), buf);
+					snprintf (buf, sizeof buf, "%.218s (SUPERGIANT)", wBuf);
 				}
 				else if (optShowVisitedStars
 						&& isStarMarked (starIndex (BestSDPtr->star_pt),
@@ -2112,10 +2201,11 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		// Cursor is elsewhere.
 		else
 		{
-			// In HS, display default star search button name (or Pale Drift 7.0 Moral Clock).
+			// In HS, display default star search button name (or Pale Drift Moral Clock / Astrolabe).
 			if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 			{
 				CONTEXT OldContext;
+				int astrolabeLvl = PD8_GetAstrolabeLevel ();
 				OldContext = SetContext (OffScreenContext);
 				
 				if (which_starmap == WAR_ERA_STARMAP)
@@ -2127,10 +2217,27 @@ UpdateCursorInfo (UNICODE *prevbuf)
 							BUILD_COLOR (
 								MAKE_RGB15 (0x0E, 0xA7, 0xD9), 0x00));
 						
-				if (which_starmap == NORMAL_STARMAP && PD5_GetSilenceCount () > 0)
+				if (which_starmap == NORMAL_STARMAP)
 				{
-					snprintf (buf, sizeof buf, "SILENCE:%d/12  ECHO:%d/10",
-							PD5_GetSilenceCount (), PD5_GetEchoLevel ());
+					if (PD5_GetSilenceCount () > 0 && astrolabeLvl > 0)
+					{
+						snprintf (buf, sizeof buf, "SILENCE:%d/12 ECHO:%d ASTRO:%s",
+								PD5_GetSilenceCount (), PD5_GetEchoLevel (),
+								astrolabeLvl >= 2 ? "II" : "I");
+					}
+					else if (PD5_GetSilenceCount () > 0)
+					{
+						snprintf (buf, sizeof buf, "SILENCE:%d/12  ECHO:%d/10",
+								PD5_GetSilenceCount (), PD5_GetEchoLevel ());
+					}
+					else if (astrolabeLvl >= 2)
+					{
+						snprintf (buf, sizeof buf, "ASTROLABE MK II: 240LY SCAN");
+					}
+					else if (astrolabeLvl == 1)
+					{
+						snprintf (buf, sizeof buf, "ASTROLABE MK I: FUEL+GIANTS");
+					}
 				}
 				DrawSISMessageEx (buf, -1, -1, DSME_MYCOLOR);
 				SetContext (OldContext);

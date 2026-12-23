@@ -584,15 +584,15 @@ typedef enum
 		40,  /* VUX_SHIP */ \
 		60,  /* YEHAT_SHIP */ \
 		 0,  /* MELNORME_SHIP */ \
-		30,  /* DRUUGE_SHIP */ \
+		45,  /* DRUUGE_SHIP (Korrak Syndicate Claim-Jumpers) */ \
 		60,  /* ILWRATH_SHIP */ \
 		40,  /* MYCON_SHIP */ \
-		 2,  /* SLYLANDRO_SHIP */ \
-		30,  /* UMGAH_SHIP */ \
-		70,  /* URQUAN_SHIP */ \
+		 6,  /* SLYLANDRO_SHIP (Runaway Relay Drones: 6..24%) */ \
+		55,  /* UMGAH_SHIP (Static Cult Raiders) */ \
+		75,  /* URQUAN_SHIP (Iron Penitents) */ \
 		 0,  /* ZOQFOTPIK_SHIP */ \
 		 0,  /* SYREEN_SHIP */ \
-		70,  /* BLACK_URQUAN_SHIP */ \
+		75,  /* BLACK_URQUAN_SHIP (Stillness Void-Shards) */ \
 		 0,  /* ANDROSYNTH_SHIP */ \
 		 0,  /* CHENJESU_SHIP */ \
 		 0,  /* MMRNMHRM_SHIP */ \
@@ -613,15 +613,15 @@ typedef enum
 		20,  /* VUX_SHIP */ \
 		40,  /* YEHAT_SHIP */ \
 		 0,  /* MELNORME_SHIP */ \
-		20,  /* DRUUGE_SHIP */ \
+		30,  /* DRUUGE_SHIP */ \
 		60,  /* ILWRATH_SHIP */ \
 		20,  /* MYCON_SHIP */ \
 		 5,  /* SLYLANDRO_SHIP */ \
-		20,  /* UMGAH_SHIP */ \
-		40,  /* URQUAN_SHIP */ \
+		30,  /* UMGAH_SHIP */ \
+		45,  /* URQUAN_SHIP */ \
 		 0,  /* ZOQFOTPIK_SHIP */ \
 		 0,  /* SYREEN_SHIP */ \
-		40,  /* BLACK_URQUAN_SHIP */ \
+		45,  /* BLACK_URQUAN_SHIP */ \
 		 0,  /* ANDROSYNTH_SHIP */ \
 		 0,  /* CHENJESU_SHIP */ \
 		 0,  /* MMRNMHRM_SHIP */ \
@@ -683,7 +683,7 @@ typedef enum
 		0,                  /* ANDROSYNTH_SHIP */ \
 		0,                  /* CHENJESU_SHIP */ \
 		0,                  /* MMRNMHRM_SHIP */ \
-		0,                  /* YEHAT_REBEL_SHIP */ \
+		0,                  /* YEHAT_REBEL_SHIP */
 
 // How many ships will an encounter consist of.
 // The first number specifies the minimum, the second the maximum.
@@ -702,15 +702,15 @@ typedef enum
 		MAKE_BYTE (1, 5),  /* VUX_SHIP */ \
 		MAKE_BYTE (1, 5),  /* YEHAT_SHIP */ \
 		MAKE_BYTE (1, 1),  /* MELNORME_SHIP */ \
-		MAKE_BYTE (1, 5),  /* DRUUGE_SHIP */ \
+		MAKE_BYTE (2, 4),  /* DRUUGE_SHIP */ \
 		MAKE_BYTE (1, 5),  /* ILWRATH_SHIP */ \
 		MAKE_BYTE (1, 5),  /* MYCON_SHIP */ \
-		MAKE_BYTE (1, 1),  /* SLYLANDRO_SHIP */ \
-		MAKE_BYTE (1, 5),  /* UMGAH_SHIP */ \
-		MAKE_BYTE (1, 5),  /* URQUAN_SHIP */ \
+		MAKE_BYTE (1, 2),  /* SLYLANDRO_SHIP */ \
+		MAKE_BYTE (2, 5),  /* UMGAH_SHIP */ \
+		MAKE_BYTE (2, 5),  /* URQUAN_SHIP */ \
 		MAKE_BYTE (1, 5),  /* ZOQFOTPIK_SHIP */ \
 		0,                 /* SYREEN_SHIP */ \
-		MAKE_BYTE (1, 5),  /* BLACK_URQUAN_SHIP */ \
+		MAKE_BYTE (2, 6),  /* BLACK_URQUAN_SHIP */ \
 		0,                 /* ANDROSYNTH_SHIP*/ \
 		0,                 /* CHENJESU_SHIP */\
 		0,                 /* MMRNMHRM_SHIP */\
