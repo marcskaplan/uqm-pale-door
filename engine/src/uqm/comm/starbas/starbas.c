@@ -1727,7 +1727,7 @@ NormalStarbase (RESPONSE_REF R)
 	{
 		static UNICODE pd9_sb_hull[128];
 		snprintf (pd9_sb_hull, sizeof pd9_sb_hull,
-				"[HULL BAY] Swap Flagship Chassis (%s, %d/4 unlocked)",
+				"Open the Flagship Hull Bay (%s, %d of 4 unlocked).",
 				PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName,
 				PD9_GetUnlockedChassisCount ());
 		DoResponsePhrase (0x7200, DoLanternChassisBay, pd9_sb_hull);
@@ -1753,7 +1753,7 @@ DoLanternChassisBay (RESPONSE_REF R)
 			UNICODE banner[48];
 			NPCPhrase (NORMAL_HELLO_A);
 			snprintf (detail, sizeof detail,
-					"\n[LANTERN DRYDOCK] Modules & crew transferred to %s (%s). %s. Echo: %d/10.",
+					"\nLantern drydock complete -- modules and crew transferred to %s (%s). %s. Echo: %d/10.",
 					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
 			SpliceTrack (NULL, detail, NULL, NULL);
 			snprintf (banner, sizeof banner, "HULL: %s (ECHO %d)",
@@ -1766,7 +1766,7 @@ DoLanternChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\n[LANTERN DRYDOCK] Active: %s (%s). Unlocked: %d/4. Buy Wraith-Drifter from Trader Krell, find Aegis on a Black World & Prism on a Diamond World!",
+				"\nActive hull: %s (%s), %d of 4 unlocked. Buy Wraith-Drifter from Trader Krell, find Aegis on a Black World, and Prism on a Diamond World!",
 				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
@@ -1778,7 +1778,7 @@ DoLanternChassisBay (RESPONSE_REF R)
 		{
 			const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
 			snprintf (sb_eq[i], sizeof sb_eq[i],
-					"[EQUIP] %s -- %s", ci->name, ci->perkSummary);
+					"Refit flagship as %s (%s).", ci->name, ci->perkSummary);
 			DoResponsePhrase ((RESPONSE_REF)(0x7201 + i), DoLanternChassisBay, sb_eq[i]);
 		}
 	}

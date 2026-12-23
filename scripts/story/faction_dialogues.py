@@ -749,6 +749,8 @@ DIALOGUE_OVERRIDE_MAP = {
     "base/comm/talkingpet/talkingpet.txt": "TALKINGPET_OVERRIDES",
     "base/comm/umgah/umgah.txt": "UMGAH_OVERRIDES",
     "base/comm/probe/probe.txt": "PROBE_OVERRIDES",
+    "base/comm/slylandro/slylandro.txt": "SLYLANDRO_OVERRIDES",
+    "base/comm/pkunk/pkunk.txt": "PKUNK_OVERRIDES",
 }
 
 from .wave1_stillness_penitents import KOHRAH_WAVE1_OVERRIDES, URQUAN_WAVE1_OVERRIDES
@@ -758,6 +760,7 @@ from .wave3_arilou_chmmr import CHMMR_WAVE3
 from .wave3_chime_trio import UTWIG_WAVE3, SUPOX_WAVE3, DRUUGE_WAVE3
 from .wave3_orz_starbase import ORZ_WAVE3
 from .wave3_safeones import SAFEONES_WAVE3
+from .wave11_mirror_taalo_precursor import SLYLANDRO_OVERRIDES, PKUNK_OVERRIDES
 
 KOHRAH_OVERRIDES.update(KOHRAH_WAVE1_OVERRIDES)
 URQUAN_OVERRIDES.update(URQUAN_WAVE1_OVERRIDES)

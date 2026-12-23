@@ -47,111 +47,15 @@ static LOCDATA slylandro_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	SLYLANDRO_CONVERSATION_PHRASES, /* PlayerPhrases */
-	13, /* NumAnimations */
+	0, /* NumAnimations (custom 4-frame Stone-Speaker Korrath Taalo portrait) */
 	{ /* AlienAmbientArray (ambient animations) */
 		{
 			0, /* StartIndex */
-			5, /* NumFrames */
-			RANDOM_ANIM | COLORXFORM_ANIM | ANIM_DISABLED, /* AnimFlags */
-			ONE_SECOND / 8, ONE_SECOND * 5 / 8, /* FrameRate */
-			ONE_SECOND / 8, ONE_SECOND * 5 / 8, /* RestartRate */
+			0, /* NumFrames */
+			0, /* AnimFlags */
+			0, 0, /* FrameRate */
+			0, 0, /* RestartRate */
 			0, /* BlockMask */
-		},
-		{
-			1, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			6, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			11, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			16, /* StartIndex */
-			6, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			22, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND / 15, 0, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			30, /* StartIndex */
-			9, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 8) | (1 << 9), /* BlockMask */
-		},
-		{
-			39, /* StartIndex */
-			4, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			43, /* StartIndex */
-			5, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 6), /* BlockMask */
-		},
-		{
-			48, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 6), /* BlockMask */
-		},
-		{
-			54, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 12), /* BlockMask */
-		},
-		{
-			60, /* StartIndex */
-			7, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 12), /* BlockMask */
-		},
-		{
-			67, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 10) | (1 << 11), /* BlockMask */
 		},
 	},
 	{ /* AlienTransitionDesc - empty */
@@ -162,12 +66,12 @@ static LOCDATA slylandro_desc =
 		0, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	{ /* AlienTalkDesc - empty */
-		0, /* StartIndex */
-		0, /* NumFrames */
+	{ /* AlienTalkDesc */
+		1, /* StartIndex */
+		3, /* NumFrames */
 		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
+		ONE_SECOND / 15, 0, /* FrameRate */
+		ONE_SECOND / 12, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
 	NULL, /* AlienNumberSpeech - none */
@@ -856,48 +760,86 @@ HomeWorld (RESPONSE_REF R)
 }
 
 static void
+TaaloExit (RESPONSE_REF R)
+{
+	(void) R;
+	NPCPhrase (GOODBYE_1);
+	setSegue (Segue_peace);
+}
+
+static void
+TaaloDialogue (RESPONSE_REF R)
+{
+	if (PLAYER_SAID (R, who_are_you))
+	{
+		NPCPhrase (WE_ARE_SLY);
+		DISABLE_PHRASE (who_are_you);
+	}
+	else if (PLAYER_SAID (R, we_fight_urquan))
+	{
+		NPCPhrase (URQUAN_NICE_GUYS);
+		DISABLE_PHRASE (we_fight_urquan);
+	}
+	else if (PLAYER_SAID (R, not_same_urquan))
+	{
+		NPCPhrase (PERSONALITY_CHANGE);
+		DISABLE_PHRASE (not_same_urquan);
+	}
+	else if (PLAYER_SAID (R, who_else))
+	{
+		NPCPhrase (PRECURSORS);
+		DISABLE_PHRASE (who_else);
+	}
+	else if (PLAYER_SAID (R, precursors_yow))
+	{
+		NPCPhrase (ABOUT_PRECURSORS);
+		DISABLE_PHRASE (precursors_yow);
+	}
+	else if (PLAYER_SAID (R, what_about_history))
+	{
+		NPCPhrase (ABOUT_HISTORY);
+		DISABLE_PHRASE (what_about_history);
+	}
+	else if (PLAYER_SAID (R, what_about_biology))
+	{
+		NPCPhrase (ABOUT_BIOLOGY);
+		DISABLE_PHRASE (what_about_biology);
+	}
+
+	if (PHRASE_ENABLED (who_are_you))
+		Response (who_are_you, TaaloDialogue);
+	if (PHRASE_ENABLED (we_fight_urquan))
+		Response (we_fight_urquan, TaaloDialogue);
+	else if (PHRASE_ENABLED (not_same_urquan))
+		Response (not_same_urquan, TaaloDialogue);
+	if (PHRASE_ENABLED (who_else))
+		Response (who_else, TaaloDialogue);
+	else if (PHRASE_ENABLED (precursors_yow))
+		Response (precursors_yow, TaaloDialogue);
+	if (PHRASE_ENABLED (what_about_history))
+		Response (what_about_history, TaaloDialogue);
+	if (PHRASE_ENABLED (what_about_biology))
+		Response (what_about_biology, TaaloDialogue);
+	Response (bye, TaaloExit);
+}
+
+static void
 Intro (void)
 {
-	BYTE NumVisits;
-
-
-	if (IS_HD)
-		EngageFilters (&slyhome_filters);
-
-	CommData.AlienAmbientArray[0].AnimFlags &= ~ANIM_DISABLED;
-
-	if (GET_GAME_STATE (SLYLANDRO_KNOW_BROKEN)
-			&& (NumVisits = GET_GAME_STATE (RECALL_VISITS)) == 0)
+	/* Pale Drift 11.0: Stone-Speaker Korrath of the Living Taalo Enclave (Eta Ephemeris)! */
+	if (!PD8_HAS (PD11_TAALO_MET))
 	{
-		NPCPhrase (RECALL_PROGRAM_1);
-		++NumVisits;
-		SET_GAME_STATE (RECALL_VISITS, NumVisits);
+		PD8_SET (PD11_TAALO_MET);
+		DeltaSISGauges (0, 0, 1500);
+		DrawSISMessage ("TAALO RESONANCE STONE! -2 ECHO");
+		NPCPhrase (HELLO_1);
 	}
 	else
 	{
-		NumVisits = GET_GAME_STATE (SLYLANDRO_HOME_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (HELLO_1);
-				break;
-			case 1:
-				NPCPhrase (HELLO_2);
-				break;
-			case 2:
-				NPCPhrase (HELLO_3);
-				break;
-			case 3:
-				NPCPhrase (HELLO_4);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (SLYLANDRO_HOME_VISITS, NumVisits);
-
-		SetHomeworldKnown (SLYLANDRO_HOME);
+		NPCPhrase (HELLO_2);
 	}
 
-	HomeWorld ((RESPONSE_REF)0);
+	TaaloDialogue ((RESPONSE_REF)0);
 }
 
 static COUNT

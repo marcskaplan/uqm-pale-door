@@ -45,7 +45,7 @@ WAVE8_LANDER_OVERLAYS = {
             "FEED 2 (KRAG AUDIT MEMO 99-B): 'THE STATIC CULT VIOLATED SECTION 4\n"
             "OF THE RIFT MAINTENANCE ACCORD! SHUTTING OFF THE SIPHON ABRUPTLY\n"
             "CRUSHES THE FRONTIER LIKE A TIN CAN!'\n"
-            "[4.2 SECONDS DEAD SILENCE -- THEN A PING FROM BELOW MATCHES YOU.]"
+            "(4.2 seconds of dead silence -- then a ping from Below matches you.)"
         ),
     ],
     "base/lander/energy/urquanwreck.txt": [
@@ -111,7 +111,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
     # -------------------------------------------------------------------------
     "URQUAN_OVERRIDES": {
         "INIT_FLEE_HUMAN": (
-            "[STATIC CLEARS -- YOUR OWN BRIDGE CONSOLE ANSWERS ON CHANNEL ZERO]\n"
+            "(Static clears -- your own bridge console answers on Channel Zero.)\n"
             "...Wait. Hold weapons. Your Echo gauge is below three. You actually\n"
             "stripped the loud cannons off Vanguard Mk II before coming here?!\n"
             "Look at your hull monitor, Captain Reyes. I'm not a Stillness warden.\n"
@@ -120,7 +120,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "triggered a reflex firefight. Thank god one version of us finally\n"
             "learned how to walk into a dark room quietly."
         ),
-        "why_flee": "[STEALTH PARLEY] You're my future Vanguard Mk II?! How did you get trapped in this mirror loop?",
+        "why_flee": "You're my future Vanguard Mk II?! How did you get trapped in this mirror loop?",
         "FLEE_BECAUSE": (
             "By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and\n"
             "Antimatter Bombs onto every bay, rang at Echo ten across the Drift,\n"
@@ -190,7 +190,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "Clear those *clanking Iron Penitents* off our *Under-Space Door* at\n"
             "Eta Ephemeris to grab our *Orz Phase Membrane*! Just don't let your\n"
             "*double camper* bounce through *QuasiSpace* too much -- every jump\n"
-            "dims another frontier star into *[STATIC]* where your old 2155\n"
+            "dims another frontier star into *static* where your old 2155\n"
             "*broken camper* still whispers on the radio!"
         ),
         "GENERAL_INFO_ALLY_2": (
@@ -218,7 +218,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
     # TRADER KRELL'S AMBER GRAVEYARD CONTRABAND SIDE-ARC
     # -------------------------------------------------------------------------
     "MELNORME_OVERRIDES": {
-        "sell_precursor_find": "[CONTRABAND] Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.",
+        "sell_precursor_find": "Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.",
         "SOLD_PRECURSOR_FIND": (
             "Lower your sub-space gain, Captain Reyes! A reputable Melnorme\n"
             "Bridge-Trader does not 'fence contraband' -- I curate orphaned assets\n"
@@ -240,7 +240,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
     # CARETAKER LALEEL: SECRET 2155 RELIC CONFRONTATION + KRELL TECH BRIEFING
     # -------------------------------------------------------------------------
     "STARBASE_OVERRIDES": {
-        "aliens_on_earth": "[SHOW 2155 VINDICATOR SIGNET] Krell fished my old 2155 bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.",
+        "aliens_on_earth": "Krell fished my old 2155 Vindicator bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.",
         "ABOUT_ALIENS_ON_EARTH": (
             "...Set the ring on the table, Captain Reyes. Let me turn the kettle\n"
             "off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'\n\n"
@@ -294,7 +294,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "Wreck's Box #3 proves Krag secretly cooled The Lantern at a loss while\n"
             "Static Cult noise held Below back! Bring 2+ Boxes + the Orz Membrane!"
         ),
-        "whats_my_reward": "[SYNTHESIZE EVIDENCE] We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!",
+        "whats_my_reward": "We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!",
         "HERES_REWARD": (
             "Brilliant detective work, Captain Reyes! Lay those conflicting tapes\n"
             "side by side and the whole conspiracy snaps into focus: Laleel welded\n"
@@ -311,7 +311,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "loud cannons or install Stealth Dampers to hit Echo 3 or lower,\n"
             "Under-Space hunters lose lock past 150 units -- AND your own Mirror\n"
             "Vanguard at Alpha Plumbline will actually talk instead of shooting!\n"
-            "And don't ignore dimmed [STATIC] stars on your chart -- there's real\n"
+            "And don't ignore dimmed static stars on your chart -- there's real\n"
             "2155 salvage hidden under that white noise."
         ),
     },
@@ -321,7 +321,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
     # -------------------------------------------------------------------------
     "TALKINGPET_OVERRIDES": {
         "HUMAN_PEP_TALK": (
-            "[THE TRUE THRESHOLD HEART LOOMS AHEAD -- ALL THREE TETHERS SHATTERED!]\n"
+            "The True Threshold Heart looms ahead -- all three Abyssal Tethers are shattered!\n"
             "Your Vanguard Mk II's Precursor keel stops vibrating for a single\n"
             "heart-stopping second as the Fused Harmonic Core locks onto the Heart.\n"
             "Inside your helm, the Echo Translator opens a crystal-clear harmonic\n"
@@ -329,7 +329,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "BEFORE WE ENGAGE THE HEART AND QUIET THE PRECURSOR CORE,\n"
             "CHOOSE WHOSE PHILOSOPHY WE WRITE INTO THE SIPHON!'"
         ),
-        "compel_urquan": "[LALEEL'S SEAL] Lock the Pale Door permanently -- seal Under-Space airtight so the Drift stays safe forever, even if we stay trapped here.",
+        "compel_urquan": "Laleel's Seal -- lock the Pale Door permanently so the Drift stays safe forever, even if we stay trapped here.",
         "HERE_WE_GO": (
             "CARETAKER LALEEL'S SEAL LOCKED INTO THE HARMONIC CORE!\n"
             "'A warden's mercy, Captain Reyes -- safe, quiet, and final. When the\n"
@@ -337,7 +337,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "finally dim its nightlight. You will not see Sol again, but nothing\n"
             "from Below will ever climb the stairs. NOW STRIKE THE TRUE HEART!'"
         ),
-        "compel_that_ship": "[KRAG'S BLEED-OFF] Vent the Siphon under Section 4 pressure math -- messy, loud, and tariff-ridden, but it stabilizes a permanent trade bridge home to Sol!",
+        "compel_that_ship": "Krag's Bleed-Off -- vent the Siphon under Section 4 math: messy and tariff-ridden, yet it opens a trade bridge home to Sol!",
         "SAVING_MY_POWER": (
             "FACTOR KRAG'S CONTROLLED BLEED-OFF LOCKED INTO THE HARMONIC CORE!\n"
             "'Ha! Leave it to a Korrak accountant to turn a cosmic rift into a\n"
@@ -346,7 +346,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "the Pale Door stays open as a working bridge home to Earth!\n"
             "NOW STRIKE THE TRUE HEART AND OPEN THE LANE!'"
         ),
-        "im_scared": "[STATIC CULT'S LULLABY] Tune the Heart to the Cult's white-noise chord -- quiet your 2155 resonance and broker a gentle, dreaming truce with Below!",
+        "im_scared": "Static Cult's Lullaby -- tune the Heart to the white-noise chord and broker a gentle, dreaming truce with Below!",
         "STUPID_FOP": (
             "THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!\n"
             "'Zero triumphalism, zero explosions -- pure gentle snow across all\n"

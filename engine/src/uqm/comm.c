@@ -1561,20 +1561,20 @@ MaybeAppendBarterResponse (ENCOUNTER_STATE *pES)
 
 	if (fuelGain > 0 && ruLeft > 0)
 		snprintf (pd5_barter_label, sizeof pd5_barter_label,
-				"[TRADE] Barter %u kt minerals -> +%u.%u Fuel, +%u RU",
+				"Barter %u kt of minerals for +%u.%u Fuel and +%u RU.",
 				(unsigned)mass,
 				(unsigned)(fuelGain / FUEL_TANK_SCALE),
 				(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10),
 				(unsigned)ruLeft);
 	else if (fuelGain > 0)
 		snprintf (pd5_barter_label, sizeof pd5_barter_label,
-				"[TRADE] Barter %u kt minerals -> +%u.%u Fuel",
+				"Barter %u kt of minerals for +%u.%u Fuel.",
 				(unsigned)mass,
 				(unsigned)(fuelGain / FUEL_TANK_SCALE),
 				(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10));
 	else
 		snprintf (pd5_barter_label, sizeof pd5_barter_label,
-				"[TRADE] Sell %u kt minerals -> +%u RU",
+				"Sell %u kt of minerals for +%u RU.",
 				(unsigned)mass,
 				(unsigned)ruLeft);
 
@@ -2486,6 +2486,14 @@ RaceCommunication (void)
 				CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
 				SET_GAME_STATE (BATTLE_SEGUE, 0);
 				InitCommunication (BLACKURQ_CONVERSATION);
+				return;
+			}
+			else if (tether == 5)
+			{
+				/* Pale Drift 11.0: AMBER SANCTUARY — Archon Vael-Orr, The Last Precursor! */
+				PD5_SET_PENDING_TETHER (0);
+				SET_GAME_STATE (BATTLE_SEGUE, 0);
+				InitCommunication (PKUNK_CONVERSATION);
 				return;
 			}
 			/* Random Under-Space hunter globe: fall through to HeadEncounter below */

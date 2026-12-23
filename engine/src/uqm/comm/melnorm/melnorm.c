@@ -1235,7 +1235,7 @@ TryFuelAgain:
 			if (bonus && bonus[0] != '\0')
 			{
 				snprintf (bpBuf, sizeof bpBuf,
-						"\n[LANTERN OUTFIT UNLOCKED (%d/13)]\n%s!",
+						"\nLantern Outfit unlocked (%d of 13):\n%s!",
 						PD8_GetUnlockedKrellTechCount (), bonus);
 				SpliceTrack (NULL, bpBuf, NULL, NULL);
 			}
@@ -1255,7 +1255,7 @@ TryFuelAgain:
 			if (nextBonus && nextBonus[0] != '\0')
 			{
 				snprintf (nextBpBuf, sizeof nextBpBuf,
-						"\n[BLUEPRINTS INCLUDED (%d Cr)]\n%s.",
+						"\nBlueprints included (%d Credits):\n%s.",
 						(int)nextTech->price, nextBonus);
 				SpliceTrack (NULL, nextBpBuf, NULL, NULL);
 			}
@@ -1600,9 +1600,9 @@ DoWondersAndExchange (RESPONSE_REF R)
 			Credit = GetAvailableCredits ();
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[GUILD LEDGER] %d Prism-Diamond World(s) logged!\n+%d Credits & +%d Lantern RU wired.%s",
+					"\nSplendid! %d Prism-Diamond World(s) logged -- +%d Credits and +%d Lantern RU wired.%s",
 					sold, cr, ru,
-					gotPrism ? "\nBONUS: Prism Sovereign hull blueprint UNLOCKED!" : "");
+					gotPrism ? "\nBonus: Prism Sovereign hull blueprint unlocked!" : "");
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("DIAMOND SOLD: +4K RU EACH!");
 		}
@@ -1619,9 +1619,9 @@ DoWondersAndExchange (RESPONSE_REF R)
 			Credit = GetAvailableCredits ();
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[GUILD LEDGER] %d Obsidian Black World(s) verified!\n+%d Credits & +%d Lantern RU wired.%s",
+					"\nExtraordinary! %d Obsidian Black World(s) verified -- +%d Credits and +%d Lantern RU wired.%s",
 					sold, cr, ru,
-					gotPrism ? "\nBONUS: Prism Sovereign hull blueprint UNLOCKED!" : "");
+					gotPrism ? "\nBonus: Prism Sovereign hull blueprint unlocked!" : "");
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("BLACK WORLD SOLD: +5.5K RU!");
 		}
@@ -1636,7 +1636,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 			Credit = GetAvailableCredits ();
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[EXCHANGE] Converted 500 Guild Credits -> +5,000 Lantern RU.\nCurrent balance: %u RU.",
+					"\nConverted 500 Guild Credits into +5,000 Lantern RU.\nCurrent balance: %u RU.",
 					(unsigned)GLOBAL_SIS (ResUnits));
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("EXCHANGED: +5,000 RU!");
@@ -1652,7 +1652,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 			Credit = GetAvailableCredits ();
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[EXCHANGE] Converted 100 Guild Credits -> +1,000 Lantern RU.\nCurrent balance: %u RU.",
+					"\nConverted 100 Guild Credits into +1,000 Lantern RU.\nCurrent balance: %u RU.",
 					(unsigned)GLOBAL_SIS (ResUnits));
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("EXCHANGED: +1,000 RU!");
@@ -1675,7 +1675,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 			PD9_FormatStarCoords (PD9_GetBlackStar (baseSlot + 1), b1, sizeof b1);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[STARMAP MARKED] Diamond Worlds:\n%s  |  %s\nObsidian Black Worlds:\n%s  |  %s",
+					"\nCharts uploaded! Diamond Worlds:\n%s  /  %s\nObsidian Black Worlds:\n%s  /  %s",
 					d0, d1, b0, b1);
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("STARMAP: +4 WONDER CLUES!");
@@ -1685,7 +1685,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 	{
 		NPCPhrase (WHAT_TO_SELL);
 		snprintf (detail, sizeof detail,
-				"\n[WONDERS] Rainbow:%d/10  Diamond:%d/8  Black:%d/8\nTotal Sold: %d  |  Lantern RU: %u",
+				"\nRare World Ledger -- Rainbow: %d/10, Diamond: %d/8, Black: %d/8.\nTotal Sold: %d  |  Lantern RU: %u",
 				PD9_GetRainbowFoundCount (),
 				PD9_GetDiamondFoundCount (),
 				PD9_GetBlackFoundCount (),
@@ -1701,33 +1701,33 @@ DoWondersAndExchange (RESPONSE_REF R)
 	if (uDiam > 0)
 	{
 		snprintf (pd9_lbl_diamond, sizeof pd9_lbl_diamond,
-				"[SELL DIAMOND] %d World(s) -> +%d Cr & +%d RU",
+				"Sell %d Diamond World(s) for +%d Credits and +%d RU.",
 				uDiam, uDiam * PD9_DIAMOND_CR_PAYOUT, uDiam * PD9_DIAMOND_RU_PAYOUT);
 		DoResponsePhrase (PD9_R_SELL_DIAMOND, DoWondersAndExchange, pd9_lbl_diamond);
 	}
 	if (uBlack > 0)
 	{
 		snprintf (pd9_lbl_black, sizeof pd9_lbl_black,
-				"[SELL BLACK] %d World(s) -> +%d Cr & +%d RU",
+				"Sell %d Black World(s) for +%d Credits and +%d RU.",
 				uBlack, uBlack * PD9_BLACK_CR_PAYOUT, uBlack * PD9_BLACK_RU_PAYOUT);
 		DoResponsePhrase (PD9_R_SELL_BLACK, DoWondersAndExchange, pd9_lbl_black);
 	}
 	if (Credit >= 500 || optInfiniteCredits)
 	{
 		snprintf (pd9_lbl_cash500, sizeof pd9_lbl_cash500,
-				"[EXCHANGE] 500 Credits -> +5,000 Lantern RU");
+				"Convert 500 Credits into +5,000 Lantern RU.");
 		DoResponsePhrase (PD9_R_CASH_500, DoWondersAndExchange, pd9_lbl_cash500);
 	}
 	if (Credit >= 100 || optInfiniteCredits)
 	{
 		snprintf (pd9_lbl_cash100, sizeof pd9_lbl_cash100,
-				"[EXCHANGE] 100 Credits -> +1,000 Lantern RU");
+				"Convert 100 Credits into +1,000 Lantern RU.");
 		DoResponsePhrase (PD9_R_CASH_100, DoWondersAndExchange, pd9_lbl_cash100);
 	}
 	if (tier < PD9_MAX_HINT_TIERS && (Credit >= PD9_HINT_COST_CR || optInfiniteCredits))
 	{
 		snprintf (pd9_lbl_hints, sizeof pd9_lbl_hints,
-				"[CLUES] Diamond & Black Coords (%d Cr) [%d/%d]",
+				"Buy Diamond and Black World coordinates (%d Cr, %d of %d).",
 				PD9_HINT_COST_CR, tier, PD9_MAX_HINT_TIERS);
 		DoResponsePhrase (PD9_R_BUY_HINTS, DoWondersAndExchange, pd9_lbl_hints);
 	}
@@ -1752,7 +1752,7 @@ DoChassisBay (RESPONSE_REF R)
 			PD9_SetActiveChassis (PD9_CHASSIS_WRAITH);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[HULL BAY] Wraith-Drifter purchased (%d Cr) & equipped!\n-2 Echo, +30%% Speed. All modules transferred!",
+					"\nThe Wraith-Drifter is yours (%d Credits) and fitted!\n-2 Echo, +30%% speed. All modules transferred!",
 					PD9_WRAITH_COST_CR);
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("EQUIPPED: WRAITH-DRIFTER!");
@@ -1764,7 +1764,7 @@ DoChassisBay (RESPONSE_REF R)
 			PD9_SetActiveChassis (PD9_CHASSIS_WRAITH);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[HULL BAY] Wraith-Drifter purchased (%d RU) & equipped!\n-2 Echo, +30%% Speed. All modules transferred!",
+					"\nThe Wraith-Drifter is yours (%d RU) and fitted!\n-2 Echo, +30%% speed. All modules transferred!",
 					PD9_WRAITH_COST_RU);
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("EQUIPPED: WRAITH-DRIFTER!");
@@ -1773,7 +1773,7 @@ DoChassisBay (RESPONSE_REF R)
 		{
 			NPCPhrase (NOTHING_TO_SELL);
 			snprintf (detail, sizeof detail,
-					"\n[HULL BAY] Need %d Guild Credits or %d RU\nfor the Wraith-Drifter stealth hull.",
+					"\nYou need %d Guild Credits or %d RU\nfor the Wraith-Drifter stealth hull.",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 			SpliceTrack (NULL, detail, NULL, NULL);
 		}
@@ -1787,7 +1787,7 @@ DoChassisBay (RESPONSE_REF R)
 			UNICODE banner[48];
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\n[HULL BAY] Swapped to %s (%s).\n%s. Current Echo: %d/10.",
+					"\nSwapped your flagship to %s (%s).\n%s. Current Echo: %d/10.",
 					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
 			SpliceTrack (NULL, detail, NULL, NULL);
 			snprintf (banner, sizeof banner, "HULL: %s (ECHO %d)",
@@ -1802,7 +1802,7 @@ DoChassisBay (RESPONSE_REF R)
 		PD9_FormatStarCoords (PD9_GetBlackStar (0), b0, sizeof b0);
 		NPCPhrase (OK_BUY_INFO);
 		snprintf (detail, sizeof detail,
-				"\n[BLUEPRINTS] Aegis Bastion derelict orbits\nBlack World at %s.\nPrism Sovereign drydock orbits\nDiamond World at %s (or sell 6 Wonders).",
+				"\nThe Aegis Bastion derelict orbits the Black World at %s.\nThe Prism Sovereign drydock orbits the Diamond World at %s (or unlocks after 6 Wonders).",
 				b0, d0);
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
@@ -1811,7 +1811,7 @@ DoChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (WHAT_TO_BUY);
 		snprintf (detail, sizeof detail,
-				"\n[HULL BAY] Active: %s (%s).\nUnlocked: %d/4. Swapping keeps all 16 modules & cargo!",
+				"\nActive hull: %s (%s), %d of 4 unlocked.\nSwapping hulls preserves all 16 modules and cargo!",
 				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
@@ -1823,15 +1823,15 @@ DoChassisBay (RESPONSE_REF R)
 	{
 		if (Credit >= PD9_WRAITH_COST_CR || optInfiniteCredits)
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"[BUY HULL] Wraith-Drifter (%d Cr) -- -2 Echo, +30%% Speed",
+					"Buy the Wraith-Drifter stealth hull (%d Cr, -2 Echo, +30%% Speed).",
 					PD9_WRAITH_COST_CR);
 		else if (GLOBAL_SIS (ResUnits) >= PD9_WRAITH_COST_RU)
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"[BUY HULL] Wraith-Drifter (%d RU) -- -2 Echo, +30%% Speed",
+					"Buy the Wraith-Drifter stealth hull (%d RU, -2 Echo, +30%% Speed).",
 					PD9_WRAITH_COST_RU);
 		else
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"[BUY HULL] Wraith-Drifter (Need %d Cr or %d RU)",
+					"Buy the Wraith-Drifter stealth hull (Need %d Cr or %d RU).",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 		DoResponsePhrase (PD9_R_BUY_WRAITH, DoChassisBay, pd9_lbl_buywraith);
 	}
@@ -1842,7 +1842,7 @@ DoChassisBay (RESPONSE_REF R)
 		{
 			const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
 			snprintf (pd9_lbl_equip[i], sizeof pd9_lbl_equip[i],
-					"[SWAP HULL] Equip %s -- %s", ci->name, ci->perkSummary);
+					"Switch flagship hull to %s (%s).", ci->name, ci->perkSummary);
 			DoResponsePhrase ((RESPONSE_REF)(PD9_R_EQUIP_0 + i), DoChassisBay, pd9_lbl_equip[i]);
 		}
 	}
@@ -1851,7 +1851,7 @@ DoChassisBay (RESPONSE_REF R)
 			|| !PD9_IsChassisUnlocked (PD9_CHASSIS_PRISM))
 	{
 		snprintf (pd9_lbl_bphint, sizeof pd9_lbl_bphint,
-				"[BLUEPRINTS] Where can I find Aegis Bastion & Prism Sovereign?");
+				"Where can I find the Aegis Bastion and Prism Sovereign hulls?");
 		DoResponsePhrase (PD9_R_BLUEPRINT_HINT, DoChassisBay, pd9_lbl_bphint);
 	}
 
@@ -1933,10 +1933,15 @@ NatureOfConversation (RESPONSE_REF R)
 		}
 		else if (PLAYER_SAID (R, sell_precursor_find))
 		{
-			/* Pale Drift 8.0: Trader Krell's Amber Graveyard Contraband Side-Arc! */
+			/* Pale Drift 8.0/11.0: Krell's Amber Contraband + Duplicate Mirror Bridge Ledger! */
+			UNICODE detail[260];
 			PD8_SET (PD8_KRELL_RELIC);
+			PD8_SET (PD11_MIRROR_CLUE_KRELL);
 			DeltaSISGauges (0, 0, 1000);
 			NPCPhrase (SOLD_PRECURSOR_FIND);
+			snprintf (detail, sizeof detail,
+					"\nStranger still -- my Deep-Rim ledgers already show a duplicate account under YOUR Vanguard Mk II transponder, buying Eta Ephemeris Taalo charts three weeks from now!");
+			SpliceTrack (NULL, detail, NULL, NULL);
 		}
 		else if (PLAYER_SAID (R, done_selling))
 		{
@@ -1963,15 +1968,15 @@ NatureOfConversation (RESPONSE_REF R)
 			int uWonders = PD9_GetUnsoldDiamondCount () + PD9_GetUnsoldBlackCount ();
 			if (uWonders > 0)
 				snprintf (pd9_lbl_wonders, sizeof pd9_lbl_wonders,
-						"[WONDERS & RU] Sell %d Diamond/Black, Clues & RU",
+						"Trade Rare Worlds (%d ready), clues, and Lantern RU.",
 						uWonders);
 			else
 				snprintf (pd9_lbl_wonders, sizeof pd9_lbl_wonders,
-						"[WONDERS & RU] Rare World Clues & Credit->RU");
+						"Discuss Rare World clues and Credit-to-RU exchange.");
 			DoResponsePhrase (PD9_R_OPEN_WONDERS, DoWondersAndExchange, pd9_lbl_wonders);
 
 			snprintf (pd9_lbl_hullbay, sizeof pd9_lbl_hullbay,
-					"[HULL BAY] Wraith-Drifter / Swap Hull (%s)",
+					"Open the Flagship Hull Bay (currently %s).",
 					PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName);
 			DoResponsePhrase (PD9_R_OPEN_HULLBAY, DoChassisBay, pd9_lbl_hullbay);
 		}

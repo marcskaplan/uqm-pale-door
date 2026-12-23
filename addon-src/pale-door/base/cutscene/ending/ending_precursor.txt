@@ -1,0 +1,256 @@
+#(Beyond the Pale Door 8.0 -- The Precursor Accord — Dawn Across Two Realms)
+#(Clear full screen)
+DIMS 320 240
+
+#(Clear)
+CLS
+
+#(Sequence dimensions)
+DIMS 320 200
+
+#(Black out)
+FTB 0
+
+#(Text colors)
+TC FFFFFF
+
+#(Back)
+TBC 000000
+
+#(Effect)
+TE TRACED
+
+#(Load fonts)
+FONT1X 0 base/fonts/starcon.fon
+
+#(Load slide font)
+FONT1X 1 base/fonts/slides.fon
+
+#(Load HD fonts)
+FONT4X 0 addons/mm-hd/fonts/starcon.fon
+
+#(Load HD slide font)
+FONT4X 1 addons/mm-hd/fonts/slides.fon
+
+#(Epilogue music)
+MUSIC addons/pale-door/base/cutscene/ending/victoryf.ogg
+
+#(Epilogue art pack)
+ANI addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Epilogue art pack HD)
+ANI4X addons/pale-door/base/cutscene/ending/epilogues.ani
+
+#(Panel 1)
+TFC F0C048
+
+#(Draw frame)
+DRAW 6
+
+#(Fade in)
+FTC 700
+
+#(Heading font)
+FONT 0
+
+#(Center banner)
+TVA M
+
+#(Heading)
+TFI THE PRECURSOR ACCORD:
+TWO REALMS HEALED
+
+#(Hold banner)
+WAIT 2400
+
+#(Fade banner)
+TFO
+
+#(Clean frame)
+DRAW 6
+
+#(Pause)
+WAIT 300
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Inside the True Threshold Heart,
+you laid Archon Vael-Orr's seal
+against your Precursor keel.
+
+#(Wait)
+WAIT 3900
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 6
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Across the Stillness Frontier,
+every Rainbow, Diamond, and Black
+world sang in a single chord.
+
+#(Wait)
+WAIT 3900
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 6
+
+#(Gap)
+WAIT 300
+
+#(Beat 3)
+TFI The 250,000-year crack sealed
+without blast or wall -- quieting
+Below into effortless slumber.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 6
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 2)
+TFC 58D0E8
+
+#(Draw frame)
+DRAW 7
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Out of the Amber Sanctuary stepped
+Archon Vael-Orr, the Last Builder,
+free at last from an eternal watch.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 7
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Beside your Vanguard sailed the
+Living Taalo Ark -- welcomed home
+by weeping Ur-Quan Dreadnoughts.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 7
+
+#(Gap)
+WAIT 300
+
+#(Beat 3)
+TFI Caretaker Laleel switched off her
+nightlight; even Factor Krag waived
+the toll for two whole weeks.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 7
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(Panel 3)
+TFC E8D888
+
+#(Draw frame)
+DRAW 4
+
+#(Fade in)
+FTC 700
+
+#(Body font)
+FONT 1
+
+#(Top align)
+TVA T
+
+#(Beat 1)
+TFI Through a serene silver highway
+opened cleanly by the Accord,
+the united fleet turned toward Sol.
+
+#(Wait)
+WAIT 4000
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Gap)
+WAIT 300
+
+#(Beat 2)
+TFI Earth, the Taalo, the Ur-Quan,
+and the Last Precursor crossed
+into dawn -- Beyond the Pale Door.
+
+#(Wait)
+WAIT 4400
+
+#(Fade text)
+TFO
+
+#(Clean frame)
+DRAW 4
+
+#(Hold)
+WAIT 350
+
+#(Fade panel)
+FTB 700
+
+#(End of faction epilogue)

@@ -429,6 +429,16 @@ NeutralUtwig (RESPONSE_REF R)
 		LastStack = 3;
 		SET_GAME_STATE (UTWIG_STACK2, 1);
 	}
+	else if (R == (RESPONSE_REF)0x71D3)
+	{
+		UNICODE detail[300];
+		PD8_SET (PD11_MIRROR_CLUE_VESHARI);
+		DrawSISMessage ("MIRROR CLUE: VESHARI BELL CHORD!");
+		NPCPhrase (ABOUT_US_1);
+		snprintf (detail, sizeof detail,
+				"\nOur highest spire still trembles from a louder twin of your Vanguard Mk II that arrived out of phase!\nShe tried to seize our Core by force, cracked our north chime, and fled toward Eta Ephemeris whispering of living stone...");
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
 	else if (PLAYER_SAID (R, what_about_urquan_2))
 	{
 		NPCPhrase (ABOUT_URQUAN_2);
@@ -436,6 +446,12 @@ NeutralUtwig (RESPONSE_REF R)
 		SET_GAME_STATE (UTWIG_STACK2, 2);
 	}
 
+	if (!PD8_HAS (PD11_MIRROR_CLUE_VESHARI))
+	{
+		static UNICODE pd11_lbl_veshari[96] =
+				"Cantor Sola, did another Vanguard Mk II already visit your Bell-Spire?";
+		DoResponsePhrase ((RESPONSE_REF)0x71D3, NeutralUtwig, pd11_lbl_veshari);
+	}
 	switch (GET_GAME_STATE (UTWIG_STACK1))
 	{
 		case 0:

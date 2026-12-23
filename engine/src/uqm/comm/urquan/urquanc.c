@@ -280,10 +280,34 @@ UrquanHypno (RESPONSE_REF R)
 	}
 }
 
+#define PD11_R_TAALO_STONE ((RESPONSE_REF)0x71C1)
+#define PD11_R_MIRROR_ALLY ((RESPONSE_REF)0x71C2)
+static UNICODE pd11_lbl_taalo[128];
+static UNICODE pd11_lbl_mirror_ally[128];
+
 static void
 NormalUrquan (RESPONSE_REF R)
 {
-	if (PLAYER_SAID (R, i_surrender))
+	if (R == PD11_R_TAALO_STONE)
+	{
+		UNICODE detail[384];
+		PD8_SET (PD11_TAALO_URQUAN_HEALED);
+		SetRaceAllied (URQUAN_SHIP, TRUE);
+		SET_GAME_STATE (URQUAN_MESSED_UP, 1);
+		SET_GAME_STATE (KNOW_URQUAN_STORY, 2);
+		SET_GAME_STATE (TAALO_UNPROTECTED, 1);
+		PushBackStillness (60);
+		DeltaSISGauges (0, 0, 3000);
+		AddEscortShips (URQUAN_SHIP, 2);
+		DrawSISMessage ("TAALO-UR-QUAN REUNITED! +3000 RU");
+		NPCPhrase (URQUAN_STORY);
+		snprintf (detail, sizeof detail,
+				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and 3,000 RU from our vault is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
+		SpliceTrack (NULL, detail, NULL, NULL);
+		setSegue (Segue_peace);
+		return;
+	}
+	else if (PLAYER_SAID (R, i_surrender))
 	{
 		NPCPhrase (DISOBEDIENCE_PUNISHED);
 
@@ -314,6 +338,12 @@ NormalUrquan (RESPONSE_REF R)
 			}
 		}
 
+		if (PD8_HAS (PD11_TAALO_MET) && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		{
+			snprintf (pd11_lbl_taalo, sizeof pd11_lbl_taalo,
+					"Warden Kael -- hold fire! The Taalo SURVIVED at Eta Ephemeris! Take Stone-Speaker Korrath's Resonance Stone!");
+			DoResponsePhrase (PD11_R_TAALO_STONE, NormalUrquan, pd11_lbl_taalo);
+		}
 		Response (you_must_surrender, CombatIsInevitable);
 		if (GET_GAME_STATE (KNOW_URQUAN_STORY) == 1
 				|| (hasAnchorProof && !GET_GAME_STATE (URQUAN_MESSED_UP)))
@@ -343,9 +373,35 @@ NormalUrquan (RESPONSE_REF R)
 static void
 LoserUrquan (RESPONSE_REF R)
 {
-	if (PLAYER_SAID (R, why_flee))
+	if (R == PD11_R_MIRROR_ALLY)
 	{
+		UNICODE detail[384];
+		PD8_SET (PD11_MIRROR_ALLIED);
+		PD8_SET (PD8_MIRROR_CALM_TALK);
+		AddEscortShips (CHMMR_SHIP, 1);
+		NPCPhrase (ABOUT_US);
+		snprintf (detail, sizeof detail,
+				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My Mirror Vanguard is locking onto your wing for the plunge into Under-Space!");
+		SpliceTrack (NULL, detail, NULL, NULL);
+		setSegue (Segue_peace);
+		return;
+	}
+	else if (PLAYER_SAID (R, why_flee))
+	{
+		UNICODE detail[280];
 		NPCPhrase (FLEE_BECAUSE);
+		if (PD5_HAS (PD5_KRAG_MERC_DEAL) || !PD8_IsStealthHull ())
+		{
+			snprintf (detail, sizeof detail,
+					"\nIn my timeline I stripped every cannon and hid in the dark -- until the Stillness swallowed The Lantern behind my back. You chose louder fire instead!");
+		}
+		else
+		{
+			snprintf (detail, sizeof detail,
+					"\nIn my timeline I smashed Krag's accord and flew loud into Alpha Plumbline! You walked the quieter path -- and you tracked %d of my 5 footprints!",
+					PD11_GetMirrorClueCount ());
+		}
+		SpliceTrack (NULL, detail, NULL, NULL);
 
 		DISABLE_PHRASE (why_flee);
 	}
@@ -362,6 +418,14 @@ LoserUrquan (RESPONSE_REF R)
 		DISABLE_PHRASE (what_about_you);
 	}
 
+	if (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA)
+			&& !PD8_HAS (PD11_MIRROR_ALLIED)
+			&& (PD11_GetMirrorClueCount () >= 1 || PD8_HAS (PD11_TAALO_MET) || PD8_IsStealthHull ()))
+	{
+		snprintf (pd11_lbl_mirror_ally, sizeof pd11_lbl_mirror_ally,
+				"Synchronize our timelines -- fly beside me into Under-Space as my Mirror Wingman!");
+		DoResponsePhrase (PD11_R_MIRROR_ALLY, LoserUrquan, pd11_lbl_mirror_ally);
+	}
 	if (PHRASE_ENABLED (why_flee))
 		Response (why_flee, LoserUrquan);
 	if (PHRASE_ENABLED (what_happens_now))
@@ -427,9 +491,11 @@ Intro (void)
 
 		GrpOffs = GET_GAME_STATE (SAMATRA_GRPOFFS);
 		if (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA)
-				&& PD8_IsStealthHull ())
+				&& (PD8_IsStealthHull ()
+				|| PD11_GetMirrorClueCount () >= 2
+				|| PD8_HAS (PD11_TAALO_MET)))
 		{
-			/* Pale Drift 8.0: Low-Echo Stealth Hull unlocks calm Mirror Vanguard dialogue! */
+			/* Pale Drift 8.0/11.0: Low-Echo Stealth OR Mirror Footprints OR Taalo Shield unlocks calm Mirror Vanguard parley! */
 			PD8_SET (PD8_MIRROR_CALM_TALK);
 			SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
 			NPCPhrase (INIT_FLEE_HUMAN);
@@ -534,7 +600,10 @@ init_urquan_comm (void)
 
 	if (GET_GAME_STATE (PLAYER_HYPNOTIZED)
 			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE
-			|| (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA) && PD8_IsStealthHull ())
+			|| (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA)
+				&& (PD8_IsStealthHull ()
+				|| PD11_GetMirrorClueCount () >= 2
+				|| PD8_HAS (PD11_TAALO_MET)))
 			|| (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
 			&& GLOBAL (BattleGroupRef)
 			&& GLOBAL (BattleGroupRef) == GrpOffs))

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v30';
+const CACHE_VERSION = 'uqm-pale-door-v32';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -31,6 +31,8 @@ const SHELL_ASSETS = [
   '/img/echo-translator.jpg',
   '/img/static-cultist.jpg',
   '/img/relay-drone.jpg',
+  '/img/taalo-korrath.jpg',
+  '/img/precursor-vaelorr.jpg',
   '/img/cutscene-intro.jpg',
   '/img/cutscene-intro-samatra.jpg',
   '/img/cutscene-intro-vanguard.jpg',
@@ -45,6 +47,7 @@ const SHELL_ASSETS = [
   '/img/ending-laleel.jpg',
   '/img/ending-krag.jpg',
   '/img/ending-static.jpg',
+  '/img/ending-precursor.jpg',
 ];
 
 const ENGINE_ASSETS = [

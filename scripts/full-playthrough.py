@@ -53,6 +53,7 @@ PLOT_TALKING_PET = 16
 PLOT_CHMMR = 17
 PLOT_SYREEN = 18
 PLOT_DRUUGE = 21
+PLOT_TAALO = 25
 PLOT_SAMATRA = 29
 PLOT_UTWIG = 36
 PLOT_SUPOX = 37
@@ -185,7 +186,7 @@ def exit_comm_cleanly(page, timeout_s: float = 25.0):
         resps = st.get("responses") or []
         pick = len(resps) - 1
         for i in range(len(resps) - 1, -1, -1):
-            if "[TRADE]" not in resps[i]:
+            if not resps[i].startswith("Barter ") and not resps[i].startswith("Sell "):
                 pick = i
                 break
         for i, r in enumerate(resps):
@@ -641,12 +642,12 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
             )
             assert "druuge" in st_krag["lastVoiceClip"]
-            assert any("[TRADE]" in r for r in st_krag["responses"])
+            assert any(r.startswith("Barter ") or r.startswith("Sell ") for r in st_krag["responses"])
             fuel_before = st_krag["fuel"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('[TRADE]')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Barter ')")
             st_after_tr = page.evaluate("() => window.__uqmTest.waitFor(s => s.totalMass === 0, 10000)")
             assert st_after_tr["fuel"] > fuel_before + 1000
-            print(f"  Factor Krag [TRADE] live! Fuel {fuel_before} -> {st_after_tr['fuel']}")
+            print(f"  Factor Krag barter live! Fuel {fuel_before} -> {st_after_tr['fuel']}")
             time.sleep(hold * 0.6)
             page.screenshot(path=str(shots_dir / "04a_korrak_krag_trade.png"))
             exit_comm_cleanly(page)
@@ -667,7 +668,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "NEW • STATIC CULT JAMMER LULLABY DECODE",
-                "Beta Orionis — Meaning Is a Parasite (Peaceful Decode)",
+                "Beta Shoalstar — Meaning Is a Parasite (Peaceful Decode)",
                 "Decoding the white-noise carrier reveals a century-old lullaby broken by our 2155 echo!",
             )
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_pet['plotPlanet']}, -1)")
@@ -675,19 +676,19 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
             )
             assert "umgah" in st_cult["lastVoiceClip"], f"Expected umgah voice, got {st_cult['lastVoiceClip']}"
-            assert any("DECODE JAMMER" in r for r in st_cult["responses"]), (
-                f"Expected [DECODE JAMMER] option, got {st_cult['responses']}"
+            assert any("Fourier pass" in r for r in st_cult["responses"]), (
+                f"Expected Fourier pass decode option, got {st_cult['responses']}"
             )
-            page.evaluate("() => window.__uqmTest.chooseResponse('DECODE JAMMER')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Fourier pass')")
             st_lullaby = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.2, prev_responses=st_cult["responses"], console_tail=console_tail
             )
             assert st_lullaby.get("jammerDecoded") is True, f"Expected jammerDecoded=True, got {st_lullaby}"
             page.screenshot(path=str(shots_dir / "04c_static_cult_decode.png"))
-            assert any("PEACEFUL DECODE" in r for r in st_lullaby["responses"]), (
-                f"Expected [PEACEFUL DECODE] truce option, got {st_lullaby['responses']}"
+            assert any("lullaby carrier" in r for r in st_lullaby["responses"]), (
+                f"Expected lullaby carrier truce option, got {st_lullaby['responses']}"
             )
-            page.evaluate("() => window.__uqmTest.chooseResponse('PEACEFUL DECODE')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('lullaby carrier')")
             time.sleep(0.5 if fast else 2.0)
             # Pulse CANCEL ONCE to skip remaining truce voice & exit comm cleanly (avoid opening Replay!)
             st_mid = page.evaluate("() => window.__uqmTest.getState()")
@@ -695,8 +696,8 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             st_post = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle, 12000)")
             print(f"  Static Cult Jammer decoded peacefully! jammerDecoded={st_post['jammerDecoded']} (0 combat!)")
-            print("  [PASS] Korrak Furnace [TRADE] + Unreliable Interlude II + Peaceful Jammer Decode verified!")
-            audit_log.append(("Act II: Krag [TRADE] + Interlude II + Static Cult Lullaby Decode", True))
+            print("  [PASS] Korrak Furnace barter + Unreliable Interlude II + Peaceful Jammer Decode verified!")
+            audit_log.append(("Act II: Krag Barter + Interlude II + Static Cult Lullaby Decode", True))
 
             # NEW: Veshari Bell-Spire & Mycelid Spore-Heart Diplomacy!
             print("\n[5/9] Expanded Diplomacy: Veshari (Cantor Sola), Mycelids (Root-Speaker Moss) & Echo Vault (Vance)...")
@@ -776,6 +777,57 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             time.sleep(hold * 0.5)
             exit_comm_cleanly(page)
 
+            # NEW (Pale Drift 11.0): Living Taalo Enclave (Stone-Speaker Korrath) & 20,000-Year Taalo-Ur-Quan Reunion!
+            page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_TAALO})")
+            st_ee = wait_for_star_loaded(page, PLOT_TAALO)
+            set_chapter_banner(
+                page,
+                "NEW 11.0 • LIVING TAALO ENCLAVE (ETA EPHEMERIS)",
+                "Stone-Speaker Korrath — Survivors Behind the Crystal Shield",
+                "18th Neural AI voice • Grants Taalo Resonance Stone (-2 Echo, +1,500 RU) & Precursor coords!",
+            )
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, -1)")
+            st_taalo = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 2.0, console_tail=console_tail
+            )
+            assert st_taalo.get("taaloMet") is True
+            print(f"  Stone-Speaker Korrath (Living Taalo) live! voice='{st_taalo['lastVoiceClip']}'")
+            page.screenshot(path=str(shots_dir / "05e_living_taalo_korrath.png"))
+            time.sleep(hold * 0.6)
+            safe_choose_response(page, "Thank you, Stone-Speaker")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+            for _ in range(6):
+                if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                time.sleep(0.25)
+
+            set_chapter_banner(
+                page,
+                "NEW 11.0 • 20,000-YEAR TAALO-UR-QUAN REUNION",
+                "Warden Kael Recognizes the Living Taalo Resonance Stone!",
+                "Ends 20,000 years of Iron Penitent penance peacefully (+3,000 RU & 2 Anchorite escorts!)",
+            )
+            page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, {st_ee['plotMoon']})")
+            st_kael = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 1.8, console_tail=console_tail
+            )
+            assert any("Resonance Stone" in r for r in st_kael["responses"])
+            page.screenshot(path=str(shots_dir / "05f_taalo_urquan_reunion.png"))
+            safe_choose_response(page, "Resonance Stone")
+            time.sleep(0.55)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.taaloUrquanHealed, 20000)")
+            for _ in range(6):
+                if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+                time.sleep(0.25)
+            print("  20,000-Year Taalo-Ur-Quan Reunion verified cleanly!")
+            audit_log.append(("Pale Drift 11.0: Living Taalo Enclave & 20,000-Year Taalo-Ur-Quan Reunion", True))
+
             # NEW (Pale Drift 8.0): Trader Krell's Amber Contraband -> Secret Caretaker Laleel Confession!
             page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_MELNORME1})")
             wait_for_star_loaded(page, PLOT_MELNORME1)
@@ -790,16 +842,16 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
             )
             for _ in range(4):
-                if any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]):
+                if any("Amber Graveyard" in r for r in st_krell["responses"]):
                     break
                 prev_r = st_krell["responses"]
                 trade_i = next((i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()), 0)
                 safe_choose_response(page, trade_i)
                 time.sleep(0.35)
                 st_krell = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
-            assert any("CONTRABAND" in r for r in st_krell["responses"])
+            assert any("Amber Graveyard" in r for r in st_krell["responses"])
             page.screenshot(path=str(shots_dir / "05e_krell_contraband.png"))
-            safe_choose_response(page, "CONTRABAND")
+            safe_choose_response(page, "Amber Graveyard")
             st_krell2 = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.4 if fast else 2.0, prev_responses=st_krell["responses"], console_tail=console_tail
             )
@@ -820,9 +872,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             )
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             st_lal = wait_for_comm_or_hail(page, 25.0, console_tail=console_tail)
-            assert any("VINDICATOR SIGNET" in r for r in st_lal["responses"])
+            assert any("Vindicator bridge ring" in r or "WARDEN 04" in r for r in st_lal["responses"])
             page.screenshot(path=str(shots_dir / "05f_laleel_secret_signet.png"))
-            safe_choose_response(page, "VINDICATOR SIGNET")
+            safe_choose_response(page, "Vindicator bridge ring")
             st_lal2 = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.2, prev_responses=st_lal["responses"], console_tail=console_tail
             )
@@ -887,7 +939,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             # Return to Trader Krell: sell Diamond & Black Worlds, buy clues, exchange Cr->RU, buy Wraith-Drifter & swap to Aegis Bastion!
             set_chapter_banner(
                 page,
-                "NEW 9.0 • TRADER KRELL [WONDERS & RU] + [HULL BAY]",
+                "NEW 9.0 • TRADER KRELL RARE WORLDS + HULL BAY",
                 "Cashing Diamond/Black Worlds -> Buying Wraith-Drifter & Swapping Hulls!",
                 "+1,750 Cr & +9,500 RU from 2 Worlds · Swapping chassis live on right-hand HUD!",
             )
@@ -896,26 +948,26 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
             st_k9 = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 0.9, console_tail=console_tail)
             prev_r = st_k9["responses"]
-            safe_choose_response(page, "WONDERS & RU")
+            safe_choose_response(page, "Rare World")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             page.screenshot(path=str(shots_dir / "05i_pd9_krell_wonders.png"))
             prev_r = st_w["responses"]
-            safe_choose_response(page, "SELL DIAMOND")
+            safe_choose_response(page, "Diamond World(s)")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_w["responses"]
-            safe_choose_response(page, "SELL BLACK")
+            safe_choose_response(page, "Black World(s)")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_w["responses"]
-            safe_choose_response(page, "CLUES")
+            safe_choose_response(page, "World coordinates")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_w["responses"]
             safe_choose_response(page, "Return to Krell")
             st_km = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_km["responses"]
-            safe_choose_response(page, "HULL BAY")
+            safe_choose_response(page, "Hull Bay")
             st_hb = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_hb["responses"]
-            safe_choose_response(page, "BUY HULL")
+            safe_choose_response(page, "Buy the Wraith-Drifter")
             st_hb2 = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             assert st_hb2["activeChassis"] == 1 and st_hb2["unlockedChassisCount"] == 4
             print(f"  Purchased & equipped Wraith-Drifter! RU={st_hb2['ru']} Echo={st_hb2['echoLevel']}/10")
@@ -1119,9 +1171,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             assert st_stealth["isStealthHull"] and st_stealth["echoLevel"] <= 3
             set_chapter_banner(
                 page,
-                "NEW 8.0 • LOW-ECHO STEALTH RUN (ECHO 1/10)",
-                "Alpha Plumbline — Calm Mirror Vanguard Mk II Parley",
-                "Stripping loud guns & mounting Stealth Dampers skips combat peacefully (+2,000 RU)!",
+                "NEW 11.0 • MIRROR VANGUARD PARADOX",
+                "Alpha Plumbline — Recruit Your Rejected-Timeline Mirror Hull!",
+                "Unlocked via Stealth, Mirror Clues, or Taalo Stone -> Synchronize Timelines (+2,500 RU & Wingman!)",
             )
             page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SAMATRA})")
             st_ap = wait_for_star_loaded(page, PLOT_SAMATRA)
@@ -1129,31 +1181,27 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             st_mir = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.0, console_tail=console_tail
             )
-            assert any("STEALTH PARLEY" in r for r in st_mir["responses"])
-            page.screenshot(path=str(shots_dir / "07c_stealth_mirror_parley.png"))
-            safe_choose_response(page, 0)
-            st_mir2 = wait_for_comm_or_hail(
-                page, 20.0, hold_voice=0.4 if fast else 1.8, prev_responses=st_mir["responses"], console_tail=console_tail
-            )
-            safe_choose_response(page, "Standing down")
-            time.sleep(0.5)
+            assert any("Synchronize our timelines" in r for r in st_mir["responses"])
+            page.screenshot(path=str(shots_dir / "07c_mirror_paradox_parley.png"))
+            safe_choose_response(page, "Synchronize our timelines")
+            time.sleep(0.55)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             st_mir_done = page.evaluate(
-                "() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorCalmTalk && s.lastReportText.length >= 40, 20000)"
+                "() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorAllied && s.lastReportText.length >= 40, 20000)"
             )
-            print(f"  Calm Mirror Vanguard Mk II Stealth Parley passed! RU={st_mir_done['ru']}")
+            print(f"  Mirror Paradox Wingman recruited! RU={st_mir_done['ru']}")
             dismiss_report_cleanly(page, hold_s=hold * 0.6, shot_path=shots_dir / "07d_shadow_mirage_report.png")
-            audit_log.append(("Act IV: Exotic 8.0 Combat + Low-Echo Stealth Mirror Parley (+2,000 RU)", True))
+            audit_log.append(("Pale Drift 11.0: Exotic Combat + Mirror Paradox Wingman (+2,500 RU)", True))
 
             # ================================================================
-            # ACT V: Plunge into Under-Space ("Below") -> Interlude V -> Stealth Flight
+            # ACT V: Plunge into Under-Space ("Below") -> Interlude V -> Archon Vael-Orr!
             # ================================================================
-            print("\n[8/9] Act V: Plunge into Under-Space -> Interlude V -> Stealth Below Flight...")
+            print("\n[8/9] Act V: Plunge into Under-Space -> Interlude V -> Archon Vael-Orr (Last Precursor)...")
             set_chapter_banner(
                 page,
                 "UNRELIABLE REVEAL V • AUTOMATIC FINALE INTERLUDE",
                 "Descent into Under-Space — Beneath the Pale Door",
-                "Low-Echo Stealth Hull (Echo 1/10) ghosts past Under-Space hunters!",
+                "Low-Echo Stealth Hull + Taalo Stone ghosts past Under-Space hunters!",
             )
             page.evaluate("() => window.__uqmTest.warpStar(5000, 4820, 2)")
             watch_interlude(page, 5, interlude_hold, shots_dir / "08a_interlude5_underspace.png")
@@ -1166,41 +1214,62 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             )
             set_chapter_banner(
                 page,
-                "ACT V • UNDER-SPACE ('BELOW') — STEALTH HULL",
-                "Final Approach to the True Threshold Heart (Echo 1/10)",
-                "All 5 Story Interludes seen (0x1F) • Hunters blind beyond 150 units",
+                "ACT V • UNDER-SPACE ('BELOW') — NODE 7 AMBER SANCTUARY",
+                "Approaching 500.0 : 540.0 — Where the Last Precursor Waits",
+                "All 5 Story Interludes seen (0x1F) • Taalo Stone + Stealth Hull active",
             )
             print(f"  Live in Under-Space! banner='{st_us['lastSISMessage']}' echo={st_us['echoLevel']}/10")
             time.sleep(hold)
             page.screenshot(path=str(shots_dir / "08b_underspace_live.png"))
-            audit_log.append(("Act V: Interlude V (0x1F all 5 seen!) + Low-Echo Stealth Under-Space", True))
 
-            # ================================================================
-            # FINALE: 3-Way Philosophy Choice -> True Heart Battle -> Faction-Shaped Epilogue!
-            # ================================================================
-            print("\n[9/9] Finale: True Threshold Heart 3-Way Philosophy Choice -> Krag's Bleed-Off Epilogue...")
+            # NEW (Pale Drift 11.0): Archon Vael-Orr — The Last Living Precursor!
             set_chapter_banner(
                 page,
-                "FINALE • 3-WAY FACTION PHILOSOPHY CHOICE",
-                "Laleel's Seal vs Krag's Bleed-Off vs Static Cult's Lullaby",
-                "Each philosophy launches its own bespoke painted multi-slide Epilogue!",
+                "NEW 11.0 • THE LAST LIVING PRECURSOR (US 500.0 : 540.0)",
+                "Archon Vael-Orr — Why the Precursors Vanished 250,000 Years Ago",
+                "19th Neural AI voice • +4,000 RU, Full Crew/Fuel & Unlocks THE PRECURSOR ACCORD!",
+            )
+            page.evaluate("() => window.__uqmTest.hailPrecursor()")
+            st_prec = wait_for_comm_or_hail(
+                page, 25.0, hold_voice=0.5 if fast else 2.2, console_tail=console_tail
+            )
+            assert st_prec.get("precursorMet") is True
+            assert "pkunk" in st_prec.get("lastVoiceClip", "")
+            print(f"  Archon Vael-Orr (Last Precursor) live! voice='{st_prec['lastVoiceClip']}'")
+            page.screenshot(path=str(shots_dir / "08c_precursor_vaelorr.png"))
+            time.sleep(hold * 0.6)
+            safe_choose_response(page, "Hold steady, Archon")
+            time.sleep(0.45)
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+            audit_log.append(("Pale Drift 11.0: Interlude V + Under-Space + Archon Vael-Orr (Last Precursor)", True))
+
+            # ================================================================
+            # FINALE: 4-Way Philosophy Choice -> True Heart Battle -> THE PRECURSOR ACCORD!
+            # ================================================================
+            print("\n[9/9] Finale: True Threshold Heart 4-Way Philosophy Choice -> THE PRECURSOR ACCORD...")
+            set_chapter_banner(
+                page,
+                "FINALE • 4-WAY PHILOSOPHY CHOICE (SECRET ENDING UNLOCKED!)",
+                "Laleel's Seal · Krag's Bleed-Off · Static Lullaby · The Precursor Accord",
+                "Archon Vael-Orr's seal unlocks the true 4th finale healing both realms!",
             )
             page.evaluate("() => window.__uqmTest.startHeartFinale()")
             st_fin = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.2, console_tail=console_tail
             )
-            assert len(st_fin["responses"]) == 3
-            page.screenshot(path=str(shots_dir / "09a_three_way_finale_choice.png"))
+            assert len(st_fin["responses"]) == 4, f"Expected 4 finale choices, got {st_fin['responses']}"
+            page.screenshot(path=str(shots_dir / "09a_four_way_finale_choice.png"))
             time.sleep(hold * 0.8)
-            safe_choose_response(page, "KRAG")
+            safe_choose_response(page, "Precursor Accord")
             time.sleep(0.5 if fast else 1.8)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
-            page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 2 && !s.inComm, 15000)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 4 && !s.inComm, 15000)")
             set_chapter_banner(
                 page,
                 "FINALE • THE TRUE THRESHOLD HEART",
-                "Engaging the Heart with Krag's Controlled Bleed-Off!",
-                "Vanguard Mk II vs the True Threshold Heart in Under-Space",
+                "Invoking THE PRECURSOR ACCORD at the True Threshold Heart!",
+                "Vanguard Mk II + Mirror Wingman + Taalo Shield vs the True Threshold Heart",
             )
             for _ in range(8):
                 if page.evaluate("() => window.__uqmTest.getState().inBattle"):
@@ -1213,19 +1282,19 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
 
             set_chapter_banner(
                 page,
-                "EPILOGUE II • FACTION-SHAPED ENDING",
-                "Krag's Controlled Bleed-Off — Open Trade Route Home",
-                "Custom painted multi-slide Epilogue (auto-wrapped text, zero clipping)",
+                "SECRET EPILOGUE IV • THE PRECURSOR ACCORD",
+                "Two Realms Healed — Earth, Taalo, Ur-Quan & Last Precursor Home",
+                "Bespoke painted 4th Finale Epilogue (auto-wrapped text, zero clipping)",
             )
             page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
-            page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 102, 20000)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 104, 20000)")
             time.sleep(2.0 if fast else 3.0)
-            page.screenshot(path=str(shots_dir / "09c_epilogue_krag_1.png"))
+            page.screenshot(path=str(shots_dir / "09c_epilogue_precursor_1.png"))
             if not fast:
                 time.sleep(11.0)
-                page.screenshot(path=str(shots_dir / "09d_epilogue_krag_2.png"))
+                page.screenshot(path=str(shots_dir / "09d_epilogue_precursor_2.png"))
                 time.sleep(4.5)
-            audit_log.append(("Finale: 3-Way Choice + True Heart Battle + Krag's Bleed-Off Epilogue", True))
+            audit_log.append(("Finale: 4-Way Choice + True Heart Battle + Secret THE PRECURSOR ACCORD Epilogue", True))
 
             # ================================================================
             # BONUS 10.0: Live Tour of Interactive 502-Star Galaxy Atlas!

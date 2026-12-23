@@ -1342,12 +1342,25 @@ extern const char *PD5_CheckHyperSpaceEcho (void);
 #define PD8_STATIC_VISITED_MASK   (0xFFFu << PD8_STATIC_VISITED_SHIFT)
 #define PD8_STEALTH_RUN_BONUS     (1u << 17) /* Slipped past Under-Space hunters under Stealth Hull */
 #define PD8_ORZ_DOUBLE_CAMPER     (1u << 18) /* Heard Orz Double Camper warning at Eta Ephemeris */
-#define PD8_DETECTIVE_SYNTHESIS   (1u << 19) /* Vance synthesized conflicting Arc 2 Black Box witness logs */
+#define PD8_DETECTIVE_SYNTHESIS   (1u << 19) /* Vance synthesized conflicting Black Box witness logs */
+
+/* Pale Drift 11.0: The Mirror, the Taalo & the Last Precursor (bits 20..29 of PD8_FLAGS) */
+#define PD11_MIRROR_CLUE_CLENCH   (1u << 20) /* Clench saw scorched Mirror Vanguard rocket past Quiet Rim */
+#define PD11_MIRROR_CLUE_KRAG     (1u << 21) /* Krag produced future-dated Section 4 invoice signed by you */
+#define PD11_MIRROR_CLUE_VESHARI  (1u << 22) /* Veshari bells preserved broken chord of Mirror Vanguard */
+#define PD11_MIRROR_CLUE_LANDER   (1u << 23) /* Found your own crashed Drift Lander at Beta Blueflash */
+#define PD11_MIRROR_ALLIED        (1u << 24) /* Resolved Alpha Plumbline paradox -> Mirror Wingman joined! */
+#define PD11_TAALO_MET            (1u << 25) /* Communed with Stone-Speaker Korrath (Living Taalo, Eta Ephemeris) */
+#define PD11_TAALO_URQUAN_HEALED  (1u << 26) /* Showed Taalo Resonance Stone to Warden Kael -> 20,000-yr Reunion */
+#define PD11_PRECURSOR_MET        (1u << 27) /* Communed with Archon Vael-Orr (Last Precursor, Under-Space 500:540) */
+#define PD11_ENDING_PRECURSOR     (1u << 28) /* Selected 4th Secret True Ending: The Precursor Accord */
+#define PD11_MIRROR_CLUE_KRELL    (1u << 29) /* Krell flagged duplicate Bridge Credit ledger under your ID */
 
 #define PD8_ENDING_DEFAULT        0
 #define PD8_ENDING_LALEEL         1          /* Laleel's Seal: safe, trapped in Stillness */
 #define PD8_ENDING_KRAG           2          /* Krag's Bleed-Off: messy, permanent trade corridor home */
 #define PD8_ENDING_STATIC         3          /* Static Cult's Lullaby: hushed truce across 3 realms */
+#define PD11_ENDING_PRECURSOR_CHOICE 4       /* The Precursor Accord: Taalo + Ur-Quan + Mirror + Archon */
 
 #define PD8_HAS(flag)   ((GET_GAME_STATE (PD8_FLAGS) & (flag)) != 0)
 #define PD8_SET(flag)   SET_GAME_STATE (PD8_FLAGS, GET_GAME_STATE (PD8_FLAGS) | (flag))
@@ -1361,6 +1374,8 @@ extern void PD8_MarkStaticStarVisited (int slot);
 extern int PD8_GetStaticVisitedCount (void);
 extern const char *PD8_GetStaticPhantomHail (int slot);
 extern const char *PD8_GetLastPhantomHail (void);
+extern int PD11_GetMirrorClueCount (void);
+extern BOOLEAN PD11_HasMirrorWingman (void);
 
 #if defined(__cplusplus)
 }

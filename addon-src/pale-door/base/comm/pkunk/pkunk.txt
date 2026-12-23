@@ -1,0 +1,578 @@
+#(GIVE_SPINDLE)	pkunk-000.ogg
+...
+
+#(name_1)
+...
+
+#(name_2)
+...
+
+#(name_3)
+...
+
+#(name_40)
+...
+
+#(name_41)
+...
+
+#(NEUTRAL_SPACE_HELLO_1)	pkunk-001.ogg
+...
+
+#(NEUTRAL_SPACE_HELLO_3)	pkunk-002.ogg
+...
+
+#(NEUTRAL_SPACE_HELLO_2)	pkunk-003.ogg
+...
+
+#(NEUTRAL_SPACE_HELLO_4)	pkunk-004.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_1)	pkunk-005.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_2)	pkunk-006.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_3)	pkunk-007.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_4)	pkunk-008.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_5)	pkunk-009.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_6)	pkunk-010.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_7)	pkunk-011.ogg
+...
+
+#(FRIENDLY_SPACE_HELLO_8)	pkunk-012.ogg
+...
+
+#(NEUTRAL_HOMEWORLD_HELLO_1)	pkunk-013.ogg
+At last... a keel of our own bronze-and-crystal ribs crosses the Amber Sanctuary,
+piloted by steady mortal hands! Be not afraid, Captain of the Vanguard Mk II.
+I am Archon Vael-Orr -- the last living Precursor left awake between the realms.
+Receive the Archon Seal, full crew restoration, full fuel tanks, and 4,000 RU
+of refined Star-Core lattice! At the True Threshold Heart at 500.0 by 615.0,
+you may now invoke THE PRECURSOR ACCORD -- the true healing we built this lock for.
+
+#(NEUTRAL_HOMEWORLD_HELLO_2)	pkunk-014.ogg
+...
+
+#(NEUTRAL_HOMEWORLD_HELLO_3)	pkunk-015.ogg
+...
+
+#(NEUTRAL_HOMEWORLD_HELLO_4)	pkunk-016.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_1)	pkunk-017.ogg
+The golden astrolabe turns calmly around your hull, Captain.
+My amber lantern still burns at 500.0 by 540.0. Ask whatever you wish
+before you carry the Precursor Accord to the True Threshold Heart.
+
+#(FRIENDLY_HOMEWORLD_HELLO_2)	pkunk-018.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_3)	pkunk-019.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_4)	pkunk-020.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_5)	pkunk-021.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_6)	pkunk-022.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_7)	pkunk-023.ogg
+...
+
+#(FRIENDLY_HOMEWORLD_HELLO_8)	pkunk-024.ogg
+...
+
+#(whats_up_neutral)
+...
+
+#(GENERAL_INFO_NEUTRAL_1)	pkunk-025.ogg
+...
+
+#(GENERAL_INFO_NEUTRAL_2)	pkunk-026.ogg
+...
+
+#(GENERAL_INFO_NEUTRAL_3)	pkunk-027.ogg
+...
+
+#(GENERAL_INFO_NEUTRAL_4)	pkunk-028.ogg
+...
+
+#(good_reason_1)
+...
+
+#(WE_GO_HOME_1)	pkunk-029.ogg
+...
+
+#(good_reason_2)
+...
+
+#(WE_GO_HOME_2)	pkunk-030.ogg
+...
+
+#(bad_reason_1)
+...
+
+#(NO_GO_HOME_1)	pkunk-031.ogg
+...
+
+#(bad_reason_2)
+...
+
+#(NO_GO_HOME_2)	pkunk-032.ogg
+...
+
+#(SENSE_KOHRAH_VICTORY)	pkunk-033.ogg
+...
+
+#(SPIRITUAL_PROBLEMS_1)	pkunk-034.ogg
+...
+
+#(SPIRITUAL_PROBLEMS_2)	pkunk-035.ogg
+...
+
+#(SPIRITUAL_PROBLEMS_3)	pkunk-036.ogg
+...
+
+#(SPIRITUAL_PROBLEMS_4)	pkunk-037.ogg
+...
+
+#(HATE_YOU_FOREVER_1)	pkunk-038.ogg
+...
+
+#(HATE_YOU_FOREVER_2)	pkunk-039.ogg
+...
+
+#(HATE_YOU_FOREVER_3)	pkunk-040.ogg
+...
+
+#(HATE_YOU_FOREVER_4)	pkunk-041.ogg
+...
+
+#(MIGRATING_SPACE_1)	pkunk-042.ogg
+...
+
+#(MIGRATING_SPACE_2)	pkunk-043.ogg
+...
+
+#(MIGRATING_SPACE_3)	pkunk-044.ogg
+...
+
+#(MIGRATING_SPACE_4)	pkunk-045.ogg
+...
+
+#(MIGRATING_SPACE_5)	pkunk-046.ogg
+...
+
+#(MIGRATING_SPACE_6)	pkunk-047.ogg
+...
+
+#(MIGRATING_SPACE_7)	pkunk-048.ogg
+...
+
+#(MIGRATING_SPACE_8)	pkunk-049.ogg
+...
+
+#(die_idiot_fools)
+...
+
+#(VERY_WELL)	pkunk-050.ogg
+...
+
+#(why_insults)
+...
+
+#(RELEASE_TENSION)	pkunk-051.ogg
+...
+
+#(what_about_you_angry)
+...
+
+#(ABOUT_US_ANGRY)	pkunk-052.ogg
+...
+
+#(what_about_you)
+...
+
+#(should_be_friends)
+...
+
+#(YES_FRIENDS)	pkunk-053.ogg
+...
+
+#(try_to_be_nicer)
+...
+
+#(CANT_ASK_FOR_MORE)	pkunk-054.ogg
+...
+
+#(VISIT_OUR_HOMEWORLD)	pkunk-055.ogg
+...
+
+#(CAN_BE_FRIENDS)	pkunk-056.ogg
+...
+
+#(bye_angry)
+...
+
+#(GOODBYE_ANGRY)	pkunk-057.ogg
+...
+
+#(we_conquer)
+...
+
+#(WHY_CONQUER)	pkunk-058.ogg
+...
+
+#(conquer_because_1)
+...
+
+#(NOT_CONQUER_1)	pkunk-059.ogg
+...
+
+#(conquer_because_2)
+...
+
+#(NOT_CONQUER_2)	pkunk-060.ogg
+...
+
+#(must_conquer)
+...
+
+#(BAD_IDEA)	pkunk-061.ogg
+...
+
+#(no_conquest)
+...
+
+#(GOOD_IDEA)	pkunk-062.ogg
+...
+
+#(we_are_vindicator)
+Why did the widening gap pull Vanguard Mk II -- and me specifically -- through the Pale Door?
+
+#(WHY_YOU_HERE)	pkunk-063.ogg
+When you destroyed the Sa-Matra in 2155, its detonation cracked the outer hinge
+of my two-hundred-and-fifty-millennium seal. Earth and the Chmmr rebuilt your
+flagship from our own salvaged Precursor hull ribs, and placed at its helm the
+one mortal commander who had already refused to surrender free worlds to oblivion.
+I held the Pale Door open for eleven heartbeats so your keel could reach me,
+then closed the outer latch behind you before the Stillness could flood Sol.
+
+#(we_here_to_help)
+Wait -- what happened to the Mirror Vanguard Mk II looping above Alpha Plumbline?
+
+#(NEED_HELP)	pkunk-064.ogg
+A temporal echo shed the instant your Precursor keel snapped through the Pale
+Door! Every doubt you rejected -- charging in loud without wisdom, or hiding
+in bitter isolation -- crystallized into that alternate Vanguard six months out
+of phase. If you brought your Mirror Clues, Stealth baffles, or the Taalo Stone
+and resolved the paradox peacefully, your other self now flies beside you to
+guard your flank all the way into the True Threshold Heart!
+
+#(we_need_help)
+If I speak the Precursor Accord at the Heart, what happens to you, Archon Vael-Orr?
+
+#(GIVE_HELP)	pkunk-065.ogg
+Then for the first time in two hundred and fifty thousand years, my watch ends.
+The lock will no longer need a living Precursor nailed to its hinge -- the
+Rainbow, Diamond, and Black beacons and the Drift's own united peoples will hold
+the balance effortlessly. I will step back through the open silver gate beside
+your flagship and the Taalo Ark, and see ordinary blue starlight once again.
+
+#(exploring_universe)
+...
+
+#(SENSE_DEEPER_CONFLICT)	pkunk-066.ogg
+...
+
+#(fun_cruise)
+...
+
+#(REPRESS)	pkunk-067.ogg
+...
+
+#(why_ilwrath_fight)
+...
+
+#(ILWRATH_FIGHT_BECAUSE)	pkunk-068.ogg
+...
+
+#(when_fight_start)
+...
+
+#(FIGHT_START_WHEN)	pkunk-069.ogg
+...
+
+#(how_goes_fight)
+...
+
+#(FIGHT_GOES)	pkunk-070.ogg
+...
+
+#(how_goes_war)
+...
+
+#(WAR_GOES_1)	pkunk-071.ogg
+...
+
+#(WAR_GOES_2)	pkunk-072.ogg
+...
+
+#(WAR_GOES_3)	pkunk-073.ogg
+...
+
+#(WAR_GOES_4)	pkunk-074.ogg
+...
+
+#(how_stop_fight)
+...
+
+#(STOP_FIGHT_LIKE_SO)	pkunk-075.ogg
+...
+
+#(enough_ilwrath)
+...
+
+#(OK_ENOUGH_ILWRATH)	pkunk-076.ogg
+...
+
+#(what_about_history)
+The entire galaxy has wondered for 250,000 years -- WHY did the Precursors vanish?
+
+#(ABOUT_HISTORY)	pkunk-077.ogg
+Scholars imagined war, plague, or arrogant transcendence. The truth was humbler:
+we dug too deep beneath QuasiSpace and woke the Stillness -- an ancient entropy
+tide that dissolves memory and starlight alike. We forged the Pale Door to hold
+it back, tuned the Rainbow, Diamond, and Black worlds as living counterweights,
+and stepped inside Under-Space ourselves as volunteer anchors to lock the bolt
+from within. One by one, my kin faded into amber stone... leaving only me.
+
+#(what_about_yehat)
+...
+
+#(ABOUT_YEHAT)	pkunk-078.ogg
+...
+
+#(what_about_culture)
+What was your connection to the Taalo, the Arilou, and the Orz?
+
+#(ABOUT_CULTURE)	pkunk-079.ogg
+The Taalo were our dearest pupils -- their silicon minds helped us calibrate
+the first harmonic shields, and hearing that Korrath's enclave still breathes
+at Eta Ephemeris warms a heart that has waited quarter of a million years.
+The Arilou found our outer QuasiSpace nurseries and appointed themselves wardens
+without ever reading the lower blueprints. As for the Orz? They are joyful
+fingers poking through the floorboards from somewhere even older than us!
+
+#(elaborate_culture)
+...
+
+#(OK_ELABORATE_CULTURE)	pkunk-080.ogg
+...
+
+#(what_about_future)
+How does THE PRECURSOR ACCORD differ from Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby?
+
+#(ABOUT_FUTURE)	pkunk-081.ogg
+Caretaker Laleel's Seal locks every survivor inside the Drift forever. Factor
+Krag's Bleed-Off keeps the road home open, yet leaves the seam groaning under
+constant pressure. The Static Cult's Lullaby buys quiet truce without healing
+the broken hinge. Only THE PRECURSOR ACCORD uses my Archon key together with
+your salvaged Precursor keel to re-seat the lock permanently -- quieting Below,
+restoring every dimmed star, and opening a clean, painless gateway home to Sol!
+
+#(enough_about_you)
+...
+
+#(OK_ENOUGH_ABOUT_US)	pkunk-082.ogg
+...
+
+#(ABOUT_US)	pkunk-083.ogg
+...
+
+#(where_fleet_1)
+...
+
+#(where_fleet_2)
+...
+
+#(where_fleet_3)
+...
+
+#(MIGRATING_HOMEWORLD_1)	pkunk-084.ogg
+...
+
+#(MIGRATING_HOMEWORLD_2)	pkunk-085.ogg
+...
+
+#(MIGRATING_HOMEWORLD_3)	pkunk-086.ogg
+...
+
+#(RETURNING_FROM_YEHAT_1)	pkunk-087.ogg
+...
+
+#(RETURNING_FROM_YEHAT_2)	pkunk-088.ogg
+...
+
+#(am_worried_1)
+...
+
+#(am_worried_2)
+...
+
+#(am_worried_3)
+...
+
+#(DONT_WORRY_1)	pkunk-089.ogg
+...
+
+#(DONT_WORRY_2)	pkunk-090.ogg
+...
+
+#(DONT_WORRY_3)	pkunk-091.ogg
+...
+
+#(form_alliance)
+...
+
+#(GO_TO_HOMEWORLD)	pkunk-092.ogg
+...
+
+#(can_you_help)
+...
+
+#(GO_TO_HOMEWORLD_AGAIN)	pkunk-093.ogg
+...
+
+#(hostile_greeting)
+...
+
+#(DONT_BE_HOSTILE)	pkunk-094.ogg
+...
+
+#(obey)
+...
+
+#(NO_OBEY)	pkunk-095.ogg
+...
+
+#(neutral_bye_space)
+...
+
+#(NEUTRAL_GOODBYE_SPACE)	pkunk-096.ogg
+...
+
+#(SHIP_GIFT)	pkunk-097.ogg
+...
+
+#(NO_ROOM)	pkunk-098.ogg
+...
+
+#(friendly_bye_space)
+...
+
+#(FRIENDLY_GOODBYE_SPACE)	pkunk-099.ogg
+...
+
+#(bye_friendly)
+Hold steady, Archon Vael-Orr. I am flying to 500.0 by 615.0 to invoke THE PRECURSOR ACCORD!
+
+#(GOODBYE_FRIENDLY)	pkunk-100.ogg
+Fly true, Heir of the Precursor Keel! Break any remaining Abyssal Tethers,
+enter the True Threshold Heart at 500.0 by 615.0, and speak THE PRECURSOR ACCORD.
+At last, the long night between the realms is almost over!
+
+#(ALMOST_ALLIANCE)	pkunk-101.ogg
+...
+
+#(INIT_NO_ROOM)	pkunk-102.ogg
+...
+
+#(INIT_SHIP_GIFT)	pkunk-103.ogg
+...
+
+#(suit_yourself)
+...
+
+#(GOODBYE_MIGRATION)	pkunk-104.ogg
+...
+
+#(what_about_ilwrath)
+...
+
+#(ABOUT_ILWRATH)	pkunk-105.ogg
+...
+
+#(whats_up_space)
+...
+
+#(SHIPS_AT_HOME)	pkunk-106.ogg
+...
+
+#(GENERAL_INFO_SPACE_1)	pkunk-107.ogg
+...
+
+#(GENERAL_INFO_SPACE_2)	pkunk-108.ogg
+...
+
+#(GENERAL_INFO_SPACE_3)	pkunk-109.ogg
+...
+
+#(GENERAL_INFO_SPACE_4)	pkunk-110.ogg
+...
+
+#(GENERAL_INFO_SPACE_5)	pkunk-111.ogg
+...
+
+#(GENERAL_INFO_SPACE_6)	pkunk-112.ogg
+...
+
+#(GENERAL_INFO_SPACE_7)	pkunk-113.ogg
+...
+
+#(GENERAL_INFO_SPACE_8)	pkunk-114.ogg
+...
+
+#(tell_my_fortune)
+...
+
+#(FORTUNE_IS_1)	pkunk-115.ogg
+...
+
+#(FORTUNE_IS_2)	pkunk-116.ogg
+...
+
+#(FORTUNE_IS_3)	pkunk-117.ogg
+...
+
+#(FORTUNE_IS_4)	pkunk-118.ogg
+...
+
+#(FORTUNE_IS_5)	pkunk-119.ogg
+...
+
+#(FORTUNE_IS_6)	pkunk-120.ogg
+...
+
+#(FORTUNE_IS_7)	pkunk-121.ogg
+...
+
+#(FORTUNE_IS_8)	pkunk-122.ogg
+...
+
+#(OUT_TAKES)	pkunk-124.ogg
+...
+

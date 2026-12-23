@@ -342,10 +342,10 @@ Jammer signal right now and see who's laughing when you hear what's
 buried underneath the hiss!
 
 #(what_about_tpet)
-[DECODE JAMMER] Wait -- run a Fourier pass on your white noise. That isn't random static...
+Wait -- run a Fourier pass on your white noise. That isn't random static...
 
 #(arilou_told_us)
-[PEACEFUL DECODE] Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.
+Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.
 
 #(bye_zombie)
 We'll hold fire while we analyze your signal. Clear channel.

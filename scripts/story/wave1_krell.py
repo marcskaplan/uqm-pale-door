@@ -334,7 +334,7 @@ KRELL_WAVE1_OVERRIDES = {
     ),
     "OK_BUY_ALIEN_RACE_16": (
         "THE DRIFTING SILENCE & STEALTH HULLS: Watch your Starmap as your quest unfolds --\n"
-        "major milestones and heavy QuasiSpace jumps dim frontier stars into quiet [STATIC] zones.\n"
+        "major milestones and heavy QuasiSpace jumps dim frontier stars into quiet static zones.\n"
         "Strip loud cannons or mount Stealth Dampers to hit Echo 3 or lower before visiting\n"
         "<% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %> -- your mirror hull may actually parley!"
     ),

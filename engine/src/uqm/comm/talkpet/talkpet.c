@@ -646,10 +646,24 @@ PetDeal (RESPONSE_REF R)
 	}
 }
 
+#define PD11_R_PRECURSOR_ACCORD ((RESPONSE_REF)0x71B1)
+static UNICODE pd11_lbl_accord[160];
+
 static void
 ChooseFinalePhilosophy (RESPONSE_REF R)
 {
-	if (PLAYER_SAID (R, compel_urquan))
+	if (R == PD11_R_PRECURSOR_ACCORD)
+	{
+		UNICODE detail[256];
+		PD8_SetEndingChoice (PD11_ENDING_PRECURSOR_CHOICE);
+		NPCPhrase (HERE_WE_GO);
+		snprintf (detail, sizeof detail,
+				"\nArchon Vael-Orr's Seal, the Taalo Mind-Shield, and your synchronized Mirror hull lock into true harmonic resonance!\nLet's heal Under-Space cleanly and let the Last Precursor rest!");
+		SpliceTrack (NULL, detail, NULL, NULL);
+		setSegue (Segue_hostile);
+		return;
+	}
+	else if (PLAYER_SAID (R, compel_urquan))
 	{
 		PD8_SetEndingChoice (PD8_ENDING_LALEEL);
 		NPCPhrase (HERE_WE_GO);
@@ -671,6 +685,12 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 		return;
 	}
 
+	if (PD8_HAS (PD11_PRECURSOR_MET))
+	{
+		snprintf (pd11_lbl_accord, sizeof pd11_lbl_accord,
+				"The Precursor Accord -- unite Archon Vael-Orr's Seal, the Taalo Mind-Shield, and our Mirror Timeline to heal the Pale Door forever!");
+		DoResponsePhrase (PD11_R_PRECURSOR_ACCORD, ChooseFinalePhilosophy, pd11_lbl_accord);
+	}
 	Response (compel_urquan, ChooseFinalePhilosophy);
 	Response (compel_that_ship, ChooseFinalePhilosophy);
 	Response (im_scared, ChooseFinalePhilosophy);
