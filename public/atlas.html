@@ -262,7 +262,7 @@
           <button class="pill" data-filter="plot">Story &amp; Factions</button>
           <button class="pill" data-filter="krell">Trader Krell</button>
           <button class="pill" data-filter="rich">Rich / Gem Worlds</button>
-          <button class="pill" data-filter="static">[STATIC] (12)</button>
+          <button class="pill" data-filter="static">Static (12)</button>
           <button class="pill" data-filter="all">All 502 Stars</button>
         </div>
         <div class="stats-strip" id="stats-strip">
@@ -285,7 +285,7 @@
           <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>Rainbow World (+500 Cr / +2.5k RU)</span>
           <span class="leg-item"><span class="leg-swatch" style="background:#fb923c;"></span>Trader Krell</span>
           <span class="leg-item"><span class="leg-swatch" style="background:#60a5fa;border:1px solid #fff;"></span>QuasiSpace Portal</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>[STATIC] Frontier</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>Static Frontier</span>
         </div>
         <div class="zoom-controls">
           <button class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
@@ -554,7 +554,7 @@
       if (s.category === 'plot') out.push('<span class="badge b-plot">Story Hub</span>');
       if (s.category === 'faction') out.push('<span class="badge b-plot">Faction World</span>');
       if (s.category === 'krell') out.push('<span class="badge b-krell">Trader Krell</span>');
-      if (s.silence >= 0) out.push(`<span class="badge b-static">[STATIC] #${s.silence + 1}</span>`);
+      if (s.silence >= 0) out.push(`<span class="badge b-static">Static #${s.silence + 1}</span>`);
       if (s.hasRichWorld && s.diamond < 0 && s.black < 0 && s.category !== 'rainbow') {
         out.push('<span class="badge b-cool">Rich World</span>');
       }

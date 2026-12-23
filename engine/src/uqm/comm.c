@@ -1561,20 +1561,20 @@ MaybeAppendBarterResponse (ENCOUNTER_STATE *pES)
 
 	if (fuelGain > 0 && ruLeft > 0)
 		snprintf (pd5_barter_label, sizeof pd5_barter_label,
-				"[TRADE] Barter %u kt minerals -> +%u.%u Fuel, +%u RU",
+				"Barter %u kt of minerals for +%u.%u Fuel and +%u RU.",
 				(unsigned)mass,
 				(unsigned)(fuelGain / FUEL_TANK_SCALE),
 				(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10),
 				(unsigned)ruLeft);
 	else if (fuelGain > 0)
 		snprintf (pd5_barter_label, sizeof pd5_barter_label,
-				"[TRADE] Barter %u kt minerals -> +%u.%u Fuel",
+				"Barter %u kt of minerals for +%u.%u Fuel.",
 				(unsigned)mass,
 				(unsigned)(fuelGain / FUEL_TANK_SCALE),
 				(unsigned)((fuelGain % FUEL_TANK_SCALE) / 10));
 	else
 		snprintf (pd5_barter_label, sizeof pd5_barter_label,
-				"[TRADE] Sell %u kt minerals -> +%u RU",
+				"Sell %u kt of minerals for +%u RU.",
 				(unsigned)mass,
 				(unsigned)ruLeft);
 

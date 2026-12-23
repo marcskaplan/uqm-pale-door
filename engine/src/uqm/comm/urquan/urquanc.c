@@ -302,7 +302,7 @@ NormalUrquan (RESPONSE_REF R)
 		DrawSISMessage ("TAALO-UR-QUAN REUNITED! +3000 RU");
 		NPCPhrase (URQUAN_STORY);
 		snprintf (detail, sizeof detail,
-				"\n[WARDEN KAEL] Living... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and 3,000 RU from our vault is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
+				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and 3,000 RU from our vault is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
 		SpliceTrack (NULL, detail, NULL, NULL);
 		setSegue (Segue_peace);
 		return;
@@ -341,7 +341,7 @@ NormalUrquan (RESPONSE_REF R)
 		if (PD8_HAS (PD11_TAALO_MET) && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
 		{
 			snprintf (pd11_lbl_taalo, sizeof pd11_lbl_taalo,
-					"[TAALO RESONANCE STONE] Warden Kael -- the Taalo SURVIVED at Eta Ephemeris! Stone-Speaker Korrath sent this!");
+					"Warden Kael -- hold fire! The Taalo SURVIVED at Eta Ephemeris! Take Stone-Speaker Korrath's Resonance Stone!");
 			DoResponsePhrase (PD11_R_TAALO_STONE, NormalUrquan, pd11_lbl_taalo);
 		}
 		Response (you_must_surrender, CombatIsInevitable);
@@ -381,7 +381,7 @@ LoserUrquan (RESPONSE_REF R)
 		AddEscortShips (CHMMR_SHIP, 1);
 		NPCPhrase (ABOUT_US);
 		snprintf (detail, sizeof detail,
-				"\n[MIRROR VANGUARD] You actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My Mirror Vanguard is locking onto your wing for the plunge into Under-Space!");
+				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My Mirror Vanguard is locking onto your wing for the plunge into Under-Space!");
 		SpliceTrack (NULL, detail, NULL, NULL);
 		setSegue (Segue_peace);
 		return;
@@ -393,12 +393,12 @@ LoserUrquan (RESPONSE_REF R)
 		if (PD5_HAS (PD5_KRAG_MERC_DEAL) || !PD8_IsStealthHull ())
 		{
 			snprintf (detail, sizeof detail,
-					"\n[MIRROR BRANCH: SILENT GHOST] In my timeline I stripped every cannon and hid in the dark -- until the Stillness swallowed The Lantern behind my back. You chose louder fire instead!");
+					"\nIn my timeline I stripped every cannon and hid in the dark -- until the Stillness swallowed The Lantern behind my back. You chose louder fire instead!");
 		}
 		else
 		{
 			snprintf (detail, sizeof detail,
-					"\n[MIRROR BRANCH: LOUD ZEALOT] In my timeline I smashed Krag's accord and flew loud into Alpha Plumbline! You walked the quieter path -- and you tracked %d/5 of my temporal footprints!",
+					"\nIn my timeline I smashed Krag's accord and flew loud into Alpha Plumbline! You walked the quieter path -- and you tracked %d of my 5 footprints!",
 					PD11_GetMirrorClueCount ());
 		}
 		SpliceTrack (NULL, detail, NULL, NULL);
@@ -423,7 +423,7 @@ LoserUrquan (RESPONSE_REF R)
 			&& (PD11_GetMirrorClueCount () >= 1 || PD8_HAS (PD11_TAALO_MET) || PD8_IsStealthHull ()))
 	{
 		snprintf (pd11_lbl_mirror_ally, sizeof pd11_lbl_mirror_ally,
-				"[RESOLVE PARADOX] Synchronize our timelines -- fly beside me into Under-Space as my Mirror Wingman!");
+				"Synchronize our timelines -- fly beside me into Under-Space as my Mirror Wingman!");
 		DoResponsePhrase (PD11_R_MIRROR_ALLY, LoserUrquan, pd11_lbl_mirror_ally);
 	}
 	if (PHRASE_ENABLED (why_flee))

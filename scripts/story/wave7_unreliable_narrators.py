@@ -38,7 +38,7 @@ WAVE7_LANDER_OVERLAYS = {
             "SIPHON ABRUPTLY, PRESSURE DIFFERENTIAL CRUSHES THE FRONTIER LIKE A\n"
             "TIN CAN AND VOIDS MY FOUNDRY UNDERWRITING! I AM HOARDING FUEL FOR A\n"
             "CONTROLLED BLEED-OFF -- DO NOT SEND SOME FANCY ORION-ARM HERO TO...'\n\n"
-            "[SIGNAL CUTOUT -- 4.2 SECONDS OF DEAD SILENCE]\n"
+            "(Signal cutout -- 4.2 seconds of dead silence.)\n"
             "At timestamp 04:19, an unknown ping answers from BELOW -- matching\n"
             "your salvaged Precursor hull's 2155 resonance. Confront Krag at Beta\n"
             "Smiling Reef or decode the Static Cult Jammer at Beta Shoalstar! (Box logged.)"
@@ -500,7 +500,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "Jammer signal right now and see who's laughing when you hear what's\n"
             "buried underneath the hiss!"
         ),
-        "what_about_tpet": "[DECODE JAMMER] Wait -- run a Fourier pass on your white noise. That isn't random static...",
+        "what_about_tpet": "Wait -- run a Fourier pass on your white noise. That isn't random static...",
         "WHAT_TPET": (
             "KZZZT-- ...you actually decoded the carrier instead of shooting?!\n"
             "Listen then, Captain, and feel your blood go cold. Our Static is NOT\n"
@@ -509,7 +509,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "WORKED! Then YOU tore through the Pale Door in that salvaged Precursor\n"
             "Vanguard Mk II -- and YOU BROKE THE QUIET!"
         ),
-        "arilou_told_us": "[PEACEFUL DECODE] Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.",
+        "arilou_told_us": "Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.",
         "THEN_DIE": (
             "KZZZT-- ...well fry our filaments. An Orion-Arm hero who actually\n"
             "LISTENS instead of blowing up the radio tower! Take the Veshari Tuning\n"

@@ -370,7 +370,7 @@ STARBASE_WAVE3 = {
     "NEED_CREW_2": "Carry closer to 200 crew in Stasis Pods if you plan to assault the Under-Space Tethers directly.",
     "NEED_FUEL_1": "Expand your Fuel Cells (or refine Radioactives in MANIFEST -> CARGO!) for longer HyperSpace legs.",
     "NEED_FUEL_2": "Install Quasi-Cell Fuel Pods for 100-unit bays and full-spectrum mineral-to-fuel refining!",
-    "NEED_STORAGE_1": "Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien [TRADE] barter.",
+    "NEED_STORAGE_1": "Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien mineral barter.",
     "NEED_LANDERS_2": "Never undock without at least one Drift Survey Lander -- Fatigue Black Boxes and beacons wait on alien surfaces.",
     "NEED_LANDERS_1": "Carry spare Drift Survey Landers in case hazardous storms claim one on a ruin run.",
     "NEED_DYNAMOS_1": "Install a Drift-Core Refinery -- it speeds weapon recharge AND lets you refine ALL 8 mineral tiers into fuel!",

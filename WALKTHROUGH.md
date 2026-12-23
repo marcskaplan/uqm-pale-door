@@ -1,6 +1,6 @@
 # *UQM: Beyond the Pale Door* — Pale Drift 11.0 Walkthrough
 
-**Edition:** Pale Drift 11.0 — *The Mirror, the Taalo & the Last Precursor* (`packVersion: 23`, Voices `v10`, 19 Neural AI Voices)  
+**Edition:** Pale Drift 11.0 — *The Mirror, the Taalo & the Last Precursor* (`packVersion: 24`, Voices `v11`, 19 Neural AI Voices)  
 **Canonical Map Seed:** `215908`  
 **Live Game:** https://uqm-web-new.web.app  
 **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html  
@@ -27,18 +27,18 @@ From your very first hour in the Drift, five encounters reveal unsettling sighti
 4. **Crashed Future Drift Lander (`Beta Blueflash 570.4 : 97.9`):** Land on the stripped waystation to pull a charred *Vanguard* lander bearing **your own serial number** and a black-box voice recording in your own voice — warning you not to rush Alpha Plumbline blind and pointing directly to the **Living Taalo Enclave at Eta Ephemeris (`174.0 : 42.3`)**!
 5. **Trader Krell (`Alpha Braidstar 486.1 : 26.2`):** Notes a duplicate Precursor keel transponder pinging across Deep-Rim trade buoys.
 
-- **Dynamic Mirror *Vanguard* Confrontation (`Alpha Plumbline 142.5 : 540.4`):** Approach Alpha Plumbline with **Stealth (`Echo <= 3`)**, OR **`2+` Mirror Clues**, OR the **Taalo Resonance Stone** to unlock a calm parley with your Mirror Self — who explicitly reflects the **timeline branch you rejected** (`LOUD ZEALOT` if you fly quiet, or `SILENT GHOST` if you fly armed!).
-- **`[RESOLVE PARADOX]` Wingman Alliance:** Choose **`[RESOLVE PARADOX]`** during the parley to synchronize phases peacefully, earn **`+2,500 RU`**, and recruit your Mirror *Vanguard* as an **allied Under-Space Wingman**!
+- **Dynamic Mirror *Vanguard* Confrontation (`Alpha Plumbline 142.5 : 540.4`):** Approach Alpha Plumbline with **Stealth (`Echo <= 3`)**, OR **`2+` Mirror Clues**, OR the **Taalo Resonance Stone** to unlock a calm parley with your Mirror Self — who explicitly reflects the **timeline branch you rejected** (`Loud Zealot` if you fly quiet, or `Silent Ghost` if you fly armed!).
+- **Mirror Wingman Alliance:** Choose **"Synchronize our timelines -- fly beside me into Under-Space as my Mirror Wingman!"** during the parley to synchronize phases peacefully, earn **`+2,500 RU`**, and recruit your Mirror *Vanguard* as an **allied Under-Space Wingman**!
 
 ### B. Living Taalo Enclave & the 20,000-Year Taalo–Ur-Quan Reunion
 - **Stone-Speaker Korrath (`Eta Ephemeris 174.0 : 42.3`, main planet):** Orbit the Frozen Ark at **Eta Ephemeris** to hail **Stone-Speaker Korrath** of the **Living Taalo Enclave** *(new bespoke painted portrait & 18th Neural AI voice!)*. Twenty thousand years ago, when the psychic Dnyarri forced the Ur-Quan to hunt their oldest friends, one Taalo Ark slipped through a hairline shimmer here and raised a crystalline shield — and their silicon minds naturally resist the Stillness's erasure!
 - **Rewards:** Meeting Korrath grants **`+1,500 RU`**, the **Taalo Resonance Stone** (permanent **`-2` passive Echo dampening** across the entire game + unlocks Mirror parley), and reveals the hidden Under-Space coordinates **`500.0 : 540.0`** of the Last Living Precursor.
-- **20,000-Year Taalo–Ur-Quan Reunion (`Warden Kael`, Iron Penitents):** Hail any **Iron Penitent Dreadnought** after receiving the Taalo Resonance Stone and choose **`[SHOW TAALO RESONANCE STONE]`**. Recognizing genuine living Taalo silicon harmonics ends the Iron Penitents' 20,000-year penance on the spot — lifting their cordon peacefully, allying the Ur-Quan, pushing back the Stillness (`+60`), and awarding **`+3,000 RU`** + **2 Iron Penitent Anchorite escorts**!
+- **20,000-Year Taalo–Ur-Quan Reunion (`Warden Kael`, Iron Penitents):** Hail any **Iron Penitent Dreadnought** after receiving the Taalo Resonance Stone and offer **Stone-Speaker Korrath's Resonance Stone**. Recognizing genuine living Taalo silicon harmonics ends the Iron Penitents' 20,000-year penance on the spot — lifting their cordon peacefully, allying the Ur-Quan, pushing back the Stillness (`+60`), and awarding **`+3,000 RU`** + **2 Iron Penitent Anchorite escorts**!
 
 ### C. Archon Vael-Orr, The Last Living Precursor & the 4th Secret Finale
 - **Under-Space Node 7 — `AMBER SANCTUARY (PRECURSOR ARCHON)` (`US 500.0 : 540.0`):** After entering crimson-violet Under-Space with Portal Spawner 2 (the Abyssal Siphon), steer directly to the golden-star beacon at **`500.0 : 540.0`** to meet **Archon Vael-Orr, the Last Living Precursor** *(new bespoke painted portrait & 19th Neural AI voice!)*.
 - **The 250,000-Year Secret Answered:** Vael-Orr reveals why the Precursors vanished from the Orion Arm — they built the Pale Door to hold back the Stillness, tuned the Rainbow, Diamond, and Black worlds as living counterweights, and stepped inside Under-Space voluntarily as living anchors. When your 2155 Sa-Matra detonation cracked the outer hinge, Vael-Orr recognized your Precursor-salvaged hull and held the gap open for eleven heartbeats so you could reach the Amber Sanctuary.
-- **Archon Seal & 4th Secret True Finale:** Speaking with Vael-Orr restores **full crew & full fuel**, awards **`+4,000 RU`**, and unlocks the secret 4th ending option at the **True Threshold Heart (`US 500.0 : 615.0`)**: **`[THE PRECURSOR ACCORD]`** — permanently re-seating the 250,000-year lock, quieting Below, waking every dimmed star, freeing Archon Vael-Orr, and uniting Humanity, the Living Taalo, and the Ur-Quan on a clean silver bridge back home to Sol!
+- **Archon Seal & 4th Secret True Finale:** Speaking with Vael-Orr restores **full crew & full fuel**, awards **`+4,000 RU`**, and unlocks the secret 4th ending option at the **True Threshold Heart (`US 500.0 : 615.0`)**: **The Precursor Accord** — permanently re-seating the 250,000-year lock, quieting Below, waking every dimmed star, freeing Archon Vael-Orr, and uniting Humanity, the Living Taalo, and the Ur-Quan on a clean silver bridge back home to Sol!
 
 ---
 
@@ -68,7 +68,7 @@ From your very first hour in the Drift, five encounters reveal unsettling sighti
 
 ## 4. Rare Survey Worlds (26 Total) & Four Swappable Flagships
 
-Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sell their coordinates to **Trader Krell** (via `[WONDERS & RU]` or his Sell menu) to fund all 13 Krell Tech Tiers and every flagship upgrade:
+Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sell their coordinates to **Trader Krell** (via **Trade Rare Worlds** or his Sell menu) to fund all 13 Krell Tech Tiers and every flagship upgrade:
 
 | Survey World Tier | Count | Visual Signature & Surface Ore | Krell Payout (Each) | Total Potential |
 | :--- | :---: | :--- | :--- | :--- |
@@ -77,8 +77,8 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 | **Black World (*Obsidian Black World*)** | 8 | Light-drinking pitch-black obsidian laced with violet-gold Under-Space cracks | **+1,000 Cr & +5,500 RU** | 8,000 Cr · 44,000 RU |
 | **All 26 Wonders Combined** | **26** | Marked on the Starmap & Interactive Star Atlas | — | **19,000 Cr + 101,000 RU** |
 
-- **Credit → Lantern RU Exchange:** Inside Trader Krell's **`[WONDERS & RU]`** menu, convert surplus Credits directly into Lantern RU anytime (**`100 Cr → +1,000 RU`** or **`500 Cr → +5,000 RU`**).
-- **Four Swappable Flagships (`[HULL BAY]` at Krell or Laleel):** Swapping keeps all installed modules, cargo, and crew while changing hull visuals and performance:
+- **Credit → Lantern RU Exchange:** Inside Trader Krell's **Rare Worlds & RU** menu, convert surplus Credits directly into Lantern RU anytime (**`100 Cr → +1,000 RU`** or **`500 Cr → +5,000 RU`**).
+- **Four Swappable Flagships (Flagship Hull Bay at Krell or Laleel):** Swapping keeps all installed modules, cargo, and crew while changing hull visuals and performance:
   - ***Vanguard Mk II*** (Starter · `Echo 0`): Balanced gold/teal Precursor-rebuilt flagship.
   - ***Wraith-Drifter*** (`300 Cr` or `6,000 RU` from Krell · **`Echo -2`**): Stealth dart (`+30%` top speed, razor turning, `-10%` fuel burn).
   - ***Aegis Bastion*** (Orbit **Black World #0: `Gamma Redwhisper 433.3 : 156.2`** · `Echo +1`): Twin-prow dreadnought (`+50%` battery regen, `+25%` armor mitigation).
@@ -86,21 +86,21 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 
 ---
 
-## 5. Low-Echo Stealth, `[STATIC]` Stars, Side-Arcs & All Four Endings
+## 5. Low-Echo Stealth, Dimmed Static Stars, Side-Arcs & All Four Endings
 
 - **Low-Echo "Stealth" Runs (`Echo <= 3`):** Strip loud cannons or fit **Lead-Mesh Baffle** (`-2`), **Static Lullaby Coil** (`-3`), **Orz Fold-Skin Hull** (`-3`), the ***Wraith-Drifter*** hull (`-2`), or the **Taalo Resonance Stone** (`-2`). Inside Under-Space, hunters lose sensor lock beyond 150 units (`4×` fewer spawns)!
-- **Playable `[STATIC]` Frontier Stars (12 Total):** Whenever *Drifting Silence* dims a frontier star, visit it for dead-quiet audio, a 1-line phantom radio hail from your destroyed 2155 flagship, glitched orbital telemetry, and a one-time surface salvage haul (**`+1,200 RU` + `5` Exotic Minerals**).
+- **Playable Dimmed Frontier Stars (12 Total):** Whenever *Drifting Silence* dims a frontier star into static, visit it for dead-quiet audio, a 1-line phantom radio hail from your destroyed 2155 flagship, glitched orbital telemetry, and a one-time surface salvage haul (**`+1,200 RU` + `5` Exotic Minerals**).
 - **Rotating 23-Track Ambient Soundtrack:** Music rotates smoothly across **10 tracks** in HyperSpace, **6 tracks** in Solar Systems, **5 orbital suites** in Planet Orbit, and **2 tracks** in Under-Space.
 - **Core Campaign Flow:**
-  1. **The Siphon Conspiracy:** Recover the Dead Relay audit log (**`Gamma Tidepool 500.6 : 501.1`**), confront **Factor Krag** (**`Beta Smiling Reef 364.1 : 251.2`**), smash OR peacefully **`[DECODE JAMMER]`** the Static Cult tower (**`Beta Shoalstar 879.1 : 354.1`**), and claim the Harmonic Core at **Veshari Bell-Spire** (**`Eta Longreach 620.8 : 422.9`**).
+  1. **The Siphon Conspiracy:** Recover the Dead Relay audit log (**`Gamma Tidepool 500.6 : 501.1`**), confront **Factor Krag** (**`Beta Smiling Reef 364.1 : 251.2`**), smash OR peacefully decode the Static Cult tower (**`Beta Shoalstar 879.1 : 354.1`** by running a Fourier pass on their lullaby carrier), and claim the Harmonic Core at **Veshari Bell-Spire** (**`Eta Longreach 620.8 : 422.9`**).
   2. **Living Taalo, Witness Logs & Orz *Double Camper*:** Visit **Beta Blueflash (`570.4 : 97.9`)** for the crashed future lander, orbit **Eta Ephemeris (`174.0 : 42.3`)** to meet **Stone-Speaker Korrath** (Taalo Resonance Stone `-2` Echo + Witness Log A), heal the **Iron Penitents** (`Warden Kael`), visit the **Orz Door (`Alpha Ephemeris 200.4 : 44.1`)**, recover Witness Log C (`Epsilon Stingveil 629.1 : 220.8`), and forge the **Abyssal Siphon** with **Archivist Vance** (`Threshold Key 74.2 : 226.8`).
-  3. **Krell's `[CONTRABAND]` → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage (`+1,000 RU`), then confront **Caretaker Laleel** at The Lantern (`[SHOW 2155 VINDICATOR SIGNET]`, `+3,000 RU`).
-  4. **Lattice Forge & Mirror Paradox:** Chart 2+ Rainbow Beacons for **Lattice Forge** (`Delta Lattice 725.0 : 458.3`), unmask **Alpha Plumbline (`142.5 : 540.4`)** & **`[RESOLVE PARADOX]`** (`+2,500 RU` + Mirror Wingman), then fire the Abyssal Siphon to descend into Under-Space.
+  3. **Krell's Amber Graveyard Salvage → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage (`+1,000 RU`), then confront **Caretaker Laleel** at The Lantern with your 2155 Vindicator bridge ring (`+3,000 RU`).
+  4. **Lattice Forge & Mirror Paradox:** Chart 2+ Rainbow Beacons for **Lattice Forge** (`Delta Lattice 725.0 : 458.3`), unmask **Alpha Plumbline (`142.5 : 540.4`)** & synchronize timelines (`+2,500 RU` + Mirror Wingman), then fire the Abyssal Siphon to descend into Under-Space.
   5. **Under-Space Tethers, Archon Vael-Orr & Four Endings:** Shatter **Tethers Alpha (`576:442`), Beta (`424:448`), and Gamma (`500:390`)**, visit **Archon Vael-Orr at `500.0 : 540.0`**, then enter the **True Threshold Heart (`500.0 : 615.0`)**:
-     - **`[LALEEL'S SEAL]`** — Safe sanctuary, closed door forever.
-     - **`[KRAG'S BLEED-OFF]`** — Messy, invoice-laden, open trade route back to Earth.
-     - **`[STATIC CULT'S LULLABY]`** — Quiet truce with Below so silent hulls can drift home.
-     - **`[THE PRECURSOR ACCORD]` *(Secret 4th Ending)*:** — Permanently heals the 250,000-year lock, frees Archon Vael-Orr, reunites Earth, the Living Taalo, and the Ur-Quan, and opens a clean silver highway home to Sol!
+     - **Laleel's Seal** — Safe sanctuary, closed door forever.
+     - **Krag's Bleed-Off** — Messy, invoice-laden, open trade route back to Earth.
+     - **Static Cult's Lullaby** — Quiet truce with Below so silent hulls can drift home.
+     - **The Precursor Accord *(Secret 4th Ending)*:** — Permanently heals the 250,000-year lock, frees Archon Vael-Orr, reunites Earth, the Living Taalo, and the Ur-Quan, and opens a clean silver highway home to Sol!
 
 ---
 

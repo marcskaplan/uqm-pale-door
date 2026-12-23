@@ -339,7 +339,7 @@ SpathiOnPluto (RESPONSE_REF R)
 		DrawSISMessage ("MIRROR CLUE: CLENCH SIGHTING!");
 		NPCPhrase (ABOUT_OTHER_RACES);
 		snprintf (detail, sizeof detail,
-				"\n[SCOUT CLENCH] Wait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black Vanguard Mk II rocketed past Quiet Rim yelling into a dead channel!\nSame hull ID, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!");
+				"\nWait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black Vanguard Mk II rocketed past Quiet Rim yelling into a dead channel!\nSame hull ID, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 	else if (PLAYER_SAID (R, join_us))
@@ -361,7 +361,7 @@ SpathiOnPluto (RESPONSE_REF R)
 	if (!PD8_HAS (PD11_MIRROR_CLUE_CLENCH))
 	{
 		static UNICODE pd11_lbl_clench[96] =
-				"[SECOND VANGUARD?] Clench, why did you say you saw my ship pass Quiet Rim earlier?";
+				"Clench, why did you say you saw my ship pass Quiet Rim earlier?";
 		DoResponsePhrase ((RESPONSE_REF)0x71D1, SpathiOnPluto, pd11_lbl_clench);
 	}
 	if (PHRASE_ENABLED (what_doing_on_pluto_1))

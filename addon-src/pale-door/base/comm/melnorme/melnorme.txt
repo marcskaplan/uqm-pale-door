@@ -446,7 +446,7 @@ In exchange, we will give you
  Credits -- plus a direct 2,500 RU Lantern wire for every Rainbow Beacon logged!
 
 #(sell_precursor_find)
-[CONTRABAND] Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
+Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
 
 #(SOLD_PRECURSOR_FIND)	melnorme-076.ogg
 Lower your sub-space gain, Captain Reyes! A reputable Melnorme
@@ -699,7 +699,7 @@ and braid Portal Spawner #2 -- the Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_16)	melnorme-114.ogg
 THE DRIFTING SILENCE & STEALTH HULLS: Watch your Starmap as your quest unfolds --
-major milestones and heavy QuasiSpace jumps dim frontier stars into quiet [STATIC] zones.
+major milestones and heavy QuasiSpace jumps dim frontier stars into quiet static zones.
 Strip loud cannons or mount Stealth Dampers to hit Echo 3 or lower before visiting
 <% comm.getStarName("Alpha Plumbline", "samatra") %> -- your mirror hull may actually parley!
 

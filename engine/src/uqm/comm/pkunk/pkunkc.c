@@ -829,7 +829,7 @@ PrecursorDialogue (RESPONSE_REF R)
 		UNICODE detail[384];
 		NPCPhrase (ABOUT_FUTURE);
 		snprintf (detail, sizeof detail,
-				"\n[ARCHON VAEL-ORR] Status of the Accord -- Taalo Shield: %s | Ur-Quan Healed: %s | Mirror Wingman: %s.\nApproach the True Threshold Heart (500.0 : 615.0) and speak THE PRECURSOR ACCORD to heal the Pale Door cleanly!",
+				"\nStatus of the Accord -- Taalo Shield: %s, Ur-Quan Reunion: %s, Mirror Wingman: %s.\nApproach the True Threshold Heart (500.0 : 615.0) and speak the Precursor Accord to heal the Pale Door cleanly!",
 				PD8_HAS (PD11_TAALO_MET) ? "ATTUNED" : "UNFOUND (Eta Ephemeris)",
 				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "REUNITED!" : "STILL IN PENANCE",
 				PD8_HAS (PD11_MIRROR_ALLIED) ? "SYNCHRONIZED!" : "UNRESOLVED");

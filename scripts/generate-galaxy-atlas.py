@@ -96,7 +96,7 @@ PLOT_META = {
          "Rare biological reserve teeming with high-value bio-data for Trader Krell.",
          "High Bio-Data Payout at Trader Krell"),
     29: ("plot",    "Mirror Vanguard",       "Alpha Plumbline — Mirror Paradox",
-         "A future echo of your own Vanguard Mk II reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and [RESOLVE PARADOX] for a Wingman (+2,500 RU)!",
+         "A future echo of your own Vanguard Mk II reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
          "Main Objective · Calm Parley & Mirror Wingman"),
     30: ("plot",    "Scout Beacon",          "Frontier Patrol Beacon",
          "Listening post near the Lantern Twilight Core.",
@@ -299,9 +299,9 @@ def enrich_atlas(raw):
             notes = (
                 "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of "
                 "exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), "
-                "convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his [CONTRABAND] 2155 Vindicator Signet."
+                "convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet."
             )
-            reward = "13 Tech Blueprints · Credit→RU Exchange · Wraith-Drifter Hull · [CONTRABAND] Side-Arc"
+            reward = "13 Tech Blueprints · Credit→RU Exchange · Wraith-Drifter Hull · Amber Graveyard Side-Arc"
             counts["krell"] += 1
         elif 42 <= plot <= 51:
             category = "rainbow"
@@ -351,14 +351,14 @@ def enrich_atlas(raw):
         if s_slot >= 0:
             counts["static"] += 1
             extra_static = (
-                f"Drifting Silence Target #{s_slot + 1}: when dimmed to [STATIC], ambient music cuts dead, "
+                f"Drifting Silence Target #{s_slot + 1}: when dimmed into static, ambient music cuts dead, "
                 "your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals."
             )
             notes = f"{notes} {extra_static}".strip() if notes else extra_static
             if not role:
-                role = f"[STATIC] Frontier Star #{s_slot + 1}"
+                role = f"Static Frontier Star #{s_slot + 1}"
             if not reward:
-                reward = "When dimmed to [STATIC]: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing"
+                reward = "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing"
 
         if has_rich:
             counts["rich"] += 1
@@ -442,8 +442,8 @@ def render_poster_png(atlas):
     # Top Title Bar
     draw.rectangle([0, 0, W, 94], fill=(8, 14, 34, 255))
     draw.line([0, 94, W, 94], fill=(56, 189, 248, 95), width=2)
-    draw.text((34, 18), "STILLNESS FRONTIER STAR ATLAS  ·  UQM: BEYOND THE PALE DOOR 10.0", fill=(248, 250, 252, 255), font=f_title)
-    draw.text((36, 60), "Canonical Live Seed 215908  ·  All 502 Star Systems · 10 Rainbow, 8 Prism-Diamond & 8 Obsidian Black Worlds · 15 QuasiSpace Portals · 12 [STATIC] Frontier Stars", fill=(148, 163, 184, 255), font=f_sub)
+    draw.text((34, 18), "STILLNESS FRONTIER STAR ATLAS  ·  UQM: BEYOND THE PALE DOOR 11.0", fill=(248, 250, 252, 255), font=f_title)
+    draw.text((36, 60), "Canonical Live Seed 215908  ·  All 502 Star Systems · 10 Rainbow, 8 Prism-Diamond & 8 Obsidian Black Worlds · 15 QuasiSpace Portals · 12 Static Frontier Stars", fill=(148, 163, 184, 255), font=f_sub)
 
     # Map Frame (Left 1720px wide, 1640px tall)
     mx0, my0 = 56, 124
@@ -637,11 +637,11 @@ def render_poster_png(atlas):
         ((251, 191, 36, 255), "The Lantern (Home Shipyard)", "Outfit, Cargo→RU, Hull Bay"),
         ((34, 211, 238, 255), "8 Prism-Diamond Worlds", "+750 Cr / +4,000 RU (#0 = Prism Hull)"),
         ((192, 132, 252, 255), "8 Obsidian Black Worlds", "+1,000 Cr / +5,500 RU (#0 = Aegis Hull)"),
-        ((253, 224, 71, 255), "10 Rainbow Beacons", "+500 Cr / +2,500 RU (Arc 3 Forge)"),
+        ((253, 224, 71, 255), "10 Rainbow Beacons", "+500 Cr / +2,500 RU (Lattice Forge)"),
         ((52, 211, 153, 255), "Story & Faction Hubs", "Main Quests, Witness Logs, Allies"),
         ((251, 146, 60, 255), "9 Trader Krell Haunts", "13 Tech Unlocks, Wraith Hull, Trade"),
         ((96, 165, 250, 255), "15 QuasiSpace Portals", "Instant cross-galaxy shortcut exits"),
-        ((148, 163, 184, 255), "12 [STATIC] Frontier Stars", "Phantom 2155 Hail + +1,200 RU salvage"),
+        ((148, 163, 184, 255), "12 Static Frontier Stars", "Phantom 2155 Hail + +1,200 RU salvage"),
     ]
     for col, title, desc in leg_rows:
         draw.ellipse([sx + 20, cy + 3, sx + 30, cy + 13], fill=col)

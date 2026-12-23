@@ -58,7 +58,7 @@ Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling R
 Clear those *clanking Iron Penitents* off our *Under-Space Door* at
 Eta Ephemeris to grab our *Orz Phase Membrane*! Just don't let your
 *double camper* bounce through *QuasiSpace* too much -- every jump
-dims another frontier star into *[STATIC]* where your old 2155
+dims another frontier star into *static* where your old 2155
 *broken camper* still whispers on the radio!
 
 #(GENERAL_INFO_ALLY_2)	orz-012.ogg

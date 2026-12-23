@@ -284,7 +284,7 @@ Our lead-shielded Echo interceptors fly on randomized static frequencies -- they
 our ambush coming until twin plasma stilettos cut their hulls in half!
 
 #(whats_my_reward)
-[SYNTHESIZE EVIDENCE] We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!
+We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!
 
 #(HERES_REWARD)	syreen-035.ogg
 Brilliant detective work, Captain Reyes! Lay those conflicting tapes
@@ -494,7 +494,7 @@ look closely at your Echo rating in OUTFIT VANGUARD. If you strip
 loud cannons or install Stealth Dampers to hit Echo 3 or lower,
 Under-Space hunters lose lock past 150 units -- AND your own Mirror
 Vanguard at Alpha Plumbline will actually talk instead of shooting!
-And don't ignore dimmed [STATIC] stars on your chart -- there's real
+And don't ignore dimmed static stars on your chart -- there's real
 2155 salvage hidden under that white noise.
 
 #(not_much_more_to_say)

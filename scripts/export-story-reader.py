@@ -19,20 +19,20 @@ TFI_RE = re.compile(r"^TFI (.*?)(?=^#\(|^WAIT |^TFO|\Z)", re.M | re.S)
 
 
 def prettify_lua(text: str) -> str:
-    """Turn UQM <% ... %> Lua calls into human-readable preview tags for the web reader."""
+    """Turn UQM <% ... %> Lua calls into human-readable preview text for the web reader."""
     def repl(m):
         expr = m.group(1).strip()
         if "getCaptainName" in expr:
-            return "[Captain]"
+            return "Captain"
         if "getShipName" in expr:
-            return "[Vanguard]"
+            return "Vanguard"
         if "NEW_ALLIANCE_NAME" in expr:
-            return "[Lantern Accord]"
+            return "Lantern Accord"
         # Extract first quoted arg if present (e.g. comm.getStarName("Alpha Pavonis", ...))
         q = re.search(r'"([^"]+)"', expr)
         if q:
-            return f"[{q.group(1)}]"
-        return "[Dynamic]"
+            return q.group(1)
+        return "Dynamic"
     return re.sub(r"<%(.*?)%>", repl, text, flags=re.S).strip()
 
 
@@ -87,7 +87,7 @@ WARP_GUIDE = [
     {"step": "Foundry",     "name": "Factor Krag (Korrak Furnace)",    "star": "Beta Smiling Reef",    "coords": "364.1 : 251.2",   "qs": "530.0 : 528.0", "wave": "Siphon Trail",
      "note": "Confront Krag (Mirror Clue #2: future repair invoice!) — choose the Peace Path (decode or disable the Beta Shoalstar Jammer) or strike a 2,500 RU deal."},
     {"step": "Jammer",      "name": "Static Cultist Hijack Jammer",    "star": "Beta Shoalstar",       "coords": "879.1 : 354.1",   "qs": "Peace Path",    "wave": "Siphon Trail",
-     "note": "Peacefully [DECODE JAMMER] to uncover the Static Cult's century-old lullaby, or clear their Relay Drones to recover the Veshari Tuning Matrix."},
+     "note": "Peacefully decode the jammer carrier to uncover the Static Cult's century-old lullaby, or clear their Relay Drones to recover the Veshari Tuning Matrix."},
     {"step": "Bell-Spire",  "name": "Veshari Bell-Spire (Harmonic Core)", "star": "Eta Longreach",     "coords": "620.8 : 422.9",   "qs": "472.0 : 506.0", "wave": "Siphon Trail",
      "note": "Deliver the intact Veshari Tuning Matrix to Cantor Sola (Mirror Clue #3: future harmonic echo) -> immediate Harmonic Core transfer aboard Vanguard Mk II!"},
     {"step": "Living Taalo", "name": "Stone-Speaker Korrath & Orz Door", "star": "Eta & Alpha Ephemeris", "coords": "174.0:42.3 · 200.4:44.1", "qs": "450.0 : 520.0", "wave": "Taalo Enclave",
@@ -99,7 +99,7 @@ WARP_GUIDE = [
     {"step": "Lattice",     "name": "Twin Beacons -> Lattice Forge",   "star": "Delta Lattice",        "coords": "725.0 : 458.3",   "qs": "476.0 : 468.0", "wave": "Lattice Forge",
      "note": "Orbit ANY 2 Precursor Rainbow Beacon Worlds -> Lattice Architects awaken automatically at Delta Lattice and fuse your Harmonic Core!"},
     {"step": "Mirage",      "name": "Mirror Vanguard Paradox",         "star": "Alpha Plumbline",      "coords": "142.5 : 540.4",   "qs": "508.0 : 454.0", "wave": "Shadow Mirage",
-     "note": "Approach with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone -> calm parley with your rejected timeline & [RESOLVE PARADOX] to recruit Mirror Vanguard (+2,500 RU & Wingman)!"},
+     "note": "Approach with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone -> calm parley with your rejected timeline and synchronize timelines to recruit Mirror Vanguard (+2,500 RU & Wingman)!"},
     {"step": "Precursor",   "name": "Archon Vael-Orr (Last Precursor)", "star": "Amber Sanctuary (US)", "coords": "US 500.0 : 540.0", "qs": "Under-Space",  "wave": "Last Builder",
      "note": "Inside Under-Space: visit Node 7 Amber Sanctuary to meet the Last Living Precursor (+4,000 RU, full crew & fuel) and unlock the 4th Secret Finale!"},
     {"step": "Finale",      "name": "THE TRUE THRESHOLD HEART",        "star": "Under-Space Core",     "coords": "US 500.0 : 615.0", "qs": "Needs 3/3 Tethers", "wave": "4 Endings",

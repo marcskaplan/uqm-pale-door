@@ -146,7 +146,7 @@ For the safety of every star left awake, your Waystation cannot remain unquarant
 Stand down and submit to Anchorite inspection!
 
 #(INIT_FLEE_HUMAN)	urquan-021.ogg
-[STATIC CLEARS -- YOUR OWN BRIDGE CONSOLE ANSWERS ON CHANNEL ZERO]
+(Static clears -- your own bridge console answers on Channel Zero.)
 ...Wait. Hold weapons! You didn't stumble into Alpha Plumbline blind.
 Whether you slipped past my sensors on low Echo, traced my footprints
 across the Drift, or brought the living Taalo Resonance Stone from Eta
@@ -159,7 +159,7 @@ Why are you still sailing through this dying Drift, human?!
 Flee before the Void-Shards reach your Lantern!
 
 #(why_flee)
-[STEALTH PARLEY] You're my future Vanguard Mk II?! How did you get trapped in this mirror loop?
+You're my future Vanguard Mk II?! How did you get trapped in this mirror loop?
 
 #(FLEE_BECAUSE)	urquan-023.ogg
 By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and

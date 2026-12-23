@@ -658,7 +658,7 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 		PD8_SetEndingChoice (PD11_ENDING_PRECURSOR_CHOICE);
 		NPCPhrase (HERE_WE_GO);
 		snprintf (detail, sizeof detail,
-				"\n[THE PRECURSOR ACCORD] Archon Vael-Orr's Seal, the Taalo Mind-Shield, and your synchronized Mirror hull lock into true harmonic resonance!\nLet's heal Under-Space cleanly and let the Last Precursor rest!");
+				"\nArchon Vael-Orr's Seal, the Taalo Mind-Shield, and your synchronized Mirror hull lock into true harmonic resonance!\nLet's heal Under-Space cleanly and let the Last Precursor rest!");
 		SpliceTrack (NULL, detail, NULL, NULL);
 		setSegue (Segue_hostile);
 		return;
@@ -688,7 +688,7 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 	if (PD8_HAS (PD11_PRECURSOR_MET))
 	{
 		snprintf (pd11_lbl_accord, sizeof pd11_lbl_accord,
-				"[THE PRECURSOR ACCORD] Unite Archon Vael-Orr's Seal, the Taalo Mind-Shield & your Mirror Timeline to heal the Pale Door forever!");
+				"The Precursor Accord -- unite Archon Vael-Orr's Seal, the Taalo Mind-Shield, and our Mirror Timeline to heal the Pale Door forever!");
 		DoResponsePhrase (PD11_R_PRECURSOR_ACCORD, ChooseFinalePhilosophy, pd11_lbl_accord);
 	}
 	Response (compel_urquan, ChooseFinalePhilosophy);

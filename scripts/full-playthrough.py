@@ -186,7 +186,7 @@ def exit_comm_cleanly(page, timeout_s: float = 25.0):
         resps = st.get("responses") or []
         pick = len(resps) - 1
         for i in range(len(resps) - 1, -1, -1):
-            if "[TRADE]" not in resps[i]:
+            if not resps[i].startswith("Barter ") and not resps[i].startswith("Sell "):
                 pick = i
                 break
         for i, r in enumerate(resps):
@@ -642,12 +642,12 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
             )
             assert "druuge" in st_krag["lastVoiceClip"]
-            assert any("[TRADE]" in r for r in st_krag["responses"])
+            assert any(r.startswith("Barter ") or r.startswith("Sell ") for r in st_krag["responses"])
             fuel_before = st_krag["fuel"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('[TRADE]')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Barter ')")
             st_after_tr = page.evaluate("() => window.__uqmTest.waitFor(s => s.totalMass === 0, 10000)")
             assert st_after_tr["fuel"] > fuel_before + 1000
-            print(f"  Factor Krag [TRADE] live! Fuel {fuel_before} -> {st_after_tr['fuel']}")
+            print(f"  Factor Krag barter live! Fuel {fuel_before} -> {st_after_tr['fuel']}")
             time.sleep(hold * 0.6)
             page.screenshot(path=str(shots_dir / "04a_korrak_krag_trade.png"))
             exit_comm_cleanly(page)
@@ -668,7 +668,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "NEW • STATIC CULT JAMMER LULLABY DECODE",
-                "Beta Orionis — Meaning Is a Parasite (Peaceful Decode)",
+                "Beta Shoalstar — Meaning Is a Parasite (Peaceful Decode)",
                 "Decoding the white-noise carrier reveals a century-old lullaby broken by our 2155 echo!",
             )
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_pet['plotPlanet']}, -1)")
@@ -676,19 +676,19 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
             )
             assert "umgah" in st_cult["lastVoiceClip"], f"Expected umgah voice, got {st_cult['lastVoiceClip']}"
-            assert any("DECODE JAMMER" in r for r in st_cult["responses"]), (
-                f"Expected [DECODE JAMMER] option, got {st_cult['responses']}"
+            assert any("Fourier pass" in r for r in st_cult["responses"]), (
+                f"Expected Fourier pass decode option, got {st_cult['responses']}"
             )
-            page.evaluate("() => window.__uqmTest.chooseResponse('DECODE JAMMER')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Fourier pass')")
             st_lullaby = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.2, prev_responses=st_cult["responses"], console_tail=console_tail
             )
             assert st_lullaby.get("jammerDecoded") is True, f"Expected jammerDecoded=True, got {st_lullaby}"
             page.screenshot(path=str(shots_dir / "04c_static_cult_decode.png"))
-            assert any("PEACEFUL DECODE" in r for r in st_lullaby["responses"]), (
-                f"Expected [PEACEFUL DECODE] truce option, got {st_lullaby['responses']}"
+            assert any("lullaby carrier" in r for r in st_lullaby["responses"]), (
+                f"Expected lullaby carrier truce option, got {st_lullaby['responses']}"
             )
-            page.evaluate("() => window.__uqmTest.chooseResponse('PEACEFUL DECODE')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('lullaby carrier')")
             time.sleep(0.5 if fast else 2.0)
             # Pulse CANCEL ONCE to skip remaining truce voice & exit comm cleanly (avoid opening Replay!)
             st_mid = page.evaluate("() => window.__uqmTest.getState()")
@@ -696,8 +696,8 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             st_post = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle, 12000)")
             print(f"  Static Cult Jammer decoded peacefully! jammerDecoded={st_post['jammerDecoded']} (0 combat!)")
-            print("  [PASS] Korrak Furnace [TRADE] + Unreliable Interlude II + Peaceful Jammer Decode verified!")
-            audit_log.append(("Act II: Krag [TRADE] + Interlude II + Static Cult Lullaby Decode", True))
+            print("  [PASS] Korrak Furnace barter + Unreliable Interlude II + Peaceful Jammer Decode verified!")
+            audit_log.append(("Act II: Krag Barter + Interlude II + Static Cult Lullaby Decode", True))
 
             # NEW: Veshari Bell-Spire & Mycelid Spore-Heart Diplomacy!
             print("\n[5/9] Expanded Diplomacy: Veshari (Cantor Sola), Mycelids (Root-Speaker Moss) & Echo Vault (Vance)...")
@@ -814,9 +814,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             st_kael = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 1.8, console_tail=console_tail
             )
-            assert any("TAALO RESONANCE STONE" in r for r in st_kael["responses"])
+            assert any("Resonance Stone" in r for r in st_kael["responses"])
             page.screenshot(path=str(shots_dir / "05f_taalo_urquan_reunion.png"))
-            safe_choose_response(page, "TAALO RESONANCE STONE")
+            safe_choose_response(page, "Resonance Stone")
             time.sleep(0.55)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.taaloUrquanHealed, 20000)")
@@ -842,16 +842,16 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page, 25.0, hold_voice=0.3 if fast else 1.2, console_tail=console_tail
             )
             for _ in range(4):
-                if any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]):
+                if any("Amber Graveyard" in r for r in st_krell["responses"]):
                     break
                 prev_r = st_krell["responses"]
                 trade_i = next((i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()), 0)
                 safe_choose_response(page, trade_i)
                 time.sleep(0.35)
                 st_krell = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
-            assert any("CONTRABAND" in r for r in st_krell["responses"])
+            assert any("Amber Graveyard" in r for r in st_krell["responses"])
             page.screenshot(path=str(shots_dir / "05e_krell_contraband.png"))
-            safe_choose_response(page, "CONTRABAND")
+            safe_choose_response(page, "Amber Graveyard")
             st_krell2 = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.4 if fast else 2.0, prev_responses=st_krell["responses"], console_tail=console_tail
             )
@@ -872,9 +872,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             )
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             st_lal = wait_for_comm_or_hail(page, 25.0, console_tail=console_tail)
-            assert any("VINDICATOR SIGNET" in r for r in st_lal["responses"])
+            assert any("Vindicator bridge ring" in r or "WARDEN 04" in r for r in st_lal["responses"])
             page.screenshot(path=str(shots_dir / "05f_laleel_secret_signet.png"))
-            safe_choose_response(page, "VINDICATOR SIGNET")
+            safe_choose_response(page, "Vindicator bridge ring")
             st_lal2 = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.2, prev_responses=st_lal["responses"], console_tail=console_tail
             )
@@ -939,7 +939,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             # Return to Trader Krell: sell Diamond & Black Worlds, buy clues, exchange Cr->RU, buy Wraith-Drifter & swap to Aegis Bastion!
             set_chapter_banner(
                 page,
-                "NEW 9.0 • TRADER KRELL [WONDERS & RU] + [HULL BAY]",
+                "NEW 9.0 • TRADER KRELL RARE WORLDS + HULL BAY",
                 "Cashing Diamond/Black Worlds -> Buying Wraith-Drifter & Swapping Hulls!",
                 "+1,750 Cr & +9,500 RU from 2 Worlds · Swapping chassis live on right-hand HUD!",
             )
@@ -948,26 +948,26 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
             st_k9 = wait_for_comm_or_hail(page, 25.0, hold_voice=0.3 if fast else 0.9, console_tail=console_tail)
             prev_r = st_k9["responses"]
-            safe_choose_response(page, "WONDERS & RU")
+            safe_choose_response(page, "Rare World")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             page.screenshot(path=str(shots_dir / "05i_pd9_krell_wonders.png"))
             prev_r = st_w["responses"]
-            safe_choose_response(page, "SELL DIAMOND")
+            safe_choose_response(page, "Diamond World(s)")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_w["responses"]
-            safe_choose_response(page, "SELL BLACK")
+            safe_choose_response(page, "Black World(s)")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_w["responses"]
-            safe_choose_response(page, "CLUES")
+            safe_choose_response(page, "World coordinates")
             st_w = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_w["responses"]
             safe_choose_response(page, "Return to Krell")
             st_km = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_km["responses"]
-            safe_choose_response(page, "HULL BAY")
+            safe_choose_response(page, "Hull Bay")
             st_hb = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             prev_r = st_hb["responses"]
-            safe_choose_response(page, "BUY HULL")
+            safe_choose_response(page, "Buy the Wraith-Drifter")
             st_hb2 = wait_for_comm_or_hail(page, 20.0, prev_responses=prev_r, console_tail=console_tail)
             assert st_hb2["activeChassis"] == 1 and st_hb2["unlockedChassisCount"] == 4
             print(f"  Purchased & equipped Wraith-Drifter! RU={st_hb2['ru']} Echo={st_hb2['echoLevel']}/10")
@@ -1173,7 +1173,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
                 page,
                 "NEW 11.0 • MIRROR VANGUARD PARADOX",
                 "Alpha Plumbline — Recruit Your Rejected-Timeline Mirror Hull!",
-                "Unlocked via Stealth, Mirror Clues, or Taalo Stone -> [RESOLVE PARADOX] (+2,500 RU & Wingman!)",
+                "Unlocked via Stealth, Mirror Clues, or Taalo Stone -> Synchronize Timelines (+2,500 RU & Wingman!)",
             )
             page.evaluate(f"() => window.__uqmTest.enterPlotStar({PLOT_SAMATRA})")
             st_ap = wait_for_star_loaded(page, PLOT_SAMATRA)
@@ -1181,9 +1181,9 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             st_mir = wait_for_comm_or_hail(
                 page, 25.0, hold_voice=0.5 if fast else 2.0, console_tail=console_tail
             )
-            assert any("RESOLVE PARADOX" in r for r in st_mir["responses"])
+            assert any("Synchronize our timelines" in r for r in st_mir["responses"])
             page.screenshot(path=str(shots_dir / "07c_mirror_paradox_parley.png"))
-            safe_choose_response(page, "RESOLVE PARADOX")
+            safe_choose_response(page, "Synchronize our timelines")
             time.sleep(0.55)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             st_mir_done = page.evaluate(
@@ -1251,7 +1251,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             set_chapter_banner(
                 page,
                 "FINALE • 4-WAY PHILOSOPHY CHOICE (SECRET ENDING UNLOCKED!)",
-                "Laleel's Seal · Krag's Bleed-Off · Static Lullaby · THE PRECURSOR ACCORD",
+                "Laleel's Seal · Krag's Bleed-Off · Static Lullaby · The Precursor Accord",
                 "Archon Vael-Orr's seal unlocks the true 4th finale healing both realms!",
             )
             page.evaluate("() => window.__uqmTest.startHeartFinale()")
@@ -1261,7 +1261,7 @@ def run_playthrough(base_url: str, shots_dir: Path, video_out: Path = None, fast
             assert len(st_fin["responses"]) == 4, f"Expected 4 finale choices, got {st_fin['responses']}"
             page.screenshot(path=str(shots_dir / "09a_four_way_finale_choice.png"))
             time.sleep(hold * 0.8)
-            safe_choose_response(page, "PRECURSOR ACCORD")
+            safe_choose_response(page, "Precursor Accord")
             time.sleep(0.5 if fast else 1.8)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 4 && !s.inComm, 15000)")

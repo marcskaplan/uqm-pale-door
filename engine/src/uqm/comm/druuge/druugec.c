@@ -551,7 +551,7 @@ TradeWorld (RESPONSE_REF R)
 		DrawSISMessage ("MIRROR CLUE: FUTURE INVOICE!");
 		NPCPhrase (GEN_INFO_AT_TRADE_WORLD_1);
 		snprintf (detail, sizeof detail,
-				"\n[FACTOR KRAG] Look at the timestamp, Orion hero! Section 4 Emergency Coolant Voucher signed with YOUR exact Vanguard Mk II biometrics -- dated THREE WEEKS FROM NOW!\nYour other self stormed in here half-melted, yelled about a Precursor alive inside Under-Space, and skipped the late fee!");
+				"\nLook at the timestamp, Orion hero! A Section 4 Emergency Coolant Voucher signed with YOUR exact Vanguard Mk II biometrics -- dated THREE WEEKS FROM NOW!\nYour other self stormed in here half-melted, yelled about a Precursor alive inside Under-Space, and skipped the late fee!");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 	else if (PLAYER_SAID (R, done_selling))
@@ -564,7 +564,7 @@ TradeWorld (RESPONSE_REF R)
 	if (!PD8_HAS (PD11_MIRROR_CLUE_KRAG))
 	{
 		static UNICODE pd11_lbl_krag[96] =
-				"[FUTURE INVOICE?] Krag, why is my ship's serial number already on your unpaid ledger?";
+				"Krag, why is my ship's serial number already on your unpaid ledger?";
 		DoResponsePhrase ((RESPONSE_REF)0x71D2, TradeWorld, pd11_lbl_krag);
 	}
 	if (PHRASE_ENABLED (whats_up_at_trade_world))

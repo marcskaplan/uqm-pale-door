@@ -205,7 +205,7 @@ WAVE11_LANDER_OVERLAYS = {
 WAVE11_DIALOGUE_OVERLAYS = {
     "URQUAN_OVERRIDES": {
         "INIT_FLEE_HUMAN": (
-            "[STATIC CLEARS -- YOUR OWN BRIDGE CONSOLE ANSWERS ON CHANNEL ZERO]\n"
+            "(Static clears -- your own bridge console answers on Channel Zero.)\n"
             "...Wait. Hold weapons! You didn't stumble into Alpha Plumbline blind.\n"
             "Whether you slipped past my sensors on low Echo, traced my footprints\n"
             "across the Drift, or brought the living Taalo Resonance Stone from Eta\n"

@@ -1916,20 +1916,20 @@ UpdateCursorInfo (UNICODE *prevbuf)
 				case 1:
 					utf8StringCopy (buf, sizeof (buf),
 							PD5_HAS (PD5_TETHER_ALPHA_BROKEN)
-							? "TETHER ALPHA [SHATTERED]"
-							: "ABYSSAL TETHER ALPHA [ACTIVE]");
+							? "TETHER ALPHA - SHATTERED"
+							: "ABYSSAL TETHER ALPHA - ACTIVE");
 					break;
 				case 2:
 					utf8StringCopy (buf, sizeof (buf),
 							PD5_HAS (PD5_TETHER_BETA_BROKEN)
-							? "TETHER BETA [SHATTERED]"
-							: "ABYSSAL TETHER BETA [ACTIVE]");
+							? "TETHER BETA - SHATTERED"
+							: "ABYSSAL TETHER BETA - ACTIVE");
 					break;
 				case 3:
 					utf8StringCopy (buf, sizeof (buf),
 							PD5_HAS (PD5_TETHER_GAMMA_BROKEN)
-							? "TETHER GAMMA [SHATTERED]"
-							: "ABYSSAL TETHER GAMMA [ACTIVE]");
+							? "TETHER GAMMA - SHATTERED"
+							: "ABYSSAL TETHER GAMMA - ACTIVE");
 					break;
 				case 4:
 					utf8StringCopy (buf, sizeof (buf), "ORZ SMILING GATE (TO REEF)");
@@ -1939,15 +1939,15 @@ UpdateCursorInfo (UNICODE *prevbuf)
 					break;
 				case 6:
 					if (GET_GAME_STATE (CHMMR_BOMB_STATE) == 3 && PD5_TETHERS_COUNT () >= 3)
-						utf8StringCopy (buf, sizeof (buf), "TRUE THRESHOLD HEART [OPEN!]");
+						utf8StringCopy (buf, sizeof (buf), "TRUE THRESHOLD HEART - OPEN!");
 					else
-						snprintf (buf, sizeof (buf), "THRESHOLD HEART [%d/3 TETHERS]",
+						snprintf (buf, sizeof (buf), "THRESHOLD HEART (%d/3 TETHERS)",
 								(int)PD5_TETHERS_COUNT ());
 					break;
 				case 7:
 					utf8StringCopy (buf, sizeof (buf),
 							PD8_HAS (PD11_PRECURSOR_MET)
-							? "AMBER SANCTUARY [ARCHON BLESSED]"
+							? "AMBER SANCTUARY - ARCHON BLESSED"
 							: "AMBER SANCTUARY (PRECURSOR ARCHON)");
 					break;
 				default:
@@ -1989,7 +1989,7 @@ UpdateCursorInfo (UNICODE *prevbuf)
 				starnameBuf[i + 2] = '\0';
 			}
 			snprintf (buf, sizeof (buf),
-					"[%c] To %05.1f : %05.1f (Near %.12s)",
+					"%c: To %05.1f : %05.1f (Near %.12s)",
 					'A' + whichPortal,
 					(float) portal_map[whichPortal].star_pt.x / 10,
 					(float) portal_map[whichPortal].star_pt.y / 10,
@@ -2051,7 +2051,7 @@ UpdateCursorInfo (UNICODE *prevbuf)
 			{
 				UNICODE dimBuf[CURSOR_INFO_BUFSIZE] = "";
 				utf8StringCopy (dimBuf, sizeof (dimBuf), buf);
-				snprintf (buf, sizeof buf, "%.230s [STATIC]", dimBuf);
+				snprintf (buf, sizeof buf, "%.230s (STATIC)", dimBuf);
 			}
 			else if (!PD5_HAS (PD5_IN_UNDERSPACE)
 					&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
@@ -2064,25 +2064,25 @@ UpdateCursorInfo (UNICODE *prevbuf)
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
-					snprintf (buf, sizeof buf, "%.225s [DIAMOND]", wBuf);
+					snprintf (buf, sizeof buf, "%.225s (DIAMOND)", wBuf);
 				}
 				else if (bSlot >= 0 && PD9_IsBlackFound (bSlot))
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
-					snprintf (buf, sizeof buf, "%.225s [BLACK]", wBuf);
+					snprintf (buf, sizeof buf, "%.225s (BLACK)", wBuf);
 				}
 				else if (hinted && hKind == PD9_WONDER_DIAMOND)
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
-					snprintf (buf, sizeof buf, "%.225s [DIAMOND?]", wBuf);
+					snprintf (buf, sizeof buf, "%.225s (DIAMOND?)", wBuf);
 				}
 				else if (hinted && hKind == PD9_WONDER_BLACK)
 				{
 					UNICODE wBuf[CURSOR_INFO_BUFSIZE] = "";
 					utf8StringCopy (wBuf, sizeof (wBuf), buf);
-					snprintf (buf, sizeof buf, "%.225s [BLACK?]", wBuf);
+					snprintf (buf, sizeof buf, "%.225s (BLACK?)", wBuf);
 				}
 				else if (optShowVisitedStars
 						&& isStarMarked (starIndex (BestSDPtr->star_pt),

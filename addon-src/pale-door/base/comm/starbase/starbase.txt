@@ -769,7 +769,7 @@ Expand your Fuel Cells (or refine Radioactives in MANIFEST -> CARGO!) for longer
 Install Quasi-Cell Fuel Pods for 100-unit bays and full-spectrum mineral-to-fuel refining!
 
 #(NEED_STORAGE_1) starbase-185.ogg
-Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien [TRADE]
+Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien mineral
 barter.
 
 #(NEED_LANDERS_2) starbase-186.ogg
@@ -942,7 +942,7 @@ What left the Five Harmonic Anchors behind in the Pale Drift?
 What happened to the civilizations that lived here before the Bleed?
 
 #(aliens_on_earth)
-[SHOW 2155 VINDICATOR SIGNET] Krell fished my old 2155 bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.
+Krell fished my old 2155 Vindicator bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.
 
 #(enough_ancient)
 Fascinating -- let's return to mission operations.

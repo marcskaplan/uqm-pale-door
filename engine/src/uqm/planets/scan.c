@@ -286,7 +286,7 @@ PrintCoarseScanPC (void)
 
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
-		snprintf (buf, sizeof (buf), "[STATIC] 2155 ECHO ANOMALY");
+		snprintf (buf, sizeof (buf), "STATIC - 2155 ECHO ANOMALY");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
 	}
 	else
@@ -343,7 +343,7 @@ PrintCoarseScanPC (void)
 	PrintScanTitlePC (&t, buf, LEFT_SIDE_BASELINE_X_PC); // "Temp: "
 
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
-		snprintf (buf, sizeof (buf), "-2155%s [ECHO]", STR_DEGREE_SIGN);
+		snprintf (buf, sizeof (buf), "-2155%s (ECHO)", STR_DEGREE_SIGN);
 	else
 		snprintf (buf, sizeof (buf), "%d%s c",
 				pSolarSysState->SysInfo.PlanetInfo.SurfaceTemperature,
@@ -472,7 +472,7 @@ PrintCoarseScan3DO (void)
 	t.CharCount = (COUNT)~0;
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
-		snprintf (buf, sizeof (buf), "[STATIC] 2155 ECHO ANOMALY");
+		snprintf (buf, sizeof (buf), "STATIC - 2155 ECHO ANOMALY");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
 	}
 	else

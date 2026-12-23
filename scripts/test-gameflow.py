@@ -463,24 +463,24 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             st_krag = wait_for_comm_responses(page, 25.0)
             print(f"  Factor Krag comms active! voice='{st_krag['lastVoiceClip']}' responses={st_krag['responses']}")
             assert "druuge" in st_krag["lastVoiceClip"], f"Expected druuge voice clip, got {st_krag['lastVoiceClip']}"
-            trade_lines = [r for r in st_krag["responses"] if "[TRADE]" in r]
-            assert trade_lines, f"Expected [TRADE] barter option in Krag menu, got {st_krag['responses']}"
+            trade_lines = [r for r in st_krag["responses"] if r.startswith("Barter ") or r.startswith("Sell ")]
+            assert trade_lines, f"Expected Barter/Sell option in Krag menu, got {st_krag['responses']}"
             print(f"  Found barter option: {trade_lines[0]}")
             page.screenshot(path=str(shots_dir / "07_ch2_krag_trade_option.png"))
 
-            # Execute [TRADE] right inside Factor Krag's dialogue!
+            # Execute deep-space barter right inside Factor Krag's dialogue!
             fuel_before = st_krag["fuel"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('[TRADE]')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Barter ')")
             st_after = page.evaluate("() => window.__uqmTest.waitFor(s => s.totalMass === 0, 10000)")
-            print(f"  After [TRADE]: fuel {fuel_before} -> {st_after['fuel']}, banner='{st_after['lastSISMessage']}', inComm={st_after['inComm']}, responses={len(st_after['responses'])}")
+            print(f"  After Barter: fuel {fuel_before} -> {st_after['fuel']}, banner='{st_after['lastSISMessage']}', inComm={st_after['inComm']}, responses={len(st_after['responses'])}")
             assert st_after["totalMass"] == 0
             assert st_after["fuel"] > fuel_before + 1000, f"Expected >+10.0 Fuel gain, got {fuel_before} -> {st_after['fuel']}"
             assert "TRADED:" in st_after["lastSISMessage"], f"Expected TRADED banner, got {st_after['lastSISMessage']}"
-            assert st_after["inComm"], "Conversation should stay open cleanly after [TRADE]!"
-            assert not any("[TRADE]" in r for r in st_after["responses"]), "[TRADE] should disappear once cargo is empty"
+            assert st_after["inComm"], "Conversation should stay open cleanly after Barter!"
+            assert not any(r.startswith("Barter ") or r.startswith("Sell ") for r in st_after["responses"]), "Barter should disappear once cargo is empty"
             page.screenshot(path=str(shots_dir / "08_ch2_krag_traded_live.png"))
-            print("  [PASS] Test 2: Dynamo Refinery + Factor Krag Deep-Space [TRADE] Barter!")
-            results.append(("Ch 2 Dynamo Refinery + Factor Krag [TRADE] Barter", True))
+            print("  [PASS] Test 2: Dynamo Refinery + Factor Krag Deep-Space Barter!")
+            results.append(("Ch 2 Dynamo Refinery + Factor Krag Barter", True))
 
             # ================================================================
             # TEST 3: Chapter 5 — Automatic Interlude V + Under-Space Spawn
@@ -574,11 +574,11 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap['plotPlanet']}, {st_ap['plotMoon']})")
             st_mir = wait_for_comm_responses(page, 25.0)
             print(f"  Calm Mirror Vanguard Mk II parley opened! responses={st_mir['responses']}")
-            assert any("STEALTH PARLEY" in r or "future Vanguard" in r for r in st_mir["responses"]), (
+            assert any("future Vanguard" in r for r in st_mir["responses"]), (
                 f"Expected Calm Mirror Vanguard parley options, got {st_mir['responses']}"
             )
             page.screenshot(path=str(shots_dir / "14_pd8_stealth_mirror_parley.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse('STEALTH PARLEY')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('future Vanguard')")
             st_mir2 = wait_for_comm_responses(page, 20.0)
             page.evaluate("() => window.__uqmTest.chooseResponse('Standing down')")
             # Skip farewell & wait for Shadow Mirage discovery report (zero combat + +2000 RU!)
@@ -596,13 +596,13 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                 page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
                 time.sleep(0.25)
 
-            # 4C. Playable [STATIC] Star: dead-quiet phantom hail + glitched orbital scan + surface landing salvage!
+            # 4C. Playable Static Frontier Star: dead-quiet phantom hail + glitched orbital scan + surface landing salvage!
             page.evaluate("() => window.__uqmTest.warpStaticStar(0)")
             st_ss = wait_loaded_skip_interludes(
                 "s => s.inStaticStar && s.loadedPlotIdx === 0 && s.inIpFlight && s.planetCount > 0 && s.lastPhantomHail.includes('2155:')",
                 20.0,
             )
-            print(f"  Entered playable [STATIC] star '{st_ss['starName']}'! hail='{st_ss['lastPhantomHail']}'")
+            print(f"  Entered playable Static star '{st_ss['starName']}'! hail='{st_ss['lastPhantomHail']}'")
             assert st_ss["inStaticStar"], "Expected inStaticStar=True"
             assert "2155:" in st_ss["lastPhantomHail"], f"Expected 2155 phantom hail, got {st_ss['lastPhantomHail']!r}"
             page.screenshot(path=str(shots_dir / "15_pd8_static_star_hail.png"))
@@ -620,7 +620,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                 page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
                 page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
                 page.evaluate("() => window.__uqmTest.waitFor(s => !s.inOrbit && s.inIpFlight, 10000)")
-            assert landed_world, f"No landable rocky planet found in [STATIC] star {st_ss['starName']}"
+            assert landed_world, f"No landable rocky planet found in Static star {st_ss['starName']}"
             time.sleep(0.45)
             # Orbit menu: SCAN(0) -> SELECT (glitched telemetry!) -> AUTO_SCAN -> SELECT
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
@@ -647,7 +647,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                         pass
                 page.evaluate("() => window.__uqmTest.waitFor(s => !s.inLander, 12000)")
             st_post_static = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  [STATIC] star surface payoff: staticStarsVisited={st_post_static['staticStarsVisited']} RU {ru_before_static} -> {st_post_static['ru']} banner='{st_post_static['lastSISMessage']}'")
+            print(f"  Static star surface payoff: staticStarsVisited={st_post_static['staticStarsVisited']} RU {ru_before_static} -> {st_post_static['ru']} banner='{st_post_static['lastSISMessage']}'")
             assert st_post_static["staticStarsVisited"] >= 1, f"Expected staticStarsVisited >= 1, got {st_post_static}"
             assert st_post_static["ru"] >= ru_before_static + 1200, f"Expected +1200 RU glitch salvage, got {ru_before_static} -> {st_post_static['ru']}"
             # Exit ScanSystem -> PlanetOrbitMenu -> IP Flight cleanly
@@ -666,12 +666,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st_orz["orzDoubleCamper"], "Expected orzDoubleCamper=True"
             assert "orz" in st_orz["lastVoiceClip"], f"Expected orz voice clip, got {st_orz['lastVoiceClip']}"
             page.screenshot(path=str(shots_dir / "16_pd8_orz_double_camper.png"))
-            # Exit Orz cleanly (skip [TRADE] row if cargo present!)
+            # Exit Orz cleanly (skip Barter/Sell row if cargo present!)
             page.evaluate("""() => {
                 const rs = window.__uqmTest.getState().responses;
                 let idx = rs.length - 1;
                 for (let i = rs.length - 1; i >= 0; i--) {
-                    if (!rs[i].includes('[TRADE]')) { idx = i; break; }
+                    if (!rs[i].startsWith('Barter ') && !rs[i].startsWith('Sell ')) { idx = i; break; }
                 }
                 return window.__uqmTest.chooseResponse(idx);
             }""")
@@ -687,7 +687,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Trader Krell comms open! responses={st_krell['responses']}")
             # On first meeting, advance past Krell's greeting into his main trade menu (NatureOfConversation)
             for _ in range(4):
-                if any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]):
+                if any("Amber Graveyard" in r for r in st_krell["responses"]):
                     break
                 prev_r = st_krell["responses"]
                 trade_open = next((i for i, r in enumerate(prev_r) if "let's trade" in r.lower() or "bridge ledger" in r.lower()), 0)
@@ -702,22 +702,22 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                     if stm.get("inComm"):
                         page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
                     time.sleep(0.18)
-            assert any("CONTRABAND" in r or "Amber Graveyard" in r for r in st_krell["responses"]), (
-                f"Expected [CONTRABAND] option in Krell menu, got {st_krell['responses']}"
+            assert any("Amber Graveyard" in r for r in st_krell["responses"]), (
+                f"Expected Amber Graveyard salvage option in Krell menu, got {st_krell['responses']}"
             )
             ru_before_krell = st_krell["ru"]
             page.screenshot(path=str(shots_dir / "17a_pd8_krell_contraband.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse('CONTRABAND')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Amber Graveyard')")
             st_krell2 = wait_for_comm_responses(page, 25.0)
             assert st_krell2["krellRelic"], "Expected krellRelic=True after Krell contraband dialogue"
             assert st_krell2["ru"] >= ru_before_krell + 1000, f"Expected +1000 RU Krell rebate"
             print(f"  Krell handed over 2155 Vindicator Signet! krellRelic=True RU {ru_before_krell} -> {st_krell2['ru']}")
-            # Exit Krell cleanly (last non-[TRADE] response in NatureOfConversation is goodbye)
+            # Exit Krell cleanly (last non-Barter response in NatureOfConversation is goodbye)
             page.evaluate("""() => {
                 const rs = window.__uqmTest.getState().responses;
                 let idx = rs.length - 1;
                 for (let i = rs.length - 1; i >= 0; i--) {
-                    if (!rs[i].includes('[TRADE]')) { idx = i; break; }
+                    if (!rs[i].startsWith('Barter ') && !rs[i].startsWith('Sell ')) { idx = i; break; }
                 }
                 return window.__uqmTest.chooseResponse(idx);
             }""")
@@ -733,12 +733,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # TALK TO COMMANDER
             st_lal = wait_for_comm_responses(page, 25.0)
             print(f"  Caretaker Laleel hub with 2155 Signet: responses={st_lal['responses']}")
-            assert any("VINDICATOR SIGNET" in r or "WARDEN 04" in r for r in st_lal["responses"]), (
+            assert any("Vindicator bridge ring" in r or "WARDEN 04" in r for r in st_lal["responses"]), (
                 f"Expected secret Laleel relic confrontation option, got {st_lal['responses']}"
             )
             ru_before_lal = st_lal["ru"]
             page.screenshot(path=str(shots_dir / "17b_pd8_laleel_secret_option.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse('VINDICATOR SIGNET')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Vindicator bridge ring')")
             st_lal2 = wait_for_comm_responses(page, 25.0)
             assert st_lal2["laleelRelicShown"], "Expected laleelRelicShown=True"
             assert st_lal2["ru"] >= ru_before_lal + 3000, f"Expected +3000 RU Warden vault bonus"
@@ -807,28 +807,28 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             wait_loaded_skip_interludes("s => s.loadedPlotIdx === 8 && s.inIpFlight", 20.0)
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
             st_k9 = wait_for_comm_responses(page, 25.0)
-            assert any("[WONDERS & RU]" in r for r in st_k9["responses"]), f"Missing [WONDERS & RU] in Krell menu: {st_k9['responses']}"
-            assert any("[HULL BAY]" in r for r in st_k9["responses"]), f"Missing [HULL BAY] in Krell menu: {st_k9['responses']}"
+            assert any("Rare World" in r for r in st_k9["responses"]), f"Missing Rare World option in Krell menu: {st_k9['responses']}"
+            assert any("Hull Bay" in r for r in st_k9["responses"]), f"Missing Hull Bay option in Krell menu: {st_k9['responses']}"
             ru_before_wonders = st_k9["ru"]
 
-            # Open [WONDERS & RU]
+            # Open Rare Worlds & RU
             prev = st_k9["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('WONDERS & RU')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Rare World')")
             st_w = wait_comm_changed(prev)
             page.screenshot(path=str(shots_dir / "22_pd9_krell_wonders_ru.png"))
             # Sell Diamond World (+750 Cr & +4,000 RU)
             prev = st_w["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('SELL DIAMOND')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Diamond World(s)')")
             st_w = wait_comm_changed(prev)
             assert st_w["diamondSold"] == 1, f"Expected diamondSold=1, got {st_w}"
             # Sell Black World (+1,000 Cr & +5,500 RU)
             prev = st_w["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('SELL BLACK')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Black World(s)')")
             st_w = wait_comm_changed(prev)
             assert st_w["blackSold"] == 1, f"Expected blackSold=1, got {st_w}"
             # Buy Starmap Clues (75 Cr -> hintTier=1)
             prev = st_w["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('CLUES')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('World coordinates')")
             st_w = wait_comm_changed(prev)
             assert st_w["hintTier"] == 1, f"Expected hintTier=1, got {st_w}"
             # Cash 500 Guild Credits -> +5,000 Lantern RU!
@@ -841,15 +841,15 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Krell Wonders & Exchange verified! RU {ru_before_wonders} -> {st_w2['ru']} Cr={st_w2['melnormeCredits']} hintTier={st_w2['hintTier']}")
             assert st_w2["ru"] >= ru_before_wonders + 14500, f"Expected +14,500 RU (4k+5.5k+5k), got {ru_before_wonders} -> {st_w2['ru']}"
 
-            # Return to Krell Main Menu -> Open [HULL BAY] -> Buy Wraith-Drifter -> Swap to Aegis Bastion!
+            # Return to Krell Main Menu -> Open Hull Bay -> Buy Wraith-Drifter -> Swap to Aegis Bastion!
             prev = st_w2["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
             st_km = wait_comm_changed(prev)
             prev = st_km["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('HULL BAY')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Hull Bay')")
             st_hb = wait_comm_changed(prev)
             prev = st_hb["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('BUY HULL')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Buy the Wraith-Drifter')")
             st_hb2 = wait_comm_changed(prev)
             assert st_hb2["unlockedChassisCount"] == 4 and st_hb2["activeChassis"] == 1, (
                 f"Expected all 4 chassis unlocked & Wraith equipped, got {st_hb2}"
@@ -879,7 +879,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st_aegis_btl["crew"] > 0, "Expected Aegis Bastion to survive skirmish"
             print(f"  Live Aegis Bastion combat verified! crew={st_aegis_btl['crew']} hull='{st_aegis_btl['activeChassisName']}'")
 
-            # 5) Swap to Prism Sovereign via Caretaker Laleel's Lantern [HULL BAY] & verify crystal-blue Outfit Drydock!
+            # 5) Swap to Prism Sovereign via Caretaker Laleel's Lantern Hull Bay & verify crystal-blue Outfit Drydock!
             page.evaluate("() => window.__uqmTest.enterPlotStar(1)")
             wait_loaded_skip_interludes("s => s.loadedPlotIdx === 1 && s.inIpFlight", 20.0)
             page.evaluate("() => window.__uqmTest.dockStarbase()")
@@ -887,13 +887,13 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Caretaker Laleel Hub
             st_l9 = wait_for_comm_responses(page, 25.0)
             prev = st_l9["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('HULL BAY')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Hull Bay')")
             st_lh = wait_comm_changed(prev)
             prev = st_lh["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Prism Sovereign')")
             st_lh2 = wait_comm_changed(prev)
             assert st_lh2["activeChassis"] == 3, f"Expected Prism Sovereign active (3), got {st_lh2}"
-            print(f"  Lantern [HULL BAY] swapped to Prism Sovereign! active='{st_lh2['activeChassisName']}'")
+            print(f"  Lantern Hull Bay swapped to Prism Sovereign! active='{st_lh2['activeChassisName']}'")
             prev = st_lh2["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Return to Caretaker')")
             wait_comm_changed(prev)
@@ -920,11 +920,11 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             st_fin = wait_for_comm_responses(page, 25.0)
             print(f"  True Threshold Heart 3-Way Finale Choice active! responses={st_fin['responses']}")
             assert len(st_fin["responses"]) == 3, f"Expected 3 faction finale options, got {st_fin['responses']}"
-            assert any("LALEEL'S SEAL" in r for r in st_fin["responses"])
-            assert any("KRAG'S BLEED-OFF" in r for r in st_fin["responses"])
-            assert any("STATIC CULT'S LULLABY" in r for r in st_fin["responses"])
+            assert any("Laleel's Seal" in r for r in st_fin["responses"])
+            assert any("Krag's Bleed-Off" in r for r in st_fin["responses"])
+            assert any("Static Cult's Lullaby" in r for r in st_fin["responses"])
             page.screenshot(path=str(shots_dir / "18_pd8_three_way_finale_choice.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse('KRAG')")
+            page.evaluate("() => window.__uqmTest.chooseResponse(\"Krag's Bleed-Off\")")
             time.sleep(0.5)
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             st_chosen = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 2 && !s.inComm, 15000)")
@@ -946,7 +946,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             time.sleep(10.5)
             page.screenshot(path=str(shots_dir / "19b_pd8_epilogue_krag_painting.png"))
             print("  [PASS] Test 4: ALL Pale Drift 8.0 + 9.0 pillars verified end-to-end!")
-            results.append(("Pale Drift 8.0 + 9.0: 33 Modules, Stealth, [STATIC], Diamond/Black Worlds, 4 Swappable Chassis & Epilogue", True))
+            results.append(("Pale Drift 8.0 + 9.0: 33 Modules, Stealth, Static Stars, Diamond/Black Worlds, 4 Swappable Chassis & Epilogue", True))
 
             # ================================================================
             # TEST 5: Pale Drift 10.0 — Grounded Auto-Wrapped Intro, Earned
@@ -1048,7 +1048,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.screenshot(path=str(shots_dir / "29a_pd10_2_krell_deeprim.png"))
             print("  Verified Deep-Rim Melnorme Guild lore explanation!")
             for _ in range(4):
-                if any("WONDERS & RU" in r for r in st_k10["responses"]):
+                if any("Rare World" in r for r in st_k10["responses"]):
                     break
                 prev_r = st_k10["responses"]
                 if any("far more advanced" in r for r in prev_r):
@@ -1065,10 +1065,10 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                 st_k10 = wait_comm_changed(prev_r)
             page.screenshot(path=str(shots_dir / "29b_pd10_2_krell_trade_menu.png"))
             prev_r = st_k10["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('WONDERS & RU')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Rare World')")
             st_k10 = wait_comm_changed(prev_r)
             prev_r = st_k10["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('SELL DIAMOND')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Diamond World(s)')")
             st_k10 = wait_comm_changed(prev_r)
             prev_r = st_k10["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
@@ -1123,7 +1123,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert page.locator("#st-shown").inner_text() == "8", "Expected 8 Diamond Worlds on Diamond filter"
             page.locator("button.pill[data-filter='static']").click()
             time.sleep(0.25)
-            assert page.locator("#st-shown").inner_text() == "12", "Expected 12 [STATIC] stars on Static filter"
+            assert page.locator("#st-shown").inner_text() == "12", "Expected 12 Static stars on Static filter"
             print("  [PASS] Test 5: Pale Drift 10.0 Auto-Wrapped Intro, Earned Krell Tech & 502-Star Atlas verified!")
             results.append(("Pale Drift 10.0: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
 
@@ -1175,8 +1175,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           st_k_sys = wait_skip_i11("s => s.loadedPlotIdx === 21 && s.inIpFlight && s.planetCount > 0")
           page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
           st_k_clue = wait_for_comm_responses(page, 25.0)
-          assert any("FUTURE INVOICE" in r for r in st_k_clue["responses"]), f"Expected [FUTURE INVOICE?] option, got {st_k_clue['responses']}"
-          page.evaluate("() => window.__uqmTest.chooseResponse('FUTURE INVOICE')")
+          assert any("unpaid ledger" in r for r in st_k_clue["responses"]), f"Expected unpaid ledger option, got {st_k_clue['responses']}"
+          page.evaluate("() => window.__uqmTest.chooseResponse('unpaid ledger')")
           st_k_clue = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 2, 15000)")
           st_k_clue = wait_for_comm_responses(page, 15.0)
           print(f"  Active Mirror Footprints verified! mirrorClues={st_k_clue['mirrorClues']}/5")
@@ -1214,11 +1214,11 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, {st_ee['plotMoon']})")
           st_kael = wait_for_comm_responses(page, 25.0)
           print(f"  Warden Kael at Eta Ephemeris moon! responses={st_kael['responses']}")
-          assert any("TAALO RESONANCE STONE" in r for r in st_kael["responses"]), (
-              f"Expected [TAALO RESONANCE STONE] reunion option, got {st_kael['responses']}"
+          assert any("Resonance Stone" in r for r in st_kael["responses"]), (
+              f"Expected Resonance Stone reunion option, got {st_kael['responses']}"
           )
           page.screenshot(path=str(shots_dir / "31b_pd11_taalo_urquan_reunion.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('TAALO RESONANCE STONE')")
+          page.evaluate("() => window.__uqmTest.chooseResponse('Resonance Stone')")
           time.sleep(0.55)
           page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
           st_healed = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.taaloUrquanHealed, 20000)")
@@ -1239,11 +1239,11 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap11['plotPlanet']}, {st_ap11['plotMoon']})")
           st_mir11 = wait_for_comm_responses(page, 25.0)
           print(f"  Mirror Paradox parley (loud hull unlocked via clues/Taalo)! responses={st_mir11['responses']}")
-          assert any("RESOLVE PARADOX" in r for r in st_mir11["responses"]), (
-              f"Expected [RESOLVE PARADOX] wingman option, got {st_mir11['responses']}"
+          assert any("Synchronize our timelines" in r for r in st_mir11["responses"]), (
+              f"Expected Synchronize our timelines wingman option, got {st_mir11['responses']}"
           )
           page.screenshot(path=str(shots_dir / "32_pd11_mirror_paradox.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('RESOLVE PARADOX')")
+          page.evaluate("() => window.__uqmTest.chooseResponse('Synchronize our timelines')")
           time.sleep(0.55)
           page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
           st_mir_ally = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorAllied, 20000)")
@@ -1270,14 +1270,14 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
           page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
 
-          # 6F. 4th Secret True Finale: [THE PRECURSOR ACCORD] -> endingChoice=4 -> activeInterlude=104!
+          # 6F. 4th Secret True Finale: The Precursor Accord -> endingChoice=4 -> activeInterlude=104!
           page.evaluate("() => window.__uqmTest.startHeartFinale()")
           st_fin4 = wait_for_comm_responses(page, 25.0)
           print(f"  True Heart 4-Way Finale responses: {st_fin4['responses']}")
           assert len(st_fin4["responses"]) == 4, f"Expected 4 finale choices after meeting Archon Vael-Orr, got {st_fin4['responses']}"
-          assert any("PRECURSOR ACCORD" in r for r in st_fin4["responses"]), f"Missing [THE PRECURSOR ACCORD]: {st_fin4['responses']}"
+          assert any("Precursor Accord" in r for r in st_fin4["responses"]), f"Missing The Precursor Accord: {st_fin4['responses']}"
           page.screenshot(path=str(shots_dir / "34a_pd11_four_way_finale.png"))
-          page.evaluate("() => window.__uqmTest.chooseResponse('PRECURSOR ACCORD')")
+          page.evaluate("() => window.__uqmTest.chooseResponse('Precursor Accord')")
           time.sleep(0.55)
           page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
           st_fin4_done = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 4 && !s.inComm, 15000)")
@@ -1291,7 +1291,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           st_ep4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 104, 20000)")
           time.sleep(2.0)
           page.screenshot(path=str(shots_dir / "34_pd11_ending_precursor.png"))
-          print(f"  4th Secret True Finale [THE PRECURSOR ACCORD] verified! activeInterlude={st_ep4['activeInterlude']}")
+          print(f"  4th Secret True Finale (The Precursor Accord) verified! activeInterlude={st_ep4['activeInterlude']}")
           print("  [PASS] Test 6: Pale Drift 11.0 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Mirror Wingman, Last Precursor & 4th Ending)!")
           results.append(("Pale Drift 11.0: Mirror Mystery, Living Taalo, Ur-Quan Reunion, Last Precursor & Precursor Accord Finale", True))
 
