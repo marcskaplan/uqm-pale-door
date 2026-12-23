@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Below the cracked floor of
-QuasiSpace, Under-Space is more
-than a crimson battlefield --
+TFI Piecing together the Arilou
+warnings and deep-scan traces,
+you grasp what lies below it.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 4
 WAIT 300
 
 #(Beat 2)
-TFI It is a graveyard of failed
-rescues: pre-war ships and old
-Arilou skiffs frozen in amber.
+TFI Under-Space is a graveyard of
+failed rescues: pre-war craft and
+old Arilou skiffs held in amber.
 
 #(Wait)
 WAIT 4000
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI The Arilou weren't just aloof
-helpers. They hid from Earth
-the true cost of rift portals.
+TFI Even the Watchers hid the full
+cost of tearing open portals
+across the skin of QuasiSpace.
 
 #(Wait)
 WAIT 3800
@@ -149,8 +149,8 @@ WAIT 300
 
 #(Beat 2)
 TFI TrueSpace, QuasiSpace, Below --
-and every jump shakes the amber
-ceiling keeping them apart.
+three stacked realms resting on
+one trembling glass floor.
 
 #(Wait)
 WAIT 4000

@@ -327,9 +327,9 @@ STARBASE_WAVE3 = {
         "SUMMARY: Please, Captain, get this thing off the Lantern before it chews through our hull plating!"
     ),
     "ABOUT_DESTRUCT": (
-        "SUBJECT: Corrupted Relay Drone Shutdown Key.\n"
-        "DATA: A Precursor diagnostic override sequence matching the runaway survey probes roaming HyperSpace.\n"
-        "SUMMARY: Hail a Corrupted Relay Drone and transmit this key to short out its defensive loop -- though you'll miss its black-box leaks if you scrap it too early!"
+        "SUBJECT: Scorched Vindicator Bridge Signet.\n"
+        "DATA: Salvaged from the wreckage of your original Precursor flagship -- laser-etched with Sol Fleet bridge serials alongside a classified Arilou seal reading 'WARDEN 04 -- LALEEL.'\n"
+        "SUMMARY: Our junior archivists refused to log this in the public ledger. Bring this signet straight to Caretaker Laleel and ask her about that Warden stamp."
     ),
     "ABOUT_ARTIFACT_2": (
         "SUBJECT: Korrak 'Three-Pronged Harmonic Fork'.\n"
@@ -345,37 +345,37 @@ STARBASE_WAVE3 = {
     "GO_GET_MINERALS": "First priority: scan nearby Drift worlds and haul minerals back to build up your RU reserve.",
     "IMPROVE_FLAGSHIP_WITH_RU": "Spend your RU in the Lantern Outfit bay to upgrade the Vanguard's thrusters, dynamos, and weapons.",
     "GOT_OK_FLAGSHIP": "The Vanguard's hull and systems are looking solid for mid-Drift exploration.",
-    "GO_ALLY_WITH_ALIENS": "Reach out to Drift factions -- Veshari, Mycelids, Archivist Vance's Echoes, and the Arilou Watchers all hold pieces of the Five Anchors.",
+    "GO_ALLY_WITH_ALIENS": "Keep charting the frontier, Captain -- whoever is still awake out past this system may hold the allies and answers we need.",
     "MADE_SOME_ALLIES": "Good progress -- several Pale Drift factions are already flying under our coalition banner.",
-    "GET_SHIPS_BY_MINING_OR_ALLIANCE": "Build allied escorts at the Lantern Shipyard so the Vanguard never enters Void-Shard territory alone.",
+    "GET_SHIPS_BY_MINING_OR_ALLIANCE": "Build allied escorts at the Lantern Shipyard so the Vanguard never enters hostile territory alone.",
     "GOT_OK_FLEET": "Your escort wing is shaping up into a real Pale Drift task force.",
-    "BUY_COMBAT_SHIPS": "Commission fresh allied escorts in the Shipyard before pushing closer to the Threshold.",
+    "BUY_COMBAT_SHIPS": "Commission fresh allied escorts in the Shipyard before pushing deeper into uncharted space.",
     "MAKE_FLAGSHIP_AWESOME": (
-        "Before you breach Under-Space, load Vanguard Mk II with Hellfire Plasma Cannons, Antimatter Bomb Throwers, and Veshari Resonance Cores.\n"
-        "You'll need every megawatt to crack the Void-Shard screen around the True Threshold Heart!"
+        "Keep outfitting Vanguard Mk II with stronger drives, weapons, and power cores --\n"
+        "the deeper you push into the Pale Drift, the harder the encounters hit."
     ),
-    "GOT_AWESOME_FLAGSHIP": "Vanguard Mk II is an absolute Pale Drift dreadnought -- ready for Under-Space!",
-    "MUST_ACQUIRE_AWESOME_FLEET": "Fill out a full battle wing of allied Drift escorts before challenging the Threshold cordon.",
-    "GOT_AWESOME_FLEET": "Your allied Pale Drift armada is at peak strength -- the Stillness won't know what hit it!",
-    "GOOD_LUCK_AGAIN": "Keep the Lantern burning out there, Captain. Clear skies and loud static.",
-    "IMPROVE_1": "The Pale Door tore off your Orion-Arm gear -- start rebuilding Vanguard Mk II's drives, refineries, and guns.",
-    "IMPROVE_2": "Push Vanguard Mk II to full Pale Drift combat spec -- the outer Stillness sectors hit hard.",
+    "GOT_AWESOME_FLAGSHIP": "Vanguard Mk II is outfitted like a true Pale Drift dreadnought -- ready for anything!",
+    "MUST_ACQUIRE_AWESOME_FLEET": "Fill out a full battle wing of allied escorts before challenging the deepest cordon.",
+    "GOT_AWESOME_FLEET": "Your allied Pale Drift armada is at peak strength!",
+    "GOOD_LUCK_AGAIN": "Keep the Lantern burning out there, Captain. Clear skies and steady headings.",
+    "IMPROVE_1": "The rift tore off your Orion-Arm gear -- start rebuilding Vanguard Mk II's drives, refinery, and guns.",
+    "IMPROVE_2": "Push Vanguard Mk II to full combat spec -- the outer sectors hit hard.",
     "NEED_THRUSTERS_1": "Bolt on at least 5 or 6 Rift-Shear Thrusters -- speed saves both fuel in HyperSpace and lives in combat.",
-    "NEED_THRUSTERS_2": "Max out your Rift-Shear Thruster bays so you can outrun Void-Shard rift-discs inside Under-Space.",
-    "NEED_TURN_1": "Add Gyro-Phase Vanes so Vanguard Mk II pivots cleanly against agile Drift interceptors.",
+    "NEED_THRUSTERS_2": "Max out your thruster bays so you can outrun fast hostile craft on the outer rim.",
+    "NEED_TURN_1": "Add Gyro-Phase Vanes so Vanguard Mk II pivots cleanly against agile interceptors.",
     "NEED_TURN_2": "Fill out your Gyro-Phase Vane slots for razor-sharp dogfight agility.",
-    "NEED_GUNS_1": "Mount extra Rift-Arc Repeaters or an Antimatter Bomb Thrower so Vanguard Mk II holds its own in combat.",
-    "NEED_GUNS_2": "Upgrade to heavy Pale Drift ordnance -- Singularity Lances and Hellfire Plasma Cannons shred Void-Shards!",
+    "NEED_GUNS_1": "Mount extra Rift-Arc Repeaters or better cannons so Vanguard Mk II holds its own in combat.",
+    "NEED_GUNS_2": "Upgrade to heavier ordnance from unfamiliar tech blueprints -- the deeper lanes are unforgiving.",
     "NEED_CREW_1": "Recruit at least 50 crew in Stasis Pods aboard Vanguard Mk II before venturing deep into the Drift.",
-    "NEED_CREW_2": "Carry closer to 200 crew in Stasis Pods if you plan to assault the Under-Space Tethers directly.",
-    "NEED_FUEL_1": "Expand your Fuel Cells (or refine Radioactives in MANIFEST -> CARGO!) for longer HyperSpace legs.",
-    "NEED_FUEL_2": "Install Quasi-Cell Fuel Pods for 100-unit bays and full-spectrum mineral-to-fuel refining!",
-    "NEED_STORAGE_1": "Add extra Salvage Bays so your landers haul more ore for Lantern sales, Cargo Refining, or alien mineral barter.",
-    "NEED_LANDERS_2": "Never undock without at least one Drift Survey Lander -- Fatigue Black Boxes and beacons wait on alien surfaces.",
-    "NEED_LANDERS_1": "Carry spare Drift Survey Landers in case hazardous storms claim one on a ruin run.",
-    "NEED_DYNAMOS_1": "Install a Drift-Core Refinery -- it speeds weapon recharge AND lets you refine ALL 8 mineral tiers into fuel!",
-    "NEED_DYNAMOS_2": "Stack Drift-Core Refineries or Veshari Resonance Cores -- sustained Hellfire Plasma fire is vital in Under-Space!",
-    "NEED_POINT": "Bolt on an Antimatter Bomb Thrower right in Lantern Outfit -- press Special to hurl shockwave bombs AND zap enemy missiles!",
+    "NEED_CREW_2": "Carry closer to 200 crew in Stasis Pods if you plan to assault heavy fortified sectors.",
+    "NEED_FUEL_1": "Expand your Fuel Cells (and fit our Drift Refinery to refine ore in MANIFEST -> CARGO!) for longer HyperSpace legs.",
+    "NEED_FUEL_2": "Install larger fuel cells for deep-frontier range.",
+    "NEED_STORAGE_1": "Add extra Salvage Bays so your landers haul more ore for Lantern sales or deep-space refining.",
+    "NEED_LANDERS_2": "Never undock without at least one Drift Survey Lander -- strange ruins and resources wait on alien surfaces.",
+    "NEED_LANDERS_1": "Carry spare Drift Survey Landers in case hazardous storms claim one on a survey run.",
+    "NEED_DYNAMOS_1": "Install our Arilou Drift Refinery -- it speeds weapon recharge AND lets you refine mined minerals into fuel!",
+    "NEED_DYNAMOS_2": "Stack stronger power cores -- sustained weapon fire is vital in heavy battles.",
+    "NEED_POINT": "Mount a point-defense system in Lantern Outfit when you unlock one -- it clears incoming missiles fast!",
     "no_need_info": "All briefed, thanks. Back to the main Lantern deck.",
     "enough_starbase": "That covers the Waystation systems.",
     "enough_mission": "Got the mission picture -- let's switch topics.",
@@ -414,7 +414,7 @@ STARBASE_WAVE3 = {
     "what_started_war": "How did the Stillness first break into the Pale Drift?",
     "what_was_war_like": "What happened when the Drift's civilizations tried to fight the Bleed?",
     "why_lose_war": "Why did the old Anchors fall silent?",
-    "what_after_war": "How did the Lantern Waystation end up here in 2159?",
+    "what_after_war": "How did the Lantern Waystation end up out here beyond the rift?",
     "enough_war": "Thanks for the history briefing.",
     "how_get_strong": "What's the fastest way to strengthen the Vanguard and our fleet?",
     "CARGO_LIST": "The <% state.sis.getShipName() %>'s Lantern cargo ledger logs:",

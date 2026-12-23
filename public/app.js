@@ -986,7 +986,7 @@ async function launchGame(mode = 'main') {
       appendLog('Story Explorer Mode ENABLED: Bubble Warp, Full God Mode, Infinite Fuel/RU/Credits, Stillness Paused, All Ships Unlocked.');
     }
 
-    showLoading('Crossing the Pale Door', 'Entering Lantern Point (Year 2159)...', 98);
+    showLoading('Crossing the Pale Door', 'Entering Lantern Point (Stillness Frontier)...', 98);
 
     state.running = true;
     document.body.classList.add('mode-playing');

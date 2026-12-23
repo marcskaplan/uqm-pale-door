@@ -1801,7 +1801,8 @@ PlayerResponseInput (ENCOUNTER_STATE *pES)
 	}
 	else if (PulsedInputState.menu[KEY_MENU_CANCEL] &&
 			LOBYTE (GLOBAL (CurrentActivity)) != WON_LAST_BATTLE &&
-			!IsDarkMode)
+			!IsDarkMode &&
+			!pd5_test_is_enabled ())
 	{
 		SelectConversationSummary (pES);
 	}
@@ -1878,7 +1879,8 @@ DoLastReplay (LAST_REPLAY_STATE *pLRS)
 		return FALSE; // timed out and done
 
 	if (PulsedInputState.menu[KEY_MENU_CANCEL] &&
-			LOBYTE (GLOBAL (CurrentActivity)) != WON_LAST_BATTLE)
+			LOBYTE (GLOBAL (CurrentActivity)) != WON_LAST_BATTLE &&
+			!pd5_test_is_enabled ())
 	{
 		FadeMusic (BACKGROUND_VOL, ONE_SECOND);
 		SelectConversationSummary (NULL);

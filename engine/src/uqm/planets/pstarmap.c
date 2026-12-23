@@ -2831,6 +2831,8 @@ DoMoveCursor (MENU_STATE *pMS)
 				NewState = NORMAL_STARMAP;
 			else
 				++NewState;
+			if (NewState == WAR_ERA_STARMAP)
+				++NewState;
 
 			if (NewState != which_starmap)
 				which_starmap = NewState;

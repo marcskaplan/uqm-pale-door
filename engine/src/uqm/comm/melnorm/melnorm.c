@@ -1560,13 +1560,10 @@ enum
 	PD9_R_CASH_500       = 0x7105,
 	PD9_R_BUY_HINTS      = 0x7106,
 	PD9_R_BACK_MAIN      = 0x7107,
-	PD9_R_OPEN_HULLBAY   = 0x7110,
-	PD9_R_BUY_WRAITH     = 0x7111,
-	PD9_R_EQUIP_0        = 0x7112,
-	PD9_R_EQUIP_1        = 0x7113,
-	PD9_R_EQUIP_2        = 0x7114,
-	PD9_R_EQUIP_3        = 0x7115,
-	PD9_R_BLUEPRINT_HINT = 0x7116,
+	PD9_R_OPEN_HULLBAY     = 0x7110,
+	PD9_R_BUY_WRAITH       = 0x7111,
+	PD9_R_BLUEPRINT_HINT   = 0x7116,
+	PD9_R_VIEW_BLUEPRINTS  = 0x7117,
 };
 
 static UNICODE pd9_lbl_wonders[128];
@@ -1577,7 +1574,7 @@ static UNICODE pd9_lbl_cash100[128];
 static UNICODE pd9_lbl_cash500[128];
 static UNICODE pd9_lbl_hints[128];
 static UNICODE pd9_lbl_buywraith[128];
-static UNICODE pd9_lbl_equip[PD9_NUM_CHASSIS][128];
+static UNICODE pd9_lbl_viewbp[128];
 static UNICODE pd9_lbl_bphint[128];
 static UNICODE pd9_lbl_back[64];
 
@@ -1739,60 +1736,50 @@ static void
 DoChassisBay (RESPONSE_REF R)
 {
 	COUNT Credit = GetAvailableCredits ();
-	int i, active;
 	UNICODE detail[384];
 
-	if (R == PD9_R_BUY_WRAITH && !PD9_IsChassisUnlocked (PD9_CHASSIS_WRAITH))
+	if (R == PD9_R_VIEW_BLUEPRINTS)
+	{
+		PD9_ShowBlueprintViewer (PD9_GetActiveChassis ());
+		NPCPhrase (OK_BUY_INFO);
+		snprintf (detail, sizeof detail,
+				"\nBrowse every flagship schematic in my archive, Captain. Once you own a blueprint, dock at The Lantern's Hull Bay to fabricate and commission the ship.");
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
+	else if (R == PD9_R_BUY_WRAITH && !PD9_IsChassisUnlocked (PD9_CHASSIS_WRAITH))
 	{
 		if (Credit >= PD9_WRAITH_COST_CR || optInfiniteCredits)
 		{
 			if (!optInfiniteCredits)
 				DeltaCredit (-PD9_WRAITH_COST_CR);
 			PD9_UnlockChassis (PD9_CHASSIS_WRAITH);
-			PD9_SetActiveChassis (PD9_CHASSIS_WRAITH);
+			PD9_ShowBlueprintViewer (PD9_CHASSIS_WRAITH);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\nThe Wraith-Drifter is yours (%d Credits) and fitted!\n-2 Echo, +30%% speed. All modules transferred!",
+					"\nWraith-Drifter Blueprint acquired (%d Credits) and filed in your Devices bay!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
 					PD9_WRAITH_COST_CR);
 			SpliceTrack (NULL, detail, NULL, NULL);
-			DrawSISMessage ("EQUIPPED: WRAITH-DRIFTER!");
+			DrawSISMessage ("BLUEPRINT: WRAITH-DRIFTER!");
 		}
 		else if (GLOBAL_SIS (ResUnits) >= PD9_WRAITH_COST_RU)
 		{
 			GLOBAL_SIS (ResUnits) -= PD9_WRAITH_COST_RU;
 			PD9_UnlockChassis (PD9_CHASSIS_WRAITH);
-			PD9_SetActiveChassis (PD9_CHASSIS_WRAITH);
+			PD9_ShowBlueprintViewer (PD9_CHASSIS_WRAITH);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\nThe Wraith-Drifter is yours (%d RU) and fitted!\n-2 Echo, +30%% speed. All modules transferred!",
+					"\nWraith-Drifter Blueprint acquired (%d RU) and filed in your Devices bay!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
 					PD9_WRAITH_COST_RU);
 			SpliceTrack (NULL, detail, NULL, NULL);
-			DrawSISMessage ("EQUIPPED: WRAITH-DRIFTER!");
+			DrawSISMessage ("BLUEPRINT: WRAITH-DRIFTER!");
 		}
 		else
 		{
 			NPCPhrase (NOTHING_TO_SELL);
 			snprintf (detail, sizeof detail,
-					"\nYou need %d Guild Credits or %d RU\nfor the Wraith-Drifter stealth hull.",
+					"\nYou need %d Guild Credits or %d RU\nfor the Wraith-Drifter stealth hull blueprint.",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 			SpliceTrack (NULL, detail, NULL, NULL);
-		}
-	}
-	else if (R >= PD9_R_EQUIP_0 && R <= PD9_R_EQUIP_3)
-	{
-		int target = (int)(R - PD9_R_EQUIP_0);
-		if (PD9_SetActiveChassis (target))
-		{
-			const PD9ChassisInfo *ci = PD9_GetChassisInfo (target);
-			UNICODE banner[48];
-			NPCPhrase (OK_BUY_INFO);
-			snprintf (detail, sizeof detail,
-					"\nSwapped your flagship to %s (%s).\n%s. Current Echo: %d/10.",
-					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
-			SpliceTrack (NULL, detail, NULL, NULL);
-			snprintf (banner, sizeof banner, "HULL: %s (ECHO %d)",
-					ci->shortName, PD5_GetEchoLevel ());
-			DrawSISMessage (banner);
 		}
 	}
 	else if (R == PD9_R_BLUEPRINT_HINT)
@@ -1802,7 +1789,7 @@ DoChassisBay (RESPONSE_REF R)
 		PD9_FormatStarCoords (PD9_GetBlackStar (0), b0, sizeof b0);
 		NPCPhrase (OK_BUY_INFO);
 		snprintf (detail, sizeof detail,
-				"\nThe Aegis Bastion derelict orbits the Black World at %s.\nThe Prism Sovereign drydock orbits the Diamond World at %s (or unlocks after 6 Wonders).",
+				"\nThe Aegis Bastion blueprint orbits the Black World at %s.\nThe Prism Sovereign schematic orbits the Diamond World at %s (or unlocks after 6 Wonders). Bring any blueprint back to The Lantern to build!",
 				b0, d0);
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
@@ -1811,47 +1798,39 @@ DoChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (WHAT_TO_BUY);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 unlocked.\nSwapping hulls preserves all 16 modules and cargo!",
-				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+				"\nActive hull: %s (%d of 4 blueprints owned).\nInspect all 4 flagship schematics here -- then dock at The Lantern to build any blueprint you own!",
+				ci->name, PD9_GetUnlockedChassisCount ());
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 
-	active = PD9_GetActiveChassis ();
 	Credit = GetAvailableCredits ();
+
+	snprintf (pd9_lbl_viewbp, sizeof pd9_lbl_viewbp,
+			"Inspect Ship Blueprints (Interactive Schematic Viewer).");
+	DoResponsePhrase (PD9_R_VIEW_BLUEPRINTS, DoChassisBay, pd9_lbl_viewbp);
 
 	if (!PD9_IsChassisUnlocked (PD9_CHASSIS_WRAITH))
 	{
 		if (Credit >= PD9_WRAITH_COST_CR || optInfiniteCredits)
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"Buy the Wraith-Drifter stealth hull (%d Cr, -2 Echo, +30%% Speed).",
+					"Buy Wraith-Drifter Blueprint (%d Cr -- build at The Lantern).",
 					PD9_WRAITH_COST_CR);
 		else if (GLOBAL_SIS (ResUnits) >= PD9_WRAITH_COST_RU)
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"Buy the Wraith-Drifter stealth hull (%d RU, -2 Echo, +30%% Speed).",
+					"Buy Wraith-Drifter Blueprint (%d RU -- build at The Lantern).",
 					PD9_WRAITH_COST_RU);
 		else
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"Buy the Wraith-Drifter stealth hull (Need %d Cr or %d RU).",
+					"Buy Wraith-Drifter Blueprint (Need %d Cr or %d RU).",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 		DoResponsePhrase (PD9_R_BUY_WRAITH, DoChassisBay, pd9_lbl_buywraith);
-	}
-
-	for (i = 0; i < PD9_NUM_CHASSIS; ++i)
-	{
-		if (i != active && PD9_IsChassisUnlocked (i))
-		{
-			const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
-			snprintf (pd9_lbl_equip[i], sizeof pd9_lbl_equip[i],
-					"Switch flagship hull to %s (%s).", ci->name, ci->perkSummary);
-			DoResponsePhrase ((RESPONSE_REF)(PD9_R_EQUIP_0 + i), DoChassisBay, pd9_lbl_equip[i]);
-		}
 	}
 
 	if (!PD9_IsChassisUnlocked (PD9_CHASSIS_AEGIS)
 			|| !PD9_IsChassisUnlocked (PD9_CHASSIS_PRISM))
 	{
 		snprintf (pd9_lbl_bphint, sizeof pd9_lbl_bphint,
-				"Where can I find the Aegis Bastion and Prism Sovereign hulls?");
+				"Where can I find the Aegis Bastion and Prism Sovereign blueprints?");
 		DoResponsePhrase (PD9_R_BLUEPRINT_HINT, DoChassisBay, pd9_lbl_bphint);
 	}
 
@@ -1933,14 +1912,14 @@ NatureOfConversation (RESPONSE_REF R)
 		}
 		else if (PLAYER_SAID (R, sell_precursor_find))
 		{
-			/* Pale Drift 8.0/11.0: Krell's Amber Contraband + Duplicate Mirror Bridge Ledger! */
+			/* Pale Drift 8.0/11.1: Krell hands over the physical Vindicator Signet artifact (shown in DEVICES!) */
 			UNICODE detail[260];
 			PD8_SET (PD8_KRELL_RELIC);
 			PD8_SET (PD11_MIRROR_CLUE_KRELL);
-			DeltaSISGauges (0, 0, 1000);
+			DrawSISMessage ("ARTIFACT: VINDICATOR SIGNET");
 			NPCPhrase (SOLD_PRECURSOR_FIND);
 			snprintf (detail, sizeof detail,
-					"\nStranger still -- my Deep-Rim ledgers already show a duplicate account under YOUR Vanguard Mk II transponder, buying Eta Ephemeris Taalo charts three weeks from now!");
+					"\nStranger still -- my Deep-Rim ledgers already show a duplicate account under YOUR Vanguard Mk II transponder, purchasing frontier charts weeks ahead of schedule!");
 			SpliceTrack (NULL, detail, NULL, NULL);
 		}
 		else if (PLAYER_SAID (R, done_selling))
@@ -1952,9 +1931,20 @@ NatureOfConversation (RESPONSE_REF R)
 			NPCPhrase (OK_DONE_BUYING);
 		}
 
-		if (!PD8_HAS (PD8_KRELL_RELIC))
+		/* Gate Krell's Amber Graveyard contraband arc behind genuine mid-game Drift discoveries */
 		{
-			Response (sell_precursor_find, NatureOfConversation);
+			BOOLEAN knowsAmberOrDeeper =
+					PD5_HAS (PD5_INTERLUDE_3)
+					|| PD5_HAS (PD5_IN_UNDERSPACE)
+					|| PD8_HAS (PD8_MIRROR_CALM_TALK)
+					|| GET_GAME_STATE (MELNORME_HISTORY_INFO_STACK) >= 2
+					|| GET_GAME_STATE (EGG_CASE0_ON_SHIP)
+					|| GET_GAME_STATE (EGG_CASE1_ON_SHIP)
+					|| GET_GAME_STATE (EGG_CASE2_ON_SHIP);
+			if (!PD8_HAS (PD8_KRELL_RELIC) && knowsAmberOrDeeper)
+			{
+				Response (sell_precursor_find, NatureOfConversation);
+			}
 		}
 		if (!GET_GAME_STATE (WHY_MELNORME_PURPLE) && !optInfiniteCredits)
 		{
@@ -1976,8 +1966,8 @@ NatureOfConversation (RESPONSE_REF R)
 			DoResponsePhrase (PD9_R_OPEN_WONDERS, DoWondersAndExchange, pd9_lbl_wonders);
 
 			snprintf (pd9_lbl_hullbay, sizeof pd9_lbl_hullbay,
-					"Open the Flagship Hull Bay (currently %s).",
-					PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName);
+					"Inspect and buy Flagship Ship Blueprints (%d of 4 owned).",
+					PD9_GetUnlockedChassisCount ());
 			DoResponsePhrase (PD9_R_OPEN_HULLBAY, DoChassisBay, pd9_lbl_hullbay);
 		}
 		Response (goodbye, ExitConversation);

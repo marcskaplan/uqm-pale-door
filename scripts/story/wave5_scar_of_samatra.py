@@ -77,7 +77,7 @@ WAVE5_LANDER_OVERLAYS = {
             "---- TELEMETRY LOG -- FATIGUE BLACK BOX 1 RECOVERED ----\n"
             "Lead-lined Androsynth bunker console still humming with faint reactor\n"
             "warmth! Its shielded flight recorder preserves the true origin of the\n"
-            "Bleed: four years ago, when your flagship detonated the Sa-Matra back\n"
+            "Bleed: five years ago, when your flagship detonated the Sa-Matra back\n"
             "in Orion, the blast cracked the dimensional floor between QuasiSpace\n"
             "and a third realm below -- UNDER-SPACE.\n\n"
             "DATA SEALED: BRING 2 OR MORE FATIGUE BLACK BOXES PLUS THE ORZ PHASE\n"
@@ -156,55 +156,40 @@ WAVE5_DIALOGUE_OVERLAYS = {
             "every Orion-Arm weapon bay, dynamo, and shield module on the way across."
         ),
         "HAPPENED_TO_EARTH": (
-            "Four years ago, in 2155, you sacrificed your original Precursor flagship inside\n"
-            "the Ur-Quan Sa-Matra to save Earth -- so Starbase and the Chmmr built this\n"
-            "second drydock hull, Vanguard Mk II, to study the anomaly left behind. Nobody\n"
-            "knew that blast cracked QuasiSpace down into a third realm: Under-Space."
+            "Five years ago, you sacrificed your original Precursor flagship inside\n"
+            "the Ur-Quan Sa-Matra to save Earth -- so Earth salvaged the wreck and fused it\n"
+            "with Precursor artifacts to rebuild Vanguard Mk II, then sent the one veteran\n"
+            "captain seasoned enough to investigate the widening gap left in empty space."
         ),
         "URQUAN_LEFT": (
-            "Your hull frame survived, and our Arilou drydocks can refit Vanguard Mk II with\n"
-            "native Pale Drift war-tech -- including Antimatter Bomb Throwers right here in\n"
-            "Outfit, plus Hellfire Plasma Cannons and Singularity Lances from Trader Krell.\n"
-            "To close the Scar forever, unravel the Siphon Conspiracy, forge the Abyssal\n"
-            "Siphon with the Androsynth, and awaken the Lattice Architects via two Beacons!"
+            "Something about you and that Precursor-rebuilt hull answered the rift, pulled\n"
+            "Vanguard Mk II straight through alone, and closed behind you. Our drydocks can\n"
+            "patch your hull and fit our Arilou Drift Refinery -- and if you need unfamiliar\n"
+            "gear or star charts, keep an eye out near supergiant stars for Melnorme traders."
         ),
         "STARBASE_WILL_BE_READY": (
-            "Dock at The Lantern whenever you need to sell mined minerals, mount an Arilou\n"
-            "Drift Refinery (which turns raw ore directly into fuel in your Cargo hold!),\n"
-            "or barter ore for fuel with friendly Drift ships! Start by checking the Dead\n"
-            "Relay at Gamma Tidepool and confronting Factor Krag at Beta Smiling Reef!"
+            "Dock at The Lantern whenever you need to sell mined minerals or outfit your\n"
+            "Vanguard Mk II -- mount our Arilou Drift Refinery onto a hull slot so your\n"
+            "cargo bay can turn mined ore directly into HyperSpace fuel out in deep space!"
         ),
     },
     "STARBASE_OVERRIDES": {
         "BEFORE_WE_GO_ON_1": (
-            "Welcome back aboard The Lantern, Captain. Hull scans show Vanguard Mk II's\n"
-            "rift-scarred frame holding steady. Sell minerals here, or mount our Arilou\n"
-            "Drift Refinery in OUTFIT VANGUARD so your Cargo manifest can refine raw ore\n"
-            "straight into HyperSpace fuel anywhere in the Drift!"
+            "Captain, the Lantern's listening array caught something urgent while you were out."
         ),
         "BEFORE_WE_GO_ON_2": (
-            "THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the Dead Relay\n"
-            "at Gamma Tidepool, confront Factor Krag at Beta Smiling Reef, then choose:\n"
-            "break or decode the Static Cult Jammer at Beta Shoalstar (unites Veshari,\n"
-            "Mycelids, and Korrak!) OR pay Krag 2,500 RU for his spare Tuning Matrix."
+            "Hold a moment, Captain -- a new signal just broke through the Pale Drift static."
         ),
         "BEFORE_WE_GO_ON_3": (
-            "THE AMBER GRAVEYARD & ABYSSAL SIPHON: Recover at least two Fatigue Black\n"
-            "Boxes from the Frozen Ark, Dead Relay, or Penitent Wreck, and clear the\n"
-            "Penitent patrol at Eta Ephemeris for the Orz Phase Membrane. Bring them to\n"
-            "Archivist Vance at Threshold Key to forge your Abyssal Siphon!"
+            "Before you refit, Captain, there is a fresh frontier report you need to hear."
         ),
         "BEFORE_WE_GO_ON_4": (
-            "THE SHADOW SPIRE & UNDER-SPACE: Orbit any TWO Precursor Rainbow Worlds to\n"
-            "awaken the Lattice Architects at Delta Lattice and fuse your Harmonic Core.\n"
-            "Then inspect Alpha Plumbline -- and fire the Abyssal Siphon in HyperSpace\n"
-            "to dive Below, shatter three Abyssal Tethers, and confront the True Heart!"
+            "Wait a second, Captain. The Lantern's sensors logged a new development."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Offload minerals here or outfit your\n"
-            "Vanguard Mk II with an Arilou Drift Refinery and new modules.\n"
-            "Three realms await -- use your Pale Door Key for QuasiSpace and Vance's\n"
-            "Abyssal Siphon to dive straight into crimson Under-Space!"
+            "Vanguard Mk II -- and don't forget to equip our Arilou Drift Refinery so your\n"
+            "cargo hold can turn raw ore directly into HyperSpace fuel out in deep space."
         ),
     },
     "DRUUGE_OVERRIDES": {
@@ -345,7 +330,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
         "boy_they_never_taught": "Star Control never charted a third spatial realm below QuasiSpace.",
         "THEN_LET_ME_TEACH": (
             "TrueSpace is the house, QuasiSpace is the attic, and Under-Space is the\n"
-            "cellar whose floor cracked when the Sa-Matra exploded in 2155. Now go\n"
+            "cellar whose floor cracked when the Sa-Matra exploded five years ago. Now go\n"
             "orbit two Rainbow Beacons to wake the Lattice Architects, and seal the Scar!"
         ),
         "not_much_more_to_say": "Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.",
@@ -353,7 +338,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
     "ORZ_OVERRIDES": {
         "INIT_HELLO": (
             "OH! *Happy campers* from the *bright above*! We are Orz -- and here in\n"
-            "the Drift, our *fingers* do not hide! Four years ago, your *big boom*\n"
+            "the Drift, our *fingers* do not hide! Five years ago, your *big boom*\n"
             "(the Sa-Matra!) cracked the glass between *Above* and *Below* -- Under-Space!"
         ),
         "GENERAL_INFO_ALLY_1": (
@@ -394,7 +379,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
     "KOHRAH_OVERRIDES": {
         "HELLO_AND_DIE_1": (
             "WE ARE THE STILLNESS -- BORN FROM THE SCAR OF THE SA-MATRA!\n"
-            "When your flagship shattered that Precursor engine in 2155, you tore\n"
+            "When your flagship shattered that Precursor engine five years ago, you tore\n"
             "open our cellar door! Now Under-Space drinks your noisy universe dry."
         ),
         "HELLO_AND_DIE_2": (

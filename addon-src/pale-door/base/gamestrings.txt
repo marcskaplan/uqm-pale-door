@@ -491,10 +491,10 @@ Static Beacon
 Korrak Log
 
 #(1 DataPlate)
-Anchor Log1
+Taalo Stone
 
 #(2 DataPlate)
-Anchor Log2
+Hull Blueprints
 
 #(3 DataPlate)
 Anchor Log3
@@ -518,7 +518,7 @@ Echo Shuttle
 Drift Sample
 
 #(Destruct Code)
-Cipher Key
+Vindicator Signet
 
 #(Warp Pod)
 Anchor Core
@@ -1391,7 +1391,7 @@ MORE
 ( Search: F6  |  Maps: F7 )
 
 #(- War Era map from 2133 -)
-- Pale Drift Chart 2159 -
+- Pale Drift Chart -
 
 #(- Known Constellations -)
 - Pale Drift Constellations -

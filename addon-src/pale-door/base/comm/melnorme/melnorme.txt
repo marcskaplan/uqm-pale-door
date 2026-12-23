@@ -19,7 +19,7 @@ and exact star coordinates across the entire Pale Drift!
 
 #(KNOW_OF_YOU)	melnorme-003.ogg
 Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race
-spread across multiple spiral arms, far beyond the frontier traders Earth met in 2155.
+spread across multiple spiral arms, far beyond the frontier traders Earth met during the war.
 My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --
 and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!
 
@@ -452,16 +452,15 @@ Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard
 Lower your sub-space gain, Captain Reyes! A reputable Melnorme
 Bridge-Trader does not 'fence contraband' -- I curate orphaned assets
 recovered along the QuasiSpace sediment line! ...Oh, very well.
-Since you caught me, take THIS piece gratis -- plus 1,000 RU as a
-professional discretion rebate -- because frankly it creeps out my
+Since you caught me, take THIS artifact gratis -- I am transferring it
+straight to your Devices bay right now because frankly it creeps out my
 entire engineering deck.
 My grapple drones pulled this scorched Sol Fleet Command Signet out
-of the Amber Graveyard last month. Read the serial laser-etched into
-the inner band: 'VINDICATOR -- BRIDGE COMMAND -- 2155.' That's YOUR
-destroyed original flagship, Captain. And look at the Arilou salvage
-seal stamped right beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.'
-Dock at The Lantern and ask Caretaker Laleel why her stamp is on
-your dead ship's ring!
+of the Amber Graveyard. Read the serial laser-etched into the inner
+band: 'VINDICATOR -- BRIDGE COMMAND.' That is YOUR destroyed original
+flagship, Captain. And look at the Arilou salvage seal stamped right
+beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.' Dock at The Lantern and
+ask Caretaker Laleel why her stamp is on your dead ship's ring!
 
 #(changed_mind_no_sell)
 Hold off -- I'll keep my data for now.
@@ -724,9 +723,9 @@ Iron Penitents quarantine an ancient rift seam where the Orz slip upward from Be
 Clear that patrol and the Orz will grant you the Phase Membrane needed to survive Under-Space!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
-A fascinating piece of suppressed Earth telemetry, Captain: after 2155,
-your shattered Vanguard wreck was rebuilt with salvaged Precursor
-artifacts, and only the veteran who broke the Sa-Matra could stabilize
+A fascinating piece of suppressed Earth telemetry, Captain: after the
+Sa-Matra fell, your shattered Vanguard wreck was rebuilt with salvaged
+Precursor artifacts, and only the veteran who broke it could stabilize
 its core. Every heavy weapon blueprint I sell you boosts that resonance
 right down into Under-Space. Caveat emptor!
 

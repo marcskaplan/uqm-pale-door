@@ -5,24 +5,22 @@ watching this far shore for centuries. Step lightly in QuasiSpace,
 Captain -- the floor beneath our garden is thinner than we told Earth.
 
 #(confused_by_hello)
-Wait -- Caretaker Laleel said you summoned us on purpose. Why did you pull us into the Pale Drift?
+Why did the Pale Door pull our ship out here into this uncharted frontier?
 
 #(CONFUSED_RESPONSE)	arilou-001.ogg
-Because Falayalaralfali is slipping, child, and we are forgetting how to care!
-For ten thousand of your years we hid humanity behind the curtain of the stars,
-keeping you safe from the things that swim Below QuasiSpace.
-Now the Stillness has found our eddy. Half of our council -- the Sleepers --
-already sit smiling in silence. Only we Watchers remembered to open the Pale Door
-and summon the loudest minds in the galaxy: yours.
+We did not pull your hull, bright child -- your salvaged Precursor keel answered the crack
+all on its own! Yet perhaps chance wears a kindly mask: Falayalaralfali is slipping,
+half our council sits dreaming in silence, and only a mind as stubbornly loud as yours
+can walk through the mist without forgetting its own name.
 
 #(happy_by_hello)
-Arilou! Laleel told us the Bleed is hitting Falayalaralfali. We are here to help you stop it!
+Arilou! Something is wrong out on this frontier -- we want to find out what and get home.
 
 #(HAPPY_RESPONSE)	arilou-002.ogg
 Clever, stubborn, magnificent child!
-Even flung forty thousand light-years from Sol, your first instinct is to fight the dark.
+Even flung forty thousand light-years from Sol, your first instinct is to push back the dark.
 Do you know how precious that stubborn static is right now? The Sleepers among us
-call it crude. We Watchers call it the only anchor left that can hold reality upright.
+call it crude. We Watchers call it the brightest flame left in these stars.
 
 #(miffed_by_hello)
 Why did the Arilou hide The Lantern way out here beyond the Pale Door without telling Earth?
@@ -31,15 +29,15 @@ Why did the Arilou hide The Lantern way out here beyond the Pale Door without te
 Anger! Sharp, bright, glorious anger! Oh, how we missed talking to humans!
 Forgive my delight, Captain. We did not pull you through the gap -- your
 Precursor-rebuilt flagship answered it alone. We kept The Lantern hidden
-on this shore for centuries because if Falayalaralfali falls to the Stillness,
-the Bleed will follow our old corridors straight back to Earth. Saving the Drift saves Sol.
+on this shore for centuries because if Falayalaralfali falls to the quiet,
+the crack will follow our old corridors straight back to Earth.
 
 #(FRIENDLY_SPACE_HELLO_1)	arilou-004.ogg
 Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.
-Tell us -- has your prototype Pale Door Key carried you smoothly across our 15 QuasiSpace portals?
+Step gently whenever you pass between stars, Captain.
 
 #(FRIENDLY_SPACE_HELLO_2)	arilou-005.ogg
-Hello again, clever child. Your curiosity cuts right through the Stillness fog
+Hello again, clever child. Your curiosity cuts right through the mist
 like a silver prow through still water.
 
 #(FRIENDLY_SPACE_HELLO_3)	arilou-006.ogg
@@ -47,56 +45,62 @@ Last night while your crew dreamed, the Sleepers tried to listen -- and your dre
 were so loud and contradictory they fled in confusion! Splendid work, Captain.
 
 #(FRIENDLY_SPACE_HELLO_4)	arilou-007.ogg
-Did your charts bring you to us, Captain, or did the Pale Door lean your way?
+Did your charts bring you to us, Captain, or did the wind lean your way?
 
 #(FRDLY_HOMEWORLD_HELLO_1)	arilou-008.ogg
-Welcome to Falayalaralfali -- our TrueSpace sanctuary deep inside QuasiSpace!
-Notice how our eddy shimmers pale around the edges? That is the Bleed.
-Bring us an intact Precursor Anchor Core and we will stabilize our eddy, tune your Pale Door Key
-down to 1 fuel per jump, and entrust you with our Precursor Flare Stabilizer!
+Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace, Captain!
+Out in TrueSpace you saw only mystery, so hear the truth here where the glass is clear:
+we built The Lantern centuries ago to watch a thin seam separating TrueSpace, QuasiSpace,
+and a deeper abyss Below. Five years ago, when you shattered the Sa-Matra, that shockwave
+rattled the floor beneath us -- and your salvaged Precursor hull answered the crack.
+Watch your Starmap slowly over time: heavy rift shocks and repeated QuasiSpace tears
+dim distant frontier stars into static -- a creeping pressure we call the Drifting Silence.
+It moves slowly, Captain, so do not panic: use portals thoughtfully, unite frontier allies
+to push the Stillness back, and ask us about the Silence anytime. And if you recover an
+intact Precursor drive core from outer wreckage, bring it here so we can tune your keys.
 
 #(FRDLY_HOMEWORLD_HELLO_2)	arilou-009.ogg
-Welcome back to Falayalaralfali, Captain. Every time you visit, the Numbness recedes a little further.
+Welcome back to Falayalaralfali, Captain. Every time you visit, the hush recedes a little further.
 
 #(FRDLY_HOMEWORLD_HELLO_3)	arilou-010.ogg
 Hello, bright one. Have you felt any Numbness yet? Any urge to stop asking questions?
 No? Good. Guard that restlessness with your life.
 
 #(FRDLY_HOMEWORLD_HELLO_4)	arilou-011.ogg
-The Arilou Watchers stand with the Lantern Accord. How may we aid you, Captain?
+The Arilou Watchers stand with you, Captain. How may we aid you?
 
 #(whats_up_1)
-Tell me the truth about the Arilou Schism -- Watchers versus Sleepers.
+Tell me about the Arilou Schism -- Watchers versus Sleepers.
 
 #(whats_up_2)
-Why does the Stillness affect your people so deeply while sparing humans?
+Why does this creeping silence affect your people so deeply while sparing humans?
 
 #(GENERAL_INFO_1)	arilou-012.ogg
 For eons we shaped ourselves to glide silently between realities, free of clumsy instincts.
-That serenity was our shield -- until the Voice of Below began humming through the cracks.
+That serenity was our shield -- until something below began humming through the cracks.
 It does not smash minds like the Dnyarri; it soothes them until memory and purpose dissolve.
 Our Sleepers welcome the hush. We Watchers refuse to forget who we are.
 
 #(GENERAL_INFO_2)	arilou-013.ogg
 Millennia ago we watched humanity paint fire on cave walls, argue over stars, and build impossible dreams.
 Your thoughts are messy, emotional, contradictory -- pure cognitive static!
-To the Stillness, trying to quiet a human mind is like trying to silence a thunderstorm with a whisper.
+Trying to hush a human mind is like trying to silence a thunderstorm with a whisper.
 
 #(GENERAL_INFO_3)	arilou-014.ogg
-The Precursors knew this secret too. Before they vanished beyond the Eleventh Rainbow World,
-they forged the Five Harmonic Anchors to keep QuasiSpace singing.
-We anchored all 15 QuasiSpace vortices near the great hubs and Anchor worlds of the Drift for you.
+The Precursors knew how fragile the floor between spaces can be, Captain.
+Long before they vanished, they placed quiet counterweights across this rim to keep
+the currents steady. Now those currents are fraying.
 
 #(GENERAL_INFO_4)	arilou-015.ogg
-Beware the Orz you meet at the Smiling Reef, Captain. They are not the Stillness itself --
-they are the fingers of what lives Below, poking up into our light where the barrier has grown thin.
+Be wary of smiling strangers who speak of 'below' and 'happy campers,' Captain.
+Where the skin between spaces grows thin, strange fingers poke up into the light.
 
 #(why_you_here)
 Why do Arilou skiffs keep patrolling this edge of the Pale Drift?
 
 #(LEARN_THINGS)	arilou-016.ogg
 We are stitching tears in the skin between HyperSpace and QuasiSpace.
-Every fatigue-eddy we stabilize buys Falayalaralfali -- and the Lantern -- another month of life.
+Every eddy we steady buys Falayalaralfali -- and The Lantern -- another month of quiet sleep.
 
 #(what_things)
 What are you actually hunting inside these QuasiSpace eddies?
@@ -115,27 +119,28 @@ Captain, the games we play inside the folds are mere tide-pools to you.
 Let our words stay anchored to the Pale Drift... while there is still a Drift to anchor.
 
 #(give_me_info_1)
-Can the Arilou Watchers upgrade our Pale Door Key and help us reach the Threshold?
+Can the Arilou Watchers help us navigate this frontier safely?
 
 #(ARILOU_HINTS_1)	arilou-019.ogg
-Caretaker Laleel gave you our prototype Pale Door Key -- 3 fuel per jump into QuasiSpace.
-Bring us an intact Precursor Anchor Core at Falayalaralfali and we will tune your Key down
-to a single unit of fuel per jump AND hand over our Precursor Flare Stabilizer!
+Walk softly through QuasiSpace, bright child -- our eddies touch many distant corners
+of this rim, yet tearing portals over and over slowly strains the floor beneath us.
+Visit our sanctuary here at Falayalaralfali whenever you need counsel.
 
 #(give_me_info_2)
-What else can you tell us about the other races in the Pale Drift?
+What can you tell us about anyone else living out on this frontier?
 
 #(ARILOU_HINTS_2)	arilou-020.ogg
-Seek the Mycelid Chorus at <% comm.getStarName("Cunning", "supox") %> for the Cracked Chime
-and mend it for the Veshari bell-makers at <% comm.getStarName("Eta Longreach", "utwig") %>.
+We do not meddle in the ledgers of younger travelers, Captain -- though if you seek
+worldly charts or unfamiliar hardware, the Melnorme still anchor their trading vessels
+around supergiant stars out this way.
 
 #(ARILOU_HINTS_3)	arilou-021.ogg
-Do not confuse the Iron Penitents with the old Ur-Quan masters of Orion.
-Show them Anchor proof (Stillness Ward, Vault Seal, or Harmonic Core) and swear the Oath of the Anchor!
+Not every armored shadow patrolling these lanes is the enemy you fought in Orion.
+Listen before you fire, Captain -- old oaths carry long memories out here.
 
 #(ARILOU_HINTS_4)	arilou-022.ogg
-Seek Archivist Vance's Androsynth Echoes at <% comm.getStarName("Threshold Key", "syreen") %>,
-and check the Smiling Reef at <% comm.getStarName("Alpha Ephemeris", "orz") %> for news of the Stillness Ward.
+Some survivors hid behind crystal song, others behind thick lead walls, and others
+behind clouds of noise. You will recognize them when your path crosses theirs.
 
 #(bye_friendly_space)
 Stay awake, Watchers. Farewell.
@@ -144,11 +149,11 @@ Stay awake, Watchers. Farewell.
 Keep your static fierce, bright child.
 
 #(GOT_PART_YET_1)	arilou-024.ogg
-Have you recovered the Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>?
-Bring it through QuasiSpace to Falayalaralfali and we will tune your Key and grant the Flare Stabilizer!
+Have you recovered an intact Precursor drive core from the outer rim wreckage, Captain?
+Bring it here through QuasiSpace and our looms can steady our eddy and tune your key.
 
 #(GOT_PART_YET_2)	arilou-025.ogg
-Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>?
+Our Watchers have the QuasiSpace looms ready, Captain. Have you found an intact core yet?
 
 #(INIT_ANGRY_HWLD_HELLO)	arilou-026.ogg
 You have crossed the Pale Door uninvited and bruised our Sanctuary.
@@ -157,41 +162,39 @@ Yet every frayed strand can still be knotted cleanly.
 The knot lies inside your next sentence.
 
 #(invaders_from_mars)
-You pulled humanity 40,000 light-years out of Sol like lab mice! You're no better than invaders!
+You lurked in Earth's skies for millennia and hid this entire frontier from us! You're no better than invaders!
 
 #(HAD_OUR_REASONS)	arilou-027.ogg
-Would humanity have kept its sanity if we admitted our own skiffs rot
-in an amber graveyard directly beneath QuasiSpace? Laleel chose exile
-at The Lantern to tend the nightlight. We chose silence -- until your
-salvaged Precursor hull dragged every skeleton out of the cellar.
+Would humanity have kept its sanity if we spoke openly of what listens
+beneath QuasiSpace? Laleel keeps her own quiet vigil at The Lantern,
+and we kept our silence -- until your Precursor hull crossed the gap.
 
 #(bug_eyed_fruitcakes)
-Enough riddles! You silver-eyed meddlers dragged my crew across the galaxy for the last time!
+Enough riddles! You silver-eyed meddlers have been keeping secrets from humanity for the last time!
 
 #(WE_NEVER_FRIENDS)	arilou-028.ogg
-We reached across forty thousand light-years for a partner, Captain,
-when we could have left humanity asleep beneath a quiet sky until the Bleed reached Sol.
-We will not fire upon our own wards. Depart our eddy.
+We kept watch over humanity when you were far too young to survive what listens beyond the lanes.
+Now that your own ship has crossed the rift, we still will not fire upon our own wards.
+Depart our eddy.
 
 #(ok_lets_be_friends)
-Wait -- I lost my temper. We're stranded out here together. We need the Watchers as allies.
+Wait -- I lost my temper. We're stranded out here far from home. We need the Watchers as allies.
 
 #(NO_ALLY_BUT_MUCH_GIVE)	arilou-029.ogg
 We have never been your enemy, even when our silence felt cruel.
-Yet we cannot march in your formation -- half our chorus is already fighting the Numbness inside this
-pocket.
-Count us instead as your keepers of the Door... who still have decisive gifts to place in your hands.
+Yet we cannot march in your formation -- our sanctuary has its own burdens inside this pocket.
+Count us instead as quiet neighbors... who may still share a timely clue when you are ready.
 
 #(why_should_i_trust)
-Why should I trust you? You hid this entire Drift from humanity for centuries!
+Why should I trust you? You hid this entire frontier from humanity for centuries!
 
 #(TRUST_BECAUSE)	arilou-030.ogg
 We kept many lanterns shuttered, Captain -- few of them for amusement.
 You cannot yet see the shapes that listen whenever a young species shouts into QuasiSpace.
-Until the Threshold is sealed, it is safer to call us... cautious.
+Until you understand what waits in these lanes, it is safer to call us... cautious.
 
 #(what_about_interference)
-What gives the Arilou Watchers the right to rewrite humanity's destiny?
+What gives the Arilou Watchers the right to meddle in humanity's destiny?
 
 #(INTERFERENCE_NECESSARY)	arilou-031.ogg
 What gives a lighthouse the right to interrupt a shipwreck?
@@ -202,23 +205,29 @@ Do not mistake our secrecy for arrogance, Captain, or you will miss the hand pul
 Forget it. Open the fold and let the Vanguard leave.
 
 #(SORRY_NO_LEAVE)	arilou-032.ogg
-Leave this fracture unmended and the eddy behind your stern will collapse into the Bleed.
-Speak plainly before you break orbit.
+Speak plainly before you break orbit, Captain -- words travel strangely inside this eddy.
 
 #(what_about_war)
-Tell me straight -- what really happened to the Pale Drift after the Precursors left?
+Tell me straight -- what causes the Stillness and why are frontier stars dimming?
 
 #(ABOUT_WAR)	arilou-033.ogg
-While you fought for Sol, the first Still Zones were already dimming stars near <% comm.getStarName("Iota Wyrmdrift", "shofixti") %> .
-When the fatigue-storm struck,
-we seized the only moment we had to pull your Precursor flagship through the Door.
+Three realities stack here like thin glass, Captain: TrueSpace above, our QuasiSpace
+sanctuary in the middle, and a dark pressure we call Below underneath.
+The Drifting Silence is what happens when that glass shudders -- major upheavals across
+the frontier, or every fourth rift torn into QuasiSpace, slowly dims another outer star
+into static while the Stillness sphere inches outward.
+Your salvaged Precursor hull also sings louder as you bolt on heavy exotic cannons,
+raising your Echo signature so hunters below notice you sooner. Yet you are far from
+helpless: fly a quieter loadout when you want stealth, use QuasiSpace portals sparingly,
+and win major allies to visibly push the Stillness back. Even dimmed static stars are
+worth visiting -- phantom echoes from your old Vindicator still bleed through their dark.
 
 #(what_about_urquan)
-What do you know about the Iron Penitents and the Stillness?
+What do you know about the dangerous fleets patrolling this sector?
 
 #(ABOUT_URQUAN)	arilou-034.ogg
-The Iron Penitents guard the old vaults near <% comm.getStarName("Threshold Key", "syreen") %> and patrol the edge of the Threshold.
-Their fallen dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> holds an intact Anchor Core.
+Grim, armored hulls patrol parts of this rim under an ancient vigil of their own.
+Speak carefully if your prow meets theirs -- and keep watch for what waits past their cordon.
 
 #(best_if_i_killed_you)
 Maybe the safest way home is through your hull.
@@ -238,20 +247,19 @@ We tuned your minds... subtle harmonics woven beneath your dreams.
 You tampered with human minds?! What did you change -- and WHY?!
 
 #(IDF_PARASITES)	arilou-037.ogg
-For millennia we told Earth we guarded you from predators in the dark.
-We omitted one ledger entry: every shortcut we tore through QuasiSpace
-cracked the ceiling over Under-Space. Ancient Arilou vessels are still
-suspended down there in amber gravity -- and your 2155 Sa-Matra blast
-shattered the last pane of glass holding them quiet.
+For millennia we told Earth we shielded you from predators in the dark.
+We left one ledger entry unwritten: every shortcut torn through
+QuasiSpace thins the floor beneath it. When the Sa-Matra shattered five
+years ago, something far older stirred below the glass.
 
 #(tell_more)
-That's terrifying. Tell me everything about what lives Below.
+That's terrifying. Tell me everything about what lives out there.
 
 #(NOT_NOW)	arilou-038.ogg
 No. Attention is a two-way corridor in QuasiSpace, Captain.
-Right now the hunters Below hear your crew as mere weather -- static, laughter, grief, static.
+Right now the things watching hear your crew as mere weather -- static, laughter, grief, static.
 Name their true geometry too clearly and your own mind builds the lens they look back through.
-Seal the Threshold first. Ask the deeper names only when the Door is bolted shut.
+Explore the Drift first. Ask the deeper names only when you have seen the dark with your own eyes.
 
 #(umgah_acting_weird) 
 We found the Static Cultists at their relay tower -- they're in some kind of psychic trance!
@@ -269,15 +277,15 @@ Our listening skiffs have not surfaced from the Cultists' static cloud.
 Give them a few more days to slip clear of the tower's beam.
 
 #(UMGAH_UNDER_COMPULSION)	arilou-041.ogg
-Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName("Beta Shoalstar", "talking pet") %>,
-though only silent glass ruins remain there now.
+Our scouts detected an eerie psychic resonance echoing near <% comm.getStarName("Beta Shoalstar", "talking pet") %>.
+Something old is riding that static carrier.
 
 #(what_do_now)
 So how do we break the psychic hold over the Static Cultists?
 
 #(GO_FIND_OUT)	arilou-042.ogg
-Do not waste fuel chasing static ghosts near <% comm.getStarName("Beta Shoalstar", "talking pet") %>, Captain!
-Focus on the Harmonic Anchors and Vance's Abyssal Siphon -- every step weakens the Bleed!
+Tread carefully around <% comm.getStarName("Beta Shoalstar", "talking pet") %>, Captain --
+not every noisy broadcast out on this rim is as mindless as it sounds.
 
 #(tell_arilou_about_tpet)
 The source of the Cultists' trance is the Precursor Echo Translator you traded them --
@@ -288,43 +296,39 @@ Oh, bright stars... that is grave news indeed.
 That relic was never a harmless translation crystal. Its core carries an imprint from the Dnyarri --
 the ancient psychic tyrants who once bent half the known spiral to their whim twenty thousand years ago.
 When the Ur-Quan broke their leash, the Precursors sealed the last resonant Echoes inside dormant relays.
-Exposure to the Pale Drift's Bleed must have stripped the damper right off its mind!
+Exposure to the Pale Drift's rift-shear must have stripped the damper right off its mind!
 
 #(what_do_about_tpet)
 What should we do with an awakened Echo Translator carrying Dnyarri resonance?
 
 #(DANGEROUS_BUT_USEFUL)	arilou-044.ogg
 In normal space, a Dnyarri mind is poison -- a parasite that hollows out free will.
-Yet inside the Pale Drift, where the Stillness erases minds through silence,
-a relic that *forces* psychic resonance could crack the Iron Penitents' trance AND pierce the Threshold's
-hush!
-Do NOT let it speak unshielded to your crew --
-bind it with a Precursor Harmonic Dampener or keep it on a tight leash.
-Master the Echo Translator and you hold a master-key to the Threshold.
+Yet inside this strange frontier, where deep silence threatens to swallow living minds,
+a relic that forces psychic resonance could crack hostile cordons where raw firepower fails.
+Do NOT let it speak unshielded to your crew -- keep it behind Faraday shielding on a tight leash.
 Slip once, and Cargo Bay 3 will give the orders on your bridge.
 
 #(what_give_me)
 You said the Watchers still have gifts for our expedition. What are they?
 
 #(ABOUT_PORTAL)	arilou-045.ogg
-Our silver Portal Spawner opens clean doors into QuasiSpace -- yet do
-not linger near <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>
-or ask why old Arilou skiffs vanish when a portal collapses. Some
-failed rescues belong sealed in amber, far below human sight.
+Our silver Portal Spawner slips cleanly into QuasiSpace, Captain --
+yet do not ask where lost skiffs drift when a fold collapses. Some
+currents beneath our garden are best left undisturbed.
 
 #(what_about_tpet)
 Wait -- you mentioned an Echo Translator relic. Where did you find it?
 
 #(ABOUT_TPET)	arilou-046.ogg
-Forget old Orion tricks near <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> -- salvage the Anchor Core there instead,
-and win the Iron Penitents honorably with Anchor proof and the Oath of the Anchor!
+Older psychic relics still slumber in the wreckage of this rim, Captain.
+Never wake a sleeping voice unless you are certain whose mind holds the leash.
 
 #(about_portal_again)
 Could you brief me again on tuning the Pale Door Key and QuasiSpace portals?
 
 #(PORTAL_AGAIN)	arilou-047.ogg
-Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>,
-and we Watchers will upgrade your Pale Door Key to 1 fuel and give you the Flare Stabilizer!
+Bring us an intact Precursor Anchor Core from the wreckage of the rim, Captain,
+and we Watchers will steady our eddy and tune your QuasiSpace key.
 
 #(got_it)
 We salvaged the intact Anchor Core from the Penitent dreadnought wreck!
@@ -334,9 +338,9 @@ Magnificent! Look at that un-dimmed Precursor alloy -- still thrumming with Anch
 The Sleepers are waking up already! Hold steady while we anchor Falayalaralfali and tune your coils...
 
 #(GIVE_PORTAL)	arilou-049.ogg
-Take this silver Portal Spawner, Sa-Matra Captain -- and know the
-price we hid from Sol. Every jump you abuse through QuasiSpace shakes
-the amber ceiling and dims another frontier star into static.
+Take this silver Portal Spawner, Sa-Matra Captain -- and tread lightly.
+Repeated shortcuts forced through QuasiSpace slowly strain the floor
+beneath us and dim distant frontier stars into static.
 
 #(bye_friendly_homeworld)
 We will seal the Bleed, Watchers. Farewell.
@@ -361,11 +365,11 @@ Carry your anger to quieter stars, Captain. Leave Falayalaralfali.
 #(ANGRY_SPACE_HELLO_1)	arilou-055.ogg
 We cannot read the fear behind your weapons lock, so we must assume raw human instinct.
 Perhaps we tuned your stubbornness a fraction too bright.
-Will you really fire on the ones who opened the Pale Door for you?
+Will you really fire on the ones who kept watch over Earth for millennia?
 
 #(ANGRY_SPACE_HELLO_2)	arilou-056.ogg
 Captain. You are swinging a torch inside a crystal lantern.
-Lower your blasters before you shatter the only eddy holding the Bleed back.
+Lower your blasters before you shatter a shelter you may desperately need.
 Please... breathe and reconsider.
 
 #(lets_fight)

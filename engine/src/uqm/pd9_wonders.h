@@ -131,6 +131,10 @@ extern BOOLEAN PD9_SetActiveChassis (int chassisId);
 extern int PD9_GetChassisEchoDelta (void);
 extern const char *PD9_GetIPFlagshipRsc (void);
 
+/* Interactive Ship Blueprint Schematic Viewer (usable from Krell, Lantern, or Devices) */
+extern void PD9_ShowBlueprintViewer (int initialChassis);
+extern BOOLEAN PD9_IsInBlueprintViewer (void);
+
 #if defined(__cplusplus)
 }
 #endif

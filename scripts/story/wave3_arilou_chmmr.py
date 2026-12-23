@@ -23,31 +23,31 @@ ARILOU_WAVE3 = {
         "Yet every frayed strand can still be knotted cleanly.\n"
         "The knot lies inside your next sentence."
     ),
-    "invaders_from_mars": "You pulled humanity 40,000 light-years out of Sol like lab mice! You're no better than invaders!",
+    "invaders_from_mars": "You lurked in Earth's skies for millennia and hid this entire frontier from us! You're no better than invaders!",
     "HAD_OUR_REASONS": (
         "No. Empires invade; Watchers *interpose*. There is an ocean between the two.\n"
         "Your old tales of silver saucers and missing hours were merely the wake of our shields.\n"
         "Judge us by the cage we kept off Earth, not by the static it left on your radios."
     ),
-    "bug_eyed_fruitcakes": "Enough riddles! You silver-eyed meddlers dragged my crew across the galaxy for the last time!",
+    "bug_eyed_fruitcakes": "Enough riddles! You silver-eyed meddlers have been keeping secrets from humanity for the last time!",
     "WE_NEVER_FRIENDS": (
-        "We reached across forty thousand light-years for a partner, Captain,\n"
-        "when we could have left humanity asleep beneath a quiet sky until the Bleed reached Sol.\n"
-        "We will not fire upon our own wards. Depart our eddy."
+        "We kept watch over humanity when you were far too young to survive what listens beyond the lanes.\n"
+        "Now that your own ship has crossed the rift, we still will not fire upon our own wards.\n"
+        "Depart our eddy."
     ),
-    "ok_lets_be_friends": "Wait -- I lost my temper. We're stranded out here together. We need the Watchers as allies.",
+    "ok_lets_be_friends": "Wait -- I lost my temper. We're stranded out here far from home. We need the Watchers as allies.",
     "NO_ALLY_BUT_MUCH_GIVE": (
         "We have never been your enemy, even when our silence felt cruel.\n"
-        "Yet we cannot march in your formation -- half our chorus is already fighting the Numbness inside this pocket.\n"
-        "Count us instead as your keepers of the Door... who still have decisive gifts to place in your hands."
+        "Yet we cannot march in your formation -- our sanctuary has its own burdens inside this pocket.\n"
+        "Count us instead as quiet neighbors... who may still share a timely clue when you are ready."
     ),
-    "why_should_i_trust": "Why should I trust you? You hid this entire Drift from humanity for centuries!",
+    "why_should_i_trust": "Why should I trust you? You hid this entire frontier from humanity for centuries!",
     "TRUST_BECAUSE": (
         "We kept many lanterns shuttered, Captain -- few of them for amusement.\n"
         "You cannot yet see the shapes that listen whenever a young species shouts into QuasiSpace.\n"
-        "Until the Threshold is sealed, it is safer to call us... cautious."
+        "Until you understand what waits in these lanes, it is safer to call us... cautious."
     ),
-    "what_about_interference": "What gives the Arilou Watchers the right to rewrite humanity's destiny?",
+    "what_about_interference": "What gives the Arilou Watchers the right to meddle in humanity's destiny?",
     "INTERFERENCE_NECESSARY": (
         "What gives a lighthouse the right to interrupt a shipwreck?\n"
         "Some choices are weighed in council; others happen the instant the ice cracks.\n"
@@ -55,11 +55,10 @@ ARILOU_WAVE3 = {
     ),
     "i_just_like_to_leave": "Forget it. Open the fold and let the Vanguard leave.",
     "SORRY_NO_LEAVE": (
-        "Leave this fracture unmended and the eddy behind your stern will collapse into the Bleed.\n"
-        "Speak plainly before you break orbit."
+        "Speak plainly before you break orbit, Captain -- words travel strangely inside this eddy."
     ),
-    "what_about_war": "Tell me straight -- what really happened to the Pale Drift after the Precursors left?",
-    "what_about_urquan": "What do you know about the Iron Penitents and the Stillness?",
+    "what_about_war": "Tell me straight -- what causes the Stillness and why are frontier stars dimming?",
+    "what_about_urquan": "What do you know about the dangerous fleets patrolling this sector?",
     "best_if_i_killed_you": "Maybe the safest way home is through your hull.",
     "WICKED_HUMAN": "Sparks and flint. Sparks and flint. Always the bright, reckless spark.",
     "what_did_on_earth": "Caretaker Laleel hinted you shaped humanity back on Earth. What did you actually do to us?",
@@ -71,18 +70,15 @@ ARILOU_WAVE3 = {
     "why_did_this": "You tampered with human minds?! What did you change -- and WHY?!",
     "IDF_PARASITES": (
         "To build a storm-wall no predator could hear.\n"
-        "Beyond the bright star-lanes dwell two hungers: the things that poke upward from Below,\n"
-        "and the Quiet that drinks memory until nothing aches anymore.\n"
-        "Both hunt by listening for orderly, crystalline minds.\n"
-        "The Androsynth polished their thoughts into pure geometry -- and *something* Below looked straight at them.\n"
-        "We tuned humanity to be messy, stubborn, loud with contradiction. Unreadable to the Numbness."
+        "Beyond the bright star-lanes dwell cold hungers that hunt by listening for orderly, crystalline minds.\n"
+        "We tuned humanity to be messy, stubborn, loud with contradiction. Unreadable to what watches in the dark."
     ),
-    "tell_more": "That's terrifying. Tell me everything about what lives Below.",
+    "tell_more": "That's terrifying. Tell me everything about what lives out there.",
     "NOT_NOW": (
         "No. Attention is a two-way corridor in QuasiSpace, Captain.\n"
-        "Right now the hunters Below hear your crew as mere weather -- static, laughter, grief, static.\n"
+        "Right now the things watching hear your crew as mere weather -- static, laughter, grief, static.\n"
         "Name their true geometry too clearly and your own mind builds the lens they look back through.\n"
-        "Seal the Threshold first. Ask the deeper names only when the Door is bolted shut."
+        "Explore the Drift first. Ask the deeper names only when you have seen the dark with your own eyes."
     ),
     "umgah_acting_weird": "We found the Static Cultists at their relay tower -- they're in some kind of psychic trance!",
     "learned_about_umgah": "Have your Watchers learned what hijacked the Static Cultists' tower?",
@@ -105,15 +101,14 @@ ARILOU_WAVE3 = {
         "That relic was never a harmless translation crystal. Its core carries an imprint from the Dnyarri --\n"
         "the ancient psychic tyrants who once bent half the known spiral to their whim twenty thousand years ago.\n"
         "When the Ur-Quan broke their leash, the Precursors sealed the last resonant Echoes inside dormant relays.\n"
-        "Exposure to the Pale Drift's Bleed must have stripped the damper right off its mind!"
+        "Exposure to the Pale Drift's rift-shear must have stripped the damper right off its mind!"
     ),
     "what_do_about_tpet": "What should we do with an awakened Echo Translator carrying Dnyarri resonance?",
     "DANGEROUS_BUT_USEFUL": (
         "In normal space, a Dnyarri mind is poison -- a parasite that hollows out free will.\n"
-        "Yet inside the Pale Drift, where the Stillness erases minds through silence,\n"
-        "a relic that *forces* psychic resonance could crack the Iron Penitents' trance AND pierce the Threshold's hush!\n"
-        "Do NOT let it speak unshielded to your crew -- bind it with a Precursor Harmonic Dampener or keep it on a tight leash.\n"
-        "Master the Echo Translator and you hold a master-key to the Threshold.\n"
+        "Yet inside this strange frontier, where deep silence threatens to swallow living minds,\n"
+        "a relic that forces psychic resonance could crack hostile cordons where raw firepower fails.\n"
+        "Do NOT let it speak unshielded to your crew -- keep it behind Faraday shielding on a tight leash.\n"
         "Slip once, and Cargo Bay 3 will give the orders on your bridge."
     ),
     "what_give_me": "You said the Watchers still have gifts for our expedition. What are they?",
@@ -132,11 +127,11 @@ ARILOU_WAVE3 = {
     "ANGRY_SPACE_HELLO_1": (
         "We cannot read the fear behind your weapons lock, so we must assume raw human instinct.\n"
         "Perhaps we tuned your stubbornness a fraction too bright.\n"
-        "Will you really fire on the ones who opened the Pale Door for you?"
+        "Will you really fire on the ones who kept watch over Earth for millennia?"
     ),
     "ANGRY_SPACE_HELLO_2": (
         "Captain. You are swinging a torch inside a crystal lantern.\n"
-        "Lower your blasters before you shatter the only eddy holding the Bleed back.\n"
+        "Lower your blasters before you shatter a shelter you may desperately need.\n"
         "Please... breathe and reconsider."
     ),
     "lets_fight": "Save the poetry -- let's see how fast a Watcher skiff really dodges!",

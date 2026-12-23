@@ -10,10 +10,10 @@ Orz 'Double Camper', Trader Krell's Amber Contraband, Secret Laleel Confession, 
 WAVE8_LANDER_OVERLAYS = {
     "base/lander/energy/androsynth_ruins.txt": [
         (
-            "---- WITNESS LOG A -- WARDEN FILE 44-NULL (2138) ----\n"
+            "---- WITNESS LOG A -- WARDEN FILE 44-NULL ----\n"
             "FATIGUE BLACK BOX 1 RECOVERED! Lead-lined Faraday drive from the\n"
             "Frozen Ark contradicts Caretaker Laleel's gentle lighthouse story:\n"
-            "'ARILOU WARDEN ORDER 44-NULL (YEAR 2138). SIGNED: WARDEN LALEEL.\n"
+            "'ARILOU WARDEN ORDER 44-NULL (PRE-WAR ARCHIVE). SIGNED: WARDEN LALEEL.\n"
             "THREE EXPLORER SKIFFS BREACHED THE AMBER CEILING. RESCUE ABORTED.\n"
             "WELD BULKHEADS SHUT AND LEAVE THE NIGHTLIGHT AT MAXIMUM OUTPUT.'\n\n"
             "Laleel didn't retire out of exhaustion -- she locked crews inside\n"
@@ -23,9 +23,9 @@ WAVE8_LANDER_OVERLAYS = {
         (
             "---- WITNESS LOG A2 -- PRECURSOR SALVAGE INTERCEPT ----\n"
             "Encrypted Androsynth telemetry piggybacked on Warden 44-Null:\n"
-            "'Why did the Arilou panic in 2159? Because Earth salvaged the\n"
-            "wrecked Vanguard with Precursor relics and sent the Sa-Matra\n"
-            "veteran into the widening gap -- and Laleel waited with a net.'"
+            "'Why did the Arilou panic five years after the Sa-Matra fell? Because\n"
+            "Earth salvaged the wrecked Vanguard with Precursor relics and sent the\n"
+            "veteran captain into the widening gap -- and Laleel waited with a net.'"
         ),
         (
             "---- ARCHIVIST VANCE -- DETECTIVE BOARD CALLOUT ----\n"
@@ -37,11 +37,11 @@ WAVE8_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/burvixcaster.txt": [
         (
-            "---- WITNESS LOG B -- ARILOU 2155 PANIC & SECTION 4 ----\n"
+            "---- WITNESS LOG B -- ARILOU SA-MATRA PANIC & SECTION 4 ----\n"
             "FATIGUE BLACK BOX 2 RECOVERED! Two clashing feeds share this tape:\n"
-            "FEED 1 (ARILOU LONG-WATCH DISPATCH, 2155): 'CRITICAL BREACH! THE\n"
+            "FEED 1 (ARILOU LONG-WATCH DISPATCH): 'CRITICAL BREACH! THE\n"
             "SA-MATRA NOVA CRACKED THE QUASISPACE FLOOR! KEEP THE LANTERN\n"
-            "NIGHTLIGHT STEADY — IF THE HUMAN VANGUARD CROSSES, STAND WATCH!'\n\n"
+            "NIGHTLIGHT STEADY -- IF THE HUMAN VANGUARD CROSSES, STAND WATCH!'\n\n"
             "FEED 2 (KRAG AUDIT MEMO 99-B): 'THE STATIC CULT VIOLATED SECTION 4\n"
             "OF THE RIFT MAINTENANCE ACCORD! SHUTTING OFF THE SIPHON ABRUPTLY\n"
             "CRUSHES THE FRONTIER LIKE A TIN CAN!'\n"
@@ -53,7 +53,7 @@ WAVE8_LANDER_OVERLAYS = {
             "---- WITNESS LOG C -- PENITENT CROSS-EXAMINATION ----\n"
             "FATIGUE BLACK BOX 3 RECOVERED! This neutronium flight recorder\n"
             "contradicts BOTH Laleel's accusations and Vance's cynicism:\n"
-            "'TIMESTAMP 2158: KORRAK BARGE SECRETLY VENTED 400 TONS OF COOLANT\n"
+            "'RECENT CYCLE LOG: KORRAK BARGE SECRETLY VENTED 400 TONS OF COOLANT\n"
             "AT A LOSS TO KEEP THE LANTERN NIGHTLIGHT FROM CRACKING. FACTOR\n"
             "KRAG FILED IT AS SPOILED INVENTORY SO NO ONE WOULD CALL HIM KIND.\n"
             "SECOND ENTRY: STATIC CULT WHITE NOISE LITERALLY FORCED BACK SIX\n"
@@ -91,7 +91,7 @@ WAVE8_LANDER_OVERLAYS = {
             "---- ORZ PHASE MEMBRANE & THE 'DOUBLE CAMPER' ----\n"
             "The Iron Penitent Quarantine Patrol is cleared and the violet ORZ\n"
             "PHASE MEMBRANE rises from the Under-Space Door! The Orz are in\n"
-            "hilarious cosmic panic over your 2155 signature -- calling your\n"
+            "hilarious cosmic panic over your Sa-Matra signature -- calling your\n"
             "Mirror Vanguard Mk II a forbidden *DOUBLE CAMPER* who broke every\n"
             "safety rule of *BELOW*!\n\n"
             "DELIVER THIS MEMBRANE + 2 CONFLICTING BLACK BOXES TO ARCHIVIST\n"
@@ -142,8 +142,8 @@ WAVE8_DIALOGUE_OVERLAYS = {
         "ABOUT_US": (
             "I transfer 2,000 RU of salvaged loop telemetry to your ledger, drop\n"
             "the Shadow Spire's jamming shroud, and fade back into clean starlight.\n"
-            "Oh -- and if Trader Krell tries to sell you a scorched 2155 Vindicator\n"
-            "signet ring he fished out of the Amber Graveyard, BUY IT and show it\n"
+            "Oh -- and if Trader Krell mentions a scorched Vindicator bridge\n"
+            "signet he fished out of the Amber Graveyard, take it and show it\n"
             "to Caretaker Laleel. You deserve to hear her drop the plumbing jokes."
         ),
         "bye_wars_over": "Standing down weapons, Mirror Reyes. I'll quiet the Precursor core the right way.",
@@ -160,7 +160,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
     "ORZ_OVERRIDES": {
         "INIT_HELLO": (
             "OH!! NO NO NO -- *SQUEAK!* DO NOT POKE THE *GLASS* SO LOUDLY!\n"
-            "Wait... sniff-sniff... why are there TWO of your *funny 2155 smell*\n"
+            "Wait... sniff-sniff... why are there TWO of your *funny Sa-Matra smell*\n"
             "wearing the SAME *silver camper*?! One loud *camper* here, and one\n"
             "*folded camper* stuck sideways at Alpha Plumbline! You are a forbidden\n"
             "*DOUBLE CAMPER*!! That violates TWELVE fire codes of *BELOW*!!"
@@ -174,9 +174,9 @@ WAVE8_DIALOGUE_OVERLAYS = {
         "FRIENDLY_EXPLANATION": (
             "Let Orz explain with *small nervous fingers*! Normal *campers* only\n"
             "exist ONCE in *above space*! When you rebuilt your *broken camper*\n"
-            "out of *Precursor toys* after 2155, a *FOLDED CAMPER* copy of your\n"
-            "ship got stuck rattling Alpha Plumbline! Even the *sleepy teeth* in\n"
-            "the *amber museum* think a *double camper* is VERY RUDE!"
+            "out of *Precursor toys* after the *big boom*, a *FOLDED CAMPER* copy\n"
+            "of your ship got stuck rattling Alpha Plumbline! Even the *sleepy\n"
+            "teeth* in the *amber museum* think a *double camper* is VERY RUDE!"
         ),
         "SURE_LAND": (
             "YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!\n"
@@ -190,7 +190,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "Clear those *clanking Iron Penitents* off our *Under-Space Door* at\n"
             "Eta Ephemeris to grab our *Orz Phase Membrane*! Just don't let your\n"
             "*double camper* bounce through *QuasiSpace* too much -- every jump\n"
-            "dims another frontier star into *static* where your old 2155\n"
+            "dims another frontier star into *static* where your old\n"
             "*broken camper* still whispers on the radio!"
         ),
         "GENERAL_INFO_ALLY_2": (
@@ -198,7 +198,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "<% comm.getPoint(\"372.1, 261.9\", \"taalo protector\") %> -- and\n"
             "listen, *folded camper*: Trader Krell has been fishing shiny trash\n"
             "right out of the *amber museum*! Even the *Orz* don't steal from\n"
-            "a *double camper's* old 2155 wreck!"
+            "a *double camper's* old shattered wreck!"
         ),
         "GENERAL_INFO_ALLY_3": (
             "Inside *Under-Space*, sail quietly if your *Echo* is three or less\n"
@@ -223,29 +223,28 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "Lower your sub-space gain, Captain Reyes! A reputable Melnorme\n"
             "Bridge-Trader does not 'fence contraband' -- I curate orphaned assets\n"
             "recovered along the QuasiSpace sediment line! ...Oh, very well.\n"
-            "Since you caught me, take THIS piece gratis -- plus 1,000 RU as a\n"
-            "professional discretion rebate -- because frankly it creeps out my\n"
+            "Since you caught me, take THIS artifact gratis -- I am transferring it\n"
+            "straight to your Devices bay right now because frankly it creeps out my\n"
             "entire engineering deck.\n\n"
             "My grapple drones pulled this scorched Sol Fleet Command Signet out\n"
-            "of the Amber Graveyard last month. Read the serial laser-etched into\n"
-            "the inner band: 'VINDICATOR -- BRIDGE COMMAND -- 2155.' That's YOUR\n"
-            "destroyed original flagship, Captain. And look at the Arilou salvage\n"
-            "seal stamped right beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.'\n"
-            "Dock at The Lantern and ask Caretaker Laleel why her stamp is on\n"
-            "your dead ship's ring!"
+            "of the Amber Graveyard. Read the serial laser-etched into the inner\n"
+            "band: 'VINDICATOR -- BRIDGE COMMAND.' That is YOUR destroyed original\n"
+            "flagship, Captain. And look at the Arilou salvage seal stamped right\n"
+            "beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.' Dock at The Lantern and\n"
+            "ask Caretaker Laleel why her stamp is on your dead ship's ring!"
         ),
     },
 
     # -------------------------------------------------------------------------
-    # CARETAKER LALEEL: SECRET 2155 RELIC CONFRONTATION + KRELL TECH BRIEFING
+    # CARETAKER LALEEL: SECRET VINDICATOR SIGNET CONFRONTATION + TECH BRIEFING
     # -------------------------------------------------------------------------
     "STARBASE_OVERRIDES": {
-        "aliens_on_earth": "Krell fished my old 2155 Vindicator bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.",
+        "aliens_on_earth": "Krell fished my old Vindicator bridge signet out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.",
         "ABOUT_ALIENS_ON_EARTH": (
             "...Set the ring on the table, Captain Reyes. Let me turn the kettle\n"
             "off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'\n\n"
-            "Yes. In 2156 -- a year after you shattered the Sa-Matra -- pieces of\n"
-            "your original Vanguard fell straight through the cracked floor of\n"
+            "Yes. About a year after you shattered the Sa-Matra, pieces of your\n"
+            "original Vanguard fell straight through the cracked floor of\n"
             "QuasiSpace and froze in the Amber Graveyard. I was Warden Four back\n"
             "then. I went down in an unshielded skiff, pulled your bridge signet\n"
             "off the amber shelf, and stamped Order 44-Null over the whole incident\n"
@@ -261,19 +260,15 @@ WAVE8_DIALOGUE_OVERLAYS = {
         ),
         "ABOUT_MODULES": (
             "Our Arilou drydock fits basic starter salvage right away -- including\n"
-            "our DRIFT REFINERY (2,000 RU), which you MUST equip on a hull slot to\n"
-            "convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO!\n"
-            "Want the full 33-module Pale Drift arsenal -- Phase Needles, Railguns,\n"
-            "Prism Lances, Abyssal Maws, Phase Cloaks, Stealth Dampers, and Amber\n"
-            "Cores? Survey bio-data and Rare Worlds for Trader Krell and buy his\n"
-            "13 Tech Blueprints! And keep Echo 3 or lower to ghost past hunters!"
+            "our DRIFT REFINERY (2,000 RU), which you must equip on a hull slot to\n"
+            "convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO.\n"
+            "If you want stranger blueprints, keep an eye out near supergiant stars:\n"
+            "Melnorme traders still pass through this rim and barter rare tech."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Open OUTFIT VANGUARD to fit our\n"
-            "Arilou DRIFT REFINERY so your cargo hold can convert mined minerals\n"
-            "into HyperSpace fuel in deep space! Trade bio-data and Rainbow,\n"
-            "Diamond, and Black Worlds with Trader Krell to unlock new blueprints,\n"
-            "and mount Stealth Dampers (Echo 3 or lower) to slip past hunters."
+            "Arilou DRIFT REFINERY if you haven't already, offload any Drift ore\n"
+            "you've gathered, or check our dockyard bays."
         ),
     },
 
@@ -288,7 +283,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "in the Pale Drift is hiding half the story."
         ),
         "HELLO_BEFORE_AMBUSH_2": (
-            "Frozen Ark's Box #1 exposes Laleel's 2138 Warden cover-up. Dead\n"
+            "Frozen Ark's Box #1 exposes Laleel's pre-war Warden cover-up. Dead\n"
             "Relay's Box #2 catches the Arilou panicking over your salvaged\n"
             "Precursor ship right beside Krag's Section 4 audit. And Penitent\n"
             "Wreck's Box #3 proves Krag secretly cooled The Lantern at a loss while\n"
@@ -312,7 +307,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "Under-Space hunters lose lock past 150 units -- AND your own Mirror\n"
             "Vanguard at Alpha Plumbline will actually talk instead of shooting!\n"
             "And don't ignore dimmed static stars on your chart -- there's real\n"
-            "2155 salvage hidden under that white noise."
+            "Vindicator salvage hidden under that white noise."
         ),
     },
 
@@ -445,7 +440,7 @@ FACTION_EPILOGUES = [
                 "heading": "THE LULLABY TRUCE:\nQUIET BELOW",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou chose neither blast nor wall\n-- you chose the Cult's lullaby.", 3800),
-                    ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, quieting your 2155 keel.", 3800),
+                    ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, quieting your Precursor keel.", 3800),
                 ],
             },
             {

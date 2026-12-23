@@ -210,7 +210,7 @@ manifests -- or at least enough ore to balance my pressure-bleed ledger.
 
 #(SSQ_TRADE_WORLD_HELLO_2)	druuge-039.ogg
 Oh, wonderful -- the Sa-Matra celebrity himself! Try not to hum at
-2155 pitch near my smelting scales; it throws off the tare weight.
+that weird rift pitch near my smelting scales; it throws off the tare weight.
 
 #(SSQ_TRADE_WORLD_HELLO_3)	druuge-040.ogg
 Factor Krag speaking. Before you lecture me about cosmic horror, kindly

@@ -47,14 +47,14 @@ Mk II hull or taste our squelch cones!
 
 #(UNKNOWN_ZOMBIE_HELLO_4)	umgah-011.ogg
 BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.
-Why does your salvaged Precursor hull hum with a 2155 note, stranger?!
+Why does your salvaged Precursor hull hum with a Sa-Matra note, stranger?!
 
 #(DESTROY_INTERFERER_1)	umgah-012.ogg
 NOISY PRECURSOR HULL ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE
 RELAY DRONES -- PROTECT THE STATIC BEFORE BELOW HEARS US!
 
 #(DESTROY_INTERFERER_2)	umgah-013.ogg
-STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR 2155 ECHO IS
+STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR SA-MATRA ECHO IS
 SHATTERING A CENTURY OF QUIET!
 
 #(DESTROY_INTERFERER_3)	umgah-014.ogg
@@ -298,13 +298,13 @@ LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN
 THAT PRECURSOR KEEL IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!
 
 #(we_vindicator)
-We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra in 2155.
+We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra.
 
 #(GOOD_FOR_YOU_1)	umgah-049.ogg
 KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE SA-MATRA VETERAN!! You
-shattered the fortress in 2155 and rebuilt your flagship out of raw
-Precursor relics! Every signal off your hull is screaming your address
-straight down into the amber graveyard!
+shattered that fortress five years ago and rebuilt your flagship out of
+raw Precursor relics! Every signal off your hull is screaming your
+address straight down into the amber graveyard!
 
 #(come_in_peace)
 We came to fix the Pale Door, not pick a fight with radio monks.
@@ -351,5 +351,5 @@ Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the S
 We'll hold fire while we analyze your signal. Clear channel.
 
 #(GOODBYE_ZOMBIE)	umgah-054.ogg
-SHHH-- CLOSE THE CHANNEL GENTLY! AND STOP HUMMING AT 2155 PITCH!
+SHHH-- CLOSE THE CHANNEL GENTLY! AND STOP HUMMING AT THAT RIFT PITCH!
 

@@ -833,7 +833,7 @@ ArilouSpaceTransition (void)
 	{
 		PD5_CLR (PD5_ENTERING_UNDERSPACE);
 		PD5_SET (PD5_IN_UNDERSPACE);
-		PD5_AdvanceSilence (1, "underspace_plunge");
+		PD5_OnRiftJumpSilenceCheck (TRUE);
 		SET_GAME_STATE (PORTAL_COUNTER, 0);
 		SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
 		/* Spawn right near the Under-Space Return Rift (500.0 : 482.0) */
@@ -845,9 +845,9 @@ ArilouSpaceTransition (void)
 
 	if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 	{
-		// From HyperSpace to QuasiSpace — Moral Clock: QuasiSpace jumps rattle the amber floor!
+		// From HyperSpace to QuasiSpace — Moral Clock: repeated portal tears slowly dim frontier stars
 		PD5_CLR (PD5_IN_UNDERSPACE);
-		PD5_AdvanceSilence (1, "quasispace_jump");
+		PD5_OnRiftJumpSilenceCheck (FALSE);
 		GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (QUASI_SPACE_X);
 		GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (QUASI_SPACE_Y);
 		if (GET_GAME_STATE (PORTAL_COUNTER) == 0)

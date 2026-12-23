@@ -305,7 +305,6 @@ AllianceInfo (RESPONSE_REF R)
 	{
 		NPCPhrase (ABOUT_SHOFIXTI);
 		AllianceMask |= ALLIANCE_SHOFIXTI;
-		SetHomeworldKnown (SHOFIXTI_HOME);
 	}
 	else if (PLAYER_SAID (R, yehat))
 	{
@@ -333,17 +332,17 @@ AllianceInfo (RESPONSE_REF R)
 		AllianceMask |= ALLIANCE_SYREEN;
 	}
 
-	if (!(AllianceMask & ALLIANCE_SHOFIXTI))
-		Response (shofixti, AllianceInfo);
-	if (!(AllianceMask & ALLIANCE_YEHAT))
-		Response (yehat, AllianceInfo);
 	if (!(AllianceMask & ALLIANCE_ARILOU))
 		Response (arilou, AllianceInfo);
-	if (!(AllianceMask & ALLIANCE_CHENJESU))
+	if (!(AllianceMask & ALLIANCE_SHOFIXTI) && CheckSphereTracking (UTWIG_SHIP))
+		Response (shofixti, AllianceInfo);
+	if (!(AllianceMask & ALLIANCE_YEHAT) && CheckSphereTracking (URQUAN_SHIP))
+		Response (yehat, AllianceInfo);
+	if (!(AllianceMask & ALLIANCE_CHENJESU) && CheckSphereTracking (CHMMR_SHIP))
 		Response (chenjesu, AllianceInfo);
-	if (!(AllianceMask & ALLIANCE_MMRNMHRM))
+	if (!(AllianceMask & ALLIANCE_MMRNMHRM) && CheckSphereTracking (SUPOX_SHIP))
 		Response (mmrnmhrm, AllianceInfo);
-	if (!(AllianceMask & ALLIANCE_SYREEN))
+	if (!(AllianceMask & ALLIANCE_SYREEN) && CheckSphereTracking (SYREEN_SHIP))
 		Response (syreen, AllianceInfo);
 	Response (enough_alliance, AlienRaces);
 }
@@ -389,7 +388,6 @@ HierarchyInfo (RESPONSE_REF R)
 	{
 		NPCPhrase (ABOUT_ANDROSYNTH);
 		HierarchyMask |= HIERARCHY_ANDROSYNTH;
-		SetHomeworldKnown (ANDROSYNTH_HOME);
 	}
 	else if (PLAYER_SAID (R, ilwrath))
 	{
@@ -402,19 +400,20 @@ HierarchyInfo (RESPONSE_REF R)
 		HierarchyMask |= HIERARCHY_VUX;
 	}
 
-	if (!(HierarchyMask & HIERARCHY_URQUAN))
+	if (!(HierarchyMask & HIERARCHY_URQUAN) && CheckSphereTracking (URQUAN_SHIP))
 		Response (urquan, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_MYCON))
+	if (!(HierarchyMask & HIERARCHY_MYCON) && CheckSphereTracking (BLACK_URQUAN_SHIP))
 		Response (mycon, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_SPATHI))
+	if (!(HierarchyMask & HIERARCHY_SPATHI)
+			&& (GET_GAME_STATE (FOUND_PLUTO_SPATHI) || CheckSphereTracking (SPATHI_SHIP)))
 		Response (spathi, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_UMGAH))
+	if (!(HierarchyMask & HIERARCHY_UMGAH) && CheckSphereTracking (UMGAH_SHIP))
 		Response (umgah, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_ANDROSYNTH))
+	if (!(HierarchyMask & HIERARCHY_ANDROSYNTH) && CheckSphereTracking (SYREEN_SHIP))
 		Response (androsynth, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_ILWRATH))
+	if (!(HierarchyMask & HIERARCHY_ILWRATH) && CheckSphereTracking (ORZ_SHIP))
 		Response (ilwrath, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_VUX))
+	if (!(HierarchyMask & HIERARCHY_VUX) && CheckSphereTracking (DRUUGE_SHIP))
 		Response (vux, HierarchyInfo);
 	Response (enough_hierarchy, AlienRaces);
 }
@@ -426,6 +425,15 @@ AlienRaces (RESPONSE_REF R)
 #define RACES_HIERARCHY (1 << 1)
 #define RACES_OTHER (1 << 2)
 	static BYTE RacesMask = 0;
+	BOOLEAN hasEncounteredOuter = (
+			CheckSphereTracking (URQUAN_SHIP)
+			|| CheckSphereTracking (BLACK_URQUAN_SHIP)
+			|| GET_GAME_STATE (FOUND_PLUTO_SPATHI)
+			|| CheckSphereTracking (SPATHI_SHIP)
+			|| CheckSphereTracking (UMGAH_SHIP)
+			|| CheckSphereTracking (SYREEN_SHIP)
+			|| CheckSphereTracking (ORZ_SHIP)
+			|| CheckSphereTracking (DRUUGE_SHIP));
 
 	if (PLAYER_SAID (R, alien_races))
 	{
@@ -452,7 +460,7 @@ AlienRaces (RESPONSE_REF R)
 	{
 		Response (what_about_alliance, AllianceInfo);
 	}
-	if (!(RacesMask & RACES_HIERARCHY))
+	if (!(RacesMask & RACES_HIERARCHY) && hasEncounteredOuter)
 	{
 		Response (what_about_hierarchy, HierarchyInfo);
 	}
@@ -514,7 +522,6 @@ AncientHistory (RESPONSE_REF R)
 {
 #define ANCIENT_PRECURSORS (1 << 0)
 #define ANCIENT_RACES (1 << 1)
-#define ANCIENT_EARTH (1 << 2)
 	static BYTE AncientMask = 0;
 
 	if (PLAYER_SAID (R, ancient_history))
@@ -532,18 +539,11 @@ AncientHistory (RESPONSE_REF R)
 		NPCPhrase (ABOUT_OLD_RACES);
 		AncientMask |= ANCIENT_RACES;
 	}
-	else if (PLAYER_SAID (R, aliens_on_earth))
-	{
-		NPCPhrase (ABOUT_ALIENS_ON_EARTH);
-		AncientMask |= ANCIENT_EARTH;
-	}
 
 	if (!(AncientMask & ANCIENT_PRECURSORS))
 		Response (precursors, AncientHistory);
 	if (!(AncientMask & ANCIENT_RACES))
 		Response (old_races, AncientHistory);
-	if (!(AncientMask & ANCIENT_EARTH))
-		Response (aliens_on_earth, AncientHistory);
 	Response (enough_ancient, TellHistory);
 }
 
@@ -1287,7 +1287,7 @@ DiscussDevices (BOOLEAN TalkAbout)
 				}
 				break;
 			case DESTRUCT_CODE_DEVICE:
-				if (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP)
+				if (PD8_HAS (PD8_KRELL_RELIC)
 						&& !GET_GAME_STATE (DISCUSSED_DESTRUCT_CODE))
 				{
 					pStr = ABOUT_DESTRUCT;
@@ -1740,11 +1740,23 @@ static void
 DoLanternChassisBay (RESPONSE_REF R)
 {
 	static UNICODE sb_eq[PD9_NUM_CHASSIS][128];
+	static UNICODE sb_view[128];
 	static UNICODE sb_back[64];
 	UNICODE detail[384];
 	int i, active;
 
-	if (R >= 0x7201 && R <= 0x7204)
+	if (R == 0x7208)
+	{
+		const PD9ChassisInfo *ci;
+		PD9_ShowBlueprintViewer (PD9_GetActiveChassis ());
+		ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
+		NPCPhrase (NORMAL_HELLO_B);
+		snprintf (detail, sizeof detail,
+				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
+	else if (R >= 0x7201 && R <= 0x7204)
 	{
 		int target = (int)(R - 0x7201);
 		if (PD9_SetActiveChassis (target))
@@ -1753,10 +1765,10 @@ DoLanternChassisBay (RESPONSE_REF R)
 			UNICODE banner[48];
 			NPCPhrase (NORMAL_HELLO_A);
 			snprintf (detail, sizeof detail,
-					"\nLantern drydock complete -- modules and crew transferred to %s (%s). %s. Echo: %d/10.",
+					"\nLantern drydock fabrication complete -- modules, cargo, and crew commissioned aboard %s (%s). %s. Echo: %d/10.",
 					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
 			SpliceTrack (NULL, detail, NULL, NULL);
-			snprintf (banner, sizeof banner, "HULL: %s (ECHO %d)",
+			snprintf (banner, sizeof banner, "BUILT: %s (ECHO %d)",
 					ci->shortName, PD5_GetEchoLevel ());
 			DrawSISMessage (banner);
 		}
@@ -1766,10 +1778,14 @@ DoLanternChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 unlocked. Buy Wraith-Drifter from Trader Krell, find Aegis on a Black World, and Prism on a Diamond World!",
+				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Buy or recover hull blueprints out in the Drift, then build and commission them here.",
 				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
+
+	snprintf (sb_view, sizeof sb_view,
+			"Inspect Ship Blueprints (Interactive Schematic Viewer).");
+	DoResponsePhrase (0x7208, DoLanternChassisBay, sb_view);
 
 	active = PD9_GetActiveChassis ();
 	for (i = 0; i < PD9_NUM_CHASSIS; ++i)
@@ -1778,7 +1794,7 @@ DoLanternChassisBay (RESPONSE_REF R)
 		{
 			const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
 			snprintf (sb_eq[i], sizeof sb_eq[i],
-					"Refit flagship as %s (%s).", ci->name, ci->perkSummary);
+					"Build and commission %s (%s).", ci->name, ci->perkSummary);
 			DoResponsePhrase ((RESPONSE_REF)(0x7201 + i), DoLanternChassisBay, sb_eq[i]);
 		}
 	}

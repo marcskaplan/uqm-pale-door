@@ -2723,7 +2723,7 @@ PlanetSide (POINT planetLoc)
 		else
 		{
 			DrawSISMessage (PD8_GetStaticPhantomHail (sslot));
-			DrawStatusMessage ("2155 STATIC");
+			DrawStatusMessage ("ECHO STATIC");
 		}
 	}
 

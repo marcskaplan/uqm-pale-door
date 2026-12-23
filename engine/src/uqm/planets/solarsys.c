@@ -2292,7 +2292,7 @@ ResetSolarSys (void)
 		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
 		const char *hail = PD8_GetStaticPhantomHail (sslot);
 		DrawSISMessage (hail);
-		DrawStatusMessage ("2155 HAIL");
+		DrawStatusMessage ("ECHO HAIL");
 	}
 }
 

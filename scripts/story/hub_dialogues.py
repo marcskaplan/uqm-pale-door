@@ -17,64 +17,61 @@ COMMANDER_OVERRIDES = {
     "STARBASE_IS": (
         "This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,\n"
         "keeping watch on this side of the Pale Door for reasons my elders prefer to keep\n"
-        "quiet. Only your Precursor-rebuilt flagship came through the 2159 rift!\n"
+        "quiet. Only your Precursor-rebuilt flagship came through the rift!\n"
         "Before you depart, open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY\n"
         "so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!\n"
         "Two Arilou Skiffs are already flying your wing."
     ),
     "HAPPENED_TO_EARTH": (
-        "I know your ship, Captain -- and your record against the Ur-Quan and Sa-Matra.\n"
-        "Something ancient -- something we call the Stillness, the Voice of Below -- is bleeding into QuasiSpace.\n"
-        "Watch the dark Stillness Sphere expanding on your StarMap: whole civilizations inside it go Numb,\n"
-        "losing memory and will. Every Harmonic Anchor you restore physically pushes the Stillness back!"
+        "I know your hull, Captain -- and your record against the Ur-Quan and Sa-Matra.\n"
+        "After that blast left a widening rift in empty space, Earth salvaged your old\n"
+        "Precursor flagship wreck to build Vanguard Mk II -- and sent you to investigate."
     ),
     "URQUAN_LEFT": (
-        "To seal the Bleed -- and reopen the Long Door Home to Sol -- follow three clear opening leads:\n"
-        "1) Equip our Arilou DRIFT REFINERY in OUTFIT VANGUARD so you can refine ore into fuel in deep space.\n"
-        "2) Trade wildlife scans & Rare Worlds with Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %> for tech blueprints.\n"
-        "3) Seek the Mycelid Chorus at <% comm.getStarName(\"Cunning\", \"supox\") %> and the Veshari at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>\n"
-        "to begin restoring the Five Harmonic Anchors! Tell me, Captain -- how do we answer this darkness?"
+        "Something about your ship answered the rift, pulled Vanguard Mk II through alone,\n"
+        "and closed behind you. Before you venture far, equip our Arilou DRIFT REFINERY\n"
+        "so your cargo bay can refine mined ore into fuel. And keep an eye out around\n"
+        "supergiant stars -- Melnorme traders still wander this part of space."
     ),
     "cook_their_butts": (
-        "Forty thousand light-years from home? Fine -- let's light up the Drift and kick the Stillness back Below!"
+        "Forty thousand light-years from home? Fine -- let's chart this frontier and blast our own way back!"
     ),
     "overthrow_evil_aliens": (
-        "We will outthink the Bleed, Laleel. Ride QuasiSpace, gather the Five Anchors, and learn every secret this Drift hides."
+        "We will keep our eyes open, chart these stars carefully, and find a way back to Sol."
     ),
     "annihilate_those_monsters": (
-        "We unite the lost races of the Pale Drift, forge a fleet worthy of the Precursors, and seal the Threshold for good."
+        "We gather whatever allies and tech we can out here, build a strong fleet, and fight our way home."
     ),
     "COOK_BUTTS": (
         "Ha! That right there -- that reckless human grit -- is exactly what this quiet frontier needs!\n"
-        "The Stillness has no idea what just fell through its ceiling."
+        "This side of space has no idea what just fell through its ceiling."
     ),
     "OVERTHROW_ALIENS": (
-        "Cunning and patient. Good. In a region where curiosity itself can attract the Voice of Below,\n"
-        "a careful Captain uses QuasiSpace wisely and keeps both crew and mind intact."
+        "Cunning and patient. Good. Out here, where the wrong kind of noise draws unwelcome attention,\n"
+        "a careful Captain charts every lane and keeps both crew and ship intact."
     ),
     "KILL_MONSTERS": (
         "Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refit bays are yours, Captain."
     ),
     "THIS_MAY_SEEM_SILLY": (
-        "Before you cast off into the Pale Drift, Captain, our beacon needs a banner to broadcast\n"
-        "to every survivor, trader, and splinter-fleet listening in the dark.\n"
-        "What shall we name this new coalition beyond the Pale Door?"
+        "Before you cast off into the Pale Drift, Captain, our station registry needs a name\n"
+        "for your expedition flag. What shall we call this venture beyond the Pale Door?"
     ),
     "name_1": "The Pale Watch!",
     "name_2": "The Lantern Accord!",
     "name_3": "The Resonance Fleet!",
     "name_4": "The Drift Vanguard!",
     "OK_THE_NAFS": (
-        "The Pale Watch. A steady flame against the Numbness. I like the sound of that, Captain."
+        "The Pale Watch. A steady flame in an uncharted dark. I like the sound of that, Captain."
     ),
     "OK_THE_CAN": (
-        "The Lantern Accord. A beacon for every civilization stranded in the quiet dark. Well chosen."
+        "The Lantern Accord. A welcoming name for travelers lost on this side of the rift. Well chosen."
     ),
     "OK_THE_UFW": (
-        "The Resonance Fleet. Let the Voice of Below hear us singing all the way to the Threshold!"
+        "The Resonance Fleet. Let's hope the neighbors appreciate a bold tune when you hail them!"
     ),
     "OK_THE_NAME_IS_EMPIRE": (
-        "The Drift Vanguard! Bold, noisy, and impossible to forget. That will certainly rattle the Stillness."
+        "The Drift Vanguard! Bold, noisy, and impossible to forget. That will certainly turn heads out here."
     ),
     "STARBASE_WILL_BE_READY": (
         "The Lantern's shipyard, outfitters, and mineral smelters are open now -- no need to redock!\n"
@@ -82,8 +79,8 @@ COMMANDER_OVERRIDES = {
         "cargo bay can refine mined minerals straight into HyperSpace fuel inside MANIFEST -> CARGO!"
     ),
     "VERY_IMPRESSIVE": (
-        "Magnificent flying, Captain! The Lantern's harmonic array is locked in and ready.\n"
-        "Now tell me -- how do we take the fight to the Stillness?"
+        "Magnificent flying, Captain! The Lantern's docking array is locked in and ready.\n"
+        "Now tell me -- how do you plan to tackle this uncharted frontier?"
     ),
     "goodbye_commander": "Farewell, Caretaker Laleel.",
 }
@@ -109,11 +106,11 @@ STARBASE_OVERRIDES = {
     "NORMAL_GOODBYE_B": "Bring back plenty of Drift ore, Captain.",
     "NORMAL_GOODBYE_C": "Return before the mist thickens, Captain.",
     "NORMAL_GOODBYE_D": "Fair winds through the Pale Drift, Captain.",
-    "NORMAL_GOODBYE_E": "Try not to stare too long into the Still Zones, Captain.",
+    "NORMAL_GOODBYE_E": "Keep your sensors wide open out past the outer rim, Captain.",
     "NORMAL_GOODBYE_F": "The Lantern's beacon will stay lit for you, Captain.",
-    "NORMAL_GOODBYE_G": "Give the Voice of Below something noisy to chew on, Captain.",
+    "NORMAL_GOODBYE_G": "Bring back a few good stories from the outer stars, Captain.",
     "NORMAL_GOODBYE_H": "Watch the horizon, Captain.",
-    "LIGHT_LOAD_A": "Every ton of Drift ore strengthens the Vanguard against the Bleed, Captain.",
+    "LIGHT_LOAD_A": "Every ton of Drift ore helps rebuild the Vanguard, Captain.",
     "LIGHT_LOAD_B": "A modest haul this run, Captain, but the smelters welcome it.",
     "LIGHT_LOAD_C0": "Another light load, Captain.",
     "LIGHT_LOAD_C1": "Still, every crystal shard keeps the Lantern's tether burning.",
@@ -126,24 +123,24 @@ STARBASE_OVERRIDES = {
     "MEDIUM_LOAD_C": "Much appreciated, Captain.",
     "MEDIUM_LOAD_D": "Keep that ore flowing, Captain.",
     "MEDIUM_LOAD_E": "A respectable haul, Captain. Just imagine what an extra cargo bay would bring.",
-    "MEDIUM_LOAD_F": "Good work, Captain -- we will convert every gram into Anchor-grade upgrades.",
+    "MEDIUM_LOAD_F": "Good work, Captain -- we will convert every gram into flagship upgrades.",
     "MEDIUM_LOAD_G": "A fair Drift harvest, Captain.",
     "HEAVY_LOAD_A": "Magnificent haul, Captain! The Lantern shines brighter already!",
     "HEAVY_LOAD_B": "Now THAT is what I call a mother lode, Captain!",
     "HEAVY_LOAD_C": "Extraordinary work, Captain!",
     "HEAVY_LOAD_D": "Whoa, Captain -- your cargo bays are practically singing under that weight!",
-    "HEAVY_LOAD_E": "Keep bringing hauls like this, Captain, and the Vanguard will outshine any Void-Shard!",
+    "HEAVY_LOAD_E": "Keep bringing hauls like this, Captain, and the Vanguard will outshine anything in the Drift!",
     "HEAVY_LOAD_F": "Superb piloting and prospecting, Captain.",
-    "HEAVY_LOAD_G": "Pure Resonance fuel, Captain! Let us turn this ore into starship steel.",
+    "HEAVY_LOAD_G": "Pure starship alloy, Captain! Let us turn this ore into hull steel.",
     "STARBASE_IS_READY": (
         "The Lantern's Precursor cradles are completely calibrated to the <% state.sis.getShipName() %>.\n"
         "Open OUTFIT VANGUARD to equip our Arilou DRIFT REFINERY so your cargo bay can refine\n"
         "minerals into fuel in deep space, commission escorts, or offload ore for RU anytime."
     ),
     "WHAT_KIND_OF_INFO": "Certainly, Captain. What corner of the Pale Drift shall we examine?",
-    "WHICH_FUNCTION": "The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish fuel and crew, and analyze Precursor Anchors.",
-    "WHICH_HISTORY": "What part of the Drift's history -- or The Lantern's vigil -- do you want to review?",
-    "WHICH_MISSION": "What aspect of sealing the Bleed and reopening the Long Door Home shall we discuss?",
+    "WHICH_FUNCTION": "The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish fuel and crew, and analyze relics you recover.",
+    "WHICH_HISTORY": "What part of the frontier's history -- or The Lantern's vigil -- do you want to review?",
+    "WHICH_MISSION": "What part of your expedition across this frontier shall we discuss?",
     "OK_NO_NEED_INFO": "Understood, Captain. Anything else before you undock?",
     "ABOUT_FUEL": (
         "The Lantern's siphon taps Lantern Prime's corona directly, providing pure HyperSpace fuel.\n"
@@ -155,17 +152,17 @@ STARBASE_OVERRIDES = {
         "Your Precursor flagship is modular by design. Our Arilou drydock starts with thrusters,\n"
         "turning jets, cargo bays, crew pods, fuel tanks, Rift Repeaters, and our signature\n"
         "DRIFT REFINERY (required to refine mined elements into fuel inside MANIFEST -> CARGO!).\n"
-        "Trade bio-data and Rare Worlds with Trader Krell to unlock all 33 Pale Drift modules!"
+        "If you want stranger blueprints, watch for Melnorme vessels around supergiant stars."
     ),
     "ABOUT_CREW": (
         "Dedicated Arilou technicians and rescued Drift spacers are stationed aboard The Lantern,\n"
         "ready to crew the <% state.sis.getShipName() %> and your escort wing.\n"
-        "Remember: every crew member you bring home alive adds stubborn willpower against the Numbness."
+        "Keep every crew member alive, Captain -- this frontier is long and unforgiving."
     ),
     "ABOUT_SHIPS": (
-        "Our automated Precursor dockyard can construct any allied ship class once that faction shares its schematics.\n"
-        "You already have Arilou Skiffs unlocked; winning over the Veshari, Mycelids, Androsynth Echoes,\n"
-        "and Iron Penitents will give you a fleet capable of storming the Threshold itself."
+        "Our automated dockyard can construct any allied escort hull once a civilization agrees\n"
+        "to share its schematics. For now you have two Arilou Skiffs flying your wing --\n"
+        "earn friends out in the Drift and our slipways will expand."
     ),
     "ABOUT_RU": (
         "Every ton of ore you offload here is converted into Resource Units (RU) inside the Lantern's fabricators.\n"
@@ -178,119 +175,127 @@ STARBASE_OVERRIDES = {
     ),
     "ABOUT_LIFE": (
         "The Lantern doesn't pay RU for biological specimens -- we need metals for the shipyard.\n"
-        "HOWEVER, Trader Krell's Melnorme Bridge-Ship pays handsomely in Bridge Credits for Pale Drift lifeform data\n"
-        "and Precursor Beacon (Rainbow World) coordinates!"
+        "Still, the Melnorme are known to wander this region and anchor near supergiant stars.\n"
+        "If they haven't changed their habits, they'll gladly barter for strange lifeform scans."
     ),
     "GET_MINERALS": (
         "Mine nearby mineral-rich worlds first to upgrade your Vanguard's thrusters, fuel tanks, and cargo bays.\n"
-        "A fast ship with deep fuel reserves can explore the entire Pale Drift without ever getting stranded."
+        "A fast ship with deep fuel reserves can explore the entire frontier without ever getting stranded."
     ),
     "ABOUT_ALIENS": (
-        "Every civilization in the Pale Drift has survived the Stillness in a different way.\n"
-        "The Veshari use crystal song; the Korrak hoard scrap; the Mycelids root their memories in soil;\n"
-        "the Androsynth Echoes hide in lead bunkers; and the Iron Penitents keep an eternal vigil.\n"
-        "Speak first whenever you can -- diplomacy unlocks the Harmonic Anchors."
+        "Space out here isn't empty, Captain, though I won't pretend I know everyone who is still\n"
+        "awake behind the mist. Speak first whenever an unfamiliar ship hails you -- every survivor\n"
+        "out in this Drift has their own story and their own scars."
     ),
     "MUST_DEFEAT": (
-        "We cannot simply outshoot the Voice of Below, Captain. The Stillness is a fissure in reality itself.\n"
-        "To seal the Bleed and reopen the Long Door Home, we must recover the Five Harmonic Anchors,\n"
-        "forge a resonant counter-charge around the Harmonic Core, break through the Void-Shard guards,\n"
-        "and detonate the Resonance Pulse inside the Threshold itself."
+        "Whatever is creeping across these outer stars isn't an ordinary empire you can simply outshoot.\n"
+        "Stars are dimming, old signals are going quiet, and the gap that swallowed your ship slammed shut.\n"
+        "Explore the rim, gather allies, and piece together what lies behind the Pale Door."
     ),
     "DEFEAT_LIKE_SO": (
-        "Three pillars will win this campaign: first, an upgraded Vanguard with maxed thrusters, dynamos, and weapons;\n"
-        "second, an alliance of Drift factions to unlock the Five Harmonic Anchors;\n"
-        "and third, the amplified Harmonic Core to collapse the Threshold tear for good."
+        "Three things keep a captain alive out here: a well-refitted flagship, trustworthy allies\n"
+        "among whoever still sails these stars, and patience enough to follow the trail of clues\n"
+        "left behind by older travelers."
     ),
     "FIND_URQUAN": (
-        "The Iron Penitents and Stillness Void-Shards both patrol near the Threshold.\n"
-        "Trader Krell's Melnorme intelligence network and the Arilou Watchers can pinpoint their constellations."
+        "Long-range sensors can't pierce the deep rim clearly anymore, Captain.\n"
+        "Chart the neighboring constellations yourself -- and if you cross paths with Melnorme\n"
+        "traders near supergiant stars, they sometimes sell rumors and star charts."
     ),
     "FIGHT_URQUAN": (
-        "Stillness Void-Shards are terrifyingly fast and unleash an expanding hush-nova up close.\n"
-        "Never brawl one head-on in an un-upgraded hull: invest in thrusters, point-defense lasers,\n"
-        "and agile allied escorts like Veshari Resonators or Arilou Skiffs."
+        "Hostile vessels out on the outer rim hit far harder than anything in a quiet core system.\n"
+        "Never charge blindly into unknown territory in a bare hull: invest in thrusters,\n"
+        "point-defense, and agile escort ships first."
     ),
     "ALLY_LIKE_SO": (
-        "Follow our five Anchor trails in order:\n"
-        "1) Fire your Pale Door Key into QuasiSpace to visit the Arilou Watchers at Falayalaralfali.\n"
-        "2) Meet the Mycelids at <% comm.getStarName(\"Cunning\", \"supox\") %> & Veshari at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>.\n"
-        "3) Aid Archivist Vance's Androsynth Echoes at <% comm.getStarName(\"Threshold Key\", \"syreen\") %> and visit Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>!"
+        "Start close to home, Captain: survey the neighboring constellations, check out strange\n"
+        "distress signals, and keep an eye out near supergiant stars where Melnorme traders drift.\n"
+        "One lead out here always seems to point to the next."
     ),
     "STRONG_LIKE_SO": (
-        "Mine exotic worlds for RU, trade bio-scans to Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %> for Precursor hull tech,\n"
-        "and unlock allied shipyards by helping the factions of the Pale Drift."
+        "Mine rich worlds for RU to refit your drives, tanks, and Drift Refinery here at The Lantern,\n"
+        "and watch for Melnorme vessels near supergiant stars if you're looking for stranger\n"
+        "blueprints or deep-space intelligence."
     ),
     "ABOUT_OTHER": (
-        "Several outer constellations near <% comm.getConstellation(\"Coilreach\", \"pkunk\") %>, "
-        "<% comm.swapIfSeeded(\"directly coreward \", \"near the \") %>"
-        "<% comm.getConstellation(\"Lanthorn\", \"zoqfot\") %>"
-        "<% comm.swapIfSeeded(\" Lattice\", \" constellation\") %>, and "
-        "<% comm.getConstellation(\"Shifting\", \"thraddash\") %> went completely quiet before we arrived.\n"
-        "Their worlds now hold only silent Precursor ruins -- including the Crystal Spindle at <% comm.getStarName(\"Beta Coilreach\", \"pkunk\") %>\n"
-        "and the Resonance Helix at <% comm.getStarName(\"Iota Shifting\", \"aqua helix\") %>!"
+        "The star-lanes beyond this system are largely uncharted to our sensors now -- whole\n"
+        "sectors have gone eerily quiet over the centuries. I do know the Melnorme still roam\n"
+        "out here, usually anchoring near supergiant stars to trade. Beyond that, Captain,\n"
+        "you'll have to see the frontier with your own eyes."
     ),
     "ABOUT_SHOFIXTI": (
-        "The old outpost near <% comm.getStarName(\"Iota Wyrmdrift\", \"shofixti\") %> fell silent to the Bleed long ago.\n"
-        "Focus on our living allies across the Pale Drift instead, Captain."
+        "The Veshari bell-makers! Crystalline artisans who answer the silence with resonant music.\n"
+        "If you've met them, Captain, listen carefully to what they've lost -- their craft\n"
+        "runs deeper than simple ornament."
     ),
     "ABOUT_YEHAT": (
-        "Those ancient star-lanes fell silent before the fatigue-storm. Only empty ruins remain out there now."
+        "The Iron Penitents -- Ur-Quan who wandered far from the old Orion doctrines.\n"
+        "They guard these outer lanes like grim wardens. Tread respectfully around their dreadnoughts;\n"
+        "not every battle out here is won with cannons."
     ),
     "ABOUT_ARILOU": (
-        "My own people, Captain -- and I will not lie to you about us.\n"
-        "Fire your Pale Door Key in HyperSpace to visit Falayalaralfali inside QuasiSpace.\n"
-        "Bring them the Anchor Core from <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> to cut your Key cost to 1 fuel\n"
-        "and claim the Precursor Flare Stabilizer!"
+        "My own people, Captain? We've tended quiet waystations out beyond charted star-lanes\n"
+        "for longer than Earth has had written history. Why we built The Lantern out here is an\n"
+        "old council matter my elders prefer left undisturbed."
     ),
     "ABOUT_CHENJESU": (
-        "In the Pale Drift, the ancient crystalline Lattice Architects sleep in stasis at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %>.\n"
-        "Activate the Arilou's Flare Stabilizer in orbit there to awaken them and fuse the Harmonic Core!"
+        "The Lattice Architects! Ancient crystalline builders whose starcraft share deep kinship\n"
+        "with your salvaged Precursor hull. If you have stirred their forge, Captain, their\n"
+        "counsel will be priceless."
     ),
     "ABOUT_MMRNMHRM": (
-        "The Lattice Architects at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> build heavy Conduit sentinels\n"
-        "whose Precursor crystal-matrix shares deep roots with your own Vanguard."
+        "The Mycelid Chorus -- a living fungal network that remembers what other starfarers forget.\n"
+        "They are quiet neighbors, yet they pay close attention to anyone singing out in the Drift."
     ),
     "ABOUT_SYREEN": (
-        "Archivist Vance and the Androsynth Echoes hide in lead-lined bunkers at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>!\n"
-        "They escaped the Orz purge through QuasiSpace and hold the Echo Shuttle needed to unlock the Stabilizer Vault\n"
-        "at <% comm.getStarName(\"Beta Sailsong\", \"ship vault\") %>!"
+        "Archivist Vance and the Androsynth Echoes -- survivors who fled Orion's dark years\n"
+        "through dimensional doors and hid behind lead walls. They keep meticulous logs;\n"
+        "if anyone has been tracking anomalies out here, it's Vance."
     ),
     "ABOUT_URQUAN": (
-        "The Iron Penitents! A lost Ur-Quan splinter who swore a Third Doctrine: the Path of the Anchor.\n"
-        "Bring them Anchor proof (the Stillness Ward, unlocked Stabilizer Vault, or Harmonic Core) and speak\n"
-        "the Oath of the Anchor -- they will ally with you and lift their cordon around the Threshold!"
+        "The Iron Penitents -- a splinter of the Ur-Quan who left Orion long ago to keep watch\n"
+        "out here. They are fierce and deeply suspicious, yet unlike the old Hierarchy, they\n"
+        "answer to a solemn oath of their own."
     ),
     "ABOUT_MYCON": (
-        "Those volcanic systems fell silent to the Bleed long ago -- only unguarded Precursor relics remain."
+        "Those silent silver-black craft you encountered... we call what drives them the Stillness.\n"
+        "They don't conquer empires; they hush them until nobody remembers why they built starships.\n"
+        "Stay sharp whenever their vessels appear on your scopes."
     ),
     "ABOUT_SPATHI": (
-        "Scout Clench's lookout pod crashed out on Quiet Rim (Planet 6 in this very Lantern system)!\n"
-        "Pick him up safely whenever you're ready for a nervous extra escort."
+        "Ah, Scout Clench and his nervous cousins! Somehow a stray Spathi retreat convoy tumbled\n"
+        "out to this side of space years ago and immediately looked for the deepest bunker they\n"
+        "could find. Jumpy as ever, yet handy in a pinch if you keep them behind your shields."
     ),
     "ABOUT_UMGAH": (
-        "That distant sector went silent under the Stillness long ago -- only quiet glass ruins remain there."
+        "Dreadful neighbors, those Static Cultists -- forever flooding the outer channels with\n"
+        "white noise and blank paperwork. They claim loud transmissions invite predators from\n"
+        "the dark. Still, their static sounded oddly structured to my old ears."
     ),
     "ABOUT_ANDROSYNTH": (
-        "Back in Orion, the Androsynth vanished overnight when their dimensional drives drew the Orz.\n"
-        "Check the ruins near <% comm.getStarName(\"Gamma Ephemeris\", \"androsynth\") %> -- or fly straight to\n"
-        "Archivist Vance's surviving Echo Vault at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>!"
+        "Years ago back in Orion, the Androsynth vanished overnight after experimenting with\n"
+        "dimensional drives. Finding surviving Echoes out here proves some of them slipped\n"
+        "across the border alive."
     ),
     "ABOUT_VUX": (
-        "Only silent, Numb ruins remain in those outer lanes. Focus on the living Drift factions instead."
+        "The Korrak Syndicate -- loud, grasping salvage brokers who treat the end of the universe\n"
+        "like a warehouse clearance sale. Don't trust their novelty trinkets, Captain, though\n"
+        "their ledgers sometimes hide more truth than their sales pitch."
     ),
     "ABOUT_ILWRATH": (
-        "The raiders who once prowled near the Lattice Forge are long gone -- the Forge at <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> is clear."
+        "The Orz... keep your hull seals tight around them, Captain. They smile and speak in\n"
+        "riddles about 'happy campers' and 'below,' yet even my Arilou elders grow uneasy\n"
+        "whenever their vessels surface nearby."
     ),
     "ABOUT_PRECURSORS": (
-        "Two hundred thousand years ago, the Precursors built ten Rainbow Beacons and Five Harmonic Anchors\n"
-        "to hold back the Stillness. Trader Krell at <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>\n"
-        "pays handsomely for Rainbow World coordinates and sells exact Drift intelligence!"
+        "Quarter of a million years ago, the Precursors left strange relics and resonant worlds\n"
+        "scattered across this frontier before vanishing without a trace. Your own salvaged hull\n"
+        "carries their metal -- whatever they built out here is still waiting to be understood."
     ),
     "ABOUT_OLD_RACES": (
-        "Before the Drift fell quiet, an elder race near <% comm.getConstellation(\"Ephemeris\", \"taalo protector\") %>\n"
-        "forged the Stillness Ward -- visit the Orz at <% comm.getStarName(\"Alpha Ephemeris\", \"orz\") %> or check\n"
-        "<% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %> to recover it!"
+        "Older civilizations than humanity once wandered these lanes -- some vanished twenty\n"
+        "millennia ago, leaving only legends behind sealed skies. Out here on the Drift, Captain,\n"
+        "never assume a vanished people is truly gone."
     ),
     "ABOUT_ALIENS_ON_EARTH": (
         "For ten thousand years, the Arilou slipped into human skies in silver skiffs -- nudging your curiosity,\n"
@@ -298,23 +303,23 @@ STARBASE_OVERRIDES = {
         "Now that day has come."
     ),
     "URQUAN_STARTED_WAR": (
-        "The Bleed began long before our fatigue-storm. Centuries ago, a fissure opened near\n"
-        "<% comm.getConstellation(\"Shoalstar\", \"talking pet\") %>, leaking a cold silence across the outer Drift.\n"
-        "One by one, starfaring cultures forgot why they built starships."
+        "Long before your ship ever crossed the gap, Captain, whole outer star-lanes began\n"
+        "growing strangely quiet -- radio traffic fading, colonies forgetting why they built\n"
+        "starships at all. We started calling it the Bleed."
     ),
     "WAR_WAS_LIKE_SO": (
-        "The Iron Penitents fought a desperate holding action across <% comm.getConstellation(\"Alabaster\", \"vux\") %>\n"
-        "and <% comm.getConstellation(\"Shale\", \"mycon\") %>, trying to wall off the expanding Still Zones.\n"
-        "Without the Five Harmonic Anchors, even their Anchorite dreadnoughts could only slow the tide."
+        "A few stubborn species tried to hold the rim back by force, walling off dead sectors\n"
+        "and posting quarantine patrols. Yet guns alone never seemed to slow the creeping hush."
     ),
     "LOST_WAR_BECAUSE": (
-        "When the Veshari's Great Chime cracked and the signals from <% comm.getStarName(\"Pilotstar\", \"start colony\") %>\n"
-        "and <% comm.getStarName(\"Delta Lattice\", \"chmmr\") %> went dark, Falayalaralfali itself began slipping out of QuasiSpace.\n"
-        "That is when the Arilou Watchers opened the Pale Door and called your flagship."
+        "One by one, old alliances fractured and retreated behind shields, radio silence, or\n"
+        "hidden bunkers. By the time your Precursor-rebuilt hull tore through the gap,\n"
+        "most of this frontier had stopped talking to its neighbors altogether."
     ),
     "AFTER_WAR": (
-        "Now all of us -- human, Arilou, Melnorme, and Drift survivor alike -- share one fragile harbor: the Lantern.\n"
-        "Either we light the Five Harmonic Anchors and seal the Threshold, or the Pale Drift claims us too."
+        "Now The Lantern sits here as one small light on a very dark shore, Captain.\n"
+        "If there is a way to steady this frontier and reopen a path back to Sol, it starts\n"
+        "with exploring what's still alive out there."
     ),
     "STARBASE_BULLETIN_1": (
         "Captain! Scout Clench's Spathi crew has docked a trembling liaison pod at the Lantern.\n"
@@ -345,25 +350,25 @@ STARBASE_OVERRIDES = {
         "reports encroaching Stillness raiders and requests immediate Vanguard assistance!"
     ),
     "STARBASE_BULLETIN_8": (
-        "Trader Krell's Melnorme Bridge-Ship has broadcast a commercial beacon from\n"
-        "<% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>. He says he survived the fatigue-storm\n"
-        "with his entire cargo of Precursor tech intact -- and is eager to trade for Drift bio-data!"
+        "Our passive dishes caught a familiar Melnorme commercial transponder flickering near\n"
+        "a supergiant star out on the rim. If you've collected biological scans or strange data,\n"
+        "their trading ships are usually worth a visit."
     ),
     "STARBASE_BULLETIN_9": (
-        "Trader Krell checked in again on the Lantern frequency, Captain. He says he has fresh Pale Drift charts\n"
-        "and Precursor upgrades waiting whenever you have Bridge Credits to spend."
+        "Another faint Melnorme trade beacon drifted across our outer receivers near a supergiant\n"
+        "star, Captain. They're still out there if you need supplies or unfamiliar technology."
     ),
     "STARBASE_BULLETIN_10": (
-        "Our deep-space array detected a faint Rift Relay ping echoing from Jade Eddy in this very system.\n"
-        "Nothing hostile -- just the Lantern's outer harmonic buoys stabilizing."
+        "Our local array caught a faint, erratic distress ping coming from the outermost planet\n"
+        "of this very system -- Quiet Rim. Might be a malfunctioning buoy, or someone hiding out there."
     ),
     "STARBASE_BULLETIN_11": (
         "Captain, Scout Clench's Spathi flotilla just panicked at a passing shadow and bolted for their bunker!\n"
         "Typical Spathi nerves... they may need a stern pep-talk if we want their ships back."
     ),
     "STARBASE_BULLETIN_12": (
-        "We are receiving a broad-beam harmonic transmission from the direction of <% comm.getStarName(\"Epsilon Chisel\", \"zoq scout\") %>.\n"
-        "Someone out there is answering the Lantern Accord's call!"
+        "Our passive listening array picked up an unverified radio carrier drifting in from the\n"
+        "outer rim -- too faint to decode, yet unmistakably artificial."
     ),
     "STARBASE_BULLETIN_13": (
         "A historic breakthrough, Captain! The crystal harmonizers have joined our alliance.\n"
@@ -448,8 +453,8 @@ STARBASE_OVERRIDES = {
         "and grant you the Precursor Flare Stabilizer!"
     ),
     "GO_LEARN_ABOUT_URQUAN": (
-        "We must uncover how the Voice of Below anchors the Still Zones -- seek out the Androsynth Echoes,\n"
-        "the Veshari bell-makers, and Trader Krell's Melnorme archives."
+        "Keep charting the rim, speaking with every species you encounter, and watching for\n"
+        "Melnorme traders near supergiant stars if you need deeper leads."
     ),
     "KNOW_ABOUT_SAMATRA": (
         "You have located the Threshold -- the great rift where the Voice of Below bleeds into the Pale Drift!"
@@ -480,18 +485,18 @@ STARBASE_OVERRIDES = {
     "need_info": "I need an intelligence briefing on the Pale Drift.",
     "starbase_functions": "Explain the Lantern Waystation's facilities.",
     "history": "Tell me about the history of the Pale Drift and its factions.",
-    "our_mission": "Advise me on sealing the Bleed and getting home.",
-    "what_about_urquan": "How do we deal with the Stillness and the Iron Penitents?",
-    "how_defeat": "What is our full plan to seal the Threshold?",
-    "how_find_urquan": "Where do we find the Threshold and the Anchors?",
-    "how_fight_urquan": "How should we fight Stillness Void-Shards?",
-    "the_war": "Tell me how the Bleed began.",
-    "what_about_alliance": "Drift Allies & Arilou Watchers.",
-    "what_about_hierarchy": "The Penitents, Stillness & Outer Enclaves.",
+    "our_mission": "Advise me on surviving the Drift and getting home.",
+    "what_about_urquan": "What is causing stars to go quiet out here?",
+    "how_defeat": "How do we even survive out on this frontier?",
+    "how_find_urquan": "Where should we start exploring first?",
+    "how_fight_urquan": "How should we prepare for hostile ships out here?",
+    "the_war": "Tell me how this region grew so quiet.",
+    "what_about_alliance": "The Arilou & Allied Contacts.",
+    "what_about_hierarchy": "Other Encountered Factions.",
     "syreen": "The Androsynth Echoes (Archivist Vance).",
-    "urquan": "The Iron Penitents (Third Doctrine).",
-    "spathi": "Scout Clench & the Spathi Refuge.",
-    "new_devices": "Can the Lantern's scholars analyze the Anchors and relics we found?",
+    "urquan": "The Iron Penitents.",
+    "spathi": "Scout Clench & the Spathi.",
+    "new_devices": "Can the Lantern's scholars analyze the relics we found?",
     "what_do_now": "Laleel, what should our next move in the Pale Drift be?",
 }
 
@@ -502,140 +507,151 @@ ARILOU_OVERRIDES = {
         "Do you feel it, Captain? The quiet tugging at the edges of your thoughts?\n"
         "No? Wonderful. Your mind still crackles like summer lightning."
     ),
-    "confused_by_hello": "Wait -- Caretaker Laleel said you summoned us on purpose. Why did you pull us into the Pale Drift?",
+    "confused_by_hello": "Why did the Pale Door pull our ship out here into this uncharted frontier?",
     "CONFUSED_RESPONSE": (
-        "Because Falayalaralfali is slipping, child, and we are forgetting how to care!\n"
-        "For ten thousand of your years we hid humanity behind the curtain of the stars,\n"
-        "keeping you safe from the things that swim Below QuasiSpace.\n"
-        "Now the Stillness has found our eddy. Half of our council -- the Sleepers --\n"
-        "already sit smiling in silence. Only we Watchers remembered to open the Pale Door\n"
-        "and summon the loudest minds in the galaxy: yours."
+        "We did not pull your hull, bright child -- your salvaged Precursor keel answered the crack\n"
+        "all on its own! Yet perhaps chance wears a kindly mask: Falayalaralfali is slipping,\n"
+        "half our council sits dreaming in silence, and only a mind as stubbornly loud as yours\n"
+        "can walk through the mist without forgetting its own name."
     ),
-    "happy_by_hello": "Arilou! Laleel told us the Bleed is hitting Falayalaralfali. We are here to help you stop it!",
+    "happy_by_hello": "Arilou! Something is wrong out on this frontier -- we want to find out what and get home.",
     "HAPPY_RESPONSE": (
         "Clever, stubborn, magnificent child!\n"
-        "Even flung forty thousand light-years from Sol, your first instinct is to fight the dark.\n"
+        "Even flung forty thousand light-years from Sol, your first instinct is to push back the dark.\n"
         "Do you know how precious that stubborn static is right now? The Sleepers among us\n"
-        "call it crude. We Watchers call it the only anchor left that can hold reality upright."
+        "call it crude. We Watchers call it the brightest flame left in these stars."
     ),
     "miffed_by_hello": "Why did the Arilou hide The Lantern way out here beyond the Pale Door without telling Earth?",
     "MIFFED_RESPONSE": (
         "Anger! Sharp, bright, glorious anger! Oh, how we missed talking to humans!\n"
         "Forgive my delight, Captain. We did not pull you through the gap -- your\n"
         "Precursor-rebuilt flagship answered it alone. We kept The Lantern hidden\n"
-        "on this shore for centuries because if Falayalaralfali falls to the Stillness,\n"
-        "the Bleed will follow our old corridors straight back to Earth. Saving the Drift saves Sol."
+        "on this shore for centuries because if Falayalaralfali falls to the quiet,\n"
+        "the crack will follow our old corridors straight back to Earth."
     ),
     "FRIENDLY_SPACE_HELLO_1": (
         "Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.\n"
-        "Tell us -- has your prototype Pale Door Key carried you smoothly across our 15 QuasiSpace portals?"
+        "Step gently whenever you pass between stars, Captain."
     ),
     "FRIENDLY_SPACE_HELLO_2": (
-        "Hello again, clever child. Your curiosity cuts right through the Stillness fog\n"
+        "Hello again, clever child. Your curiosity cuts right through the mist\n"
         "like a silver prow through still water."
     ),
     "FRIENDLY_SPACE_HELLO_3": (
         "Last night while your crew dreamed, the Sleepers tried to listen -- and your dreams\n"
         "were so loud and contradictory they fled in confusion! Splendid work, Captain."
     ),
-    "FRIENDLY_SPACE_HELLO_4": "Did your charts bring you to us, Captain, or did the Pale Door lean your way?",
+    "FRIENDLY_SPACE_HELLO_4": "Did your charts bring you to us, Captain, or did the wind lean your way?",
     "FRDLY_HOMEWORLD_HELLO_1": (
-        "Welcome to Falayalaralfali -- our TrueSpace sanctuary deep inside QuasiSpace!\n"
-        "Notice how our eddy shimmers pale around the edges? That is the Bleed.\n"
-        "Bring us an intact Precursor Anchor Core and we will stabilize our eddy, tune your Pale Door Key\n"
-        "down to 1 fuel per jump, and entrust you with our Precursor Flare Stabilizer!"
+        "Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace, Captain!\n"
+        "Out in TrueSpace you saw only mystery, so hear the truth here where the glass is clear:\n"
+        "we built The Lantern centuries ago to watch a thin seam separating TrueSpace, QuasiSpace,\n"
+        "and a deeper abyss Below. Five years ago, when you shattered the Sa-Matra, that shockwave\n"
+        "rattled the floor beneath us -- and your salvaged Precursor hull answered the crack.\n"
+        "Watch your Starmap slowly over time: heavy rift shocks and repeated QuasiSpace tears\n"
+        "dim distant frontier stars into static -- a creeping pressure we call the Drifting Silence.\n"
+        "It moves slowly, Captain, so do not panic: use portals thoughtfully, unite frontier allies\n"
+        "to push the Stillness back, and ask us about the Silence anytime. And if you recover an\n"
+        "intact Precursor drive core from outer wreckage, bring it here so we can tune your keys."
     ),
     "FRDLY_HOMEWORLD_HELLO_2": (
-        "Welcome back to Falayalaralfali, Captain. Every time you visit, the Numbness recedes a little further."
+        "Welcome back to Falayalaralfali, Captain. Every time you visit, the hush recedes a little further."
     ),
     "FRDLY_HOMEWORLD_HELLO_3": (
         "Hello, bright one. Have you felt any Numbness yet? Any urge to stop asking questions?\n"
         "No? Good. Guard that restlessness with your life."
     ),
-    "FRDLY_HOMEWORLD_HELLO_4": "The Arilou Watchers stand with the Lantern Accord. How may we aid you, Captain?",
-    "whats_up_1": "Tell me the truth about the Arilou Schism -- Watchers versus Sleepers.",
-    "whats_up_2": "Why does the Stillness affect your people so deeply while sparing humans?",
+    "FRDLY_HOMEWORLD_HELLO_4": "The Arilou Watchers stand with you, Captain. How may we aid you?",
+    "whats_up_1": "Tell me about the Arilou Schism -- Watchers versus Sleepers.",
+    "whats_up_2": "Why does this creeping silence affect your people so deeply while sparing humans?",
     "GENERAL_INFO_1": (
         "For eons we shaped ourselves to glide silently between realities, free of clumsy instincts.\n"
-        "That serenity was our shield -- until the Voice of Below began humming through the cracks.\n"
+        "That serenity was our shield -- until something below began humming through the cracks.\n"
         "It does not smash minds like the Dnyarri; it soothes them until memory and purpose dissolve.\n"
         "Our Sleepers welcome the hush. We Watchers refuse to forget who we are."
     ),
     "GENERAL_INFO_2": (
         "Millennia ago we watched humanity paint fire on cave walls, argue over stars, and build impossible dreams.\n"
         "Your thoughts are messy, emotional, contradictory -- pure cognitive static!\n"
-        "To the Stillness, trying to quiet a human mind is like trying to silence a thunderstorm with a whisper."
+        "Trying to hush a human mind is like trying to silence a thunderstorm with a whisper."
     ),
     "GENERAL_INFO_3": (
-        "The Precursors knew this secret too. Before they vanished beyond the Eleventh Rainbow World,\n"
-        "they forged the Five Harmonic Anchors to keep QuasiSpace singing.\n"
-        "We anchored all 15 QuasiSpace vortices near the great hubs and Anchor worlds of the Drift for you."
+        "The Precursors knew how fragile the floor between spaces can be, Captain.\n"
+        "Long before they vanished, they placed quiet counterweights across this rim to keep\n"
+        "the currents steady. Now those currents are fraying."
     ),
     "GENERAL_INFO_4": (
-        "Beware the Orz you meet at the Smiling Reef, Captain. They are not the Stillness itself --\n"
-        "they are the fingers of what lives Below, poking up into our light where the barrier has grown thin."
+        "Be wary of smiling strangers who speak of 'below' and 'happy campers,' Captain.\n"
+        "Where the skin between spaces grows thin, strange fingers poke up into the light."
     ),
     "why_you_here": "Why do Arilou skiffs keep patrolling this edge of the Pale Drift?",
     "LEARN_THINGS": (
         "We are stitching tears in the skin between HyperSpace and QuasiSpace.\n"
-        "Every fatigue-eddy we stabilize buys Falayalaralfali -- and the Lantern -- another month of life."
+        "Every eddy we steady buys Falayalaralfali -- and The Lantern -- another month of quiet sleep."
     ),
-    "give_me_info_1": "Can the Arilou Watchers upgrade our Pale Door Key and help us reach the Threshold?",
+    "give_me_info_1": "Can the Arilou Watchers help us navigate this frontier safely?",
     "ARILOU_HINTS_1": (
-        "Caretaker Laleel gave you our prototype Pale Door Key -- 3 fuel per jump into QuasiSpace.\n"
-        "Bring us an intact Precursor Anchor Core at Falayalaralfali and we will tune your Key down\n"
-        "to a single unit of fuel per jump AND hand over our Precursor Flare Stabilizer!"
+        "Walk softly through QuasiSpace, bright child -- our eddies touch many distant corners\n"
+        "of this rim, yet tearing portals over and over slowly strains the floor beneath us.\n"
+        "Visit our sanctuary here at Falayalaralfali whenever you need counsel."
     ),
-    "give_me_info_2": "What else can you tell us about the other races in the Pale Drift?",
+    "give_me_info_2": "What can you tell us about anyone else living out on this frontier?",
     "ARILOU_HINTS_2": (
-        "Seek the Mycelid Chorus at <% comm.getStarName(\"Cunning\", \"supox\") %> for the Cracked Chime\n"
-        "and mend it for the Veshari bell-makers at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>."
+        "We do not meddle in the ledgers of younger travelers, Captain -- though if you seek\n"
+        "worldly charts or unfamiliar hardware, the Melnorme still anchor their trading vessels\n"
+        "around supergiant stars out this way."
     ),
     "ARILOU_HINTS_3": (
-        "Do not confuse the Iron Penitents with the old Ur-Quan masters of Orion.\n"
-        "Show them Anchor proof (Stillness Ward, Vault Seal, or Harmonic Core) and swear the Oath of the Anchor!"
+        "Not every armored shadow patrolling these lanes is the enemy you fought in Orion.\n"
+        "Listen before you fire, Captain -- old oaths carry long memories out here."
     ),
     "ARILOU_HINTS_4": (
-        "Seek Archivist Vance's Androsynth Echoes at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>,\n"
-        "and check the Smiling Reef at <% comm.getStarName(\"Alpha Ephemeris\", \"orz\") %> for news of the Stillness Ward."
+        "Some survivors hid behind crystal song, others behind thick lead walls, and others\n"
+        "behind clouds of noise. You will recognize them when your path crosses theirs."
     ),
     "GOT_PART_YET_1": (
-        "Have you recovered the Anchor Core from the fallen Penitent dreadnought at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>?\n"
-        "Bring it through QuasiSpace to Falayalaralfali and we will tune your Key and grant the Flare Stabilizer!"
+        "Have you recovered an intact Precursor drive core from the outer rim wreckage, Captain?\n"
+        "Bring it here through QuasiSpace and our looms can steady our eddy and tune your key."
     ),
     "GOT_PART_YET_2": (
-        "Our Watchers have the QuasiSpace looms ready, Captain. Do you have the Anchor Core from <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>?"
+        "Our Watchers have the QuasiSpace looms ready, Captain. Have you found an intact core yet?"
     ),
     "ABOUT_WAR": (
-        "While you fought for Sol, the first Still Zones were already dimming stars near "
-        "<% comm.getStarName(\"Iota Wyrmdrift\", \"shofixti\") %>. When the fatigue-storm struck,\n"
-        "we seized the only moment we had to pull your Precursor flagship through the Door."
+        "Three realities stack here like thin glass, Captain: TrueSpace above, our QuasiSpace\n"
+        "sanctuary in the middle, and a dark pressure we call Below underneath.\n"
+        "The Drifting Silence is what happens when that glass shudders -- major upheavals across\n"
+        "the frontier, or every fourth rift torn into QuasiSpace, slowly dims another outer star\n"
+        "into static while the Stillness sphere inches outward.\n"
+        "Your salvaged Precursor hull also sings louder as you bolt on heavy exotic cannons,\n"
+        "raising your Echo signature so hunters below notice you sooner. Yet you are far from\n"
+        "helpless: fly a quieter loadout when you want stealth, use QuasiSpace portals sparingly,\n"
+        "and win major allies to visibly push the Stillness back. Even dimmed static stars are\n"
+        "worth visiting -- phantom echoes from your old Vindicator still bleed through their dark."
     ),
     "ABOUT_URQUAN": (
-        "The Iron Penitents guard the old vaults near <% comm.getStarName(\"Threshold Key\", \"syreen\") %> "
-        "and patrol the edge of the Threshold. Their fallen dreadnought at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> holds an intact Anchor Core."
+        "Grim, armored hulls patrol parts of this rim under an ancient vigil of their own.\n"
+        "Speak carefully if your prow meets theirs -- and keep watch for what waits past their cordon."
     ),
     "UMGAH_UNDER_COMPULSION": (
-        "Our scouts detected an eerie Stillness echo pulsing near <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>,\n"
-        "though only silent glass ruins remain there now."
+        "Our scouts detected an eerie psychic resonance echoing near <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>.\n"
+        "Something old is riding that static carrier."
     ),
     "GO_FIND_OUT": (
-        "Do not waste fuel chasing static ghosts near <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>, Captain!\n"
-        "Focus on the Harmonic Anchors and Vance's Abyssal Siphon -- every step weakens the Bleed!"
+        "Tread carefully around <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>, Captain --\n"
+        "not every noisy broadcast out on this rim is as mindless as it sounds."
     ),
     "ABOUT_PORTAL": (
-        "Your prototype Pale Door Key works, Captain, yet it burns 3 fuel per jump and Falayalaralfali is still\n"
-        "drifting! Salvage the intact Precursor Anchor Core from the fallen Penitent dreadnought at\n"
-        "<% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> and bring it here through QuasiSpace.\n"
-        "We will stabilize our eddy, tune your Key to 1 fuel per jump, and grant you the Flare Stabilizer!"
+        "Our silver Portal Spawner slips cleanly into QuasiSpace, Captain -- yet do not ask where\n"
+        "lost skiffs drift when a fold collapses. Some currents beneath our garden are best left\n"
+        "undisturbed."
     ),
     "ABOUT_TPET": (
-        "Forget old Orion tricks near <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %> -- salvage the Anchor Core there instead,\n"
-        "and win the Iron Penitents honorably with Anchor proof and the Oath of the Anchor!"
+        "Older psychic relics still slumber in the wreckage of this rim, Captain.\n"
+        "Never wake a sleeping voice unless you are certain whose mind holds the leash."
     ),
     "PORTAL_AGAIN": (
-        "Bring us the intact Anchor Core from the Penitent wreck at <% comm.getStarName(\"Epsilon Stingveil\", \"urquan wreck\") %>,\n"
-        "and we Watchers will upgrade your Pale Door Key to 1 fuel and give you the Flare Stabilizer!"
+        "Bring us an intact Precursor Anchor Core from the wreckage of the rim, Captain,\n"
+        "and we Watchers will steady our eddy and tune your QuasiSpace key."
     ),
     "got_it": "We salvaged the intact Anchor Core from the Penitent dreadnought wreck!",
     "CLEVER_HUMAN": (
@@ -681,7 +697,7 @@ MELNORME_OVERRIDES = {
     ),
     "KNOW_OF_YOU": (
         "Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race\n"
-        "spread across multiple spiral arms, far beyond the frontier traders Earth met in 2155.\n"
+        "spread across multiple spiral arms, far beyond the frontier traders Earth met during the war.\n"
         "My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --\n"
         "and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!"
     ),
@@ -709,7 +725,7 @@ MELNORME_OVERRIDES = {
         "Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.\n"
         "Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.\n"
         "Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.\n"
-        "Open WONDERS & RU for clues or Credit exchange -- or HULL BAY to swap hulls!"
+        "Open Rare Worlds for clues and RU exchange -- or Ship Blueprints to browse hull designs!"
     ),
     "BUY_OR_SELL": "Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?",
     "FRIENDLY_GOODBYE": "Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!",

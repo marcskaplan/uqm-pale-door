@@ -1,4 +1,4 @@
-#(Beyond the Pale Door 5.0 -- Story Interlude 1: Telepathic Call — The Stillness Frontier)
+#(Beyond the Pale Door 5.0 -- Story Interlude 1: First Jump — Into the Pale Drift)
 #(Clear full screen)
 DIMS 320 240
 
@@ -57,8 +57,8 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI ARILOU TELEPATHY:
-THE STILLNESS FRONTIER
+TFI FIRST JUMP:
+INTO THE PALE DRIFT
 
 #(Hold banner)
 WAIT 2200
@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI The moment Vanguard Mk II slips
-into HyperSpace, a quiet voice
-brushes the edge of your mind.
+TFI The Lantern's beacon drops behind
+you. Ahead stretch five hundred
+stars with none of Earth's maps.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI 'Do not be startled, Captain.
-It is Laleel. Arilou thoughts
-carry farther than radio here.'
+TFI Your salvaged Precursor engines
+thrum steady. Somewhere past this
+empty rim lies a road back home.
 
 #(Wait)
 WAIT 3800
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI 'Watch the frontier rim closely:
-stars are dimming into silence
-one by one as something wakes.'
+TFI Across the quiet bridge, a faint
+Arilou thought brushes your mind
+from The Lantern far behind you:
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI 'And if your Precursor hull
-begins humming the 2155 note,
-Captain -- do not answer it.'
+TFI 'Watch for Melnorme near giant
+stars, Captain -- and seek our
+sanctuary inside QuasiSpace.'
 
 #(Wait)
 WAIT 4000

@@ -282,7 +282,7 @@ Bell-Spire balance Krag's pressure bleed without waking Below! As
 promised, we transfer the Precursor HARMONIC CORE from
 <% comm.getStarName("Delta Longreach", "bomb") %> directly aboard your
 Vanguard Mk II right now! Yet beware, Captain: your salvaged keel rings
-at 2155 pitch. The stronger you grow, the clearer Under-Space hears you!
+at Sa-Matra pitch. The stronger you grow, the clearer Under-Space hears you!
 
 #(OK_ATTACK_KOHRAH)	utwig-042.ogg
 WAIT!! LISTEN TO THAT CHORD!!

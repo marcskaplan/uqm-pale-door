@@ -641,7 +641,31 @@ def build_dialogues(z: zipfile.ZipFile):
                 assert call.startswith("<%") and call.endswith("%>"), (
                     f"{rel_path} #{tag}: malformed Lua call {call!r}"
                 )
-            if rel_path != "base/comm/melnorme/melnorme.txt" and rel_path not in strict_bespoke_only:
+            # Intentional spoiler-free early-game tags where vanilla SC2 coordinate dumps are removed
+            ALLOW_DROP_PLOT_TAGS = {
+                ("base/comm/spathi/spathi.txt", "SORRY_ABOUT_THAT"),
+                ("base/comm/spathi/spathi.txt", "ABOUT_OTHER_RACES"),
+                ("base/comm/starbase/starbase.txt", "ABOUT_OTHER"),
+                ("base/comm/starbase/starbase.txt", "ABOUT_SHOFIXTI"),
+                ("base/comm/starbase/starbase.txt", "ABOUT_ANDROSYNTH"),
+                ("base/comm/starbase/starbase.txt", "ABOUT_PRECURSORS"),
+                ("base/comm/starbase/starbase.txt", "ABOUT_OLD_RACES"),
+                ("base/comm/starbase/starbase.txt", "URQUAN_STARTED_WAR"),
+                ("base/comm/starbase/starbase.txt", "WAR_WAS_LIKE_SO"),
+                ("base/comm/starbase/starbase.txt", "LOST_WAR_BECAUSE"),
+                ("base/comm/starbase/starbase.txt", "STARBASE_BULLETIN_8"),
+                ("base/comm/starbase/starbase.txt", "STARBASE_BULLETIN_12"),
+                ("base/comm/arilou/arilou.txt", "ABOUT_WAR"),
+                ("base/comm/arilou/arilou.txt", "ABOUT_URQUAN"),
+                ("base/comm/arilou/arilou.txt", "ABOUT_PORTAL"),
+                ("base/comm/arilou/arilou.txt", "ABOUT_TPET"),
+                ("base/comm/arilou/arilou.txt", "PORTAL_AGAIN"),
+            }
+            if (
+                rel_path != "base/comm/melnorme/melnorme.txt"
+                and rel_path not in strict_bespoke_only
+                and (rel_path, tag) not in ALLOW_DROP_PLOT_TAGS
+            ):
                 def _call_sig(c: str):
                     c = c.replace("comm.comm.", "comm.")
                     m_fn = re.search(r"comm\.(\w+)\(", c)

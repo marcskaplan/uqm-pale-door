@@ -525,7 +525,7 @@ LoadFleetInfo (void)
 		FleetPtr->known_strength = 0;
 		FleetPtr->loc = FleetPtr->known_loc;
 		FleetPtr->growth = 0;
-		FleetPtr->growth_fract = (i == BLACK_URQUAN_SHIP) ? 48 : 0;
+		FleetPtr->growth_fract = (i == BLACK_URQUAN_SHIP) ? 12 : 0;
 		FleetPtr->growth_err_term = 255 >> 1;
 		FleetPtr->days_left = 0;
 		FleetPtr->func_index = ~0;
@@ -703,15 +703,10 @@ InitGameStructures (void)
 	SetRaceAllied (ARILOU_SHIP, TRUE);
 	AddEscortShips (ARILOU_SHIP, 2);
 
-	/* Reveal the core Pale Drift spheres on the starmap at expedition start */
-	StartSphereTracking (ARILOU_SHIP);
-	StartSphereTracking (BLACK_URQUAN_SHIP); /* Expanding Still Zone */
-	StartSphereTracking (URQUAN_SHIP);       /* Iron Penitents */
-	StartSphereTracking (UTWIG_SHIP);        /* Veshari */
-	StartSphereTracking (SUPOX_SHIP);        /* Mycelid Chorus */
-	StartSphereTracking (DRUUGE_SHIP);       /* Korrak Syndicate */
-	StartSphereTracking (SYREEN_SHIP);       /* Androsynth Echoes */
-	StartSphereTracking (ORZ_SHIP);          /* Orz Unmasked */
+	/* Pale Drift 11.1: Uncharted Frontier — zero alien territory circles appear
+	 * on the starmap at expedition start. Each species' sphere reveals naturally
+	 * via StartSphereTracking() only after you actually encounter them or learn
+	 * of their borders! */
 
 	GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SOL_DEFINED].star_pt.x);
 	GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SOL_DEFINED].star_pt.y);
@@ -777,10 +772,12 @@ InitGameStructures (void)
 				GLOBAL_SIS (TotalElementMass) = 40;
 
 				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_INTERLUDE_1);
-				PD5_SetSilenceCount (2);
+				PD5_SetSilenceCount (1);
 				SET_GAME_STATE (BURV_BROADCASTERS, 1);
 				SET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP, 1);
+				StartSphereTracking (DRUUGE_SHIP);
 				StartSphereTracking (UMGAH_SHIP);
+				StartSphereTracking (SPATHI_SHIP);
 				SetRaceAllied (SPATHI_SHIP, TRUE);
 				AddEscortShips (SPATHI_SHIP, 2);
 
@@ -814,7 +811,7 @@ InitGameStructures (void)
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2);
-				PD5_SetSilenceCount (4);
+				PD5_SetSilenceCount (2);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -829,6 +826,11 @@ InitGameStructures (void)
 				SetRaceAllied (UTWIG_SHIP, TRUE);
 				SetRaceAllied (SUPOX_SHIP, TRUE);
 				SetRaceAllied (ORZ_SHIP, TRUE);
+				StartSphereTracking (DRUUGE_SHIP);
+				StartSphereTracking (UTWIG_SHIP);
+				StartSphereTracking (SUPOX_SHIP);
+				StartSphereTracking (ORZ_SHIP);
+				StartSphereTracking (SYREEN_SHIP);
 				AddEscortShips (UTWIG_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
@@ -870,7 +872,7 @@ InitGameStructures (void)
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE | PD5_ABYSSAL_SIPHON
 						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2 | PD5_INTERLUDE_3);
-				PD5_SetSilenceCount (6);
+				PD5_SetSilenceCount (4);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -896,6 +898,13 @@ InitGameStructures (void)
 				AddEscortShips (SUPOX_SHIP, 2);
 				AddEscortShips (SYREEN_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
+				StartSphereTracking (DRUUGE_SHIP);
+				StartSphereTracking (UTWIG_SHIP);
+				StartSphereTracking (SUPOX_SHIP);
+				StartSphereTracking (ORZ_SHIP);
+				StartSphereTracking (SYREEN_SHIP);
+				StartSphereTracking (URQUAN_SHIP);
+				StartSphereTracking (BLACK_URQUAN_SHIP);
 				StartSphereTracking (CHMMR_SHIP);
 				PushBackStillness (240);
 
@@ -940,7 +949,7 @@ InitGameStructures (void)
 						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED | PD5_SHADOW_SPIRE_SEEN
 						| PD5_TETHER_ALPHA_BROKEN | PD5_TETHER_BETA_BROKEN
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2 | PD5_INTERLUDE_3 | PD5_INTERLUDE_4);
-				PD5_SetSilenceCount (8);
+				PD5_SetSilenceCount (5);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -970,6 +979,13 @@ InitGameStructures (void)
 				AddEscortShips (SYREEN_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
+				StartSphereTracking (DRUUGE_SHIP);
+				StartSphereTracking (UTWIG_SHIP);
+				StartSphereTracking (SUPOX_SHIP);
+				StartSphereTracking (ORZ_SHIP);
+				StartSphereTracking (SYREEN_SHIP);
+				StartSphereTracking (URQUAN_SHIP);
+				StartSphereTracking (BLACK_URQUAN_SHIP);
 				StartSphereTracking (CHMMR_SHIP);
 				PushBackStillness (340);
 
@@ -1006,9 +1022,11 @@ PushBackStillness (SIZE amount)
 		if (next < 90)
 			next = 90;
 		StillPtr->actual_strength = (COUNT)next;
-		StillPtr->known_strength = StillPtr->actual_strength;
-		if (StillPtr->growth_fract > 8)
-			StillPtr->growth_fract -= 8;
+		if (StillPtr->known_strength > 0)
+			StillPtr->known_strength = StillPtr->actual_strength;
+		if (StillPtr->growth_fract > 4)
+			StillPtr->growth_fract = (StillPtr->growth_fract > 6)
+					? (StillPtr->growth_fract - 2) : 4;
 	}
 	UnlockFleetInfo (&GLOBAL (avail_race_q), hStill);
 }
@@ -1123,6 +1141,41 @@ PD5_AdvanceSilence (int delta, const char *reason)
 		log_add (log_Info, "Pale Drift 7.0: Drifting Silence %d -> %d/%d (%s)",
 				prev, next, PD5_MAX_SILENCE_STARS, reason ? reason : "event");
 	}
+}
+
+BOOLEAN
+PD5_OnRiftJumpSilenceCheck (BOOLEAN isUnderSpace)
+{
+	DWORD flags = GET_GAME_STATE (PD8_FLAGS);
+	DWORD count = (flags & PD11_QS_JUMP_MASK) >> PD11_QS_JUMP_SHIFT;
+	DWORD nextCount;
+
+	/* First Under-Space plunge is already counted once by Interlude V */
+	if (isUnderSpace && !PD5_HAS (PD5_INTERLUDE_5))
+		return FALSE;
+
+	nextCount = (count + 1u) & 3u;
+	SET_GAME_STATE (PD8_FLAGS,
+			(flags & ~PD11_QS_JUMP_MASK) | (nextCount << PD11_QS_JUMP_SHIFT));
+
+	/* QuasiSpace dims 1 star only on every 4th jump (jumps #4, #8, #12...);
+	 * repeat Under-Space plunges dim 1 star every 2nd plunge. */
+	if (isUnderSpace)
+	{
+		if ((nextCount & 1u) == 0u)
+		{
+			PD5_AdvanceSilence (1, "underspace_strain");
+			return TRUE;
+		}
+		return FALSE;
+	}
+
+	if (nextCount == 0u)
+	{
+		PD5_AdvanceSilence (1, "quasispace_strain");
+		return TRUE;
+	}
+	return FALSE;
 }
 
 int
@@ -1261,7 +1314,7 @@ PD5_OnModuleInstalled (BYTE moduleType)
 		{
 			case CANNON_WEAPON:
 				msg = (echo >= 6)
-						? "CREW: HELLFIRE RINGS AT 2155 PITCH!"
+						? "CREW: HELLFIRE RINGS AT SA-MATRA PITCH!"
 						: "CREW: HELLFIRE COILS HUMMING LOUD..";
 				break;
 			case BLASTER_WEAPON:
@@ -1284,7 +1337,7 @@ PD5_OnModuleInstalled (BYTE moduleType)
 				break;
 			default:
 				if (echo >= 7)
-					msg = "CREW: HULL HUMS 2155 -- DO NOT OPEN AIRLOCK";
+					msg = "CREW: HULL HUMS AGAIN -- CHECK AIRLOCK";
 				break;
 		}
 	}
@@ -1311,7 +1364,7 @@ PD5_OnModuleStripped (BYTE moduleType)
 	else if (delta > 0)
 		msg = "ENG: STRIPPED LOUD BAY -- HULL ECHO QUIETER.";
 	else if (delta < 0 && echo > 3)
-		msg = "TAC: BAFFLE REMOVED -- 2155 ECHO RISING!";
+		msg = "TAC: BAFFLE REMOVED -- RIFT ECHO RISING!";
 
 	if (msg)
 	{
@@ -1348,13 +1401,13 @@ PD5_CheckHyperSpaceEcho (void)
 		return NULL;
 
 	if (inUnderSpace ())
-		whisper = "..2155.. WE HEAR THE PRECURSOR KEEL..";
+		whisper = "..ECHO.. WE HEAR THE PRECURSOR KEEL..";
 	else if (echo >= 8)
 		whisper = "..STATIC FAILING.. ECHO TOO LOUD..";
 	else if (echo >= 6)
-		whisper = "..HULL HUMMING 2155.. CHECK AIRLOCK..";
+		whisper = "..HULL HUMMING SA-MATRA.. CHECK AIRLOCK..";
 	else
-		whisper = "..FAINT 2155 ECHO ON HULL SENSORS..";
+		whisper = "..FAINT RIFT ECHO ON HULL SENSORS..";
 
 	strncpy (g_pd5_last_echo_reaction, whisper, sizeof (g_pd5_last_echo_reaction) - 1);
 	g_pd5_last_echo_reaction[sizeof (g_pd5_last_echo_reaction) - 1] = '\0';
@@ -1433,18 +1486,18 @@ PD8_GetStaticPhantomHail (int slot)
 {
 	static const char *const hails[PD5_MAX_SILENCE_STARS] =
 	{
-		"2155: REYES.. THE GAP CLOSED..",
-		"2155: SA-MATRA STILL RINGING..",
-		"2155: WHO KNOCKED AIRLOCK 2?",
-		"2155: LALEEL SEALED IT IN 2138",
-		"2155: OUR HULL IS IN THE AMBER",
-		"2155: GO STEALTH AT PLUMBLINE..",
-		"2155: STATIC WAS A LULLABY..",
-		"2155: KRAG KEPT VALVES OPEN..",
-		"2155: BELOW HEARS LOUD HULLS..",
-		"2155: NOT TWO CAMPERS, ORZ..",
-		"2155: QUIET THE PRECURSOR CORE",
-		"2155: ..CARRIER LOST.. SILENCE"
+		"VINDICATOR: REYES.. THE GAP CLOSED..",
+		"VINDICATOR: SA-MATRA STILL RINGING..",
+		"VINDICATOR: WHO KNOCKED AIRLOCK 2?",
+		"VINDICATOR: LALEEL WELDED IT SHUT..",
+		"VINDICATOR: OUR HULL IS IN THE AMBER",
+		"VINDICATOR: GO STEALTH AT PLUMBLINE..",
+		"VINDICATOR: STATIC WAS A LULLABY..",
+		"VINDICATOR: KRAG KEPT VALVES OPEN..",
+		"VINDICATOR: BELOW HEARS LOUD HULLS..",
+		"VINDICATOR: NOT TWO CAMPERS, ORZ..",
+		"VINDICATOR: QUIET THE PRECURSOR CORE",
+		"VINDICATOR: ..CARRIER LOST.. SILENCE"
 	};
 	int idx = slot;
 	if (idx < 0)

@@ -218,9 +218,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI For the first time since 2155,
-the salvaged Precursor keel sat
-quiet: clean phase, zero hum.
+TFI For the first time since the
+Sa-Matra fell, the Precursor keel
+sat quiet: clean phase, zero hum.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -467,7 +467,7 @@ WAIT 500
 #(Text fade-in)
 TFI The Pale Drift was no longer
 a leaking cellar left behind by
-the 2155 Sa-Matra detonation...
+the Sa-Matra detonation...
 #(Wait)
 WAIT 2000
 #(Text fade-out)
@@ -573,7 +573,7 @@ FTC 700
 
 #(Text fade-in)
 TFI The hull didn't hum once.
-For the first time in four years,
+For the first time in five years,
 the silence actually felt peaceful.
 #(Wait)
 WAIT 3000

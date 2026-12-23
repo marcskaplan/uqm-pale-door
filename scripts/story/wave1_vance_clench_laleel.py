@@ -301,9 +301,9 @@ SYREEN_WAVE1_OVERRIDES = {
 SPATHI_WAVE1_OVERRIDES = {
     "hi_there": "Relax, little ship -- we're human! We just came through the Pale Door from Orion!",
     "ARE_YOU_SURE": (
-        "Are you *absolutely* sure you're not a Void-Shard wearing a very convincing human costume?!\n"
-        "Because out here in the Pale Drift, 'we come in peace' usually translates to\n"
-        "'stand still while we erase your favorite memories!'\n"
+        "Are you *absolutely* sure you're not some giant alien predator wearing a very convincing human costume?!\n"
+        "Because out here in this uncharted dark, 'we come in peace' usually translates to\n"
+        "'stand still while something awful eats your hull!'\n"
         "I am Scout Clench, Third-Class Rear-Guard Lookout of the proud Spathi scout *Nope-One*,\n"
         "currently hiding behind this rock on Quiet Rim because EVERYTHING in this star cluster is terrifying!"
     ),
@@ -318,17 +318,17 @@ SPATHI_WAVE1_OVERRIDES = {
     "WEZZY_WEZZAH": (
         "Ah! A cultured destroyer! Naturally, before any Spathi may perish in an uncharted exile,\n"
         "he must complete the sacred, deeply calming ritual of Wezzy-Wezzah --\n"
-        "which guarantees BOTH of us an afterlife completely free of Still Zones, Void-Shards,\n"
-        "and overly enthusiastic Orz!"
+        "which guarantees BOTH of us an afterlife completely free of dark nebulae, ghost ships,\n"
+        "and overly enthusiastic aliens!"
     ),
     "die_slugboy": "Enough stalling, Clench -- prepare to be vaporized!",
     "begin_ritual": "Fine -- do your ritual, and make it quick.",
     "MUST_DO_RITUAL_AT_HOME": (
         "Alas and alack! Every scholar knows Wezzy-Wezzah is totally invalid unless performed\n"
-        "inside a triple-bolted panic bunker at Clench's Refuge -- which is safely across the Drift!\n"
+        "inside a triple-bolted panic bunker with our cousins -- which is safely across the Drift!\n"
         "Shall we fly over there right now so I can lock the door behind me?"
     ),
-    "you_wont_die_yet": "You live as long as you give us useful intel on the Pale Drift.",
+    "you_wont_die_yet": "You live as long as you give us useful intel on this frontier.",
     "ETERNAL_GRATITUDE": (
         "Oh, boundless gratitude, mighty Captain of the Scary Precursor Ship!\n"
         "I am literally trembling with helpfulness -- ask me anything before I pass out!"
@@ -355,8 +355,8 @@ SPATHI_WAVE1_OVERRIDES = {
     "youve_got_me_all_wrong": "Come on, Clench -- we're on the same side! Tell me where your refuge is.",
     "SORRY_NO_COORDS": (
         "I'd love to tell you, Captain, I really would -- except my cowardly survival instincts\n"
-        "just deleted the coordinates from my own brain! Nope, totally blank! Not even the Stillness\n"
-        "could find them now!"
+        "just deleted the coordinates from my own brain! Nope, totally blank! Not even the scariest\n"
+        "patrol out here could find them now!"
     ),
     "what_doing_on_pluto_1": "Wait -- how on earth did a Spathi end up stranded out here on Quiet Rim?",
     "ABOUT_20_YEARS_AGO": (
@@ -372,14 +372,14 @@ SPATHI_WAVE1_OVERRIDES = {
         "so my elders told me to park behind Quiet Rim and watch the sky. Imagine my shock when\n"
         "a glowing Pale Door tore open right overhead and spit YOUR lone Precursor warship straight out!"
     ),
-    "where_are_urquan": "Have you seen any Ur-Quan or Void-Shards out here in the Drift?",
+    "where_are_urquan": "Have you seen any Ur-Quan or hostile patrols out here?",
     "URQUAN_LEFT": (
-        "OH YES, AND I WISH I HADN'T!! There are TWO kinds out here, Captain!\n"
-        "Giant bronze-armored 'Iron Penitents' patrolling like angry statues, AND creepy silver-black\n"
-        "Void-Shards that don't even yell when they shoot -- they just whisper about 'peace and quiet'!\n"
+        "OH YES, AND I WISH I HADN'T!! Once, through my telescope, I saw two different kinds\n"
+        "of nightmare ships prowling past the outer rim: huge dark bronze-armored dreadnoughts\n"
+        "drifting like grim statues, AND sleek ghostly vessels that don't even hail when they hunt!\n"
         "Give me loud screaming monsters any day -- quiet monsters are WAY worse!"
     ),
-    "what_about_other_races": "What else have your long-range coward-sensors picked up across the Drift?",
+    "what_about_other_races": "What else have your long-range sensors picked up across this region?",
     "what_doing_on_pluto_3": "Seriously, Clench -- why didn't you just dock at the Lantern Waystation?!",
     "what_about_yourself": "Tell me about yourself, Scout Clench.",
     "ABOUT_MYSELF": (
@@ -387,32 +387,34 @@ SPATHI_WAVE1_OVERRIDES = {
         "voted 'Most Likely to Lock Himself in a Supply Closet' three moltings in a row!\n"
         "All I ever dreamed of was a quiet subterranean estate with six panic rooms, a periscope,\n"
         "and a polite sign on the lawn reading 'NOBODY HOME, ESPECIALLY NOT DELICIOUS SPATHI.'\n"
-        "Instead, my cousins voted me onto Quiet Rim watch duty in a star cluster haunted by\n"
-        "memory-eating fog! Honestly, Captain, I need a vacation inside a vault."
+        "Instead, my cousins voted me onto Quiet Rim watch duty in an uncharted star cluster!\n"
+        "Honestly, Captain, I need a vacation inside a vault."
     ),
     "STATIONED_ON_EARTH_MOON": (
-        "At first I tried drifting near Lantern Prime, right behind Caretaker Laleel's ancient Waystation,\n"
-        "because Arilou shields looked sturdy. Then I realized the Stillness was *watching* the Lantern!\n"
-        "So I prudently crept out to the third orbit, then the fourth, then the fifth --\n"
+        "At first I tried drifting near Lantern Prime, right behind that eerie Arilou waystation,\n"
+        "because their shields looked sturdy. Then I got the creepy feeling something was *watching*\n"
+        "the station! So I prudently crept out to the third orbit, then the fourth, then the fifth --\n"
         "and finally parked right here behind Quiet Rim where nobody ever looks!"
     ),
-    "what_blaze_of_glory": "Wait -- what did you hear about the old worlds out past the rim?",
+    "what_blaze_of_glory": "Wait -- what did you hear about other travelers out past the rim?",
     "BLAZE_IS": (
-        "My scanners caught echoes of a garrison out at <% comm.getStarName(\"Gamma Helioshard\", \"maidens\") %> that overloaded their OWN\n"
-        "relay core just to singe an approaching Stillness armada! Can you imagine?!\n"
-        "Blowing up your own station instead of running away at maximum warp?! Pure lunacy! (Snork!)"
+        "Before my receiver fried, I caught garbled spacer chatter about some crazy garrison\n"
+        "way out past the rim that overloaded their own reactor just to singe a strange armada!\n"
+        "Can you imagine?! Blowing up your own station instead of running away at maximum warp?!\n"
+        "Pure lunacy! (Snork!)"
     ),
     "what_about_moonbase": "Did you check out that glowing Rift Relay on Lantern Tether?",
     "SET_UP_BASE": (
         "I zoomed past Lantern Tether at full throttle! Just an automated Arilou-Precursor pylon\n"
-        "humming green and broadcasting 'STILLNESS MARGIN STABLE' on loop.\n"
-        "Zero monsters, zero explosions -- honestly my second-favorite moon in the whole Drift!"
+        "humming green on loop.\n"
+        "Zero monsters, zero explosions -- honestly my second-favorite moon in this whole system!"
     ),
-    "what_about_ilwrath": "Are any other Orion species stranded out here in the Pale Drift?",
+    "what_about_ilwrath": "Are any other Orion species stranded out here?",
     "ABOUT_ILWRATH": (
-        "You're the only ship that just crossed the Pale Door, Captain -- everyone else has been here\n"
-        "for years! Caretaker Laleel's ancient Lantern, Trader Krell's Deep-Rim Bridge-Ship, my panicking\n"
-        "cousins, Orz poking tentacles up at Alpha Ephemeris, AND human radio static out at <% comm.getStarName(\"Threshold Key\", \"syreen\") %>!"
+        "Besides my terrified cousins and that ancient Arilou waystation? Who knows what's\n"
+        "hiding out behind the mist, Captain! I once caught a Melnorme trade carrier pinging\n"
+        "near a supergiant star -- and some weird static bursts farther out -- so I turned my\n"
+        "radio right back off and locked the hatch!"
     ),
     "what_about_other_spathi": "Wait -- how did OTHER Spathi end up in the Pale Drift before me?!",
     "really_thousands": "Come on, Clench -- how many ships are in your refuge?",
@@ -421,18 +423,18 @@ SPATHI_WAVE1_OVERRIDES = {
         "stumbled through an Arilou shimmer, and immediately dug bunkers on this side of the Drift!\n"
         "Now they're all hiding from what the High Council officially calls: THE ULTIMATE QUIET!"
     ),
-    "what_enemy": "You mean the Stillness? That's what you're calling 'The Ultimate Quiet'?",
+    "what_enemy": "What on earth are your cousins calling 'The Ultimate Quiet'?",
     "ENEMY_IS": (
-        "EXACTLY!! Think about it, Captain: an enemy so terrifying you can't even remember why\n"
-        "you're supposed to run away from it!! For a Spathi, forgetting how to panic is a fate\n"
+        "WHO KNOWS!! Some creeping hush out past the rim that supposedly makes whole worlds\n"
+        "forget why they're supposed to run away!! For a Spathi, forgetting how to panic is a fate\n"
         "literally worse than extinction!"
     ),
     "when_ilwrath": "When do your cousins plan on coming out of their bunker?",
     "THEN_ILWRATH": (
-        "Right after YOU seal the Threshold, defeat every Void-Shard, and send them a notarized\n"
+        "Right after YOU clear every scary starlane out here and send them a notarized\n"
         "certificate guaranteeing zero monsters within five hundred light-years!"
     ),
-    "why_you_here": "Why didn't you fly straight to Clench's Refuge to join your cousins?",
+    "why_you_here": "Why didn't you fly straight to your cousins' refuge?",
     "DREW_SHORT_STRAW": (
         "Because my HyperSpace coil cracked when I bounced off Quiet Rim's ring!\n"
         "And when I radioed my cousins for a tow, they held an emergency solemn vote of Puun-Taffy\n"
@@ -451,7 +453,7 @@ SPATHI_WAVE1_OVERRIDES = {
         "all waiting for my word to unleash our forward blaster and rear B.U.T.T. torpedoes!\n"
         "(Please don't run a bioscan, Captain...)"
     ),
-    "full_of_monsters": "The Pale Drift is full of Void-Shards and Still Zones. Aren't you terrified sitting here alone?",
+    "full_of_monsters": "This frontier is full of unknown patrols and weird anomalies. Aren't you terrified sitting here alone?",
     "HOW_TRUE": (
         "TERRIFIED doesn't even scratch the surface, Captain! Every time a meteorite taps my hull\n"
         "I nearly eject my own life-support pod!\n"
@@ -461,12 +463,12 @@ SPATHI_WAVE1_OVERRIDES = {
     "join_us": "Come on, Clench -- fly escort with the Vanguard. You'll be way safer with us!",
     "WONT_JOIN_1": (
         "Tempting, Captain, truly tempting -- except you're clearly planning to fly straight INTO\n"
-        "the Threshold where the Stillness lives! My instinct is yelling 'DANGER!' at maximum volume!"
+        "uncharted dark space! My instinct is yelling 'DANGER!' at maximum volume!"
     ),
     "give_ship_or_die": "Join my fleet right now or we blast your pod off this moon!",
     "WONT_JOIN_2": (
-        "Ooh, tough bargaining! On one claw, staying on Quiet Rim means getting eaten by the Stillness.\n"
-        "On the other claw, flying with YOU means charging into Void-Shard broadsides!\n"
+        "Ooh, tough bargaining! On one claw, staying on Quiet Rim means getting spotted by outer patrols.\n"
+        "On the other claw, flying with YOU means charging straight into unknown alien broadsides!\n"
         "Hold on, let my panic glands argue this out for another second..."
     ),
     "WONT_JOIN_3": "Twice you've tried to recruit me into heroics, Captain -- my cowardice is still winning!",
@@ -475,23 +477,23 @@ SPATHI_WAVE1_OVERRIDES = {
     "youre_forgiven": "Relax, Clench -- no hard feelings about the itchy trigger finger.",
     "THANKS_FOR_FORGIVENESS": "Oh WHEW!! My eye-stalks almost retracted all the way into my boots!",
     "HATE_YOU_FOREVER_SPACE": (
-        "You're even scarier than the Stillness, Captain!! Engaging maximum thrusters,\n"
+        "You're even scarier than what's hiding past the rim, Captain!! Engaging maximum thrusters,\n"
         "closing BOTH eyes, and spamming every single rear homing torpedo I have!!"
     ),
     "INIT_ANGRY_HELLO_SPACE": (
         "YIKES!! It's the trigger-happy human from the Vanguard!! Why are you shooting at US\n"
-        "when there are actual eldritch Void-Shards out there?!"
+        "when there are actual terrifying monsters prowling the outer stars?!"
     ),
     "SUBSEQUENT_ANGRY_HELLO_SPACE": (
         "Oh no, Captain Scary is back! Please tell me you're here to apologize and NOT to test\n"
-        "your shiny new Hellbore cannons on our escape pods!"
+        "your shiny new cannons on our escape pods!"
     ),
     "INIT_NEUTRAL_HELLO_SPACE": (
         "AAAH!! Surprise and Mild Cardiac Arrest! It's the loud human flagship from the Lantern!\n"
-        "Please keep your weapons pointed strictly at the Stillness, Captain!"
+        "Please keep your weapons pointed strictly at somebody else, Captain!"
     ),
-    "SUBSEQUENT_NEUTRAL_HELLO_SPACE": "Hello again, loud human! Seen any terrifying Void-Shards we should avoid today?",
-    "INIT_FRIENDLY_HELLO_SPACE": "Hello, brave human shield -- er, friend! Keeping the Stillness busy for us?",
+    "SUBSEQUENT_NEUTRAL_HELLO_SPACE": "Hello again, loud human! Seen any terrifying ghost ships we should avoid today?",
+    "INIT_FRIENDLY_HELLO_SPACE": "Hello, brave human shield -- er, friend! Keeping the scary neighbors busy for us?",
     "SUBSEQUENT_FRIENDLY_HELLO_SPACE": (
         "...NO! Don't hit the Panic Button, you idiot, it's our human friend from the Vanguard!!\n"
         "Oh -- is the comm live?! Hello Captain! Everything's totally calm and brave over here!"
@@ -502,18 +504,18 @@ SPATHI_WAVE1_OVERRIDES = {
     ),
     "SUBSEQUENT_ALLIED_HELLO_SPACE": (
         "Hey Captain! Did Cousin Clench make it back to the Lantern Dockyard in one piece?\n"
-        "If you see him in the mess hall, tell him he still owes me forty Bridge Credits\n"
-        "for that lucky lead-lined anti-Stillness hat!"
+        "If you see him in the mess hall, tell him he still owes me forty credits\n"
+        "for that lucky lead-lined anti-static hat!"
     ),
     "give_info_space": "Wait -- before you run away, got any news from the Pale Drift?",
     "HERES_SOME_INFO": (
         "Here's a priceless piece of Drift survival wisdom: don't shoot at the jumpy Spathi\n"
         "and then expect them to draw you a treasure map!"
     ),
-    "we_sorry_space": "Hey, sorry about the rough start -- let's call a truce against the Stillness!",
+    "we_sorry_space": "Hey, sorry about the rough start -- let's call a truce!",
     "APOLOGIZE_AT_HOMEWORLD": (
-        "A truce?! Music to my trembling ears! Tell you what -- if you want an official pact\n"
-        "with the old Retreat Flotilla, swing by Spathi Refuge and bring snacks!\n"
+        "A truce?! Music to my trembling ears! Tell you what -- if you ever stumble across\n"
+        "our old Retreat Flotilla out there, bring snacks!\n"
         "Now if you'll excuse me, I have to go hide behind a nebula. Bye!"
     ),
     "we_fight_again_space": "Less talking, more dogfighting -- raise shields!",
@@ -521,13 +523,13 @@ SPATHI_WAVE1_OVERRIDES = {
     "bye_angry_space": "Go hide in your bunker, Clench.",
     "GOODBYE_ANGRY_SPACE": "Gladly!! Maximum reverse thrust!!",
     "look_weird": "You know, seeing you panic inside that brass fishbowl helmet is pretty hilarious.",
-    "YOU_LOOK_WEIRD": "Hey! This brass fishbowl keeps out BOTH vacuum AND Stillness whispers!",
+    "YOU_LOOK_WEIRD": "Hey! This brass fishbowl keeps out BOTH vacuum AND weird frontier static!",
     "no_look_really_weird": "Seriously though, your eye-stalks are fogging up the glass.",
     "NO_YOU_LOOK_REALLY_WEIRD": "Well... well your flat pink face isn't winning any pageants either, Captain!",
-    "come_in_peace": "Relax -- we're on a peaceful mission to save the Pale Drift.",
+    "come_in_peace": "Relax -- we're just exploring this frontier in peace.",
     "AGAINST_NATURE": (
         "Two tiny flaws in that claim, Captain!\n"
-        "First: 'peace' in the Pale Drift just means the Void-Shard hasn't drifted out of the mist yet.\n"
+        "First: 'peace' out here just means whatever lurks in the dark hasn't spotted you yet.\n"
         "Second: peaceful diplomats rarely fly a Precursor dreadnought with twin fusion cannons!"
     ),
     "prepare_to_die": "Prepare to meet your doom, Clench!",
@@ -536,18 +538,18 @@ SPATHI_WAVE1_OVERRIDES = {
         "AIEEEE!! NOT THE HELMET!! PLEASE, I HAVE FOURTEEN THOUSAND COUSINS!! MERCY!!"
     ),
     "since_friendly_give_stuff": "Since we're both stranded from Orion, care to share supplies?",
-    "GIVE_ADVICE": "Happily! Here's some free advice: never bet your lunch money against Trader Krell.",
+    "GIVE_ADVICE": "Happily! Here's some free advice: never bet your lunch money against a Melnorme trader.",
     "whats_up_space_1": "Heard any strange rumors across the Drift lately?",
     "GENERAL_INFO_SPACE_1": (
         "Listen to this! Our sensors caught creepy prankster signals broadcasting fake voices\n"
         "out near the static ruins -- pretending to be ancient Precursor gods and 'Planet Eaters'!\n"
-        "Classic static-cult nonsense. Still scared the slime out of my navigator, though!"
+        "Still scared the slime out of my navigator, though!"
     ),
-    "bye_friendly_space": "Stay safe out there, Clench. Watch for Still Zones.",
-    "GOODBYE_FRIENDLY_SPACE": "Bye, Captain! Don't let the Voice of Below eat your name!",
-    "looking_for_a_few_good_squids": "We're building a coalition to seal the Threshold. Join us!",
+    "bye_friendly_space": "Stay safe out there, Clench.",
+    "GOODBYE_FRIENDLY_SPACE": "Bye, Captain! Try not to fly into anything that doesn't hail back!",
+    "looking_for_a_few_good_squids": "We're building a coalition to survive this frontier and get home. Join us!",
     "URQUAN_SLAVES": (
-        "Fight the Stillness Void-Shards AND the Threshold?!\n"
+        "Fly straight toward whatever monsters lurk past the rim?!\n"
         "Captain, our official Spathi survival handbook files that right under 'Immediate Vaporization!'"
     ),
     "why_slaves": "If you're so terrified of the Drift, how did your ships survive out here at all?",
@@ -556,27 +558,27 @@ SPATHI_WAVE1_OVERRIDES = {
         "Years ago when the Ultimate Retreat Flotilla tumbled into the Pale Drift, our High Council immediately\n"
         "kept their trusty Eluders tuned with forward blasters and rear B.U.T.T. homing torpedoes --\n"
         "and cranked their orbital warning buoys to 400 percent power to fake a huge territory circle!\n"
-        "Plus we never, EVER answer creepy whispers from Below. Works like a charm!"
+        "Plus we never, EVER answer creepy whispers from the dark. Works like a charm!"
     ),
     "tell_us_about_you": "How are the Spathi holding up forty thousand light-years from Spathiwa?",
     "ABOUT_US": (
         "Surprisingly well, once we bolted twelve extra locks onto our airlocks!\n"
         "Every morning we recite the Pale Drift Spathi Prayer:\n"
-        "'Please don't let the Stillness erase me today -- erase someone brave and loud instead!'"
+        "'Please don't let whatever's out there notice me today -- notice someone brave and loud instead!'"
     ),
     "what_you_really_want": "Be honest, Clench -- what do you really want out of this whole exile?",
     "WANT_THIS": (
-        "I want YOU to seal the Threshold, reopen the Long Door Home, drop me off on a warm\n"
-        "beach back on Spathiwa, and never mention QuasiSpace in my hearing ever again!"
+        "I want YOU to figure out how to get home, drop me off on a warm\n"
+        "beach back on Spathiwa, and never mention rifts in my hearing ever again!"
     ),
     "how_about_alliance": "Come on -- ally with the Lantern Accord right now!",
     "SURE": "Sure! Right behind you into the jaws of cosmic oblivion! ...NOT!!",
     "part_in_peace": "All right, we'll leave you in peace.",
-    "KEEP_IT_SECRET": "Psst -- don't tell the Korrak or the Penitents where Spathi Refuge is, okay?",
+    "KEEP_IT_SECRET": "Psst -- don't tell anybody scary where my cousins are hiding, okay?",
     "heard_youre_cowards": "Even in a brand-new star cluster, Spathi are still professional cowards, huh?",
     "DARN_TOOTIN": (
-        "Darn tootin'! Look around the Pale Drift, Captain: half the brave heroic civilizations\n"
-        "went Numb, while the panicking Spathi are still kicking and fully caffeinated!"
+        "Darn tootin'! Look around this star cluster, Captain: half the brave heroic types\n"
+        "vanished into the dark, while the panicking Spathi are still kicking and fully caffeinated!"
     ),
     "wanna_fight": "Want to test those rear B.U.T.T. torpedoes against us?",
     "YES_WE_DO": "Er... sure! Totally fearless! Ready to rumble!",
@@ -670,58 +672,58 @@ COMMANDER_WAVE1_OVERRIDES = {
         "Scan the innermost molten world of Lantern Prime -- it is rich in heavy radioactive veins.\n"
         "Watch out for thermal hotspots and quakes when you drop your lander!"
     ),
-    "THANKS_FOR_HELPING": "Every gram counts, Captain -- the Watchers will remember this when the Bleed rises.",
+    "THANKS_FOR_HELPING": "Every gram counts, Captain -- the Lantern won't forget this favor.",
     "BASE_ON_MOON": (
-        "To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.\n"
-        "Yet look down at Lantern Tether -- our lunar relay moon. Since the fatigue-storm struck,\n"
-        "strange static broadcasts have been echoing off the Tether pylon, and our Watchers fear\n"
-        "a Stillness scout or rogue signal may be homing in on our beacon.\n"
+        "Find a way back across the rift... yes, Captain, that is the puzzle before us.\n"
+        "First, look down at Lantern Tether -- our lunar relay moon. Since your arrival,\n"
+        "strange static transmissions have been echoing off the Tether pylon, and I want\n"
+        "to be sure no unwelcome scout is snooping around our orbit.\n"
         "Check Lantern Tether and confirm our perimeter is clear, and the Lantern's full dockyard\n"
         "and Precursor refit cradles are yours!"
     ),
     "ACKNOWLEDGE_SECRET": (
-        "Yes -- long before the Pale Door opened, our Watchers tracked that Precursor hull\n"
+        "Yes -- long before the Pale Door opened, my elders knew the signature of that Precursor hull\n"
         "all the way from <% comm.getStarName(\"Pilotstar\", \"start colony\") %> to Sol.\n"
-        "Now tell me straight, Captain: are you ready to stand with the Lantern against the Stillness?"
+        "Now tell me straight, Captain: are you ready to work with the Lantern out here on the frontier?"
     ),
     "ABOUT_BASE": (
-        "Lantern Tether carries an automated Arilou-Precursor signal relay designed to keep\n"
-        "our Waystation anchored to QuasiSpace. Ever since the Pale Door snapped open over\n"
-        "Lantern Prime, anomalous transmissions have been bouncing off its surface."
+        "Lantern Tether carries an automated signal relay that helps keep our waystation\n"
+        "tethered to local space. Ever since the Pale Door snapped open over Lantern Prime,\n"
+        "anomalous transmissions have been bouncing off its surface."
     ),
     "GOOD_LUCK_WITH_BASE": (
         "Fly sharp out to Lantern Tether, Captain. Keep your point-defense ready in case\n"
-        "a Void-Shard patrol or rogue Relay Drone was drawn by the rift opening."
+        "some unwelcome houseguest was drawn by the rift opening."
     ),
     "DEALT_WITH_BASE_YET": "Have you checked the signal pylon on Lantern Tether yet, Captain?",
     "HERE_COMES_ILWRATH": (
         "Captain, red alert!! High-speed contact closing fast on the Lantern!\n"
-        "Harmonic sensors read hostile intrusion -- watch your shields and engage at close r-ng--\n"
-        "C-pt-in! Bleed st-tic is j-mming our --"
+        "Sensors read hostile intrusion -- watch your shields and engage at close r-ng--\n"
+        "C-pt-in! St-tic is j-mming our --"
     ),
     "IT_WAS_ABANDONED": (
         "Only an automated Tether pylon and Scout Clench's panicked chatter?\n"
-        "Thank goodness -- that means Lantern Prime's orbit is still hidden from the Stillness!"
+        "Thank goodness -- that means Lantern Prime's orbit is still off everybody's charts!"
     ),
     "YOU_REALLY_FOUGHT_BASE": "You engaged hostiles out near the Tether?! Is your crew intact, Captain?",
-    "IM_GLAD_YOU_WON": "Outstanding flying, Captain! Your human static burns brighter than any Void-Shard!",
+    "IM_GLAD_YOU_WON": "Outstanding flying, Captain! Whatever that intruder was, it picked the wrong hull to test!",
     "IM_SURE_IT_WAS_DIFFICULT": "I know the Drift takes a heavy toll, Captain -- you held steady.",
     "THAT_WAS_PROBE": (
-        "That red streak in orbit was an Iron Penitent Cordon Probe scanning for unshielded signals!\n"
+        "That red streak in orbit was an automated quarantine probe from deeper in the Drift!\n"
         "Tell me, Captain -- did you stop it before it jumped back into HyperSpace?"
     ),
     "DEEP_TROUBLE": (
-        "Uh-oh... if that Cordon Probe reached HyperSpace, the Iron Penitents now know an\n"
-        "unauthorized ship is operating near Lantern Prime! Keep your cannons sharp!"
+        "Uh-oh... if that probe reached HyperSpace, whoever built it now knows an\n"
+        "unfamiliar ship is operating near Lantern Prime! Keep your cannons sharp!"
     ),
     "GOOD_NEWS": (
-        "Brilliant interception, Captain! With that Cordon Probe silenced, the Lantern stays\n"
-        "off the Iron Penitents' quarantine charts while we gather the Five Anchors."
+        "Brilliant interception, Captain! With that probe silenced, the Lantern stays\n"
+        "quiet and off the outer patrols' charts while you get your bearings."
     ),
-    "SURE_HOPE": "Let's pray that Probe didn't broadcast our coordinates before you cleared orbit, Captain!",
+    "SURE_HOPE": "Let's pray that probe didn't broadcast our coordinates before you cleared orbit, Captain!",
     "ABOUT_BASE_AGAIN": (
         "Check Lantern Tether, the moon orbiting Lantern Prime, and confirm whether those\n"
-        "strange broadcasts are just our automated Rift Relay or a hostile scout."
+        "strange broadcasts are just our automated relay or an unwelcome scout."
     ),
     "GOOD_LUCK_AGAIN": "Fair winds, Captain -- report back once you've surveyed the Tether.",
     "where_get_radios": "Where in the Lantern system can we mine radioactive ore quickly?",
@@ -738,19 +740,19 @@ COMMANDER_WAVE1_OVERRIDES = {
         "I am the Captain of the <% state.sis.getShipName() %> -- "
         "we were investigating the widening rift near <% comm.getStarName(\"Pilotstar\", \"start colony\") %>."
     ),
-    "first_give_info": "I need a full briefing on the Pale Drift first, Laleel.",
+    "first_give_info": "I need a briefing on where we are first, Laleel.",
     "we_must_go_now": "We're undocking now -- we'll check back in shortly.",
     "where_can_i_get_radios": "Which world in this system holds radioactive veins?",
     "ok_i_will_get_radios": "Copy that -- heading to the inner planet for radioactives now.",
     "whats_this_starbase": "What is an Arilou Waystation doing already out here beyond the Pale Door?",
     "what_about_earth": "Wait -- what is really happening out here in the Pale Drift?",
-    "where_are_urquan": "Where do we even start looking for a way to seal the Bleed and get home?",
+    "where_are_urquan": "Where do we even start looking for a way back across the rift?",
     "our_mission_was_secret": "Our link to the Precursor flagship was never ordinary, Laleel.",
-    "we_are_here_to_help": "We brought our Precursor flagship to seal the Bleed and reopen the Long Door Home.",
+    "we_are_here_to_help": "We brought our Precursor flagship to chart this frontier and find a way home.",
     "tell_me_about_base": "What are you picking up from Lantern Tether?",
     "we_will_take_care_of_base": "We'll fly out to Lantern Tether and check the relay now.",
     "tell_me_again": "Remind me what we're looking for on Lantern Tether.",
-    "base_was_abandoned": "Just our automated Rift Relay humming green -- no hostiles on the Tether.",
+    "base_was_abandoned": "Just your automated relay humming green -- no hostiles on the Tether.",
     "we_fought_them": "We swept the Tether perimeter and cleared the threat, Laleel!",
     "oh_yes_big_fight": "Oh, plenty of sparks out there -- nothing the Vanguard couldn't handle.",
     "i_lied_it_was_abandoned": "Okay, truth: it was just an automated beacon and a panicked Spathi lookout.",
@@ -761,8 +763,8 @@ COMMANDER_WAVE1_OVERRIDES = {
     "need_fuel_luna": "We need a few units of fuel to swing out to Lantern Tether.",
     "need_fuel_again": "Fuel burns fast in the Pale Drift -- could you top us up once more?",
     "what_was_red_thing": "Laleel, what was that fast crimson probe orbiting Lantern Prime?",
-    "it_went_away": "It broadcast a Third Doctrine quarantine warning and jumped to HyperSpace.",
+    "it_went_away": "It broadcast an automated quarantine warning and jumped to HyperSpace.",
     "we_destroyed_it": "Don't worry -- we intercepted and destroyed the probe before it jumped!",
-    "what_probe": "Never mind -- must have been a QuasiSpace sensor ghost.",
+    "what_probe": "Never mind -- must have been a sensor ghost.",
     "take_care_of_base_again": "Heading back out to secure the Tether perimeter now, Laleel.",
 }

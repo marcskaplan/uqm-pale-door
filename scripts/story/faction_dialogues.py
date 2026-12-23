@@ -504,38 +504,41 @@ ORZ_OVERRIDES = {
 SPATHI_OVERRIDES = {
     "SORRY_ABOUT_THAT": (
         "YIKES!! Don't shoot!! Please don't shoot, Captain!!\n"
-        "It's me -- Scout Clench!! My Spathi survey pod got lost out in this creepy rift years ago!\n"
-        "My navigation console blew out and threw my pod straight into Quiet Rim -- wait, my long-range\n"
-        "panic-beacon just picked up an OLDER lost Spathi colony hiding around <% comm.getPoint(\"241.6, 368.7\", \"spathi\") %>!"
+        "It's me -- Scout Clench!! My Spathi scout pod stumbled into this creepy\n"
+        "region years ago and blew a HyperSpace coil right above Quiet Rim!\n"
+        "I thought you were one of those silent dark ships from out past the rim!"
     ),
-    "identify": "Hold on -- who are you and how did a Spathi get into the Pale Drift?!",
+    "identify": "Hold on -- who are you and how did a Spathi end up out here?",
     "I_FWIFFO": (
-        "I am Scout Clench, Third-Class Rear-Guard Lookout! I was merely inspecting your landing bay\n"
-        "for safety hazards back near Sol when the Arilou opened that glowing Pale Door and SUCKED US ALL IN!\n"
-        "Forty thousand light-years from Spathiwa -- though apparently our missing Ultimate Retreat Flotilla\n"
-        "got pulled into this exact cluster years ago and already built a triple-bolted moon bunker!"
+        "I am Scout Clench, Third-Class Rear-Guard Lookout! Years ago my patrol\n"
+        "was fleeing an Ur-Quan rumor when our whole retreat convoy tumbled\n"
+        "through an odd shimmer in space and came out forty thousand light-years\n"
+        "from Spathiwa! My cousins left me out here as a lookout, my drive died,\n"
+        "and I've been hiding behind this rock ever since!"
     ),
     "ABOUT_OTHER_RACES": (
-        "This whole Pale Drift is a nightmare! Giant crystal bells, angry scrap-lords, whispering darkness,\n"
-        "and rumor has it lead-bunker humans hiding out past <% comm.getConstellation(\"Key\", \"syreen\") %>!\n"
-        "I just want to curl up in a cargo bay with twelve locking bulkheads!"
+        "I'm stuck behind an asteroid, Captain -- I don't exactly go knocking on\n"
+        "strange airlocks! All I pick up are creepy static bursts on long-range\n"
+        "bands and the occasional rumor that Melnorme traders still hang around\n"
+        "supergiant stars out this way. Beyond that? Stay under a blanket!"
     ),
     "COORDINATES_ARE": (
-        "Look for a cozy <% comm.getColor(\"orange\", \"spathi\") %> star where our vanished Ultimate Retreat Flotilla dug a bunker!"
+        "Last I heard before my drive blew, my cousins bolted toward an\n"
+        "<% comm.getColor(\"orange\", \"spathi\") %> star far out on the rim to dig a bunker!"
     ),
     "FAKE_COORDINATES": (
         "Er... definitely check <% comm.getPoint(\"(570.4, 979.5)\", \"vux beast\") %>! Totally safe! No monsters at all!"
     ),
     "WILL_JOIN": (
-        "Wait -- you'll let me fly behind your big armored Precursor hull where the Stillness can't reach me?!\n"
+        "Wait -- you'll let me fly behind your big armored Precursor hull where nothing can sneak up on me?!\n"
         "DEAL!! Scout Clench reporting for ultra-cautious escort duty, Captain!"
     ),
     "GENERAL_INFO_SPACE_2": (
-        "Psst! My long-range coward-sensors picked up the natural Arilou Pale Door "
+        "Psst! My long-range coward-sensors picked up an eerie shimmer "
         "<% comm.swapIfSeeded(\"between the \", \"by the \") %>"
         "<% comm.getConstellation(\"Falayward\", \"arilou\") %>"
         "<% comm.swapIfSeeded(\" star clusters\", \" star system\") %>!\n"
-        "Opens for 8 whole days every month starting the 14th -- or just fire your Pale Door Key!"
+        "Seems to open for a few days around the middle of each month -- gives me the chills!"
     ),
     "OK_WE_FIGHT_AT_PLUTO": (
         "AAAH!! Fine! If you must know, my vanished cousins hid near an <% comm.getColor(\"Orange\", \"spathi\") %> star! Now let me run away!"

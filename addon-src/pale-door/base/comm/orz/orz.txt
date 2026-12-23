@@ -1,6 +1,6 @@
 #(INIT_HELLO)	orz-000.ogg
 OH!! NO NO NO -- *SQUEAK!* DO NOT POKE THE *GLASS* SO LOUDLY!
-Wait... sniff-sniff... why are there TWO of your *funny 2155 smell*
+Wait... sniff-sniff... why are there TWO of your *funny Sa-Matra smell*
 wearing the SAME *silver camper*?! One loud *camper* here, and one
 *folded camper* stuck sideways at Alpha Plumbline! You are a forbidden
 *DOUBLE CAMPER*!! That violates TWELVE fire codes of *BELOW*!!
@@ -58,7 +58,7 @@ Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling R
 Clear those *clanking Iron Penitents* off our *Under-Space Door* at
 Eta Ephemeris to grab our *Orz Phase Membrane*! Just don't let your
 *double camper* bounce through *QuasiSpace* too much -- every jump
-dims another frontier star into *static* where your old 2155
+dims another frontier star into *static* where your old
 *broken camper* still whispers on the radio!
 
 #(GENERAL_INFO_ALLY_2)	orz-012.ogg
@@ -66,7 +66,7 @@ Our *Phase Membrane* waits by the *Under-Space Door* near
 <% comm.getPoint("372.1, 261.9", "taalo protector") %> -- and
 listen, *folded camper*: Trader Krell has been fishing shiny trash
 right out of the *amber museum*! Even the *Orz* don't steal from
-a *double camper's* old 2155 wreck!
+a *double camper's* old shattered wreck!
 
 #(GENERAL_INFO_ALLY_3)	orz-013.ogg
 Inside *Under-Space*, sail quietly if your *Echo* is three or less
@@ -365,9 +365,9 @@ Not explaining *Precursor playgrounds* to *silly cows*! Leave before I run out o
 #(FRIENDLY_EXPLANATION)	orz-062.ogg
 Let Orz explain with *small nervous fingers*! Normal *campers* only
 exist ONCE in *above space*! When you rebuilt your *broken camper*
-out of *Precursor toys* after 2155, a *FOLDED CAMPER* copy of your
-ship got stuck rattling Alpha Plumbline! Even the *sleepy teeth* in
-the *amber museum* think a *double camper* is VERY RUDE!
+out of *Precursor toys* after the *big boom*, a *FOLDED CAMPER* copy
+of your ship got stuck rattling Alpha Plumbline! Even the *sleepy
+teeth* in the *amber museum* think a *double camper* is VERY RUDE!
 
 #(what_is_this_place)
 What makes this planet a 'Ward Playground'?
