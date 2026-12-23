@@ -28,7 +28,7 @@
       <button id="btn-audio" class="btn-ghost hidden" title="Toggle Audio">Sound: On</button>
       <button id="btn-render-mode" class="btn-ghost hidden" title="Toggle Crisp/Smooth Scaling">Crisp Pixels</button>
       <button id="btn-touch" class="btn-ghost hidden" title="Toggle On-Screen Controls">Touch Pad</button>
-      <a href="/atlas.html" target="_blank" rel="noopener" class="btn-ghost btn-accent-ghost" title="Interactive 502-Star Seed 215908 Galaxy Atlas &amp; Printable Map">Star Atlas</a>
+      <button id="btn-star-atlas" class="btn-ghost btn-accent-ghost" title="Open Live-Synced Tactical Star Atlas &amp; Long-Range Scanner">Star Atlas</button>
       <button id="btn-warp-guide" class="btn-ghost" title="Seed 215908 Bubble Warp Coordinates">Warp Guide</button>
       <button id="btn-open-reader" class="btn-ghost" title="Read all 17 factions, 33 ruins &amp; 6 cutscenes in-browser">Story Reader</button>
       <button id="btn-controls-modal" class="btn-ghost" title="Flight Controls">Controls</button>
@@ -53,14 +53,14 @@
             <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — the Vanguard crossing the Arilou rift into the Pale Drift" />
             <div class="hero-media-scrim"></div>
             <div class="hero-caption">
-              <span class="eyebrow">Alpha/Beta v0.21 · Arilou Year AY 51725 · 19 Neural AI Voices · 4 Earned Endings</span>
+              <span class="eyebrow">Alpha/Beta v0.22 · Tactical StarMap &amp; Long-Range Scanner · AY 51725 · 4 Earned Endings</span>
               <h1>The Ur-Quan Masters:<br />Beyond the Pale Door</h1>
               <p class="hero-lead">
                 Command your custom-named, Precursor-rebuilt <strong>Vindicator-class flagship</strong> across the Stillness Frontier —
                 trace your own <strong>future Mirror self</strong>, discover the <strong>Living Taalo Enclave</strong> behind the crystal shield
                 at Eta Ephemeris, heal the 20,000-year <strong>Taalo–Ur-Quan wound</strong>, and dive into Under-Space to meet
-                <strong>Archon Vael-Orr, the Last Living Precursor</strong> — with <strong>4 genuinely earned endings</strong>, a
-                <strong>Dynamic Campaign Epilogue</strong>, and an <a href="/atlas.html" target="_blank" rel="noopener" style="color:#67e8f9;text-decoration:underline;">interactive 502-star Galaxy Atlas</a>.
+                <strong>Archon Vael-Orr, the Last Living Precursor</strong> — with an overhauled <strong>Long-Range Scanner</strong>,
+                <strong>live-synced 502-star Tactical Atlas</strong>, <strong>4 earned endings</strong>, and a <strong>Dynamic Campaign Epilogue</strong>.
               </p>
             </div>
           </div>
@@ -104,7 +104,7 @@
 
           <div class="chapter-strip" id="chapter-strip" aria-label="Chapter Select">
             <div class="chapter-strip-head">
-              <span class="chapter-eyebrow">Alpha/Beta v0.21 · 1-Click Chapter Select</span>
+              <span class="chapter-eyebrow">Alpha/Beta v0.22 · 1-Click Chapter Select</span>
               <span class="chapter-active-summary" id="chapter-active-summary">Lantern Arrival (Scrambled Clock at Lantern Prime)</span>
             </div>
             <div class="chapter-pills" id="chapter-pills" role="radiogroup" aria-label="Starting Chapter">
@@ -634,8 +634,17 @@
           <li><strong>Enter / Space</strong>: Fire weapon, confirm selection, advance dialogue</li>
           <li><strong>Right Shift</strong>: Special ability / return to orbit</li>
           <li><strong>Escape</strong>: Open StarMap, Devices, Cargo, Manifest, and Save menu</li>
+          <li><strong>StarMap — <code>+</code> / <code>-</code> / <code>0</code></strong>: Zoom In / Zoom Out (1x–16x) / Reset Zoom</li>
+          <li><strong>StarMap — <code>L</code> (or <code>Home</code>)</strong>: Open <strong>Long-Range Scanner</strong> orbital view on cursor star</li>
+          <li><strong>StarMap — <code>C</code> / <code>M</code> / <code>P</code></strong>: Toggle Clean declutter / Cycle map layers / Pin star marker</li>
         </ul>
       </div>
+    </div>
+  </div>
+
+  <div id="atlas-modal" class="atlas-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Live Tactical Star Atlas">
+    <div class="atlas-modal-frame">
+      <iframe id="atlas-iframe" title="Stillness Frontier Tactical Star Atlas" src="about:blank"></iframe>
     </div>
   </div>
 

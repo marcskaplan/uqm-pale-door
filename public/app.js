@@ -163,6 +163,10 @@ const els = {
   warpDrawerStatus: document.getElementById('warp-drawer-status'),
   warpGuideList: document.getElementById('warp-guide-list'),
 
+  btnStarAtlas: document.getElementById('btn-star-atlas'),
+  atlasModal: document.getElementById('atlas-modal'),
+  atlasIframe: document.getElementById('atlas-iframe'),
+
   readerLoading: document.getElementById('reader-loading'),
   readerSubtitle: document.getElementById('reader-subtitle'),
   countFactions: document.getElementById('count-factions'),
@@ -951,6 +955,7 @@ async function launchGame(mode = 'main') {
     });
 
     state.module = moduleInstance;
+    setupLiveNavBridge(moduleInstance);
     if (new URLSearchParams(window.location.search).get('autotest') === '1') {
       setupAutotestBridge(moduleInstance);
     }
@@ -1870,6 +1875,31 @@ function setupEventHandlers() {
     if (e.target === els.controlsModal) els.controlsModal.classList.add('hidden');
   });
 
+  function openAtlasDrawer() {
+    if (!els.atlasModal || !els.atlasIframe) {
+      window.open('/atlas.html', '_blank', 'noopener');
+      return;
+    }
+    if (!els.atlasIframe.dataset.loaded) {
+      els.atlasIframe.src = '/atlas.html?embedded=1';
+      els.atlasIframe.dataset.loaded = '1';
+    }
+    els.atlasModal.classList.remove('hidden');
+    window.__uqmNav?.pushNow?.();
+  }
+
+  function closeAtlasDrawer() {
+    if (!els.atlasModal) return;
+    els.atlasModal.classList.add('hidden');
+    if (state.running) els.gameCanvas.focus();
+  }
+
+  els.btnStarAtlas?.addEventListener('click', openAtlasDrawer);
+  els.atlasModal?.addEventListener('click', (e) => {
+    if (e.target === els.atlasModal) closeAtlasDrawer();
+  });
+  window.__uqmAtlasDrawer = { open: openAtlasDrawer, close: closeAtlasDrawer };
+
   els.btnRefreshSaves.addEventListener('click', refreshSavesUI);
   els.btnExportSaves.addEventListener('click', exportSavesBackup);
   els.btnImportSaves.addEventListener('click', () => els.importSavesInput.click());
@@ -1958,6 +1988,86 @@ async function registerServiceWorker() {
   }
 }
 
+/* ==================== Always-On Live Navigation & Star Atlas Sync (v0.22) ==================== */
+function setupLiveNavBridge(mod) {
+  const LIVE_NAV_KEY = 'uqm_pale_door_live_nav';
+  const NAV_CHANNEL_NAME = 'uqm-pale-door-nav';
+  let navChannel = null;
+  try {
+    navChannel = new BroadcastChannel(NAV_CHANNEL_NAME);
+  } catch (_) {}
+
+  function getNavState() {
+    try {
+      const raw = mod.ccall('pd12_get_nav_state_json', 'string', [], []);
+      return JSON.parse(raw || '{"active":false}');
+    } catch (_) {
+      return { active: false };
+    }
+  }
+
+  function pushNavSnapshot() {
+    const data = getNavState();
+    const payload = { type: 'nav-state', data };
+    try {
+      localStorage.setItem(LIVE_NAV_KEY, JSON.stringify({ ts: Date.now(), data }));
+    } catch (_) {}
+    if (navChannel) navChannel.postMessage(payload);
+    if (els.atlasIframe && els.atlasIframe.contentWindow && !els.atlasModal?.classList.contains('hidden')) {
+      try {
+        els.atlasIframe.contentWindow.postMessage(payload, window.location.origin);
+      } catch (_) {}
+    }
+    return data;
+  }
+
+  function handleAtlasMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'request-nav-state') {
+      pushNavSnapshot();
+    } else if (msg.type === 'close-atlas-drawer') {
+      window.__uqmAtlasDrawer?.close?.();
+    } else if (msg.type === 'set-autopilot' && Number.isFinite(msg.x) && Number.isFinite(msg.y)) {
+      const x = Math.round(msg.x);
+      const y = Math.round(msg.y);
+      try {
+        mod.ccall('pd12_set_autopilot', 'number', ['number', 'number'], [x, y]);
+        const ack = { type: 'nav-ack', message: `Autopilot locked in game: ${msg.name || `${(x / 10).toFixed(1)} : ${(y / 10).toFixed(1)}`}` };
+        if (navChannel) navChannel.postMessage(ack);
+        if (els.atlasIframe?.contentWindow) {
+          els.atlasIframe.contentWindow.postMessage(ack, window.location.origin);
+        }
+        setTimeout(pushNavSnapshot, 120);
+      } catch (_) {}
+    } else if (msg.type === 'toggle-marker' && Number.isInteger(msg.starIdx)) {
+      try {
+        mod.ccall('pd12_toggle_star_marker', 'number', ['number'], [msg.starIdx]);
+        setTimeout(pushNavSnapshot, 120);
+      } catch (_) {}
+    }
+  }
+
+  if (navChannel) {
+    navChannel.onmessage = (ev) => handleAtlasMessage(ev.data);
+  }
+  window.addEventListener('message', (ev) => {
+    if (ev.origin !== window.location.origin) return;
+    handleAtlasMessage(ev.data);
+  });
+
+  if (state.navSyncTimer) clearInterval(state.navSyncTimer);
+  state.navSyncTimer = setInterval(pushNavSnapshot, 420);
+
+  window.__uqmNav = {
+    getNavState,
+    pushNow: pushNavSnapshot,
+    setAutopilot: (x, y) => mod.ccall('pd12_set_autopilot', 'number', ['number', 'number'], [Math.round(x), Math.round(y)]),
+    toggleMarker: (idx) => mod.ccall('pd12_toggle_star_marker', 'number', ['number'], [idx]),
+    openAtlas: () => window.__uqmAtlasDrawer?.open?.(),
+    closeAtlas: () => window.__uqmAtlasDrawer?.close?.(),
+  };
+}
+
 /* ==================== Test-Only Automation Bridge (?autotest=1) ==================== */
 function setupAutotestBridge(mod) {
   const MENU_KEYS = {
@@ -1968,6 +2078,9 @@ function setupAutotestBridge(mod) {
     SELECT: 9,
     CANCEL: 10,
     SPECIAL: 11,
+    HOME: 14,
+    ZOOM_IN: 16,
+    ZOOM_OUT: 17,
   };
   const TCMD = {
     PULSE_MENU: 1,
@@ -1998,6 +2111,7 @@ function setupAutotestBridge(mod) {
     DUMP_ATLAS: 26,
     HAIL_PRECURSOR: 27,
     SET_PD8_FLAG: 28,
+    STARMAP_ACTION: 29,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2086,6 +2200,7 @@ function setupAutotestBridge(mod) {
     rotateMusic: () => exec(TCMD.ROTATE_MUSIC),
     hailPrecursor: () => exec(TCMD.HAIL_PRECURSOR),
     setPd8Flag: (mask, val = 1) => exec(TCMD.SET_PD8_FLAG, mask, val),
+    starmapAction: (action, arg = 0) => exec(TCMD.STARMAP_ACTION, action, arg),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;

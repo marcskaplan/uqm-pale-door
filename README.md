@@ -1,6 +1,6 @@
-# The Ur-Quan Masters: Beyond the Pale Door (`v0.21` Alpha/Beta)
+# The Ur-Quan Masters: Beyond the Pale Door (`v0.22` Alpha/Beta)
 
-An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaMod 0.8.5 WebAssembly** — playable directly in any modern browser with offline PWA support, **19 Neural AI voices**, **23 rotating ambient tracks**, an **Interactive 502-Star Galaxy Atlas**, and zero backend required.
+An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaMod 0.8.5 WebAssembly** — playable directly in any modern browser with offline PWA support, **19 Neural AI voices**, **23 rotating ambient tracks**, a **Live-Synced Tactical StarMap & Long-Range Scanner**, and zero backend required.
 
 - **Play Online:** https://uqm-web-new.web.app
 - **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html
@@ -10,18 +10,19 @@ An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaM
 
 ---
 
-## Story & Engine Overhaul (`v0.20` Canon Pass + `v0.21` Earned Endings)
+## Story & Engine Overhaul (`v0.20` Canon + `v0.21` Endings + `v0.22` Tactical StarMap)
 
 **Five Earth years to the day after the Sa-Matra exploded**, the old battleground remains a dead wasteland with a slowly widening silver spatial gap. Earth and the Chmmr salvaged the ruined original *Vindicator* wreck, fused it with Precursor alloy into a new **Vindicator-class flagship** (named by the player), and sent its war-tested veteran captain to investigate. Something between captain and Precursor keel answered the rift — pulling your flagship across **alone**, slamming the Pale Door shut behind you, shearing your weapons bare, and scrambling your ship's clocks (`CLK ??·????`).
 
 Waiting on the far side of the galaxy is **The Lantern** — an ancient Arilou lighthouse stationed out in the **Pale Drift** for **over 50,000 Earth years** (`Arilou Year AY 51725`).
 
 ### Key Features Over Classic UQM
+- **Tactical StarMap, Native Long-Range Scanner & Live-Synced Star Atlas (`v0.22`):** Decluttered Clean grid mode (`C`/`G`), intuitive `+`/`-`/`0` progressive zoom with de-collided star labels, an interactive **in-game Long-Range Scanner (`L`/`Home`)** showing orbital diagrams, planet classes, fuel reach, and nearby-star cycling, plus a 2-way **Live-Synced Star Atlas Drawer** (`Star Atlas` topbar button) with **Fog-of-War / Clean / Full Atlas** modes, 3-tier semantic zoom (Galaxy → Sector → animated **Orbital System View**), interactive Radar Scope, and 1-click **Plot Autopilot in Game**.
 - **Arilou Drift Calendar (`AY 51725`) & Custom Ship Name:** Clocks arrive scrambled (`CLK ??·????`) until Caretaker Laleel syncs your bridge to `AY51725·...` at The Lantern. Dialogue, combat banners, and the epilogue dynamically use your chosen flagship name (`<% state.sis.getShipName() %>`).
 - **Three Realms — TrueSpace, QuasiSpace & Under-Space ("Below"):** Carry **two distinct Portal Spawners** — the silver **Pale Door Key** (QuasiSpace) and Archivist Vance's **Abyssal Siphon** (blood-violet Under-Space, housing 3 Abyssal Tethers, the Amber Sanctuary, and the True Threshold Heart).
-- **33 Flagship Modules (3× Arsenal), 4 Swappable Chassis & Precursor Astrolabe:** Fit the Arilou **Drift Refinery** to refine ore into fuel in deep space, earn 13 tech tiers from **Trader Krell** by surveying **26 Rare Worlds** (10 Rainbow, 8 Prism-Diamond, 8 Obsidian Black), inspect & build 4 chassis (*Vindicator-Class*, *Wraith-Drifter*, *Aegis Bastion*, *Prism Sovereign*), and unlock the in-game **Precursor Astrolabe** starmap overlay.
+- **33 Flagship Modules (3× Arsenal), 4 Swappable Chassis & Precursor Astrolabe:** Fit the Arilou **Drift Refinery** to refine ore into fuel in deep space, earn 13 tech tiers from **Trader Krell** by surveying **26 Rare Worlds** (10 Rainbow, 8 Prism-Diamond, 8 Obsidian Black), inspect & build 4 chassis (*Vindicator-Class*, *Wraith-Drifter*, *Aegis Bastion*, *Prism Sovereign*), and expand your Long-Range Scanner (`120 / 180 / 240 ly`) via the **Precursor Astrolabe**.
 - **Unreliable Narrators, Active Mirror Mystery, Living Taalo & Last Precursor:** Cross-examine conflicting Fatigue Black Boxes, trace 5 temporal footprints of your out-of-phase **Mirror self**, discover **Stone-Speaker Korrath** (Living Taalo Enclave at Eta Ephemeris) to heal the 20,000-year Ur-Quan wound, and meet **Archon Vael-Orr, the Last Living Precursor**, inside Under-Space.
-- **Moral Clock, Earned Ending Gating & Dynamic Flag-Driven Epilogue (`v0.21`):** Every ending at the True Threshold Heart (*Laleel's Seal*, *Krag's Bleed-Off*, *Static Cult's Lullaby*, and the bittersweet *Precursor Accord*) is **genuinely earned** through your investigation and Moral Clock restraint, followed by a 2-page **Dynamic Campaign Chronicle** reflecting your ship name, `AY 51725+`, exact dimmed-star toll, Mirror's fate, and Drift Coalition allies.
+- **Moral Clock, Earned Ending Gating & Dynamic Flag-Driven Epilogue:** Every ending at the True Threshold Heart (*Laleel's Seal*, *Krag's Bleed-Off*, *Static Cult's Lullaby*, and the bittersweet *Precursor Accord*) is **genuinely earned** through your investigation and Moral Clock restraint, followed by a 2-page **Dynamic Campaign Chronicle** reflecting your ship name, `AY 51725+`, exact dimmed-star toll, Mirror's fate, and Drift Coalition allies.
 
 ---
 
@@ -32,18 +33,18 @@ uqm-pale-door/
 ├── engine/                     # Modified UQM MegaMod 0.8.5 C source (Emscripten 3.1.74 WASM)
 ├── docs/
 │   └── CANON.md                # Authoritative v0.20+ lore, timeline & ending-gate bible
-├── WALKTHROUGH.md              # Complete v0.21 walkthrough & Seed 215908 coordinate tables
+├── WALKTHROUGH.md              # Complete v0.22 walkthrough & Seed 215908 coordinate tables
 ├── scripts/
 │   ├── build-addon.py          # Builds public/assets/pale-door.uqm + strict Lua/lore/RMP checks
 │   ├── dump-merged-dialogue.py # Merges all dialogue overlays & runs v0.20 Canon Pass linter
 │   ├── generate-neural-voices.py # Synthesizes 19-race Neural AI voice pack (pale-door-voices.uqm)
-│   ├── test-gameflow.py        # Solo headless Playwright 6-test end-to-end campaign verification
+│   ├── test-gameflow.py        # Solo headless Playwright 7-test end-to-end campaign & StarMap verification
 │   ├── apply-studio-patch.py   # Imports JSON patches & portraits from Pale Door Story Studio
 │   └── story/                  # Modular story & dialogue overlay layers (through wave12_canon_pass)
 ├── addon-src/pale-door/        # Custom artwork (.png/.ani), rewritten texts, music & pale-door.rmp
 ├── studio/
 │   └── Pale_Door_Story_Studio.html  # Visual drag-and-drop scene/portrait/dialogue editor
-├── public/                     # Web app, Interactive Star Atlas (/atlas.html), PWA SW, WASM & packs
+├── public/                     # Web app, Live-Synced Star Atlas (/atlas.html), PWA SW, WASM & packs
 ├── server.mjs                  # Local COOP/COEP dev server (required for SharedArrayBuffer)
 ├── firebase.json               # Firebase Hosting COOP/COEP + cache headers
 ├── LICENSE                     # GNU General Public License v2 (Engine source code)

@@ -1,7 +1,7 @@
 {
-  "edition": "Pale Drift 10.0 \u2014 Atlas & Horizon",
+  "edition": "Beyond the Pale Door v0.22 \u2014 Tactical StarMap & Long-Range Scanner",
   "seed": 215908,
-  "generatedAt": "2026-12-23T03:59:30Z",
+  "generatedAt": "2026-12-23T22:03:50Z",
   "counts": {
     "total": 502,
     "diamond": 8,
@@ -535,7 +535,7 @@
       "category": "krell",
       "region": "Lantern Twilight Core",
       "role": "Trader Krell Bridge-Ship Haunt #2",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": true,
       "planets": [
@@ -889,7 +889,7 @@
       "category": "krell",
       "region": "Smiling Reefs (Orz)",
       "role": "Trader Krell Bridge-Ship Haunt #5",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": false,
       "planets": [
@@ -1112,7 +1112,7 @@
       "category": "plot",
       "region": "Smiling Reefs (Orz)",
       "role": "Orz Reefs \u2014 Forbidden 'Double Camper'",
-      "notes": "The Orz react in hilarious cosmic dread to your 2155 echo and point the way to the Under-Space ('Below') Phase Membrane.",
+      "notes": "The Orz react in hilarious cosmic dread to your Sa-Matra echo and point the way to the Under-Space ('Below') Phase Membrane.",
       "reward": "Main Objective \u00b7 Under-Space Key",
       "hasRichWorld": true,
       "planets": [
@@ -1195,7 +1195,7 @@
       "category": "plot",
       "region": "Smiling Reefs (Orz)",
       "role": "Precursor Dig Site",
-      "notes": "Active archaeological crater uncovering pre-2155 rift hardware.",
+      "notes": "Active archaeological crater uncovering ancient Precursor rift hardware.",
       "reward": "Surface Ruin Survey",
       "hasRichWorld": true,
       "planets": [
@@ -3296,7 +3296,7 @@
       "category": "plot",
       "region": "Central Foundry Rim",
       "role": "Beta Blueflash \u2014 Future Drift Lander",
-      "notes": "Stripped waystation holding a charred Drift Lander bearing YOUR OWN serial number stamped 6 months ahead (Mirror Clue #4), pointing to the Living Taalo at Eta Ephemeris!",
+      "notes": "Stripped waystation holding a charred Drift Lander bearing YOUR OWN serial number stamped six cycles in the future (Mirror Clue #4), pointing to the Living Taalo at Eta Ephemeris!",
       "reward": "Mirror Footprint \u00b7 Leads to Living Taalo",
       "hasRichWorld": true,
       "planets": [
@@ -4423,7 +4423,7 @@
       "category": "krell",
       "region": "Eastern Chime Reaches",
       "role": "Trader Krell Bridge-Ship Haunt #3",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": false,
       "planets": [
@@ -5053,7 +5053,7 @@
       "category": "krell",
       "region": "Eastern Chime Reaches",
       "role": "Trader Krell Bridge-Ship Haunt #4",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": false,
       "planets": [
@@ -5852,7 +5852,7 @@
       "category": "krell",
       "region": "Western Echo Frontier",
       "role": "Trader Krell Bridge-Ship Haunt #7",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": true,
       "planets": [
@@ -7039,7 +7039,7 @@
       "category": "krell",
       "region": "Western Echo Frontier",
       "role": "Trader Krell Bridge-Ship Haunt #9",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": true,
       "planets": [
@@ -7231,7 +7231,7 @@
       "category": "plot",
       "region": "Northern Still Zone",
       "role": "Dead Relay \u2014 Witness Log B",
-      "notes": "Derelict relay moon holding Witness Log B, exposing the 2155 Arilou panic AND Factor Krag's Section 4 Rift Maintenance Accord.",
+      "notes": "Derelict relay moon holding Witness Log B, exposing the Sa-Matra blast Arilou panic AND Factor Krag's Section 4 Rift Maintenance Accord.",
       "reward": "Detective Site \u00b7 Black Box Witness Log B",
       "hasRichWorld": true,
       "planets": [
@@ -7607,8 +7607,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #2",
-      "notes": "Drifting Silence Target #2: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #2: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Yttrium-Vein",
@@ -7634,8 +7634,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #3",
-      "notes": "Drifting Silence Target #3: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #3: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Rift-Vortex Giant",
@@ -7685,8 +7685,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #1",
-      "notes": "Drifting Silence Target #1: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #1: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Lanthanum-Crust",
@@ -7725,7 +7725,7 @@
     {
       "idx": 289,
       "name": "Alpha Plumbline",
-      "shortLabel": "Mirror Vanguard",
+      "shortLabel": "Mirror Flagship",
       "x": 1425,
       "y": 5404,
       "plot": 29,
@@ -7737,7 +7737,7 @@
       "category": "plot",
       "region": "Northern Still Zone",
       "role": "Alpha Plumbline \u2014 Mirror Paradox",
-      "notes": "A future echo of your own Vanguard Mk II reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
+      "notes": "A future echo of your own Vindicator-class flagship reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
       "reward": "Main Objective \u00b7 Calm Parley & Mirror Wingman",
       "hasRichWorld": true,
       "planets": [
@@ -7766,8 +7766,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #4",
-      "notes": "Drifting Silence Target #4: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #4: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": true,
       "planets": [
         "Abyssal-Azure",
@@ -7965,8 +7965,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #8",
-      "notes": "Drifting Silence Target #8: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #8: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": true,
       "planets": [
         "Isotope-Scar",
@@ -8253,8 +8253,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #7",
-      "notes": "Drifting Silence Target #7: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #7: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": true,
       "planets": [
         "Spore-Cloud Giant",
@@ -8354,8 +8354,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #5",
-      "notes": "Drifting Silence Target #5: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #5: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Obsidian-Plate",
@@ -8461,8 +8461,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #9",
-      "notes": "Drifting Silence Target #9: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #9: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": true,
       "planets": [
         "Caustic-Salt",
@@ -8703,8 +8703,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #6",
-      "notes": "Drifting Silence Target #6: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #6: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Pale-Crater",
@@ -8726,8 +8726,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #10",
-      "notes": "Drifting Silence Target #10: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #10: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Flux-Dynamo",
@@ -8754,8 +8754,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #11",
-      "notes": "Drifting Silence Target #11: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #11: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Flux-Dynamo",
@@ -9027,8 +9027,8 @@
       "category": "star",
       "region": "Northern Still Zone",
       "role": "Static Frontier Star #12",
-      "notes": "Drifting Silence Target #12: when dimmed into static, ambient music cuts dead, your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
-      "reward": "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing",
+      "notes": "Drifting Silence Target #12: when dimmed into static, ambient music cuts dead, your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals.",
+      "reward": "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing",
       "hasRichWorld": false,
       "planets": [
         "Spore-Cloud Giant"
@@ -9488,7 +9488,7 @@
       "category": "krell",
       "region": "Northern Still Zone",
       "role": "Trader Krell Bridge-Ship Haunt #6",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": true,
       "planets": [
@@ -9720,7 +9720,7 @@
       "category": "krell",
       "region": "Northern Still Zone",
       "role": "Trader Krell Bridge-Ship Haunt #8",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": true,
       "planets": [
@@ -10375,7 +10375,7 @@
       "category": "plot",
       "region": "Northern Still Zone",
       "role": "Precursor Ark Yard",
-      "notes": "Ancient drydock shell echoing the architecture of Vanguard Mk II.",
+      "notes": "Ancient drydock shell echoing the architecture of your Vindicator-class flagship.",
       "reward": "Precursor Lore Site",
       "hasRichWorld": true,
       "planets": [
@@ -11084,7 +11084,7 @@
       "category": "faction",
       "region": "Northern Still Zone",
       "role": "Stranded Recon Patrol",
-      "notes": "Veteran scout holdout caught in the 2159 rift wake.",
+      "notes": "Veteran scout holdout caught in the rift wake.",
       "reward": "Lore & Escort Recruits",
       "hasRichWorld": false,
       "planets": [
@@ -11325,7 +11325,7 @@
       "category": "krell",
       "region": "Northern Still Zone",
       "role": "Trader Krell Bridge-Ship Haunt #1",
-      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet.",
+      "notes": "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet.",
       "reward": "13 Tech Blueprints \u00b7 Credit\u2192RU Exchange \u00b7 Wraith-Drifter Hull \u00b7 Amber Graveyard Side-Arc",
       "hasRichWorld": false,
       "planets": [

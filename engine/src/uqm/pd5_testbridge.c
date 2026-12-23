@@ -34,12 +34,43 @@
 #define PD5_EXPORT
 #endif
 
+extern Color RaceColor (COUNT index);
+
 static int g_enabled = -1;
 static unsigned int g_tick = 0;
 
 /* Double-buffered JSON telemetry snapshot (lock-free read from JS thread) */
 static char g_json_buf[2][6144];
 static int g_json_active = 0;
+
+/* Always-on read-only live navigation snapshot for Web Star Atlas sync (v0.22) */
+static char g_nav_json_buf[2][8192];
+static int g_nav_json_active = 0;
+static unsigned int g_nav_tick = 0;
+static unsigned int g_nav_frame_div = 0;
+
+/* Live StarMap & Long-Range Scanner state (updated from pstarmap.c) */
+static BOOLEAN g_in_starmap = FALSE;
+static int g_starmap_zoom = 0;
+static int g_starmap_mode = 0;
+static BOOLEAN g_starmap_declutter = TRUE;
+static BOOLEAN g_starmap_lrs_open = FALSE;
+static int g_starmap_lrs_star_idx = -1;
+static int g_starmap_cursor_x = 0;
+static int g_starmap_cursor_y = 0;
+static BOOLEAN g_starmap_dirty = FALSE;
+
+/* Always-on safe player nav command mailbox (Autopilot plot / Star pin only) */
+enum {
+	PD12_NCMD_NONE = 0,
+	PD12_NCMD_SET_AUTOPILOT = 1,
+	PD12_NCMD_TOGGLE_MARKER = 2,
+};
+static int g_nav_cmd_seq = 0;
+static int g_nav_cmd_done = 0;
+static int g_nav_cmd_type = PD12_NCMD_NONE;
+static int g_nav_cmd_a1 = 0;
+static int g_nav_cmd_a2 = 0;
 
 /* Captured UI/Audio telemetry */
 static char g_last_sis_msg[128] = "";
@@ -191,6 +222,30 @@ pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 	}
 }
 
+void
+pd12_set_starmap_state (BOOLEAN inStarMap, int zoom, int mode,
+		BOOLEAN declutter, BOOLEAN lrsOpen, int lrsStarIdx,
+		int cursorX, int cursorY)
+{
+	g_in_starmap = inStarMap;
+	g_starmap_zoom = zoom;
+	g_starmap_mode = mode;
+	g_starmap_declutter = declutter;
+	g_starmap_lrs_open = lrsOpen;
+	g_starmap_lrs_star_idx = lrsStarIdx;
+	g_starmap_cursor_x = cursorX;
+	g_starmap_cursor_y = cursorY;
+}
+
+BOOLEAN
+pd12_consume_starmap_dirty (void)
+{
+	if (!g_starmap_dirty)
+		return FALSE;
+	g_starmap_dirty = FALSE;
+	return TRUE;
+}
+
 static void
 append_json_escaped (char *dst, size_t dstSize, size_t *pos, const char *src)
 {
@@ -329,6 +384,9 @@ refresh_json_snapshot (void)
 			"\"inHyperspace\":%s,\"inQuasiSpace\":%s,\"inUnderSpace\":%s,"
 			"\"inStarbase\":%s,\"inIpFlight\":%s,\"inOrbit\":%s,\"inLander\":%s,"
 			"\"inEncounter\":%s,\"inBattle\":%s,\"inComm\":%s,\"inCargo\":%s,"
+			"\"inStarMap\":%s,\"starmapZoom\":%d,\"starmapMode\":%d,"
+			"\"starmapDeclutter\":%s,\"starmapLrsOpen\":%s,\"starmapLrsStarIdx\":%d,"
+			"\"autopilotX\":%d,\"autopilotY\":%d,"
 			"\"inBlueprintViewer\":%s,\"deviceCount\":%d,"
 			"\"hasSignetDevice\":%s,\"hasBlueprintDevice\":%s,\"hasTaaloDevice\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
@@ -364,6 +422,13 @@ refresh_json_snapshot (void)
 			g_in_battle ? "true" : "false",
 			g_in_comm ? "true" : "false",
 			g_in_cargo ? "true" : "false",
+			g_in_starmap ? "true" : "false",
+			g_starmap_zoom, g_starmap_mode,
+			g_starmap_declutter ? "true" : "false",
+			g_starmap_lrs_open ? "true" : "false",
+			g_starmap_lrs_star_idx,
+			(GLOBAL (autopilot.x) == ~0) ? -1 : (int)GLOBAL (autopilot.x),
+			(GLOBAL (autopilot.y) == ~0) ? -1 : (int)GLOBAL (autopilot.y),
 			PD9_IsInBlueprintViewer () ? "true" : "false",
 			deviceCount,
 			hasSignetDevice ? "true" : "false",
@@ -506,6 +571,257 @@ refresh_json_snapshot (void)
 	__atomic_store_n (&g_json_active, nextIdx, __ATOMIC_RELEASE);
 }
 
+static void
+refresh_nav_json_snapshot (void)
+{
+	int nextIdx = 1 - __atomic_load_n (&g_nav_json_active, __ATOMIC_RELAXED);
+	char *buf = g_nav_json_buf[nextIdx];
+	size_t cap = sizeof (g_nav_json_buf[0]);
+	size_t pos = 0;
+	int act = LOBYTE (GLOBAL (CurrentActivity));
+	BOOLEAN campaignActive = (act == IN_HYPERSPACE || act == IN_INTERPLANETARY
+			|| act == IN_ENCOUNTER || act == IN_LAST_BATTLE)
+			&& GLOBAL_SIS (ShipName)[0] != '\0';
+	int i;
+
+	if (!campaignActive)
+	{
+		snprintf (buf, cap, "{\"active\":false,\"navTick\":%u}", ++g_nav_tick);
+		__atomic_store_n (&g_nav_json_active, nextIdx, __ATOMIC_RELEASE);
+		return;
+	}
+
+	int shipX, shipY;
+	int curStarIdx = -1;
+	UNICODE curStarName[64] = "";
+	const char *realm = "hyperspace";
+	int astrolabeLvl = PD8_GetAstrolabeLevel ();
+	int scannerRange = (astrolabeLvl >= 2) ? PD9_ASTROLABE_SCAN_RANGE
+			: (astrolabeLvl == 1 ? 1800 : 1200);
+	const PD9ChassisInfo *chInfo = PD9_GetChassisInfo (PD9_GetActiveChassis ());
+	int navDoneSeq = __atomic_load_n (&g_nav_cmd_done, __ATOMIC_RELAXED);
+	UNICODE hudDate[32] = "";
+
+	if (!inHQSpace () && CurStarDescPtr)
+	{
+		shipX = (int)CurStarDescPtr->star_pt.x;
+		shipY = (int)CurStarDescPtr->star_pt.y;
+		if (CurStarDescPtr >= &star_array[0]
+				&& CurStarDescPtr < &star_array[NUM_SOLAR_SYSTEMS])
+			curStarIdx = (int)(CurStarDescPtr - &star_array[0]);
+		GetClusterName (CurStarDescPtr, curStarName);
+		realm = g_in_starbase ? "starbase" : "system";
+	}
+	else
+	{
+		shipX = LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x));
+		shipY = LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y));
+		if (inUnderSpace ())
+			realm = "underspace";
+		else if (inQuasiSpace ())
+			realm = "quasispace";
+		else
+			realm = "hyperspace";
+	}
+
+	DateToString (hudDate, sizeof hudDate,
+			GLOBAL (GameClock.month_index),
+			GLOBAL (GameClock.day_index),
+			GLOBAL (GameClock.year_index));
+
+	pos += (size_t)snprintf (buf + pos, cap - pos,
+			"{\"active\":true,\"navTick\":%u,\"navCmdDone\":%d,"
+			"\"shipX\":%d,\"shipY\":%d,\"curStarIdx\":%d,"
+			"\"autopilotX\":%d,\"autopilotY\":%d,"
+			"\"fuel\":%u,\"fuelCap\":%u,\"fuelBurnPct\":%d,"
+			"\"ru\":%u,\"credits\":%u,"
+			"\"astrolabeLevel\":%d,\"scannerRange\":%d,"
+			"\"echoLevel\":%d,\"silenceCount\":%d,"
+			"\"activeChassis\":%d,\"knownPortals\":%u,"
+			"\"rainbowMask\":%u,\"diamondMask\":%u,\"blackMask\":%u,\"hintTier\":%d,"
+			"\"inStarMap\":%s,\"starmapZoom\":%d,\"starmapMode\":%d,"
+			"\"starmapDeclutter\":%s,\"starmapLrsOpen\":%s,\"starmapLrsStarIdx\":%d,"
+			"\"starmapCursorX\":%d,\"starmapCursorY\":%d,\"realm\":",
+			++g_nav_tick, navDoneSeq,
+			shipX, shipY, curStarIdx,
+			(GLOBAL (autopilot.x) == ~0) ? -1 : (int)GLOBAL (autopilot.x),
+			(GLOBAL (autopilot.y) == ~0) ? -1 : (int)GLOBAL (autopilot.y),
+			(unsigned)GLOBAL_SIS (FuelOnBoard),
+			(unsigned)GetFuelTankCapacity (),
+			chInfo ? chInfo->fuelBurnPct : 100,
+			(unsigned)GLOBAL_SIS (ResUnits),
+			(unsigned)MAKE_WORD (GET_GAME_STATE (MELNORME_CREDIT0),
+					GET_GAME_STATE (MELNORME_CREDIT1)),
+			astrolabeLvl, scannerRange,
+			PD5_GetEchoLevel (), PD5_GetSilenceCount (),
+			PD9_GetActiveChassis (),
+			(unsigned)GET_GAME_STATE (KNOW_QS_PORTAL),
+			(unsigned)MAKE_WORD (GET_GAME_STATE (RAINBOW_WORLD0),
+					GET_GAME_STATE (RAINBOW_WORLD1)),
+			(unsigned)(GET_GAME_STATE (PD9_FLAGS) & 0xFFu),
+			(unsigned)((GET_GAME_STATE (PD9_FLAGS) >> 8) & 0xFFu),
+			PD9_GetHintTier (),
+			g_in_starmap ? "true" : "false",
+			g_starmap_zoom, g_starmap_mode,
+			g_starmap_declutter ? "true" : "false",
+			g_starmap_lrs_open ? "true" : "false",
+			g_starmap_lrs_star_idx,
+			g_starmap_cursor_x, g_starmap_cursor_y);
+	append_json_escaped (buf, cap, &pos, realm);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"shipName\":");
+	append_json_escaped (buf, cap, &pos, GLOBAL_SIS (ShipName));
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"chassisName\":");
+	append_json_escaped (buf, cap, &pos, chInfo ? chInfo->name : "Vindicator-Class");
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"hudDateStr\":");
+	append_json_escaped (buf, cap, &pos, hudDate);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"curStarName\":");
+	append_json_escaped (buf, cap, &pos, curStarName);
+
+	/* Visited star indices */
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"visited\":[");
+	{
+		int count = 0;
+		for (i = 0; i < NUM_SOLAR_SYSTEMS && pos + 8 < cap - 1600; ++i)
+		{
+			if (isStarMarked (i, "VISITED"))
+			{
+				pos += (size_t)snprintf (buf + pos, cap - pos, "%s%d",
+						count ? "," : "", i);
+				++count;
+			}
+		}
+	}
+
+	/* Player-pinned star indices */
+	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"marked\":[");
+	{
+		int count = 0;
+		for (i = 0; i < NUM_SOLAR_SYSTEMS && pos + 8 < cap - 1200; ++i)
+		{
+			if (isStarMarked (i, "PLYR_MARKER"))
+			{
+				pos += (size_t)snprintf (buf + pos, cap - pos, "%s%d",
+						count ? "," : "", i);
+				++count;
+			}
+		}
+	}
+
+	/* Drifting Silence dimmed star indices */
+	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"dimmed\":[");
+	{
+		int count = 0;
+		for (i = 0; i < PD5_GetSilenceCount () && pos + 8 < cap - 900; ++i)
+		{
+			const STAR_DESC *dsd = PD5_GetDimmedStar (i);
+			if (dsd && dsd >= &star_array[0] && dsd < &star_array[NUM_SOLAR_SYSTEMS])
+			{
+				pos += (size_t)snprintf (buf + pos, cap - pos, "%s%d",
+						count ? "," : "", (int)(dsd - &star_array[0]));
+				++count;
+			}
+		}
+	}
+
+	/* Discovered Alien Spheres of Influence */
+	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"spheres\":[");
+	{
+		HFLEETINFO hFl, hNextFl;
+		COUNT rIdx = 0;
+		int count = 0;
+		for (hFl = GetHeadLink (&GLOBAL (avail_race_q));
+				hFl && pos + 120 < cap; hFl = hNextFl, ++rIdx)
+		{
+			FLEET_INFO *fp = LockFleetInfo (&GLOBAL (avail_race_q), hFl);
+			hNextFl = _GetSuccLink (fp);
+			if (fp->known_strength > 0)
+			{
+				STRING locStr = SetAbsStringTableIndex (fp->race_strings, 1);
+				const char *rName = locStr ? (const char *)GetStringAddress (locStr) : "";
+				long radius = (long)(fp->known_strength * SPHERE_RADIUS_INCREMENT) / 2;
+				Color rc = RaceColor (rIdx);
+				if (count > 0)
+					buf[pos++] = ',';
+				pos += (size_t)snprintf (buf + pos, cap - pos,
+						"{\"id\":%u,\"x\":%d,\"y\":%d,\"r\":%ld,\"color\":\"#%02x%02x%02x\",\"name\":",
+						(unsigned)rIdx, (int)fp->known_loc.x, (int)fp->known_loc.y,
+						radius, (unsigned)rc.r, (unsigned)rc.g, (unsigned)rc.b);
+				append_json_escaped (buf, cap, &pos, rName);
+				if (pos + 2 < cap)
+					buf[pos++] = '}';
+				++count;
+			}
+			UnlockFleetInfo (&GLOBAL (avail_race_q), hFl);
+		}
+	}
+
+	if (pos + 3 < cap)
+	{
+		buf[pos++] = ']';
+		buf[pos++] = '}';
+		buf[pos] = '\0';
+	}
+
+	__atomic_store_n (&g_nav_json_active, nextIdx, __ATOMIC_RELEASE);
+}
+
+static void
+process_live_nav_frame (void)
+{
+	int nseq = __atomic_load_n (&g_nav_cmd_seq, __ATOMIC_ACQUIRE);
+	int ndone = __atomic_load_n (&g_nav_cmd_done, __ATOMIC_RELAXED);
+	BOOLEAN forceRefresh = FALSE;
+
+	if (nseq != ndone)
+	{
+		int act = LOBYTE (GLOBAL (CurrentActivity));
+		BOOLEAN campaignActive = (act == IN_HYPERSPACE || act == IN_INTERPLANETARY
+				|| act == IN_ENCOUNTER || act == IN_LAST_BATTLE)
+				&& GLOBAL_SIS (ShipName)[0] != '\0';
+		if (campaignActive)
+		{
+			if (g_nav_cmd_type == PD12_NCMD_SET_AUTOPILOT)
+			{
+				if (g_nav_cmd_a1 < 0 || g_nav_cmd_a2 < 0)
+				{
+					GLOBAL (autopilot.x) = ~0;
+					GLOBAL (autopilot.y) = ~0;
+				}
+				else
+				{
+					int ux = g_nav_cmd_a1;
+					int uy = g_nav_cmd_a2;
+					if (ux > MAX_X_UNIVERSE) ux = MAX_X_UNIVERSE;
+					if (uy > MAX_Y_UNIVERSE) uy = MAX_Y_UNIVERSE;
+					GLOBAL (autopilot.x) = (COORD)ux;
+					GLOBAL (autopilot.y) = (COORD)uy;
+				}
+				g_starmap_dirty = TRUE;
+			}
+			else if (g_nav_cmd_type == PD12_NCMD_TOGGLE_MARKER)
+			{
+				if (g_nav_cmd_a1 >= 0 && g_nav_cmd_a1 < NUM_SOLAR_SYSTEMS)
+				{
+					setStarMarked (g_nav_cmd_a1, "PLYR_MARKER");
+					g_starmap_dirty = TRUE;
+				}
+			}
+		}
+		g_nav_cmd_type = PD12_NCMD_NONE;
+		__atomic_store_n (&g_nav_cmd_done, nseq, __ATOMIC_RELEASE);
+		forceRefresh = TRUE;
+	}
+
+	if (forceRefresh || (g_nav_frame_div++ % 12) == 0)
+	{
+		refresh_nav_json_snapshot ();
+	}
+}
+
 void
 pd5_test_complete_command (void)
 {
@@ -518,6 +834,9 @@ void
 pd5_test_on_input_frame (void)
 {
 	int seq, done;
+
+	/* Always-on safe read-only telemetry + autopilot bridge for Web Star Atlas */
+	process_live_nav_frame ();
 
 	if (!pd5_test_is_enabled ())
 		return;
@@ -1135,6 +1454,28 @@ pd5_test_poll_interlude (int *outNum)
 	return FALSE;
 }
 
+BOOLEAN
+pd5_test_poll_starmap_action (int *outAction, int *outArg)
+{
+	int seq, done;
+	if (!pd5_test_is_enabled ())
+		return FALSE;
+
+	seq = __atomic_load_n (&g_cmd_seq, __ATOMIC_ACQUIRE);
+	done = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
+	if (seq == done)
+		return FALSE;
+
+	if (g_cmd_type == PD5_TCMD_STARMAP_ACTION)
+	{
+		if (outAction) *outAction = g_cmd_a1;
+		if (outArg) *outArg = g_cmd_a2;
+		pd5_test_complete_command ();
+		return TRUE;
+	}
+	return FALSE;
+}
+
 /* ==================== Exported Emscripten C API ==================== */
 
 PD5_EXPORT const char *
@@ -1152,6 +1493,39 @@ pd5_test_get_atlas_json (void)
 	if (!g_atlas_json_buf || g_atlas_json_buf[0] == '\0')
 		return "{\"stars\":[],\"portals\":[]}";
 	return g_atlas_json_buf;
+}
+
+PD5_EXPORT const char *
+pd12_get_nav_state_json (void)
+{
+	int idx = __atomic_load_n (&g_nav_json_active, __ATOMIC_ACQUIRE);
+	if (g_nav_json_buf[idx][0] == '\0')
+		return "{\"active\":false,\"navTick\":0}";
+	return g_nav_json_buf[idx];
+}
+
+PD5_EXPORT int
+pd12_set_autopilot (int ux, int uy)
+{
+	int nextSeq;
+	g_nav_cmd_type = PD12_NCMD_SET_AUTOPILOT;
+	g_nav_cmd_a1 = ux;
+	g_nav_cmd_a2 = uy;
+	nextSeq = __atomic_load_n (&g_nav_cmd_seq, __ATOMIC_RELAXED) + 1;
+	__atomic_store_n (&g_nav_cmd_seq, nextSeq, __ATOMIC_RELEASE);
+	return nextSeq;
+}
+
+PD5_EXPORT int
+pd12_toggle_star_marker (int starIdx)
+{
+	int nextSeq;
+	g_nav_cmd_type = PD12_NCMD_TOGGLE_MARKER;
+	g_nav_cmd_a1 = starIdx;
+	g_nav_cmd_a2 = 0;
+	nextSeq = __atomic_load_n (&g_nav_cmd_seq, __ATOMIC_RELAXED) + 1;
+	__atomic_store_n (&g_nav_cmd_seq, nextSeq, __ATOMIC_RELEASE);
+	return nextSeq;
 }
 
 PD5_EXPORT int

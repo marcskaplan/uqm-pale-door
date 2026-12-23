@@ -42,7 +42,7 @@ PLOT_META = {
          "Caretaker Laleel's Arilou waystation. Refit hull modules, swap 4 flagship chassis, trade cargo for RU, and track the Pale Drift mystery.",
          "Home Base · Outfit Shipyard · Hull Bay · 5 Starter Modules"),
     2:  ("faction", "Shofixti Outpost",      "Stranded Recon Patrol",
-         "Veteran scout holdout caught in the 2159 rift wake.",
+         "Veteran scout holdout caught in the rift wake.",
          "Lore & Escort Recruits"),
     3:  ("plot",    "Vux Spire Ruins",       "Pale Drift Ruin Site",
          "Ancient Vux / Stillness survey beacon site.",
@@ -66,7 +66,7 @@ PLOT_META = {
          "Androsynth Echoes sanctuary: synthesizes your conflicting Witness Logs and forges the Abyssal Siphon for Under-Space descent.",
          "Main Objective · Witness Synthesis & Siphon"),
     19: ("plot",    "Dead Relay (Log B)",    "Dead Relay — Witness Log B",
-         "Derelict relay moon holding Witness Log B, exposing the 2155 Arilou panic AND Factor Krag's Section 4 Rift Maintenance Accord.",
+         "Derelict relay moon holding Witness Log B, exposing the Sa-Matra blast Arilou panic AND Factor Krag's Section 4 Rift Maintenance Accord.",
          "Detective Site · Black Box Witness Log B"),
     20: ("faction", "Gas-Mind Relay",        "Drift Storm-Mind",
          "Gas-giant philosophers analyzing atmospheric harmonics from the widening gap.",
@@ -95,8 +95,8 @@ PLOT_META = {
     28: ("plot",    "Frontier Bio-Preserve", "Exotic Xenofauna World",
          "Rare biological reserve teeming with high-value bio-data for Trader Krell.",
          "High Bio-Data Payout at Trader Krell"),
-    29: ("plot",    "Mirror Vanguard",       "Alpha Plumbline — Mirror Paradox",
-         "A future echo of your own Vanguard Mk II reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
+    29: ("plot",    "Mirror Flagship",       "Alpha Plumbline — Mirror Paradox",
+         "A future echo of your own Vindicator-class flagship reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
          "Main Objective · Calm Parley & Mirror Wingman"),
     30: ("plot",    "Scout Beacon",          "Frontier Patrol Beacon",
          "Listening post near the Lantern Twilight Core.",
@@ -129,7 +129,7 @@ PLOT_META = {
          "Suspicious frontier sentinels guarding old rift charts.",
          "Faction Dialogue & Combat"),
     40: ("plot",    "Orz Under-Space Door",  "Orz Reefs — Forbidden 'Double Camper'",
-         "The Orz react in hilarious cosmic dread to your 2155 echo and point the way to the Under-Space ('Below') Phase Membrane.",
+         "The Orz react in hilarious cosmic dread to your Sa-Matra echo and point the way to the Under-Space ('Below') Phase Membrane.",
          "Main Objective · Under-Space Key"),
     41: ("faction", "Torch-Clan Raiders",    "Frontier Torch-Clans",
          "Aggressive frontier raiders testing every passing flagship.",
@@ -162,10 +162,10 @@ PLOT_META = {
          "Outer northern ward near the Shadow Spire.",
          "High-Threat Combat"),
     61: ("plot",    "Mirror Lander Wreck",   "Beta Blueflash — Future Drift Lander",
-         "Stripped waystation holding a charred Drift Lander bearing YOUR OWN serial number stamped 6 months ahead (Mirror Clue #4), pointing to the Living Taalo at Eta Ephemeris!",
+         "Stripped waystation holding a charred Drift Lander bearing YOUR OWN serial number stamped six cycles in the future (Mirror Clue #4), pointing to the Living Taalo at Eta Ephemeris!",
          "Mirror Footprint · Leads to Living Taalo"),
     62: ("plot",    "Mother-Ark Drydock",    "Precursor Ark Yard",
-         "Ancient drydock shell echoing the architecture of Vanguard Mk II.",
+         "Ancient drydock shell echoing the architecture of your Vindicator-class flagship.",
          "Precursor Lore Site"),
     67: ("plot",    "Quiet Monolith",        "Ancient Frontier Monument",
          "Airless ruin bearing Precursor harmonic glyphs.",
@@ -174,7 +174,7 @@ PLOT_META = {
          "Crystalline waymarker placed near safe frontier lanes.",
          "Surface Ruin Survey"),
     69: ("plot",    "Rift Excavation Site",  "Precursor Dig Site",
-         "Active archaeological crater uncovering pre-2155 rift hardware.",
+         "Active archaeological crater uncovering ancient Precursor rift hardware.",
          "Surface Ruin Survey"),
 }
 
@@ -298,8 +298,8 @@ def enrich_atlas(raw):
             role = f"Trader Krell Bridge-Ship Haunt #{k_num + 1}"
             notes = (
                 "Hail Trader Krell here to sell Bio-Data & Rare World coordinates, buy 13 tiers of "
-                "exotic ship technology (unlocking all 22 Pale Drift 8.0 modules at The Lantern!), "
-                "convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband 2155 Vindicator Signet."
+                "exotic ship technology (unlocking all 22 exotic Pale Drift modules at The Lantern!), "
+                "convert Credits to Lantern RU, buy the Wraith-Drifter hull, or uncover his contraband Vindicator Signet."
             )
             reward = "13 Tech Blueprints · Credit→RU Exchange · Wraith-Drifter Hull · Amber Graveyard Side-Arc"
             counts["krell"] += 1
@@ -352,13 +352,13 @@ def enrich_atlas(raw):
             counts["static"] += 1
             extra_static = (
                 f"Drifting Silence Target #{s_slot + 1}: when dimmed into static, ambient music cuts dead, "
-                "your 2155 Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals."
+                "your original Vindicator sends a phantom radio hail, and landing yields +1,200 RU + 5 Exotic Minerals."
             )
             notes = f"{notes} {extra_static}".strip() if notes else extra_static
             if not role:
                 role = f"Static Frontier Star #{s_slot + 1}"
             if not reward:
-                reward = "When dimmed into static: Phantom 2155 Hail + +1,200 RU & 5 Exotic Minerals on landing"
+                reward = "When dimmed into static: Phantom Vindicator Hail + +1,200 RU & 5 Exotic Minerals on landing"
 
         if has_rich:
             counts["rich"] += 1
@@ -388,7 +388,7 @@ def enrich_atlas(raw):
         })
 
     return {
-        "edition": "Pale Drift 10.0 — Atlas & Horizon",
+        "edition": "Beyond the Pale Door v0.22 — Tactical StarMap & Long-Range Scanner",
         "seed": 215908,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "counts": counts,
@@ -442,7 +442,7 @@ def render_poster_png(atlas):
     # Top Title Bar
     draw.rectangle([0, 0, W, 94], fill=(8, 14, 34, 255))
     draw.line([0, 94, W, 94], fill=(56, 189, 248, 95), width=2)
-    draw.text((34, 18), "STILLNESS FRONTIER STAR ATLAS  ·  UQM: BEYOND THE PALE DOOR 11.0", fill=(248, 250, 252, 255), font=f_title)
+    draw.text((34, 18), "STILLNESS FRONTIER STAR ATLAS  ·  UQM: BEYOND THE PALE DOOR v0.22", fill=(248, 250, 252, 255), font=f_title)
     draw.text((36, 60), "Canonical Live Seed 215908  ·  All 502 Star Systems · 10 Rainbow, 8 Prism-Diamond & 8 Obsidian Black Worlds · 15 QuasiSpace Portals · 12 Static Frontier Stars", fill=(148, 163, 184, 255), font=f_sub)
 
     # Map Frame (Left 1720px wide, 1640px tall)
@@ -634,14 +634,14 @@ def render_poster_png(atlas):
     # 1. Legend
     draw_section_header("MAP LEGEND & RARE WORLD PAYOUTS", (253, 230, 138, 255))
     leg_rows = [
-        ((251, 191, 36, 255), "The Lantern (Home Shipyard)", "Outfit, Cargo→RU, Hull Bay"),
+        ((251, 191, 36, 255), "The Lantern (Home Shipyard)", "Outfit, Drift Refinery, Hull Bay"),
         ((34, 211, 238, 255), "8 Prism-Diamond Worlds", "+750 Cr / +4,000 RU (#0 = Prism Hull)"),
         ((192, 132, 252, 255), "8 Obsidian Black Worlds", "+1,000 Cr / +5,500 RU (#0 = Aegis Hull)"),
         ((253, 224, 71, 255), "10 Rainbow Beacons", "+500 Cr / +2,500 RU (Lattice Forge)"),
         ((52, 211, 153, 255), "Story & Faction Hubs", "Main Quests, Witness Logs, Allies"),
         ((251, 146, 60, 255), "9 Trader Krell Haunts", "13 Tech Unlocks, Wraith Hull, Trade"),
         ((96, 165, 250, 255), "15 QuasiSpace Portals", "Instant cross-galaxy shortcut exits"),
-        ((148, 163, 184, 255), "12 Static Frontier Stars", "Phantom 2155 Hail + +1,200 RU salvage"),
+        ((148, 163, 184, 255), "12 Static Frontier Stars", "Phantom Vindicator Hail + +1,200 RU salvage"),
     ]
     for col, title, desc in leg_rows:
         draw.ellipse([sx + 20, cy + 3, sx + 30, cy + 13], fill=col)
@@ -714,12 +714,13 @@ def render_poster_png(atlas):
         cy += 21
     cy += 12
 
-    # 7. Under-Space Act V Finale Box
+    # 7. Under-Space Finale Box
     draw.rounded_rectangle([sx + 18, cy, sx + sw - 18, my0 + mh - 16], radius=8, fill=(42, 10, 38, 240), outline=(244, 114, 182, 170), width=1)
-    draw.text((sx + 30, cy + 10), "UNDER-SPACE ('BELOW') — ACT V FINALE COORDINATES", fill=(249, 168, 212, 255), font=f_sec)
+    draw.text((sx + 30, cy + 10), "UNDER-SPACE ('BELOW') — ENDGAME COORDINATES", fill=(249, 168, 212, 255), font=f_sec)
     draw.text((sx + 30, cy + 36), "Tethers: Alpha 576.0:442.0 · Beta 424.0:448.0 · Gamma 500.0:390.0", fill=(226, 232, 240, 255), font=f_mono)
-    draw.text((sx + 30, cy + 58), "True Heart: 500.0 : 615.0  (3 Faction-Shaped Finale Epilogues!)", fill=(254, 240, 138, 255), font=f_mono_b)
-    draw.text((sx + 30, cy + 84), "Interactive Web Atlas: https://uqm-web-new.web.app/atlas.html", fill=(103, 232, 249, 255), font=f_small)
+    draw.text((sx + 30, cy + 58), "Amber Sanctuary (Vael-Orr): 500.0 : 540.0", fill=(103, 232, 249, 255), font=f_mono)
+    draw.text((sx + 30, cy + 80), "True Heart: 500.0 : 615.0  (4 Earned Finale Endings!)", fill=(254, 240, 138, 255), font=f_mono_b)
+    draw.text((sx + 30, cy + 106), "Live-Synced Web Atlas: https://uqm-web-new.web.app/atlas.html", fill=(167, 243, 208, 255), font=f_small)
 
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(OUT_PNG, "PNG", optimize=True)
