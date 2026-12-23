@@ -77,7 +77,7 @@ WAVE5_LANDER_OVERLAYS = {
             "---- TELEMETRY LOG -- FATIGUE BLACK BOX 1 RECOVERED ----\n"
             "Lead-lined Androsynth bunker console still humming with faint reactor\n"
             "warmth! Its shielded flight recorder preserves the true origin of the\n"
-            "Bleed: four years ago, when your flagship detonated the Sa-Matra back\n"
+            "Bleed: five years ago, when your flagship detonated the Sa-Matra back\n"
             "in Orion, the blast cracked the dimensional floor between QuasiSpace\n"
             "and a third realm below -- UNDER-SPACE.\n\n"
             "DATA SEALED: BRING 2 OR MORE FATIGUE BLACK BOXES PLUS THE ORZ PHASE\n"
@@ -156,7 +156,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
             "every Orion-Arm weapon bay, dynamo, and shield module on the way across."
         ),
         "HAPPENED_TO_EARTH": (
-            "Four years ago, in 2155, you sacrificed your original Precursor flagship inside\n"
+            "Five years ago, you sacrificed your original Precursor flagship inside\n"
             "the Ur-Quan Sa-Matra to save Earth -- so Earth salvaged the wreck and fused it\n"
             "with Precursor artifacts to rebuild Vanguard Mk II, then sent the one veteran\n"
             "captain seasoned enough to investigate the widening gap left in empty space."
@@ -330,7 +330,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
         "boy_they_never_taught": "Star Control never charted a third spatial realm below QuasiSpace.",
         "THEN_LET_ME_TEACH": (
             "TrueSpace is the house, QuasiSpace is the attic, and Under-Space is the\n"
-            "cellar whose floor cracked when the Sa-Matra exploded in 2155. Now go\n"
+            "cellar whose floor cracked when the Sa-Matra exploded five years ago. Now go\n"
             "orbit two Rainbow Beacons to wake the Lattice Architects, and seal the Scar!"
         ),
         "not_much_more_to_say": "Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.",
@@ -338,7 +338,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
     "ORZ_OVERRIDES": {
         "INIT_HELLO": (
             "OH! *Happy campers* from the *bright above*! We are Orz -- and here in\n"
-            "the Drift, our *fingers* do not hide! Four years ago, your *big boom*\n"
+            "the Drift, our *fingers* do not hide! Five years ago, your *big boom*\n"
             "(the Sa-Matra!) cracked the glass between *Above* and *Below* -- Under-Space!"
         ),
         "GENERAL_INFO_ALLY_1": (
@@ -379,7 +379,7 @@ WAVE5_DIALOGUE_OVERLAYS = {
     "KOHRAH_OVERRIDES": {
         "HELLO_AND_DIE_1": (
             "WE ARE THE STILLNESS -- BORN FROM THE SCAR OF THE SA-MATRA!\n"
-            "When your flagship shattered that Precursor engine in 2155, you tore\n"
+            "When your flagship shattered that Precursor engine five years ago, you tore\n"
             "open our cellar door! Now Under-Space drinks your noisy universe dry."
         ),
         "HELLO_AND_DIE_2": (

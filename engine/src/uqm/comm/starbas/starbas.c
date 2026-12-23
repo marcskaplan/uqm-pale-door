@@ -1287,7 +1287,7 @@ DiscussDevices (BOOLEAN TalkAbout)
 				}
 				break;
 			case DESTRUCT_CODE_DEVICE:
-				if (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP)
+				if (PD8_HAS (PD8_KRELL_RELIC)
 						&& !GET_GAME_STATE (DISCUSSED_DESTRUCT_CODE))
 				{
 					pStr = ABOUT_DESTRUCT;
@@ -1740,11 +1740,23 @@ static void
 DoLanternChassisBay (RESPONSE_REF R)
 {
 	static UNICODE sb_eq[PD9_NUM_CHASSIS][128];
+	static UNICODE sb_view[128];
 	static UNICODE sb_back[64];
 	UNICODE detail[384];
 	int i, active;
 
-	if (R >= 0x7201 && R <= 0x7204)
+	if (R == 0x7208)
+	{
+		const PD9ChassisInfo *ci;
+		PD9_ShowBlueprintViewer (PD9_GetActiveChassis ());
+		ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
+		NPCPhrase (NORMAL_HELLO_B);
+		snprintf (detail, sizeof detail,
+				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
+	else if (R >= 0x7201 && R <= 0x7204)
 	{
 		int target = (int)(R - 0x7201);
 		if (PD9_SetActiveChassis (target))
@@ -1753,10 +1765,10 @@ DoLanternChassisBay (RESPONSE_REF R)
 			UNICODE banner[48];
 			NPCPhrase (NORMAL_HELLO_A);
 			snprintf (detail, sizeof detail,
-					"\nLantern drydock complete -- modules and crew transferred to %s (%s). %s. Echo: %d/10.",
+					"\nLantern drydock fabrication complete -- modules, cargo, and crew commissioned aboard %s (%s). %s. Echo: %d/10.",
 					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
 			SpliceTrack (NULL, detail, NULL, NULL);
-			snprintf (banner, sizeof banner, "HULL: %s (ECHO %d)",
+			snprintf (banner, sizeof banner, "BUILT: %s (ECHO %d)",
 					ci->shortName, PD5_GetEchoLevel ());
 			DrawSISMessage (banner);
 		}
@@ -1766,10 +1778,14 @@ DoLanternChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 chassis schematics archived. Recover additional hull schematics out in the Drift to refit here.",
+				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Buy or recover hull blueprints out in the Drift, then build and commission them here.",
 				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
+
+	snprintf (sb_view, sizeof sb_view,
+			"Inspect Ship Blueprints (Interactive Schematic Viewer).");
+	DoResponsePhrase (0x7208, DoLanternChassisBay, sb_view);
 
 	active = PD9_GetActiveChassis ();
 	for (i = 0; i < PD9_NUM_CHASSIS; ++i)
@@ -1778,7 +1794,7 @@ DoLanternChassisBay (RESPONSE_REF R)
 		{
 			const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
 			snprintf (sb_eq[i], sizeof sb_eq[i],
-					"Refit flagship as %s (%s).", ci->name, ci->perkSummary);
+					"Build and commission %s (%s).", ci->name, ci->perkSummary);
 			DoResponsePhrase ((RESPONSE_REF)(0x7201 + i), DoLanternChassisBay, sb_eq[i]);
 		}
 	}

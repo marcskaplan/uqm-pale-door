@@ -373,10 +373,11 @@ CheckPaleDoorInterludes (void)
 		toPlay = 4;
 		flag = PD5_INTERLUDE_4;
 	}
-	/* Interlude III: First QuasiSpace breach OR Abyssal Siphon forged (Three Realms twist!) */
+	/* Interlude III: After visiting Arilou homeworld in QuasiSpace OR forging Abyssal Siphon */
 	else if (!PD5_HAS (PD5_INTERLUDE_3)
 			&& (PD5_HAS (PD5_ABYSSAL_SIPHON)
 					|| (GET_GAME_STATE (ARILOU_SPACE_SIDE) >= 2
+							&& GET_GAME_STATE (ARILOU_HOME_VISITS) >= 1
 							&& !PD5_HAS (PD5_IN_UNDERSPACE))))
 	{
 		toPlay = 3;
@@ -407,7 +408,9 @@ CheckPaleDoorInterludes (void)
 	if (toPlay > 0)
 	{
 		PD5_SET (flag);
-		PD5_AdvanceSilence (1, "story_interlude");
+		/* Keep early frontier stars bright: only major mid/late interludes (II..V) dim a star */
+		if (toPlay >= 2)
+			PD5_AdvanceSilence (1, "story_interlude");
 		PlayPaleDoorInterlude (toPlay, FALSE);
 	}
 }

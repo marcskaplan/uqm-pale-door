@@ -94,17 +94,17 @@ Every gram counts, Captain -- the Lantern won't forget this favor.
 #(STARBASE_IS) commander-024.ogg
 This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,
 keeping watch on this side of the Pale Door for reasons my elders prefer to keep
-quiet. Only your Precursor-rebuilt flagship came through the 2159 rift!
+quiet. Only your Precursor-rebuilt flagship came through the rift!
 Before you depart, open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY
 so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!
 Two Arilou Skiffs are already flying your wing.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
 I recognize your hull, Captain -- and your record against the Ur-Quan
-and the Sa-Matra in 2155. When that blast left a dead wasteland and a
-widening gap in space, Earth salvaged your shattered Vanguard wreck and
-fused it with Precursor artifacts to rebuild Vanguard Mk II -- then
-picked the one veteran captain seasoned enough to investigate the tear.
+and the Sa-Matra. Five years after that blast left a dead wasteland
+and a widening gap in space, Earth salvaged your shattered Vanguard
+wreck and fused it with Precursor artifacts to rebuild Vanguard Mk II
+-- then picked the one veteran captain seasoned enough to investigate.
 
 #(URQUAN_LEFT) commander-026.ogg
 Only the Pale Door didn't wait for a polite survey! Something about YOU

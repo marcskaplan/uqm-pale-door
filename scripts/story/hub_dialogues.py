@@ -17,7 +17,7 @@ COMMANDER_OVERRIDES = {
     "STARBASE_IS": (
         "This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,\n"
         "keeping watch on this side of the Pale Door for reasons my elders prefer to keep\n"
-        "quiet. Only your Precursor-rebuilt flagship came through the 2159 rift!\n"
+        "quiet. Only your Precursor-rebuilt flagship came through the rift!\n"
         "Before you depart, open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY\n"
         "so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!\n"
         "Two Arilou Skiffs are already flying your wing."
@@ -313,7 +313,7 @@ STARBASE_OVERRIDES = {
     ),
     "LOST_WAR_BECAUSE": (
         "One by one, old alliances fractured and retreated behind shields, radio silence, or\n"
-        "hidden bunkers. By the time your Precursor-rebuilt hull tore through the gap in 2159,\n"
+        "hidden bunkers. By the time your Precursor-rebuilt hull tore through the gap,\n"
         "most of this frontier had stopped talking to its neighbors altogether."
     ),
     "AFTER_WAR": (
@@ -543,10 +543,16 @@ ARILOU_OVERRIDES = {
     ),
     "FRIENDLY_SPACE_HELLO_4": "Did your charts bring you to us, Captain, or did the wind lean your way?",
     "FRDLY_HOMEWORLD_HELLO_1": (
-        "Welcome to Falayalaralfali -- our TrueSpace sanctuary deep inside QuasiSpace!\n"
-        "Notice how our eddy shimmers pale around the edges? Something old is pulling at our anchor.\n"
-        "If you ever recover an intact Precursor drive core from the wreckage of the rim,\n"
-        "bring it here and our Watchers can tune your travel keys."
+        "Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace, Captain!\n"
+        "Out in TrueSpace you saw only mystery, so hear the truth here where the glass is clear:\n"
+        "we built The Lantern centuries ago to watch a thin seam separating TrueSpace, QuasiSpace,\n"
+        "and a deeper abyss Below. Five years ago, when you shattered the Sa-Matra, that shockwave\n"
+        "rattled the floor beneath us -- and your salvaged Precursor hull answered the crack.\n"
+        "Watch your Starmap slowly over time: heavy rift shocks and repeated QuasiSpace tears\n"
+        "dim distant frontier stars into static -- a creeping pressure we call the Drifting Silence.\n"
+        "It moves slowly, Captain, so do not panic: use portals thoughtfully, unite frontier allies\n"
+        "to push the Stillness back, and ask us about the Silence anytime. And if you recover an\n"
+        "intact Precursor drive core from outer wreckage, bring it here so we can tune your keys."
     ),
     "FRDLY_HOMEWORLD_HELLO_2": (
         "Welcome back to Falayalaralfali, Captain. Every time you visit, the hush recedes a little further."
@@ -586,7 +592,8 @@ ARILOU_OVERRIDES = {
     "give_me_info_1": "Can the Arilou Watchers help us navigate this frontier safely?",
     "ARILOU_HINTS_1": (
         "Walk softly through QuasiSpace, bright child -- our eddies touch many distant corners\n"
-        "of this rim, yet every shortcut carries a weight you cannot see on your scopes."
+        "of this rim, yet tearing portals over and over slowly strains the floor beneath us.\n"
+        "Visit our sanctuary here at Falayalaralfali whenever you need counsel."
     ),
     "give_me_info_2": "What can you tell us about anyone else living out on this frontier?",
     "ARILOU_HINTS_2": (
@@ -610,8 +617,16 @@ ARILOU_OVERRIDES = {
         "Our Watchers have the QuasiSpace looms ready, Captain. Have you found an intact core yet?"
     ),
     "ABOUT_WAR": (
-        "While humanity fought for Sol, distant stars on this far shore were already growing dim.\n"
-        "We watched in silence, hoping the glass would hold -- until the blast of 2155 shook every pane."
+        "Three realities stack here like thin glass, Captain: TrueSpace above, our QuasiSpace\n"
+        "sanctuary in the middle, and a dark pressure we call Below underneath.\n"
+        "The Drifting Silence is what happens when that glass shudders -- major upheavals across\n"
+        "the frontier, or every fourth rift torn into QuasiSpace, slowly dims another outer star\n"
+        "into static while the Stillness sphere inches outward.\n"
+        "Your salvaged Precursor hull also sings louder as you bolt on heavy exotic cannons,\n"
+        "raising your Echo signature so hunters below notice you sooner. Yet you are far from\n"
+        "helpless: fly a quieter loadout when you want stealth, use QuasiSpace portals sparingly,\n"
+        "and win major allies to visibly push the Stillness back. Even dimmed static stars are\n"
+        "worth visiting -- phantom echoes from your old Vindicator still bleed through their dark."
     ),
     "ABOUT_URQUAN": (
         "Grim, armored hulls patrol parts of this rim under an ancient vigil of their own.\n"
@@ -682,7 +697,7 @@ MELNORME_OVERRIDES = {
     ),
     "KNOW_OF_YOU": (
         "Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race\n"
-        "spread across multiple spiral arms, far beyond the frontier traders Earth met in 2155.\n"
+        "spread across multiple spiral arms, far beyond the frontier traders Earth met during the war.\n"
         "My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --\n"
         "and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!"
     ),
@@ -710,7 +725,7 @@ MELNORME_OVERRIDES = {
         "Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.\n"
         "Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.\n"
         "Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.\n"
-        "Open WONDERS & RU for clues or Credit exchange -- or HULL BAY to swap hulls!"
+        "Open Rare Worlds for clues and RU exchange -- or Ship Blueprints to browse hull designs!"
     ),
     "BUY_OR_SELL": "Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?",
     "FRIENDLY_GOODBYE": "Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!",

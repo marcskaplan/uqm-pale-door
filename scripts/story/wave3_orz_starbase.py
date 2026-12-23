@@ -327,9 +327,9 @@ STARBASE_WAVE3 = {
         "SUMMARY: Please, Captain, get this thing off the Lantern before it chews through our hull plating!"
     ),
     "ABOUT_DESTRUCT": (
-        "SUBJECT: Corrupted Relay Drone Shutdown Key.\n"
-        "DATA: A Precursor diagnostic override sequence matching the runaway survey probes roaming HyperSpace.\n"
-        "SUMMARY: Hail a Corrupted Relay Drone and transmit this key to short out its defensive loop -- though you'll miss its black-box leaks if you scrap it too early!"
+        "SUBJECT: Scorched Vindicator Bridge Signet.\n"
+        "DATA: Salvaged from the wreckage of your original Precursor flagship -- laser-etched with Sol Fleet bridge serials alongside a classified Arilou seal reading 'WARDEN 04 -- LALEEL.'\n"
+        "SUMMARY: Our junior archivists refused to log this in the public ledger. Bring this signet straight to Caretaker Laleel and ask her about that Warden stamp."
     ),
     "ABOUT_ARTIFACT_2": (
         "SUBJECT: Korrak 'Three-Pronged Harmonic Fork'.\n"
@@ -414,7 +414,7 @@ STARBASE_WAVE3 = {
     "what_started_war": "How did the Stillness first break into the Pale Drift?",
     "what_was_war_like": "What happened when the Drift's civilizations tried to fight the Bleed?",
     "why_lose_war": "Why did the old Anchors fall silent?",
-    "what_after_war": "How did the Lantern Waystation end up here in 2159?",
+    "what_after_war": "How did the Lantern Waystation end up out here beyond the rift?",
     "enough_war": "Thanks for the history briefing.",
     "how_get_strong": "What's the fastest way to strengthen the Vanguard and our fleet?",
     "CARGO_LIST": "The <% state.sis.getShipName() %>'s Lantern cargo ledger logs:",

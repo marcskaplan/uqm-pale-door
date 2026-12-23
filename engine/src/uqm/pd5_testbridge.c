@@ -10,6 +10,7 @@
 #include "globdata.h"
 #include "hyper.h"
 #include "save.h"
+#include "shipcont.h"
 #include "sis.h"
 #include "pd8_modules.h"
 #include "pd9_wonders.h"
@@ -298,11 +299,33 @@ refresh_json_snapshot (void)
 		}
 	}
 
+	int deviceCount = 0;
+	BOOLEAN hasSignetDevice = FALSE;
+	BOOLEAN hasBlueprintDevice = FALSE;
+	BOOLEAN hasTaaloDevice = FALSE;
+	{
+		BYTE devMap[NUM_DEVICES];
+		SIZE nDevs = InventoryDevices (devMap, NUM_DEVICES);
+		SIZE di;
+		deviceCount = (int)nDevs;
+		for (di = 0; di < nDevs; ++di)
+		{
+			if (devMap[di] == DESTRUCT_CODE_DEVICE)
+				hasSignetDevice = TRUE;
+			else if (devMap[di] == DATA_PLATE_2_DEVICE)
+				hasBlueprintDevice = TRUE;
+			else if (devMap[di] == DATA_PLATE_1_DEVICE)
+				hasTaaloDevice = TRUE;
+		}
+	}
+
 	pos += (size_t)snprintf (buf + pos, cap - pos,
 			"{\"enabled\":true,\"tick\":%u,\"cmdDone\":%d,\"activity\":%d,"
 			"\"inHyperspace\":%s,\"inQuasiSpace\":%s,\"inUnderSpace\":%s,"
 			"\"inStarbase\":%s,\"inIpFlight\":%s,\"inOrbit\":%s,\"inLander\":%s,"
 			"\"inEncounter\":%s,\"inBattle\":%s,\"inComm\":%s,\"inCargo\":%s,"
+			"\"inBlueprintViewer\":%s,\"deviceCount\":%d,"
+			"\"hasSignetDevice\":%s,\"hasBlueprintDevice\":%s,\"hasTaaloDevice\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
 			"\"isStealthHull\":%s,\"krellRelic\":%s,\"laleelRelicShown\":%s,"
@@ -334,6 +357,11 @@ refresh_json_snapshot (void)
 			g_in_battle ? "true" : "false",
 			g_in_comm ? "true" : "false",
 			g_in_cargo ? "true" : "false",
+			PD9_IsInBlueprintViewer () ? "true" : "false",
+			deviceCount,
+			hasSignetDevice ? "true" : "false",
+			hasBlueprintDevice ? "true" : "false",
+			hasTaaloDevice ? "true" : "false",
 			g_active_interlude, g_last_interlude,
 			(unsigned)((GET_GAME_STATE (RESERVED) & PD5_INTERLUDES_MASK) >> PD5_INTERLUDES_SHIFT),
 			PD5_GetSilenceCount (),

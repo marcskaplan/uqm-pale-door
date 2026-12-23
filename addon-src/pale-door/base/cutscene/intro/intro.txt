@@ -126,9 +126,9 @@ DRAW 0
 FTC 600
 
 #(Beat 1)
-TFI Year 2155. The Sa-Matra
-shattered -- leaving that sector
-a scarred, dead wasteland.
+TFI Five years after the Sa-Matra
+explosion, that old battleground
+remained a scarred, dead wasteland.
 
 #(Wait)
 WAIT 3600

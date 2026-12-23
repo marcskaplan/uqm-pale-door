@@ -123,7 +123,7 @@ PKUNK_OVERRIDES = {
     ),
     "we_are_vindicator": "Why did the widening gap pull Vanguard Mk II -- and me specifically -- through the Pale Door?",
     "WHY_YOU_HERE": (
-        "When you destroyed the Sa-Matra in 2155, its detonation cracked the outer hinge\n"
+        "When you destroyed the Sa-Matra five years ago, its detonation cracked the outer hinge\n"
         "of my two-hundred-and-fifty-millennium seal. Earth and the Chmmr rebuilt your\n"
         "flagship from our own salvaged Precursor hull ribs, and placed at its helm the\n"
         "one mortal commander who had already refused to surrender free worlds to oblivion.\n"

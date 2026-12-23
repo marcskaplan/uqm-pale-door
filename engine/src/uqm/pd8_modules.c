@@ -77,13 +77,13 @@ static const PD8_ModuleDef g_pd8_modules[PD8_MOD_COUNT] =
 	},
 	{
 		PD8_WEAP_ECHO_BEAM,
-		"2155 Harmonic Beam",
-		"2155 BEAM",
+		"Rift Harmonic Beam",
+		"HARMONIC BEAM",
 		"h-beam",
 		"BEAM WEAPON",
 		"BEAM ECHO:+2",
 		"Instant Harmonic Laser (Echo +2)",
-		"CREW: THAT BEAM SINGS THE EXACT 2155 PITCH!",
+		"CREW: THAT BEAM SINGS THE EXACT RIFT PITCH!",
 		BLASTER_WEAPON, 255, 95, 130, 4500, +2, TRUE, KTECH_SHIELD_QUAKE
 	},
 	{
@@ -208,7 +208,7 @@ static const PD8_ModuleDef g_pd8_modules[PD8_MOD_COUNT] =
 		"STEALTH DAMPER",
 		"HUSH ECHO:-3",
 		"Deep Echo Silencer (Echo -3)",
-		"CREW: WHITE-NOISE COIL HUSHED THE 2155 RINGING!",
+		"CREW: WHITE-NOISE COIL HUSHED THE RIFT RINGING!",
 		TRACKING_SYSTEM, 175, 155, 255, 2500, -3, FALSE, KTECH_LANDER_CARGO
 	},
 	{
@@ -375,7 +375,7 @@ PD8_GetKrellTechBonusDesc (int techId)
 		case KTECH_LANDER_RAPIDFIRE:
 			return "Rapid Lander + EMP Shockwave Ring";
 		case KTECH_SHIELD_QUAKE:
-			return "Quake Shield + 2155 Harmonic Beam";
+			return "Quake Shield + Rift Harmonic Beam";
 		case KTECH_TRACKING:
 			return "Phase-Lock AI + Ghost-Echo Scanner, Amber Seeker & Drone Bay";
 		case KTECH_SHIELD_LIGHTNING:

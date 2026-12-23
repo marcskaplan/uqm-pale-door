@@ -35,6 +35,7 @@
 #include "../util.h"
 #include "../hyper.h"
 		// for SaveSisHyperState()
+#include "../pd9_wonders.h"
 #include "planets.h"
 		// for SaveSolarSysLocation() and tests
 #include "libs/strlib.h"
@@ -445,8 +446,21 @@ InvokeDevice (BYTE which_device)
 			break;
 		case VUX_BEAST_DEVICE:
 			break;
+		case DATA_PLATE_1_DEVICE:
+			if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+				DrawSISMessage ("TAALO STONE: OATH HEALED");
+			else
+				DrawSISMessage ("TAALO STONE: SHOW PENITENTS");
+			return DEVICE_SUCCESS;
+		case DATA_PLATE_2_DEVICE:
+			PD9_ShowBlueprintViewer (PD9_GetActiveChassis ());
+			return DEVICE_SUCCESS_NO_SOUND;
 		case DESTRUCT_CODE_DEVICE:
-			break;
+			if (PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
+				DrawSISMessage ("VINDICATOR SIGNET: WARDEN 04");
+			else
+				DrawSISMessage ("SIGNET: SHOW LALEEL AT LANTERN");
+			return DEVICE_SUCCESS;
 		case PORTAL_SPAWNER_DEVICE:
 		{
 			/* Beyond the Pale Door: Portal Spawner #1 — Pale Door Key (QuasiSpace).
@@ -645,10 +659,14 @@ InventoryDevices (BYTE *pDeviceMap, COUNT Size)
 			case VUX_BEAST_DEVICE:
 				DeviceState = GET_GAME_STATE (VUX_BEAST_ON_SHIP);
 				break;
+			case DATA_PLATE_1_DEVICE:
+				DeviceState = PD8_HAS (PD11_TAALO_MET) ? 1 : 0;
+				break;
+			case DATA_PLATE_2_DEVICE:
+				DeviceState = (PD9_GetUnlockedChassisCount () > 1) ? 1 : 0;
+				break;
 			case DESTRUCT_CODE_DEVICE:
-#ifdef NEVER
-				DeviceState = GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP);
-#endif /* NEVER */
+				DeviceState = PD8_HAS (PD8_KRELL_RELIC) ? 1 : 0;
 				break;
 			case PORTAL_SPAWNER_DEVICE:
 				DeviceState = GET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP);

@@ -634,12 +634,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             # 4C. Playable Static Frontier Star: dead-quiet phantom hail + glitched orbital scan + surface landing salvage!
             page.evaluate("() => window.__uqmTest.warpStaticStar(0)")
             st_ss = wait_loaded_skip_interludes(
-                "s => s.inStaticStar && s.loadedPlotIdx === 0 && s.inIpFlight && s.planetCount > 0 && s.lastPhantomHail.includes('2155:')",
+                "s => s.inStaticStar && s.loadedPlotIdx === 0 && s.inIpFlight && s.planetCount > 0 && s.lastPhantomHail.includes('VINDICATOR:')",
                 20.0,
             )
             print(f"  Entered playable Static star '{st_ss['starName']}'! hail='{st_ss['lastPhantomHail']}'")
             assert st_ss["inStaticStar"], "Expected inStaticStar=True"
-            assert "2155:" in st_ss["lastPhantomHail"], f"Expected 2155 phantom hail, got {st_ss['lastPhantomHail']!r}"
+            assert "VINDICATOR:" in st_ss["lastPhantomHail"], f"Expected VINDICATOR phantom hail, got {st_ss['lastPhantomHail']!r}"
             page.screenshot(path=str(shots_dir / "15_pd8_static_star_hail.png"))
 
             # Orbit a landable world (skip Gas Giants or drop onto moon 0) -> Glitched Scan -> Land for +1200 RU & +5 Exotics!
@@ -661,10 +661,6 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             time.sleep(0.6)
             page.screenshot(path=str(shots_dir / "15b_pd8_static_star_glitch_scan.png"))
-            # In ScanSystem (cursor starts on AUTO_SCAN=0): DOWN x4 or UP x1 -> EXIT? Wait: PC Scan menu:
-            # 0=MINERAL, 1=ENERGY, 2=BIO, 3=DISPATCH_LANDER, 4=EXIT_SCAN (or AUTO_SCAN=0 -> DISPATCH=1 -> EXIT=2)
-            # Trigger AUTO_SCAN (moves cursor right onto DISPATCH LANDER!) or press CANCEL to Orbit Menu?
-            # Actually AUTO_SCAN finishes quickly and moves cursor directly to DISPATCH LANDER!
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             time.sleep(3.5)
             for _ in range(5):
@@ -714,7 +710,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
 
-            # 4E. Trader Krell Contraband -> Secret Caretaker Laleel 2155 Relic Confession!
+            # 4E. Trader Krell Contraband -> Physical Vindicator Signet in DEVICES -> Secret Caretaker Laleel Confession!
             page.evaluate("() => window.__uqmTest.enterPlotStar(8)")  # MELNORME1_DEFINED (Alpha Braidstar, neutral space)
             wait_loaded_skip_interludes("s => s.loadedPlotIdx === 8 && s.inIpFlight", 20.0)
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
@@ -738,15 +734,16 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                         page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
                     time.sleep(0.18)
             assert any("Amber Graveyard" in r for r in st_krell["responses"]), (
-                f"Expected Amber Graveyard salvage option in Krell menu, got {st_krell['responses']}"
+                f"Expected Amber Graveyard salvage option in Krell menu (unlocked after Mirror Parley), got {st_krell['responses']}"
             )
             ru_before_krell = st_krell["ru"]
             page.screenshot(path=str(shots_dir / "17a_pd8_krell_contraband.png"))
             page.evaluate("() => window.__uqmTest.chooseResponse('Amber Graveyard')")
             st_krell2 = wait_for_comm_responses(page, 25.0)
             assert st_krell2["krellRelic"], "Expected krellRelic=True after Krell contraband dialogue"
-            assert st_krell2["ru"] >= ru_before_krell + 1000, f"Expected +1000 RU Krell rebate"
-            print(f"  Krell handed over 2155 Vindicator Signet! krellRelic=True RU {ru_before_krell} -> {st_krell2['ru']}")
+            assert st_krell2["hasSignetDevice"], "Expected Vindicator Signet to appear in DEVICES inventory!"
+            assert st_krell2["ru"] == ru_before_krell, f"Expected NO unprompted 1000 RU bribe from Krell, got {ru_before_krell} -> {st_krell2['ru']}"
+            print(f"  Krell handed over physical Vindicator Signet artifact! hasSignetDevice=True RU={st_krell2['ru']} (no bribe)")
             # Exit Krell cleanly (last non-Barter response in NatureOfConversation is goodbye)
             page.evaluate("""() => {
                 const rs = window.__uqmTest.getState().responses;
@@ -760,20 +757,20 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
 
-            # Return to Lantern -> Dock Starbase -> Confront Caretaker Laleel with 2155 Vindicator Signet!
+            # Return to Lantern -> Dock Starbase -> Confront Caretaker Laleel with Vindicator Signet!
             page.evaluate("() => window.__uqmTest.enterPlotStar(1)")
             wait_loaded_skip_interludes("s => s.loadedPlotIdx === 1 && s.inIpFlight", 20.0)
             page.evaluate("() => window.__uqmTest.dockStarbase()")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 15000)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # TALK TO COMMANDER
             st_lal = wait_for_comm_responses(page, 25.0)
-            print(f"  Caretaker Laleel hub with 2155 Signet: responses={st_lal['responses']}")
-            assert any("Vindicator bridge ring" in r or "WARDEN 04" in r for r in st_lal["responses"]), (
+            print(f"  Caretaker Laleel hub with Vindicator Signet: responses={st_lal['responses']}")
+            assert any("Vindicator bridge signet" in r or "WARDEN 04" in r for r in st_lal["responses"]), (
                 f"Expected secret Laleel relic confrontation option, got {st_lal['responses']}"
             )
             ru_before_lal = st_lal["ru"]
             page.screenshot(path=str(shots_dir / "17b_pd8_laleel_secret_option.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse('Vindicator bridge ring')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('WARDEN 04')")
             st_lal2 = wait_for_comm_responses(page, 25.0)
             assert st_lal2["laleelRelicShown"], "Expected laleelRelicShown=True"
             assert st_lal2["ru"] >= ru_before_lal + 3000, f"Expected +3000 RU Warden vault bonus"
@@ -787,8 +784,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
             time.sleep(0.35)
 
-            # 4E-bis (Pale Drift 9.0): Diamond World #0, Black World #0, Krell Wonders/RU/Exchange/Clues,
-            # Wraith-Drifter purchase, Swappable Flagship Chassis Combat & Prism Sovereign Outfit Drydock!
+            # 4E-bis (Pale Drift 9.0 + 11.1): Diamond World #0, Black World #0, Krell Wonders/RU/Exchange/Clues,
+            # Interactive Ship Blueprint Viewer + Wraith-Drifter Blueprint purchase -> Build at The Lantern!
             def wait_comm_changed(prev_resps, timeout_s=20.0):
                 dl = time.time() + timeout_s
                 while time.time() < dl:
@@ -801,7 +798,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                     time.sleep(0.18)
                 raise AssertionError(f"Timed out waiting for comm menu change from {prev_resps}; got {page.evaluate('() => window.__uqmTest.getState()')}")
 
-            # 1) Orbit Prism-Diamond World #0 -> logs Diamond World #0 & unlocks Prism Sovereign!
+            # 1) Orbit Prism-Diamond World #0 -> logs Diamond World #0 & unlocks Prism Sovereign blueprint!
             page.evaluate("() => window.__uqmTest.warpDiamondStar(0)")
             wait_loaded_skip_interludes("s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit", 20.0)
             page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
@@ -809,8 +806,9 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Diamond World #0 orbited! type='{st_dw['planetTypeName']}' diamondFound={st_dw['diamondFound']} unlockedChassis={st_dw['unlockedChassisCount']}/4 banner='{st_dw['lastSISMessage']}'")
             assert st_dw["planetTypeName"] == "Prism-Diamond World", f"Unexpected Diamond title: {st_dw['planetTypeName']}"
             assert st_dw["unlockedChassisCount"] >= 2, "Expected Prism Sovereign unlocked on Diamond World #0"
+            assert st_dw["hasBlueprintDevice"], "Expected Hull Blueprints device to appear in DEVICES!"
             time.sleep(0.45)
-            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Open orbital scan to render faceted diamond planet + flat topo!
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             time.sleep(0.6)
             page.screenshot(path=str(shots_dir / "20_pd9_diamond_world.png"))
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
@@ -819,7 +817,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
 
-            # 2) Orbit Obsidian Black World #0 -> logs Black World #0 & unlocks Aegis Bastion!
+            # 2) Orbit Obsidian Black World #0 -> logs Black World #0 & unlocks Aegis Bastion blueprint!
             page.evaluate("() => window.__uqmTest.warpBlackStar(0)")
             wait_loaded_skip_interludes("s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit", 20.0)
             page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
@@ -837,13 +835,14 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
 
-            # 3) Return to Trader Krell -> Sell Diamond & Black Worlds, buy Starmap Clues, Exchange Cr->RU, Buy Wraith-Drifter & Swap Chassis!
+            # 3) Return to Trader Krell -> Sell Diamond & Black Worlds, buy Starmap Clues, Exchange Cr->RU,
+            #    Inspect Interactive Ship Blueprints, Buy Wraith-Drifter Blueprint (NOT swapped at Krell!)
             page.evaluate("() => window.__uqmTest.enterPlotStar(8)")  # MELNORME1_DEFINED (Alpha Braidstar)
             wait_loaded_skip_interludes("s => s.loadedPlotIdx === 8 && s.inIpFlight", 20.0)
             page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
             st_k9 = wait_for_comm_responses(page, 25.0)
             assert any("Rare World" in r for r in st_k9["responses"]), f"Missing Rare World option in Krell menu: {st_k9['responses']}"
-            assert any("Hull Bay" in r for r in st_k9["responses"]), f"Missing Hull Bay option in Krell menu: {st_k9['responses']}"
+            assert any("Ship Blueprints" in r for r in st_k9["responses"]), f"Missing Ship Blueprints option in Krell menu: {st_k9['responses']}"
             ru_before_wonders = st_k9["ru"]
 
             # Open Rare Worlds & RU
@@ -876,27 +875,40 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Krell Wonders & Exchange verified! RU {ru_before_wonders} -> {st_w2['ru']} Cr={st_w2['melnormeCredits']} hintTier={st_w2['hintTier']}")
             assert st_w2["ru"] >= ru_before_wonders + 14500, f"Expected +14,500 RU (4k+5.5k+5k), got {ru_before_wonders} -> {st_w2['ru']}"
 
-            # Return to Krell Main Menu -> Open Hull Bay -> Buy Wraith-Drifter -> Swap to Aegis Bastion!
+            # Return to Krell Main Menu -> Open Ship Blueprints -> Inspect Interactive Viewer -> Buy Wraith-Drifter Blueprint!
             prev = st_w2["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
             st_km = wait_comm_changed(prev)
             prev = st_km["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('Hull Bay')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Ship Blueprints')")
             st_hb = wait_comm_changed(prev)
-            prev = st_hb["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('Buy the Wraith-Drifter')")
-            st_hb2 = wait_comm_changed(prev)
-            assert st_hb2["unlockedChassisCount"] == 4 and st_hb2["activeChassis"] == 1, (
-                f"Expected all 4 chassis unlocked & Wraith equipped, got {st_hb2}"
+
+            # Open Interactive Blueprint Viewer and cycle LEFT/RIGHT across ship designs!
+            page.evaluate("() => window.__uqmTest.chooseResponse('Inspect Ship Blueprints')")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBlueprintViewer === true, 12000)")
+            time.sleep(0.55)
+            page.screenshot(path=str(shots_dir / "23a_pd11_blueprint_vanguard.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('RIGHT', 1, 220)")
+            time.sleep(0.55)
+            page.screenshot(path=str(shots_dir / "23b_pd11_blueprint_wraith_locked.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBlueprintViewer === false, 10000)")
+            st_hb_after_view = wait_for_comm_responses(page, 18.0)
+            print("  Interactive Ship Blueprint Viewer opened, browsed & restored comm screen cleanly!")
+
+            # Buy Wraith-Drifter Blueprint -> auto-opens Wraith-Drifter schematic viewer, does NOT swap hull in deep space!
+            page.evaluate("() => window.__uqmTest.chooseResponse('Buy Wraith-Drifter Blueprint')")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBlueprintViewer === true, 12000)")
+            time.sleep(0.55)
+            page.screenshot(path=str(shots_dir / "23c_pd11_blueprint_wraith_owned.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inBlueprintViewer === false, 10000)")
+            st_hb2 = wait_for_comm_responses(page, 18.0)
+            assert st_hb2["unlockedChassisCount"] == 4 and st_hb2["activeChassis"] == 0, (
+                f"Expected all 4 blueprints owned & hull STILL Vanguard Mk II (0) until built at Lantern, got {st_hb2}"
             )
-            print(f"  Bought & equipped Wraith-Drifter! unlocked={st_hb2['unlockedChassisCount']}/4 active='{st_hb2['activeChassisName']}' echo={st_hb2['echoLevel']}/10")
-            page.screenshot(path=str(shots_dir / "23a_pd9_krell_hull_wraith.png"))
+            print(f"  Bought Wraith-Drifter Blueprint at Krell! unlocked={st_hb2['unlockedChassisCount']}/4 active='{st_hb2['activeChassisName']}' (ready to build at Lantern!)")
             prev = st_hb2["responses"]
-            page.evaluate("() => window.__uqmTest.chooseResponse('Aegis Bastion')")
-            st_hb3 = wait_comm_changed(prev)
-            assert st_hb3["activeChassis"] == 2, f"Expected Aegis Bastion active (2), got {st_hb3}"
-            page.screenshot(path=str(shots_dir / "23b_pd9_krell_hull_aegis.png"))
-            prev = st_hb3["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Return to Krell')")
             st_km2 = wait_comm_changed(prev)
             page.evaluate("() => window.__uqmTest.chooseResponse('Fair skies')")
@@ -904,7 +916,36 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
             page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
 
-            # 4) Live Space Combat in Aegis Bastion with Exotic 8.0 Arsenal!
+            # 4) Dock at The Lantern -> Build & commission Wraith-Drifter & Aegis Bastion in Laleel's Hull Bay!
+            page.evaluate("() => window.__uqmTest.enterPlotStar(1)")
+            wait_loaded_skip_interludes("s => s.loadedPlotIdx === 1 && s.inIpFlight", 20.0)
+            page.evaluate("() => window.__uqmTest.dockStarbase()")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 15000)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Caretaker Laleel Hub
+            st_l9a = wait_for_comm_responses(page, 25.0)
+            prev = st_l9a["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Hull Bay')")
+            st_lha = wait_comm_changed(prev)
+            prev = st_lha["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Wraith-Drifter')")
+            st_lha2 = wait_comm_changed(prev)
+            assert st_lha2["activeChassis"] == 1, f"Expected Wraith-Drifter built at Lantern (1), got {st_lha2}"
+            print(f"  Built & commissioned Wraith-Drifter at The Lantern! active='{st_lha2['activeChassisName']}' echo={st_lha2['echoLevel']}/10")
+            prev = st_lha2["responses"]
+            page.evaluate("() => window.__uqmTest.chooseResponse('Aegis Bastion')")
+            st_lha3 = wait_comm_changed(prev)
+            assert st_lha3["activeChassis"] == 2, f"Expected Aegis Bastion built at Lantern (2), got {st_lha3}"
+            page.evaluate("() => window.__uqmTest.chooseResponse('Return to Caretaker')")
+            st_lback = wait_comm_changed(st_lha3["responses"])
+            page.evaluate("() => window.__uqmTest.chooseResponse('Farewell')")
+            wait_for_starbase_return(page, 18.0)
+            # Depart Lantern for live Aegis Bastion skirmish!
+            page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 160)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => !s.inStarbase, 12000)")
+            time.sleep(0.35)
+
+            # Live Space Combat in Aegis Bastion with Exotic 8.0 Arsenal!
             page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
             page.evaluate("() => window.__uqmTest.startSkirmish(21, 1)")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle === true, 12000)")
@@ -914,9 +955,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             assert st_aegis_btl["crew"] > 0, "Expected Aegis Bastion to survive skirmish"
             print(f"  Live Aegis Bastion combat verified! crew={st_aegis_btl['crew']} hull='{st_aegis_btl['activeChassisName']}'")
 
-            # 5) Swap to Prism Sovereign via Caretaker Laleel's Lantern Hull Bay & verify crystal-blue Outfit Drydock!
-            page.evaluate("() => window.__uqmTest.enterPlotStar(1)")
-            wait_loaded_skip_interludes("s => s.loadedPlotIdx === 1 && s.inIpFlight", 20.0)
+            # 5) Build & commission Prism Sovereign via Caretaker Laleel's Lantern Hull Bay & verify crystal-blue Outfit Drydock!
             page.evaluate("() => window.__uqmTest.dockStarbase()")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, 15000)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # Caretaker Laleel Hub
@@ -1099,6 +1138,9 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                 time.sleep(0.35)
                 st_k10 = wait_comm_changed(prev_r)
             page.screenshot(path=str(shots_dir / "29b_pd10_2_krell_trade_menu.png"))
+            assert not any("Amber Graveyard" in r for r in st_k10["responses"]), (
+                f"Day-1 Krell trade menu should gate Amber Graveyard contraband arc, got {st_k10['responses']}"
+            )
             prev_r = st_k10["responses"]
             page.evaluate("() => window.__uqmTest.chooseResponse('Rare World')")
             st_k10 = wait_comm_changed(prev_r)
@@ -1229,6 +1271,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           st_taalo = wait_for_comm_responses(page, 25.0)
           print(f"  Stone-Speaker Korrath (Living Taalo) comms live! voice='{st_taalo['lastVoiceClip']}' taaloMet={st_taalo['taaloMet']} echo={echo_before_taalo}->{st_taalo['echoLevel']} RU={ru_before_taalo}->{st_taalo['ru']}")
           assert st_taalo.get("taaloMet") is True, f"Expected taaloMet=True, got {st_taalo}"
+          assert st_taalo.get("hasTaaloDevice") is True, f"Expected Taalo Stone in DEVICES after meeting Korrath, got {st_taalo}"
           assert "slylandro" in st_taalo.get("lastVoiceClip", ""), f"Expected slylandro (Taalo) Neural AI voice, got {st_taalo['lastVoiceClip']}"
           assert st_taalo["ru"] >= ru_before_taalo + 1500, f"Expected +1500 RU from Taalo, got {ru_before_taalo}->{st_taalo['ru']}"
           assert st_taalo["echoLevel"] <= max(0, echo_before_taalo - 1), f"Expected Taalo -2 Echo shield, got {echo_before_taalo}->{st_taalo['echoLevel']}"

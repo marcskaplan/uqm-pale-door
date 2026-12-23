@@ -5,8 +5,14 @@
 #include "starmap.h"
 #include "setup.h"
 #include "resinst.h"
+#include "nameref.h"
 #include "options.h"
+#include "colors.h"
+#include "controls.h"
+#include "sounds.h"
 #include "ships/sis_ship/resinst.h"
+#include "libs/graphics/gfx_common.h"
+#include "libs/timelib.h"
 #include "libs/log.h"
 
 #include <stdio.h>
@@ -662,3 +668,430 @@ PD9_GetIPFlagshipRsc (void)
 	}
 	return g_pd9_chassis[id].rscNav;
 }
+
+/* ------------------------------------------------------------------
+ * Interactive Ship Blueprint Schematic Viewer
+ * ------------------------------------------------------------------ */
+
+static BOOLEAN g_pd9_in_blueprint_viewer = FALSE;
+
+BOOLEAN
+PD9_IsInBlueprintViewer (void)
+{
+	return g_pd9_in_blueprint_viewer;
+}
+
+typedef struct PD9BlueprintState
+{
+	BOOLEAN (*InputFunc) (struct PD9BlueprintState *pBS);
+	int curChassis;
+	int angle;
+	TimeCount nextRotTime;
+	FRAME frames[PD9_NUM_CHASSIS];
+} PD9BlueprintState;
+
+static void
+bp_draw_rect_outline (COORD x, COORD y, SIZE w, SIZE h, Color col)
+{
+	RECT r;
+	SIZE t = RES_SCALE (1);
+	SetContextForeGroundColor (col);
+	r.corner.x = x; r.corner.y = y; r.extent.width = w; r.extent.height = t;
+	DrawFilledRectangle (&r);
+	r.corner.y = y + h - t;
+	DrawFilledRectangle (&r);
+	r.corner.y = y; r.extent.width = t; r.extent.height = h;
+	DrawFilledRectangle (&r);
+	r.corner.x = x + w - t;
+	DrawFilledRectangle (&r);
+}
+
+static void
+bp_draw_stat_bar (COORD x, COORD y, const char *label, int pct, Color fillCol)
+{
+	TEXT t;
+	RECT r;
+	SIZE barW = RES_SCALE (68);
+	SIZE barH = RES_SCALE (6);
+	SIZE fillW;
+
+	if (pct < 8)
+		pct = 8;
+	if (pct > 100)
+		pct = 100;
+	fillW = (SIZE)((barW * pct) / 100);
+
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (170, 224, 248, 255));
+	t.baseline.x = x;
+	t.baseline.y = y + RES_SCALE (6);
+	t.align = ALIGN_LEFT;
+	t.pStr = label;
+	t.CharCount = (COUNT)~0;
+	font_DrawText (&t);
+
+	r.corner.x = x + RES_SCALE (56);
+	r.corner.y = y + RES_SCALE (1);
+	r.extent.width = barW;
+	r.extent.height = barH;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (12, 34, 64, 255));
+	DrawFilledRectangle (&r);
+	bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height,
+			BUILD_COLOR_RGBA (46, 128, 176, 255));
+
+	r.corner.x += RES_SCALE (1);
+	r.corner.y += RES_SCALE (1);
+	r.extent.width = (fillW > RES_SCALE (2)) ? (fillW - RES_SCALE (2)) : RES_SCALE (1);
+	r.extent.height = barH - RES_SCALE (2);
+	SetContextForeGroundColor (fillCol);
+	DrawFilledRectangle (&r);
+}
+
+static void
+bp_render_frame (PD9BlueprintState *pBS)
+{
+	const PD9ChassisInfo *ci = PD9_GetChassisInfo (pBS->curChassis);
+	int active = PD9_GetActiveChassis ();
+	BOOLEAN owned = PD9_IsChassisUnlocked (pBS->curChassis);
+	RECT r;
+	TEXT t;
+	STAMP s;
+	COORD gx, gy;
+	UNICODE buf[96];
+
+	/* Visual 0..100 ratings for the 4 chassis */
+	static const int kSpeed[PD9_NUM_CHASSIS]   = { 70, 98, 60, 84 };
+	static const int kAgility[PD9_NUM_CHASSIS] = { 65, 98, 48, 82 };
+	static const int kReactor[PD9_NUM_CHASSIS] = { 65, 82, 98, 84 };
+	static const int kArmor[PD9_NUM_CHASSIS]   = { 55, 45, 98, 72 };
+	static const int kEffic[PD9_NUM_CHASSIS]   = { 65, 76, 62, 98 };
+	static const int kStealth[PD9_NUM_CHASSIS] = { 60, 98, 40, 80 };
+	static const char *kTagline[PD9_NUM_CHASSIS] = {
+		"Balanced Hull | Echo +0",
+		"Echo -2 | +30% Speed | Agile",
+		"Echo +1 | +50% Pwr | +25% Hull",
+		"Echo -1 | -25% Energy & Fuel"
+	};
+
+	const Color colBg        = BUILD_COLOR_RGBA (6, 18, 40, 255);
+	const Color colGridMin   = BUILD_COLOR_RGBA (13, 38, 72, 255);
+	const Color colGridMaj   = BUILD_COLOR_RGBA (22, 64, 114, 255);
+	const Color colCyan      = BUILD_COLOR_RGBA (64, 212, 255, 255);
+	const Color colCyanDim   = BUILD_COLOR_RGBA (28, 108, 158, 255);
+	const Color colGold      = BUILD_COLOR_RGBA (255, 214, 96, 255);
+	const Color colGreen     = BUILD_COLOR_RGBA (92, 240, 152, 255);
+	const Color colWhite     = BUILD_COLOR_RGBA (238, 248, 255, 255);
+	const Color colPanelBg   = BUILD_COLOR_RGBA (4, 12, 28, 255);
+
+	BatchGraphics ();
+
+	/* 1. Full blueprint background + drafting grid */
+	r.corner.x = 0; r.corner.y = 0;
+	r.extent.width = SCREEN_WIDTH; r.extent.height = SCREEN_HEIGHT;
+	SetContextForeGroundColor (colBg);
+	DrawFilledRectangle (&r);
+
+	for (gx = RES_SCALE (16); gx < SCREEN_WIDTH; gx += RES_SCALE (16))
+	{
+		BOOLEAN major = (((gx / RES_SCALE (16)) % 4) == 0);
+		r.corner.x = gx; r.corner.y = 0;
+		r.extent.width = RES_SCALE (1); r.extent.height = SCREEN_HEIGHT;
+		SetContextForeGroundColor (major ? colGridMaj : colGridMin);
+		DrawFilledRectangle (&r);
+	}
+	for (gy = RES_SCALE (16); gy < SCREEN_HEIGHT; gy += RES_SCALE (16))
+	{
+		BOOLEAN major = (((gy / RES_SCALE (16)) % 4) == 0);
+		r.corner.x = 0; r.corner.y = gy;
+		r.extent.width = SCREEN_WIDTH; r.extent.height = RES_SCALE (1);
+		SetContextForeGroundColor (major ? colGridMaj : colGridMin);
+		DrawFilledRectangle (&r);
+	}
+
+	/* Outer double drafting border */
+	bp_draw_rect_outline (RES_SCALE (5), RES_SCALE (5),
+			SCREEN_WIDTH - RES_SCALE (10), SCREEN_HEIGHT - RES_SCALE (10), colCyan);
+	bp_draw_rect_outline (RES_SCALE (8), RES_SCALE (8),
+			SCREEN_WIDTH - RES_SCALE (16), SCREEN_HEIGHT - RES_SCALE (16), colCyanDim);
+
+	/* 2. Header band */
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (colCyan);
+	t.baseline.x = RES_SCALE (14);
+	t.baseline.y = RES_SCALE (19);
+	t.align = ALIGN_LEFT;
+	t.pStr = "FLAGSHIP BLUEPRINT ARCHIVE";
+	t.CharCount = (COUNT)~0;
+	font_DrawText (&t);
+
+	snprintf (buf, sizeof buf, "<  DESIGN %d OF %d  >", pBS->curChassis + 1, PD9_NUM_CHASSIS);
+	SetContextForeGroundColor (colGold);
+	t.baseline.x = SCREEN_WIDTH - RES_SCALE (14);
+	t.align = ALIGN_RIGHT;
+	t.pStr = buf;
+	font_DrawText (&t);
+
+	SetContextFont (StarConFont);
+	SetContextForeGroundColor (colWhite);
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (34);
+	t.align = ALIGN_CENTER;
+	t.pStr = ci->name;
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (colCyan);
+	t.baseline.y = RES_SCALE (44);
+	t.pStr = ci->role;
+	font_DrawText (&t);
+
+	r.corner.x = RES_SCALE (14); r.corner.y = RES_SCALE (48);
+	r.extent.width = SCREEN_WIDTH - RES_SCALE (28); r.extent.height = RES_SCALE (1);
+	SetContextForeGroundColor (colCyanDim);
+	DrawFilledRectangle (&r);
+
+	/* 3. Left Schematic Viewport with live rotating hull sprite */
+	r.corner.x = RES_SCALE (14); r.corner.y = RES_SCALE (54);
+	r.extent.width = RES_SCALE (134); r.extent.height = RES_SCALE (118);
+	SetContextForeGroundColor (colPanelBg);
+	DrawFilledRectangle (&r);
+	bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height, colCyan);
+
+	/* Drafting crosshair reticle */
+	{
+		COORD cx = RES_SCALE (81);
+		COORD cy = RES_SCALE (107);
+		RECT hr;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (18, 66, 108, 255));
+		hr.corner.x = RES_SCALE (22); hr.corner.y = cy;
+		hr.extent.width = RES_SCALE (118); hr.extent.height = RES_SCALE (1);
+		DrawFilledRectangle (&hr);
+		hr.corner.x = cx; hr.corner.y = RES_SCALE (62);
+		hr.extent.width = RES_SCALE (1); hr.extent.height = RES_SCALE (90);
+		DrawFilledRectangle (&hr);
+
+		/* Corner registration ticks */
+		bp_draw_rect_outline (RES_SCALE (22), RES_SCALE (62), RES_SCALE (118), RES_SCALE (90),
+				BUILD_COLOR_RGBA (20, 76, 122, 255));
+
+		if (pBS->frames[pBS->curChassis])
+		{
+			COUNT totalF = GetFrameCount (pBS->frames[pBS->curChassis]);
+			COUNT maxAng = (totalF > 16) ? 16 : (totalF > 0 ? totalF : 1);
+			s.origin.x = cx;
+			s.origin.y = cy;
+			s.frame = SetAbsFrameIndex (pBS->frames[pBS->curChassis],
+					(COUNT)(pBS->angle % (int)maxAng));
+			DrawStamp (&s);
+		}
+	}
+
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (120, 194, 232, 255));
+	t.baseline.x = RES_SCALE (81);
+	t.baseline.y = RES_SCALE (166);
+	t.align = ALIGN_CENTER;
+	snprintf (buf, sizeof buf, "CLASS: %s", ci->shortName);
+	t.pStr = buf;
+	font_DrawText (&t);
+
+	/* 4. Right Engineering Spec Sheet */
+	r.corner.x = RES_SCALE (156); r.corner.y = RES_SCALE (54);
+	r.extent.width = RES_SCALE (150); r.extent.height = RES_SCALE (118);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (8, 24, 52, 255));
+	DrawFilledRectangle (&r);
+	bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height, colCyanDim);
+
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (colGold);
+	t.baseline.x = RES_SCALE (231);
+	t.baseline.y = RES_SCALE (65);
+	t.align = ALIGN_CENTER;
+	t.pStr = "HULL SPECIFICATIONS";
+	font_DrawText (&t);
+
+	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (72),  "SPEED",   kSpeed[pBS->curChassis],
+			BUILD_COLOR_RGBA (64, 212, 255, 255));
+	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (85),  "AGILITY", kAgility[pBS->curChassis],
+			BUILD_COLOR_RGBA (88, 228, 240, 255));
+	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (98),  "REACTOR", kReactor[pBS->curChassis],
+			BUILD_COLOR_RGBA (255, 204, 72, 255));
+	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (111), "ARMOR",   kArmor[pBS->curChassis],
+			BUILD_COLOR_RGBA (245, 138, 66, 255));
+	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (124), "EFFIC.",  kEffic[pBS->curChassis],
+			BUILD_COLOR_RGBA (84, 232, 152, 255));
+	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (137), "STEALTH", kStealth[pBS->curChassis],
+			BUILD_COLOR_RGBA (178, 132, 255, 255));
+
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (colWhite);
+	t.baseline.x = RES_SCALE (231);
+	t.baseline.y = RES_SCALE (163);
+	t.align = ALIGN_CENTER;
+	t.pStr = kTagline[pBS->curChassis];
+	font_DrawText (&t);
+
+	/* 5. Bottom Ownership / Build Status Banner */
+	r.corner.x = RES_SCALE (14); r.corner.y = RES_SCALE (178);
+	r.extent.width = SCREEN_WIDTH - RES_SCALE (28); r.extent.height = RES_SCALE (30);
+	SetContextForeGroundColor (colPanelBg);
+	DrawFilledRectangle (&r);
+	{
+		Color statusCol;
+		const char *line1;
+		const char *line2;
+
+		if (pBS->curChassis == active)
+		{
+			statusCol = colGreen;
+			line1 = "STATUS: ACTIVE FLAGSHIP HULL";
+			line2 = "All 16 modules, cargo & crew currently mounted aboard.";
+		}
+		else if (owned)
+		{
+			statusCol = colGold;
+			line1 = "BLUEPRINT OWNED -- BUILD AT THE LANTERN";
+			line2 = "Dock at Caretaker Laleel's Hull Bay to fabricate & refit.";
+		}
+		else if (pBS->curChassis == PD9_CHASSIS_WRAITH)
+		{
+			statusCol = colCyan;
+			line1 = "LOCKED -- BUY BLUEPRINT FROM TRADER KRELL";
+			line2 = "Price: 300 Credits or 6,000 RU. Fabricated at The Lantern.";
+		}
+		else if (pBS->curChassis == PD9_CHASSIS_AEGIS)
+		{
+			statusCol = colCyan;
+			line1 = "LOCKED -- RECOVER FROM OBSIDIAN BLACK WORLD";
+			line2 = "Survey a derelict Black World to archive this hull schematic.";
+		}
+		else
+		{
+			statusCol = colCyan;
+			line1 = "LOCKED -- RECOVER FROM PRISM-DIAMOND WORLD";
+			line2 = "Orbit a Diamond World (or sell 6 Rare Worlds to Krell).";
+		}
+
+		bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height, statusCol);
+		SetContextFont (TinyFont);
+		SetContextForeGroundColor (statusCol);
+		t.baseline.x = SCREEN_WIDTH / 2;
+		t.baseline.y = RES_SCALE (190);
+		t.align = ALIGN_CENTER;
+		t.pStr = line1;
+		font_DrawText (&t);
+
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (200, 228, 248, 255));
+		t.baseline.y = RES_SCALE (202);
+		t.pStr = line2;
+		font_DrawText (&t);
+	}
+
+	/* 6. Footer Controls */
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (colCyan);
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (223);
+	t.align = ALIGN_CENTER;
+	t.pStr = "LEFT / RIGHT: BROWSE BLUEPRINTS     SPACE / ESC: CLOSE";
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+}
+
+static BOOLEAN
+DoBlueprintViewer (PD9BlueprintState *pBS)
+{
+	BOOLEAN dirty = FALSE;
+	TimeCount now = GetTimeCounter ();
+
+	if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+		return FALSE;
+
+	if (PulsedInputState.menu[KEY_MENU_CANCEL]
+			|| PulsedInputState.menu[KEY_MENU_SELECT])
+	{
+		PlayMenuSound (MENU_SOUND_CANCEL);
+		return FALSE;
+	}
+
+	if (PulsedInputState.menu[KEY_MENU_LEFT]
+			|| PulsedInputState.menu[KEY_MENU_UP])
+	{
+		pBS->curChassis = (pBS->curChassis + PD9_NUM_CHASSIS - 1) % PD9_NUM_CHASSIS;
+		pBS->angle = 0;
+		pBS->nextRotTime = now + (ONE_SECOND / 7);
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+	else if (PulsedInputState.menu[KEY_MENU_RIGHT]
+			|| PulsedInputState.menu[KEY_MENU_DOWN])
+	{
+		pBS->curChassis = (pBS->curChassis + 1) % PD9_NUM_CHASSIS;
+		pBS->angle = 0;
+		pBS->nextRotTime = now + (ONE_SECOND / 7);
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+	else if (now >= pBS->nextRotTime)
+	{
+		pBS->angle = (pBS->angle + 1) & 15;
+		pBS->nextRotTime = now + (ONE_SECOND / 7);
+		dirty = TRUE;
+	}
+
+	if (dirty)
+		bp_render_frame (pBS);
+
+	SleepThread (ONE_SECOND / 30);
+	return TRUE;
+}
+
+void
+PD9_ShowBlueprintViewer (int initialChassis)
+{
+	CONTEXT OldContext;
+	RECT old_r;
+	PD9BlueprintState bs;
+	int i;
+
+	if (initialChassis < 0 || initialChassis >= PD9_NUM_CHASSIS)
+		initialChassis = PD9_GetActiveChassis ();
+
+	memset (&bs, 0, sizeof bs);
+	bs.InputFunc = DoBlueprintViewer;
+	bs.curChassis = initialChassis;
+	bs.angle = 0;
+	bs.nextRotTime = GetTimeCounter () + (ONE_SECOND / 7);
+
+	for (i = 0; i < PD9_NUM_CHASSIS; ++i)
+	{
+		const PD9ChassisInfo *ci = PD9_GetChassisInfo (i);
+		if (ci && ci->rscBig)
+			bs.frames[i] = CaptureDrawable (LoadGraphic (ci->rscBig));
+	}
+
+	OldContext = SetContext (ScreenContext);
+	GetContextClipRect (&old_r);
+	SetContextClipRect (NULL);
+	LoadIntoExtraScreen (NULL);
+
+	g_pd9_in_blueprint_viewer = TRUE;
+	FlushInput ();
+	bp_render_frame (&bs);
+	SetMenuSounds (MENU_SOUND_NONE, MENU_SOUND_NONE);
+	DoInput (&bs, TRUE);
+	g_pd9_in_blueprint_viewer = FALSE;
+
+	DrawFromExtraScreen (NULL);
+	SetContextClipRect (&old_r);
+	SetContext (OldContext);
+	FlushInput ();
+
+	for (i = 0; i < PD9_NUM_CHASSIS; ++i)
+	{
+		if (bs.frames[i])
+			DestroyDrawable (ReleaseDrawable (bs.frames[i]));
+	}
+}
+

@@ -57,7 +57,7 @@ ARILOU_WAVE3 = {
     "SORRY_NO_LEAVE": (
         "Speak plainly before you break orbit, Captain -- words travel strangely inside this eddy."
     ),
-    "what_about_war": "Tell me straight -- what really happened out here in the Pale Drift?",
+    "what_about_war": "Tell me straight -- what causes the Stillness and why are frontier stars dimming?",
     "what_about_urquan": "What do you know about the dangerous fleets patrolling this sector?",
     "best_if_i_killed_you": "Maybe the safest way home is through your hull.",
     "WICKED_HUMAN": "Sparks and flint. Sparks and flint. Always the bright, reckless spark.",

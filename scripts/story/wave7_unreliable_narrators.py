@@ -40,7 +40,7 @@ WAVE7_LANDER_OVERLAYS = {
             "CONTROLLED BLEED-OFF -- DO NOT SEND SOME FANCY ORION-ARM HERO TO...'\n\n"
             "(Signal cutout -- 4.2 seconds of dead silence.)\n"
             "At timestamp 04:19, an unknown ping answers from BELOW -- matching\n"
-            "your salvaged Precursor hull's 2155 resonance. Confront Krag at Beta\n"
+            "your salvaged Precursor hull's Sa-Matra resonance. Confront Krag at Beta\n"
             "Smiling Reef or decode the Static Cult Jammer at Beta Shoalstar! (Box logged.)"
         ),
     ],
@@ -50,7 +50,7 @@ WAVE7_LANDER_OVERLAYS = {
             "ALERT, CAPTAIN! THE DARK SPIRE ABOVE ALPHA PLUMBLINE JUST SHATTERED\n"
             "LIKE HEAT SHIMMER -- AND IT IS NOT A STILLNESS MONSTER!\n"
             "THE PROJECTION MIRRORS VANGUARD MK II PLATE FOR SCORCHED PLATE,\n"
-            "RIGHT DOWN TO YOUR SALVAGED PRECURSOR KEEL AND 2155 CORE PITCH!\n\n"
+            "RIGHT DOWN TO YOUR SALVAGED PRECURSOR KEEL AND SA-MATRA CORE PITCH!\n\n"
             "CHRONO-TELEMETRY CONFIRMS THIS IS A FUTURE ECHO OF YOUR OWN SHIP,\n"
             "TRAPPED IN A CAUSAL LOOP BECAUSE AN EARLIER CAPTAIN REYES TRIED TO\n"
             "FORCE THE PALE DOOR SHUT FROM THE INSIDE.\n\n"
@@ -69,7 +69,7 @@ WAVE7_LANDER_OVERLAYS = {
         (
             "---- FATIGUE BLACK BOX 1 -- THE SALVAGED PRECURSOR CORE ----\n"
             "Lead-lined Androsynth bunker console humming at low standby power.\n"
-            "Its shielded sweep logs the 2155 Sa-Matra wasteland -- where Earth\n"
+            "Its shielded sweep logs the scarred Sa-Matra wasteland -- where Earth\n"
             "salvaged the original Vanguard wreck and fused it with recovered\n"
             "Precursor artifacts to build Vanguard Mk II for the veteran captain\n"
             "who defeated the Ur-Quan.\n\n"
@@ -81,7 +81,7 @@ WAVE7_LANDER_OVERLAYS = {
             "---- FATIGUE BLACK BOX 2 -- THE AMBER GRAVEYARD ----\n"
             "Archivist Vance's encrypted field diary from Faraday Survey Four:\n"
             "'The Arilou lied to Earth. Under-Space isn't an empty red cellar --\n"
-            "it's a graveyard of failed rescues. We photographed pre-2155 human\n"
+            "it's a graveyard of failed rescues. We photographed pre-war human\n"
             "probes and ancient Arilou skiffs frozen in amber gravity below\n"
             "QuasiSpace. Every portal jump weakens the floor keeping them down.'"
         ),
@@ -126,8 +126,8 @@ WAVE7_LANDER_OVERLAYS = {
             "---- PORTAL SPAWNER 2 -- THE ABYSSAL SIPHON ----\n"
             "A dual-phase Precursor rift projector braided with an Orz Phase\n"
             "Membrane. Activated from your Devices menu in HyperSpace, it parts\n"
-            "the amber floor into UNDER-SPACE (BELOW). Warning: every rift jump\n"
-            "advances Drifting Silence along the frontier stars!"
+            "the amber floor into UNDER-SPACE (BELOW). Warning: repeated rift jumps\n"
+            "slowly advance Drifting Silence along the frontier stars!"
         ),
     ],
     "base/lander/energy/chmmrbase.txt": [
@@ -160,10 +160,10 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "HAPPENED_TO_EARTH": (
             "I recognize your hull, Captain -- and your record against the Ur-Quan\n"
-            "and the Sa-Matra in 2155. When that blast left a dead wasteland and a\n"
-            "widening gap in space, Earth salvaged your shattered Vanguard wreck and\n"
-            "fused it with Precursor artifacts to rebuild Vanguard Mk II -- then\n"
-            "picked the one veteran captain seasoned enough to investigate the tear."
+            "and the Sa-Matra. Five years after that blast left a dead wasteland\n"
+            "and a widening gap in space, Earth salvaged your shattered Vanguard\n"
+            "wreck and fused it with Precursor artifacts to rebuild Vanguard Mk II\n"
+            "-- then picked the one veteran captain seasoned enough to investigate."
         ),
         "URQUAN_LEFT": (
             "Only the Pale Door didn't wait for a polite survey! Something about YOU\n"
@@ -272,7 +272,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "NORMAL_GOODBYE_A": (
             "Mind the hallway drafts, Captain. And if the hull ever starts humming\n"
-            "that strange 2155 pitch out past the rim... don't open the airlock."
+            "that strange Sa-Matra pitch out past the rim... don't open the airlock."
         ),
         "NORMAL_GOODBYE_B": (
             "I'll keep the beacon burning, Captain. Tread carefully out beyond\n"
@@ -298,8 +298,8 @@ WAVE7_DIALOGUE_OVERLAYS = {
         "IDF_PARASITES": (
             "For millennia we told Earth we shielded you from predators in the dark.\n"
             "We left one ledger entry unwritten: every shortcut torn through\n"
-            "QuasiSpace thins the floor beneath it. When the Sa-Matra shattered in\n"
-            "2155, something far older stirred below the glass."
+            "QuasiSpace thins the floor beneath it. When the Sa-Matra shattered five\n"
+            "years ago, something far older stirred below the glass."
         ),
         "HAD_OUR_REASONS": (
             "Would humanity have kept its sanity if we spoke openly of what listens\n"
@@ -308,8 +308,8 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "GIVE_PORTAL": (
             "Take this silver Portal Spawner, Sa-Matra Captain -- and tread lightly.\n"
-            "Every jump you force through QuasiSpace shakes the dark beneath our\n"
-            "feet and risks dimming another frontier star into static."
+            "Repeated shortcuts forced through QuasiSpace slowly strain the floor\n"
+            "beneath us and dim distant frontier stars into static."
         ),
     },
 
@@ -336,7 +336,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "SSQ_TRADE_WORLD_HELLO_2": (
             "Oh, wonderful -- the Sa-Matra celebrity himself! Try not to hum at\n"
-            "2155 pitch near my smelting scales; it throws off the tare weight."
+            "that weird rift pitch near my smelting scales; it throws off the tare weight."
         ),
         "SSQ_TRADE_WORLD_HELLO_3": (
             "Factor Krag speaking. Before you lecture me about cosmic horror, kindly\n"
@@ -435,7 +435,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "UNKNOWN_ZOMBIE_HELLO_4": (
             "BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.\n"
-            "Why does your salvaged Precursor hull hum with a 2155 note, stranger?!"
+            "Why does your salvaged Precursor hull hum with a Sa-Matra note, stranger?!"
         ),
         "evil_blobbies": "You're sabotaging The Lantern and violating Krag's Section 4 Accord -- shut the Jammer down!",
         "YES_VERY_EVIL": (
@@ -449,12 +449,12 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN\n"
             "THAT PRECURSOR KEEL IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!"
         ),
-        "we_vindicator": "We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra in 2155.",
+        "we_vindicator": "We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra.",
         "GOOD_FOR_YOU_1": (
             "KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE SA-MATRA VETERAN!! You\n"
-            "shattered the fortress in 2155 and rebuilt your flagship out of raw\n"
-            "Precursor relics! Every signal off your hull is screaming your address\n"
-            "straight down into the amber graveyard!"
+            "shattered that fortress five years ago and rebuilt your flagship out of\n"
+            "raw Precursor relics! Every signal off your hull is screaming your\n"
+            "address straight down into the amber graveyard!"
         ),
         "come_in_peace": "We came to fix the Pale Door, not pick a fight with radio monks.",
         "GOOD_FOR_YOU_2": (
@@ -506,7 +506,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "RELAY DRONES -- PROTECT THE STATIC BEFORE BELOW HEARS US!"
         ),
         "DESTROY_INTERFERER_2": (
-            "STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR 2155 ECHO IS\n"
+            "STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR SA-MATRA ECHO IS\n"
             "SHATTERING A CENTURY OF QUIET!"
         ),
         "POST_ZOMBIE_HWLD_HELLO": (
@@ -519,7 +519,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
         ),
         "bye_zombie": "We'll hold fire while we analyze your signal. Clear channel.",
         "GOODBYE_ZOMBIE": (
-            "SHHH-- CLOSE THE CHANNEL GENTLY! AND STOP HUMMING AT 2155 PITCH!"
+            "SHHH-- CLOSE THE CHANNEL GENTLY! AND STOP HUMMING AT THAT RIFT PITCH!"
         ),
     },
 
@@ -562,13 +562,13 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "promised, we transfer the Precursor HARMONIC CORE from\n"
             "<% comm.getStarName(\"Delta Longreach\", \"bomb\") %> directly aboard your\n"
             "Vanguard Mk II right now! Yet beware, Captain: your salvaged keel rings\n"
-            "at 2155 pitch. The stronger you grow, the clearer Under-Space hears you!"
+            "at Sa-Matra pitch. The stronger you grow, the clearer Under-Space hears you!"
         ),
     },
     "SUPOX_OVERRIDES": {
         "NEUTRAL_HOMEWORLD_HELLO_1": (
             "Gentle roots greet the veteran Captain of Vanguard Mk II. Even across\n"
-            "forty thousand light-years, our mycelia feel the 2155 hum vibrating\n"
+            "forty thousand light-years, our mycelia feel the Sa-Matra hum vibrating\n"
             "inside your Precursor keel -- and we feel the frontier stars dimming\n"
             "into grey static one by one as Drifting Silence creeps inward."
         ),
@@ -582,7 +582,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
     "ORZ_OVERRIDES": {
         "INIT_HELLO": (
-            "OH!! The *ringing ship* from 2155! Look how *bright* your Precursor\n"
+            "OH!! The *ringing ship* from the *big boom*! Look how *bright* your Precursor\n"
             "keel hums, Captain Reyes! The Arilou tried to grab your *shiny relic\n"
             "camper* before the *Pale Door* swallowed you -- how funny! Down in\n"
             "*Under-Space*, old Arilou *saucers* are stuck in *sweet amber* like bugs!"
@@ -642,9 +642,9 @@ WAVE7_DIALOGUE_OVERLAYS = {
     },
     "MELNORME_OVERRIDES": {
         "OK_BUY_HISTORY_5": (
-            "A fascinating piece of suppressed Earth telemetry, Captain: after 2155,\n"
-            "your shattered Vanguard wreck was rebuilt with salvaged Precursor\n"
-            "artifacts, and only the veteran who broke the Sa-Matra could stabilize\n"
+            "A fascinating piece of suppressed Earth telemetry, Captain: after the\n"
+            "Sa-Matra fell, your shattered Vanguard wreck was rebuilt with salvaged\n"
+            "Precursor artifacts, and only the veteran who broke it could stabilize\n"
             "its core. Every heavy weapon blueprint I sell you boosts that resonance\n"
             "right down into Under-Space. Caveat emptor!"
         ),

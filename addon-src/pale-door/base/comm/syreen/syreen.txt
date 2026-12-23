@@ -5,7 +5,7 @@ ordinary salvage and read them like a detective! Every single faction
 in the Pale Drift is hiding half the story.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
-Frozen Ark's Box #1 exposes Laleel's 2138 Warden cover-up. Dead
+Frozen Ark's Box #1 exposes Laleel's pre-war Warden cover-up. Dead
 Relay's Box #2 catches the Arilou panicking over your salvaged
 Precursor ship right beside Krag's Section 4 audit. And Penitent
 Wreck's Box #3 proves Krag secretly cooled The Lantern at a loss while
@@ -495,7 +495,7 @@ loud cannons or install Stealth Dampers to hit Echo 3 or lower,
 Under-Space hunters lose lock past 150 units -- AND your own Mirror
 Vanguard at Alpha Plumbline will actually talk instead of shooting!
 And don't ignore dimmed static stars on your chart -- there's real
-2155 salvage hidden under that white noise.
+Vindicator salvage hidden under that white noise.
 
 #(not_much_more_to_say)
 Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.

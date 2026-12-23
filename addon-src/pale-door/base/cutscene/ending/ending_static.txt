@@ -98,7 +98,7 @@ WAIT 300
 #(Beat 2)
 TFI Your Fused Harmonic Core braided
 soft white noise through all three
-realms, quieting your 2155 keel.
+realms, quieting your Precursor keel.
 
 #(Wait)
 WAIT 3800

@@ -173,8 +173,8 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     161: "Spore Pod",
     162: "Static Beacon",
     163: "Korrak Log",
-    164: "Anchor Log1",
-    165: "Anchor Log2",
+    164: "Taalo Stone",
+    165: "Hull Blueprints",
     166: "Anchor Log3",
     167: "Orz Membrane",
     168: "Black Box",
@@ -182,7 +182,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     170: "Black Box",
     171: "Echo Shuttle",
     172: "Drift Sample",
-    173: "Cipher Key",
+    173: "Vindicator Signet",
     174: "Anchor Core",
     175: "Rift Tuning",
     176: "Rift Coil",
@@ -218,7 +218,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     445: "Korrak Prime",
     446: "Krell's Depot",
     447: "Echo Vault",
-    464: "- Pale Drift Chart 2159 -",
+    464: "- Pale Drift Chart -",
     465: "- Pale Drift Constellations -",
     466: "- Drift Homeworlds -",
     467: "- Precursor Beacon Worlds -",
@@ -465,10 +465,10 @@ INTRO_TITLE_BEATS = [
 
 INTRO_SCENES = [
     {
-        "frame": 0,  # intro-001.png (2155 Sa-Matra Wasteland & Widening Gap)
+        "frame": 0,  # intro-001.png (Sa-Matra Wasteland & Widening Gap)
         "tfc": "1018BC",
         "beats": [
-            ("Year 2155. The Sa-Matra\nshattered -- leaving that sector\na scarred, dead wasteland.", 3600),
+            ("Five years after the Sa-Matra\nexplosion, that old battleground\nremained a scarred, dead wasteland.", 3600),
             ("In the wreckage, a pale silver\ngap slowly began widening,\nswallowing every survey probe.", 3600),
         ],
     },
@@ -509,27 +509,27 @@ STORY_INTERLUDES = [
     {
         "id": 1,
         "slug": "interlude1",
-        "title": "Telepathic Call — The Stillness Frontier",
+        "title": "First Jump — Into the Pale Drift",
         "trigger": "First departure from the Lantern system into HyperSpace",
-        "wave": "Arilou Telepathy",
+        "wave": "First Jump",
         "image": "/img/cutscene-stillness.jpg",
         "music": "addons/pale-door/base/music/hyper-stillzone.ogg",
         "panels": [
             {
-                "frame": 0,  # interlude-000.png (Stillness Frontier)
+                "frame": 0,  # interlude-000.png (Vanguard Mk II leaving The Lantern into uncharted HyperSpace)
                 "tfc": "801830",
-                "heading": "ARILOU TELEPATHY:\nTHE STILLNESS FRONTIER",
+                "heading": "FIRST JUMP:\nINTO THE PALE DRIFT",
                 "beats": [
-                    ("The moment Vanguard Mk II slips\ninto HyperSpace, a quiet voice\nbrushes the edge of your mind.", 3800),
-                    ("'Do not be startled, Captain.\nIt is Laleel. Arilou thoughts\ncarry farther than radio here.'", 3800),
+                    ("The Lantern's beacon drops behind\nyou. Ahead stretch five hundred\nstars with none of Earth's maps.", 3800),
+                    ("Your salvaged Precursor engines\nthrum steady. Somewhere past this\nempty rim lies a road back home.", 3800),
                 ],
             },
             {
-                "frame": 1,  # interlude-001.png (Scarred Vanguard humming 2155 pitch)
+                "frame": 1,  # interlude-001.png (Vanguard Mk II scarred from the rift)
                 "tfc": "FCA030",
                 "beats": [
-                    ("'Watch the frontier rim closely:\nstars are dimming into silence\none by one as something wakes.'", 3800),
-                    ("'And if your Precursor hull\nbegins humming the 2155 note,\nCaptain -- do not answer it.'", 4000),
+                    ("Across the quiet bridge, a faint\nArilou thought brushes your mind\nfrom The Lantern far behind you:", 3800),
+                    ("'Watch for Melnorme near giant\nstars, Captain -- and seek our\nsanctuary inside QuasiSpace.'", 4000),
                 ],
             },
         ],
@@ -566,7 +566,7 @@ STORY_INTERLUDES = [
         "id": 3,
         "slug": "interlude3",
         "title": "The Amber Graveyard",
-        "trigger": "First breach of QuasiSpace or forging Portal Spawner #2 (Abyssal Siphon)",
+        "trigger": "After visiting the Arilou sanctuary in QuasiSpace or forging the Abyssal Siphon",
         "wave": "Below QuasiSpace",
         "image": "/img/cutscene-intro-realms.jpg",
         "music": "addons/pale-door/base/music/hyper-chime.ogg",
@@ -576,16 +576,16 @@ STORY_INTERLUDES = [
                 "tfc": "C88830",
                 "heading": "BELOW QUASISPACE:\nTHE THREE REALMS",
                 "beats": [
-                    ("Below the cracked floor of\nQuasiSpace, Under-Space is more\nthan a crimson battlefield --", 3800),
-                    ("It is a graveyard of failed\nrescues: pre-war ships and old\nArilou skiffs frozen in amber.", 4000),
+                    ("Piecing together the Arilou\nwarnings and deep-scan traces,\nyou grasp what lies below it.", 3800),
+                    ("Under-Space is a graveyard of\nfailed rescues: pre-war craft and\nold Arilou skiffs held in amber.", 4000),
                 ],
             },
             {
-                "frame": 5,  # interlude-005.png (The Arilou Lie & Three Realms)
+                "frame": 5,  # interlude-005.png (The Arilou Secret & Three Realms)
                 "tfc": "982078",
                 "beats": [
-                    ("The Arilou weren't just aloof\nhelpers. They hid from Earth\nthe true cost of rift portals.", 3800),
-                    ("TrueSpace, QuasiSpace, Below --\nand every jump shakes the amber\nceiling keeping them apart.", 4000),
+                    ("Even the Watchers hid the full\ncost of tearing open portals\nacross the skin of QuasiSpace.", 3800),
+                    ("TrueSpace, QuasiSpace, Below --\nthree stacked realms resting on\none trembling glass floor.", 4000),
                 ],
             },
         ],
@@ -663,7 +663,7 @@ FINAL_TFI_REPLACEMENTS = [
     "Shattering the three Abyssal\nTethers had snapped the causal\nloop at Alpha Plumbline...",
     "...and the mirror-echo of our\nown future Vanguard dissolved\ninto harmless starlight.",
     "Across the rim, the twelve\nfrontier stars dimmed by Drifting\nSilence flickered back to gold.",
-    "For the first time since 2155,\nthe salvaged Precursor keel sat\nquiet: clean phase, zero hum.",
+    "For the first time since the\nSa-Matra fell, the Precursor keel\nsat quiet: clean phase, zero hum.",
     "Even the Static Cult filed a\nthree-page blank commendation\nand mistranslated a victory ode.",
     "The Iron Penitents lowered their\nbronze shields; their two-century\nOath of the Anchor was over.",
     "Laleel invited me up to The\nLantern's observation deck,\ncarrying two chipped mugs.",
@@ -680,13 +680,13 @@ FINAL_TFI_REPLACEMENTS = [
     "Ships from every corner of the\nDrift formed an uneasy, dryly\npolite honor guard.",
     "Veshari bells, Mycelid spore-pods,\nAndrosynth Faraday cruisers, and\neven a few sheepish Arilou skiffs.",
     "Factor Krag sent a barrel of\nKorrak cider plus an itemized\nSection 4 Compliance Waiver.",
-    "The Pale Drift was no longer\na leaking cellar left behind by\nthe 2155 Sa-Matra detonation...",
+    "The Pale Drift was no longer\na leaking cellar left behind by\nthe Sa-Matra detonation...",
     "...it was a properly vented bridge\nbetween two noisy arms of space.",
     "We lingered at The Lantern long\nenough to patch Vanguard Mk II's\nscarred Orion plating...",
     "...while Scout Clench took full\ncredit in seventeen unverified\nSpathi dispatches...",
     "...and Archivist Vance unlocked\nFaraday Chamber Zero to sunlight\nfor the first time in fifty years.",
     "Finally, we throttled up and\ncrossed the Pale Door homeward\ntoward Earth.",
-    "The hull didn't hum once.\nFor the first time in four years,\nthe silence actually felt peaceful.",
+    "The hull didn't hum once.\nFor the first time in five years,\nthe silence actually felt peaceful.",
     "Wait, Captain -- why is there an\nunread Section 9 addendum taped\nto the airlock from Krag?",
     "And why did Laleel slip a spare\nnightlight bulb into our cargo\nbay before we undocked?",
     "Well... we meant to fly straight\nhome and turn in our keys at\nSol Station...",

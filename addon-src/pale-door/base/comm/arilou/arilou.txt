@@ -48,10 +48,16 @@ were so loud and contradictory they fled in confusion! Splendid work, Captain.
 Did your charts bring you to us, Captain, or did the wind lean your way?
 
 #(FRDLY_HOMEWORLD_HELLO_1)	arilou-008.ogg
-Welcome to Falayalaralfali -- our TrueSpace sanctuary deep inside QuasiSpace!
-Notice how our eddy shimmers pale around the edges? Something old is pulling at our anchor.
-If you ever recover an intact Precursor drive core from the wreckage of the rim,
-bring it here and our Watchers can tune your travel keys.
+Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace, Captain!
+Out in TrueSpace you saw only mystery, so hear the truth here where the glass is clear:
+we built The Lantern centuries ago to watch a thin seam separating TrueSpace, QuasiSpace,
+and a deeper abyss Below. Five years ago, when you shattered the Sa-Matra, that shockwave
+rattled the floor beneath us -- and your salvaged Precursor hull answered the crack.
+Watch your Starmap slowly over time: heavy rift shocks and repeated QuasiSpace tears
+dim distant frontier stars into static -- a creeping pressure we call the Drifting Silence.
+It moves slowly, Captain, so do not panic: use portals thoughtfully, unite frontier allies
+to push the Stillness back, and ask us about the Silence anytime. And if you recover an
+intact Precursor drive core from outer wreckage, bring it here so we can tune your keys.
 
 #(FRDLY_HOMEWORLD_HELLO_2)	arilou-009.ogg
 Welcome back to Falayalaralfali, Captain. Every time you visit, the hush recedes a little further.
@@ -117,7 +123,8 @@ Can the Arilou Watchers help us navigate this frontier safely?
 
 #(ARILOU_HINTS_1)	arilou-019.ogg
 Walk softly through QuasiSpace, bright child -- our eddies touch many distant corners
-of this rim, yet every shortcut carries a weight you cannot see on your scopes.
+of this rim, yet tearing portals over and over slowly strains the floor beneath us.
+Visit our sanctuary here at Falayalaralfali whenever you need counsel.
 
 #(give_me_info_2)
 What can you tell us about anyone else living out on this frontier?
@@ -201,11 +208,19 @@ Forget it. Open the fold and let the Vanguard leave.
 Speak plainly before you break orbit, Captain -- words travel strangely inside this eddy.
 
 #(what_about_war)
-Tell me straight -- what really happened out here in the Pale Drift?
+Tell me straight -- what causes the Stillness and why are frontier stars dimming?
 
 #(ABOUT_WAR)	arilou-033.ogg
-While humanity fought for Sol, distant stars on this far shore were already growing dim.
-We watched in silence, hoping the glass would hold -- until the blast of 2155 shook every pane.
+Three realities stack here like thin glass, Captain: TrueSpace above, our QuasiSpace
+sanctuary in the middle, and a dark pressure we call Below underneath.
+The Drifting Silence is what happens when that glass shudders -- major upheavals across
+the frontier, or every fourth rift torn into QuasiSpace, slowly dims another outer star
+into static while the Stillness sphere inches outward.
+Your salvaged Precursor hull also sings louder as you bolt on heavy exotic cannons,
+raising your Echo signature so hunters below notice you sooner. Yet you are far from
+helpless: fly a quieter loadout when you want stealth, use QuasiSpace portals sparingly,
+and win major allies to visibly push the Stillness back. Even dimmed static stars are
+worth visiting -- phantom echoes from your old Vindicator still bleed through their dark.
 
 #(what_about_urquan)
 What do you know about the dangerous fleets patrolling this sector?
@@ -234,8 +249,8 @@ You tampered with human minds?! What did you change -- and WHY?!
 #(IDF_PARASITES)	arilou-037.ogg
 For millennia we told Earth we shielded you from predators in the dark.
 We left one ledger entry unwritten: every shortcut torn through
-QuasiSpace thins the floor beneath it. When the Sa-Matra shattered in
-2155, something far older stirred below the glass.
+QuasiSpace thins the floor beneath it. When the Sa-Matra shattered five
+years ago, something far older stirred below the glass.
 
 #(tell_more)
 That's terrifying. Tell me everything about what lives out there.
@@ -324,8 +339,8 @@ The Sleepers are waking up already! Hold steady while we anchor Falayalaralfali 
 
 #(GIVE_PORTAL)	arilou-049.ogg
 Take this silver Portal Spawner, Sa-Matra Captain -- and tread lightly.
-Every jump you force through QuasiSpace shakes the dark beneath our
-feet and risks dimming another frontier star into static.
+Repeated shortcuts forced through QuasiSpace slowly strain the floor
+beneath us and dim distant frontier stars into static.
 
 #(bye_friendly_homeworld)
 We will seal the Bleed, Watchers. Farewell.

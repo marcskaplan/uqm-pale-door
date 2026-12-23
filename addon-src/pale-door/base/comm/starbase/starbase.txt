@@ -58,7 +58,7 @@ you've gathered, or check our dockyard bays.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Mind the hallway drafts, Captain. And if the hull ever starts humming
-that strange 2155 pitch out past the rim... don't open the airlock.
+that strange Sa-Matra pitch out past the rim... don't open the airlock.
 
 #(NORMAL_GOODBYE_B) starbase-017.ogg
 I'll keep the beacon burning, Captain. Tread carefully out beyond
@@ -371,8 +371,8 @@ truly gone just because Orion's history books closed their chapter.
 #(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
 ...Set the ring on the table, Captain Reyes. Let me turn the kettle
 off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
-Yes. In 2156 -- a year after you shattered the Sa-Matra -- pieces of
-your original Vanguard fell straight through the cracked floor of
+Yes. About a year after you shattered the Sa-Matra, pieces of your
+original Vanguard fell straight through the cracked floor of
 QuasiSpace and froze in the Amber Graveyard. I was Warden Four back
 then. I went down in an unshielded skiff, pulled your bridge signet
 off the amber shelf, and stamped Order 44-Null over the whole incident
@@ -400,7 +400,7 @@ and posting quarantine patrols. Yet guns alone never seemed to slow the creeping
 
 #(LOST_WAR_BECAUSE) starbase-098.ogg
 One by one, old alliances fractured and retreated behind shields, radio silence, or
-hidden bunkers. By the time your Precursor-rebuilt hull tore through the gap in 2159,
+hidden bunkers. By the time your Precursor-rebuilt hull tore through the gap,
 most of this frontier had stopped talking to its neighbors altogether.
 
 #(AFTER_WAR) starbase-099.ogg
@@ -622,10 +622,12 @@ and already digested two security clipboards and a lab stool.
 SUMMARY: Please, Captain, get this thing off the Lantern before it chews through our hull plating!
 
 #(ABOUT_DESTRUCT) starbase-147.ogg
-SUBJECT: Corrupted Relay Drone Shutdown Key.
-DATA: A Precursor diagnostic override sequence matching the runaway survey probes roaming HyperSpace.
-SUMMARY: Hail a Corrupted Relay Drone and transmit this key to short out its defensive loop --
-though you'll miss its black-box leaks if you scrap it too early!
+SUBJECT: Scorched Vindicator Bridge Signet.
+DATA: Salvaged from the wreckage of your original Precursor flagship --
+laser-etched with Sol Fleet bridge serials alongside a classified Arilou seal reading 'WARDEN 04 --
+LALEEL.'
+SUMMARY: Our junior archivists refused to log this in the public ledger.
+Bring this signet straight to Caretaker Laleel and ask her about that Warden stamp.
 
 #(ABOUT_WARPPOD) starbase-148.ogg
 SUBJECT: Anchor Core. DATA: Salvaged from a fallen Penitent Anchorite dreadnought. Carry it through
@@ -923,7 +925,7 @@ What left the Five Harmonic Anchors behind in the Pale Drift?
 What happened to the civilizations that lived here before the Bleed?
 
 #(aliens_on_earth)
-Krell fished my old 2155 Vindicator bridge ring out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.
+Krell fished my old Vindicator bridge signet out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.
 
 #(enough_ancient)
 Fascinating -- let's return to mission operations.
@@ -938,7 +940,7 @@ What happened when the Drift's civilizations tried to fight the Bleed?
 Why did the old Anchors fall silent?
 
 #(what_after_war)
-How did the Lantern Waystation end up here in 2159?
+How did the Lantern Waystation end up out here beyond the rift?
 
 #(enough_war)
 Thanks for the history briefing.

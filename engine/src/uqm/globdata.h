@@ -1355,6 +1355,8 @@ extern const char *PD5_CheckHyperSpaceEcho (void);
 #define PD11_PRECURSOR_MET        (1u << 27) /* Communed with Archon Vael-Orr (Last Precursor, Under-Space 500:540) */
 #define PD11_ENDING_PRECURSOR     (1u << 28) /* Selected 4th Secret True Ending: The Precursor Accord */
 #define PD11_MIRROR_CLUE_KRELL    (1u << 29) /* Krell flagged duplicate Bridge Credit ledger under your ID */
+#define PD11_QS_JUMP_SHIFT        30u        /* 2-bit cadence counter so QuasiSpace/Under-Space dims stars slowly */
+#define PD11_QS_JUMP_MASK         (3u << PD11_QS_JUMP_SHIFT)
 
 #define PD8_ENDING_DEFAULT        0
 #define PD8_ENDING_LALEEL         1          /* Laleel's Seal: safe, trapped in Stillness */
@@ -1365,6 +1367,8 @@ extern const char *PD5_CheckHyperSpaceEcho (void);
 #define PD8_HAS(flag)   ((GET_GAME_STATE (PD8_FLAGS) & (flag)) != 0)
 #define PD8_SET(flag)   SET_GAME_STATE (PD8_FLAGS, GET_GAME_STATE (PD8_FLAGS) | (flag))
 #define PD8_CLR(flag)   SET_GAME_STATE (PD8_FLAGS, GET_GAME_STATE (PD8_FLAGS) & ~(flag))
+
+extern BOOLEAN PD5_OnRiftJumpSilenceCheck (BOOLEAN isUnderSpace);
 
 extern int PD8_GetEndingChoice (void);
 extern void PD8_SetEndingChoice (int choice);
