@@ -750,6 +750,13 @@ InterplanetaryTransition (ELEMENT *ElementPtr)
 			/* Nudge slightly away from node center to prevent instant re-trigger */
 			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (pt.y + 180);
 		}
+		else if (node_id == 7)
+		{
+			/* Pale Drift 11.0: AMBER SANCTUARY — Archon Vael-Orr, The Last Living Precursor! */
+			PD5_SET_PENDING_TETHER (5);
+			GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (5220);
+		}
 		else if (node_id == 6)
 		{
 			/* THE TRUE THRESHOLD HEART — FINAL BOSS ENDGAME INSIDE UNDER-SPACE! */

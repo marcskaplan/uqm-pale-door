@@ -147,13 +147,12 @@ Stand down and submit to Anchorite inspection!
 
 #(INIT_FLEE_HUMAN)	urquan-021.ogg
 [STATIC CLEARS -- YOUR OWN BRIDGE CONSOLE ANSWERS ON CHANNEL ZERO]
-...Wait. Hold weapons. Your Echo gauge is below three. You actually
-stripped the loud cannons off Vanguard Mk II before coming here?!
-Look at your hull monitor, Captain Reyes. I'm not a Stillness warden.
-I'm YOU -- six months downstream, trapped in the Alpha Plumbline loop.
-Every time I showed up guns blazing at Echo ten, my own Precursor core
-triggered a reflex firefight. Thank god one version of us finally
-learned how to walk into a dark room quietly.
+...Wait. Hold weapons! You didn't stumble into Alpha Plumbline blind.
+Whether you slipped past my sensors on low Echo, traced my footprints
+across the Drift, or brought the living Taalo Resonance Stone from Eta
+Ephemeris -- thank god one version of us finally listened instead of
+firing! Look at your hull monitor, Captain. I'm YOU -- six months out
+of phase, the timeline branch you refused to become.
 
 #(SUBSEQUENT_FLEE_HUMAN)	urquan-022.ogg
 Why are you still sailing through this dying Drift, human?!
@@ -174,22 +173,21 @@ in silent -- Echo three or lower -- the loop can finally let go.
 How do I break the loop permanently when I dive into Under-Space?
 
 #(HAPPENS_NOW)	urquan-024.ogg
-Keep your stealth baffles handy for the dive, Captain -- hunters
-Below go half-blind when your Echo stays at three or under! Shatter
-Abyssal Tethers Alpha, Beta, and Gamma, then fly to the True Heart
-at 500.0 : 615.0. Don't just detonate the Harmonic Core -- you'll
-choose HOW to quiet the Precursor core: Laleel's airtight Seal,
-Krag's messy Bleed-Off trade bridge, or the Static Cult's Lullaby.
+Shatter Abyssal Tethers Alpha, Beta, and Gamma inside Under-Space, then
+fly to the True Threshold Heart at 500.0 by 615.0. And listen closely:
+if you visited Stone-Speaker Korrath at Eta Ephemeris, check Under-Space
+coordinates 500.0 by 540.0 first! The Last Living Precursor waits in the
+Amber Sanctuary with a fourth path -- THE PRECURSOR ACCORD -- that heals
+the Pale Door without sacrificing either realm!
 
 #(what_about_you)
 What happens to you -- my mirror hull -- once I leave Alpha Plumbline?
 
 #(ABOUT_US)	urquan-025.ogg
-I transfer 2,000 RU of salvaged loop telemetry to your ledger, drop
-the Shadow Spire's jamming shroud, and fade back into clean starlight.
-Oh -- and if Trader Krell tries to sell you a scorched 2155 Vindicator
-signet ring he fished out of the Amber Graveyard, BUY IT and show it
-to Caretaker Laleel. You deserve to hear her drop the plumbing jokes.
+I can either drop the Spire projection cleanly and dissolve into starlight
+with +2,000 RU of loop telemetry -- OR select RESOLVE PARADOX right now
+and I will synchronize our phases, transfer +2,500 RU, and lock onto your
+wing as an allied Under-Space Escort all the way to the True Heart!
 
 #(bye_wars_over)
 Standing down weapons, Mirror Reyes. I'll quiet the Precursor core the right way.

@@ -56,12 +56,14 @@ PORTAL_LOCATION portal_map[NUM_HYPER_VORTICES + 1] = {0};
  *   4 = Orz Smiling Gate (exits to Orz Smiling Reef)
  *   5 = Stillness Hunting Gate (exits to Alpha Plumbline)
  *   6 = THE TRUE THRESHOLD HEART (Final Boss Endgame!)
+ *   7 = AMBER SANCTUARY (Archon Vael-Orr — The Last Living Precursor!)
  */
 STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1] = {
 	{{5000, 3900}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 3, 0, 0}, /* Tether Gamma */
 	{{5760, 4420}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 1, 0, 0}, /* Tether Alpha */
 	{{4240, 4480}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 2, 0, 0}, /* Tether Beta */
 	{{5000, 5000}, MAKE_STAR (DWARF_STAR,       WHITE_BODY,  -1), 0, 0, 0}, /* Return Rift */
+	{{5000, 5400}, MAKE_STAR (GIANT_STAR,       YELLOW_BODY, -1), 7, 0, 0}, /* Amber Sanctuary (Precursor Archon) */
 	{{5620, 5480}, MAKE_STAR (GIANT_STAR,       ORANGE_BODY, -1), 4, 0, 0}, /* Orz Smiling Gate */
 	{{4320, 5580}, MAKE_STAR (GIANT_STAR,       BLUE_BODY,   -1), 5, 0, 0}, /* Stillness Hunting Gate */
 	{{5000, 6150}, MAKE_STAR (SUPER_GIANT_STAR, RED_BODY,    -1), 6, 0, 0}, /* True Threshold Heart */

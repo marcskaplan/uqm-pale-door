@@ -1628,6 +1628,9 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 			else if (nid == 5)
 				s.frame = SetRelFrameIndex (star_frame,
 						GIANT_STAR * NUM_STAR_COLORS + BLUE_BODY);
+			else if (nid == 7)
+				s.frame = SetRelFrameIndex (star_frame,
+						GIANT_STAR * NUM_STAR_COLORS + YELLOW_BODY);
 			else
 			{
 				DWORD bit = (nid == 1) ? PD5_TETHER_ALPHA_BROKEN
@@ -1940,6 +1943,12 @@ UpdateCursorInfo (UNICODE *prevbuf)
 					else
 						snprintf (buf, sizeof (buf), "THRESHOLD HEART [%d/3 TETHERS]",
 								(int)PD5_TETHERS_COUNT ());
+					break;
+				case 7:
+					utf8StringCopy (buf, sizeof (buf),
+							PD8_HAS (PD11_PRECURSOR_MET)
+							? "AMBER SANCTUARY [ARCHON BLESSED]"
+							: "AMBER SANCTUARY (PRECURSOR ARCHON)");
 					break;
 				default:
 					utf8StringCopy (buf, sizeof (buf), "UNDER-SPACE ANOMALY");

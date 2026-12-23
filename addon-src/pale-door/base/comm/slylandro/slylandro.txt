@@ -1,0 +1,378 @@
+#(HELLO_1)	slylandro-000.ogg
+Hold fire, warm-blooded traveler... your engines sing on a keel we have not
+heard in two hundred and fifty millennia! I am Stone-Speaker Korrath of the
+Living Taalo Enclave, sheltering beneath this crystalline vault at Eta Ephemeris.
+Take this Taalo Resonance Stone into your bridge console: its silicon lattice
+dampens your hull's Echo by two full levels, hides you from hunters Below,
+and grants 1,500 RU of pure crystal resonance to steady your voyage!
+
+#(HELLO_2)	slylandro-001.ogg
+Welcome back beneath the crystal shield, Captain of the Vanguard.
+Our silicon spires hum warmly beside your Precursor keel. What memory
+from the old galaxy or the Stillness Frontier shall we weigh together?
+
+#(HELLO_3)	slylandro-002.ogg
+...
+
+#(HELLO_4)	slylandro-003.ogg
+...
+
+#(RECALL_PROGRAM_1)	slylandro-004.ogg
+...
+
+#(we_are_us)
+...
+
+#(TERRIBLY_EXCITING)	slylandro-005.ogg
+...
+
+#(happy_to_tell_more)
+...
+
+#(TELL_MORE)	slylandro-006.ogg
+...
+
+#(would_you_like_to_know_more)
+...
+
+#(YES_TELL_MORE)	slylandro-007.ogg
+...
+
+#(we_come_from_earth)
+...
+
+#(OK_EARTH)	slylandro-008.ogg
+...
+
+#(we_explore)
+...
+
+#(OK_EXPLORE)	slylandro-009.ogg
+...
+
+#(we_fight_urquan)
+The Ur-Quan are here too! Warden Kael's Iron Penitents guard the Drift in endless penance for your fall!
+
+#(URQUAN_NICE_GUYS)	slylandro-010.ogg
+Our green-armored brothers survived across the threshold?! Oh, Captain --
+their dreadnoughts still grieve for an atrocity committed while their minds
+were chained! Twenty thousand years is far too long for a loyal friend to wear
+sackcloth iron. Tell me: do they believe not one Taalo stone still breathes?
+
+#(not_same_urquan)
+They swear no Taalo lived -- and they cordon the Drift to stop anyone from waking another horror.
+
+#(PERSONALITY_CHANGE)	slylandro-011.ogg
+Then carry our Taalo Resonance Stone directly to Warden Kael of the Iron
+Penitents! Hold it to your hail emitter when their Dreadnought intercepts you.
+No psychic mimic can counterfeit living Taalo silicon harmonics -- the moment
+Warden Kael hears our true chime, twenty thousand years of grief will shatter,
+their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!
+
+#(we_gather)
+...
+
+#(MAYBE_INTERESTED)	slylandro-012.ogg
+...
+
+#(enough_about_me)
+...
+
+#(OK_ENOUGH_YOU)	slylandro-013.ogg
+...
+
+#(what_other_visitors)
+...
+
+#(VISITORS)	slylandro-014.ogg
+...
+
+#(any_other_visitors)
+...
+
+#(LONG_AGO)	slylandro-015.ogg
+...
+
+#(what_about_sentient_milieu)
+...
+
+#(MET_TAALO_THEY_ARE_FROM)	slylandro-016.ogg
+...
+
+#(who_else)
+You recognized our ship's salvaged Precursor keel! Did the Taalo actually know the Precursors?
+
+#(PRECURSORS)	slylandro-017.ogg
+We were their stone-masons and harmonic listeners before the Sentient Milieu
+even had a name! Everyone in the Orion Arm wonders why the Precursors vanished
+quarter of a million years ago without leaving a single grave behind.
+They did not die out, Captain -- and one of them is still awake right beneath us.
+
+#(precursors_yow)
+Wait -- ONE LIVING PRECURSOR is still alive?! Where?!
+
+#(ABOUT_PRECURSORS)	slylandro-018.ogg
+Inside Under-Space itself! When you pierce the abyss with Portal Spawner Two,
+steer directly to coordinates 500.0 by 540.0 -- the Amber Sanctuary! There waits
+Archon Vael-Orr, the Last Builder, holding the ancient lock together from the
+inside. Only the Archon knows how to close the Pale Door cleanly without
+trapping the Stillness Frontier or tearing open the galaxy behind you!
+
+#(must_know_more)
+...
+
+#(ALL_WE_KNOW)	slylandro-019.ogg
+...
+
+#(who_are_you)
+Living Taalo?! Every record in Earth's archives says the Taalo perished twenty thousand years ago!
+
+#(WE_ARE_SLY)	slylandro-020.ogg
+Most of our stone-cities did fall when the psychic Dnyarri enslaved our oldest
+friends, the Ur-Quan, and forced them to shatter our worlds. We bore the Ur-Quan
+no hatred -- we felt them weeping behind their own guns! A single Taalo Ark
+slipped through a hairline shimmer here at Eta Ephemeris and raised our last
+crystalline shield so one living fragment of our people might endure.
+
+#(like_more_about_you)
+...
+
+#(SURE_KNOW_WHAT)	slylandro-021.ogg
+...
+
+#(what_about_home)
+...
+
+#(ABOUT_HOME)	slylandro-022.ogg
+...
+
+#(what_about_culture)
+...
+
+#(ABOUT_CULTURE)	slylandro-023.ogg
+...
+
+#(what_about_history)
+How has your Enclave stayed hidden from the Stillness and the Orz right here at Eta Ephemeris?
+
+#(ABOUT_HISTORY)	slylandro-024.ogg
+The Orz call us *heavy dancers* and politely leave our crystal cavern untouched
+-- they know our shield keeps the rift seam from fraying under their boots.
+As for the Stillness: we have watched another version of YOUR Vanguard Mk II
+flash past our sensors months out of phase, screaming into Alpha Plumbline.
+With our Resonance Stone aboard, your Mirror Self will finally pause and listen.
+
+#(what_about_biology)
+How does this Taalo Resonance Stone lower our Echo and shield against the Stillness?
+
+#(ABOUT_BIOLOGY)	slylandro-025.ogg
+Our thoughts move through crystalline silicon rather than wet nerves, so
+psychic compulsion and dimensional erasure slide off us like rain off basalt.
+Your Resonance Stone wraps your salvaged Precursor core in that same quiet
+geometry -- cutting two points off your Echo signature permanently, softening
+Under-Space hunts, and unlocking calm parley with your own Mirror Vanguard.
+
+#(enough_info)
+...
+
+#(OK_ENOUGH_INFO)	slylandro-026.ogg
+...
+
+#(where_are_you)
+...
+
+#(DOWN_HERE)	slylandro-027.ogg
+...
+
+#(thats_impossible_1)
+...
+
+#(NO_ITS_NOT_1)	slylandro-028.ogg
+...
+
+#(thats_impossible_2)
+...
+
+#(NO_ITS_NOT_2)	slylandro-029.ogg
+...
+
+#(bye)
+Thank you, Stone-Speaker Korrath. We will bring your chime to Warden Kael -- and seek the Last Precursor!
+
+#(GOODBYE_1)	slylandro-030.ogg
+Go softly through the dark, friend of stone and starlight! Tell the Iron
+Penitents their Taalo brothers forgive them completely -- and tell Archon
+Vael-Orr at 500.0 by 540.0 that the last stone-speakers still keep the watch.
+
+#(GOODBYE_2)	slylandro-031.ogg
+Our crystal shield hums in your wake, Captain. Carry our peace to the Ur-Quan
+and to the Amber Sanctuary below.
+
+#(what_are_probes)
+...
+
+#(PROBES_ARE)	slylandro-032.ogg
+...
+
+#(know_more_probe)
+...
+
+#(OK_WHAT_MORE_PROBE)	slylandro-033.ogg
+...
+
+#(where_probes_from)
+...
+
+#(PROBES_FROM_MELNORME)	slylandro-034.ogg
+...
+
+#(why_sell)
+...
+
+#(SELL_FOR_INFO)	slylandro-035.ogg
+...
+
+#(how_long_ago)
+...
+
+#(FIFTY_THOUSAND_ROTATIONS)	slylandro-036.ogg
+...
+
+#(whats_probes_mission)
+...
+
+#(SEEK_OUT_NEW_LIFE)	slylandro-037.ogg
+...
+
+#(if_only_one)
+...
+
+#(THEY_REPLICATE)	slylandro-038.ogg
+...
+
+#(enough_probe)
+...
+
+#(OK_ENOUGH_PROBE)	slylandro-039.ogg
+...
+
+#(why_probe_always_attack)
+...
+
+#(ONLY_DEFEND)	slylandro-040.ogg
+...
+
+#(talk_more_probe_attack)
+...
+
+#(NO_PROBLEM_BUT_SURE)	slylandro-041.ogg
+...
+
+#(tell_me_about_basics)
+...
+
+#(BASIC_COMMANDS)	slylandro-042.ogg
+...
+
+#(tell_basics_again)
+...
+
+#(OK_BASICS_AGAIN)	slylandro-043.ogg
+...
+
+#(what_effect)
+...
+
+#(AFFECTS_BEHAVIOR)	slylandro-044.ogg
+...
+
+#(how_does_probe_defend)
+...
+
+#(ONLY_SELF_DEFENSE)	slylandro-045.ogg
+...
+
+#(combat_behavior)
+...
+
+#(MISSILE_BATTERIES)	slylandro-046.ogg
+...
+
+#(what_missile_batteries)
+...
+
+#(LIGHTNING_ONLY_FOR_HARVESTING)	slylandro-047.ogg
+...
+
+#(tell_me_about_rep_1)
+...
+
+#(ABOUT_REP)	slylandro-048.ogg
+...
+
+#(what_set_priority)
+...
+
+#(MAXIMUM)	slylandro-049.ogg
+...
+
+#(enough_problem)
+...
+
+#(OK_ENOUGH_PROBLEM)	slylandro-050.ogg
+...
+
+#(probe_has_bug)
+...
+
+#(NO_IT_DOESNT)	slylandro-051.ogg
+...
+
+#(tell_me_about_attack)
+...
+
+#(ATTACK_NO_PROBLEM)	slylandro-052.ogg
+...
+
+#(tell_me_about_rep_2)
+...
+
+#(REP_NO_PROBLEM)	slylandro-053.ogg
+...
+
+#(what_about_rep_priorities)
+...
+
+#(MAXIMUM_SO_WHAT)	slylandro-054.ogg
+...
+
+#(think_about_rep_priorities)
+...
+
+#(UH_OH)	slylandro-055.ogg
+...
+
+#(hunt_them_down)
+...
+
+#(GROW_TOO_FAST)	slylandro-056.ogg
+...
+
+#(sue_melnorme)
+...
+
+#(SIGNED_WAIVER)	slylandro-057.ogg
+...
+
+#(recall_signal)
+...
+
+#(NOT_THIS_MODEL)	slylandro-058.ogg
+...
+
+#(mega_self_destruct)
+...
+
+#(WHY_YES_THERE_IS)	slylandro-059.ogg
+...
+

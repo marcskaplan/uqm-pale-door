@@ -1996,6 +1996,8 @@ function setupAutotestBridge(mod) {
     UNLOCK_CHASSIS: 24,
     ROTATE_MUSIC: 25,
     DUMP_ATLAS: 26,
+    HAIL_PRECURSOR: 27,
+    SET_PD8_FLAG: 28,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2082,6 +2084,8 @@ function setupAutotestBridge(mod) {
     swapChassis: (id = 0, forceUnlock = 0) => exec(TCMD.SWAP_CHASSIS, id, forceUnlock),
     unlockChassis: (id = -1) => exec(TCMD.UNLOCK_CHASSIS, id),
     rotateMusic: () => exec(TCMD.ROTATE_MUSIC),
+    hailPrecursor: () => exec(TCMD.HAIL_PRECURSOR),
+    setPd8Flag: (mask, val = 1) => exec(TCMD.SET_PD8_FLAG, mask, val),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;
@@ -2111,7 +2115,9 @@ function setupAutotestBridge(mod) {
         <button data-act="static" class="btn-ghost small">Warp [STATIC]</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders &amp; Hulls (9.0):</span>
+        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders, Taalo &amp; Precursor (11.0):</span>
+        <button data-act="taalo" class="btn-ghost small">Living Taalo (Eta Ephemeris)</button>
+        <button data-act="precursor" class="btn-ghost small">Hail Last Precursor</button>
         <button data-act="diamond" class="btn-ghost small">Diamond World #0</button>
         <button data-act="black" class="btn-ghost small">Black World #0</button>
         <button data-act="hull-0" class="btn-ghost small">Vanguard Mk II</button>
@@ -2121,7 +2127,7 @@ function setupAutotestBridge(mod) {
         <button data-act="skirmish-stillness" class="btn-ghost small">Fight Void-Shard</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Interludes &amp; Endings:</span>
+        <span style="color:#a78bfa;font-weight:600;margin-right:2px;">Interludes &amp; 4 Endings:</span>
         <button data-act="interlude-1" class="btn-ghost small">I</button>
         <button data-act="interlude-2" class="btn-ghost small">II</button>
         <button data-act="interlude-3" class="btn-ghost small">III</button>
@@ -2130,6 +2136,7 @@ function setupAutotestBridge(mod) {
         <button data-act="ending-1" class="btn-ghost small">End: Laleel Seal</button>
         <button data-act="ending-2" class="btn-ghost small">End: Krag Bleed-Off</button>
         <button data-act="ending-3" class="btn-ghost small">End: Static Lullaby</button>
+        <button data-act="ending-4" class="btn-ghost small" style="color:#fde68a;">End: Precursor Accord</button>
       </div>
       <div id="pd5-autotest-hud" style="color:#94a3b8;white-space:pre-wrap;line-height:1.35;">Waiting for engine state...</div>
     `;
@@ -2150,6 +2157,8 @@ function setupAutotestBridge(mod) {
         else if (act === 'exotic') { await api.unlockAllTech(); await api.equipExoticArsenal(); }
         else if (act === 'music') await api.rotateMusic();
         else if (act === 'static') await api.warpStaticStar(0);
+        else if (act === 'taalo') await api.enterPlotStar(25);
+        else if (act === 'precursor') await api.hailPrecursor();
         else if (act === 'diamond') await api.warpDiamondStar(0);
         else if (act === 'black') await api.warpBlackStar(0);
         else if (act.startsWith('hull-')) {
@@ -2195,9 +2204,8 @@ function setupAutotestBridge(mod) {
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
         `Hull: ${st.activeChassisName || 'Vanguard Mk II'} (${st.unlockedChassisCount || 1}/4) | Fuel: ${fuelStr} | RU: ${st.ru} | Cr: ${st.melnormeCredits || 0}\n` +
-        `Tech: ${st.krellTechCount || 0}/13 Krell (${st.unlockedHullModules || 5} modules) | Music: ${st.musicTrackKey || '-'} (rot:${st.musicRotations || 0}) | ` +
-        `Wonders: R:${st.rainbowFound || 0}/10 D:${st.diamondFound || 0}/8 B:${st.blackFound || 0}/8 | ` +
-        `Silence: ${st.silenceCount || 0}/12 | Echo: ${st.echoLevel || 0}/10 [${stealthTag}] | Banner: "${st.lastSISMessage || ''}"` +
+        `Mirror: ${st.mirrorClues || 0}/5${st.mirrorAllied ? ' [WINGMAN]' : ''} | Taalo: ${st.taaloMet ? (st.taaloUrquanHealed ? 'REUNITED' : 'STONE') : '-'} | Precursor: ${st.precursorMet ? 'ACCORD' : '-'} | ` +
+        `Tech: ${st.krellTechCount || 0}/13 | Echo: ${st.echoLevel || 0}/10 [${stealthTag}] | Banner: "${st.lastSISMessage || ''}"` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);
   }

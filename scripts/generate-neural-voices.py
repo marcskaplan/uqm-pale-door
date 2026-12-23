@@ -160,6 +160,20 @@ VOICE_CAST = {
         "pitch": "-8Hz",
         "af": "highpass=f=280,lowpass=f=3400,flanger=delay=3:depth=2.0:regen=40:speed=2.4,acrusher=bits=9:mix=0.24,loudnorm=I=-15.5:TP=-1.5:LRA=11",
     },
+    "slylandro": {
+        "label": "Stone-Speaker Korrath (Living Taalo)",
+        "voice": "en-ZA-LukeNeural",
+        "rate": "-10%",
+        "pitch": "-18Hz",
+        "af": "bass=g=4.5:f=140,chorus=0.72:0.86:34|58:0.34|0.26:0.25|0.35:1.6|2.0,aecho=0.84:0.78:60|120:0.28|0.14,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "pkunk": {
+        "label": "Archon Vael-Orr (Last Precursor)",
+        "voice": "en-US-AndrewMultilingualNeural",
+        "rate": "-12%",
+        "pitch": "-24Hz",
+        "af": "bass=g=5.5:f=120,treble=g=2.0:f=3200,chorus=0.68:0.88:44|76:0.38|0.30:0.22|0.28:1.8|2.2,aecho=0.84:0.82:85|170:0.34|0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
 }
 
 # Canonical Seed 215908 star-name & constellation maps loaded dynamically from atlas-data.json

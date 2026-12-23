@@ -294,6 +294,8 @@ refresh_json_snapshot (void)
 			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
 			"\"isStealthHull\":%s,\"krellRelic\":%s,\"laleelRelicShown\":%s,"
 			"\"mirrorCalmTalk\":%s,\"orzDoubleCamper\":%s,\"detectiveSynthesis\":%s,"
+			"\"mirrorClues\":%d,\"mirrorAllied\":%s,\"taaloMet\":%s,"
+			"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
 			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
 			"\"totalHullModules\":%d,\"krellTechCount\":%d,\"unlockedHullModules\":%d,\"musicRotations\":%d,"
 			"\"rainbowFound\":%d,\"diamondFound\":%d,\"diamondSold\":%d,"
@@ -329,6 +331,11 @@ refresh_json_snapshot (void)
 			PD8_HAS (PD8_MIRROR_CALM_TALK) ? "true" : "false",
 			PD8_HAS (PD8_ORZ_DOUBLE_CAMPER) ? "true" : "false",
 			PD8_HAS (PD8_DETECTIVE_SYNTHESIS) ? "true" : "false",
+			PD11_GetMirrorClueCount (),
+			PD8_HAS (PD11_MIRROR_ALLIED) ? "true" : "false",
+			PD8_HAS (PD11_TAALO_MET) ? "true" : "false",
+			PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "true" : "false",
+			PD8_HAS (PD11_PRECURSOR_MET) ? "true" : "false",
 			PD8_GetEndingChoice (),
 			PD8_GetStaticVisitedCount (),
 			(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)) ? "true" : "false",
@@ -769,6 +776,30 @@ pd5_test_on_input_frame (void)
 				pd5_test_complete_command ();
 				break;
 			}
+
+			case PD5_TCMD_HAIL_PRECURSOR:
+			{
+				/* Enter Under-Space Amber Sanctuary (500.0 : 540.0) & open Archon Vael-Orr comm! */
+				PD5_SET (PD5_IN_UNDERSPACE | PD5_INTERLUDE_5);
+				SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (5000);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (5220);
+				GLOBAL (ShipStamp.origin.x) = 5000;
+				GLOBAL (ShipStamp.origin.y) = 5220;
+				PD5_SET_PENDING_TETHER (5);
+				NextActivity = MAKE_WORD (IN_HYPERSPACE, 0);
+				GLOBAL (CurrentActivity) = MAKE_WORD (IN_HYPERSPACE, 0) | START_ENCOUNTER;
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_SET_PD8_FLAG:
+				if (g_cmd_a2 != 0)
+					PD8_SET ((DWORD)g_cmd_a1);
+				else
+					PD8_CLR ((DWORD)g_cmd_a1);
+				pd5_test_complete_command ();
+				break;
 
 			default:
 				/* Handled by IP or Comm loop */

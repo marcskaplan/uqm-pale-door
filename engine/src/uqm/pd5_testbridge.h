@@ -41,6 +41,8 @@ enum
 	PD5_TCMD_UNLOCK_CHASSIS = 24,        /* a1 = chassisId 0..3 (-1 = unlock all 4) */
 	PD5_TCMD_ROTATE_MUSIC = 25,          /* force immediate ambient/explore music track switch */
 	PD5_TCMD_DUMP_ATLAS = 26,            /* build exact 502-star + portal JSON atlas on main thread */
+	PD5_TCMD_HAIL_PRECURSOR = 27,        /* jump straight to Under-Space Amber Sanctuary (Archon Vael-Orr) */
+	PD5_TCMD_SET_PD8_FLAG = 28,          /* a1 = PD8/PD11 bitmask, a2 = 1 set / 0 clr */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

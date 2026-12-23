@@ -2488,6 +2488,14 @@ RaceCommunication (void)
 				InitCommunication (BLACKURQ_CONVERSATION);
 				return;
 			}
+			else if (tether == 5)
+			{
+				/* Pale Drift 11.0: AMBER SANCTUARY — Archon Vael-Orr, The Last Precursor! */
+				PD5_SET_PENDING_TETHER (0);
+				SET_GAME_STATE (BATTLE_SEGUE, 0);
+				InitCommunication (PKUNK_CONVERSATION);
+				return;
+			}
 			/* Random Under-Space hunter globe: fall through to HeadEncounter below */
 			{
 				ENCOUNTER *EncounterPtr;

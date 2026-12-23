@@ -367,17 +367,20 @@ The raiders who once prowled near the Lattice Forge are long gone -- the Forge a
 Which other faction file would you like?
 
 #(ABOUT_PRECURSORS) starbase-092.ogg
-Between you and me, Captain, the Precursors and my own Arilou elders
-treated space like cheap drywall -- punching QuasiSpace shortcuts and
-sweeping failed rescues under the amber floorboards downstairs. Watch
-your Starmap: every milestone or QuasiSpace jump lets Drifting Silence
-dim another minor frontier star into grey static. Ask Trader Krell near
-<% comm.getStarName("Alpha Braidstar", "melnorme 1") %> for the receipts.
+The Precursors built this whole threshold a quarter million years ago --
+and they tuned the Rainbow, Diamond, and Black worlds like clockwork
+counterweights. Trader Krell near <% comm.getStarName("Alpha Braidstar", "melnorme 1") %>
+still pays top credits for those beacon surveys, yet nobody ever found
+a single Precursor grave -- because my deepest sensors swear one ancient
+lantern still flickers inside Under-Space near 500.0 by 540.0.
 
 #(ABOUT_OLD_RACES) starbase-093.ogg
-Before the Drift fell quiet, an elder race near <% comm.getConstellation("Ephemeris", "taalo protector") %>
-forged the Stillness Ward -- visit the Orz at <% comm.getStarName("Alpha Ephemeris", "orz") %> or check
-<% comm.getStarName("Eta Ephemeris", "taalo protector") %> to recover it!
+The Taalo were thought extinct twenty thousand years ago -- yet faint
+silicon harmonics still echo behind a crystal shield at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>
+(174.0 : 42.3). Even stranger: Scout Clench, Factor Krag, Cantor Sola,
+Trader Krell, and Beta Blueflash all report sightings of a SECOND Vanguard
+Mk II matching YOUR serial number -- six months out of phase! Trace those
+Mirror clues before confronting Alpha Plumbline.
 
 #(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
 ...Set the ring on the table, Captain Reyes. Let me turn the kettle

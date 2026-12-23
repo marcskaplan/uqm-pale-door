@@ -322,7 +322,14 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 			{
 				BOOLEAN UrquanSurvivors;
 
-				if (PD8_HAS (PD8_MIRROR_CALM_TALK))
+				if (PD8_HAS (PD11_MIRROR_ALLIED))
+				{
+					/* Pale Drift 11.0: Resolved Paradox — Mirror Vanguard Mk II joined as Under-Space Wingman! */
+					ReinitQueue (&GLOBAL (npc_built_ship_q));
+					DeltaSISGauges (0, 0, 2500);
+					DrawSISMessage ("MIRROR VANGUARD ALLIED! +2500 RU");
+				}
+				else if (PD8_HAS (PD8_MIRROR_CALM_TALK))
 				{
 					/* Pale Drift 8.0: Low-Echo Stealth Hull calmed Mirror Vanguard Mk II! */
 					ReinitQueue (&GLOBAL (npc_built_ship_q));
@@ -341,7 +348,7 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 				}
 				else
 				{
-					/* Pale Door 5.0/8.0 Endgame Twist: Alpha Plumbline is a causal mirror! */
+					/* Pale Door 5.0/8.0/11.0 Endgame Twist: Alpha Plumbline is a causal mirror! */
 					SET_GAME_STATE (URQUAN_PROTECTING_SAMATRA, 0);
 					PD5_SET (PD5_SHADOW_SPIRE_SEEN);
 					LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
@@ -369,6 +376,8 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 
 				if (Index == DESTROYED_STARBASE_DEFINED)
 				{
+					/* Pale Drift 11.0: Crashed Mirror Vanguard Mk II Drift Lander found! */
+					PD8_SET (PD11_MIRROR_CLUE_LANDER);
 					solarSys->SysInfo.PlanetInfo.DiscoveryString =
 						CaptureStringTable (
 							LoadStringTable (DESTROYED_BASE_STRTAB));

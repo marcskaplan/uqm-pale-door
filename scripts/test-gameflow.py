@@ -195,7 +195,7 @@ def wait_for_starbase_return(page, timeout_s: float = 15.0):
     return page.evaluate(f"() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, {int(timeout_s * 1000)})")
 
 
-def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False):
+def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False, only6: bool = False):
     shots_dir.mkdir(parents=True, exist_ok=True)
     results = []
 
@@ -248,7 +248,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
         page = fresh_page()
 
         try:
-          if not only4 and not only5:
+          if not only4 and not only5 and not only6:
             # ================================================================
             # TEST 1: Chapter 1 — Base Cargo Refinery + Caretaker Laleel Hub
             #         Mineral Offload + Pale Drift Outfit Screen
@@ -507,7 +507,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print("  [PASS] Test 3: Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal!")
             results.append(("Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal", True))
 
-          if not only5:
+          if not only5 and not only6:
             # ================================================================
             # TEST 4: Pale Drift 8.0 — 33 Modules, Stealth Mirror Parley,
             #         Playable [STATIC] Star, Orz Double Camper, Krell Contraband
@@ -578,7 +578,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                 f"Expected Calm Mirror Vanguard parley options, got {st_mir['responses']}"
             )
             page.screenshot(path=str(shots_dir / "14_pd8_stealth_mirror_parley.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse(0)")
+            page.evaluate("() => window.__uqmTest.chooseResponse('STEALTH PARLEY')")
             st_mir2 = wait_for_comm_responses(page, 20.0)
             page.evaluate("() => window.__uqmTest.chooseResponse('Standing down')")
             # Skip farewell & wait for Shadow Mirage discovery report (zero combat + +2000 RU!)
@@ -953,7 +953,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             #         Trader Krell Tech Gating (Live Purchase!), Clean Outfit
             #         & Interactive 502-Star Galaxy Atlas Web App
             # ================================================================
-          if True:
+          if not only6:
             print("\n=== TEST 5: Pale Drift 10.0 (Auto-Wrapped Intro, Earned Krell Tech, Star Atlas) ===")
             page = fresh_page()
             # 5A. Boot Ch 1 with Skip Intro OFF to verify grounded intro & ZERO horizontal text cutoff!
@@ -1127,7 +1127,175 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print("  [PASS] Test 5: Pale Drift 10.0 Auto-Wrapped Intro, Earned Krell Tech & 502-Star Atlas verified!")
             results.append(("Pale Drift 10.0: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
 
-            assert not console_errors, f"Uncaught page errors: {console_errors}"
+          # ================================================================
+          # TEST 6: Pale Drift 11.0 — Active Mirror Clues, Living Taalo
+          #         Enclave, 20,000-Year Taalo-Ur-Quan Reunion, Mirror
+          #         Wingman, Archon Vael-Orr (Last Precursor) & 4th Finale!
+          # ================================================================
+          print("\n=== TEST 6: Pale Drift 11.0 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Last Precursor & 4th Ending) ===")
+          page = fresh_page()
+          st11 = boot_chapter(page, base_url, chapter=2)
+          dismiss_newgame_naming(page)
+          page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 150)")
+          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
+
+          def wait_skip_i11(pred_js: str, timeout_s: float = 20.0):
+              deadline = time.time() + timeout_s
+              cancelled = set()
+              while time.time() < deadline:
+                  cur = page.evaluate("() => window.__uqmTest.getState()")
+                  ai = cur.get("activeInterlude", 0)
+                  if ai > 0:
+                      if ai not in cancelled:
+                          cancelled.add(ai)
+                          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+                      time.sleep(0.35)
+                      continue
+                  if page.evaluate(f"() => ({pred_js})(window.__uqmTest.getState())"):
+                      time.sleep(0.3)
+                      return page.evaluate("() => window.__uqmTest.getState()")
+                  time.sleep(0.2)
+              raise AssertionError(f"Timed out waiting for {pred_js}; last={page.evaluate('() => window.__uqmTest.getState()')}")
+
+          # 6A. Mirror Footprints: Beta Blueflash crashed future lander + Factor Krag future invoice -> mirrorClues >= 2!
+          page.evaluate("() => window.__uqmTest.enterPlotStar(61)")
+          st_bb11 = wait_skip_i11("s => s.loadedPlotIdx === 61 && s.inIpFlight && s.planetCount > 0")
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb11['plotPlanet']}, {st_bb11['plotMoon']})")
+          st_bb_rep = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 1 && s.lastReportText.length >= 40, 15000)")
+          assert "SIX MONTHS IN THE FUTURE" in st_bb_rep["lastReportText"], f"Expected future Mirror lander in Beta Blueflash log: {st_bb_rep['lastReportText']!r}"
+          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+          for _ in range(6):
+              if page.evaluate("() => window.__uqmTest.getState().inIpFlight && !window.__uqmTest.getState().inOrbit"):
+                  break
+              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+              time.sleep(0.25)
+
+          page.evaluate("() => window.__uqmTest.enterPlotStar(21)")
+          st_k_sys = wait_skip_i11("s => s.loadedPlotIdx === 21 && s.inIpFlight && s.planetCount > 0")
+          page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+          st_k_clue = wait_for_comm_responses(page, 25.0)
+          assert any("FUTURE INVOICE" in r for r in st_k_clue["responses"]), f"Expected [FUTURE INVOICE?] option, got {st_k_clue['responses']}"
+          page.evaluate("() => window.__uqmTest.chooseResponse('FUTURE INVOICE')")
+          st_k_clue = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 2, 15000)")
+          st_k_clue = wait_for_comm_responses(page, 15.0)
+          print(f"  Active Mirror Footprints verified! mirrorClues={st_k_clue['mirrorClues']}/5")
+          page.evaluate("() => window.__uqmTest.chooseResponse('Wrapping up')")
+          time.sleep(0.4)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+
+          # 6B. Living Taalo Enclave (Stone-Speaker Korrath) on Eta Ephemeris main planet (plot 25)!
+          page.evaluate("() => window.__uqmTest.enterPlotStar(25)")
+          st_ee = wait_skip_i11("s => s.loadedPlotIdx === 25 && s.inIpFlight && s.planetCount > 0")
+          ru_before_taalo = st_ee["ru"]
+          echo_before_taalo = st_ee["echoLevel"]
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, -1)")
+          st_taalo = wait_for_comm_responses(page, 25.0)
+          print(f"  Stone-Speaker Korrath (Living Taalo) comms live! voice='{st_taalo['lastVoiceClip']}' taaloMet={st_taalo['taaloMet']} echo={echo_before_taalo}->{st_taalo['echoLevel']} RU={ru_before_taalo}->{st_taalo['ru']}")
+          assert st_taalo.get("taaloMet") is True, f"Expected taaloMet=True, got {st_taalo}"
+          assert "slylandro" in st_taalo.get("lastVoiceClip", ""), f"Expected slylandro (Taalo) Neural AI voice, got {st_taalo['lastVoiceClip']}"
+          assert st_taalo["ru"] >= ru_before_taalo + 1500, f"Expected +1500 RU from Taalo, got {ru_before_taalo}->{st_taalo['ru']}"
+          assert st_taalo["echoLevel"] <= max(0, echo_before_taalo - 1), f"Expected Taalo -2 Echo shield, got {echo_before_taalo}->{st_taalo['echoLevel']}"
+          page.screenshot(path=str(shots_dir / "31_pd11_taalo_korrath.png"))
+          page.evaluate("() => window.__uqmTest.chooseResponse('Thank you, Stone-Speaker')")
+          time.sleep(0.45)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+          # Leave main planet orbit cleanly
+          for _ in range(6):
+              if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
+                  break
+              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+              time.sleep(0.25)
+
+          # 6C. 20,000-Year Taalo-Ur-Quan Reunion with Warden Kael on Eta Ephemeris Moon!
+          ru_before_reunion = page.evaluate("() => window.__uqmTest.getState().ru")
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ee['plotPlanet']}, {st_ee['plotMoon']})")
+          st_kael = wait_for_comm_responses(page, 25.0)
+          print(f"  Warden Kael at Eta Ephemeris moon! responses={st_kael['responses']}")
+          assert any("TAALO RESONANCE STONE" in r for r in st_kael["responses"]), (
+              f"Expected [TAALO RESONANCE STONE] reunion option, got {st_kael['responses']}"
+          )
+          page.screenshot(path=str(shots_dir / "31b_pd11_taalo_urquan_reunion.png"))
+          page.evaluate("() => window.__uqmTest.chooseResponse('TAALO RESONANCE STONE')")
+          time.sleep(0.55)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          st_healed = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.taaloUrquanHealed, 20000)")
+          assert st_healed["ru"] >= ru_before_reunion + 3000, f"Expected +3000 RU reunion reward, got {ru_before_reunion}->{st_healed['ru']}"
+          print(f"  20,000-Year Taalo-Ur-Quan Reunion verified (0 combat, RU {ru_before_reunion} -> {st_healed['ru']})!")
+          for _ in range(6):
+              if not page.evaluate("() => window.__uqmTest.getState().inOrbit"):
+                  break
+              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+              time.sleep(0.25)
+
+          # 6D. Mirror Paradox Wingman at Alpha Plumbline (WITH LOUD WEAPONS — unlocked by Mirror Clues & Taalo Stone!)
+          page.evaluate("() => window.__uqmTest.unlockAllTech()")
+          page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+          page.evaluate("() => window.__uqmTest.enterPlotStar(29)")
+          st_ap11 = wait_skip_i11("s => s.loadedPlotIdx === 29 && s.inIpFlight && s.planetCount > 0")
+          ru_before_ally = st_ap11["ru"]
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap11['plotPlanet']}, {st_ap11['plotMoon']})")
+          st_mir11 = wait_for_comm_responses(page, 25.0)
+          print(f"  Mirror Paradox parley (loud hull unlocked via clues/Taalo)! responses={st_mir11['responses']}")
+          assert any("RESOLVE PARADOX" in r for r in st_mir11["responses"]), (
+              f"Expected [RESOLVE PARADOX] wingman option, got {st_mir11['responses']}"
+          )
+          page.screenshot(path=str(shots_dir / "32_pd11_mirror_paradox.png"))
+          page.evaluate("() => window.__uqmTest.chooseResponse('RESOLVE PARADOX')")
+          time.sleep(0.55)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          st_mir_ally = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && !s.inBattle && s.mirrorAllied, 20000)")
+          assert st_mir_ally["ru"] >= ru_before_ally + 2500, f"Expected +2500 RU wingman bonus, got {ru_before_ally}->{st_mir_ally['ru']}"
+          print(f"  Mirror Paradox Wingman recruited! mirrorAllied=True RU={ru_before_ally}->{st_mir_ally['ru']}")
+          for _ in range(8):
+              st_tmp = page.evaluate("() => window.__uqmTest.getState()")
+              if st_tmp.get("inIpFlight") and not st_tmp.get("inOrbit"):
+                  break
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+              time.sleep(0.25)
+
+          # 6E. Archon Vael-Orr — The Last Living Precursor (Under-Space Amber Sanctuary 500.0 : 540.0)!
+          ru_before_prec = page.evaluate("() => window.__uqmTest.getState().ru")
+          page.evaluate("() => window.__uqmTest.hailPrecursor()")
+          st_prec = wait_for_comm_responses(page, 25.0)
+          print(f"  Archon Vael-Orr (Last Precursor) comms live! voice='{st_prec['lastVoiceClip']}' precursorMet={st_prec['precursorMet']} RU={ru_before_prec}->{st_prec['ru']}")
+          assert st_prec.get("precursorMet") is True, f"Expected precursorMet=True, got {st_prec}"
+          assert "pkunk" in st_prec.get("lastVoiceClip", ""), f"Expected pkunk (Precursor) Neural AI voice, got {st_prec['lastVoiceClip']}"
+          assert st_prec["ru"] >= ru_before_prec + 4000, f"Expected +4000 RU from Archon Vael-Orr, got {ru_before_prec}->{st_prec['ru']}"
+          page.screenshot(path=str(shots_dir / "33_pd11_precursor_vaelorr.png"))
+          page.evaluate("() => window.__uqmTest.chooseResponse('Hold steady, Archon')")
+          time.sleep(0.45)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
+
+          # 6F. 4th Secret True Finale: [THE PRECURSOR ACCORD] -> endingChoice=4 -> activeInterlude=104!
+          page.evaluate("() => window.__uqmTest.startHeartFinale()")
+          st_fin4 = wait_for_comm_responses(page, 25.0)
+          print(f"  True Heart 4-Way Finale responses: {st_fin4['responses']}")
+          assert len(st_fin4["responses"]) == 4, f"Expected 4 finale choices after meeting Archon Vael-Orr, got {st_fin4['responses']}"
+          assert any("PRECURSOR ACCORD" in r for r in st_fin4["responses"]), f"Missing [THE PRECURSOR ACCORD]: {st_fin4['responses']}"
+          page.screenshot(path=str(shots_dir / "34a_pd11_four_way_finale.png"))
+          page.evaluate("() => window.__uqmTest.chooseResponse('PRECURSOR ACCORD')")
+          time.sleep(0.55)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          st_fin4_done = page.evaluate("() => window.__uqmTest.waitFor(s => s.endingChoice === 4 && !s.inComm, 15000)")
+          for _ in range(8):
+              if page.evaluate("() => window.__uqmTest.getState().inBattle"):
+                  break
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+              time.sleep(0.45)
+          page.evaluate("() => window.__uqmTest.waitFor(s => s.inBattle, 12000)")
+          page.evaluate("() => window.__uqmTest.setPd5Flag(0, 99)")
+          st_ep4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 104, 20000)")
+          time.sleep(2.0)
+          page.screenshot(path=str(shots_dir / "34_pd11_ending_precursor.png"))
+          print(f"  4th Secret True Finale [THE PRECURSOR ACCORD] verified! activeInterlude={st_ep4['activeInterlude']}")
+          print("  [PASS] Test 6: Pale Drift 11.0 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Mirror Wingman, Last Precursor & 4th Ending)!")
+          results.append(("Pale Drift 11.0: Mirror Mystery, Living Taalo, Ur-Quan Reunion, Last Precursor & Precursor Accord Finale", True))
+
+          assert not console_errors, f"Uncaught page errors: {console_errors}"
 
         finally:
             browser.close()
@@ -1144,8 +1312,9 @@ def main():
     parser.add_argument("--url", default="", help="Target URL (default: start local server.mjs on :8089)")
     parser.add_argument("--port", type=int, default=8089)
     parser.add_argument("--shots", default=str(SHOT_DIR))
-    parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0-10.0 Tests 4 & 5")
-    parser.add_argument("--only5", action="store_true", help="Run only Pale Drift 10.0 Test 5")
+    parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0-11.0 Tests 4-6")
+    parser.add_argument("--only5", action="store_true", help="Run only Pale Drift 10.0-11.0 Tests 5-6")
+    parser.add_argument("--only6", action="store_true", help="Run only Pale Drift 11.0 Test 6")
     args = parser.parse_args()
 
     proc = None
@@ -1164,7 +1333,7 @@ def main():
             )
             wait_server(args.port)
             base_url = f"http://127.0.0.1:{args.port}"
-        run_suite(base_url, Path(args.shots), only4=args.only4, only5=args.only5)
+        run_suite(base_url, Path(args.shots), only4=args.only4, only5=args.only5, only6=args.only6)
     finally:
         if proc:
             proc.terminate()

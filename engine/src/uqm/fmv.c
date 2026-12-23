@@ -171,6 +171,8 @@ Victory (void)
 		customPath = "addons/pale-door/base/cutscene/ending/ending_krag.txt";
 	else if (ending == PD8_ENDING_STATIC)
 		customPath = "addons/pale-door/base/cutscene/ending/ending_static.txt";
+	else if (ending == PD11_ENDING_PRECURSOR_CHOICE)
+		customPath = "addons/pale-door/base/cutscene/ending/ending_precursor.txt";
 
 	if (customPath)
 	{

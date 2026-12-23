@@ -71,31 +71,39 @@ FACTION_META = [
      ["WE_COME_IN_PEACE_7", "NOMINAL_FUNCTION_2", "THIS_IS_PROBE_1", "PEACEFUL_MISSION_1", "HOSTILE"]),
     ("safeones",   "Spathi Refuge Council",       "/img/clench.jpg",          "Pale Drift", "Delta Threshold (Spathi Refuge)",     "Retreat Flotilla moon bunkers, classic Spathi Eluder scouts & Stillness warning buoys",
      ["YES_GOOD_PASSWORD", "ABOUT_HISTORY", "GENERAL_INFO_3", "HELLO_ALLIES_1", "ABOUT_PRECURSORS"]),
+    ("slylandro",  "Stone-Speaker Korrath (Taalo)", "/img/taalo-korrath.jpg", "Pale Drift", "Eta Ephemeris (174.0 : 42.3)",        "Living Taalo Enclave behind the crystal shield -> Taalo Resonance Stone (-2 Echo) & Ur-Quan Reunion",
+     ["HELLO_1", "WE_ARE_SLY", "PERSONALITY_CHANGE", "ABOUT_PRECURSORS", "ABOUT_BIOLOGY"]),
+    ("pkunk",      "Archon Vael-Orr (Precursor)", "/img/precursor-vaelorr.jpg", "Under-Space", "Amber Sanctuary (US 500.0 : 540.0)", "The Last Living Precursor -> reveals the 250,000-year secret & unlocks THE PRECURSOR ACCORD",
+     ["NEUTRAL_HOMEWORLD_HELLO_1", "ABOUT_HISTORY", "WHY_YOU_HERE", "ABOUT_FUTURE", "GIVE_HELP"]),
 ]
 
 WARP_GUIDE = [
     {"step": "Arrival",     "name": "The Lantern & Quiet Rim",         "star": "Lantern",              "coords": "503.9 : 37.3",    "qs": "456.0 : 456.0", "wave": "Lantern Core",
-     "note": "Dock at The Lantern (Planet I Moon) for Caretaker Laleel's briefing and the Arilou Drift Refinery, then visit Quiet Rim (Planet VI) for Scout Clench."},
+     "note": "Dock at The Lantern (Planet I Moon) for Caretaker Laleel's briefing and the Arilou Drift Refinery, then visit Quiet Rim (Planet VI) for Scout Clench (Mirror Clue #1)."},
+    {"step": "Footprints",  "name": "Crashed Mirror Lander",           "star": "Beta Blueflash",       "coords": "570.4 : 97.9",    "qs": "Mirror Trail",  "wave": "Mirror Mystery",
+     "note": "Land on the stripped waystation at Beta Blueflash to find your own future Drift Lander (Mirror Clue #4) warning of the Living Taalo at Eta Ephemeris!"},
     {"step": "Relay",       "name": "Dead Relay (Witness Log B)",      "star": "Gamma Tidepool",       "coords": "500.6 : 501.1",   "qs": "Northern Still", "wave": "Siphon Trail",
      "note": "Recover Factor Krag's Carrier Audit Log and Witness Log B exposing the 2155 Arilou panic and Section 4 of the Rift Maintenance Accord."},
     {"step": "Foundry",     "name": "Factor Krag (Korrak Furnace)",    "star": "Beta Smiling Reef",    "coords": "364.1 : 251.2",   "qs": "530.0 : 528.0", "wave": "Siphon Trail",
-     "note": "Confront Krag with the Carrier Log — choose the Peace Path (decode or disable the Beta Shoalstar Jammer) or strike a 2,500 RU deal."},
+     "note": "Confront Krag (Mirror Clue #2: future repair invoice!) — choose the Peace Path (decode or disable the Beta Shoalstar Jammer) or strike a 2,500 RU deal."},
     {"step": "Jammer",      "name": "Static Cultist Hijack Jammer",    "star": "Beta Shoalstar",       "coords": "879.1 : 354.1",   "qs": "Peace Path",    "wave": "Siphon Trail",
      "note": "Peacefully [DECODE JAMMER] to uncover the Static Cult's century-old lullaby, or clear their Relay Drones to recover the Veshari Tuning Matrix."},
     {"step": "Bell-Spire",  "name": "Veshari Bell-Spire (Harmonic Core)", "star": "Eta Longreach",     "coords": "620.8 : 422.9",   "qs": "472.0 : 506.0", "wave": "Siphon Trail",
-     "note": "Deliver the intact Veshari Tuning Matrix to Cantor Sola -> immediate Harmonic Core transfer aboard Vanguard Mk II!"},
-    {"step": "Orz Door",    "name": "Amber Vault & Orz Under-Space Door", "star": "Eta & Alpha Ephemeris", "coords": "174.0:42.3 · 200.4:44.1", "qs": "450.0 : 520.0", "wave": "The Abyss",
-     "note": "Recover Witness Log A at Eta Ephemeris (exposing Laleel's 2138 Warden file), confront the Orz over your 2155 echo, and claim the Orz Phase Membrane."},
+     "note": "Deliver the intact Veshari Tuning Matrix to Cantor Sola (Mirror Clue #3: future harmonic echo) -> immediate Harmonic Core transfer aboard Vanguard Mk II!"},
+    {"step": "Living Taalo", "name": "Stone-Speaker Korrath & Orz Door", "star": "Eta & Alpha Ephemeris", "coords": "174.0:42.3 · 200.4:44.1", "qs": "450.0 : 520.0", "wave": "Taalo Enclave",
+     "note": "Orbit Eta Ephemeris main planet to hail Stone-Speaker Korrath of the Living Taalo Enclave -> Taalo Resonance Stone (-2 Echo, +1,500 RU), Ur-Quan Reunion key, and Under-Space coords 500.0 : 540.0!"},
+    {"step": "Reunion",     "name": "20,000-Year Taalo-Ur-Quan Reunion", "star": "Epsilon Stingveil",  "coords": "629.1 : 220.8",   "qs": "Optional Peace", "wave": "Iron Penitents",
+     "note": "Show the Taalo Resonance Stone to Warden Kael -> ends 20,000 years of penance peacefully, lifts cordon, allies Ur-Quan, awards +3,000 RU & 2 Anchorite escorts!"},
     {"step": "Echo Vault",  "name": "Archivist Vance (Abyssal Siphon)", "star": "Threshold Key",       "coords": "74.2 : 226.8",    "qs": "488.0 : 482.0", "wave": "The Abyss",
-     "note": "Bring 2+ Fatigue Black Boxes (Eta Ephemeris / Gamma Tidepool / Epsilon Stingveil 629.1:220.8) + Orz Phase Membrane -> forge the ABYSSAL SIPHON!"},
+     "note": "Bring 2+ Fatigue Black Boxes + Orz Phase Membrane -> forge the ABYSSAL SIPHON (Portal Spawner 2)!"},
     {"step": "Lattice",     "name": "Twin Beacons -> Lattice Forge",   "star": "Delta Lattice",        "coords": "725.0 : 458.3",   "qs": "476.0 : 468.0", "wave": "Lattice Forge",
      "note": "Orbit ANY 2 Precursor Rainbow Beacon Worlds -> Lattice Architects awaken automatically at Delta Lattice and fuse your Harmonic Core!"},
-    {"step": "Mirage",      "name": "Shadow Spire & Mirror Vanguard",  "star": "Alpha Plumbline",      "coords": "142.5 : 540.4",   "qs": "508.0 : 454.0", "wave": "Shadow Mirage",
-     "note": "Breach Alpha Plumbline (or arrive with Stealth Echo <= 3 for a calm parley +2,000 RU) — then fire the Abyssal Siphon in HyperSpace to enter Under-Space!"},
-    {"step": "Under-Space", "name": "3 Abyssal Tethers (Below)",       "star": "Under-Space Realm",    "coords": "A 576:442 · B 424:448 · G 500:390", "qs": "Return 500:500", "wave": "Below",
-     "note": "Inside crimson-violet Under-Space: shatter Abyssal Tethers Alpha, Beta, and Gamma (each pushes back Stillness & awards 2,500 RU)."},
-    {"step": "Finale",      "name": "THE TRUE THRESHOLD HEART",        "star": "Under-Space Core",     "coords": "US 500.0 : 615.0", "qs": "Needs 3/3 Tethers", "wave": "Finale",
-     "note": "Once all 3 Abyssal Tethers are shattered, fly into 500.0 : 615.0 and choose Laleel's Seal, Krag's Bleed-Off, or the Static Cult's Lullaby!"},
+    {"step": "Mirage",      "name": "Mirror Vanguard Paradox",         "star": "Alpha Plumbline",      "coords": "142.5 : 540.4",   "qs": "508.0 : 454.0", "wave": "Shadow Mirage",
+     "note": "Approach with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone -> calm parley with your rejected timeline & [RESOLVE PARADOX] to recruit Mirror Vanguard (+2,500 RU & Wingman)!"},
+    {"step": "Precursor",   "name": "Archon Vael-Orr (Last Precursor)", "star": "Amber Sanctuary (US)", "coords": "US 500.0 : 540.0", "qs": "Under-Space",  "wave": "Last Builder",
+     "note": "Inside Under-Space: visit Node 7 Amber Sanctuary to meet the Last Living Precursor (+4,000 RU, full crew & fuel) and unlock the 4th Secret Finale!"},
+    {"step": "Finale",      "name": "THE TRUE THRESHOLD HEART",        "star": "Under-Space Core",     "coords": "US 500.0 : 615.0", "qs": "Needs 3/3 Tethers", "wave": "4 Endings",
+     "note": "Shatter Abyssal Tethers Alpha, Beta, and Gamma, then choose Laleel's Seal, Krag's Bleed-Off, Static Lullaby, or THE PRECURSOR ACCORD!"},
 ]
 
 
@@ -105,7 +113,7 @@ def parse_dialogue_file(path: Path, bespoke_keys: set):
     for m in TAG_RE.finditer(raw):
         tag = m.group(1).strip()
         body = prettify_lua(m.group(3))
-        if not tag or not body:
+        if not tag or not body or body.strip() == "...":
             continue
         # Skip raw numeric/module grammar helper tokens in reader view
         if tag.startswith("ENUMERATE_") or tag.startswith("COORD_") or tag in (
@@ -146,6 +154,7 @@ def build_reader_json():
         wave5_scar_of_samatra,
         wave7_unreliable_narrators,
         wave8_silent_hull,
+        wave11_mirror_taalo_precursor,
     )
 
     dict_lookup = {
@@ -166,6 +175,8 @@ def build_reader_json():
         "talkingpet": faction_dialogues.TALKINGPET_OVERRIDES,
         "umgah":      faction_dialogues.UMGAH_OVERRIDES,
         "probe":      faction_dialogues.PROBE_OVERRIDES,
+        "slylandro":  faction_dialogues.SLYLANDRO_OVERRIDES,
+        "pkunk":      faction_dialogues.PKUNK_OVERRIDES,
     }
     overlay_key_map = {
         "commander": "COMMANDER_OVERRIDES",
@@ -197,6 +208,7 @@ def build_reader_json():
                 wave5_scar_of_samatra.WAVE5_DIALOGUE_OVERLAYS,
                 wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS,
                 wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS,
+                wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS,
             ):
                 if ov_key in ov_dict:
                     bkeys |= set(ov_dict[ov_key].keys())
@@ -239,20 +251,21 @@ def build_reader_json():
             })
 
     cutscene_specs = [
-        ("intro",         "Opening — The Pale Door & Vanguard Mk II (~42s)",      "base/cutscene/intro/intro.txt",              "Opening",        "/img/cutscene-intro-samatra.jpg"),
-        ("interlude1",    "Telepathic Whisper — Caretaker Laleel's Farewell",     "base/cutscene/interludes/interlude1.txt",    "Departure",      "/img/cutscene-stillness.jpg"),
-        ("interlude2",    "The Dead Relay — Krag's Audit & The Cutout",           "base/cutscene/interludes/interlude2.txt",    "Siphon Trail",   "/img/cutscene-anchors.jpg"),
-        ("interlude3",    "The Amber Graveyard — Below QuasiSpace",               "base/cutscene/interludes/interlude3.txt",    "Deep Reveal",    "/img/cutscene-intro-realms.jpg"),
-        ("interlude4",    "The Shadow Mirage — Mirror of the Vanguard",           "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
-        ("interlude5",    "Descent into Under-Space — Silence the Core",          "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
-        ("ending_laleel", "Ending — Laleel's Seal (Safe, Trapped)",               "base/cutscene/ending/ending_laleel.txt",     "Ending A",       "/img/ending-laleel.jpg"),
-        ("ending_krag",   "Ending — Krag's Bleed-Off (Open Trade Route)",         "base/cutscene/ending/ending_krag.txt",       "Ending B",       "/img/ending-krag.jpg"),
-        ("ending_static", "Ending — Static Cult's Lullaby (Quiet Truce)",         "base/cutscene/ending/ending_static.txt",     "Ending C",       "/img/ending-static.jpg"),
-        ("final",         "Victory — Default Chronicle Slide Show",               "base/cutscene/ending/final.txt",             "Chronicle",      "/img/cutscene-ending.jpg"),
-        ("deathmarch",    "Game Over — The Pale Silence",                         "base/cutscene/gameover/deathmarch.txt",      "Game Over",      "/img/cutscene-deathmarch.jpg"),
-        ("defeated",      "Game Over — Vanguard Lost",                            "base/cutscene/gameover/defeated.txt",        "Game Over",      "/img/cutscene-defeated.jpg"),
-        ("suicide",       "Game Over — Unanchored Core",                          "base/cutscene/gameover/suicide.txt",         "Game Over",      "/img/cutscene-suicide.jpg"),
-        ("surrendered",   "Game Over — Cordon Quarantine",                        "base/cutscene/gameover/surrendered.txt",     "Game Over",      "/img/cutscene-surrendered.jpg"),
+        ("intro",            "Opening — The Pale Door & Vanguard Mk II (~42s)",      "base/cutscene/intro/intro.txt",              "Opening",        "/img/cutscene-intro-samatra.jpg"),
+        ("interlude1",       "Telepathic Whisper — Caretaker Laleel's Farewell",     "base/cutscene/interludes/interlude1.txt",    "Departure",      "/img/cutscene-stillness.jpg"),
+        ("interlude2",       "The Dead Relay — Krag's Audit & The Cutout",           "base/cutscene/interludes/interlude2.txt",    "Siphon Trail",   "/img/cutscene-anchors.jpg"),
+        ("interlude3",       "The Amber Graveyard — Below QuasiSpace",               "base/cutscene/interludes/interlude3.txt",    "Deep Reveal",    "/img/cutscene-intro-realms.jpg"),
+        ("interlude4",       "The Shadow Mirage — Mirror of the Vanguard",           "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
+        ("interlude5",       "Descent into Under-Space — Silence the Core",          "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
+        ("ending_laleel",    "Ending — Laleel's Seal (Safe, Trapped)",               "base/cutscene/ending/ending_laleel.txt",     "Ending A",       "/img/ending-laleel.jpg"),
+        ("ending_krag",      "Ending — Krag's Bleed-Off (Open Trade Route)",         "base/cutscene/ending/ending_krag.txt",       "Ending B",       "/img/ending-krag.jpg"),
+        ("ending_static",    "Ending — Static Cult's Lullaby (Quiet Truce)",         "base/cutscene/ending/ending_static.txt",     "Ending C",       "/img/ending-static.jpg"),
+        ("ending_precursor", "Secret Ending — The Precursor Accord (Two Realms Healed)", "base/cutscene/ending/ending_precursor.txt", "Ending D (Secret)", "/img/ending-precursor.jpg"),
+        ("final",            "Victory — Default Chronicle Slide Show",               "base/cutscene/ending/final.txt",             "Chronicle",      "/img/cutscene-ending.jpg"),
+        ("deathmarch",       "Game Over — The Pale Silence",                         "base/cutscene/gameover/deathmarch.txt",      "Game Over",      "/img/cutscene-deathmarch.jpg"),
+        ("defeated",         "Game Over — Vanguard Lost",                            "base/cutscene/gameover/defeated.txt",        "Game Over",      "/img/cutscene-defeated.jpg"),
+        ("suicide",          "Game Over — Unanchored Core",                          "base/cutscene/gameover/suicide.txt",         "Game Over",      "/img/cutscene-suicide.jpg"),
+        ("surrendered",      "Game Over — Cordon Quarantine",                        "base/cutscene/gameover/surrendered.txt",     "Game Over",      "/img/cutscene-surrendered.jpg"),
     ]
     cutscenes = []
     for cid, title, rel, wave, img in cutscene_specs:

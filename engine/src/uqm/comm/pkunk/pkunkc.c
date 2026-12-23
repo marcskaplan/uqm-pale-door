@@ -46,34 +46,15 @@ static LOCDATA pkunk_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	PKUNK_CONVERSATION_PHRASES, /* PlayerPhrases */
-	3, /* NumAnimations */
+	0, /* NumAnimations (custom 4-frame Archon Vael-Orr Last Precursor portrait) */
 	{ /* AlienAmbientArray (ambient animations) */
 		{
-			3, /* StartIndex */
-			4, /* NumFrames */
-			CIRCULAR_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 30, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
+			0, /* StartIndex */
+			0, /* NumFrames */
+			0, /* AnimFlags */
+			0, 0, /* FrameRate */
+			0, 0, /* RestartRate */
 			0, /* BlockMask */
-		},
-		{
-			7, /* StartIndex */
-			4, /* NumFrames */
-			YOYO_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 2), /* BlockMask */
-		},
-		{
-			11, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 30, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 1), /* BlockMask */
 		},
 	},
 	{ /* AlienTransitionDesc */
@@ -86,10 +67,10 @@ static LOCDATA pkunk_desc =
 	},
 	{ /* AlienTalkDesc */
 		1, /* StartIndex */
-		2, /* NumFrames */
+		3, /* NumFrames */
 		0, /* AnimFlags */
-		ONE_SECOND / 15, ONE_SECOND / 6, /* FrameRate */
-		ONE_SECOND / 12, ONE_SECOND / 2, /* RestartRate */
+		ONE_SECOND / 15, 0, /* FrameRate */
+		ONE_SECOND / 12, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
 	NULL, /* AlienNumberSpeech - none */
@@ -818,254 +799,92 @@ PkunkMigrate (RESPONSE_REF R)
 }
 
 static void
+PrecursorExit (RESPONSE_REF R)
+{
+	(void) R;
+	NPCPhrase (GOODBYE_FRIENDLY);
+	setSegue (Segue_peace);
+}
+
+static void
+PrecursorDialogue (RESPONSE_REF R)
+{
+	if (PLAYER_SAID (R, what_about_history))
+	{
+		NPCPhrase (ABOUT_HISTORY);
+		DISABLE_PHRASE (what_about_history);
+	}
+	else if (PLAYER_SAID (R, we_are_vindicator))
+	{
+		NPCPhrase (WHY_YOU_HERE);
+		DISABLE_PHRASE (we_are_vindicator);
+	}
+	else if (PLAYER_SAID (R, what_about_culture))
+	{
+		NPCPhrase (ABOUT_CULTURE);
+		DISABLE_PHRASE (what_about_culture);
+	}
+	else if (PLAYER_SAID (R, what_about_future))
+	{
+		UNICODE detail[384];
+		NPCPhrase (ABOUT_FUTURE);
+		snprintf (detail, sizeof detail,
+				"\n[ARCHON VAEL-ORR] Status of the Accord -- Taalo Shield: %s | Ur-Quan Healed: %s | Mirror Wingman: %s.\nApproach the True Threshold Heart (500.0 : 615.0) and speak THE PRECURSOR ACCORD to heal the Pale Door cleanly!",
+				PD8_HAS (PD11_TAALO_MET) ? "ATTUNED" : "UNFOUND (Eta Ephemeris)",
+				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "REUNITED!" : "STILL IN PENANCE",
+				PD8_HAS (PD11_MIRROR_ALLIED) ? "SYNCHRONIZED!" : "UNRESOLVED");
+		SpliceTrack (NULL, detail, NULL, NULL);
+		DISABLE_PHRASE (what_about_future);
+	}
+	else if (PLAYER_SAID (R, we_here_to_help))
+	{
+		NPCPhrase (NEED_HELP);
+		DISABLE_PHRASE (we_here_to_help);
+	}
+	else if (PLAYER_SAID (R, we_need_help))
+	{
+		NPCPhrase (GIVE_HELP);
+		DISABLE_PHRASE (we_need_help);
+	}
+
+	if (PHRASE_ENABLED (what_about_history))
+		Response (what_about_history, PrecursorDialogue);
+	if (PHRASE_ENABLED (we_are_vindicator))
+		Response (we_are_vindicator, PrecursorDialogue);
+	if (PHRASE_ENABLED (what_about_culture))
+		Response (what_about_culture, PrecursorDialogue);
+	if (PHRASE_ENABLED (what_about_future))
+		Response (what_about_future, PrecursorDialogue);
+	if (PHRASE_ENABLED (we_here_to_help))
+		Response (we_here_to_help, PrecursorDialogue);
+	if (PHRASE_ENABLED (we_need_help))
+		Response (we_need_help, PrecursorDialogue);
+	Response (bye_friendly, PrecursorExit);
+}
+
+static void
 Intro (void)
 {
-	BYTE NumVisits, Manner;
-
-	if (LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
+	/* Pale Drift 11.0: Archon Vael-Orr — The Last Living Precursor inside Under-Space! */
+	if (!PD8_HAS (PD11_PRECURSOR_MET))
 	{
-		NPCPhrase (OUT_TAKES);
-
-		setSegue (Segue_peace);
-		return;
-	}
-
-	Manner = GET_GAME_STATE (PKUNK_MANNER);
-	if (Manner == 2)
-	{
-		// Irreparably Pissed off the Pkunk.
-		NumVisits = GET_GAME_STATE (PKUNK_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (HATE_YOU_FOREVER_1);
-				break;
-			case 1:
-				NPCPhrase (HATE_YOU_FOREVER_2);
-				break;
-			case 2:
-				NPCPhrase (HATE_YOU_FOREVER_3);
-				break;
-			case 3:
-				NPCPhrase (HATE_YOU_FOREVER_4);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (PKUNK_VISITS, NumVisits);
-
-		setSegue (Segue_hostile);
-	}
-	else if (Manner == 1)
-	{
-		// Bad relations with the Pkunk, but not irreparably.
-		NumVisits = GET_GAME_STATE (PKUNK_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (SPIRITUAL_PROBLEMS_1);
-				break;
-			case 1:
-				NPCPhrase (SPIRITUAL_PROBLEMS_2);
-				break;
-			case 2:
-				NPCPhrase (SPIRITUAL_PROBLEMS_3);
-				break;
-			case 3:
-				NPCPhrase (SPIRITUAL_PROBLEMS_4);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (PKUNK_VISITS, NumVisits);
-
-		PkunkAngry ((RESPONSE_REF)0);
-	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-	{
-		// Encountering the Pkunk at their home world.
-		if (!GET_GAME_STATE (CLEAR_SPINDLE))
-		{
-			NPCPhrase (GIVE_SPINDLE);
-
-			SET_GAME_STATE (CLEAR_SPINDLE, 1);
-			SET_GAME_STATE (CLEAR_SPINDLE_ON_SHIP, 1);
-		}
-		else if (!GET_GAME_STATE (PKUNK_SENSE_VICTOR)
-				&& GLOBAL (GameClock.year_index) > START_YEAR
-				&& !GET_GAME_STATE (KOHR_AH_FRENZY))
-		{
-			NPCPhrase (SENSE_KOHRAH_VICTORY);
-
-			SET_GAME_STATE (PKUNK_SENSE_VICTOR, 1);
-		}
-
-		NumVisits = GET_GAME_STATE (PKUNK_HOME_VISITS);
-		if (Manner == 0)
-		{
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_2);
-					break;
-				case 2:
-					NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_3);
-					break;
-				case 3:
-					NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_4);
-					--NumVisits;
-					break;
-			}
-		}
-		else
-		{
-			if (NumVisits && ShipsReady (PKUNK_SHIP) &&
-					GET_GAME_STATE (PKUNK_MANNER) == 3)
-			{
-				if (EscortFeasibilityStudy (PKUNK_SHIP) == 0)
-					NPCPhrase (NO_ROOM);
-				else
-				{
-					NPCPhrase (SHIP_GIFT);
-				    if (AddEscortShips (PKUNK_SHIP, DIF_CASE (4, 4, 2)))
-						PrepareShip (PKUNK_SHIP);
-				}
-			}
-			else switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_2);
-					break;
-				case 2:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_3);
-					break;
-				case 3:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_4);
-					break;
-				case 4:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_5);
-					break;
-				case 5:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_6);
-					break;
-				case 6:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_7);
-					break;
-				case 7:
-					NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_8);
-					--NumVisits;
-					break;
-			}
-		}
-		SET_GAME_STATE (PKUNK_HOME_VISITS, NumVisits);
-
-		PkunkHome ((RESPONSE_REF)0);
-	}
-	else if ((NumVisits = GET_GAME_STATE (PKUNK_MISSION)) == 0
-			|| !(NumVisits & 1))
-	{
-		// Encountering a Pkunk ship in space, while they are not
-		// migrating.
-		NumVisits = GET_GAME_STATE (PKUNK_VISITS);
-		if (Manner == 3)
-		{
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_2);
-					break;
-				case 2:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_3);
-					break;
-				case 3:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_4);
-					break;
-				case 4:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_5);
-					break;
-				case 5:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_6);
-					break;
-				case 6:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_7);
-					break;
-				case 7:
-					NPCPhrase (FRIENDLY_SPACE_HELLO_8);
-					--NumVisits;
-					break;
-			}
-
-			PkunkFriendlySpace ((RESPONSE_REF)0);
-		}
-		else
-		{
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (NEUTRAL_SPACE_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (NEUTRAL_SPACE_HELLO_2);
-					break;
-				case 2:
-					NPCPhrase (NEUTRAL_SPACE_HELLO_3);
-					break;
-				case 3:
-					NPCPhrase (NEUTRAL_SPACE_HELLO_4);
-					SetHomeworldKnown (PKUNK_HOME);
-					--NumVisits;
-					break;
-			}
-
-			PkunkNeutralSpace ((RESPONSE_REF)0);
-		}
-		SET_GAME_STATE (PKUNK_VISITS, NumVisits);
-
+		COUNT maxCrew = GetCrewPodCapacity ();
+		DWORD maxFuel = GetFuelTankCapacity ();
+		SIZE crewAdd = (maxCrew > GLOBAL_SIS (CrewEnlisted))
+				? (SIZE)(maxCrew - GLOBAL_SIS (CrewEnlisted)) : 0;
+		SIZE fuelAdd = (maxFuel > GLOBAL_SIS (FuelOnBoard))
+				? (SIZE)(maxFuel - GLOBAL_SIS (FuelOnBoard)) : 0;
+		PD8_SET (PD11_PRECURSOR_MET);
+		DeltaSISGauges (crewAdd, fuelAdd, 4000);
+		DrawSISMessage ("ARCHON SEAL GRANTED! +4000 RU");
+		NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_1);
 	}
 	else
 	{
-		// Encountering a Pkunk ship in space, while they are
-		// migrating.
-		NumVisits = GET_GAME_STATE (PKUNK_MIGRATE_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (MIGRATING_SPACE_1);
-				break;
-			case 1:
-				NPCPhrase (MIGRATING_SPACE_2);
-				break;
-			case 2:
-				NPCPhrase (MIGRATING_SPACE_3);
-				break;
-			case 3:
-				NPCPhrase (MIGRATING_SPACE_4);
-				break;
-			case 4:
-				NPCPhrase (MIGRATING_SPACE_5);
-				break;
-			case 5:
-				NPCPhrase (MIGRATING_SPACE_6);
-				break;
-			case 6:
-				NPCPhrase (MIGRATING_SPACE_7);
-				break;
-			case 7:
-				NPCPhrase (MIGRATING_SPACE_8);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (PKUNK_MIGRATE_VISITS, NumVisits);
-
-		PkunkMigrate ((RESPONSE_REF)0);
+		NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_1);
 	}
+
+	PrecursorDialogue ((RESPONSE_REF)0);
 }
 
 // Called after combat or communications
@@ -1079,18 +898,7 @@ uninit_pkunk (void)
 static void
 post_pkunk_enc (void)
 {
-	BYTE Manner;
-
-	if (getSegue () == Segue_hostile
-			&& (Manner = GET_GAME_STATE (PKUNK_MANNER)) != 2)
-	{
-		SET_GAME_STATE (PKUNK_MANNER, 1);
-		if (Manner != 1)
-		{
-			SET_GAME_STATE (PKUNK_VISITS, 0);
-			SET_GAME_STATE (PKUNK_HOME_VISITS, 0);
-		}
-	}
+	// Pale Drift 11.0: Archon Vael-Orr Sanctuary is always peaceful
 }
 
 LOCDATA*
@@ -1103,24 +911,12 @@ init_pkunk_comm (void)
 	pkunk_desc.uninit_encounter_func = uninit_pkunk;
 
 	luaUqm_comm_init (NULL, NULL_RESOURCE);
-			// Initialise Lua for string interpolation. This will be
-			// generalised in the future.
 
 	pkunk_desc.AlienTextBaseline.x = TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
 	pkunk_desc.AlienTextBaseline.y = 0;
 	pkunk_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
-	if (GET_GAME_STATE (PKUNK_MANNER) == 3
-			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
-	{
-		// Enter communications immediately.
-		setSegue (Segue_peace);
-	}
-	else
-	{
-		// Ask the player whether to attack or talk.
-		setSegue (Segue_hostile);
-	}
+	setSegue (Segue_peace);
 	retval = &pkunk_desc;
 
 	return (retval);

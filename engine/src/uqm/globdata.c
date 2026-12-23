@@ -1207,6 +1207,8 @@ PD5_GetEchoLevel (void)
 
 	echo += PD9_GetChassisEchoDelta ();
 
+	if (PD8_HAS (PD11_TAALO_MET))
+		echo -= 2; /* Taalo Resonance Stone dampens Under-Space psychic lock! */
 	if (PD5_HAS (PD5_ABYSSAL_SIPHON))
 		echo += 1;
 	if (GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2)
@@ -1223,6 +1225,24 @@ BOOLEAN
 PD8_IsStealthHull (void)
 {
 	return (PD5_GetEchoLevel () <= 3) ? TRUE : FALSE;
+}
+
+int
+PD11_GetMirrorClueCount (void)
+{
+	int n = 0;
+	if (PD8_HAS (PD11_MIRROR_CLUE_CLENCH))  ++n;
+	if (PD8_HAS (PD11_MIRROR_CLUE_KRAG))    ++n;
+	if (PD8_HAS (PD11_MIRROR_CLUE_VESHARI)) ++n;
+	if (PD8_HAS (PD11_MIRROR_CLUE_LANDER))  ++n;
+	if (PD8_HAS (PD11_MIRROR_CLUE_KRELL))   ++n;
+	return n;
+}
+
+BOOLEAN
+PD11_HasMirrorWingman (void)
+{
+	return PD8_HAS (PD11_MIRROR_ALLIED) ? TRUE : FALSE;
 }
 
 const char *
@@ -1342,7 +1362,7 @@ PD5_CheckHyperSpaceEcho (void)
 }
 
 /* =========================================================================
- * Pale Drift 8.0: Faction-Shaped Finale Epilogues & Playable [STATIC] Stars
+ * Pale Drift 8.0/11.0: Faction-Shaped Finale Epilogues & Playable [STATIC] Stars
  * ========================================================================= */
 
 static char g_pd8_last_phantom_hail[128] = "";
@@ -1350,6 +1370,8 @@ static char g_pd8_last_phantom_hail[128] = "";
 int
 PD8_GetEndingChoice (void)
 {
+	if (PD8_HAS (PD11_ENDING_PRECURSOR))
+		return PD11_ENDING_PRECURSOR_CHOICE;
 	return (int)((GET_GAME_STATE (PD8_FLAGS) & PD8_ENDING_MASK) >> PD8_ENDING_SHIFT);
 }
 
@@ -1357,9 +1379,16 @@ void
 PD8_SetEndingChoice (int choice)
 {
 	DWORD cur;
+	if (choice == PD11_ENDING_PRECURSOR_CHOICE)
+	{
+		cur = GET_GAME_STATE (PD8_FLAGS) & ~PD8_ENDING_MASK;
+		SET_GAME_STATE (PD8_FLAGS, cur | PD11_ENDING_PRECURSOR);
+		log_add (log_Info, "Pale Drift 11.0: Finale Philosophy set -> 4 (The Precursor Accord)");
+		return;
+	}
 	if (choice < 0 || choice > 3)
 		choice = 0;
-	cur = GET_GAME_STATE (PD8_FLAGS) & ~PD8_ENDING_MASK;
+	cur = GET_GAME_STATE (PD8_FLAGS) & ~(PD8_ENDING_MASK | PD11_ENDING_PRECURSOR);
 	SET_GAME_STATE (PD8_FLAGS, cur | (((DWORD)choice & 3u) << PD8_ENDING_SHIFT));
 	log_add (log_Info, "Pale Drift 8.0: Finale Philosophy set -> %d", choice);
 }

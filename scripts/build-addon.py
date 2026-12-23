@@ -365,7 +365,7 @@ def build_epilogue_script(epilogue: dict) -> str:
 
 
 def build_cutscenes(z: zipfile.ZipFile):
-    from story import wave8_silent_hull
+    from story import wave8_silent_hull, wave11_mirror_taalo_precursor
 
     intro_out = build_tight_intro_script()
     write_text("base/cutscene/intro/intro.txt", intro_out)
@@ -404,10 +404,13 @@ def build_cutscenes(z: zipfile.ZipFile):
     )
     write_text("base/cutscene/ending/final.txt", final_out)
 
-    for epilogue in wave8_silent_hull.FACTION_EPILOGUES:
+    all_epilogues = list(wave8_silent_hull.FACTION_EPILOGUES) + [
+        wave11_mirror_taalo_precursor.PRECURSOR_ACCORD_EPILOGUE,
+    ]
+    for epilogue in all_epilogues:
         rel_path = f"base/cutscene/ending/{epilogue['slug']}.txt"
         write_text(rel_path, build_epilogue_script(epilogue))
-    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt + {len(wave8_silent_hull.FACTION_EPILOGUES)} faction-shaped epilogues (Laleel / Krag / Static Cult)")
+    print(f"  [OK] base/cutscene/ending/ending.txt + final.txt + {len(all_epilogues)} epilogues (Laleel / Krag / Static Cult / Precursor Accord)")
 
     for rel_path, repls in world.GAMEOVER_TFI_OVERRIDES.items():
         go_raw = z.read(rel_path).decode("utf-8")
@@ -524,11 +527,23 @@ def build_dialogues(z: zipfile.ZipFile):
         "TALKINGPET_OVERRIDES": faction_dialogues.TALKINGPET_OVERRIDES,
         "UMGAH_OVERRIDES": faction_dialogues.UMGAH_OVERRIDES,
         "PROBE_OVERRIDES": faction_dialogues.PROBE_OVERRIDES,
+        "SLYLANDRO_OVERRIDES": faction_dialogues.SLYLANDRO_OVERRIDES,
+        "PKUNK_OVERRIDES": faction_dialogues.PKUNK_OVERRIDES,
     }
 
-    from story import wave5_scar_of_samatra, wave7_unreliable_narrators, wave8_silent_hull, wave9_wonders_hulls
+    from story import (
+        wave5_scar_of_samatra,
+        wave7_unreliable_narrators,
+        wave8_silent_hull,
+        wave9_wonders_hulls,
+        wave11_mirror_taalo_precursor,
+    )
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
+    strict_bespoke_only = {
+        "base/comm/slylandro/slylandro.txt",
+        "base/comm/pkunk/pkunk.txt",
+    }
 
     for rel_path, dict_name in faction_dialogues.DIALOGUE_OVERRIDE_MAP.items():
         overrides = dict(all_override_dicts[dict_name])
@@ -540,6 +555,8 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave9_wonders_hulls.WAVE9_DIALOGUE_OVERLAYS:
             overrides.update(wave9_wonders_hulls.WAVE9_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS:
+            overrides.update(wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")
@@ -599,6 +616,8 @@ def build_dialogues(z: zipfile.ZipFile):
             if tag in overrides:
                 new_body = overrides[tag].strip("\n")
                 bespoke_count += 1
+            elif rel_path in strict_bespoke_only:
+                new_body = "..."
             else:
                 new_body = normalize_outside_lua(orig_body.strip("\n"))
 
@@ -622,7 +641,7 @@ def build_dialogues(z: zipfile.ZipFile):
                 assert call.startswith("<%") and call.endswith("%>"), (
                     f"{rel_path} #{tag}: malformed Lua call {call!r}"
                 )
-            if rel_path != "base/comm/melnorme/melnorme.txt":
+            if rel_path != "base/comm/melnorme/melnorme.txt" and rel_path not in strict_bespoke_only:
                 def _call_sig(c: str):
                     c = c.replace("comm.comm.", "comm.")
                     m_fn = re.search(r"comm\.(\w+)\(", c)
@@ -723,6 +742,8 @@ def build_rmp(z: zipfile.ZipFile):
         ("comm.talkingpet.music", "base/comm/talkingpet/talkingpet.ogg"),
         ("comm.umgah.music", "base/comm/umgah/umgah.ogg"),
         ("comm.probe.music", "base/comm/probe/probe.ogg"),
+        ("comm.slylandro.music", "base/music/space-sanctuary.ogg"),
+        ("comm.pkunk.music", "base/music/underspace-2.ogg"),
         # Pale Drift 4.0: Red Alert + 100% original ship victory fanfares (zero vanilla .mod left)
         ("music.redalert", "base/music/redalert.ogg"),
         ("ship.flagship.ditty", "base/music/ditty-flagship.ogg"),
@@ -915,6 +936,12 @@ def build_rmp(z: zipfile.ZipFile):
         "comm.umgah.dialogue",
         "comm.probe.graphics",
         "comm.probe.dialogue",
+        "comm.slylandro.graphics",
+        "comm.slylandro.dialogue",
+        "comm.slylandro.music",
+        "comm.pkunk.graphics",
+        "comm.pkunk.dialogue",
+        "comm.pkunk.music",
         "ship.flagship.graphics.flagship.large",
         "ship.flagship.graphics.blaster.large",
         "ship.flagship.graphics.blaster.medium",

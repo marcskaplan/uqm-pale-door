@@ -1,7 +1,7 @@
 {
   "edition": "Pale Drift 10.0 \u2014 Atlas & Horizon",
   "seed": 215908,
-  "generatedAt": "2026-12-22T23:19:52Z",
+  "generatedAt": "2026-12-23T00:54:48Z",
   "counts": {
     "total": 502,
     "diamond": 8,
@@ -1001,7 +1001,7 @@
     {
       "idx": 33,
       "name": "Eta Ephemeris",
-      "shortLabel": "Amber Vault (Log A)",
+      "shortLabel": "Living Taalo & Log A",
       "x": 1740,
       "y": 423,
       "plot": 25,
@@ -1012,9 +1012,9 @@
       "silence": -1,
       "category": "plot",
       "region": "Smiling Reefs (Orz)",
-      "role": "Frozen Ark \u2014 Witness Log A",
-      "notes": "Houses Warden File 44-Null (2138) exposing Caretaker Laleel's secret past as Arilou Warden #4, near the Orz Under-Space Door.",
-      "reward": "Detective Site \u00b7 Black Box Witness Log A",
+      "role": "Eta Ephemeris \u2014 Living Taalo Enclave",
+      "notes": "Behind the crystalline shield dwells Stone-Speaker Korrath of the Living Taalo Enclave (-2 Echo Taalo Stone, +1,500 RU, Ur-Quan Reunion key, and Under-Space coords 500.0 : 540.0), alongside Witness Log A.",
+      "reward": "Living Taalo \u00b7 -2 Echo Shield \u00b7 Precursor Lead",
       "hasRichWorld": false,
       "planets": [
         "Brine-Glass",
@@ -3284,7 +3284,7 @@
     {
       "idx": 119,
       "name": "Beta Blueflash",
-      "shortLabel": "Shattered Waystation",
+      "shortLabel": "Mirror Lander Wreck",
       "x": 4500,
       "y": 2000,
       "plot": 61,
@@ -3295,9 +3295,9 @@
       "silence": -1,
       "category": "plot",
       "region": "Central Foundry Rim",
-      "role": "Destroyed Rift Outpost",
-      "notes": "Ruined Arilou-style relay torn open by a prior rift collapse.",
-      "reward": "Lore Site & Salvage",
+      "role": "Beta Blueflash \u2014 Future Drift Lander",
+      "notes": "Stripped waystation holding a charred Drift Lander bearing YOUR OWN serial number stamped 6 months ahead (Mirror Clue #4), pointing to the Living Taalo at Eta Ephemeris!",
+      "reward": "Mirror Footprint \u00b7 Leads to Living Taalo",
       "hasRichWorld": true,
       "planets": [
         "Isotope-Scar",
@@ -7725,7 +7725,7 @@
     {
       "idx": 289,
       "name": "Alpha Plumbline",
-      "shortLabel": "Shadow Spire (Mirage)",
+      "shortLabel": "Mirror Vanguard",
       "x": 1425,
       "y": 5404,
       "plot": 29,
@@ -7736,9 +7736,9 @@
       "silence": -1,
       "category": "plot",
       "region": "Northern Still Zone",
-      "role": "Alpha Plumbline \u2014 Mirror Vanguard",
-      "notes": "A future echo of your own Vanguard Mk II. Enter with Echo <= 3 (Stealth Hull) for a calm, combat-free parley (+2,000 RU)!",
-      "reward": "Main Objective \u00b7 Calm Stealth Parley (+2,000 RU)",
+      "role": "Alpha Plumbline \u2014 Mirror Paradox",
+      "notes": "A future echo of your own Vanguard Mk II reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and [RESOLVE PARADOX] for a Wingman (+2,500 RU)!",
+      "reward": "Main Objective \u00b7 Calm Parley & Mirror Wingman",
       "hasRichWorld": true,
       "planets": [
         "Isotope-Scar",

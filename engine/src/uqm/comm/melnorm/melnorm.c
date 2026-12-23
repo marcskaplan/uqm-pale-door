@@ -1933,10 +1933,15 @@ NatureOfConversation (RESPONSE_REF R)
 		}
 		else if (PLAYER_SAID (R, sell_precursor_find))
 		{
-			/* Pale Drift 8.0: Trader Krell's Amber Graveyard Contraband Side-Arc! */
+			/* Pale Drift 8.0/11.0: Krell's Amber Contraband + Duplicate Mirror Bridge Ledger! */
+			UNICODE detail[260];
 			PD8_SET (PD8_KRELL_RELIC);
+			PD8_SET (PD11_MIRROR_CLUE_KRELL);
 			DeltaSISGauges (0, 0, 1000);
 			NPCPhrase (SOLD_PRECURSOR_FIND);
+			snprintf (detail, sizeof detail,
+					"\n[KRELL LEDGER ANOMALY] Stranger still -- my Deep-Rim computers already show a duplicate account under YOUR Vanguard Mk II transponder, buying Eta Ephemeris Taalo charts three weeks from now!");
+			SpliceTrack (NULL, detail, NULL, NULL);
 		}
 		else if (PLAYER_SAID (R, done_selling))
 		{

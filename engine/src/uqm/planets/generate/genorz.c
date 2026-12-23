@@ -234,6 +234,26 @@ GenerateOrz_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 		}
 	}
 
+	if (CurStarDescPtr->Index == TAALO_PROTECTOR_DEFINED
+			&& matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
+	{
+		/* Pale Drift 11.0: Living Taalo Enclave hidden inside the Eta Ephemeris Frozen Ark! */
+		PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+		ReinitQueue (&GLOBAL (ip_group_q));
+		ReinitQueue (&GLOBAL (npc_built_ship_q));
+		SET_GAME_STATE (BATTLE_SEGUE, 0);
+		GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+		InitCommunication (SLYLANDRO_HOME_CONVERSATION);
+		if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
+		{
+			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
+			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
+			RepairSISBorder ();
+		}
+		return true;
+	}
+
 	GenerateDefault_generateOrbital (solarSys, world);
 
 	if (CurStarDescPtr->Index == TAALO_PROTECTOR_DEFINED
