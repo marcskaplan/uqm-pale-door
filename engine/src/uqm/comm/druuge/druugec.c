@@ -26,6 +26,7 @@
 		// for DeltaSISGauges()
 #include "uqm/planets/generate/gendefault.h"
 #include "uqm/lua/luacomm.h"
+#include "uqm/pd8_modules.h"
 
 
 static LOCDATA druuge_desc =
@@ -789,6 +790,7 @@ Intro (void)
 	}
 	else
 	{
+		BOOLEAN claimJumperAmbush = FALSE;
 		NumVisits = 0;
 		if (GetHeadLink (&GLOBAL (built_ship_q)) == 0)
 		{
@@ -797,8 +799,7 @@ Intro (void)
 				BYTE which_module;
 
 				which_module = GLOBAL_SIS (ModuleSlots[NumVisits]);
-				if (which_module >= GUN_WEAPON
-						&& which_module <= CANNON_WEAPON)
+				if (PD8_IsAnyWeapon (which_module))
 				{
 					NumVisits = 0;
 					break;
@@ -806,7 +807,17 @@ Intro (void)
 			}
 		}
 
-		if (NumVisits)
+		/* Pale Drift 11.2: Korrak Syndicate claim-jumpers aggressively raid
+		 * ore-laden ships (25+ kt cargo) in deep space until Krag's Siphon
+		 * Accord / Tuning Matrix dispute is settled! */
+		if (GLOBAL_SIS (TotalElementMass) >= 25
+				&& !PD5_HAS (PD5_JAMMER_BROKEN)
+				&& !GET_GAME_STATE (ULTRON_CONDITION))
+		{
+			claimJumperAmbush = TRUE;
+		}
+
+		if (NumVisits || claimJumperAmbush)
 		{
 			NumVisits = GET_GAME_STATE (DRUUGE_SALVAGE);
 			switch (NumVisits++)

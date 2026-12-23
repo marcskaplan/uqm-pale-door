@@ -1558,12 +1558,10 @@ enum
 	PD9_R_SELL_BLACK     = 0x7103,
 	PD9_R_CASH_100       = 0x7104,
 	PD9_R_CASH_500       = 0x7105,
-	PD9_R_BUY_HINTS      = 0x7106,
 	PD9_R_BACK_MAIN      = 0x7107,
-	PD9_R_OPEN_HULLBAY     = 0x7110,
-	PD9_R_BUY_WRAITH       = 0x7111,
-	PD9_R_BLUEPRINT_HINT   = 0x7116,
-	PD9_R_VIEW_BLUEPRINTS  = 0x7117,
+	PD9_R_OPEN_HULLBAY   = 0x7110,
+	PD9_R_BUY_WRAITH     = 0x7111,
+	PD9_R_VIEW_BLUEPRINTS = 0x7117,
 };
 
 static UNICODE pd9_lbl_wonders[128];
@@ -1572,17 +1570,15 @@ static UNICODE pd9_lbl_diamond[128];
 static UNICODE pd9_lbl_black[128];
 static UNICODE pd9_lbl_cash100[128];
 static UNICODE pd9_lbl_cash500[128];
-static UNICODE pd9_lbl_hints[128];
 static UNICODE pd9_lbl_buywraith[128];
 static UNICODE pd9_lbl_viewbp[128];
-static UNICODE pd9_lbl_bphint[128];
 static UNICODE pd9_lbl_back[64];
 
 static void
 DoWondersAndExchange (RESPONSE_REF R)
 {
 	COUNT Credit = GetAvailableCredits ();
-	int uDiam, uBlack, tier;
+	int uDiam, uBlack;
 	UNICODE detail[384];
 
 	if (R == PD9_R_SELL_DIAMOND)
@@ -1655,34 +1651,11 @@ DoWondersAndExchange (RESPONSE_REF R)
 			DrawSISMessage ("EXCHANGED: +1,000 RU!");
 		}
 	}
-	else if (R == PD9_R_BUY_HINTS)
-	{
-		tier = PD9_GetHintTier ();
-		if (tier < PD9_MAX_HINT_TIERS && (Credit >= PD9_HINT_COST_CR || optInfiniteCredits))
-		{
-			int baseSlot = tier * 2;
-			char d0[80] = "?", d1[80] = "?", b0[80] = "?", b1[80] = "?";
-			if (!optInfiniteCredits)
-				DeltaCredit (-PD9_HINT_COST_CR);
-			PD9_AdvanceHintTier ();
-			Credit = GetAvailableCredits ();
-			PD9_FormatStarCoords (PD9_GetDiamondStar (baseSlot), d0, sizeof d0);
-			PD9_FormatStarCoords (PD9_GetDiamondStar (baseSlot + 1), d1, sizeof d1);
-			PD9_FormatStarCoords (PD9_GetBlackStar (baseSlot), b0, sizeof b0);
-			PD9_FormatStarCoords (PD9_GetBlackStar (baseSlot + 1), b1, sizeof b1);
-			NPCPhrase (OK_BUY_INFO);
-			snprintf (detail, sizeof detail,
-					"\nCharts uploaded! Diamond Worlds:\n%s  /  %s\nObsidian Black Worlds:\n%s  /  %s",
-					d0, d1, b0, b1);
-			SpliceTrack (NULL, detail, NULL, NULL);
-			DrawSISMessage ("STARMAP: +4 WONDER CLUES!");
-		}
-	}
 	else
 	{
 		NPCPhrase (WHAT_TO_SELL);
 		snprintf (detail, sizeof detail,
-				"\nRare World Ledger -- Rainbow: %d/10, Diamond: %d/8, Black: %d/8.\nTotal Sold: %d  |  Lantern RU: %u",
+				"\nYour Survey Ledger -- Rainbow: %d logged, Diamond: %d logged, Black: %d logged.\nTotal Rare Worlds Sold: %d  |  Lantern RU: %u",
 				PD9_GetRainbowFoundCount (),
 				PD9_GetDiamondFoundCount (),
 				PD9_GetBlackFoundCount (),
@@ -1693,7 +1666,6 @@ DoWondersAndExchange (RESPONSE_REF R)
 
 	uDiam = PD9_GetUnsoldDiamondCount ();
 	uBlack = PD9_GetUnsoldBlackCount ();
-	tier = PD9_GetHintTier ();
 
 	if (uDiam > 0)
 	{
@@ -1720,13 +1692,6 @@ DoWondersAndExchange (RESPONSE_REF R)
 		snprintf (pd9_lbl_cash100, sizeof pd9_lbl_cash100,
 				"Convert 100 Credits into +1,000 Lantern RU.");
 		DoResponsePhrase (PD9_R_CASH_100, DoWondersAndExchange, pd9_lbl_cash100);
-	}
-	if (tier < PD9_MAX_HINT_TIERS && (Credit >= PD9_HINT_COST_CR || optInfiniteCredits))
-	{
-		snprintf (pd9_lbl_hints, sizeof pd9_lbl_hints,
-				"Buy Diamond and Black World coordinates (%d Cr, %d of %d).",
-				PD9_HINT_COST_CR, tier, PD9_MAX_HINT_TIERS);
-		DoResponsePhrase (PD9_R_BUY_HINTS, DoWondersAndExchange, pd9_lbl_hints);
 	}
 	snprintf (pd9_lbl_back, sizeof pd9_lbl_back, "Return to Krell's Trade Menu.");
 	DoResponsePhrase (PD9_R_BACK_MAIN, NatureOfConversation, pd9_lbl_back);
@@ -1782,17 +1747,6 @@ DoChassisBay (RESPONSE_REF R)
 			SpliceTrack (NULL, detail, NULL, NULL);
 		}
 	}
-	else if (R == PD9_R_BLUEPRINT_HINT)
-	{
-		char d0[80] = "?", b0[80] = "?";
-		PD9_FormatStarCoords (PD9_GetDiamondStar (0), d0, sizeof d0);
-		PD9_FormatStarCoords (PD9_GetBlackStar (0), b0, sizeof b0);
-		NPCPhrase (OK_BUY_INFO);
-		snprintf (detail, sizeof detail,
-				"\nThe Aegis Bastion blueprint orbits the Black World at %s.\nThe Prism Sovereign schematic orbits the Diamond World at %s (or unlocks after 6 Wonders). Bring any blueprint back to The Lantern to build!",
-				b0, d0);
-		SpliceTrack (NULL, detail, NULL, NULL);
-	}
 	else
 	{
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
@@ -1824,14 +1778,6 @@ DoChassisBay (RESPONSE_REF R)
 					"Buy Wraith-Drifter Blueprint (Need %d Cr or %d RU).",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 		DoResponsePhrase (PD9_R_BUY_WRAITH, DoChassisBay, pd9_lbl_buywraith);
-	}
-
-	if (!PD9_IsChassisUnlocked (PD9_CHASSIS_AEGIS)
-			|| !PD9_IsChassisUnlocked (PD9_CHASSIS_PRISM))
-	{
-		snprintf (pd9_lbl_bphint, sizeof pd9_lbl_bphint,
-				"Where can I find the Aegis Bastion and Prism Sovereign blueprints?");
-		DoResponsePhrase (PD9_R_BLUEPRINT_HINT, DoChassisBay, pd9_lbl_bphint);
 	}
 
 	snprintf (pd9_lbl_back, sizeof pd9_lbl_back, "Return to Krell's Trade Menu.");
@@ -1958,11 +1904,11 @@ NatureOfConversation (RESPONSE_REF R)
 			int uWonders = PD9_GetUnsoldDiamondCount () + PD9_GetUnsoldBlackCount ();
 			if (uWonders > 0)
 				snprintf (pd9_lbl_wonders, sizeof pd9_lbl_wonders,
-						"Trade Rare Worlds (%d ready), clues, and Lantern RU.",
+						"Sell Rare World Surveys (%d ready) & Credit-to-RU Exchange.",
 						uWonders);
 			else
 				snprintf (pd9_lbl_wonders, sizeof pd9_lbl_wonders,
-						"Discuss Rare World clues and Credit-to-RU exchange.");
+						"Review Rare World Survey Ledger & Credit-to-RU Exchange.");
 			DoResponsePhrase (PD9_R_OPEN_WONDERS, DoWondersAndExchange, pd9_lbl_wonders);
 
 			snprintf (pd9_lbl_hullbay, sizeof pd9_lbl_hullbay,

@@ -1,45 +1,39 @@
 #(HELLO_NOW_DOWN_TO_BUSINESS_1)	melnorme-000.ogg
-Ah! The lone human vessel that just crossed the Pale Door!
-I am Trader Krell, Senior Bridge-Trader of the Melnorme Guild's Deep-Rim Branch.
-Notice my sleeker Bridge-Ship and advanced optics? Our Guild spans vast stretches of the galaxy --
-the modest trading skiffs Earth met in Orion were merely a frontier outpost.
-Now, forty thousand light-years from Sol, shall we talk Bridge Credits?
+Ah -- the lone human vessel that just crossed the Pale Door!
+I am Trader Krell, Bridge-Trader of the Melnorme Deep-Rim Directorate.
+Forty thousand light-years from Sol, good intelligence and spare propellant are worth
+their weight in gold. Shall we open an account and talk business?
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_2)	melnorme-001.ogg
-Greetings, Captain of the Vanguard! Trader Krell of the Deep-Rim Melnorme Directorate.
-Our Guild is far larger and more widely traveled than humanity ever saw near Sol --
-and out here in the Pale Drift, information remains the finest currency in any galaxy.
-Care to inspect my Bridge-Ship inventory?
+Back again, Captain? My Bridge-Ship's vaults are open and my ledgers are freshly balanced.
+Whenever you're ready to trade, just say the word.
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_3)	melnorme-002.ogg
-Well met beyond the Pale Door! Trader Krell here -- Senior Deep-Rim Melnorme franchise.
-Our vessels out here carry far more advanced Precursor archives than our Orion-Arm cousins!
-Bring me biological scans or Rare World coordinates, and I will unlock exotic tech blueprints
-and exact star coordinates across the entire Pale Drift!
+Well met beyond the Pale Door, Captain! Bring me fresh biological specimens or verified
+surveys of uncharted rare worlds, and I'll trade you Precursor blueprints, fuel, and Drift intel.
 
 #(KNOW_OF_YOU)	melnorme-003.ogg
-Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race
-spread across multiple spiral arms, far beyond the frontier traders Earth met during the war.
-My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --
-and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!
+No need for formal introductions, Captain -- my long-range scopes logged your Precursor hull
+the instant the Pale Door snapped shut behind you. A solitary veteran flagship surviving that
+crossing is front-page news on every trade frequency out here!
 
 #(how_know)
 You're Melnorme -- yet your Bridge-Ship and gear look far more advanced than in Orion!
 
 #(KNOW_BECAUSE)	melnorme-004.ogg
-Sharp eyes, Captain! Humanity only ever encountered our modest Orion-Arm trading skiffs.
-The Melnorme Trader Guild spans tens of thousands of light-years across the galaxy,
-and our Deep-Rim Directorate mapped these QuasiSpace spurs long before your rift opened.
-Out here we fly next-generation Bridge-Ships -- and stock far rarer Precursor blueprints!
+Sharp eyes, Captain! Humanity only ever encountered our modest Orion-Arm frontier skiffs.
+The Melnorme Trader Guild spans tens of thousands of light-years across multiple spiral arms,
+and our Deep-Rim Directorate flies next-generation Bridge-Ships stocked with far rarer
+Precursor blueprints than our Orion cousins ever handled.
 
 #(what_about_yourselves)
-How far does the Melnorme Guild reach -- and what do you know about the Drift?
+What keeps a Melnorme trader operating out here in the Pale Drift?
 
 #(NO_TALK_ABOUT_OURSELVES)	melnorme-005.ogg
-Our Guild spreads across spiral arms Earth never charted, Captain -- trade routes older
-than human spaceflight! Most Deep-Rim Guild secrets cost Bridge Credits, of course,
-yet I will tell you one thing gratis: our senior archivists have whispered for centuries
-about ten Rainbow Beacons leading past this cluster to an Eleventh Beacon!
+Strict Guild confidentiality bars me from opening our balance sheets for free, Captain.
+Let's just say this uncharted sector is rich in strange lifeforms and forgotten Precursor
+engineering -- and our archivists pay handsomely for verified surveys of rare worlds
+no Guild vessel has ever charted. Earn some Credits and we can talk deeper secrets.
 
 #(what_factors)
 What are these 'unavoidable Guild factors' you keep hinting at, Krell?
@@ -60,7 +54,7 @@ the Arilou didn't tell you the whole truth about the fatigue-storm.
 Establish a Bridge Credit account first, and we shall turn curiosity into survival.
 
 #(giving_is_good_1)
-Credits?! We're both stranded forty thousand light-years from Sol -- shouldn't we help each other?
+Credits?! I'm stranded forty thousand light-years from Sol -- shouldn't you cut a fellow traveler a break?
 
 #(GIVING_IS_BAD_1)	melnorme-008.ogg
 Sentimental nonsense, Captain! Panic causes inflation; disciplined trade keeps civilizations sane.
@@ -83,7 +77,7 @@ Forget your ledger, Krell. Out here, we take what we need!
 
 #(WERE_NOT_AFRAID)	melnorme-010.ogg
 Oh dear -- my knees are practically rattling in my gold-trimmed boots!
-Stranded in the Pale Drift I may be, Captain, yet I spent the last six months tuning my
+Out on the Deep Rim I may be, Captain, yet I spent the last six months tuning my
 Bridge-Ship's plasma capacitor and EMP disruptor on stray Void-Shards.
 Both barrels are currently locked onto your Vanguard's forward bridge, by the way.
 
@@ -104,7 +98,7 @@ Ah, my favorite noisy customer! The Stillness hasn't dulled your appetite for ba
 Greetings, Captain! Fresh Pale Drift charts and rare Anchor telemetry await.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_4)	melnorme-015.ogg
-Trader Krell at your service! Still collecting biological scans and Rare World coordinates?
+Trader Krell at your service! Still collecting biological scans and rare world surveys?
 
 #(HELLO_AND_DOWN_TO_BUSINESS_5)	melnorme-016.ogg
 Well met in the mist, Captain! Let us balance our Bridge Credit ledgers.
@@ -148,7 +142,7 @@ Can we put that skirmish behind us and talk alliance?
 
 #(EXAMPLE_OF_RELATIONSHIP)	melnorme-025.ogg
 Let me explain a foundational principle of Melnorme diplomacy, Captain.
-When you are stranded in an uncharted abyss with the ONE merchant who owns Precursor charts,
+When you are far from Sol in an uncharted abyss with the ONE merchant who owns Precursor blueprints,
 you do NOT fire fusion bolts at his bridge. Is that sufficiently clear?
 
 #(excuse_1)
@@ -224,7 +218,7 @@ Fortunately, Trader Krell believes in customer retention! I can pump emergency f
 straight into your tanks -- for a purely reasonable salvage fee.
 
 #(RESCUE_AGAIN_1) melnorme-038.ogg
-Stranded in the mist again, Captain? Good thing my Bridge-Ship tracks your beacon!
+Out of fuel in the mist again, Captain? Good thing my Bridge-Ship tracks your distress beacon!
 
 #(RESCUE_AGAIN_2) melnorme-039.ogg
 Have you considered investing in High-Capacity Fuel Tanks, Captain? Just a thought!
@@ -386,11 +380,11 @@ Let's test those plasma coils for real!
 Very well, Captain. Balance due in plasma!
 
 #(TRADING_INFO)	melnorme-068.ogg
-I buy Pale Drift bio-scans plus all twenty-six rare survey worlds!
-Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.
-Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.
-Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.
-Open WONDERS & RU for clues or Credit exchange -- or HULL BAY to swap hulls!
+I buy Pale Drift bio-scans plus verified coordinates of any rare anomalous worlds you find!
+Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.
+Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.
+Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.
+I don't know where they hide or how many exist -- that's why I pay explorers like you to find them!
 
 #(BUY_OR_SELL)	melnorme-069.ogg
 Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?
@@ -513,7 +507,7 @@ Fuel transferred cleanly to your tanks.
 That's enough fuel.
 
 #(FRIENDLY_GOODBYE)	melnorme-083.ogg
-Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!
+Safe jumps through the Pale Drift, Captain -- bring me fresh bio-scans and rare world surveys!
 
 #(CREDIT_IS0)
 Your present balance is 
@@ -612,10 +606,10 @@ and inspect the Frozen Ark at <% comm.getStarName("Eta Ephemeris", "taalo protec
 Bring Vance 2 Fatigue Black Boxes and the Orz Phase Membrane to forge the Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_1)	melnorme-099.ogg
-THE DEEP-RIM MELNORME GUILD: You noticed my Bridge-Ship looks far sleeker than the
-traders Earth met near Sol! Our Guild spans vast stretches of the galaxy across many
-spiral arms. Out here on the Deep Rim, Senior Directorate ships run advanced optics,
-long-range sensors, and Precursor blueprints our Orion cousins never even saw.
+DRIFT HOSTILES & PATROL ZONES: Do not mistake the Pale Drift for a quiet museum, Captain.
+Static Cult raiders prowl the rim near <% comm.getStarName("Beta Shoalstar", "talking pet") %>,
+Korrak Syndicate claim-jumpers ambush ore-laden ships in deep space, Iron Penitent dreadnoughts
+guard their quarantine corridors, and Stillness Void-Shards hunt loud ships whenever your Echo climbs!
 
 #(OK_BUY_ALIEN_RACE_2)	melnorme-100.ogg
 THE STATIC CULT & HIJACK JAMMER: Out at <% comm.getStarName("Beta Shoalstar", "talking pet") %>
@@ -624,10 +618,10 @@ flood HyperSpace with white noise and butchered poetry. Don't just blast their J
 blindly -- decode its carrier wave first to learn why they fear loud signals!
 
 #(OK_BUY_ALIEN_RACE_3)	melnorme-101.ogg
-PRISM-DIAMOND & OBSIDIAN BLACK WORLDS: Beyond the ten Precursor Rainbow Beacons,
-my Deep-Rim scanners detect eight Prism-Diamond Worlds and eight Obsidian Black Worlds
-scattered across the Drift. Chart them for massive Credits and Lantern RU -- or unlock
-the Prism Sovereign and Aegis Bastion flagship hulls!
+RARE ANOMALOUS WORLDS: Rumors across the Drift speak of three ultra-rare planet classes --
+Precursor Rainbow Beacons, crystalline Prism-Diamond Worlds, and light-drinking Obsidian Black Worlds.
+Even my Guild has no map of where they hide or how many survived the Stillness. Chart them yourself
+and sell me the verified coordinates for massive Credits and Lantern RU!
 
 #(OK_BUY_ALIEN_RACE_4)	melnorme-102.ogg
 THE STILLNESS VOID-SHARDS: Do not mistake those obsidian warships for ordinary Ur-Quan.
@@ -704,8 +698,8 @@ Strip loud cannons or mount Stealth Dampers to hit Echo 3 or lower before visiti
 
 #(OK_BUY_HISTORY_1)	melnorme-115.ogg
 PRECURSOR EVACUATION TRAIL: Two hundred thousand years ago, the Precursors did not vanish by whim.
-They detected the first hairline fracture into Below and seeded ten Rainbow Beacons across space --
-leading outward toward an Eleventh Rainbow World beyond the Pale Drift.
+They detected the first hairline fracture into Below and seeded shimmering Rainbow Beacons across
+uncharted space -- an evacuation trail pointing beyond the far rim of the Pale Drift.
 
 #(OK_BUY_HISTORY_2)	melnorme-116.ogg
 THE VOICE OF BELOW: Unlike conquering empires, the Stillness does not want territory or slaves.
@@ -743,11 +737,11 @@ leaving a nightlight on so the amber graveyard downstairs won't look
 up -- and she's using your Precursor ship as a discount exterminator!
 
 #(OK_BUY_HISTORY_8)	melnorme-122.ogg
-THE ELEVENTH RAINBOW WORLD: Every Melnorme Guild Master knows there are ten Rainbow Worlds
-charted in the Orion Arm -- Precursor beacons humming on an undeciphered harmonic scale.
-Yet my Bridge-Ship's encrypted chart reveals an eleventh frequency pointing *beyond* the far rim
-of the Pale Drift. Seal the Threshold, Captain, and we won't merely reopen the Long Door to Sol --
-we may finally learn where the Precursors went.
+THE LOST RAINBOW TRAIL: Guild folklore speaks of ancient Rainbow Beacons scattered across
+uncharted spiral arms, humming on an undeciphered Precursor harmonic scale.
+Nobody in my Directorate knows how many still survive out here in the Pale Drift -- which is
+why every verified beacon survey you bring me commands top Guild prices. Seal the Threshold,
+Captain, and we may finally learn where the Precursors went.
 
 #(OK_BUY_HISTORY_9)	melnorme-123.ogg
 THE THRESHOLD: Inside <% comm.getConstellation("Plumbline", "samatra") %> (<% comm.getStarName("Alpha Plumbline", "samatra") %>)
@@ -812,7 +806,7 @@ twice as much Drift metal per drop.
 
 #(NEW_TECH_6)	melnorme-136.ogg
 Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay and unlocks
-Rift Compression Tanks at The Lantern! Pair it with an Arilou Drift Refinery for deep runs.
+Rift Compression Tanks at The Lantern, upgrading your Starmap with Safe Return fuel rings!
 
 #(NEW_TECH_7)	melnorme-137.ogg
 Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner
@@ -823,8 +817,8 @@ Lander Retrofit: Seismic Dampener Struts -- shields your landers against tectoni
 on unstable Rift worlds.
 
 #(NEW_TECH_9)	melnorme-139.ogg
-Blueprint: Phase-Lock AI Matrix -- bends your Singularity Lances, Hellfire Plasma orbs,
-and even your thrown Antimatter Bombs straight onto evasive Void-Shards!
+Blueprint: Phase-Lock AI & Precursor Astrolabe -- bends your cannons onto evasive foes
+AND upgrades your in-game Starmap with a 240-ly Anomaly Resonance Scanner for rare worlds!
 
 #(NEW_TECH_10)	melnorme-140.ogg
 Lander Retrofit: Faraday Storm Coating -- grounds violent atmospheric lightning strikes
@@ -839,8 +833,8 @@ Blueprint: Hellfire Plasma Cannon -- the crown jewel of Pale Drift war-tech! Lau
 solar-crimson plasma orbs that detonate on impact into a 4-way Plasma Shrapnel Nova!
 
 #(NEW_TECH_13)	melnorme-143.ogg
-Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen
-by double AND boosts shipboard Cargo Fuel Refining by 50 percent across all 8 mineral tiers!
+Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen,
+boosts Cargo Fuel Refining by 50 percent, and enables Astrolabe Mk I Supergiant beacons!
 
 #(OK_BUY_NEW_TECH_1)	melnorme-144.ogg
 Singularity Lance blueprints transmitted to the Lantern! Watch those twin impact sparks
@@ -862,7 +856,7 @@ Double cargo hoppers installed! Bring back mountains of exotic ore -- and don't 
 
 #(OK_BUY_NEW_TECH_6)	melnorme-149.ogg
 Quasi-Cell Fuel Pod blueprints delivered to Caretaker Laleel's dockyard! Twice the fuel
-capacity plus full-spectrum Cargo refining in the field!
+capacity plus Rift Compression Tanks -- pair them with an Arilou Drift Refinery for deep runs!
 
 #(OK_BUY_NEW_TECH_7)	melnorme-150.ogg
 Rapid-cycle stunners calibrated! Your landers will bag evasive Drift wildlife before it
@@ -873,8 +867,8 @@ Seismic dampeners locked in! Your landers can now ride out tectonic tremors with
 scrambling your crew's lunch.
 
 #(OK_BUY_NEW_TECH_9)	melnorme-152.ogg
-Phase-Lock AI schematics sent! Guild tip: three modules give razor-sharp tracking on
-every plasma orb and Antimatter Bomb you launch.
+Phase-Lock AI and Precursor Astrolabe schematics sent! Install a Tracking Matrix or Deep-Space
+Scan Array at The Lantern to detect uncharted rare-world anomalies right on your Starmap!
 
 #(OK_BUY_NEW_TECH_10)	melnorme-153.ogg
 Superconductive Faraday glaze applied to every lander! Lightning strikes should now bounce
@@ -890,7 +884,7 @@ plasma nova on impact -- pair them with Veshari Resonance Cores for non-stop fir
 
 #(OK_BUY_NEW_TECH_13)	melnorme-156.ogg
 Veshari Resonance Core blueprints uploaded to the Lantern! Your Vanguard Mk II's
-reactors will sing like a cathedral bell -- the Stillness is going to hate it.
+reactors will sing like a cathedral bell -- and your Starmap will light up every Supergiant!
 
 #(CHARITY)	melnorme-157.ogg
 My scanners show your hull is stripped bare -- nothing left even worth salvaging.
@@ -901,7 +895,7 @@ my trade route to Sol alive.
 #(NEW_TECH_ALL_GONE)	melnorme-158.ogg
 That empties my entire Precursor and Guild blueprint vault, Captain!
 Your Vanguard is now better outfitted than half the fleets that fought the Orion War.
-Go seal that Threshold -- and send my regards to the Eleventh Rainbow World!
+Go seal that Threshold -- and bring back word of whatever lies beyond the Rainbow Trail!
 
 #(we_are_from_alliance)
 We hail in peace, representing <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>.

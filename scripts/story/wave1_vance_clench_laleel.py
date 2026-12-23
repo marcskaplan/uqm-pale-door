@@ -358,7 +358,7 @@ SPATHI_WAVE1_OVERRIDES = {
         "just deleted the coordinates from my own brain! Nope, totally blank! Not even the scariest\n"
         "patrol out here could find them now!"
     ),
-    "what_doing_on_pluto_1": "Wait -- how on earth did a Spathi end up stranded out here on Quiet Rim?",
+    "what_doing_on_pluto_1": "Wait -- how in the galaxy did a Spathi end up stranded out here on Quiet Rim?",
     "ABOUT_20_YEARS_AGO": (
         "Years ago, back when our scouts were fleeing an entirely unrelated Ur-Quan rumor,\n"
         "our convoy slipped through an old Arilou shimmer and ended up marooned in this Drift!\n"

@@ -334,6 +334,7 @@ refresh_json_snapshot (void)
 			"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
 			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
 			"\"totalHullModules\":%d,\"krellTechCount\":%d,\"unlockedHullModules\":%d,\"musicRotations\":%d,"
+			"\"musicSwitchPaused\":%s,\"astrolabeLevel\":%d,"
 			"\"knownSphereCount\":%d,"
 			"\"rainbowFound\":%d,\"diamondFound\":%d,\"diamondSold\":%d,"
 			"\"blackFound\":%d,\"blackSold\":%d,\"hintTier\":%d,\"melnormeCredits\":%u,"
@@ -385,6 +386,8 @@ refresh_json_snapshot (void)
 			PD8_GetUnlockedKrellTechCount (),
 			PD8_GetUnlockedHullModuleCount (),
 			PD10_GetMusicRotationCount (),
+			PD10_IsMusicPausedForSwitch () ? "true" : "false",
+			PD8_GetAstrolabeLevel (),
 			knownSphereCount,
 			PD9_GetRainbowFoundCount (),
 			PD9_GetDiamondFoundCount (),

@@ -21,7 +21,7 @@ KRELL_WAVE1_OVERRIDES = {
         "the Arilou didn't tell you the whole truth about the fatigue-storm.\n"
         "Establish a Bridge Credit account first, and we shall turn curiosity into survival."
     ),
-    "giving_is_good_1": "Credits?! We're both stranded forty thousand light-years from Sol -- shouldn't we help each other?",
+    "giving_is_good_1": "Credits?! I'm stranded forty thousand light-years from Sol -- shouldn't you cut a fellow traveler a break?",
     "GIVING_IS_BAD_1": (
         "Sentimental nonsense, Captain! Panic causes inflation; disciplined trade keeps civilizations sane.\n"
         "Look around the Pale Drift -- half these worlds forgot their own names, yet my Bridge Credits\n"
@@ -37,7 +37,7 @@ KRELL_WAVE1_OVERRIDES = {
     "trade_is_for_the_weak": "Forget your ledger, Krell. Out here, we take what we need!",
     "WERE_NOT_AFRAID": (
         "Oh dear -- my knees are practically rattling in my gold-trimmed boots!\n"
-        "Stranded in the Pale Drift I may be, Captain, yet I spent the last six months tuning my\n"
+        "Out on the Deep Rim I may be, Captain, yet I spent the last six months tuning my\n"
         "Bridge-Ship's plasma capacitor and EMP disruptor on stray Void-Shards.\n"
         "Both barrels are currently locked onto your Vanguard's forward bridge, by the way."
     ),
@@ -79,7 +79,7 @@ KRELL_WAVE1_OVERRIDES = {
     "explore_relationship": "Can we put that skirmish behind us and talk alliance?",
     "EXAMPLE_OF_RELATIONSHIP": (
         "Let me explain a foundational principle of Melnorme diplomacy, Captain.\n"
-        "When you are stranded in an uncharted abyss with the ONE merchant who owns Precursor charts,\n"
+        "When you are far from Sol in an uncharted abyss with the ONE merchant who owns Precursor blueprints,\n"
         "you do NOT fire fusion bolts at his bridge. Is that sufficiently clear?"
     ),
     "excuse_1": "Come on, Krell -- the Pale Drift has everyone on edge. Accidents happen!",
@@ -128,7 +128,7 @@ KRELL_WAVE1_OVERRIDES = {
         "Fortunately, Trader Krell believes in customer retention! I can pump emergency fuel\n"
         "straight into your tanks -- for a purely reasonable salvage fee."
     ),
-    "RESCUE_AGAIN_1": "Stranded in the mist again, Captain? Good thing my Bridge-Ship tracks your beacon!",
+    "RESCUE_AGAIN_1": "Out of fuel in the mist again, Captain? Good thing my Bridge-Ship tracks your distress beacon!",
     "RESCUE_AGAIN_2": "Have you considered investing in High-Capacity Fuel Tanks, Captain? Just a thought!",
     "RESCUE_AGAIN_3": "Trader Krell's Drift Roadside Assistance, at your service once more.",
     "RESCUE_AGAIN_4": "We really MUST stop meeting with empty gauges, Captain! Ha!",
@@ -271,10 +271,10 @@ KRELL_WAVE1_OVERRIDES = {
 
     # --- COMPLETE ALIEN RACE DOSSIERS (100% authentic Pale Drift Seed 215908 lore!) ---
     "OK_BUY_ALIEN_RACE_1": (
-        "THE DEEP-RIM MELNORME GUILD: You noticed my Bridge-Ship looks far sleeker than the\n"
-        "traders Earth met near Sol! Our Guild spans vast stretches of the galaxy across many\n"
-        "spiral arms. Out here on the Deep Rim, Senior Directorate ships run advanced optics,\n"
-        "long-range sensors, and Precursor blueprints our Orion cousins never even saw."
+        "DRIFT HOSTILES & PATROL ZONES: Do not mistake the Pale Drift for a quiet museum, Captain.\n"
+        "Static Cult raiders prowl the rim near <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>,\n"
+        "Korrak Syndicate claim-jumpers ambush ore-laden ships in deep space, Iron Penitent dreadnoughts\n"
+        "guard their quarantine corridors, and Stillness Void-Shards hunt loud ships whenever your Echo climbs!"
     ),
     "OK_BUY_ALIEN_RACE_2": (
         "THE STATIC CULT & HIJACK JAMMER: Out at <% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>\n"
@@ -283,10 +283,10 @@ KRELL_WAVE1_OVERRIDES = {
         "blindly -- decode its carrier wave first to learn why they fear loud signals!"
     ),
     "OK_BUY_ALIEN_RACE_3": (
-        "PRISM-DIAMOND & OBSIDIAN BLACK WORLDS: Beyond the ten Precursor Rainbow Beacons,\n"
-        "my Deep-Rim scanners detect eight Prism-Diamond Worlds and eight Obsidian Black Worlds\n"
-        "scattered across the Drift. Chart them for massive Credits and Lantern RU -- or unlock\n"
-        "the Prism Sovereign and Aegis Bastion flagship hulls!"
+        "RARE ANOMALOUS WORLDS: Rumors across the Drift speak of three ultra-rare planet classes --\n"
+        "Precursor Rainbow Beacons, crystalline Prism-Diamond Worlds, and light-drinking Obsidian Black Worlds.\n"
+        "Even my Guild has no map of where they hide or how many survived the Stillness. Chart them yourself\n"
+        "and sell me the verified coordinates for massive Credits and Lantern RU!"
     ),
     "OK_BUY_ALIEN_RACE_4": (
         "THE STILLNESS VOID-SHARDS: Do not mistake those obsidian warships for ordinary Ur-Quan.\n"
@@ -352,7 +352,7 @@ KRELL_WAVE1_OVERRIDES = {
         "forged Five Harmonic Anchors -- crystal chimes, neural-static wards, solar flare modulators,\n"
         "and a central Harmonic Core tuned to chaotic living thought.\n"
         "Yet even Precursor minds were too orderly, too mathematically pure: the Stillness began\n"
-        "learning their chords. Rather than go Numb, the Precursors seeded ten Rainbow Beacons as an\n"
+        "learning their chords. Rather than go Numb, the Precursors seeded shimmering Rainbow Beacons as an\n"
         "evacuation breadcrumb trail -- and left the Lattice Architects asleep at the Forge to wait for\n"
         "a louder, messier heir."
     ),
@@ -364,11 +364,11 @@ KRELL_WAVE1_OVERRIDES = {
         "chaotic young species on Earth, praying human mental static could one day shatter the Stillness."
     ),
     "OK_BUY_HISTORY_8": (
-        "THE ELEVENTH RAINBOW WORLD: Every Melnorme Guild Master knows there are ten Rainbow Worlds\n"
-        "charted in the Orion Arm -- Precursor beacons humming on an undeciphered harmonic scale.\n"
-        "Yet my Bridge-Ship's encrypted chart reveals an eleventh frequency pointing *beyond* the far rim\n"
-        "of the Pale Drift. Seal the Threshold, Captain, and we won't merely reopen the Long Door to Sol --\n"
-        "we may finally learn where the Precursors went."
+        "THE LOST RAINBOW TRAIL: Guild folklore speaks of ancient Rainbow Beacons scattered across\n"
+        "uncharted spiral arms, humming on an undeciphered Precursor harmonic scale.\n"
+        "Nobody in my Directorate knows how many still survive out here in the Pale Drift -- which is\n"
+        "why every verified beacon survey you bring me commands top Guild prices. Seal the Threshold,\n"
+        "Captain, and we may finally learn where the Precursors went."
     ),
     "INFO_ALL_GONE": (
         "Remarkable! You have purchased every verified secret in my Pale Drift vault, Captain.\n"
@@ -413,7 +413,7 @@ KRELL_WAVE1_OVERRIDES = {
     ),
     "NEW_TECH_6": (
         "Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay and unlocks\n"
-        "Rift Compression Tanks at The Lantern! Pair it with an Arilou Drift Refinery for deep runs."
+        "Rift Compression Tanks at The Lantern, upgrading your Starmap with Safe Return fuel rings!"
     ),
     "NEW_TECH_7": (
         "Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner\n"
@@ -424,8 +424,8 @@ KRELL_WAVE1_OVERRIDES = {
         "on unstable Rift worlds."
     ),
     "NEW_TECH_9": (
-        "Blueprint: Phase-Lock AI Matrix -- bends your Singularity Lances, Hellfire Plasma orbs,\n"
-        "and even your thrown Antimatter Bombs straight onto evasive Void-Shards!"
+        "Blueprint: Phase-Lock AI & Precursor Astrolabe -- bends your cannons onto evasive foes\n"
+        "AND upgrades your in-game Starmap with a 240-ly Anomaly Resonance Scanner for rare worlds!"
     ),
     "NEW_TECH_10": (
         "Lander Retrofit: Faraday Storm Coating -- grounds violent atmospheric lightning strikes\n"
@@ -440,8 +440,8 @@ KRELL_WAVE1_OVERRIDES = {
         "solar-crimson plasma orbs that detonate on impact into a 4-way Plasma Shrapnel Nova!"
     ),
     "NEW_TECH_13": (
-        "Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen\n"
-        "by double AND boosts shipboard Cargo Fuel Refining by 50 percent across all 8 mineral tiers!"
+        "Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen,\n"
+        "boosts Cargo Fuel Refining by 50 percent, and enables Astrolabe Mk I Supergiant beacons!"
     ),
     "OK_BUY_NEW_TECH_1": (
         "Singularity Lance blueprints transmitted to the Lantern! Watch those twin impact sparks\n"
@@ -463,7 +463,7 @@ KRELL_WAVE1_OVERRIDES = {
     ),
     "OK_BUY_NEW_TECH_6": (
         "Quasi-Cell Fuel Pod blueprints delivered to Caretaker Laleel's dockyard! Twice the fuel\n"
-        "capacity plus full-spectrum Cargo refining in the field!"
+        "capacity plus Rift Compression Tanks -- pair them with an Arilou Drift Refinery for deep runs!"
     ),
     "OK_BUY_NEW_TECH_7": (
         "Rapid-cycle stunners calibrated! Your landers will bag evasive Drift wildlife before it\n"
@@ -474,8 +474,8 @@ KRELL_WAVE1_OVERRIDES = {
         "scrambling your crew's lunch."
     ),
     "OK_BUY_NEW_TECH_9": (
-        "Phase-Lock AI schematics sent! Guild tip: three modules give razor-sharp tracking on\n"
-        "every plasma orb and Antimatter Bomb you launch."
+        "Phase-Lock AI and Precursor Astrolabe schematics sent! Install a Tracking Matrix or Deep-Space\n"
+        "Scan Array at The Lantern to detect uncharted rare-world anomalies right on your Starmap!"
     ),
     "OK_BUY_NEW_TECH_10": (
         "Superconductive Faraday glaze applied to every lander! Lightning strikes should now bounce\n"
@@ -491,7 +491,7 @@ KRELL_WAVE1_OVERRIDES = {
     ),
     "OK_BUY_NEW_TECH_13": (
         "Veshari Resonance Core blueprints uploaded to the Lantern! Your Vanguard Mk II's\n"
-        "reactors will sing like a cathedral bell -- the Stillness is going to hate it."
+        "reactors will sing like a cathedral bell -- and your Starmap will light up every Supergiant!"
     ),
     "CHARITY": (
         "My scanners show your hull is stripped bare -- nothing left even worth salvaging.\n"
@@ -502,7 +502,7 @@ KRELL_WAVE1_OVERRIDES = {
     "NEW_TECH_ALL_GONE": (
         "That empties my entire Precursor and Guild blueprint vault, Captain!\n"
         "Your Vanguard is now better outfitted than half the fleets that fought the Orion War.\n"
-        "Go seal that Threshold -- and send my regards to the Eleventh Rainbow World!"
+        "Go seal that Threshold -- and bring back word of whatever lies beyond the Rainbow Trail!"
     ),
     "we_are_from_alliance": (
         "We hail in peace, representing <% comm.getPhrase(\"name_\" .. (state.prop.get(\"NEW_ALLIANCE_NAME\") + 1)) %>."

@@ -389,6 +389,34 @@ check_hyperspace_encounter (void)
 
 					SET_GAME_STATE (BROADCASTER_RESPONSE, 1);
 				}
+				else if (Type == BLACK_URQUAN_SHIP && !optNoHQEncounters)
+				{
+					/* Pale Drift 11.2: High-Echo flagships (Echo >= 6) draw Void-Shard
+					 * hunter packs anywhere in deep HyperSpace beyond 110 units of The Lantern! */
+					int echoLvl = PD5_GetEchoLevel ();
+					if (echoLvl >= 6)
+					{
+						SIZE sdx = universe.x - plot_map[SOL_DEFINED].star_pt.x;
+						SIZE sdy = universe.y - plot_map[SOL_DEFINED].star_pt.y;
+						if (sdx < 0) sdx = -sdx;
+						if (sdy < 0) sdy = -sdy;
+						if ((DWORD)sdx * (DWORD)sdx + (DWORD)sdy * (DWORD)sdy
+								>= (DWORD)1100 * 1100)
+						{
+							SIZE fdx = universe.x - FleetPtr->loc.x;
+							SIZE fdy = universe.y - FleetPtr->loc.y;
+							if (fdx < 0) fdx = -fdx;
+							if (fdy < 0) fdy = -fdy;
+							if ((DWORD)fdx * (DWORD)fdx + (DWORD)fdy * (DWORD)fdy
+									>= (DWORD)encounter_radius * (DWORD)encounter_radius)
+							{
+								encounter_radius = (MAX_X_UNIVERSE + 1) << 1;
+								percent = (COUNT)((echoLvl - 5) * 4);
+								encounter_flags = ONE_SHOT_ENCOUNTER;
+							}
+						}
+					}
+				}
 			}
 			else /* encounter_radius == infinity */
 			{
@@ -397,9 +425,17 @@ check_hyperspace_encounter (void)
 				encounter_radius = (MAX_X_UNIVERSE + 1) << 1;
 				if (Type == SLYLANDRO_SHIP)
 				{
+					SIZE sdx = universe.x - plot_map[SOL_DEFINED].star_pt.x;
+					SIZE sdy = universe.y - plot_map[SOL_DEFINED].star_pt.y;
+					if (sdx < 0) sdx = -sdx;
+					if (sdy < 0) sdy = -sdy;
 					encounter_flags = ONE_SHOT_ENCOUNTER;
-					if (!GET_GAME_STATE (STARBASE_AVAILABLE))
-						percent = 100;
+					/* Keep an 85-unit safe buffer around The Lantern and wait until
+					 * the captain has visited Caretaker Laleel before drones hunt. */
+					if (!GET_GAME_STATE (STARBASE_AVAILABLE)
+							|| (DWORD)sdx * (DWORD)sdx + (DWORD)sdy * (DWORD)sdy
+								< (DWORD)850 * 850)
+						percent = 0;
 					else
 						percent *= GET_GAME_STATE (SLYLANDRO_MULTIPLIER);
 

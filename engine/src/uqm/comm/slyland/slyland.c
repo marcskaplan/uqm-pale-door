@@ -51,55 +51,15 @@ static LOCDATA slylandro_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	SLYLAND_CONVERSATION_PHRASES, /* PlayerPhrases */
-	6, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
+	0, /* NumAnimations (Pale Drift custom 4-frame probe.ani) */
+	{ /* AlienAmbientArray (unused) */
 		{
-			1, /* StartIndex */
-			9, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 40, 0, /* FrameRate */
-			0, ONE_SECOND * 3, /* RestartRate */
-			(1 << 3) /* BlockMask */
-		},
-		{
-			10, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 40, 0, /* FrameRate */
-			0, ONE_SECOND * 3, /* RestartRate */
-			(1 << 4) /* BlockMask */
-		},
-		{
-			18, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 40, 0, /* FrameRate */
-			0, ONE_SECOND * 3, /* RestartRate */
-			(1 << 5) /* BlockMask */
-		},
-		{
-			26, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 40, 0, /* FrameRate */
-			0, ONE_SECOND * 3, /* RestartRate */
-			(1 << 0) /* BlockMask */
-		},
-		{
-			34, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 40, 0, /* FrameRate */
-			0, ONE_SECOND * 3, /* RestartRate */
-			(1 << 1) /* BlockMask */
-		},
-		{
-			42, /* StartIndex */
-			9, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 40, 0, /* FrameRate */
-			0, ONE_SECOND * 3, /* RestartRate */
-			(1 << 2) /* BlockMask */
+			0, /* StartIndex */
+			0, /* NumFrames */
+			0, /* AnimFlags */
+			0, 0, /* FrameRate */
+			0, 0, /* RestartRate */
+			0 /* BlockMask */
 		},
 	},
 	{ /* AlienTransitionDesc - empty */
@@ -110,12 +70,12 @@ static LOCDATA slylandro_desc =
 		0, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	{ /* AlienTalkDesc - empty */
-		0, /* StartIndex */
-		0, /* NumFrames */
+	{ /* AlienTalkDesc - 4-frame custom probe.ani talking pulse */
+		1, /* StartIndex */
+		3, /* NumFrames */
 		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
+		ONE_SECOND / 15, 0, /* FrameRate */
+		ONE_SECOND / 12, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
 	&probe_numbers_english, /* AlienNumberSpeech - default */
@@ -406,15 +366,15 @@ CombatIsInevitable (RESPONSE_REF R)
 				{
 					SIZE dx, dy;
 
-					// Probe's coordinate system is +/-{Y,X} relative to home
-					// If homeworld X or Y are < 5000, we will flip the sign
+					// Probe's coordinate system is +/-{Y,X} relative to Beta Blueflash origin
+					// If origin X or Y are < 5000, we will flip the sign
 					// (and always say Y before X)
-					dx = (plot_map[SLYLANDRO_DEFINED].star_pt.x -
+					dx = (plot_map[DESTROYED_STARBASE_DEFINED].star_pt.x -
 							LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x))) *
-							(plot_map[SLYLANDRO_DEFINED].star_pt.x > 5000 ? 1 : -1);
-					dy = (plot_map[SLYLANDRO_DEFINED].star_pt.y -
+							(plot_map[DESTROYED_STARBASE_DEFINED].star_pt.x > 5000 ? 1 : -1);
+					dy = (plot_map[DESTROYED_STARBASE_DEFINED].star_pt.y -
 							LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y))) *
-							(plot_map[SLYLANDRO_DEFINED].star_pt.y > 5000 ? 1 : -1);
+							(plot_map[DESTROYED_STARBASE_DEFINED].star_pt.y > 5000 ? 1 : -1);
 
 					NPCPhrase (THIS_IS_PROBE_40);
 					sayCoord (dy);

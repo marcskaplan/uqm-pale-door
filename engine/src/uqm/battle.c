@@ -355,22 +355,15 @@ UpdateHyperRegionMusic (void)
 	if (BattleRef == 0)
 		return;
 
-	/* Pale Drift 10.0: Rotate Under-Space ambient themes smoothly over time */
+	/* Pale Drift 11.2: Rotate Under-Space ambient themes with a 3-second silent pause */
 	if (inUnderSpace () && inHSpace == 3)
 	{
+		if (PD10_PollMusicSwitch (PD10_SWITCH_UNDER, &BattleRef))
+			return;
 		if (PD10_MusicShouldRotate (PD10_UNDER_ROTATE_TICKS))
 		{
 			const char *nextKey = PD10_PickNextUnderMusicKey (PD10_GetCurrentMusicKey ());
-			MUSIC_REF nextRef = LoadMusic (nextKey);
-			if (nextRef)
-			{
-				StopMusic ();
-				DestroyMusic (BattleRef);
-				BattleRef = nextRef;
-				FadeMusic (0, 0);
-				PlayMusicResume (BattleRef, NORMAL_VOLUME);
-				PD10_MusicNoteRotated (nextKey);
-			}
+			PD10_QueueMusicSwitch (PD10_SWITCH_UNDER, nextKey, TRUE);
 		}
 		return;
 	}
@@ -382,42 +375,31 @@ UpdateHyperRegionMusic (void)
 		int nextRegion = GetPaleDoorHyperRegion ();
 		const char *nextKey = NULL;
 		BOOLEAN rotated = FALSE;
-		MUSIC_REF nextRef;
 
 		if (nextRegion != curHyperRegion)
 		{
 			nextKey = GetHyperRegionMusicKey (nextRegion);
 			curHyperRegion = nextRegion;
+			PD10_QueueMusicSwitch (PD10_SWITCH_HYPER, nextKey, FALSE);
+			return;
 		}
-		else if (PD10_MusicShouldRotate (PD10_HYPER_ROTATE_TICKS))
+
+		if (PD10_PollMusicSwitch (PD10_SWITCH_HYPER, &BattleRef))
+			return;
+
+		if (PD10_MusicShouldRotate (PD10_HYPER_ROTATE_TICKS))
 		{
 			nextKey = PD10_PickNextHyperMusicKey (curHyperRegion, PD10_GetCurrentMusicKey ());
 			rotated = TRUE;
+			PD10_QueueMusicSwitch (PD10_SWITCH_HYPER, nextKey, rotated);
 		}
-		else
-		{
-			return;
-		}
-
-		nextRef = LoadMusic (nextKey);
-		if (!nextRef)
-			return;
-
-		StopMusic ();
-		DestroyMusic (BattleRef);
-		BattleRef = nextRef;
-		FadeMusic (0, 0);
-		PlayMusicResume (BattleRef, NORMAL_VOLUME);
-		if (rotated)
-			PD10_MusicNoteRotated (nextKey);
-		else
-			PD10_MusicNoteStarted (nextKey);
 	}
 }
 
 void
 FreeBattleSong (void)
 {
+	PD10_CancelPendingSwitch ();
 	DestroyMusic (BattleRef);
 	BattleRef = 0;
 	curHyperRegion = -1;

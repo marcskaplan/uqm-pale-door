@@ -916,6 +916,7 @@ FreeSolarSys (void)
 	DestroyDrawable (ReleaseDrawable (SolarSysFrame));
 	SolarSysFrame = NULL;
 	
+	PD10_CancelPendingSwitch ();
 	StopMusic ();
 
 	if (optTexturedPlanets)

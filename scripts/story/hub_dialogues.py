@@ -677,58 +677,52 @@ ARILOU_OVERRIDES = {
 
 MELNORME_OVERRIDES = {
     "HELLO_NOW_DOWN_TO_BUSINESS_1": (
-        "Ah! The lone human vessel that just crossed the Pale Door!\n"
-        "I am Trader Krell, Senior Bridge-Trader of the Melnorme Guild's Deep-Rim Branch.\n"
-        "Notice my sleeker Bridge-Ship and advanced optics? Our Guild spans vast stretches of the galaxy --\n"
-        "the modest trading skiffs Earth met in Orion were merely a frontier outpost.\n"
-        "Now, forty thousand light-years from Sol, shall we talk Bridge Credits?"
+        "Ah -- the lone human vessel that just crossed the Pale Door!\n"
+        "I am Trader Krell, Bridge-Trader of the Melnorme Deep-Rim Directorate.\n"
+        "Forty thousand light-years from Sol, good intelligence and spare propellant are worth\n"
+        "their weight in gold. Shall we open an account and talk business?"
     ),
     "HELLO_NOW_DOWN_TO_BUSINESS_2": (
-        "Greetings, Captain of the Vanguard! Trader Krell of the Deep-Rim Melnorme Directorate.\n"
-        "Our Guild is far larger and more widely traveled than humanity ever saw near Sol --\n"
-        "and out here in the Pale Drift, information remains the finest currency in any galaxy.\n"
-        "Care to inspect my Bridge-Ship inventory?"
+        "Back again, Captain? My Bridge-Ship's vaults are open and my ledgers are freshly balanced.\n"
+        "Whenever you're ready to trade, just say the word."
     ),
     "HELLO_NOW_DOWN_TO_BUSINESS_3": (
-        "Well met beyond the Pale Door! Trader Krell here -- Senior Deep-Rim Melnorme franchise.\n"
-        "Our vessels out here carry far more advanced Precursor archives than our Orion-Arm cousins!\n"
-        "Bring me biological scans or Rare World coordinates, and I will unlock exotic tech blueprints\n"
-        "and exact star coordinates across the entire Pale Drift!"
+        "Well met beyond the Pale Door, Captain! Bring me fresh biological specimens or verified\n"
+        "surveys of uncharted rare worlds, and I'll trade you Precursor blueprints, fuel, and Drift intel."
     ),
     "KNOW_OF_YOU": (
-        "Of course I recognize a Precursor cruiser! The Melnorme are a vast galaxy-spanning race\n"
-        "spread across multiple spiral arms, far beyond the frontier traders Earth met during the war.\n"
-        "My Deep-Rim Directorate Bridge-Ship carries upgraded optics and long-range sensors --\n"
-        "and watching your rebuilt Vanguard tear through the Pale Door alone was unforgettable!"
+        "No need for formal introductions, Captain -- my long-range scopes logged your Precursor hull\n"
+        "the instant the Pale Door snapped shut behind you. A solitary veteran flagship surviving that\n"
+        "crossing is front-page news on every trade frequency out here!"
     ),
     "how_know": "You're Melnorme -- yet your Bridge-Ship and gear look far more advanced than in Orion!",
     "KNOW_BECAUSE": (
-        "Sharp eyes, Captain! Humanity only ever encountered our modest Orion-Arm trading skiffs.\n"
-        "The Melnorme Trader Guild spans tens of thousands of light-years across the galaxy,\n"
-        "and our Deep-Rim Directorate mapped these QuasiSpace spurs long before your rift opened.\n"
-        "Out here we fly next-generation Bridge-Ships -- and stock far rarer Precursor blueprints!"
+        "Sharp eyes, Captain! Humanity only ever encountered our modest Orion-Arm frontier skiffs.\n"
+        "The Melnorme Trader Guild spans tens of thousands of light-years across multiple spiral arms,\n"
+        "and our Deep-Rim Directorate flies next-generation Bridge-Ships stocked with far rarer\n"
+        "Precursor blueprints than our Orion cousins ever handled."
     ),
-    "what_about_yourselves": "How far does the Melnorme Guild reach -- and what do you know about the Drift?",
+    "what_about_yourselves": "What keeps a Melnorme trader operating out here in the Pale Drift?",
     "NO_TALK_ABOUT_OURSELVES": (
-        "Our Guild spreads across spiral arms Earth never charted, Captain -- trade routes older\n"
-        "than human spaceflight! Most Deep-Rim Guild secrets cost Bridge Credits, of course,\n"
-        "yet I will tell you one thing gratis: our senior archivists have whispered for centuries\n"
-        "about ten Rainbow Beacons leading past this cluster to an Eleventh Beacon!"
+        "Strict Guild confidentiality bars me from opening our balance sheets for free, Captain.\n"
+        "Let's just say this uncharted sector is rich in strange lifeforms and forgotten Precursor\n"
+        "engineering -- and our archivists pay handsomely for verified surveys of rare worlds\n"
+        "no Guild vessel has ever charted. Earn some Credits and we can talk deeper secrets."
     ),
     "HELLO_AND_DOWN_TO_BUSINESS_1": "Welcome back to Krell's Bridge-Ship! Ready to trade Drift data for Precursor tech?",
     "HELLO_AND_DOWN_TO_BUSINESS_2": "Ah, my favorite noisy customer! The Stillness hasn't dulled your appetite for bargains, I hope?",
     "HELLO_AND_DOWN_TO_BUSINESS_3": "Greetings, Captain! Fresh Pale Drift charts and rare Anchor telemetry await.",
-    "HELLO_AND_DOWN_TO_BUSINESS_4": "Trader Krell at your service! Still collecting biological scans and Rare World coordinates?",
+    "HELLO_AND_DOWN_TO_BUSINESS_4": "Trader Krell at your service! Still collecting biological scans and rare world surveys?",
     "HELLO_AND_DOWN_TO_BUSINESS_5": "Well met in the mist, Captain! Let us balance our Bridge Credit ledgers.",
     "TRADING_INFO": (
-        "I buy Pale Drift bio-scans plus all twenty-six rare survey worlds!\n"
-        "Ten Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.\n"
-        "Eight Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.\n"
-        "Eight Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.\n"
-        "Open Rare Worlds for clues and RU exchange -- or Ship Blueprints to browse hull designs!"
+        "I buy Pale Drift bio-scans plus verified coordinates of any rare anomalous worlds you find!\n"
+        "Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.\n"
+        "Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.\n"
+        "Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.\n"
+        "I don't know where they hide or how many exist -- that's why I pay explorers like you to find them!"
     ),
     "BUY_OR_SELL": "Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?",
-    "FRIENDLY_GOODBYE": "Safe jumps through the Pale Drift, Captain -- and keep an eye out for that Eleventh Rainbow World!",
+    "FRIENDLY_GOODBYE": "Safe jumps through the Pale Drift, Captain -- bring me fresh bio-scans and rare world surveys!",
     "name_1": "The Pale Watch",
     "name_2": "The Lantern Accord",
     "name_3": "The Resonance Fleet",
@@ -799,8 +793,8 @@ MELNORME_OVERRIDES = {
     ),
     "OK_BUY_HISTORY_1": (
         "PRECURSOR EVACUATION TRAIL: Two hundred thousand years ago, the Precursors did not vanish by whim.\n"
-        "They detected the first hairline fracture into Below and seeded ten Rainbow Beacons across space --\n"
-        "leading outward toward an Eleventh Rainbow World beyond the Pale Drift."
+        "They detected the first hairline fracture into Below and seeded shimmering Rainbow Beacons across\n"
+        "uncharted space -- an evacuation trail pointing beyond the far rim of the Pale Drift."
     ),
     "OK_BUY_HISTORY_2": (
         "THE VOICE OF BELOW: Unlike conquering empires, the Stillness does not want territory or slaves.\n"

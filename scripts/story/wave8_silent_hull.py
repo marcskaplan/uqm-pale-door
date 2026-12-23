@@ -244,7 +244,7 @@ WAVE8_DIALOGUE_OVERLAYS = {
             "...Set the ring on the table, Captain Reyes. Let me turn the kettle\n"
             "off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'\n\n"
             "Yes. About a year after you shattered the Sa-Matra, pieces of your\n"
-            "original Vanguard fell straight through the cracked floor of\n"
+            "original Vindicator fell straight through the cracked floor of\n"
             "QuasiSpace and froze in the Amber Graveyard. I was Warden Four back\n"
             "then. I went down in an unshielded skiff, pulled your bridge signet\n"
             "off the amber shelf, and stamped Order 44-Null over the whole incident\n"

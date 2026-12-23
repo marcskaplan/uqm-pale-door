@@ -90,6 +90,7 @@ extern Color PD8_GetModuleAccentColor (BYTE id);
 extern const char *PD8_GetModuleInstallMsg (BYTE id);
 extern BYTE PD8_NextOutfitModule (BYTE cur, int dir, COUNT slotIndex);
 extern int PD8_GetTotalHullModules (void);
+extern int PD8_GetAstrolabeLevel (void);
 
 #if defined(__cplusplus)
 }

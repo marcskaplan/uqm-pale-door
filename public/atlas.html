@@ -17,6 +17,7 @@
       --violet: #c084fc;
       --emerald: #34d399;
       --rose: #fb7185;
+      --orange: #fb923c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; overflow: hidden; }
@@ -28,55 +29,60 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      user-select: none;
     }
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      background: rgba(8, 12, 28, 0.92);
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(8, 12, 28, 0.94);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 30;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-dot {
-      width: 14px; height: 14px; border-radius: 50%;
+      width: 13px; height: 13px; border-radius: 50%;
       background: radial-gradient(circle, #fde68a, #f59e0b 65%, transparent);
       box-shadow: 0 0 12px #fbbf24;
+      flex-shrink: 0;
     }
-    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
-    .brand p { font-size: 12px; color: var(--muted); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
       text-decoration: none; cursor: pointer; border: 1px solid var(--border);
       background: var(--panel-2); color: var(--text); transition: 0.15s ease;
     }
     .btn:hover { border-color: rgba(148, 163, 184, 0.55); background: #182348; }
+    .btn.active { border-color: var(--emerald); color: #d1fae5; background: rgba(16, 185, 129, 0.22); }
     .btn-gold { border-color: rgba(251, 191, 36, 0.5); color: #fde68a; background: rgba(251, 191, 36, 0.12); }
     .btn-cyan { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+    .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
     .layout {
       flex: 1;
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 356px 1fr;
       min-height: 0;
       overflow: hidden;
     }
     @media (max-width: 960px) {
       html, body { height: auto; overflow: auto; }
       .layout { grid-template-columns: 1fr; overflow: visible; }
-      aside { max-height: 46vh; }
-      main { height: 65vh; }
+      aside { max-height: 45vh; }
+      main { height: 70vh; }
+      .minimap-wrap { display: none; }
     }
 
     aside {
-      background: rgba(10, 15, 32, 0.94);
+      background: rgba(10, 15, 32, 0.95);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -85,43 +91,58 @@
       overflow: hidden;
     }
     .controls {
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
+    .search-row { display: flex; gap: 6px; align-items: center; }
     .search-box {
-      width: 100%;
-      padding: 8px 11px;
+      flex: 1;
+      padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #060a18;
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
+      user-select: text;
     }
     .search-box:focus { border-color: var(--cyan); }
+    .sort-select {
+      padding: 7px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #060a18;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
     .filters { display: flex; flex-wrap: wrap; gap: 5px; }
     .pill {
-      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      padding: 4px 8.5px; border-radius: 999px; font-size: 11px; font-weight: 600;
       border: 1px solid var(--border); background: #0a1024; color: var(--muted);
       cursor: pointer; transition: 0.15s;
     }
-    .pill.active { color: #fff; background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); }
+    .pill:hover { border-color: rgba(148, 163, 184, 0.5); color: #e2e8f0; }
+    .pill.active { color: #fff; background: rgba(56, 189, 248, 0.24); border-color: var(--cyan); }
     .pill[data-filter="diamond"].active { background: rgba(56, 189, 248, 0.28); border-color: #67e8f9; color: #cffafe; }
     .pill[data-filter="black"].active { background: rgba(192, 132, 252, 0.26); border-color: #c084fc; color: #f3e8ff; }
     .pill[data-filter="rainbow"].active { background: rgba(251, 191, 36, 0.24); border-color: #fbbf24; color: #fef3c7; }
     .pill[data-filter="plot"].active { background: rgba(52, 211, 153, 0.24); border-color: #34d399; color: #d1fae5; }
     .pill[data-filter="krell"].active { background: rgba(251, 146, 60, 0.24); border-color: #fb923c; color: #ffedd5; }
+    .pill[data-filter="visited"].active { background: rgba(250, 204, 21, 0.22); border-color: #facc15; color: #fef9c3; }
 
     .stats-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       font-size: 11px; text-align: center;
     }
     .stat-box {
       background: rgba(15, 23, 48, 0.85); border: 1px solid var(--border);
-      border-radius: 7px; padding: 5px 4px;
+      border-radius: 7px; padding: 4px 4px;
     }
     .stat-box strong { display: block; font-size: 13px; color: #fff; }
     .stat-box span { color: var(--muted); font-size: 10px; }
@@ -129,27 +150,30 @@
     .star-list {
       flex: 1;
       overflow-y: auto;
-      padding: 8px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     .star-row {
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 8px;
       border: 1px solid transparent;
-      background: rgba(15, 23, 46, 0.58);
+      background: rgba(15, 23, 46, 0.56);
       cursor: pointer;
       transition: 0.12s;
     }
-    .star-row:hover { border-color: rgba(148, 163, 184, 0.35); background: rgba(24, 35, 68, 0.82); }
-    .star-row.selected { border-color: var(--cyan); background: rgba(14, 116, 144, 0.25); }
-    .star-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .star-name { font-weight: 700; font-size: 13px; color: #f8fafc; }
-    .star-coord { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--gold); }
-    .star-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .star-row:hover { border-color: rgba(148, 163, 184, 0.35); background: rgba(24, 35, 68, 0.85); }
+    .star-row.selected { border-color: var(--cyan); background: rgba(14, 116, 144, 0.28); }
+    .star-row.is-origin { border-left: 3px solid var(--emerald); }
+    .star-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .star-name { font-weight: 700; font-size: 12.5px; color: #f8fafc; }
+    .star-coord { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--gold); white-space: nowrap; }
+    .star-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .dist-tag { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #7dd3fc; margin-left: 5px; }
+
     .badge {
-      display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;
+      display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 9.5px; font-weight: 700;
       margin-right: 4px; text-transform: uppercase; letter-spacing: 0.03em;
     }
     .b-diamond { background: rgba(34, 211, 238, 0.22); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.45); }
@@ -159,6 +183,7 @@
     .b-krell { background: rgba(251, 146, 60, 0.22); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.45); }
     .b-static { background: rgba(148, 163, 184, 0.20); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.45); }
     .b-cool { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .b-visited { background: rgba(250, 204, 21, 0.22); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.48); }
 
     main {
       position: relative;
@@ -179,60 +204,182 @@
     #atlas-canvas:active { cursor: grabbing; }
 
     .map-overlay-top {
-      position: absolute; top: 12px; left: 12px; right: 12px;
+      position: absolute; top: 10px; left: 10px; right: 10px;
       pointer-events: none;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      display: flex; flex-direction: column; gap: 7px;
+      z-index: 10;
     }
-    .legend {
+    .nav-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .sector-jumps {
       pointer-events: auto;
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
       background: rgba(7, 11, 26, 0.88);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
-      display: flex; flex-wrap: wrap; gap: 10px 14px;
+      padding: 5px 8px;
+      backdrop-filter: blur(6px);
+    }
+    .jump-btn {
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      border: 1px solid transparent; background: rgba(24, 35, 68, 0.65); color: #cbd5e1;
+      cursor: pointer; transition: 0.12s;
+    }
+    .jump-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(14, 116, 144, 0.35); }
+    .jump-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(251, 191, 36, 0.18); }
+
+    .map-tools {
+      pointer-events: auto;
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+      background: rgba(7, 11, 26, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      backdrop-filter: blur(6px);
+    }
+    .tool-label { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-right: 2px; }
+    .ring-select {
+      background: #060a18; color: #7dd3fc; border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .zoom-btn {
+      min-width: 28px; height: 26px; padding: 0 7px; border-radius: 6px;
+      border: 1px solid var(--border); background: rgba(15, 23, 48, 0.92);
+      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .zoom-btn:hover { border-color: var(--cyan); color: #7dd3fc; }
+    .zoom-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(251, 191, 36, 0.16); }
+
+    .legend {
+      pointer-events: auto;
+      align-self: flex-start;
+      background: rgba(7, 11, 26, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      display: flex; flex-wrap: wrap; gap: 6px 13px;
       font-size: 11px; color: #cbd5e1;
       backdrop-filter: blur(6px);
     }
-    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
-    .leg-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .legend.hidden { display: none; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-    .zoom-controls {
+    /* Bottom-left Minimap & Live Telemetry HUD */
+    .bottom-left-hud {
+      position: absolute; bottom: 12px; left: 12px;
+      display: flex; flex-direction: column; gap: 6px;
+      z-index: 12; pointer-events: none;
+    }
+    .cursor-hud {
       pointer-events: auto;
-      display: flex; gap: 6px;
+      background: rgba(7, 11, 26, 0.90);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      color: #93c5fd;
+      backdrop-filter: blur(6px);
+      display: flex; gap: 10px; align-items: center;
     }
-    .zoom-btn {
-      width: 32px; height: 32px; border-radius: 8px;
-      border: 1px solid var(--border); background: rgba(10, 15, 32, 0.9);
-      color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    .zoom-btn:hover { border-color: var(--cyan); }
-
-    .inspector {
-      position: absolute; bottom: 14px; right: 14px; width: min(390px, calc(100% - 28px));
-      background: rgba(9, 14, 30, 0.94);
+    .minimap-wrap {
+      pointer-events: auto;
+      position: relative;
+      width: 150px; height: 150px;
+      background: rgba(5, 9, 22, 0.94);
       border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+      cursor: crosshair;
+    }
+    #minimap-canvas { width: 100%; height: 100%; display: block; }
+    .minimap-tag {
+      position: absolute; top: 3px; left: 6px;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+      color: rgba(148, 163, 184, 0.72); pointer-events: none;
+    }
+
+    /* Floating Hover Tooltip */
+    .hover-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 25;
+      max-width: 260px;
+      background: rgba(8, 13, 29, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 9px;
+      padding: 8px 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      font-size: 11.5px;
+      display: none;
+    }
+    .hover-tooltip .tt-title { font-weight: 700; color: #fff; font-size: 12.5px; }
+    .hover-tooltip .tt-coord { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--gold); margin-top: 1px; }
+    .hover-tooltip .tt-meta { color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .hover-tooltip .tt-fuel { color: #6ee7b7; margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; }
+
+    /* Bottom-right Inspector + Route Planner + Captain Notes */
+    .inspector {
+      position: absolute; bottom: 12px; right: 12px; width: min(410px, calc(100% - 24px));
+      background: rgba(9, 14, 30, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      padding: 13px 15px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(8px);
+      z-index: 15;
+      max-height: 58vh;
+      overflow-y: auto;
+      user-select: text;
     }
-    .inspector h2 { font-size: 16px; color: #fff; margin-bottom: 2px; display: flex; justify-content: space-between; align-items: baseline; }
-    .inspector .coords { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--gold); }
-    .inspector .meta { font-size: 12px; color: var(--muted); margin: 5px 0 9px; line-height: 1.45; }
+    .inspector h2 {
+      font-size: 15.5px; color: #fff; margin-bottom: 3px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    }
+    .inspector .coords { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--gold); white-space: nowrap; }
+    .inspector .meta { font-size: 11.8px; color: var(--muted); margin: 5px 0 8px; line-height: 1.45; }
     .inspector .reward {
-      font-size: 12px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
+      font-size: 11.5px; color: #fde68a; background: rgba(251, 191, 36, 0.11);
       border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 7px;
-      padding: 6px 9px; margin-bottom: 9px;
+      padding: 5px 8px; margin-bottom: 8px;
     }
-    .planet-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .route-box {
+      background: rgba(14, 116, 144, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .route-box strong { color: #7dd3fc; }
+    .route-qs { color: #a7f3d0; font-size: 11px; margin-top: 3px; }
+    .ins-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 8px; }
+    .note-input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #060a18;
+      color: var(--text);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .note-input:focus { border-color: var(--gold); }
+    .planet-chips { display: flex; flex-wrap: wrap; gap: 4px; }
     .p-chip {
-      font-size: 11px; padding: 3px 7px; border-radius: 6px;
+      font-size: 10.5px; padding: 2.5px 6.5px; border-radius: 6px;
       background: rgba(30, 41, 75, 0.85); border: 1px solid var(--border); color: #e2e8f0;
     }
     .p-chip.rare { border-color: #67e8f9; color: #cffafe; background: rgba(8, 145, 178, 0.28); font-weight: 600; }
     .p-chip.obsidian { border-color: #c084fc; color: #f3e8ff; background: rgba(126, 34, 206, 0.32); font-weight: 600; }
     .p-chip.rainbow { border-color: #fbbf24; color: #fef3c7; background: rgba(217, 119, 6, 0.32); font-weight: 600; }
     .p-chip.rich { border-color: #34d399; color: #d1fae5; background: rgba(16, 185, 129, 0.22); }
+    .kbd-hint { font-size: 10px; color: rgba(148, 163, 184, 0.68); margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -241,11 +388,12 @@
       <div class="brand-dot"></div>
       <div>
         <h1>Stillness Frontier Star Atlas</h1>
-        <p>UQM: Beyond the Pale Door 10.0 · Live Seed 215908 · All 502 Systems, 26 Rare Worlds &amp; Story Hubs</p>
+        <p>UQM: Beyond the Pale Door 11.2 · Live Seed 215908 · Interactive Navigation Deck &amp; Fuel Route Planner</p>
       </div>
     </div>
     <div class="header-actions">
-      <a class="btn btn-cyan" href="/img/stillness-frontier-atlas.png" download="Stillness_Frontier_Star_Atlas_Seed_215908.png">Download High-Res PNG Map</a>
+      <button class="btn" id="btn-explorer-mode" title="Hide unvisited Rare World &amp; Story spoilers while keeping route planning, fuel rings &amp; notes">Explorer Mode: OFF</button>
+      <a class="btn btn-cyan" href="/img/stillness-frontier-atlas.png" download="Stillness_Frontier_Star_Atlas_Seed_215908.png">Download PNG Map</a>
       <a class="btn btn-gold" href="/">Launch Game</a>
     </div>
   </header>
@@ -253,17 +401,26 @@
   <div class="layout">
     <aside>
       <div class="controls">
-        <input id="search" class="search-box" type="search" placeholder="Search star, planet type (Emerald, Treasure, Diamond...), or coord..." />
+        <div class="search-row">
+          <input id="search" class="search-box" type="search" placeholder="Search star, planet type, or coord (press /)" />
+          <select id="sort-mode" class="sort-select" title="Sort star list">
+            <option value="priority">Sort: Key</option>
+            <option value="distance">Sort: Nearest</option>
+            <option value="name">Sort: A-Z</option>
+          </select>
+        </div>
         <div class="filters" id="filter-bar">
-          <button class="pill active" data-filter="cool">Highlights &amp; Cool Worlds</button>
+          <button class="pill active" data-filter="cool">Highlights</button>
           <button class="pill" data-filter="diamond">Diamond (8)</button>
           <button class="pill" data-filter="black">Black (8)</button>
           <button class="pill" data-filter="rainbow">Rainbow (10)</button>
           <button class="pill" data-filter="plot">Story &amp; Factions</button>
           <button class="pill" data-filter="krell">Trader Krell</button>
-          <button class="pill" data-filter="rich">Rich / Gem Worlds</button>
+          <button class="pill" data-filter="supergiant">Supergiants</button>
+          <button class="pill" data-filter="rich">Rich Worlds</button>
           <button class="pill" data-filter="static">Static (12)</button>
-          <button class="pill" data-filter="all">All 502 Stars</button>
+          <button class="pill" data-filter="visited">Visited (<span id="st-visited-pill">0</span>)</button>
+          <button class="pill" data-filter="all">All 502</button>
         </div>
         <div class="stats-strip" id="stats-strip">
           <div class="stat-box"><strong id="st-total">502</strong><span>Systems</span></div>
@@ -277,29 +434,77 @@
 
     <main>
       <canvas id="atlas-canvas"></canvas>
+
       <div class="map-overlay-top">
-        <div class="legend">
-          <span class="leg-item"><span class="leg-swatch" style="background:#34d399;box-shadow:0 0 6px #34d399;"></span>Story / Faction Hub</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>Prism-Diamond World (+750 Cr / +4k RU)</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#c084fc;box-shadow:0 0 6px #c084fc;"></span>Obsidian Black World (+1k Cr / +5.5k RU)</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>Rainbow World (+500 Cr / +2.5k RU)</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#fb923c;"></span>Trader Krell</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#60a5fa;border:1px solid #fff;"></span>QuasiSpace Portal</span>
-          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>Static Frontier</span>
+        <div class="nav-toolbar">
+          <div class="sector-jumps" id="sector-jumps">
+            <span class="tool-label">Jump:</span>
+            <button class="jump-btn active" data-jump="galaxy">Full Map</button>
+            <button class="jump-btn" data-jump="lantern">Lantern</button>
+            <button class="jump-btn" data-jump="still">Still Zone</button>
+            <button class="jump-btn" data-jump="chime">Chime East</button>
+            <button class="jump-btn" data-jump="foundry">Foundry</button>
+            <button class="jump-btn" data-jump="echo">Echo West</button>
+            <button class="jump-btn" data-jump="reefs">Reefs SW</button>
+            <button class="jump-btn" data-jump="nearest-krell">Nearest Krell</button>
+          </div>
+
+          <div class="map-tools">
+            <span class="tool-label">Fuel Ring:</span>
+            <select id="fuel-ring" class="ring-select" title="Draw HyperSpace 1-way &amp; Safe Round-Trip fuel rings around Route Start">
+              <option value="0">Off</option>
+              <option value="50">50 Fuel</option>
+              <option value="100" selected>100 Fuel</option>
+              <option value="150">150 Fuel</option>
+              <option value="250">250 Fuel</option>
+            </select>
+            <button class="zoom-btn" id="btn-legend-toggle" title="Toggle Legend">Legend</button>
+            <button class="zoom-btn" id="btn-zoom-in" title="Zoom In (+)">+</button>
+            <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out (-)">&minus;</button>
+            <button class="zoom-btn" id="btn-zoom-reset" title="Reset View (0)">Reset</button>
+          </div>
         </div>
-        <div class="zoom-controls">
-          <button class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
-          <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
-          <button class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="width:auto;padding:0 10px;font-size:12px;">Reset</button>
+
+        <div class="legend" id="map-legend">
+          <span class="leg-item"><span class="leg-swatch" style="background:#34d399;box-shadow:0 0 6px #34d399;"></span>Story / Faction</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>Diamond (+750Cr/+4k RU)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#c084fc;box-shadow:0 0 6px #c084fc;"></span>Black (+1kCr/+5.5k RU)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>Rainbow (+500Cr/+2.5k RU)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#fb923c;"></span>Trader Krell</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#60a5fa;border:1px solid #fff;"></span>QS Portal</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;border:1px dashed #fff;"></span>Static Frontier</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:transparent;border:1.5px dashed #38bdf8;"></span>1-Way / Safe Return Fuel</span>
         </div>
       </div>
+
+      <div class="bottom-left-hud">
+        <div class="cursor-hud" id="cursor-hud">
+          <span id="hud-coord">CURSOR: 500.0 : 500.0</span>
+          <span id="hud-zoom">ZOOM: 1.0x</span>
+        </div>
+        <div class="minimap-wrap" id="minimap-wrap" title="Click or drag minimap to pan">
+          <canvas id="minimap-canvas"></canvas>
+          <span class="minimap-tag">SECTOR RADAR</span>
+        </div>
+      </div>
+
+      <div class="hover-tooltip" id="hover-tooltip"></div>
 
       <div class="inspector" id="inspector">
         <h2><span id="ins-name">Select any star system</span><span class="coords" id="ins-coords">000.0 : 000.0</span></h2>
         <div id="ins-badges"></div>
-        <div class="meta" id="ins-desc">Click any star on the chart or list to inspect its exact Seed 215908 coordinates, planets, Trader Krell payouts, hull blueprint unlocks, and story significance. Scroll to zoom · Drag to pan.</div>
+        <div class="ins-actions">
+          <button class="btn btn-sm btn-cyan" id="btn-set-origin" title="Set this star as Route Planner origin &amp; fuel ring center">Set Route Start</button>
+          <button class="btn btn-sm" id="btn-copy-coords">Copy Coords</button>
+          <button class="btn btn-sm" id="btn-toggle-visited">Mark Visited</button>
+          <button class="btn btn-sm" id="btn-focus-star">Fly To</button>
+        </div>
+        <div class="route-box" id="ins-route" style="display:none;"></div>
+        <div class="meta" id="ins-desc">Click any star on the chart or list to inspect coordinates, planets, and fuel routes. Scroll to zoom · Drag or WASD/Arrows to pan · Shift+Click to set Route Start.</div>
         <div class="reward" id="ins-reward" style="display:none;"></div>
         <div class="planet-chips" id="ins-planets"></div>
+        <input id="ins-note" class="note-input" type="text" placeholder="Add captain's note for this star (saved in browser)..." />
+        <div class="kbd-hint">Keys: WASD/Arrows pan · +/- zoom · 0 reset · / search · Shift+Click sets Route Origin</div>
       </div>
     </main>
   </div>
@@ -313,45 +518,136 @@
       'Abyssal-Azure', 'Mycelial-Spore', 'Spore-Canopy',
       'Rainbow World', 'Prism-Diamond World', 'Obsidian Black World'
     ]);
+    const STORAGE_KEY = 'uqm_pale_door_atlas_v11';
 
     let atlas = null;
     let currentFilter = 'cool';
+    let sortMode = 'priority';
     let searchQuery = '';
-    let selectedStar = null;
-    let hoveredStar = null;
+    let explorerMode = false;
+    let fuelRingAmount = 100;
 
-    // Camera state in universe coordinates [0..10000]
+    let selectedStar = null;
+    let originStar = null;
+    let hoveredStar = null;
+    let hoveredPortal = null;
+
+    // Persisted visited stars & personal notes
+    let savedState = { visited: {}, notes: {} };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          savedState.visited = parsed.visited || {};
+          savedState.notes = parsed.notes || {};
+        }
+      }
+    } catch (_) {}
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState)); } catch (_) {}
+      updateVisitedPill();
+    }
+
+    // Camera state + smooth fly-to animation
     let cam = { cx: 5000, cy: 5000, zoom: 1.0 };
+    let anim = null;
     let drag = { active: false, x: 0, y: 0, cx: 5000, cy: 5000, moved: false };
+    let miniDrag = false;
+    let keysDown = new Set();
 
     const canvas = document.getElementById('atlas-canvas');
     const ctx = canvas.getContext('2d');
+    const miniCanvas = document.getElementById('minimap-canvas');
+    const mctx = miniCanvas.getContext('2d');
+    const tooltipEl = document.getElementById('hover-tooltip');
 
     function fmtCoord(x, y) {
       return `${(x / 10).toFixed(1)} : ${(y / 10).toFixed(1)}`;
     }
 
+    function distUnits(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y) / 10;
+    }
+
+    function fuelCost(distLy, prismDiscount = false) {
+      // UQM HyperSpace burns ~1.0 fuel per 10.0 ly (100 universe units)
+      const base = distLy / 10;
+      return prismDiscount ? base * 0.75 : base;
+    }
+
+    function isVisited(s) {
+      return Boolean(s && savedState.visited[s.idx]);
+    }
+
+    function isSpoiledHidden(s) {
+      if (!explorerMode || !s) return false;
+      if (s.plot === 1 || isVisited(s)) return false;
+      return (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'plot' || s.category === 'faction' || s.silence >= 0);
+    }
+
+    function updateVisitedPill() {
+      const count = Object.keys(savedState.visited).filter(k => savedState.visited[k]).length;
+      const el = document.getElementById('st-visited-pill');
+      if (el) el.textContent = count;
+    }
+
+    function flyTo(tx, ty, tzoom, durationMs = 420) {
+      anim = {
+        sx: cam.cx, sy: cam.cy, sz: cam.zoom,
+        tx: Math.max(0, Math.min(10000, tx)),
+        ty: Math.max(0, Math.min(10000, ty)),
+        tz: Math.max(0.75, Math.min(9, tzoom)),
+        start: performance.now(),
+        dur: durationMs,
+      };
+      requestAnimationFrame(stepAnim);
+    }
+
+    function stepAnim(now) {
+      if (!anim) return;
+      const t = Math.min(1, (now - anim.start) / anim.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      cam.cx = anim.sx + (anim.tx - anim.sx) * ease;
+      cam.cy = anim.sy + (anim.ty - anim.sy) * ease;
+      cam.zoom = anim.sz + (anim.tz - anim.sz) * ease;
+      draw();
+      if (t < 1) requestAnimationFrame(stepAnim);
+      else anim = null;
+    }
+
     function matchesFilter(s) {
       const q = searchQuery.trim().toLowerCase();
       if (q) {
-        const hay = `${s.name} ${s.role || ''} ${s.notes || ''} ${s.region || ''} ${fmtCoord(s.x, s.y)} ${(s.planets || []).join(' ')}`.toLowerCase();
+        const note = savedState.notes[s.idx] || '';
+        const hidden = isSpoiledHidden(s);
+        const hay = hidden
+          ? `${s.name} ${s.region || ''} ${fmtCoord(s.x, s.y)} ${note}`.toLowerCase()
+          : `${s.name} ${s.role || ''} ${s.notes || ''} ${s.region || ''} ${fmtCoord(s.x, s.y)} ${(s.planets || []).join(' ')} ${note}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (currentFilter === 'all') return true;
+      if (currentFilter === 'visited') return isVisited(s);
+      if (currentFilter === 'supergiant') return s.size === 2;
+      if (currentFilter === 'krell') return s.category === 'krell';
+      if (explorerMode && isSpoiledHidden(s)) {
+        if (currentFilter === 'rich') return false;
+        if (currentFilter === 'cool') return s.category === 'krell' || s.size === 2 || isVisited(s);
+      }
       if (currentFilter === 'diamond') return s.diamond >= 0;
       if (currentFilter === 'black') return s.black >= 0;
       if (currentFilter === 'rainbow') return s.category === 'rainbow';
       if (currentFilter === 'plot') return s.category === 'plot' || s.category === 'faction';
-      if (currentFilter === 'krell') return s.category === 'krell';
       if (currentFilter === 'static') return s.silence >= 0;
       if (currentFilter === 'rich') return s.hasRichWorld || s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow';
-      // 'cool' highlights
       return s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'plot' || s.category === 'faction' || s.category === 'krell' || s.silence >= 0;
     }
 
     function starPriority(s) {
-      if (s.plot === 1) return 0; // The Lantern
-      if (s.diamond === 0 || s.black === 0) return 1; // Hull unlock wonders
+      if (s.plot === 1) return 0;
+      if (isSpoiledHidden(s)) return 9;
+      if (s.diamond === 0 || s.black === 0) return 1;
       if (s.category === 'plot') return 2;
       if (s.category === 'faction') return 3;
       if (s.diamond >= 0) return 4;
@@ -363,25 +659,107 @@
       return 10;
     }
 
+    function getMapScale() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const pad = 42;
+      return Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
+    }
+
     function worldToScreen(wx, wy) {
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      const pad = 48;
-      const scale = Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
-      const sx = w / 2 + (wx - cam.cx) * scale;
-      // UQM Y grows UPWARD (0=bottom, 10000=top)
-      const sy = h / 2 - (wy - cam.cy) * scale;
-      return { x: sx, y: sy, scale };
+      const scale = getMapScale();
+      return {
+        x: w / 2 + (wx - cam.cx) * scale,
+        y: h / 2 - (wy - cam.cy) * scale,
+        scale,
+      };
     }
 
     function screenToWorld(sx, sy) {
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      const pad = 48;
-      const scale = Math.min((w - pad * 2) / 10000, (h - pad * 2) / 10000) * cam.zoom;
+      const scale = getMapScale();
       return {
         x: cam.cx + (sx - w / 2) / scale,
         y: cam.cy - (sy - h / 2) / scale,
         scale,
       };
+    }
+
+    function findBestPortalShortcut(fromStar, toStar) {
+      if (!atlas || !atlas.portals || !atlas.portals.length) return null;
+      let best = null;
+      for (const pt of atlas.portals) {
+        const dAfter = Math.hypot(pt.x - toStar.x, pt.y - toStar.y) / 10;
+        const fAfter = fuelCost(dAfter);
+        if (!best || fAfter < best.fuelAfter) {
+          best = { portal: pt, distAfter: dAfter, fuelAfter: fAfter };
+        }
+      }
+      return best;
+    }
+
+    function drawMinimap() {
+      if (!atlas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const mw = miniCanvas.clientWidth || 150, mh = miniCanvas.clientHeight || 150;
+      if (miniCanvas.width !== Math.round(mw * dpr) || miniCanvas.height !== Math.round(mh * dpr)) {
+        miniCanvas.width = Math.round(mw * dpr);
+        miniCanvas.height = Math.round(mh * dpr);
+      }
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mctx.fillStyle = '#040816';
+      mctx.fillRect(0, 0, mw, mh);
+
+      // Faint grid
+      mctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      mctx.lineWidth = 0.7;
+      for (let g = 2500; g < 10000; g += 2500) {
+        const gx = (g / 10000) * mw;
+        const gy = mh - (g / 10000) * mh;
+        mctx.beginPath(); mctx.moveTo(gx, 0); mctx.lineTo(gx, mh); mctx.stroke();
+        mctx.beginPath(); mctx.moveTo(0, gy); mctx.lineTo(mw, gy); mctx.stroke();
+      }
+
+      for (const s of atlas.stars) {
+        const mx = (s.x / 10000) * mw;
+        const my = mh - (s.y / 10000) * mh;
+        const hidden = isSpoiledHidden(s);
+        let col = 'rgba(148, 163, 184, 0.42)';
+        let r = 1.0;
+        if (!hidden) {
+          if (s.plot === 1) { col = '#fbbf24'; r = 2.6; }
+          else if (s.diamond >= 0) { col = '#22d3ee'; r = 2.0; }
+          else if (s.black >= 0) { col = '#c084fc'; r = 2.0; }
+          else if (s.category === 'rainbow') { col = '#fde047'; r = 1.9; }
+          else if (s.category === 'plot' || s.category === 'faction') { col = '#34d399'; r = 2.0; }
+          else if (s.category === 'krell') { col = '#fb923c'; r = 1.8; }
+        }
+        mctx.fillStyle = col;
+        mctx.beginPath(); mctx.arc(mx, my, r, 0, Math.PI * 2); mctx.fill();
+      }
+
+      // Route line on minimap
+      if (originStar && selectedStar && originStar.idx !== selectedStar.idx) {
+        mctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        mctx.lineWidth = 1.2;
+        mctx.beginPath();
+        mctx.moveTo((originStar.x / 10000) * mw, mh - (originStar.y / 10000) * mh);
+        mctx.lineTo((selectedStar.x / 10000) * mw, mh - (selectedStar.y / 10000) * mh);
+        mctx.stroke();
+      }
+
+      // Current viewport box
+      const tl = screenToWorld(0, 0);
+      const br = screenToWorld(canvas.clientWidth, canvas.clientHeight);
+      const vx0 = Math.max(0, (tl.x / 10000) * mw);
+      const vx1 = Math.min(mw, (br.x / 10000) * mw);
+      const vy0 = Math.max(0, mh - (tl.y / 10000) * mh);
+      const vy1 = Math.min(mh, mh - (br.y / 10000) * mh);
+      mctx.strokeStyle = '#38bdf8';
+      mctx.lineWidth = 1.5;
+      mctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+      mctx.fillRect(vx0, vy0, Math.max(4, vx1 - vx0), Math.max(4, vy1 - vy0));
+      mctx.strokeRect(vx0, vy0, Math.max(4, vx1 - vx0), Math.max(4, vy1 - vy0));
     }
 
     function draw() {
@@ -396,7 +774,9 @@
       ctx.fillStyle = '#030611';
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle sector nebulae matching battle.c regional music sectors
+      document.getElementById('hud-zoom').textContent = `ZOOM: ${cam.zoom.toFixed(1)}x`;
+
+      // Regional nebulae matching battle.c regional music sectors
       const regions = [
         { name: 'NORTHERN STILL ZONE', x0: 0, y0: 4700, x1: 10000, y1: 10000, fill: 'rgba(136, 19, 55, 0.08)', stroke: 'rgba(251, 113, 133, 0.16)' },
         { name: 'EASTERN CHIME REACHES', x0: 5500, y0: 2400, x1: 10000, y1: 4700, fill: 'rgba(16, 185, 129, 0.06)', stroke: 'rgba(52, 211, 153, 0.15)' },
@@ -413,20 +793,21 @@
         ctx.strokeStyle = rg.stroke;
         ctx.lineWidth = 1;
         ctx.strokeRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.34)';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.32)';
         ctx.font = '600 10px Inter, system-ui, sans-serif';
         ctx.fillText(rg.name, p0.x + 8, p0.y + 15);
       }
 
-      // Coordinate grid every 100.0 units
+      // Coordinate grid every 100.0 units (50.0 units when zoomed >= 2.2)
+      const step = cam.zoom >= 2.2 ? 500 : 1000;
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
       ctx.lineWidth = 1;
-      for (let g = 0; g <= 10000; g += 1000) {
+      for (let g = 0; g <= 10000; g += step) {
         const vx0 = worldToScreen(g, 0), vx1 = worldToScreen(g, 10000);
         ctx.beginPath(); ctx.moveTo(vx0.x, vx0.y); ctx.lineTo(vx1.x, vx1.y); ctx.stroke();
         const hy0 = worldToScreen(0, g), hy1 = worldToScreen(10000, g);
         ctx.beginPath(); ctx.moveTo(hy0.x, hy0.y); ctx.lineTo(hy1.x, hy1.y); ctx.stroke();
-        if (g < 10000) {
+        if (g < 10000 && (g % 1000 === 0 || cam.zoom >= 3.0)) {
           ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
           ctx.font = '10px ui-monospace, Menlo, monospace';
           ctx.fillText(`${(g / 10).toFixed(0)}`, vx0.x + 3, vx0.y - 4);
@@ -434,37 +815,108 @@
         }
       }
 
-      // QuasiSpace Portals
-      for (const pt of atlas.portals || []) {
-        const p = worldToScreen(pt.x, pt.y);
+      // Adjustable Fuel Range Rings centered on originStar
+      if (fuelRingAmount > 0 && originStar) {
+        const op = worldToScreen(originStar.x, originStar.y);
+        const rOneWay = fuelRingAmount * 100 * op.scale;
+        const rRoundTrip = rOneWay * 0.5;
         ctx.save();
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.65)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(147, 197, 253, 0.85)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-        ctx.fill();
+        // Safe Round-Trip Zone
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.045)';
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(op.x, op.y, rRoundTrip, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // 1-Way Max Range Ring
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.46)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(op.x, op.y, rOneWay, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '600 10px ui-monospace, Menlo, monospace';
+        ctx.fillStyle = 'rgba(110, 231, 183, 0.85)';
+        ctx.fillText(`SAFE RETURN (${fuelRingAmount}F)`, op.x - 48, op.y - rRoundTrip + 13);
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
+        ctx.fillText(`1-WAY MAX (${fuelRingAmount}F)`, op.x - 42, op.y - rOneWay - 5);
         ctx.restore();
       }
 
-      // Draw all 502 stars (dim non-matching when filtering)
+      // Interactive Route Line & Best QuasiSpace Shortcut visualization
+      if (originStar && selectedStar && originStar.idx !== selectedStar.idx) {
+        const a = worldToScreen(originStar.x, originStar.y);
+        const b = worldToScreen(selectedStar.x, selectedStar.y);
+        const dLy = distUnits(originStar, selectedStar);
+        const fDirect = fuelCost(dLy);
+        ctx.save();
+        ctx.setLineDash([7, 5]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Midpoint flight badge
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const tag = `${dLy.toFixed(1)} ly · ${fDirect.toFixed(1)}F`;
+        ctx.font = '700 10.5px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(tag).width;
+        ctx.fillStyle = 'rgba(6, 12, 28, 0.92)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.fillRect(mx - tw / 2 - 6, my - 9, tw + 12, 18);
+        ctx.strokeRect(mx - tw / 2 - 6, my - 9, tw + 12, 18);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillText(tag, mx - tw / 2, my + 4);
+
+        // Highlight best QuasiSpace exit portal if it saves > 4 fuel
+        const qs = findBestPortalShortcut(originStar, selectedStar);
+        if (qs && (qs.fuelAfter + 1.0) < fDirect - 4) {
+          const qp = worldToScreen(qs.portal.x, qs.portal.y);
+          ctx.setLineDash([3, 4]);
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.78)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(qp.x, qp.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+
+      // QuasiSpace Portals
+      for (const pt of atlas.portals || []) {
+        const p = worldToScreen(pt.x, pt.y);
+        if (p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20) continue;
+        const isHovP = hoveredPortal && hoveredPortal.id === pt.id;
+        ctx.save();
+        ctx.strokeStyle = isHovP ? '#ffffff' : 'rgba(96, 165, 250, 0.7)';
+        ctx.lineWidth = isHovP ? 2 : 1.4;
+        ctx.beginPath(); ctx.arc(p.x, p.y, isHovP ? 7 : 5.2, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(147, 197, 253, 0.9)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+        if (cam.zoom >= 1.7 || isHovP) {
+          ctx.font = '600 9.5px ui-monospace, Menlo, monospace';
+          ctx.fillStyle = '#93c5fd';
+          ctx.fillText(`QS-${String.fromCharCode(65 + pt.id)}`, p.x + 8, p.y + 3);
+        }
+        ctx.restore();
+      }
+
+      // Draw all 502 stars + smart label de-collision
       const filteredSet = new Set(atlas.stars.filter(matchesFilter).map(s => s.idx));
+      const placedLabels = [];
+      const labelsQueue = [];
+
       for (const s of atlas.stars) {
         const p = worldToScreen(s.x, s.y);
         if (p.x < -30 || p.x > w + 30 || p.y < -30 || p.y > h + 30) continue;
         const active = filteredSet.has(s.idx);
+        const hidden = isSpoiledHidden(s);
         const isSel = selectedStar && selectedStar.idx === s.idx;
+        const isOrg = originStar && originStar.idx === s.idx;
         const isHov = hoveredStar && hoveredStar.idx === s.idx;
         const baseColor = STAR_COLORS[s.color] || '#e2e8f0';
 
         ctx.save();
-        ctx.globalAlpha = active ? 1.0 : 0.16;
+        ctx.globalAlpha = (active || isSel || isOrg || isHov) ? 1.0 : 0.16;
 
-        // Special halo markers
-        if (s.diamond >= 0) {
+        if (!hidden && s.diamond >= 0) {
           ctx.strokeStyle = '#22d3ee';
           ctx.lineWidth = s.diamond === 0 ? 2.2 : 1.5;
           const r = s.diamond === 0 ? 9 : 6.5;
@@ -474,7 +926,7 @@
           ctx.stroke();
           ctx.fillStyle = '#67e8f9';
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
-        } else if (s.black >= 0) {
+        } else if (!hidden && s.black >= 0) {
           ctx.strokeStyle = '#c084fc';
           ctx.lineWidth = s.black === 0 ? 2.2 : 1.5;
           const r = s.black === 0 ? 8.5 : 6.5;
@@ -484,13 +936,13 @@
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.stroke();
-        } else if (s.category === 'rainbow') {
+        } else if (!hidden && s.category === 'rainbow') {
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 1.7;
           ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#fef08a';
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2); ctx.fill();
-        } else if (s.category === 'plot' || s.category === 'faction') {
+        } else if (!hidden && (s.category === 'plot' || s.category === 'faction')) {
           ctx.strokeStyle = s.plot === 1 ? '#fbbf24' : '#34d399';
           ctx.lineWidth = s.plot === 1 ? 2.4 : 1.6;
           ctx.beginPath(); ctx.arc(p.x, p.y, s.plot === 1 ? 9.5 : 6.5, 0, Math.PI * 2); ctx.stroke();
@@ -502,7 +954,7 @@
           ctx.strokeRect(p.x - 5, p.y - 5, 10, 10);
           ctx.fillStyle = '#fdba74';
           ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill();
-        } else if (s.silence >= 0) {
+        } else if (!hidden && s.silence >= 0) {
           ctx.setLineDash([2, 2]);
           ctx.strokeStyle = '#94a3b8';
           ctx.lineWidth = 1.2;
@@ -511,91 +963,167 @@
           ctx.fillStyle = '#cbd5e1';
           ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
         } else {
-          const rad = s.size === 2 ? 3.0 : (s.size === 1 ? 2.2 : 1.6);
+          const rad = s.size === 2 ? 3.2 : (s.size === 1 ? 2.2 : 1.6);
           ctx.fillStyle = baseColor;
           ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+          if (s.size === 2) {
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.stroke();
+          }
         }
 
-        // Labels for key worlds or zoomed view
-        const showLabel = isSel || isHov || (active && (
+        // Visited gold checkmark dot
+        if (isVisited(s)) {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(p.x - 6, p.y - 6, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Origin ring
+        if (isOrg) {
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, Math.PI * 2); ctx.stroke();
+        }
+        // Selection / Hover ring
+        if (isSel || isHov) {
+          ctx.strokeStyle = isSel ? '#ffffff' : 'rgba(255,255,255,0.65)';
+          ctx.lineWidth = isSel ? 2.1 : 1.3;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+
+        const wantLabel = isSel || isOrg || isHov || (active && !hidden && (
           s.plot === 1 || s.diamond === 0 || s.black === 0 ||
           s.category === 'plot' || s.category === 'faction' ||
           (currentFilter !== 'all' && currentFilter !== 'rich' && (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow' || s.category === 'krell')) ||
           cam.zoom >= 2.2
-        ));
-        if (showLabel) {
-          ctx.font = (isSel || s.plot === 1 || s.diamond === 0 || s.black === 0)
-            ? '700 11px Inter, system-ui, sans-serif'
-            : '600 10px Inter, system-ui, sans-serif';
-          const lbl = s.shortLabel || s.name;
-          ctx.fillStyle = 'rgba(3, 6, 17, 0.78)';
-          const tw = ctx.measureText(lbl).width;
-          ctx.fillRect(p.x + 8, p.y - 7, tw + 6, 14);
-          ctx.fillStyle = isSel ? '#fff' : (s.diamond >= 0 ? '#67e8f9' : s.black >= 0 ? '#e9d5ff' : s.category === 'rainbow' ? '#fde68a' : '#e2e8f0');
-          ctx.fillText(lbl, p.x + 11, p.y + 3);
-        }
+        )) || (active && hidden && cam.zoom >= 2.5);
 
-        if (isSel || isHov) {
-          ctx.strokeStyle = isSel ? '#ffffff' : 'rgba(255,255,255,0.6)';
-          ctx.lineWidth = isSel ? 2 : 1.2;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.stroke();
+        if (wantLabel) {
+          labelsQueue.push({ s, p, isSel, isOrg, isHov, hidden, prio: isSel ? -3 : (isOrg ? -2 : (isHov ? -1 : starPriority(s))) });
         }
-        ctx.restore();
       }
+
+      // Draw labels in priority order with bounding-box de-collision
+      labelsQueue.sort((a, b) => a.prio - b.prio);
+      for (const item of labelsQueue) {
+        const { s, p, isSel, isOrg, isHov, hidden } = item;
+        const lbl = isOrg ? `START: ${s.shortLabel || s.name}` : (s.shortLabel || s.name);
+        ctx.font = (isSel || isOrg || s.plot === 1 || (!hidden && (s.diamond === 0 || s.black === 0)))
+          ? '700 11px Inter, system-ui, sans-serif'
+          : '600 10px Inter, system-ui, sans-serif';
+        const tw = ctx.measureText(lbl).width + 6;
+        const bx = p.x + 8, by = p.y - 7, bh = 14;
+        const mustShow = isSel || isOrg || isHov || s.plot === 1;
+        if (!mustShow) {
+          const overlaps = placedLabels.some(r => !(bx + tw < r.x || bx > r.x + r.w || by + bh < r.y || by > r.y + r.h));
+          if (overlaps) continue;
+        }
+        placedLabels.push({ x: bx, y: by, w: tw, h: bh });
+        ctx.fillStyle = isSel ? 'rgba(14, 116, 144, 0.92)' : 'rgba(3, 6, 17, 0.80)';
+        ctx.fillRect(bx, by, tw, bh);
+        ctx.fillStyle = isSel ? '#fff' : (isOrg ? '#6ee7b7' : (!hidden && s.diamond >= 0) ? '#67e8f9' : (!hidden && s.black >= 0) ? '#e9d5ff' : (!hidden && s.category === 'rainbow') ? '#fde68a' : '#e2e8f0');
+        ctx.fillText(lbl, bx + 3, p.y + 3);
+      }
+
+      drawMinimap();
     }
 
     function renderBadges(s) {
       const out = [];
-      if (s.diamond === 0) out.push('<span class="badge b-diamond">Diamond #0 · Prism Hull</span>');
-      else if (s.diamond > 0) out.push(`<span class="badge b-diamond">Diamond #${s.diamond}</span>`);
-      if (s.black === 0) out.push('<span class="badge b-black">Black #0 · Aegis Hull</span>');
-      else if (s.black > 0) out.push(`<span class="badge b-black">Black #${s.black}</span>`);
+      if (isVisited(s)) out.push('<span class="badge b-visited">Visited</span>');
+      if (isSpoiledHidden(s)) {
+        out.push('<span class="badge b-static">Uncharted (Explorer Mode)</span>');
+        return out.join('');
+      }
+      if (s.diamond === 0) out.push('<span class="badge b-diamond">Diamond · Prism Hull</span>');
+      else if (s.diamond > 0) out.push(`<span class="badge b-diamond">Diamond World</span>`);
+      if (s.black === 0) out.push('<span class="badge b-black">Black · Aegis Hull</span>');
+      else if (s.black > 0) out.push(`<span class="badge b-black">Black World</span>`);
       if (s.category === 'rainbow') out.push('<span class="badge b-rainbow">Rainbow Beacon</span>');
       if (s.category === 'plot') out.push('<span class="badge b-plot">Story Hub</span>');
       if (s.category === 'faction') out.push('<span class="badge b-plot">Faction World</span>');
       if (s.category === 'krell') out.push('<span class="badge b-krell">Trader Krell</span>');
       if (s.silence >= 0) out.push(`<span class="badge b-static">Static #${s.silence + 1}</span>`);
+      if (s.size === 2 && s.category !== 'krell') out.push('<span class="badge b-krell">Supergiant</span>');
       if (s.hasRichWorld && s.diamond < 0 && s.black < 0 && s.category !== 'rainbow') {
         out.push('<span class="badge b-cool">Rich World</span>');
       }
       return out.join('');
     }
 
+    function updateRouteBox(s) {
+      const box = document.getElementById('ins-route');
+      if (!s || !originStar || s.idx === originStar.idx) {
+        if (s && originStar && s.idx === originStar.idx) {
+          box.style.display = 'block';
+          box.innerHTML = `<strong>Route Origin Active:</strong> ${s.name} (${fmtCoord(s.x, s.y)}). Click any other star to calculate distance, fuel &amp; QuasiSpace shortcuts.`;
+        } else {
+          box.style.display = 'none';
+        }
+        return;
+      }
+      const dLy = distUnits(originStar, s);
+      const fOne = fuelCost(dLy, false);
+      const fRound = fOne * 2;
+      const fPrism = fuelCost(dLy, true);
+      const qs = findBestPortalShortcut(originStar, s);
+      let qsLine = '';
+      if (qs && (qs.fuelAfter + 1.0) < fOne - 3) {
+        qsLine = `<div class="route-qs">QuasiSpace Shortcut: Exit Portal QS-${String.fromCharCode(65 + qs.portal.id)} (${fmtCoord(qs.portal.x, qs.portal.y)}, near ${qs.portal.near}) &rarr; only <strong>${(qs.fuelAfter + 1.0).toFixed(1)}F</strong> (1F key) or <strong>${(qs.fuelAfter + 3.0).toFixed(1)}F</strong> (3F key) — saves ~${Math.max(0, fOne - (qs.fuelAfter + 1.0)).toFixed(1)}F!</div>`;
+      }
+      box.style.display = 'block';
+      box.innerHTML = `<div><strong>Route from ${originStar.name}:</strong> ${dLy.toFixed(1)} ly &middot; <strong>${fOne.toFixed(1)} Fuel</strong> 1-way (${fRound.toFixed(1)}F round-trip &middot; ${fPrism.toFixed(1)}F on Prism hull)</div>${qsLine}`;
+    }
+
     function selectStar(s, panTo = false) {
       selectedStar = s;
       if (panTo && s) {
-        cam.cx = s.x;
-        cam.cy = s.y;
-        if (cam.zoom < 1.8) cam.zoom = 1.8;
+        flyTo(s.x, s.y, Math.max(cam.zoom, 2.2), 400);
       }
+      const hidden = isSpoiledHidden(s);
       document.getElementById('ins-name').textContent = s.name;
       document.getElementById('ins-coords').textContent = fmtCoord(s.x, s.y);
       document.getElementById('ins-badges').innerHTML = renderBadges(s);
-      const descParts = [];
-      if (s.role) descParts.push(s.role);
-      if (s.notes) descParts.push(s.notes);
-      descParts.push(`Sector: ${s.region || 'Stillness Frontier'} · ${(s.planets || []).length} planet(s).`);
-      document.getElementById('ins-desc').textContent = descParts.join(' ');
-      const rew = document.getElementById('ins-reward');
-      if (s.reward) {
-        rew.style.display = 'block';
-        rew.textContent = s.reward;
+      document.getElementById('btn-toggle-visited').textContent = isVisited(s) ? '★ Visited' : 'Mark Visited';
+      document.getElementById('btn-toggle-visited').classList.toggle('active', isVisited(s));
+      document.getElementById('ins-note').value = savedState.notes[s.idx] || '';
+
+      updateRouteBox(s);
+
+      if (hidden) {
+        document.getElementById('ins-desc').textContent = `Explorer Mode active — mark this star Visited or disable Explorer Mode to reveal hidden planetary telemetry. Sector: ${s.region || 'Stillness Frontier'}.`;
+        document.getElementById('ins-reward').style.display = 'none';
+        document.getElementById('ins-planets').innerHTML = `<span class="p-chip">${(s.planets || []).length} uncharted planet(s)</span>`;
       } else {
-        rew.style.display = 'none';
+        const descParts = [];
+        if (s.role) descParts.push(s.role);
+        if (s.notes) descParts.push(s.notes);
+        descParts.push(`Sector: ${s.region || 'Stillness Frontier'} · ${(s.planets || []).length} planet(s).`);
+        document.getElementById('ins-desc').textContent = descParts.join(' ');
+        const rew = document.getElementById('ins-reward');
+        if (s.reward) {
+          rew.style.display = 'block';
+          rew.textContent = s.reward;
+        } else {
+          rew.style.display = 'none';
+        }
+        const pWrap = document.getElementById('ins-planets');
+        pWrap.innerHTML = (s.planets || []).map((pt, idx) => {
+          let cls = 'p-chip';
+          if (pt === 'Prism-Diamond World') cls += ' rare';
+          else if (pt === 'Obsidian Black World') cls += ' obsidian';
+          else if (pt === 'Rainbow World') cls += ' rainbow';
+          else if (RICH_TYPES.has(pt)) cls += ' rich';
+          const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][idx] || `${idx + 1}`;
+          return `<span class="${cls}">${roman}: ${pt}</span>`;
+        }).join('');
       }
-      const pWrap = document.getElementById('ins-planets');
-      pWrap.innerHTML = (s.planets || []).map((pt, idx) => {
-        let cls = 'p-chip';
-        if (pt === 'Prism-Diamond World') cls += ' rare';
-        else if (pt === 'Obsidian Black World') cls += ' obsidian';
-        else if (pt === 'Rainbow World') cls += ' rainbow';
-        else if (RICH_TYPES.has(pt)) cls += ' rich';
-        const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][idx] || `${idx + 1}`;
-        return `<span class="${cls}">${roman}: ${pt}</span>`;
-      }).join('');
 
       document.querySelectorAll('.star-row').forEach(el => {
         el.classList.toggle('selected', Number(el.dataset.idx) === s.idx);
+        el.classList.toggle('is-origin', originStar && Number(el.dataset.idx) === originStar.idx);
       });
       draw();
     }
@@ -603,22 +1131,65 @@
     function renderList() {
       if (!atlas) return;
       const list = atlas.stars.filter(matchesFilter).sort((a, b) => {
+        if (sortMode === 'distance' && originStar) {
+          return distUnits(originStar, a) - distUnits(originStar, b);
+        }
+        if (sortMode === 'name') return a.name.localeCompare(b.name);
         const d = starPriority(a) - starPriority(b);
         return d !== 0 ? d : a.name.localeCompare(b.name);
       });
       document.getElementById('st-shown').textContent = list.length;
       const box = document.getElementById('star-list');
-      box.innerHTML = list.slice(0, 260).map(s => `
-        <div class="star-row ${selectedStar && selectedStar.idx === s.idx ? 'selected' : ''}" data-idx="${s.idx}">
-          <div class="star-row-top">
-            <span class="star-name">${s.name}</span>
-            <span class="star-coord">${fmtCoord(s.x, s.y)}</span>
+      box.innerHTML = list.slice(0, 260).map(s => {
+        const distHtml = originStar ? `<span class="dist-tag">${distUnits(originStar, s).toFixed(0)}ly</span>` : '';
+        const hidden = isSpoiledHidden(s);
+        const subText = hidden ? `${s.region || 'Uncharted Frontier'}` : (s.role || (s.planets || []).slice(0, 3).join(', '));
+        return `
+          <div class="star-row ${selectedStar && selectedStar.idx === s.idx ? 'selected' : ''} ${originStar && originStar.idx === s.idx ? 'is-origin' : ''}" data-idx="${s.idx}">
+            <div class="star-row-top">
+              <span class="star-name">${isVisited(s) ? '★ ' : ''}${s.name}</span>
+              <span class="star-coord">${fmtCoord(s.x, s.y)}${distHtml}</span>
+            </div>
+            <div class="star-sub">${renderBadges(s)}${subText}</div>
           </div>
-          <div class="star-sub">${renderBadges(s)}${s.role || (s.planets || []).slice(0, 3).join(', ')}</div>
-        </div>
-      `).join('') + (list.length > 260 ? `<div class="star-sub" style="padding:8px;text-align:center;">Showing first 260 of ${list.length} systems — use search to narrow.</div>` : '');
+        `;
+      }).join('') + (list.length > 260 ? `<div class="star-sub" style="padding:8px;text-align:center;">Showing first 260 of ${list.length} systems — use search to narrow.</div>` : '');
     }
 
+    function showTooltip(mx, my, star, portal) {
+      if (!star && !portal) {
+        tooltipEl.style.display = 'none';
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      let html = '';
+      if (star) {
+        const hidden = isSpoiledHidden(star);
+        const dLine = originStar && originStar.idx !== star.idx
+          ? `<div class="tt-fuel">From ${originStar.name}: ${distUnits(originStar, star).toFixed(1)} ly · ${fuelCost(distUnits(originStar, star)).toFixed(1)} Fuel</div>`
+          : '';
+        html = `
+          <div class="tt-title">${star.name}</div>
+          <div class="tt-coord">${fmtCoord(star.x, star.y)} · ${star.region || 'Stillness Frontier'}</div>
+          <div class="tt-meta">${hidden ? 'Explorer Mode: Uncharted System' : (star.role || (star.planets || []).slice(0, 3).join(', '))}</div>
+          ${dLine}
+        `;
+      } else if (portal) {
+        html = `
+          <div class="tt-title">QuasiSpace Portal QS-${String.fromCharCode(65 + portal.id)}</div>
+          <div class="tt-coord">${fmtCoord(portal.x, portal.y)}</div>
+          <div class="tt-meta">Near ${portal.near}. Enter via Pale Door Key (1F with Anchor Core / 3F prototype).</div>
+        `;
+      }
+      tooltipEl.innerHTML = html;
+      tooltipEl.style.display = 'block';
+      const left = Math.min(rect.width - 270, Math.max(10, mx + 16));
+      const top = Math.min(rect.height - 110, Math.max(10, my - 12));
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    }
+
+    // Sidebar & Inspector events
     document.getElementById('star-list').addEventListener('click', (ev) => {
       const row = ev.target.closest('.star-row');
       if (!row || !atlas) return;
@@ -636,62 +1207,249 @@
       draw();
     });
 
+    document.getElementById('sort-mode').addEventListener('change', (ev) => {
+      sortMode = ev.target.value;
+      renderList();
+    });
+
     document.getElementById('search').addEventListener('input', (ev) => {
       searchQuery = ev.target.value || '';
       renderList();
       draw();
     });
 
-    document.getElementById('btn-zoom-in').addEventListener('click', () => { cam.zoom = Math.min(8, cam.zoom * 1.35); draw(); });
-    document.getElementById('btn-zoom-out').addEventListener('click', () => { cam.zoom = Math.max(0.75, cam.zoom / 1.35); draw(); });
-    document.getElementById('btn-zoom-reset').addEventListener('click', () => { cam = { cx: 5000, cy: 5000, zoom: 1.0 }; draw(); });
+    document.getElementById('fuel-ring').addEventListener('change', (ev) => {
+      fuelRingAmount = Number(ev.target.value) || 0;
+      draw();
+    });
 
+    document.getElementById('btn-legend-toggle').addEventListener('click', (ev) => {
+      const lg = document.getElementById('map-legend');
+      lg.classList.toggle('hidden');
+      ev.currentTarget.classList.toggle('active', !lg.classList.contains('hidden'));
+    });
+
+    document.getElementById('btn-explorer-mode').addEventListener('click', (ev) => {
+      explorerMode = !explorerMode;
+      ev.currentTarget.textContent = explorerMode ? 'Explorer Mode: ON' : 'Explorer Mode: OFF';
+      ev.currentTarget.classList.toggle('active', explorerMode);
+      renderList();
+      if (selectedStar) selectStar(selectedStar, false);
+      draw();
+    });
+
+    document.getElementById('btn-set-origin').addEventListener('click', () => {
+      if (!selectedStar) return;
+      originStar = selectedStar;
+      renderList();
+      selectStar(selectedStar, false);
+    });
+
+    document.getElementById('btn-copy-coords').addEventListener('click', (ev) => {
+      if (!selectedStar) return;
+      const txt = `${selectedStar.name} (${fmtCoord(selectedStar.x, selectedStar.y)})`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const b = ev.currentTarget;
+      const old = b.textContent;
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = old; }, 1100);
+    });
+
+    document.getElementById('btn-toggle-visited').addEventListener('click', () => {
+      if (!selectedStar) return;
+      if (savedState.visited[selectedStar.idx]) delete savedState.visited[selectedStar.idx];
+      else savedState.visited[selectedStar.idx] = true;
+      persistState();
+      renderList();
+      selectStar(selectedStar, false);
+    });
+
+    document.getElementById('btn-focus-star').addEventListener('click', () => {
+      if (selectedStar) flyTo(selectedStar.x, selectedStar.y, Math.max(cam.zoom, 2.8), 380);
+    });
+
+    document.getElementById('ins-note').addEventListener('input', (ev) => {
+      if (!selectedStar) return;
+      const v = ev.target.value;
+      if (v.trim()) savedState.notes[selectedStar.idx] = v;
+      else delete savedState.notes[selectedStar.idx];
+      persistState();
+    });
+
+    // Quick-Jump Sector Buttons
+    document.getElementById('sector-jumps').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.jump-btn');
+      if (!btn || !atlas) return;
+      const key = btn.dataset.jump;
+      document.querySelectorAll('#sector-jumps .jump-btn').forEach(b => b.classList.toggle('active', b === btn));
+      if (key === 'galaxy') flyTo(5000, 5000, 1.0);
+      else if (key === 'lantern') {
+        const l = atlas.stars.find(s => s.plot === 1);
+        if (l) { selectStar(l, false); flyTo(l.x, l.y, 2.5); }
+      }
+      else if (key === 'still') flyTo(5000, 7400, 1.85);
+      else if (key === 'chime') flyTo(7800, 3550, 2.0);
+      else if (key === 'foundry') flyTo(4200, 3200, 2.1);
+      else if (key === 'echo') flyTo(1450, 3350, 2.0);
+      else if (key === 'reefs') flyTo(1400, 1000, 2.2);
+      else if (key === 'nearest-krell') {
+        const ref = selectedStar || originStar || { x: 1752, y: 1450 };
+        const krells = atlas.stars.filter(s => s.category === 'krell');
+        krells.sort((a, b) => distUnits(ref, a) - distUnits(ref, b));
+        if (krells[0]) selectStar(krells[0], true);
+      }
+    });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => flyTo(cam.cx, cam.cy, cam.zoom * 1.45, 220));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => flyTo(cam.cx, cam.cy, cam.zoom / 1.45, 220));
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => flyTo(5000, 5000, 1.0, 320));
+
+    // Wheel zoom centered on cursor
     canvas.addEventListener('wheel', (ev) => {
       ev.preventDefault();
+      anim = null;
       const rect = canvas.getBoundingClientRect();
       const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
       const before = screenToWorld(mx, my);
       const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18;
       cam.zoom = Math.max(0.75, Math.min(9, cam.zoom * factor));
       const after = screenToWorld(mx, my);
-      cam.cx += before.x - after.x;
-      cam.cy += before.y - after.y;
+      cam.cx = Math.max(0, Math.min(10000, cam.cx + before.x - after.x));
+      cam.cy = Math.max(0, Math.min(10000, cam.cy + before.y - after.y));
       draw();
     }, { passive: false });
 
-    canvas.addEventListener('mousedown', (ev) => {
-      drag = { active: true, x: ev.clientX, y: ev.clientY, cx: cam.cx, cy: cam.cy, moved: false };
+    // Double-click canvas to zoom smoothly into location
+    canvas.addEventListener('dblclick', (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const wpt = screenToWorld(ev.clientX - rect.left, ev.clientY - rect.top);
+      flyTo(wpt.x, wpt.y, Math.min(8, cam.zoom * 1.85), 320);
     });
+
+    // Drag pan + hover detection
+    canvas.addEventListener('mousedown', (ev) => {
+      anim = null;
+      drag = { active: true, x: ev.clientX, y: ev.clientY, cx: cam.cx, cy: cam.cy, moved: false, shift: ev.shiftKey };
+    });
+
     window.addEventListener('mousemove', (ev) => {
+      if (miniDrag) {
+        panFromMinimap(ev);
+        return;
+      }
       const rect = canvas.getBoundingClientRect();
       const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
       if (drag.active) {
         const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
         if (Math.hypot(dx, dy) > 4) drag.moved = true;
-        const w = canvas.clientWidth, h = canvas.clientHeight;
-        const scale = Math.min((w - 96) / 10000, (h - 96) / 10000) * cam.zoom;
-        cam.cx = drag.cx - dx / scale;
-        cam.cy = drag.cy + dy / scale;
+        const scale = getMapScale();
+        cam.cx = Math.max(0, Math.min(10000, drag.cx - dx / scale));
+        cam.cy = Math.max(0, Math.min(10000, drag.cy + dy / scale));
+        tooltipEl.style.display = 'none';
         draw();
         return;
       }
-      if (!atlas || mx < 0 || my < 0 || mx > rect.width || my > rect.height) return;
+      if (!atlas || mx < 0 || my < 0 || mx > rect.width || my > rect.height) {
+        tooltipEl.style.display = 'none';
+        return;
+      }
+      const wpt = screenToWorld(mx, my);
+      const cx = Math.max(0, Math.min(10000, wpt.x));
+      const cy = Math.max(0, Math.min(10000, wpt.y));
+      document.getElementById('hud-coord').textContent = `CURSOR: ${fmtCoord(cx, cy)}`;
+
       let nearest = null, bestD = 16;
       for (const s of atlas.stars) {
         const p = worldToScreen(s.x, s.y);
         const d = Math.hypot(p.x - mx, p.y - my);
         if (d < bestD) { bestD = d; nearest = s; }
       }
-      if (nearest !== hoveredStar) { hoveredStar = nearest; draw(); }
+      let nearPortal = null;
+      if (!nearest) {
+        let bestP = 12;
+        for (const pt of atlas.portals || []) {
+          const p = worldToScreen(pt.x, pt.y);
+          const d = Math.hypot(p.x - mx, p.y - my);
+          if (d < bestP) { bestP = d; nearPortal = pt; }
+        }
+      }
+      const changed = (nearest !== hoveredStar || nearPortal !== hoveredPortal);
+      hoveredStar = nearest;
+      hoveredPortal = nearPortal;
+      showTooltip(mx, my, hoveredStar, hoveredPortal);
+      if (changed) draw();
     });
-    window.addEventListener('mouseup', () => {
+
+    window.addEventListener('mouseup', (ev) => {
+      miniDrag = false;
       if (drag.active && !drag.moved && hoveredStar) {
+        if (ev.shiftKey || drag.shift) {
+          originStar = hoveredStar;
+          renderList();
+        }
         selectStar(hoveredStar, false);
       }
       drag.active = false;
     });
+
+    // Minimap click/drag pan
+    function panFromMinimap(ev) {
+      const r = miniCanvas.getBoundingClientRect();
+      const nx = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
+      const ny = Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height));
+      anim = null;
+      cam.cx = nx * 10000;
+      cam.cy = (1 - ny) * 10000;
+      draw();
+    }
+    miniCanvas.addEventListener('mousedown', (ev) => { miniDrag = true; panFromMinimap(ev); });
+
+    // Keyboard shortcuts (WASD / Arrow pan, +/- zoom, 0 reset, / search)
+    window.addEventListener('keydown', (ev) => {
+      if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'SELECT')) {
+        if (ev.key === 'Escape') document.activeElement.blur();
+        return;
+      }
+      if (ev.key === '/') {
+        ev.preventDefault();
+        document.getElementById('search').focus();
+        return;
+      }
+      if (ev.key === '+' || ev.key === '=') { flyTo(cam.cx, cam.cy, cam.zoom * 1.35, 180); return; }
+      if (ev.key === '-' || ev.key === '_') { flyTo(cam.cx, cam.cy, cam.zoom / 1.35, 180); return; }
+      if (ev.key === '0' || ev.key.toLowerCase() === 'r') { flyTo(5000, 5000, 1.0, 280); return; }
+      const k = ev.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        ev.preventDefault();
+        keysDown.add(k);
+        startKeyPanLoop();
+      }
+    });
+    window.addEventListener('keyup', (ev) => { keysDown.delete(ev.key.toLowerCase()); });
+
+    let keyLoopActive = false;
+    function startKeyPanLoop() {
+      if (keyLoopActive) return;
+      keyLoopActive = true;
+      function tick() {
+        if (keysDown.size === 0) { keyLoopActive = false; return; }
+        anim = null;
+        const spd = 110 / cam.zoom;
+        if (keysDown.has('w') || keysDown.has('arrowup')) cam.cy = Math.min(10000, cam.cy + spd);
+        if (keysDown.has('s') || keysDown.has('arrowdown')) cam.cy = Math.max(0, cam.cy - spd);
+        if (keysDown.has('a') || keysDown.has('arrowleft')) cam.cx = Math.max(0, cam.cx - spd);
+        if (keysDown.has('d') || keysDown.has('arrowright')) cam.cx = Math.min(10000, cam.cx + spd);
+        draw();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
     window.addEventListener('resize', draw);
 
+    // Boot
     fetch('/atlas-data.json')
       .then(r => r.json())
       .then(data => {
@@ -700,8 +1458,10 @@
         document.getElementById('st-portals').textContent = (data.portals || []).length;
         const wonders = data.stars.filter(s => s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow').length;
         document.getElementById('st-wonders').textContent = wonders;
-        renderList();
+        updateVisitedPill();
         const lantern = data.stars.find(s => s.plot === 1) || data.stars[0];
+        originStar = lantern;
+        renderList();
         if (lantern) selectStar(lantern, false);
         draw();
       })

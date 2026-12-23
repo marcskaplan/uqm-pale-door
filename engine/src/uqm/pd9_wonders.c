@@ -60,7 +60,7 @@ static const PD9ChassisInfo g_pd9_chassis[PD9_NUM_CHASSIS] =
 		"AEGIS",
 		"Siege Dreadnought",
 		"+50% Reactor, +25% Armor, Heavy Mass (+1 Echo)",
-		"Orbit derelict Black World #0 to recover blueprint",
+		"Recover from a derelict Obsidian Black World",
 		+1, 90, +2, -2, 2, 25, +3, 100, 105,
 		"ship.flagship.aegis.large",
 		"ship.flagship.aegis.medium",
@@ -76,7 +76,7 @@ static const PD9ChassisInfo g_pd9_chassis[PD9_NUM_CHASSIS] =
 		"PRISM",
 		"Precursor Tri-Wing",
 		"-25% Weapon Energy, -25% HS Fuel, +15% Speed (-1 Echo)",
-		"Orbit Diamond World #0 OR sell 6+ Rare Worlds to Krell",
+		"Recover from a Prism-Diamond World or sell 6+ Rare Worlds",
 		-1, 115, -2, -1, 8, 10, 0, 75, 75,
 		"ship.flagship.prism.large",
 		"ship.flagship.prism.medium",
@@ -385,6 +385,56 @@ PD9_IsStarHinted (const STAR_DESC *star, int *outKind)
 			*outKind = PD9_WONDER_BLACK;
 		return TRUE;
 	}
+	return FALSE;
+}
+
+BOOLEAN
+PD9_IsStarDetectedByAstrolabe (const STAR_DESC *star, POINT shipLoc, int *outKind)
+{
+	SIZE dx, dy;
+	int slot;
+
+	if (!star)
+		return FALSE;
+
+	dx = star->star_pt.x - shipLoc.x;
+	dy = star->star_pt.y - shipLoc.y;
+	if (dx < 0) dx = -dx;
+	if (dy < 0) dy = -dy;
+	if ((DWORD)dx * (DWORD)dx + (DWORD)dy * (DWORD)dy
+			> (DWORD)PD9_ASTROLABE_SCAN_RANGE * (DWORD)PD9_ASTROLABE_SCAN_RANGE)
+		return FALSE;
+
+	slot = PD9_GetDiamondStarSlot (star);
+	if (slot >= 0 && !PD9_IsDiamondFound (slot))
+	{
+		if (outKind)
+			*outKind = PD9_WONDER_DIAMOND;
+		return TRUE;
+	}
+
+	slot = PD9_GetBlackStarSlot (star);
+	if (slot >= 0 && !PD9_IsBlackFound (slot))
+	{
+		if (outKind)
+			*outKind = PD9_WONDER_BLACK;
+		return TRUE;
+	}
+
+	if (star->Index >= RAINBOW0_DEFINED && star->Index <= RAINBOW9_DEFINED)
+	{
+		UWORD mask = MAKE_WORD (
+				GET_GAME_STATE (RAINBOW_WORLD0),
+				GET_GAME_STATE (RAINBOW_WORLD1));
+		int rbit = star->Index - RAINBOW0_DEFINED;
+		if ((mask & (1u << rbit)) == 0)
+		{
+			if (outKind)
+				*outKind = PD9_WONDER_RAINBOW;
+			return TRUE;
+		}
+	}
+
 	return FALSE;
 }
 
