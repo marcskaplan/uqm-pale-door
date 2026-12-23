@@ -261,19 +261,15 @@ WAVE8_DIALOGUE_OVERLAYS = {
         ),
         "ABOUT_MODULES": (
             "Our Arilou drydock fits basic starter salvage right away -- including\n"
-            "our DRIFT REFINERY (2,000 RU), which you MUST equip on a hull slot to\n"
-            "convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO!\n"
-            "Want the full 33-module Pale Drift arsenal -- Phase Needles, Railguns,\n"
-            "Prism Lances, Abyssal Maws, Phase Cloaks, Stealth Dampers, and Amber\n"
-            "Cores? Survey bio-data and Rare Worlds for Trader Krell and buy his\n"
-            "13 Tech Blueprints! And keep Echo 3 or lower to ghost past hunters!"
+            "our DRIFT REFINERY (2,000 RU), which you must equip on a hull slot to\n"
+            "convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO.\n"
+            "If you want stranger blueprints, keep an eye out near supergiant stars:\n"
+            "Melnorme traders still pass through this rim and barter rare tech."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Open OUTFIT VANGUARD to fit our\n"
-            "Arilou DRIFT REFINERY so your cargo hold can convert mined minerals\n"
-            "into HyperSpace fuel in deep space! Trade bio-data and Rainbow,\n"
-            "Diamond, and Black Worlds with Trader Krell to unlock new blueprints,\n"
-            "and mount Stealth Dampers (Echo 3 or lower) to slip past hunters."
+            "Arilou DRIFT REFINERY if you haven't already, offload any Drift ore\n"
+            "you've gathered, or check our dockyard bays."
         ),
     },
 

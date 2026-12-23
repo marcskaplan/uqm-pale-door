@@ -11,20 +11,20 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door 11.0 \u2014 The Mirror, the Taalo & the Last Precursor",
+    "name": "Beyond the Pale Door 11.1 \u2014 Uncharted Frontier & Zero Early Spoilers",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=24",
-    "packVersion": 24,
-    "sizeBytes": 15942737,
+    "url": "/assets/pale-door.uqm?v=25",
+    "packVersion": 25,
+    "sizeBytes": 15941392,
     "required": true
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door 11.0 \u2014 19-Race Neural AI Spoken Voice Pack",
+    "name": "Beyond the Pale Door 11.1 \u2014 19-Race Neural AI Spoken Voice Pack",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=11",
-    "packVersion": 11,
-    "sizeBytes": 55485903,
+    "url": "/assets/pale-door-voices.uqm?v=12",
+    "packVersion": 12,
+    "sizeBytes": 53658947,
     "required": false
   },
   "addons": [

@@ -44,21 +44,21 @@ Fabricating a fresh planetary lander strains our reserve alloys, yet we cannot s
 the Pale Drift without one. Deploying replacement lander to your hangar now.
 
 #(THIS_MAY_SEEM_SILLY) commander-011.ogg
-Before I hand you the frontier charts and turn you loose on the dark
-hallways, Captain, my filing cabinet needs a name for whatever little
-exterminator crew -- ah, coalition -- you're putting together out here.
+Before I open the dockyard doors and send you out into the quiet
+hallways, Captain, my station registry needs a name for whatever
+coalition you're building out here.
 
 #(OK_THE_NAFS) commander-012.ogg
-The Pale Watch. A steady flame against the Numbness. I like the sound of that, Captain.
+The Pale Watch. A steady flame in an uncharted dark. I like the sound of that, Captain.
 
 #(OK_THE_CAN) commander-013.ogg
-The Lantern Accord. A beacon for every civilization stranded in the quiet dark. Well chosen.
+The Lantern Accord. A welcoming name for travelers lost on this side of the rift. Well chosen.
 
 #(OK_THE_UFW) commander-014.ogg
-The Resonance Fleet. Let the Voice of Below hear us singing all the way to the Threshold!
+The Resonance Fleet. Let's hope the neighbors appreciate a bold tune when you hail them!
 
 #(OK_THE_NAME_IS_EMPIRE) commander-015.ogg
-The Drift Vanguard! Bold, noisy, and impossible to forget. That will certainly rattle the Stillness.
+The Drift Vanguard! Bold, noisy, and impossible to forget. That will certainly turn heads out here.
 
 #(FUEL_UP0) commander-016.ogg
 Receiving radioactive isotopes now, Captain. Routing directly into the Lantern's harmonic core...
@@ -89,7 +89,7 @@ Scan the innermost molten world of Lantern Prime -- it is rich in heavy radioact
 Watch out for thermal hotspots and quakes when you drop your lander!
 
 #(THANKS_FOR_HELPING) commander-023.ogg
-Every gram counts, Captain -- the Watchers will remember this when the Bleed rises.
+Every gram counts, Captain -- the Lantern won't forget this favor.
 
 #(STARBASE_IS) commander-024.ogg
 This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,
@@ -115,78 +115,78 @@ long before you were born -- for reasons the Watchers never put on
 Earth's charts. Now we've got drafts in the ceiling and guests upstairs.
 
 #(BASE_ON_MOON) commander-027.ogg
-To seal the Threshold and reopen the Long Door Home... yes, Captain, that is our only path.
-Yet look down at Lantern Tether -- our lunar relay moon. Since the fatigue-storm struck,
-strange static broadcasts have been echoing off the Tether pylon, and our Watchers fear
-a Stillness scout or rogue signal may be homing in on our beacon.
+Find a way back across the rift... yes, Captain, that is the puzzle before us.
+First, look down at Lantern Tether -- our lunar relay moon. Since your arrival,
+strange static transmissions have been echoing off the Tether pylon, and I want
+to be sure no unwelcome scout is snooping around our orbit.
 Check Lantern Tether and confirm our perimeter is clear, and the Lantern's full dockyard
 and Precursor refit cradles are yours!
 
 #(ACKNOWLEDGE_SECRET) commander-028.ogg
-Yes -- long before the Pale Door opened, our Watchers tracked that Precursor hull
+Yes -- long before the Pale Door opened, my elders knew the signature of that Precursor hull
 all the way from <% comm.getStarName("Pilotstar", "start colony") %> to Sol.
-Now tell me straight, Captain: are you ready to stand with the Lantern against the Stillness?
+Now tell me straight, Captain: are you ready to work with the Lantern out here on the frontier?
 
 #(ABOUT_BASE) commander-029.ogg
-Lantern Tether carries an automated Arilou-Precursor signal relay designed to keep
-our Waystation anchored to QuasiSpace. Ever since the Pale Door snapped open over
-Lantern Prime, anomalous transmissions have been bouncing off its surface.
+Lantern Tether carries an automated signal relay that helps keep our waystation
+tethered to local space. Ever since the Pale Door snapped open over Lantern Prime,
+anomalous transmissions have been bouncing off its surface.
 
 #(GOOD_LUCK_WITH_BASE) commander-030.ogg
 Fly sharp out to Lantern Tether, Captain. Keep your point-defense ready in case
-a Void-Shard patrol or rogue Relay Drone was drawn by the rift opening.
+some unwelcome houseguest was drawn by the rift opening.
 
 #(DEALT_WITH_BASE_YET) commander-031.ogg
 Have you checked the signal pylon on Lantern Tether yet, Captain?
 
 #(HERE_COMES_ILWRATH) commander-032.ogg
 Captain, red alert!! High-speed contact closing fast on the Lantern!
-Harmonic sensors read hostile intrusion -- watch your shields and engage at close r-ng--
-C-pt-in! Bleed st-tic is j-mming our --
+Sensors read hostile intrusion -- watch your shields and engage at close r-ng--
+C-pt-in! St-tic is j-mming our --
 
 #(VERY_IMPRESSIVE) commander-033.ogg
-Magnificent flying, Captain! The Lantern's harmonic array is locked in and ready.
-Now tell me -- how do we take the fight to the Stillness?
+Magnificent flying, Captain! The Lantern's docking array is locked in and ready.
+Now tell me -- how do you plan to tackle this uncharted frontier?
 
 #(IT_WAS_ABANDONED) commander-034.ogg
 Only an automated Tether pylon and Scout Clench's panicked chatter?
-Thank goodness -- that means Lantern Prime's orbit is still hidden from the Stillness!
+Thank goodness -- that means Lantern Prime's orbit is still off everybody's charts!
 
 #(YOU_REALLY_FOUGHT_BASE) commander-035.ogg
 You engaged hostiles out near the Tether?! Is your crew intact, Captain?
 
 #(IM_GLAD_YOU_WON) commander-036.ogg
-Outstanding flying, Captain! Your human static burns brighter than any Void-Shard!
+Outstanding flying, Captain! Whatever that intruder was, it picked the wrong hull to test!
 
 #(IM_SURE_IT_WAS_DIFFICULT) commander-037.ogg
 I know the Drift takes a heavy toll, Captain -- you held steady.
 
 #(THAT_WAS_PROBE) commander-038.ogg
-That red streak in orbit was an Iron Penitent Cordon Probe scanning for unshielded signals!
+That red streak in orbit was an automated quarantine probe from deeper in the Drift!
 Tell me, Captain -- did you stop it before it jumped back into HyperSpace?
 
 #(DEEP_TROUBLE) commander-039.ogg
-Uh-oh... if that Cordon Probe reached HyperSpace, the Iron Penitents now know an
-unauthorized ship is operating near Lantern Prime! Keep your cannons sharp!
+Uh-oh... if that probe reached HyperSpace, whoever built it now knows an
+unfamiliar ship is operating near Lantern Prime! Keep your cannons sharp!
 
 #(GOOD_NEWS) commander-040.ogg
-Brilliant interception, Captain! With that Cordon Probe silenced, the Lantern stays
-off the Iron Penitents' quarantine charts while we gather the Five Anchors.
+Brilliant interception, Captain! With that probe silenced, the Lantern stays
+quiet and off the outer patrols' charts while you get your bearings.
 
 #(SURE_HOPE) commander-041.ogg
-Let's pray that Probe didn't broadcast our coordinates before you cleared orbit, Captain!
+Let's pray that probe didn't broadcast our coordinates before you cleared orbit, Captain!
 
 #(ABOUT_BASE_AGAIN) commander-042.ogg
 Check Lantern Tether, the moon orbiting Lantern Prime, and confirm whether those
-strange broadcasts are just our automated Rift Relay or a hostile scout.
+strange broadcasts are just our automated relay or an unwelcome scout.
 
 #(COOK_BUTTS) commander-043.ogg
 Ha! That right there -- that reckless human grit -- is exactly what this quiet frontier needs!
-The Stillness has no idea what just fell through its ceiling.
+This side of space has no idea what just fell through its ceiling.
 
 #(OVERTHROW_ALIENS) commander-044.ogg
-Cunning and patient. Good. In a region where curiosity itself can attract the Voice of Below,
-a careful Captain uses QuasiSpace wisely and keeps both crew and mind intact.
+Cunning and patient. Good. Out here, where the wrong kind of noise draws unwelcome attention,
+a careful Captain charts every lane and keeps both crew and ship intact.
 
 #(KILL_MONSTERS) commander-045.ogg
 Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refit bays are yours, Captain.
@@ -197,19 +197,19 @@ Fair winds, Captain -- report back once you've surveyed the Tether.
 #(STARBASE_WILL_BE_READY) commander-047.ogg
 Come dock at The Lantern, have a mug of warm tea, and let me patch the
 plumbing on your Mk II hull. First order of business: open OUTFIT
-VANGUARD and equip our Arilou DRIFT REFINERY onto a hull slot! Without
-a Refinery bolted on, your cargo bay cannot convert mined minerals into
-HyperSpace fuel -- once it's equipped, open MANIFEST -> CARGO anywhere
-in deep space to refine ore straight into fuel, then trade with Krell!
+VANGUARD and equip our Arilou DRIFT REFINERY onto a hull slot so your
+cargo bay can turn mined ore into HyperSpace fuel out in deep space.
+And if you need unfamiliar gear or star charts, keep an eye out near
+supergiant stars -- Melnorme traders still drift out this far.
 
 #(overthrow_evil_aliens) 
-We will outthink the Bleed, Laleel. Ride QuasiSpace, gather the Five Anchors, and learn every secret this Drift hides.
+We will keep our eyes open, chart these stars carefully, and find a way back to Sol.
 
 #(annihilate_those_monsters)
-We unite the lost races of the Pale Drift, forge a fleet worthy of the Precursors, and seal the Threshold for good.
+We gather whatever allies and tech we can out here, build a strong fleet, and fight our way home.
 
 #(cook_their_butts)
-Forty thousand light-years from home? Fine -- let's light up the Drift and kick the Stillness back Below!
+Forty thousand light-years from home? Fine -- let's chart this frontier and blast our own way back!
 
 #(where_get_radios)
 Where in the Lantern system can we mine radioactive ore quickly?
@@ -245,7 +245,7 @@ Bad news -- our holds are empty of radioactives right now.
 I am the Captain of the <% state.sis.getShipName() %> -- we were investigating the widening rift near <% comm.getStarName("Pilotstar", "start colony") %>.
 
 #(first_give_info)
-I need a full briefing on the Pale Drift first, Laleel.
+I need a briefing on where we are first, Laleel.
 
 #(we_must_go_now)
 We're undocking now -- we'll check back in shortly.
@@ -263,13 +263,13 @@ What is an Arilou Waystation doing already out here beyond the Pale Door?
 Wait -- what is really happening out here in the Pale Drift?
 
 #(where_are_urquan)
-Where do we even start looking for a way to seal the Bleed and get home?
+Where do we even start looking for a way back across the rift?
 
 #(our_mission_was_secret)
 Our link to the Precursor flagship was never ordinary, Laleel.
 
 #(we_are_here_to_help)
-We brought our Precursor flagship to seal the Bleed and reopen the Long Door Home.
+We brought our Precursor flagship to chart this frontier and find a way home.
 
 #(tell_me_about_base)
 What are you picking up from Lantern Tether?
@@ -281,7 +281,7 @@ We'll fly out to Lantern Tether and check the relay now.
 Remind me what we're looking for on Lantern Tether.
 
 #(base_was_abandoned)
-Just our automated Rift Relay humming green -- no hostiles on the Tether.
+Just your automated relay humming green -- no hostiles on the Tether.
 
 #(we_fought_them)
 We swept the Tether perimeter and cleared the threat, Laleel!
@@ -326,13 +326,13 @@ Fuel burns fast in the Pale Drift -- could you top us up once more?
 Laleel, what was that fast crimson probe orbiting Lantern Prime?
 
 #(it_went_away)
-It broadcast a Third Doctrine quarantine warning and jumped to HyperSpace.
+It broadcast an automated quarantine warning and jumped to HyperSpace.
 
 #(we_destroyed_it)
 Don't worry -- we intercepted and destroyed the probe before it jumped!
 
 #(what_probe)
-Never mind -- must have been a QuasiSpace sensor ghost.
+Never mind -- must have been a sensor ghost.
 
 #(take_care_of_base_again)
 Heading back out to secure the Tether perimeter now, Laleel.

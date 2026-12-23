@@ -248,9 +248,22 @@ refresh_json_snapshot (void)
 	int heFuelCount = (int)CountSISPieces (HIGHEFF_FUELSYS);
 	int shivaCount = (int)CountSISPieces (SHIVA_FURNACE);
 	int amBombCount = (int)CountSISPieces (ANTIMISSILE_DEFENSE);
+	int knownSphereCount = 0;
 	int doneSeq = __atomic_load_n (&g_cmd_done, __ATOMIC_RELAXED);
 	UNICODE starName[64] = "";
 	const char *planetTypeName = "";
+
+	{
+		HFLEETINFO hFl, hNextFl;
+		for (hFl = GetHeadLink (&GLOBAL (avail_race_q)); hFl; hFl = hNextFl)
+		{
+			FLEET_INFO *fp = LockFleetInfo (&GLOBAL (avail_race_q), hFl);
+			hNextFl = _GetSuccLink (fp);
+			if (fp->known_strength > 0)
+				++knownSphereCount;
+			UnlockFleetInfo (&GLOBAL (avail_race_q), hFl);
+		}
+	}
 
 	if (CurStarDescPtr)
 		GetClusterName (CurStarDescPtr, starName);
@@ -298,6 +311,7 @@ refresh_json_snapshot (void)
 			"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
 			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
 			"\"totalHullModules\":%d,\"krellTechCount\":%d,\"unlockedHullModules\":%d,\"musicRotations\":%d,"
+			"\"knownSphereCount\":%d,"
 			"\"rainbowFound\":%d,\"diamondFound\":%d,\"diamondSold\":%d,"
 			"\"blackFound\":%d,\"blackSold\":%d,\"hintTier\":%d,\"melnormeCredits\":%u,"
 			"\"activeChassis\":%d,\"unlockedChassisCount\":%d,\"pd9Flags\":%u,"
@@ -343,6 +357,7 @@ refresh_json_snapshot (void)
 			PD8_GetUnlockedKrellTechCount (),
 			PD8_GetUnlockedHullModuleCount (),
 			PD10_GetMusicRotationCount (),
+			knownSphereCount,
 			PD9_GetRainbowFoundCount (),
 			PD9_GetDiamondFoundCount (),
 			PD9_GetDiamondSoldCount (),

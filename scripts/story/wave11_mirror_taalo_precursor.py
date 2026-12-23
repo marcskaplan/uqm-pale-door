@@ -223,27 +223,24 @@ WAVE11_DIALOGUE_OVERLAYS = {
         ),
         "ABOUT_US": (
             "I can either drop the Spire projection cleanly and dissolve into starlight\n"
-            "with +2,000 RU of loop telemetry -- OR select RESOLVE PARADOX right now\n"
-            "and I will synchronize our phases, transfer +2,500 RU, and lock onto your\n"
+            "with +2,000 RU of loop telemetry -- OR synchronize our timelines right now\n"
+            "and I will align our phases, transfer +2,500 RU, and lock onto your\n"
             "wing as an allied Under-Space Escort all the way to the True Heart!"
         ),
     },
     "STARBASE_OVERRIDES": {
         "ABOUT_PRECURSORS": (
-            "The Precursors built this whole threshold a quarter million years ago --\n"
-            "and they tuned the Rainbow, Diamond, and Black worlds like clockwork\n"
-            "counterweights. Trader Krell near <% comm.getStarName(\"Alpha Braidstar\", \"melnorme 1\") %>\n"
-            "still pays top credits for those beacon surveys, yet nobody ever found\n"
-            "a single Precursor grave -- because my deepest sensors swear one ancient\n"
-            "lantern still flickers inside Under-Space near 500.0 by 540.0."
+            "Quarter of a million years ago, the Precursors left strange relics\n"
+            "and resonant worlds scattered across this frontier before vanishing\n"
+            "without a single grave. Your own salvaged hull carries their alloy,\n"
+            "Captain -- whatever they sealed out here, nobody has finished reading\n"
+            "their work yet."
         ),
         "ABOUT_OLD_RACES": (
-            "The Taalo were thought extinct twenty thousand years ago -- yet faint\n"
-            "silicon harmonics still echo behind a crystal shield at <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %>\n"
-            "(174.0 : 42.3). Even stranger: Scout Clench, Factor Krag, Cantor Sola,\n"
-            "Trader Krell, and Beta Blueflash all report sightings of a SECOND Vanguard\n"
-            "Mk II matching YOUR serial number -- six months out of phase! Trace those\n"
-            "Mirror clues before confronting Alpha Plumbline."
+            "Older empires than humanity once wandered these lanes -- some vanished\n"
+            "twenty millennia ago, leaving only legends and faint echoes behind\n"
+            "sealed skies. Out here on the Drift, Captain, never assume a race is\n"
+            "truly gone just because Orion's history books closed their chapter."
         ),
     },
 }

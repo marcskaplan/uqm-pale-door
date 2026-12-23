@@ -703,15 +703,10 @@ InitGameStructures (void)
 	SetRaceAllied (ARILOU_SHIP, TRUE);
 	AddEscortShips (ARILOU_SHIP, 2);
 
-	/* Reveal the core Pale Drift spheres on the starmap at expedition start */
-	StartSphereTracking (ARILOU_SHIP);
-	StartSphereTracking (BLACK_URQUAN_SHIP); /* Expanding Still Zone */
-	StartSphereTracking (URQUAN_SHIP);       /* Iron Penitents */
-	StartSphereTracking (UTWIG_SHIP);        /* Veshari */
-	StartSphereTracking (SUPOX_SHIP);        /* Mycelid Chorus */
-	StartSphereTracking (DRUUGE_SHIP);       /* Korrak Syndicate */
-	StartSphereTracking (SYREEN_SHIP);       /* Androsynth Echoes */
-	StartSphereTracking (ORZ_SHIP);          /* Orz Unmasked */
+	/* Pale Drift 11.1: Uncharted Frontier — zero alien territory circles appear
+	 * on the starmap at expedition start. Each species' sphere reveals naturally
+	 * via StartSphereTracking() only after you actually encounter them or learn
+	 * of their borders! */
 
 	GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SOL_DEFINED].star_pt.x);
 	GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SOL_DEFINED].star_pt.y);
@@ -780,7 +775,9 @@ InitGameStructures (void)
 				PD5_SetSilenceCount (2);
 				SET_GAME_STATE (BURV_BROADCASTERS, 1);
 				SET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP, 1);
+				StartSphereTracking (DRUUGE_SHIP);
 				StartSphereTracking (UMGAH_SHIP);
+				StartSphereTracking (SPATHI_SHIP);
 				SetRaceAllied (SPATHI_SHIP, TRUE);
 				AddEscortShips (SPATHI_SHIP, 2);
 
@@ -829,6 +826,11 @@ InitGameStructures (void)
 				SetRaceAllied (UTWIG_SHIP, TRUE);
 				SetRaceAllied (SUPOX_SHIP, TRUE);
 				SetRaceAllied (ORZ_SHIP, TRUE);
+				StartSphereTracking (DRUUGE_SHIP);
+				StartSphereTracking (UTWIG_SHIP);
+				StartSphereTracking (SUPOX_SHIP);
+				StartSphereTracking (ORZ_SHIP);
+				StartSphereTracking (SYREEN_SHIP);
 				AddEscortShips (UTWIG_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
@@ -896,6 +898,13 @@ InitGameStructures (void)
 				AddEscortShips (SUPOX_SHIP, 2);
 				AddEscortShips (SYREEN_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
+				StartSphereTracking (DRUUGE_SHIP);
+				StartSphereTracking (UTWIG_SHIP);
+				StartSphereTracking (SUPOX_SHIP);
+				StartSphereTracking (ORZ_SHIP);
+				StartSphereTracking (SYREEN_SHIP);
+				StartSphereTracking (URQUAN_SHIP);
+				StartSphereTracking (BLACK_URQUAN_SHIP);
 				StartSphereTracking (CHMMR_SHIP);
 				PushBackStillness (240);
 
@@ -970,6 +979,13 @@ InitGameStructures (void)
 				AddEscortShips (SYREEN_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
+				StartSphereTracking (DRUUGE_SHIP);
+				StartSphereTracking (UTWIG_SHIP);
+				StartSphereTracking (SUPOX_SHIP);
+				StartSphereTracking (ORZ_SHIP);
+				StartSphereTracking (SYREEN_SHIP);
+				StartSphereTracking (URQUAN_SHIP);
+				StartSphereTracking (BLACK_URQUAN_SHIP);
 				StartSphereTracking (CHMMR_SHIP);
 				PushBackStillness (340);
 
@@ -1006,7 +1022,8 @@ PushBackStillness (SIZE amount)
 		if (next < 90)
 			next = 90;
 		StillPtr->actual_strength = (COUNT)next;
-		StillPtr->known_strength = StillPtr->actual_strength;
+		if (StillPtr->known_strength > 0)
+			StillPtr->known_strength = StillPtr->actual_strength;
 		if (StillPtr->growth_fract > 8)
 			StillPtr->growth_fract -= 8;
 	}

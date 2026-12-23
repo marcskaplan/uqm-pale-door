@@ -185,8 +185,8 @@ What happens to you -- my mirror hull -- once I leave Alpha Plumbline?
 
 #(ABOUT_US)	urquan-025.ogg
 I can either drop the Spire projection cleanly and dissolve into starlight
-with +2,000 RU of loop telemetry -- OR select RESOLVE PARADOX right now
-and I will synchronize our phases, transfer +2,500 RU, and lock onto your
+with +2,000 RU of loop telemetry -- OR synchronize our timelines right now
+and I will align our phases, transfer +2,500 RU, and lock onto your
 wing as an allied Under-Space Escort all the way to the True Heart!
 
 #(bye_wars_over)

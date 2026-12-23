@@ -257,12 +257,25 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             st = boot_chapter(page, base_url, chapter=1)
             dismiss_newgame_naming(page)
             st = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  Spawned: star={st['starName']} fuel={st['fuel']}/{st['fuelCap']} ru={st['ru']} cargo={st['totalMass']}kt refinery={st['hasRefinery']} krellTech={st.get('krellTechCount')}/13 mods={st.get('unlockedHullModules')}")
+            print(f"  Spawned: star={st['starName']} fuel={st['fuel']}/{st['fuelCap']} ru={st['ru']} cargo={st['totalMass']}kt refinery={st['hasRefinery']} krellTech={st.get('krellTechCount')}/13 mods={st.get('unlockedHullModules')} spheres={st.get('knownSphereCount')}")
             assert st["totalMass"] == 15, f"Expected 15kt starter cargo, got {st['totalMass']}"
             assert st["fuel"] == 5000, f"Expected 5000 fuel, got {st['fuel']}"
             assert not st["hasRefinery"], "Ch 1 should start without Refinery Core"
             assert st.get("krellTechCount") == 0, f"Ch 1 must start with 0/13 Krell techs, got {st.get('krellTechCount')}"
             assert st.get("unlockedHullModules") == 5, f"Ch 1 must start with 5 starter hull modules, got {st.get('unlockedHullModules')}"
+            assert st.get("knownSphereCount") == 0, f"Fresh Ch 1 must start with 0 alien territory spheres, got {st.get('knownSphereCount')}"
+
+            # Open Ch 1 Starmap directly from SolarSysMenu (cursor starts on STARMAP!) to visually verify ZERO alien territory circles!
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
+            time.sleep(0.9)
+            page.screenshot(path=str(shots_dir / "01b_ch1_uncharted_starmap.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 300)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
+            time.sleep(0.25)
+            # Re-open SolarSysMenu (cursor on STARMAP) for Cargo check
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            time.sleep(0.25)
+            print("  Captured uncharted Ch 1 Starmap (0 territory circles)!")
 
             st_c = open_cargo_from_solarsys_menu(page)
             print(f"  Cargo Row 0 (Common, no Refinery): banner='{st_c['lastSISMessage']}' status='{st_c['lastStatusMessage']}'")
@@ -399,6 +412,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             time.sleep(0.4)
             page.screenshot(path=str(shots_dir / "10b_post_interlude1_hyperspace.png"))
             assert (st_hs["interludesSeen"] & 1) != 0, f"Expected PD5_INTERLUDE_1 bit set, got {st_hs}"
+            assert st_hs.get("knownSphereCount") == 0, f"Ch 1 HyperSpace must still have 0 alien territory spheres, got {st_hs.get('knownSphereCount')}"
+
             # Verify Pale Drift 10.0 rotating HyperSpace soundtrack!
             trk_before = st_hs.get("musicTrackKey", "")
             rot_before = st_hs.get("musicRotations", 0)
@@ -430,8 +445,27 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.screenshot(path=str(shots_dir / "11b_beta_blueflash_fixed.png"))
             print(f"  Beta Blueflash verified: shieldedCount=0, reportLen={len(st_rep['lastReportText'])} chars!")
 
-            print("  [PASS] Test 1: Base Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash!")
-            results.append(("Ch 1 Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash", True))
+            # Dismiss remaining surface report pages cleanly back to IP flight before warping to Korrak Furnace
+            for _ in range(10):
+                st_tmp = page.evaluate("() => window.__uqmTest.getState()")
+                if st_tmp.get("inIpFlight") and not st_tmp.get("inOrbit"):
+                    break
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+                time.sleep(0.25)
+
+            # Verify organic territory sphere discovery: visiting Korrak Furnace (plot 21) unlocks Korrak sphere (0 -> >=1)!
+            print("  Jumping to Korrak Furnace (plot 21) to verify organic territory discovery (0 -> >=1 sphere)...")
+            page.evaluate("() => window.__uqmTest.enterPlotStar(21)")
+            st_kd = page.evaluate("() => window.__uqmTest.waitFor(s => s.loadedPlotIdx === 21 && s.inIpFlight && s.planetCount > 0, 15000)")
+            page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+            st_kd_comm = wait_for_comm_responses(page, 25.0)
+            print(f"  Encountered Factor Krag in Ch 1! knownSphereCount: 0 -> {st_kd_comm.get('knownSphereCount')}")
+            assert st_kd_comm.get("knownSphereCount", 0) >= 1, (
+                f"Expected knownSphereCount >= 1 after encountering Factor Krag, got {st_kd_comm.get('knownSphereCount')}"
+            )
+
+            print("  [PASS] Test 1: Uncharted Starmap Fog-of-War + Cargo Refinery + Laleel Offload + Outfit Mk II + Interludes I/III + Beta Blueflash!")
+            results.append(("Ch 1 Uncharted Starmap + Refinery + Laleel Offload + Outfit + Interludes + Beta Blueflash", True))
 
             # ================================================================
             # TEST 2: Chapter 2 — Dynamo Refinery + Factor Krag [TRADE] Barter
@@ -441,11 +475,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             st2 = boot_chapter(page, base_url, chapter=2)
             dismiss_newgame_naming(page)
             st2 = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  Spawned Ch 2: star={st2['starName']} fuel={st2['fuel']}/{st2['fuelCap']} cargo={st2['totalMass']}kt refinery={st2['hasRefinery']} amBombs={st2['amBombCount']}")
+            print(f"  Spawned Ch 2: star={st2['starName']} fuel={st2['fuel']}/{st2['fuelCap']} cargo={st2['totalMass']}kt refinery={st2['hasRefinery']} amBombs={st2['amBombCount']} spheres={st2.get('knownSphereCount')}")
             assert st2["hasRefinery"], "Ch 2 should have Drift-Core Refinery mounted"
             assert st2["amBombCount"] >= 1, "Ch 2 should have Antimatter Bomb Thrower mounted"
             assert st2["totalMass"] == 40, f"Expected 40kt cargo in Ch 2, got {st2['totalMass']}"
             assert st2["fuel"] == 8500, f"Expected 8500 fuel in Ch 2, got {st2['fuel']}"
+            assert st2.get("knownSphereCount", 0) >= 3, f"Ch 2 preset should track early spheres, got {st2.get('knownSphereCount')}"
 
             st2_c = open_cargo_from_solarsys_menu(page)
             print(f"  Ch 2 Cargo Row 0 (Common w/ Refinery): banner='{st2_c['lastSISMessage']}'")

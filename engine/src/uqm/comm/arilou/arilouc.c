@@ -281,14 +281,12 @@ ArilouHome (RESPONSE_REF R)
 		NPCPhrase (ABOUT_WAR);
 
 		SET_GAME_STATE (ARILOU_STACK_1, 1);
-		SetHomeworldKnown (SHOFIXTI_HOME);
 	}
 	else if (PLAYER_SAID (R, what_about_urquan))
 	{
 		NPCPhrase (ABOUT_URQUAN);
 
 		SET_GAME_STATE (ARILOU_STACK_1, 2);
-		SetHomeworldKnown (SYREEN_HOME);
 	}
 	else if (PLAYER_SAID (R, tell_arilou_about_tpet))
 	{

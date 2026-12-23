@@ -157,54 +157,39 @@ WAVE5_DIALOGUE_OVERLAYS = {
         ),
         "HAPPENED_TO_EARTH": (
             "Four years ago, in 2155, you sacrificed your original Precursor flagship inside\n"
-            "the Ur-Quan Sa-Matra to save Earth -- so Starbase and the Chmmr built this\n"
-            "second drydock hull, Vanguard Mk II, to study the anomaly left behind. Nobody\n"
-            "knew that blast cracked QuasiSpace down into a third realm: Under-Space."
+            "the Ur-Quan Sa-Matra to save Earth -- so Earth salvaged the wreck and fused it\n"
+            "with Precursor artifacts to rebuild Vanguard Mk II, then sent the one veteran\n"
+            "captain seasoned enough to investigate the widening gap left in empty space."
         ),
         "URQUAN_LEFT": (
-            "Your hull frame survived, and our Arilou drydocks can refit Vanguard Mk II with\n"
-            "native Pale Drift war-tech -- including Antimatter Bomb Throwers right here in\n"
-            "Outfit, plus Hellfire Plasma Cannons and Singularity Lances from Trader Krell.\n"
-            "To close the Scar forever, unravel the Siphon Conspiracy, forge the Abyssal\n"
-            "Siphon with the Androsynth, and awaken the Lattice Architects via two Beacons!"
+            "Something about you and that Precursor-rebuilt hull answered the rift, pulled\n"
+            "Vanguard Mk II straight through alone, and closed behind you. Our drydocks can\n"
+            "patch your hull and fit our Arilou Drift Refinery -- and if you need unfamiliar\n"
+            "gear or star charts, keep an eye out near supergiant stars for Melnorme traders."
         ),
         "STARBASE_WILL_BE_READY": (
-            "Dock at The Lantern whenever you need to sell mined minerals, mount an Arilou\n"
-            "Drift Refinery (which turns raw ore directly into fuel in your Cargo hold!),\n"
-            "or barter ore for fuel with friendly Drift ships! Start by checking the Dead\n"
-            "Relay at Gamma Tidepool and confronting Factor Krag at Beta Smiling Reef!"
+            "Dock at The Lantern whenever you need to sell mined minerals or outfit your\n"
+            "Vanguard Mk II -- mount our Arilou Drift Refinery onto a hull slot so your\n"
+            "cargo bay can turn mined ore directly into HyperSpace fuel out in deep space!"
         ),
     },
     "STARBASE_OVERRIDES": {
         "BEFORE_WE_GO_ON_1": (
-            "Welcome back aboard The Lantern, Captain. Hull scans show Vanguard Mk II's\n"
-            "rift-scarred frame holding steady. Sell minerals here, or mount our Arilou\n"
-            "Drift Refinery in OUTFIT VANGUARD so your Cargo manifest can refine raw ore\n"
-            "straight into HyperSpace fuel anywhere in the Drift!"
+            "Captain, the Lantern's listening array caught something urgent while you were out."
         ),
         "BEFORE_WE_GO_ON_2": (
-            "THE SIPHON CONSPIRACY: Recover the Korrak Carrier Log from the Dead Relay\n"
-            "at Gamma Tidepool, confront Factor Krag at Beta Smiling Reef, then choose:\n"
-            "break or decode the Static Cult Jammer at Beta Shoalstar (unites Veshari,\n"
-            "Mycelids, and Korrak!) OR pay Krag 2,500 RU for his spare Tuning Matrix."
+            "Hold a moment, Captain -- a new signal just broke through the Pale Drift static."
         ),
         "BEFORE_WE_GO_ON_3": (
-            "THE AMBER GRAVEYARD & ABYSSAL SIPHON: Recover at least two Fatigue Black\n"
-            "Boxes from the Frozen Ark, Dead Relay, or Penitent Wreck, and clear the\n"
-            "Penitent patrol at Eta Ephemeris for the Orz Phase Membrane. Bring them to\n"
-            "Archivist Vance at Threshold Key to forge your Abyssal Siphon!"
+            "Before you refit, Captain, there is a fresh frontier report you need to hear."
         ),
         "BEFORE_WE_GO_ON_4": (
-            "THE SHADOW SPIRE & UNDER-SPACE: Orbit any TWO Precursor Rainbow Worlds to\n"
-            "awaken the Lattice Architects at Delta Lattice and fuse your Harmonic Core.\n"
-            "Then inspect Alpha Plumbline -- and fire the Abyssal Siphon in HyperSpace\n"
-            "to dive Below, shatter three Abyssal Tethers, and confront the True Heart!"
+            "Wait a second, Captain. The Lantern's sensors logged a new development."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Offload minerals here or outfit your\n"
-            "Vanguard Mk II with an Arilou Drift Refinery and new modules.\n"
-            "Three realms await -- use your Pale Door Key for QuasiSpace and Vance's\n"
-            "Abyssal Siphon to dive straight into crimson Under-Space!"
+            "Vanguard Mk II -- and don't forget to equip our Arilou Drift Refinery so your\n"
+            "cargo hold can turn raw ore directly into HyperSpace fuel out in deep space."
         ),
     },
     "DRUUGE_OVERRIDES": {
