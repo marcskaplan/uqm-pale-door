@@ -1,8 +1,8 @@
 #(WHY_YOU_HERE_1)	chmmr-000.ogg
-We are the Lattice Architects -- distant kin of the Chmmr who helped
-Earth salvage the ruined Vanguard and fuse it with Precursor relics.
-Orbit any TWO Precursor Rainbow Beacon Worlds to sync the Twin
-Lattice, and we shall awaken to fuse your Harmonic Core!
+We are the Lattice Architects -- distant kin of the Chmmr who helped Earth
+salvage the ruined Vindicator and fuse it with Precursor relics into
+<% state.sis.getShipName() %>. Orbit any TWO Precursor Rainbow Beacon
+worlds to sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
 our crystalline matrices are locked in deep stasis... speak briefly, voyager.
@@ -36,13 +36,12 @@ re-igniting a precursor harmonic forge requires stellar-scale flare energy.
 until our core reaches resonance, we can only offer counsel through the shell.
 
 #(what_if_more_energy)
-What if we brought a Precursor Flare Stabilizer to flood your stasis shell with energy?
+What if we bring Twin Precursor Rainbow Beacon harmonics to unlock your stasis shell?
 
 #(DANGER_TO_US)	chmmr-007.ogg
-a precursor flare stabilizer! yes -- activating one in orbit above our forge would shatter
-the stasis shell instantly and bring the lattice architects back to full harmonic power!
-deliver the anchor core from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> to the arilou watchers
-at falayalaralfali inside quasispace and they will entrust you with the flare stabilizer.
+TWIN PRECURSOR RAINBOW BEACONS! YES -- ORBIT ANY TWO RAINBOW BEACON
+WORLDS ACROSS THE PALE DRIFT TO CAPTURE THEIR RESONANT HARMONICS, THEN
+RETURN TO DELTA LATTICE AND OUR STASIS SHELL WILL SHATTER AUTOMATICALLY!
 
 #(need_advice)
 Give us your counsel on sealing the Threshold and stopping the Stillness.
@@ -74,41 +73,40 @@ We have the Precursor Harmonic Core from the Veshari! Can it seal the Threshold?
 #(ABOUT_BOMB)	chmmr-011.ogg
 Bring us the Veshari Harmonic Core alone -- no Echo Translator or mind
 trinket is needed. We will weld the Fused Harmonic Core directly into
-the Vanguard's forward hull so it can survive Under-Space ignition!
+<% state.sis.getShipName() %>'s forward hull so it can survive Under-Space ignition!
 
 #(what_about_sun_device)
-The Arilou Watchers gave us this Flare Stabilizer! Is this what unlocks your forge?
+We synced Twin Precursor Rainbow Beacons! Ready to awaken your forge?
 
 #(ABOUT_SUN_DEVICE)	chmmr-012.ogg
-yes!! that is a genuine precursor flare stabilizer!
-activate it from your devices menu right here in orbit above our shell and we shall awaken!
+YES!! THOSE TWIN RAINBOW HARMONICS MATCH OUR LATTICE FREQUENCY EXACTLY!
+OUR CRYSTALLINE STASIS SHELL IS DISSOLVING NOW!
 
 #(what_about_samatra)
 What do the Precursor archives say about the Threshold itself?
 
 #(ABOUT_SAMATRA)	chmmr-013.ogg
-Heed this warning, Captain Reyes: the dark tower orbiting Alpha
-Plumbline is not a Stillness warship -- it is a MIRROR LOOP of your
-own Vanguard Mk II from a future where you tried to slam the door by
-force! Unmask it, dive into Under-Space via the Abyssal Siphon, break
-all three Tethers, and quiet the Precursor core inside the True Heart!
+Heed this warning, Captain: the dark tower orbiting Alpha Plumbline is
+not a Stillness warship -- it is a MIRROR LOOP of <% state.sis.getShipName() %>
+from a future where you tried to slam the door by force! Unmask it, dive
+into Under-Space via the Abyssal Siphon, break all three Tethers, and
+quiet the Precursor core inside the True Threshold Heart!
 
 #(enough_advice)
 Thank you, Lattice Architects. That is enough counsel for now.
 
 #(OK_ENOUGH_ADVICE)	chmmr-014.ogg
-return with the flare stabilizer, voyager. the pale drift awaits your song.
+Return once you have orbited two Precursor Rainbow Beacon worlds, voyager.
 
 #(bye_shielded)
 Rest well behind your crystal shell. We will awaken you soon.
 
 #(GOODBYE_SHIELDED)	chmmr-015.ogg
-farewell, noisy heir of the precursors. bring the flare stabilizer to free us.
+Farewell, heir of the Precursor keel. Sync two Rainbow Beacons to free us.
 
 #(WE_ARE_FREE)	chmmr-016.ogg
-THE LATTICE IS AWAKE!!
-YOUR FLARE STABILIZER HAS SHATTERED TEN THOUSAND YEARS OF STASIS!
-THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!
+THE LATTICE IS AWAKE!! YOUR TWIN RAINBOW BEACON HARMONICS HAVE SHATTERED
+MILLENNIA OF STASIS! THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!
 
 #(WHO_ARE_YOU)	chmmr-017.ogg
 SPEAK YOUR NAME, HEIR WHO WOKE THE LATTICE!
@@ -120,7 +118,7 @@ I am Captain of the Precursor flagship <% state.sis.getShipName() %>.
 We are the Lantern Accord -- come through the Pale Door to seal the Threshold!
 
 #(i_am_silly)
-Just a noisy human with a Flare Stabilizer and a lot of QuasiSpace fuel!
+Just a stubborn captain with a rebuilt Precursor keel and Twin Beacon harmonics!
 
 #(WHY_HAVE_YOU_FREED_US)	chmmr-018.ogg
 TELL US -- HOW FAR HAS THE STILLNESS SPREAD ACROSS THE PALE DRIFT?
@@ -152,18 +150,18 @@ OBTAIN THE STILLNESS WARD -- OR SWEAR THE OATH OF THE ANCHOR WITH THE IRON PENIT
 EXCELLENT: YOUR ANCHOR RESONANCE AND WARDING WILL CLEAR THE IRON PENITENT CORDON!
 
 #(NEED_WEAPON)	chmmr-024.ogg
-YOU DO NOT YET CARRY THE PRECURSOR HARMONIC CORE.
-RESTORE THE VESHARI GREAT CHIME SO THEY ENTRUST THE HARMONIC CORE TO YOUR FLAGSHIP.
+YOU DO NOT YET CARRY THE PRECURSOR HARMONIC CORE. RESTORE THE VESHARI
+TUNING MATRIX SO CANTOR SOLA ENTRUSTS THE HARMONIC CORE TO <% state.sis.getShipName() %>.
 
 #(HAVE_BOMB)	chmmr-025.ogg
 YOU CARRY THE PRECURSOR HARMONIC CORE! ITS RESONANCE IS MAGNIFICENT --
-AND OUR FORGE CAN NOW FUSE IT DIRECTLY INTO YOUR VANGUARD'S SPINE!
+AND OUR FORGE CAN NOW FUSE IT DIRECTLY INTO <% state.sis.getShipName() %>'s SPINE!
 
 #(RETURN_WHEN_READY)	chmmr-026.ogg
 RETURN TO THE LATTICE FORGE AS SOON AS BOTH ANCHOR REQUIREMENTS ARE MET!
 
 #(YOU_ARE_READY)	chmmr-027.ogg
-ALL FIVE HARMONIC ANCHORS ALIGN! YOU ARE READY FOR THE FINAL FUSION!
+THE HARMONIC CORE AND YOUR PRECURSOR KEEL ALIGN! YOU ARE READY FOR FUSION!
 
 #(further_assistance)
 Can the Lattice Architects offer any further aid right now?
@@ -182,8 +180,8 @@ THEIR TWIN HARMONIC BEAMS WILL SHRED STILLNESS VOID-SHARDS!
 Where can we find the Precursor Harmonic Core?
 
 #(PRECURSOR_WEAPON)	chmmr-030.ogg
-THE VESHARI BELL-MAKERS GUARD THE HARMONIC CORE <% comm.swapIfSeeded("FAR TOWARDS ", "NEAR ") %> <% comm.getConstellation("LONGREACH", "bomb") %> .
-MEND THEIR GREAT CHIME AND THEY WILL GIVE IT FREELY!
+THE VESHARI BELL-MAKERS GUARD THE HARMONIC CORE <% comm.swapIfSeeded("FAR TOWARDS ", "NEAR ") %><% comm.getConstellation("LONGREACH", "bomb") %>. RETURN THEIR SIPHONED TUNING MATRIX
+AND THEY WILL ENTRUST THE CORE TO YOU FREELY!
 
 #(where_distraction)
 How do we clear the Iron Penitents and survive the Threshold's whisper?
@@ -194,10 +192,10 @@ OR AID ARCHIVIST VANCE AT <% comm.getStarName("Threshold Key", "syreen") %> TO U
 THEN SWEAR THE OATH OF THE ANCHOR WITH ANY IRON PENITENT PATROL!
 
 #(what_now)
-What happens when you fuse the Harmonic Core into the Vanguard?
+What happens when you fuse the Harmonic Core into <% state.sis.getShipName() %>?
 
 #(WE_WILL_IMPROVE_BOMB)	chmmr-032.ogg
-YOUR VANGUARD IS READY FOR FINAL HARMONIC FUSION!
+YOUR <% state.sis.getShipName() %> IS READY FOR FINAL HARMONIC FUSION!
 WE WILL WIRE TEN CRYSTAL AMPLIFIER ARRAYS DIRECTLY AROUND THE HARMONIC CORE AND MAX YOUR DRIVES!
 
 #(MODIFY_VESSEL)	chmmr-033.ogg
@@ -205,10 +203,11 @@ OUR FORGE WILL REPLACE YOUR FORWARD MODULES WITH THE AMPLIFIED HARMONIC CORE,
 PUSHING THE STILLNESS SPHERE BACK AND TURNING YOUR FLAGSHIP INTO A THRESHOLD-SEALING LANCE!
 
 #(wont_hurt_my_ship)
-Wait -- when we detonate the Resonance Pulse inside the Threshold, will the Vanguard survive?
+Wait -- when we detonate the Resonance Pulse inside the Threshold, will <% state.sis.getShipName() %> survive?
 
 #(WILL_DESTROY_IT)	chmmr-034.ogg
-THE FLAGSHIP'S HULL WILL BE CONSUMED BY THE PULSE -- YET YOUR ESCAPE POD WILL RIDE THE WAVE HOME.
+YOUR FLAGSHIP WILL NOT BE SACRIFICED LIKE THE OLD VINDICATOR -- THE FUSED
+HARMONIC CORE RE-TUNES THE THRESHOLD HEART WITHOUT SHATTERING <% state.sis.getShipName() %>.
 
 #(bummer_about_my_ship)
 That's a steep price for our old Precursor flagship... no way around it?
@@ -221,17 +220,17 @@ Will your Architect Conduits join us at the Lantern Dockyard for the final assau
 
 #(USE_OUR_SHIPS_AFTER)	chmmr-036.ogg
 OUR ARCHITECT CONDUIT SCHEMATICS ARE TRANSMITTED TO THE LANTERN DOCKYARD.
-BUILD A WING OF CONDUITS TO ESCORT YOUR AMPLIFIED VANGUARD TO THE THRESHOLD!
+BUILD A WING OF CONDUITS TO ESCORT YOUR AMPLIFIED <% state.sis.getShipName() %> TO THE THRESHOLD!
 
 #(proceed)
-Fuse the Harmonic Core into the Vanguard. Let's seal the Pale Drift forever!
+Fuse the Harmonic Core into <% state.sis.getShipName() %>. Let's seal the Pale Drift forever!
 
 #(TAKE_2_WEEKS)	chmmr-037.ogg
 THE HARMONIC FUSION IS COMPLETE! THE STILLNESS SPHERE IS ALREADY RETREATING!
 SAIL TO THE THRESHOLD, CAPTAIN, AND LIGHT THE LONG DOOR HOME!
 
 #(HELLO_AFTER_BOMB_1)	chmmr-038.ogg
-GREETINGS, HARMONIC CHAMPION. YOUR AMPLIFIED VANGUARD HUMS LIKE A SUN.
+GREETINGS, HARMONIC CHAMPION. YOUR AMPLIFIED <% state.sis.getShipName() %> HUMS LIKE A SUN.
 
 #(HELLO_AFTER_BOMB_2)	chmmr-039.ogg
 THE LATTICE ARCHITECTS STAND WITH YOU, CAPTAIN. HOW MAY WE ASSIST?
@@ -257,7 +256,8 @@ BREAK THE VOID-SHARD GUARD, AND SEAL THE VOICE OF BELOW FOREVER!
 Next stop: the Threshold. Wish us luck, Architects.
 
 #(GOODBYE_AFTER_BOMB)	chmmr-043.ogg
-MAY THE FIVE HARMONIC ANCHORS SING YOUR WAY BACK TO SOL, CAPTAIN!
+MAY THE FUSED HARMONIC CORE CARRY <% state.sis.getShipName() %> SAFELY
+THROUGH UNDER-SPACE AND BACK TOWARD SOL, CAPTAIN!
 
 #(bye)
 We will return once we have the remaining Anchors.

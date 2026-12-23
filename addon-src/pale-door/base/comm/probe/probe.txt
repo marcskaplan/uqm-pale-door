@@ -26,7 +26,7 @@ WE COME IN PEACE -- REPLICATION PRIORITY: 999 PERCENT OVERFLOW.
 Stand down, malfunctioning drone, or we blast you to scrap!
 
 #(threat_2)
-Relay Drone -- cut your salvage arcs or face Vanguard fire!
+Relay Drone -- cut your salvage arcs or face <% state.sis.getShipName() %> fire!
 
 #(threat_3)
 You keep saying 'peace' while slicing at our hull! Enough -- weapons hot!
@@ -75,7 +75,7 @@ SYSTEMS CHECK REPORTS 100 PERCENT NOMINAL FUNCTION.
 ALL SUBSYSTEMS NOMINAL -- CACHED FRAGMENT: 'PRECURSOR ANCHOR FOUNDRY ONLINE'.
 
 #(we_are_us_1)
-We're the Vanguard from the Lantern Waystation -- friendly human explorers!
+We're <% state.sis.getShipName() %> from the Lantern Waystation -- friendly human explorers!
 
 #(we_are_us_2)
 Hold your cutting arcs -- we're trying to stop the Stillness too!
@@ -92,7 +92,7 @@ ARCHIVE FRAGMENT: 'DO NOT OPEN THE BLUE CHANNELS. BELOW LISTENS.'
 
 #(THIS_IS_PROBE_2)	probe-017.ogg
 THIS IS RELAY DRONE 2418-B. SEEKING LIVING MINDS STILL AWAKE IN THE DRIFT.
-ARCHIVE FRAGMENT: 'FIVE HARMONIC ANCHORS REQUIRED TO SEAL THE THRESHOLD.'
+ARCHIVE FRAGMENT: 'UNDER-SPACE THRESHOLD HEART BREACH DETECTED.'
 
 #(THIS_IS_PROBE_3)	probe-018.ogg
 THIS IS RELAY DRONE 2418-B. REPLICATING TO OUTRUN EXPANDING STILL ZONES.

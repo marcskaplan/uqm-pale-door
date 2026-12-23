@@ -6,7 +6,7 @@ wearing the SAME *silver camper*?! One loud *camper* here, and one
 *DOUBLE CAMPER*!! That violates TWELVE fire codes of *BELOW*!!
 
 #(who_you)
-Wait -- you're Orz! How are you forty thousand light-years out in the Pale Drift?
+Wait -- you're Orz! How are you out here in the Pale Drift?
 
 #(WE_ARE_ORZ)	orz-001.ogg
 Silly *camper*! Distance is only for *flat* things up in *Heavy Space*!
@@ -46,7 +46,7 @@ Hello *loud friend*! Still making *glorious static* against the *Quiet Neighbor*
 Happy *dancing* in the Pale Drift! Let us *poke* some *Void-Shards* together!
 
 #(ALLIED_SPACE_HELLO_3)	orz-009.ogg
-Your *Vanguard* hums like a *bright bell*! Even *Below* can hear it!
+Your *<% state.sis.getShipName() %>* hums like a *bright bell*! Even *Below* can hear it!
 
 #(ALLIED_SPACE_HELLO_4)	orz-010.ogg
 Watch out for *Still Zones*, silly friend -- too *flat*, not enough *party*!
@@ -105,7 +105,7 @@ it *smelled* delicious!
 I pushed my *fingers* up into this *new town* to find *campers*...
 and bumped straight into the *Quiet Neighbor* drinking all the colors off the stars!
 Nnnnggaaahhhhh! You cannot have a *party* in a *dead room*!
-Then you loud *Vanguard campers* tumbled through the Pale Door right onto the *Ward Playground*!
+Then you loud *<% state.sis.getShipName() %> campers* tumbled through the Pale Door right onto the *Ward Playground*!
 So noisy! So bright! Better *level* for games!
 
 #(ABOUT_US_4)	orz-018.ogg
@@ -131,7 +131,7 @@ If you *stare* into *Below*, *Below* stares *RIGHT BACK*! Party is *OVER*!
 Honestly, I've got bigger problems than ancient dimensional grudges. Let's focus on the Stillness.
 
 #(YOU_ARE_OUR_FRIENDS)	orz-021.ogg
-Ahaa!! I told my other *fingers* you Vanguard humans are *smart campers*!
+Ahaa!! I told my other *fingers* you <% state.sis.getShipName() %> humans are *smart campers*!
 Not asking *frumple* questions about escaped Androsynth -- so polite!
 Now we push the *Quiet Neighbor* back together and save *dessert* for later!
 
@@ -175,7 +175,7 @@ Back at the Smiling Reef again! Why do *heavy ships* always arrive one moment at
 Oh well -- more *loud noise* to keep the Stillness off our doorstep!
 
 #(NEUTRAL_SPACE_HELLO_1)	orz-029.ogg
-Hello extremely, Vanguard! You make such bright static against the *Quiet*!
+Hello extremely, <% state.sis.getShipName() %>! You make such bright static against the *Quiet*!
 Is it time for *games* yet?
 
 #(NEUTRAL_SPACE_HELLO_2)	orz-030.ogg
@@ -189,7 +189,7 @@ So much *bright static*! Let's start *party time* before the Bleed catches up!
 Hi, *loud campers*! Ready for some *snappy fun* across the Pale Drift?
 
 #(hostile_1)
-Keep your dimensional tricks away from the Vanguard or we open fire.
+Keep your dimensional tricks away from <% state.sis.getShipName() %> or we open fire.
 
 #(HOSTILITY_IS_BAD_1)	orz-033.ogg
 Oh, *grumpy fish*! Only *sick bubbles* threaten a *party*! We should *play* harder!
@@ -218,7 +218,7 @@ We've reconsidered -- let's ally against the Stillness.
 
 #(OK_TALK_ALLIANCE)	orz-037.ogg
 Splendid *combinations*!! Orz have been *wiggling* for *alliance* time!
-Together our Nemesis *fingers* and your *Vanguard* will make the Pale Drift way too loud for the Bleed!
+Together our Nemesis *fingers* and your *<% state.sis.getShipName() %>* will make the Pale Drift way too loud for the Bleed!
 
 #(yes_alliance)
 Alright, Orz -- we've got a deal. Welcome to the Pale Drift coalition.
@@ -292,25 +292,25 @@ Good *joke*! No more *silly cows* -- Smiling Reef is *happy town* again!
 You're dimensional predators. We want nothing to do with you.
 
 #(insult_2)
-Try dissolving the Vanguard and see what Precursor armor tastes like!
+Try dissolving <% state.sis.getShipName() %> and see what Precursor armor tastes like!
 
 #(insult_3)
 Enough riddles -- weapons free!
 
 #(insult_4)
-Enough riddles -- weapons free!
+Keep your *fingers* off our hull before we weld your *Under-Space Door* shut!
 
 #(insult_5)
-Enough riddles -- weapons free!
+The Androsynth remember your *happy party* -- and so do our cannons!
 
 #(insult_6)
-Enough riddles -- weapons free!
+Stop giggling through the floorboards and fight us in open space!
 
 #(insult_7)
-Enough riddles -- weapons free!
+We've stared down the Stillness -- your weird riddles don't scare us!
 
 #(insult_8)
-Enough riddles -- weapons free!
+Enough *camper* nonsense -- weapons free!
 
 #(INSULTED_1)	orz-050.ogg
 *Predators*?! So *frumple*! Orz only want *parties* -- now *silly cow* gets *dissolved*!
@@ -338,9 +338,9 @@ No *picnic* for *silly cows*! Get off this rock before Orz *dance*!
 Again the *silly cows* poking around the *Stillness Ward*! No more words -- leave!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_1)	orz-057.ogg
-EEEEP! The *DOUBLE CAMPER* returns to our *Under-Space Door*! Please
-do not *unfold* inside our *living room*, Captain Reyes -- if both
-of your *Vanguard campers* touch, *below* turns inside-out like a wet
+EEEEP! The *DOUBLE CAMPER* returns to our *Under-Space Door*! Please do
+not *unfold* inside our *living room*, Captain -- if both copies of
+<% state.sis.getShipName() %> touch, *below* turns inside-out like a wet
 sock and spoils the *happy party*!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_2)	orz-058.ogg
@@ -433,8 +433,8 @@ Nnnnnngaaaa!!!! *Squeezing* the *juice*! *Silly cows* are *frumple* for the last
 Nnnnnggggaaaahhhhh!!!!!! It is *DANCING*!!!!
 
 #(OUT_TAKES) orz-074.ogg
-*Happy campers* are the best... HOLD ON! Who translated my cosmic dimensional wisdom into '*happy
-campers*'?!
-I am an eldritch entity from beyond spacetime, not a summer camp counselor!
-...fine, fine, rolling again. *Ahem.* Hello extremely, *happy campers*...
+OH!! SUCH A *CLEVER CAMPER*!! You *un-doubled* the noisy glass AND didn't
+spill the *sweet amber* on our *best carpet*! *Happy party* across ALL
+three floors -- wave to our *fingers* next time <% state.sis.getShipName() %>
+dances past the curtain!
 

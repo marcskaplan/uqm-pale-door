@@ -39,10 +39,10 @@ no Guild vessel has ever charted. Earn some Credits and we can talk deeper secre
 What are these 'unavoidable Guild factors' you keep hinting at, Krell?
 
 #(FACTORS_ARE)	melnorme-006.ogg
-First and foremost among them is the Melnorme Guild's sacred aversion to GIVING away
-charts of forty-thousand-light-year exiles, Precursor Anchor schematics, private dossiers
-on who truly cracked QuasiSpace, or our own quietly lucrative plans for the Eleventh Beacon.
-Naturally, every single one of those revelations is available for a modest sum of Bridge Credits.
+First and foremost among them is the Melnorme Guild's sacred aversion to
+giving away deep-frontier charts, Precursor schematics, or private dossiers
+on who truly cracked QuasiSpace for free. Naturally, every single one of
+those revelations is available for a modest sum of Bridge Credits.
 
 #(what_about_universe)
 Do you have intelligence on the Pale Drift that could actually keep us alive?
@@ -54,7 +54,7 @@ the Arilou didn't tell you the whole truth about the fatigue-storm.
 Establish a Bridge Credit account first, and we shall turn curiosity into survival.
 
 #(giving_is_good_1)
-Credits?! I'm stranded forty thousand light-years from Sol -- shouldn't you cut a fellow traveler a break?
+Credits?! I'm stranded clear across the galaxy from Sol -- shouldn't you cut a fellow traveler a break?
 
 #(GIVING_IS_BAD_1)	melnorme-008.ogg
 Sentimental nonsense, Captain! Panic causes inflation; disciplined trade keeps civilizations sane.
@@ -79,7 +79,7 @@ Forget your ledger, Krell. Out here, we take what we need!
 Oh dear -- my knees are practically rattling in my gold-trimmed boots!
 Out on the Deep Rim I may be, Captain, yet I spent the last six months tuning my
 Bridge-Ship's plasma capacitor and EMP disruptor on stray Void-Shards.
-Both barrels are currently locked onto your Vanguard's forward bridge, by the way.
+Both barrels are currently locked onto <% state.sis.getShipName() %>'s forward bridge, by the way.
 
 #(no_trade_now)
 Not right now, Krell. Keep the Bridge-Ship warm.
@@ -109,7 +109,7 @@ Etiquette demands I pretend to be surprised -- though we both know your cargo ba
 to offload fresh Drift biology.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_7)	melnorme-018.ogg
-I was just brewing a pot of genuine Orion amber-leaf when your Vanguard's loud human static
+I was just brewing a pot of genuine Orion amber-leaf when <% state.sis.getShipName() %>'s loud human static
 rattled my teacup! Refreshing, honestly -- the rest of the Pale Drift is getting far too quiet.
 
 #(HELLO_AND_DOWN_TO_BUSINESS_8)	melnorme-019.ogg
@@ -121,7 +121,7 @@ WHOA -- watch your port thrusters, Captain! You nearly clipped a passing QuasiSp
 You didn't see it? Ah, right... human eyes only register three dimensions. Never mind -- let's trade!
 
 #(HELLO_AND_DOWN_TO_BUSINESS_10) melnorme-021.ogg
-Welcome back, Captain! Still the loudest, most profitable human within forty thousand light-years.
+Welcome back, Captain! Still the loudest, most profitable human in the entire Pale Drift.
 
 #(whats_my_credit)
 Check my Bridge Credit balance, Krell.
@@ -210,12 +210,12 @@ Stay out of my orbit!
 Then let my plasma cannon balance this account permanently!
 
 #(RESCUE_EXPLANATION) melnorme-037.ogg
-Oh dear, oh dear! My long-range gauges show the mighty Vanguard adrift in HyperSpace
-with bone-dry fuel tanks -- forty thousand light-years from Earth's tow-ships!
-Left here, your batteries will die, the Stillness will creep through your hull,
-and a passing Void-Shard will finish the quiet work for free.
-Fortunately, Trader Krell believes in customer retention! I can pump emergency fuel
-straight into your tanks -- for a purely reasonable salvage fee.
+Oh dear, oh dear! My long-range gauges show the mighty <% state.sis.getShipName() %>
+adrift in HyperSpace with bone-dry fuel tanks -- far beyond Earth's
+tow-ships! Left here, your batteries will die and a passing Void-Shard
+will finish the quiet work for free. Fortunately, Trader Krell believes in
+customer retention -- I can pump emergency fuel into your tanks for a
+purely reasonable salvage fee.
 
 #(RESCUE_AGAIN_1) melnorme-038.ogg
 Out of fuel in the mist again, Captain? Good thing my Bridge-Ship tracks your distress beacon!
@@ -262,7 +262,7 @@ fill your tanks, we will take:
 get you home, we will take:
 
 #(take_it)
-Highway robbery forty thousand light-years from Sol... fine. Take it.
+Highway robbery out on the far rim of the galaxy... fine. Take it.
 
 #(leave_it)
 Not a chance, Krell. Keep your fuel.
@@ -303,7 +303,7 @@ Name your reparations, Krell -- we need you on our side.
 
 #(ONE_LAST_CHANCE)	melnorme-056.ogg
 Hmm... very well. One chance -- and only one -- to wipe your crimson ledger clean.
-Surrender all non-essential modules from your Vanguard as hull-damage compensation,
+Surrender all non-essential modules from your <% state.sis.getShipName() %> as hull-damage compensation,
 and I will reopen my entire Pale Drift archive to you.
 Do we have a binding Guild contract?
 
@@ -341,7 +341,7 @@ Cold blue signals acute annoyance, elevated adrenaline -- and optimal contrast
 on my targeting consoles.
 
 #(we_strong_1)
-Your little merchant ship doesn't scare the Vanguard, Krell.
+Your little merchant ship doesn't scare <% state.sis.getShipName() %>, Krell.
 
 #(YOU_NOT_STRONG_1) melnorme-062.ogg
 Confidence is lovely, Captain, until an EMP bolt scrambles your helm
@@ -357,8 +357,9 @@ Impressive hull, certainly -- yet even Precursor ships only have one captain.
 What's stopping us from simply taking your charts by force?
 
 #(YOU_NOT_STRONG_3)	melnorme-064.ogg
-Besides my fully charged plasma coils? Simple economics: my archives wipe themselves
-on hull breach, and you'd wander forty thousand light-years blind until the Stillness eats you.
+Besides my fully charged plasma coils? Simple economics: my archives wipe
+themselves on hull breach, and you'd wander this uncharted frontier blind
+until the Stillness eats <% state.sis.getShipName() %>.
 
 #(just_testing)
 Easy, Krell -- I was just testing your defenses. We come in peace.
@@ -443,18 +444,17 @@ In exchange, we will give you
 Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
 
 #(SOLD_PRECURSOR_FIND)	melnorme-076.ogg
-Lower your sub-space gain, Captain Reyes! A reputable Melnorme
-Bridge-Trader does not 'fence contraband' -- I curate orphaned assets
-recovered along the QuasiSpace sediment line! ...Oh, very well.
-Since you caught me, take THIS artifact gratis -- I am transferring it
-straight to your Devices bay right now because frankly it creeps out my
-entire engineering deck.
-My grapple drones pulled this scorched Sol Fleet Command Signet out
-of the Amber Graveyard. Read the serial laser-etched into the inner
-band: 'VINDICATOR -- BRIDGE COMMAND.' That is YOUR destroyed original
-flagship, Captain. And look at the Arilou salvage seal stamped right
-beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.' Dock at The Lantern and
-ask Caretaker Laleel why her stamp is on your dead ship's ring!
+Lower your sub-space gain, Captain! A reputable Melnorme Bridge-Trader
+does not 'fence contraband' -- I curate orphaned assets recovered along
+the QuasiSpace sediment line! ...Oh, very well. Since you caught me, take
+THIS artifact gratis -- I am transferring it straight to <% state.sis.getShipName() %>'s
+vault because frankly it creeps out my entire engineering deck.
+My grapple drones pulled this scorched Sol Fleet Command Signet out of
+the Amber Graveyard. Read the serial laser-etched into the inner band:
+'VINDICATOR -- BRIDGE COMMAND.' That is your destroyed original flagship
+from the Sa-Matra battle, Captain. And look at the Arilou salvage seal
+stamped beside it: 'WARDEN 04 -- LALEEL -- CLASSIFIED.' Dock at The
+Lantern and ask Caretaker Laleel why her stamp is on your dead ship's ring!
 
 #(changed_mind_no_sell)
 Hold off -- I'll keep my data for now.
@@ -522,7 +522,7 @@ Unfortunately this purchase requires
  additional Credits.
 
 #(BUY_FUEL_INTRO)	melnorme-085.ogg
-My Bridge-Ship carries surplus refined HyperSpace propellant compatible with your Vanguard.
+My Bridge-Ship carries surplus refined HyperSpace propellant compatible with your <% state.sis.getShipName() %>.
 Standard Pale Drift rate: 1 Bridge Credit per unit of fuel.
 
 #(NO_ROOM_FOR_FUEL)	melnorme-086.ogg
@@ -691,15 +691,17 @@ Bring her two Fatigue Black Boxes and an Orz Phase Membrane so she can open Fara
 and braid Portal Spawner #2 -- the Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_16)	melnorme-114.ogg
-THE DRIFTING SILENCE & STEALTH HULLS: Watch your Starmap as your quest unfolds --
-major milestones and heavy QuasiSpace jumps dim frontier stars into quiet static zones.
-Strip loud cannons or mount Stealth Dampers to hit Echo 3 or lower before visiting
-<% comm.getStarName("Alpha Plumbline", "samatra") %> -- your mirror hull may actually parley!
+THE DRIFTING SILENCE & QUIET HULLS: Watch your Starmap as your voyage
+unfolds -- heavy shocks and repeated QuasiSpace tears dim frontier stars
+into static. Strip loud cannons or fit Stealth Dampers to run whisper-quiet
+before visiting <% comm.getStarName("Alpha Plumbline", "samatra") %> --
+your mirror hull may actually hold fire and speak!
 
 #(OK_BUY_HISTORY_1)	melnorme-115.ogg
-PRECURSOR EVACUATION TRAIL: Two hundred thousand years ago, the Precursors did not vanish by whim.
-They detected the first hairline fracture into Below and seeded shimmering Rainbow Beacons across
-uncharted space -- an evacuation trail pointing beyond the far rim of the Pale Drift.
+PRECURSOR COUNTERWEIGHTS: Quarter of a million Earth years ago, the
+Precursors did not vanish by whim. They detected the first hairline
+fracture into Below and seeded shimmering Rainbow, Diamond, and Black
+worlds across this frontier as living harmonic counterweights.
 
 #(OK_BUY_HISTORY_2)	melnorme-116.ogg
 THE VOICE OF BELOW: Unlike conquering empires, the Stillness does not want territory or slaves.
@@ -717,11 +719,12 @@ Iron Penitents quarantine an ancient rift seam where the Orz slip upward from Be
 Clear that patrol and the Orz will grant you the Phase Membrane needed to survive Under-Space!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
-A fascinating piece of suppressed Earth telemetry, Captain: after the
-Sa-Matra fell, your shattered Vanguard wreck was rebuilt with salvaged
-Precursor artifacts, and only the veteran who broke it could stabilize
-its core. Every heavy weapon blueprint I sell you boosts that resonance
-right down into Under-Space. Caveat emptor!
+A fascinating piece of suppressed Earth telemetry, Captain: five Earth
+years after the Sa-Matra fell, your shattered original Vindicator was
+rebuilt with Precursor artifacts into <% state.sis.getShipName() %>, and
+only the veteran who broke that fortress could stabilize her core. Every
+heavy weapon blueprint I sell you raises that resonance right down into
+Under-Space. Caveat emptor!
 
 #(OK_BUY_HISTORY_6)	melnorme-120.ogg
 You think Factor Krag is a cartoon villain? Ha! His Section 4 Rift
@@ -833,7 +836,7 @@ Blueprint: Hellfire Plasma Cannon -- the crown jewel of Pale Drift war-tech! Lau
 solar-crimson plasma orbs that detonate on impact into a 4-way Plasma Shrapnel Nova!
 
 #(NEW_TECH_13)	melnorme-143.ogg
-Blueprint: Veshari Resonance Core -- supercharges Vanguard Mk II's combat reactor regen,
+Blueprint: Veshari Resonance Core -- supercharges <% state.sis.getShipName() %>'s combat reactor regen,
 boosts Cargo Fuel Refining by 50 percent, and enables Astrolabe Mk I Supergiant beacons!
 
 #(OK_BUY_NEW_TECH_1)	melnorme-144.ogg
@@ -844,8 +847,9 @@ tear through Void-Shard armor -- just back them with Drift Refineries or Veshari
 Lander thrusters tuned to perfection! Ideal for brisk prospecting -- or heroic retreats.
 
 #(OK_BUY_NEW_TECH_3)	melnorme-146.ogg
-Antimatter Bomb Thrower schematics uploaded! Hit Special in combat to fling volatile
-antimatter charges AND zap incoming enemy fire with Aegis Arcs at the same time!
+Antimatter Bomb Thrower schematics uploaded! Your auxiliary fire control
+can now fling volatile antimatter charges while sweeping incoming enemy
+fire with Aegis point-defense arcs at the same time!
 
 #(OK_BUY_NEW_TECH_4)	melnorme-147.ogg
 Bio-armor riveted onto your landers! Just remind your ensigns not to pet the glowing
@@ -883,7 +887,7 @@ Hellfire Plasma Cannon blueprints transmitted! Every orb bursts into a roaring 4
 plasma nova on impact -- pair them with Veshari Resonance Cores for non-stop firepower!
 
 #(OK_BUY_NEW_TECH_13)	melnorme-156.ogg
-Veshari Resonance Core blueprints uploaded to the Lantern! Your Vanguard Mk II's
+Veshari Resonance Core blueprints uploaded to the Lantern! <% state.sis.getShipName() %>'s
 reactors will sing like a cathedral bell -- and your Starmap will light up every Supergiant!
 
 #(CHARITY)	melnorme-157.ogg
@@ -894,7 +898,7 @@ my trade route to Sol alive.
 
 #(NEW_TECH_ALL_GONE)	melnorme-158.ogg
 That empties my entire Precursor and Guild blueprint vault, Captain!
-Your Vanguard is now better outfitted than half the fleets that fought the Orion War.
+Your <% state.sis.getShipName() %> is now better outfitted than half the fleets that fought the Orion War.
 Go seal that Threshold -- and bring back word of whatever lies beyond the Rainbow Trail!
 
 #(we_are_from_alliance)
@@ -949,7 +953,7 @@ The Lantern Accord
 The Resonance Fleet
 
 #(name_4)
-The Drift Vanguard
+The Drift Armada
 
 #(ENUMERATE_ONE)	melnorme-172.ogg
 one

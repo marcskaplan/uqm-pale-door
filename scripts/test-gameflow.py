@@ -257,13 +257,17 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             st = boot_chapter(page, base_url, chapter=1)
             dismiss_newgame_naming(page)
             st = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  Spawned: star={st['starName']} fuel={st['fuel']}/{st['fuelCap']} ru={st['ru']} cargo={st['totalMass']}kt refinery={st['hasRefinery']} krellTech={st.get('krellTechCount')}/13 mods={st.get('unlockedHullModules')} spheres={st.get('knownSphereCount')}")
+            print(f"  Spawned: star={st['starName']} ship='{st.get('shipName')}' date='{st.get('hudDateStr')}' clockSynced={st.get('clockSynced')} fuel={st['fuel']}/{st['fuelCap']} ru={st['ru']} cargo={st['totalMass']}kt refinery={st['hasRefinery']} krellTech={st.get('krellTechCount')}/13 mods={st.get('unlockedHullModules')} spheres={st.get('knownSphereCount')}")
             assert st["totalMass"] == 15, f"Expected 15kt starter cargo, got {st['totalMass']}"
             assert st["fuel"] == 5000, f"Expected 5000 fuel, got {st['fuel']}"
+            assert st.get("shipName") == "Vindicator", f"Expected default Vindicator ship name, got {st.get('shipName')!r}"
+            assert st.get("clockSynced") is False, f"Expected scrambled clock before Lantern dock, got {st.get('clockSynced')}"
+            assert st.get("hudDateStr", "").startswith("CLK ??"), f"Expected scrambled CLK ?? HUD date, got {st.get('hudDateStr')!r}"
             assert not st["hasRefinery"], "Ch 1 should start without Refinery Core"
             assert st.get("krellTechCount") == 0, f"Ch 1 must start with 0/13 Krell techs, got {st.get('krellTechCount')}"
             assert st.get("unlockedHullModules") == 5, f"Ch 1 must start with 5 starter hull modules, got {st.get('unlockedHullModules')}"
             assert st.get("knownSphereCount") == 0, f"Fresh Ch 1 must start with 0 alien territory spheres, got {st.get('knownSphereCount')}"
+            page.screenshot(path=str(shots_dir / "01c_ch1_scrambled_clock.png"))
 
             # Open Ch 1 Starmap directly from SolarSysMenu (cursor starts on STARMAP!) to visually verify ZERO alien territory circles!
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
@@ -340,7 +344,9 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Coalition naming prompt: {st_name['responses']}")
             page.evaluate("() => window.__uqmTest.chooseResponse('The Pale Watch')")
             st_sb = wait_for_starbase_return(page, 18.0)
-            print(f"  Inside Lantern Waystation! ru={st_sb['ru']} cargo={st_sb['totalMass']}kt")
+            print(f"  Inside Lantern Waystation! date='{st_sb.get('hudDateStr')}' clockSynced={st_sb.get('clockSynced')} ru={st_sb['ru']} cargo={st_sb['totalMass']}kt")
+            assert st_sb.get("clockSynced") is True, f"Expected clockSynced=True after Laleel Lantern dock, got {st_sb}"
+            assert st_sb.get("hudDateStr", "").startswith("AY51725"), f"Expected Arilou Year AY51725 HUD date after dock, got {st_sb.get('hudDateStr')!r}"
 
             # Select TALK TO COMMANDER (Starbase menu index 0!)
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
@@ -387,7 +393,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             time.sleep(0.35)
             st_out = page.evaluate("() => window.__uqmTest.getState()")
             print(f"  Outfit clean banner: '{st_out.get('lastSISMessage')}'")
-            assert st_out.get("lastSISMessage") and st_out["lastSISMessage"] != "Outfit Vanguard", (
+            assert st_out.get("lastSISMessage") and st_out["lastSISMessage"] != "Outfit Flagship", (
                 f"Expected plain-English module description in top banner, got {st_out.get('lastSISMessage')!r}"
             )
             page.screenshot(path=str(shots_dir / "05_ch1_outfit_vanguard_mk2.png"))
@@ -613,12 +619,12 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             ru_before_mirror = st_ap["ru"]
             page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap['plotPlanet']}, {st_ap['plotMoon']})")
             st_mir = wait_for_comm_responses(page, 25.0)
-            print(f"  Calm Mirror Vanguard Mk II parley opened! responses={st_mir['responses']}")
-            assert any("future Vanguard" in r for r in st_mir["responses"]), (
-                f"Expected Calm Mirror Vanguard parley options, got {st_mir['responses']}"
+            print(f"  Calm Mirror parley opened! responses={st_mir['responses']}")
+            assert any("mirror loop" in r and "Vindicator" in r for r in st_mir["responses"]), (
+                f"Expected dynamic ship name 'Vindicator' & 'mirror loop' in Calm Mirror parley, got {st_mir['responses']}"
             )
             page.screenshot(path=str(shots_dir / "14_pd8_stealth_mirror_parley.png"))
-            page.evaluate("() => window.__uqmTest.chooseResponse('future Vanguard')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('mirror loop')")
             st_mir2 = wait_for_comm_responses(page, 20.0)
             page.evaluate("() => window.__uqmTest.chooseResponse('Standing down')")
             # Skip farewell & wait for Shadow Mirage discovery report (zero combat + +2000 RU!)
@@ -1008,14 +1014,16 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
             time.sleep(0.35)
 
-            # 4F. True Threshold Heart 3-Way Finale Philosophy Choice & Faction-Shaped Epilogue!
+            # 4F. v0.21 Real Ending Gating (Laleel + Krag UNLOCKED; Static & Accord LOCKED!) + Dynamic Epilogue!
             page.evaluate("() => window.__uqmTest.startHeartFinale()")
             st_fin = wait_for_comm_responses(page, 25.0)
-            print(f"  True Threshold Heart 3-Way Finale Choice active! responses={st_fin['responses']}")
-            assert len(st_fin["responses"]) == 3, f"Expected 3 faction finale options, got {st_fin['responses']}"
+            print(f"  True Threshold Heart Gated Finale active! mask={st_fin.get('unlockedEndingsMask')} responses={st_fin['responses']}")
+            assert st_fin.get("unlockedEndingsMask") == 3, f"Expected mask=3 (Laleel+Krag unlocked, Static+Accord locked), got {st_fin.get('unlockedEndingsMask')}"
+            assert len(st_fin["responses"]) == 2, f"Expected exactly 2 earned finale options, got {st_fin['responses']}"
             assert any("Laleel's Seal" in r for r in st_fin["responses"])
             assert any("Krag's Bleed-Off" in r for r in st_fin["responses"])
-            assert any("Static Cult's Lullaby" in r for r in st_fin["responses"])
+            assert not any("Static Cult's Lullaby" in r for r in st_fin["responses"]), "Static Cult MUST stay locked without decoding Jammer!"
+            assert not any("Precursor Accord" in r for r in st_fin["responses"]), "Precursor Accord MUST stay locked without Vael-Orr + Taalo + Mirror!"
             page.screenshot(path=str(shots_dir / "18_pd8_three_way_finale_choice.png"))
             page.evaluate("() => window.__uqmTest.chooseResponse(\"Krag's Bleed-Off\")")
             time.sleep(0.5)
@@ -1036,10 +1044,18 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Faction-Shaped Krag Epilogue LIVE! activeInterlude={st_ep['activeInterlude']}")
             time.sleep(2.2)
             page.screenshot(path=str(shots_dir / "19_pd8_epilogue_krag_bleedoff.png"))
-            time.sleep(10.5)
-            page.screenshot(path=str(shots_dir / "19b_pd8_epilogue_krag_painting.png"))
-            print("  [PASS] Test 4: ALL Pale Drift 8.0 + 9.0 pillars verified end-to-end!")
-            results.append(("Pale Drift 8.0 + 9.0: 33 Modules, Stealth, Static Stars, Diamond/Black Worlds, 4 Swappable Chassis & Epilogue", True))
+            # Advance past static Krag epilogue slides into the v0.21 2-Page Dynamic Epilogue Ledger (122)!
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            st_led = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 122, 15000)")
+            time.sleep(0.6)
+            page.screenshot(path=str(shots_dir / "19b_pd12_epilogue_ledger_krag_p1.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('RIGHT', 1, 220)")
+            time.sleep(0.45)
+            page.screenshot(path=str(shots_dir / "19c_pd12_epilogue_ledger_krag_p2.png"))
+            page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+            print(f"  Dynamic Flag-Driven Epilogue Ledger verified! activeInterlude={st_led['activeInterlude']}")
+            print("  [PASS] Test 4: ALL Pale Drift 0.21 modules, stealth, static stars, wonders, gated endings & Dynamic Epilogue verified!")
+            results.append(("Pale Drift 0.21: 33 Modules, Stealth, Static Stars, Wonders, 4 Chassis, Real Ending Gating & Dynamic Epilogue", True))
 
             # ================================================================
             # TEST 5: Pale Drift 10.0 — Grounded Auto-Wrapped Intro, Earned
@@ -1232,15 +1248,15 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.locator("button.pill[data-filter='static']").click()
             time.sleep(0.25)
             assert page.locator("#st-shown").inner_text() == "12", "Expected 12 Static stars on Static filter"
-            print("  [PASS] Test 5: Pale Drift 11.2 Auto-Wrapped Intro, Earned Krell Tech & Interactive Star Atlas verified!")
-            results.append(("Pale Drift 11.2: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
+            print("  [PASS] Test 5: Pale Drift 0.21 Auto-Wrapped Intro, Earned Krell Tech & Interactive Star Atlas verified!")
+            results.append(("Pale Drift 0.21: Grounded Intro Wrap, Earned Krell Tech, Clean Outfit, Rotating Music & Star Atlas", True))
 
           # ================================================================
-          # TEST 6: Pale Drift 11.0 — Active Mirror Clues, Living Taalo
+          # TEST 6: Pale Drift 0.21 — Active Mirror Clues, Living Taalo
           #         Enclave, 20,000-Year Taalo-Ur-Quan Reunion, Mirror
-          #         Wingman, Archon Vael-Orr (Last Precursor) & 4th Finale!
+          #         Wingman, Archon Vael-Orr, Earned Precursor Accord & Dynamic Epilogue!
           # ================================================================
-          print("\n=== TEST 6: Pale Drift 11.0 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Last Precursor & 4th Ending) ===")
+          print("\n=== TEST 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue) ===")
           page = fresh_page()
           st11 = boot_chapter(page, base_url, chapter=2)
           dismiss_newgame_naming(page)
@@ -1271,7 +1287,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           st_bb11 = wait_skip_i11("s => s.loadedPlotIdx === 61 && s.inIpFlight && s.planetCount > 0")
           page.evaluate(f"() => window.__uqmTest.orbitWorld({st_bb11['plotPlanet']}, {st_bb11['plotMoon']})")
           st_bb_rep = page.evaluate("() => window.__uqmTest.waitFor(s => s.mirrorClues >= 1 && s.lastReportText.length >= 40, 15000)")
-          assert "SIX MONTHS IN THE FUTURE" in st_bb_rep["lastReportText"], f"Expected future Mirror lander in Beta Blueflash log: {st_bb_rep['lastReportText']!r}"
+          assert "SIX CYCLES IN THE FUTURE" in st_bb_rep["lastReportText"], f"Expected future Mirror lander in Beta Blueflash log: {st_bb_rep['lastReportText']!r}"
           page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
           for _ in range(6):
               if page.evaluate("() => window.__uqmTest.getState().inIpFlight && !window.__uqmTest.getState().inOrbit"):
@@ -1381,12 +1397,15 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
           page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 15000)")
 
-          # 6F. 4th Secret True Finale: The Precursor Accord -> endingChoice=4 -> activeInterlude=104!
+          # 6F. v0.21 Earned Precursor Accord (mask=10: Accord + Krag unlocked; Laleel & Static LOCKED!)
+          #     + Dedicated Voiced CYBORG_PEP_TALK Launch + Bittersweet Epilogue + 2-Page Dynamic Ledger!
           page.evaluate("() => window.__uqmTest.startHeartFinale()")
           st_fin4 = wait_for_comm_responses(page, 25.0)
-          print(f"  True Heart 4-Way Finale responses: {st_fin4['responses']}")
-          assert len(st_fin4["responses"]) == 4, f"Expected 4 finale choices after meeting Archon Vael-Orr, got {st_fin4['responses']}"
+          print(f"  True Heart Earned Accord responses (mask={st_fin4.get('unlockedEndingsMask')}): {st_fin4['responses']}")
+          assert st_fin4.get("unlockedEndingsMask") == 10, f"Expected mask=10 (Accord+Krag unlocked, Laleel+Static locked), got {st_fin4.get('unlockedEndingsMask')}"
+          assert len(st_fin4["responses"]) == 2, f"Expected exactly 2 earned choices (Accord + Krag), got {st_fin4['responses']}"
           assert any("Precursor Accord" in r for r in st_fin4["responses"]), f"Missing The Precursor Accord: {st_fin4['responses']}"
+          assert any("Krag's Bleed-Off" in r for r in st_fin4["responses"]), f"Missing Krag's Bleed-Off: {st_fin4['responses']}"
           page.screenshot(path=str(shots_dir / "34a_pd11_four_way_finale.png"))
           page.evaluate("() => window.__uqmTest.chooseResponse('Precursor Accord')")
           time.sleep(0.55)
@@ -1402,9 +1421,18 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           st_ep4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 104, 20000)")
           time.sleep(2.0)
           page.screenshot(path=str(shots_dir / "34_pd11_ending_precursor.png"))
-          print(f"  4th Secret True Finale (The Precursor Accord) verified! activeInterlude={st_ep4['activeInterlude']}")
-          print("  [PASS] Test 6: Pale Drift 11.0 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Mirror Wingman, Last Precursor & 4th Ending)!")
-          results.append(("Pale Drift 11.0: Mirror Mystery, Living Taalo, Ur-Quan Reunion, Last Precursor & Precursor Accord Finale", True))
+          # Advance past Precursor Accord slides into 2-Page Dynamic Campaign Epilogue Ledger (124)!
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+          st_led4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.activeInterlude === 124, 15000)")
+          time.sleep(0.6)
+          page.screenshot(path=str(shots_dir / "34b_pd12_epilogue_accord_p1.png"))
+          page.evaluate("() => window.__uqmTest.pulseMenu('RIGHT', 1, 220)")
+          time.sleep(0.45)
+          page.screenshot(path=str(shots_dir / "34c_pd12_epilogue_accord_p2.png"))
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
+          print(f"  4th Secret Earned Finale (The Precursor Accord) + Dynamic Epilogue Ledger verified! activeInterlude={st_ep4['activeInterlude']} -> {st_led4['activeInterlude']}")
+          print("  [PASS] Test 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Mirror Wingman, Last Precursor, Earned Accord & Dynamic Epilogue)!")
+          results.append(("Pale Drift 0.21: Mirror Mystery, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue", True))
 
           assert not console_errors, f"Uncaught page errors: {console_errors}"
 

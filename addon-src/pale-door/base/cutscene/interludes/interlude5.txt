@@ -97,7 +97,7 @@ WAIT 300
 
 #(Beat 2)
 TFI Every heavy weapon bolted onto
-Vanguard Mk II made you stronger
+your hull made you stronger
 -- and louder to what sleeps.
 
 #(Wait)

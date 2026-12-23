@@ -126,12 +126,12 @@ DRAW 0
 FTC 600
 
 #(Beat 1)
-TFI Five years after the Sa-Matra
-explosion, that old battleground
-remained a scarred, dead wasteland.
+TFI Five Earth years to the day after
+the Sa-Matra exploded, that old
+battleground stayed a dead waste.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -145,7 +145,7 @@ WAIT 350
 #(Beat 2)
 TFI In the wreckage, a pale silver
 gap slowly began widening,
-swallowing every survey probe.
+swallowing every unmanned probe.
 
 #(Wait)
 WAIT 3600
@@ -173,8 +173,8 @@ FTC 600
 
 #(Beat 1)
 TFI Earth salvaged your ruined
-Vanguard and fused it with
-Precursor relics: VANGUARD MK II.
+Vindicator hull and fused it
+with Precursor alloy and relics.
 
 #(Wait)
 WAIT 3800
@@ -191,7 +191,7 @@ WAIT 350
 #(Beat 2)
 TFI Your veteran instincts from the
 Ur-Quan war made you the only
-captain trusted to explore it.
+captain trusted to helm her in.
 
 #(Wait)
 WAIT 3800
@@ -219,8 +219,8 @@ FTC 600
 
 #(Beat 1)
 TFI As you probed the widening gap,
-it surged -- answering something
-in you and the Precursor hull.
+it surged -- answering you and
+the Precursor keel -- alone.
 
 #(Wait)
 WAIT 3800
@@ -235,12 +235,12 @@ DRAW 2
 WAIT 350
 
 #(Beat 2)
-TFI It pulled your ship through
-alone, slammed shut behind you,
-and sheared your weapons bare.
+TFI The door slammed shut behind you,
+shearing weapons bare and scrambling
+your ship's clocks into static.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -264,9 +264,9 @@ DRAW 3
 FTC 600
 
 #(Beat 1)
-TFI Alone forty thousand light-years
-from home, you found an Arilou
-waystation already here: THE LANTERN.
+TFI Far beyond Earth's charts, outer
+stars were already dimming cold.
+Ahead shone one station: THE LANTERN.
 
 #(Wait)
 WAIT 3800
@@ -281,9 +281,9 @@ DRAW 3
 WAIT 350
 
 #(Beat 2)
-TFI Why did the Arilou hide it
-out here all along? Dock, refit,
-and uncover the Pale Drift.
+TFI An Arilou lighthouse kept here for
+over fifty thousand Earth years.
+Dock, sync time, and face the Drift.
 
 #(Wait)
 WAIT 3800

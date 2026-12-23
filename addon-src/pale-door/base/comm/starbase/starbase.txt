@@ -52,9 +52,9 @@ Hull looks cleaner than when you tumbled through the gap, Captain --
 though your Precursor reactor's still humming an odd note I can't place.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Open OUTFIT VANGUARD to fit our
-Arilou DRIFT REFINERY if you haven't already, offload any Drift ore
-you've gathered, or check our dockyard bays.
+The Lantern docks are green, Captain. Step into our outfitting bay to fit
+our Arilou Drift Refinery onto <% state.sis.getShipName() %> if you haven't
+already, offload any Drift ore you've gathered, or inspect the dockyard.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
 Mind the hallway drafts, Captain. And if the hull ever starts humming
@@ -83,7 +83,7 @@ Bring back a few good stories from the outer stars, Captain.
 Watch the horizon, Captain.
 
 #(LIGHT_LOAD_A) starbase-024.ogg
-Every ton of Drift ore helps rebuild the Vanguard, Captain.
+Every ton of Drift ore helps rebuild <% state.sis.getShipName() %>, Captain.
 
 #(LIGHT_LOAD_B) starbase-025.ogg
 A modest haul this run, Captain, but the smelters welcome it.
@@ -140,7 +140,7 @@ Extraordinary work, Captain!
 Whoa, Captain -- your cargo bays are practically singing under that weight!
 
 #(HEAVY_LOAD_E) starbase-042.ogg
-Keep bringing hauls like this, Captain, and the Vanguard will outshine anything in the Drift!
+Keep bringing hauls like this, Captain, and <% state.sis.getShipName() %> will outshine anything in the Drift!
 
 #(HEAVY_LOAD_F) starbase-043.ogg
 Superb piloting and prospecting, Captain.
@@ -149,16 +149,18 @@ Superb piloting and prospecting, Captain.
 Pure starship alloy, Captain! Let us turn this ore into hull steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
-Docking clamps green, Captain. Welcome to The Lantern -- an old Arilou
-waystation that's kept this frontier lit long before your ship crossed.
-Don't forget our Arilou DRIFT REFINERY in OUTFIT VANGUARD (2,000 RU):
-equip it on your hull to refine mined elements into fuel in deep space!
+Docking clamps green, Captain. Welcome aboard The Lantern -- an Arilou
+lighthouse watching this rim for over fifty thousand Earth years. I have
+synced <% state.sis.getShipName() %>'s scrambled bridge chronometer to
+Arilou Year 51725 -- AY 51725. Before you depart, visit our outfitting bay
+to fit our Arilou Drift Refinery so you can refine mined ore into fuel in
+deep space.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
 
 #(WHICH_FUNCTION) starbase-047.ogg
-The Lantern can refit the Vanguard (including our Arilou Drift Refinery), build allied escorts, replenish
+The Lantern can refit <% state.sis.getShipName() %> (including our Arilou Drift Refinery), build allied escorts, replenish
 fuel and crew, and analyze relics you recover.
 
 #(WHICH_HISTORY) starbase-048.ogg
@@ -171,17 +173,18 @@ What part of your expedition across this frontier shall we discuss?
 Understood, Captain. Anything else before you undock?
 
 #(ABOUT_FUEL) starbase-051.ogg
-The Lantern's siphon taps Lantern Prime's corona directly, providing pure HyperSpace fuel.
-Even better: open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY (2,000 RU) onto
-a hull slot! Once equipped, open MANIFEST -> CARGO anywhere in deep space to convert
-mined minerals straight into HyperSpace fuel -- without it fitted, ore cannot be refined!
+The Lantern's siphon taps Lantern Prime's corona directly, giving you pure
+HyperSpace fuel at dock. Better yet, mount our Arilou Drift Refinery onto
+one of <% state.sis.getShipName() %>'s hull slots in our outfitting bay --
+once fitted, your engineers can refine mined minerals directly into fuel
+right from your cargo hold anywhere in deep space!
 
 #(ABOUT_MODULES) starbase-052.ogg
-Our Arilou drydock fits basic starter salvage right away -- including
-our DRIFT REFINERY (2,000 RU), which you must equip on a hull slot to
-convert mined elements into HyperSpace fuel inside MANIFEST -> CARGO.
-If you want stranger blueprints, keep an eye out near supergiant stars:
-Melnorme traders still pass through this rim and barter rare tech.
+Our Arilou drydock stocks dependable starter modules right away --
+including our Arilou Drift Refinery for two thousand RU, which you must
+mount on a hull slot to refine mined ore into fuel straight from your
+cargo hold. If you want stranger schematics, keep an eye out near
+supergiant stars where Melnorme traders anchor.
 
 #(ABOUT_CREW) starbase-053.ogg
 Dedicated Arilou technicians and rescued Drift spacers are stationed aboard The Lantern,
@@ -195,7 +198,7 @@ earn friends out in the Drift and our slipways will expand.
 
 #(ABOUT_RU) starbase-055.ogg
 Every ton of ore you offload here is converted into Resource Units (RU) inside the Lantern's fabricators.
-Use RU to outfit the Vanguard, replace lost landers, buy fuel, and build escort ships.
+Use RU to outfit <% state.sis.getShipName() %>, replace lost landers, buy fuel, and build escort ships.
 
 #(ABOUT_MINERALS) starbase-056.ogg
 Radioactives and Exotic minerals yield the highest RU per ton -- look for hot inner worlds,
@@ -214,7 +217,7 @@ Anything else about the Lantern Waystation, Captain?
 What else can we review on the mission board?
 
 #(GET_MINERALS) starbase-060.ogg
-Mine nearby mineral-rich worlds first to upgrade your Vanguard's thrusters, fuel tanks, and cargo bays.
+Mine nearby mineral-rich worlds first to upgrade <% state.sis.getShipName() %>'s thrusters, fuel tanks, and cargo bays.
 A fast ship with deep fuel reserves can explore the entire frontier without ever getting stranded.
 
 #(ABOUT_ALIENS) starbase-061.ogg
@@ -293,11 +296,12 @@ They guard these outer lanes like grim wardens. Tread respectfully around their 
 not every battle out here is won with cannons.
 
 #(ABOUT_ARILOU) starbase-079.ogg
-My own people, Captain? We've tended quiet waystations out beyond
-charted star-lanes for longer than Earth has had written history.
-Why we built The Lantern out here is an old council matter my elders
-prefer left undisturbed. Let's just say we've watched humanity a long
-time -- and we're glad you're awake out here.
+My own people, Captain? We have tended The Lantern out beyond Earth's
+charts for over fifty thousand Earth years -- that is why your synced
+bridge ledger now reads Arilou Year 51725. Why the Watchers first raised
+this lighthouse here is an old council matter my elders prefer left quiet.
+Let's just say we've watched humanity a long time -- and we're glad you're
+awake out here.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
 The Lattice Architects! Ancient crystalline builders whose starcraft share deep kinship
@@ -369,22 +373,21 @@ sealed skies. Out here on the Drift, Captain, never assume a race is
 truly gone just because Orion's history books closed their chapter.
 
 #(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
-...Set the ring on the table, Captain Reyes. Let me turn the kettle
-off. No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
-Yes. About a year after you shattered the Sa-Matra, pieces of your
-original Vindicator fell straight through the cracked floor of
-QuasiSpace and froze in the Amber Graveyard. I was Warden Four back
-then. I went down in an unshielded skiff, pulled your bridge signet
-off the amber shelf, and stamped Order 44-Null over the whole incident
-so Earth would never see how badly the ceiling had split.
-When the Pale Door pulled your Precursor-rebuilt Vanguard Mk II across
-and slammed shut behind you, I knew it was my fault for leaving that
-cellar door half-latched. I kept The Lantern's nightlight burning out
-of guilt, and I pushed you out into the dark because I was too scared
-to go back downstairs myself. Here -- take 3,000 RU from my locked
-Warden vault, and take the full truth with you to the True Heart.
-Whether you choose my Seal, Krag's Bleed-Off, or the Cult's Lullaby...
-I won't lie to you again.
+...Set the ring on the table, Captain. Let me turn the kettle off.
+No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
+Yes. About an Earth year after you shattered the Sa-Matra, pieces of your
+original Vindicator fell straight through the cracked floor of QuasiSpace
+and froze in the Amber Graveyard. I was Warden Four back then. I went down
+in an unshielded skiff, pulled your bridge signet off the amber shelf, and
+stamped Order 44-Null over the whole incident so Earth would never see how
+badly the ceiling had split.
+When the Pale Door pulled <% state.sis.getShipName() %> across and slammed
+shut behind you, I knew it was my fault for leaving that cellar door
+half-latched. I kept The Lantern's nightlight burning out of guilt, and I
+pushed you out into the dark because I was too scared to go back downstairs
+myself. Here -- take three thousand RU from my locked Warden vault, and
+carry the full truth with you to the True Heart. Whether you choose my
+Seal, Krag's Bleed-Off, or the Cult's Lullaby... I won't lie to you again.
 
 #(OK_ENOUGH_ANCIENT) starbase-095.ogg
 Would you like another historical entry from the Lantern library?
@@ -429,7 +432,7 @@ with the Lantern. Their Echo craft can now be built in our Dockyard!
 
 #(STARBASE_BULLETIN_3) starbase-105.ogg
 The Mycelid Chorus has rooted a living spore-relay into our hydroponics bay, Captain!
-They are delighted by the Vanguard's resonance, and their agile Spore-Pods are ready for construction.
+They are delighted by <% state.sis.getShipName() %>'s resonance, and their agile Spore-Pods are ready for construction.
 
 #(STARBASE_BULLETIN_4) starbase-106.ogg
 A choir of Veshari bell-makers arrived at the Lantern this morning, singing crystal harmonics across the
@@ -446,7 +449,7 @@ Our Skiff bays are fully stocked and ready to fly at your wing, Captain.
 
 #(STARBASE_BULLETIN_7) starbase-109.ogg
 Priority distress signal! An allied outpost at <% comm.getStarName("Theta Lanthorn", "zoqfot") %>
-reports encroaching Stillness raiders and requests immediate Vanguard assistance!
+reports encroaching Stillness raiders and requests immediate <% state.sis.getShipName() %> assistance!
 
 #(STARBASE_BULLETIN_8) starbase-110.ogg
 Our passive dishes caught a familiar Melnorme commercial transponder flickering near
@@ -493,7 +496,7 @@ a vast, silent tide sweeping outward from the Threshold and swallowing a whole s
 The Stillness Sphere is accelerating, Captain. Every Harmonic Anchor we light matters.
 
 #(STARBASE_BULLETIN_19) starbase-120.ogg
-It is done, Captain! The Harmonic Core has been fused into the Vanguard's weapon spine!
+It is done, Captain! The Harmonic Core has been fused into <% state.sis.getShipName() %>'s weapon spine!
 At full resonance, it will shatter the Threshold and seal the Voice of Below forever!
 
 #(STARBASE_BULLETIN_22) starbase-121.ogg
@@ -515,7 +518,7 @@ recruiting replacements is going to cost a fortune in RU.
 #(STARBASE_BULLETIN_29) starbase-124.ogg
 Captain, our personnel manifests are flashing amber.
 We've lost over a thousand volunteers across the Drift since crossing the Pale Door.
-People still believe in the Vanguard, but our remaining crew pool is getting dangerously thin --
+People still believe in <% state.sis.getShipName() %>, but our remaining crew pool is getting dangerously thin --
 expect higher RU outfitting costs until we stabilize the cluster.
 
 #(STARBASE_BULLETIN_30) starbase-125.ogg
@@ -533,7 +536,7 @@ Next artifact on the workbench:
 End of Lantern science bay report, Captain.
 
 #(ABOUT_PORTAL) starbase-129.ogg
-SUBJECT: Pale Door Key (QuasiSpace Spawner). DATA: Installed on your Vanguard by Caretaker Laleel.
+SUBJECT: Pale Door Key (QuasiSpace Spawner). DATA: Installed on your <% state.sis.getShipName() %> by Caretaker Laleel.
 Activate it from Devices in HyperSpace for just 3 fuel to slip into QuasiSpace and ride the 15-portal web
 across the Pale Drift! Deliver an Anchor Core to Falayalaralfali to tune it down to 1 fuel per jump.
 
@@ -542,14 +545,15 @@ SUBJECT: Echo Translator. DATA: A rare telepathic amplifier capable of piercing 
 and speaking directly to the Iron Penitents' command cortex without triggering their defensive wards.
 
 #(ABOUT_BOMB) starbase-131.ogg
-SUBJECT: Precursor Harmonic Core. DATA: One of the Five Harmonic Anchors! Unmodified, its output is
-tremendous yet unfocused. Once coupled to the Vanguard's Precursor hull by the Lattice Architects,
-it can collapse the Threshold tear itself.
+SUBJECT: Precursor Harmonic Core. DATA: A primordial resonance engine
+entrusted to the Veshari choir. Unmodified, its output is tremendous yet
+unfocused. Once the Lattice Architects fuse it into <% state.sis.getShipName() %>'s
+Precursor hull, it can safely re-tune the Threshold Heart inside Under-Space.
 
 #(ABOUT_SUN) starbase-132.ogg
-SUBJECT: Flare Stabilizer. DATA: A Precursor solar-modulation engine granted by the Arilou Watchers.
-Use it at the Lattice Forge to awaken the dormant Lattice Architects so they can amplify the Harmonic
-Core!
+SUBJECT: Abyssal Siphon. DATA: Archivist Vance's second Portal Spawner,
+braided with an Orz Phase Membrane. Activate it in HyperSpace to tear open
+a blood-violet passage beneath QuasiSpace into Under-Space.
 
 #(ABOUT_MAIDENS) starbase-133.ogg
 SUBJECT: Cryo-Stasis Bio-Pods.
@@ -558,32 +562,34 @@ SUMMARY: Vital signs are rock-steady. Keep them safely chilled in Cargo until we
 archive ready to wake them.
 
 #(ABOUT_SPHERE) starbase-134.ogg
-SUBJECT: Chime Sphere. DATA: A singing sphere of rose-quartz vibrating at the exact pitch needed
-to mend the Veshari's cracked Great Chime.
+SUBJECT: Chime Sphere. DATA: A singing orb of Precursor rose-quartz
+vibrating at a clean harmonic interval.
 
 #(ABOUT_HELIX) starbase-135.ogg
-SUBJECT: Resonance Helix. DATA: A braided sapphire cylinder whose resonant fluid harmonizes with
-the Veshari Great Chime.
+SUBJECT: Resonance Helix. DATA: A braided sapphire cylinder whose resonant
+fluid harmonizes smoothly with Precursor hull plating.
 
 #(ABOUT_SPINDLE) starbase-136.ogg
-SUBJECT: Crystal Spindle. DATA: A Precursor prism that splits QuasiSpace light into eleven bands.
-Fits directly into the central socket of the Veshari Great Chime.
+SUBJECT: Crystal Spindle. DATA: A Precursor quartz prism that refracts
+QuasiSpace carrier waves into shimmering harmonic bands.
 
 #(ABOUT_ULTRON_0) starbase-137.ogg
-SUBJECT: Cracked Great Chime. DATA: The Veshari's sacred Harmonic Anchor, fractured into silence.
-Three missing crystal components -- Sphere, Helix, and Spindle -- are required to restore its song.
+SUBJECT: Veshari Tuning Matrix. DATA: The Veshari's sacred harmonic
+stabilizer, currently out of phase after being siphoned during Factor
+Krag's desperate pressure-bleed dispute.
 
 #(ABOUT_ULTRON_1) starbase-138.ogg
-SUBJECT: Great Chime (Partially Restored). DATA: One resonant crystal is seated! Seek the remaining
-components -- or consult the Lattice Architects near <% comm.getStarName("Delta Lattice", "chmmr") %>.
+SUBJECT: Veshari Tuning Matrix. DATA: Partially recalibrated -- consult
+Cantor Sola or the Lattice Architects near <% comm.getStarName("Delta Lattice", "chmmr") %>.
 
 #(ABOUT_ULTRON_2) starbase-139.ogg
-SUBJECT: Great Chime (Nearly Complete). DATA: Two crystals are singing in unison. Only one final
-Precursor component remains to make the Great Chime whole!
+SUBJECT: Veshari Tuning Matrix. DATA: Harmonic alignment nearly locked.
+Return it to Bell-Spire so the Veshari choir can steady the frontier.
 
 #(ABOUT_ULTRON_3) starbase-140.ogg
-SUBJECT: Restored Great Chime. DATA: Flawless harmonic resonance! Return this Anchor to the Veshari
-bell-makers -- their song will break their despair and visibly push back the Stillness Sphere!
+SUBJECT: Intact Veshari Tuning Matrix. DATA: Flawless harmonic resonance!
+Return this Matrix to Cantor Sola at Bell-Spire -- they will honor their
+oath and entrust the Precursor Harmonic Core to <% state.sis.getShipName() %>.
 
 #(ABOUT_UCASTER) starbase-141.ogg
 SUBJECT: Static Cultist High-Output Broadcaster.
@@ -630,14 +636,14 @@ SUMMARY: Our junior archivists refused to log this in the public ledger.
 Bring this signet straight to Caretaker Laleel and ask her about that Warden stamp.
 
 #(ABOUT_WARPPOD) starbase-148.ogg
-SUBJECT: Anchor Core. DATA: Salvaged from a fallen Penitent Anchorite dreadnought. Carry it through
-QuasiSpace to Falayalaralfali -- the Arilou Watchers will tune your Pale Door Key to 1 fuel per jump
-and grant you the Precursor Flare Stabilizer!
+SUBJECT: Anchor Core. DATA: Salvaged from a fallen Iron Penitent
+dreadnought. Carry it through QuasiSpace to Falayalaralfali -- the Arilou
+Watchers can calibrate your silver Pale Door Key for effortless transit.
 
 #(ABOUT_ARTIFACT_2) starbase-149.ogg
-SUBJECT: Korrak 'Three-Pronged Harmonic Fork'.
-DATA: Three welded slag-tines with a cheap buzzer soldered inside the handle.
-SUMMARY: Classic Korrak Prime tourist trap, Captain -- definitely NOT one of the Five Harmonic Anchors.
+SUBJECT: Korrak 'Three-Pronged Harmonic Fork'. DATA: Three welded
+slag-tines with a cheap buzzer soldered inside the handle. Classic Korrak
+tourist trap, Captain -- definitely NOT genuine Precursor hardware.
 
 #(ABOUT_ARTIFACT_3) starbase-150.ogg
 SUBJECT: Korrak 'Glowing Salvage Rod'.
@@ -651,10 +657,10 @@ Let's check the Lantern tactical board...
 First priority: scan nearby Drift worlds and haul minerals back to build up your RU reserve.
 
 #(IMPROVE_FLAGSHIP_WITH_RU) starbase-153.ogg
-Spend your RU in the Lantern Outfit bay to upgrade the Vanguard's thrusters, dynamos, and weapons.
+Spend your RU in the Lantern Outfit bay to upgrade <% state.sis.getShipName() %>'s thrusters, dynamos, and weapons.
 
 #(GOT_OK_FLAGSHIP) starbase-154.ogg
-The Vanguard's hull and systems are looking solid for mid-Drift exploration.
+<% state.sis.getShipName() %>'s hull and systems are looking solid for mid-Drift exploration.
 
 #(GO_ALLY_WITH_ALIENS) starbase-155.ogg
 Keep charting the frontier, Captain -- whoever is still awake out past this system may hold the allies and
@@ -664,7 +670,7 @@ answers we need.
 Good progress -- several Pale Drift factions are already flying under our coalition banner.
 
 #(GET_SHIPS_BY_MINING_OR_ALLIANCE) starbase-157.ogg
-Build allied escorts at the Lantern Shipyard so the Vanguard never enters hostile territory alone.
+Build allied escorts at the Lantern Shipyard so <% state.sis.getShipName() %> never enters hostile territory alone.
 
 #(GOT_OK_FLEET) starbase-158.ogg
 Your escort wing is shaping up into a real Pale Drift task force.
@@ -677,14 +683,14 @@ Keep charting the rim, speaking with every species you encounter, and watching f
 Melnorme traders near supergiant stars if you need deeper leads.
 
 #(MAKE_FLAGSHIP_AWESOME) starbase-161.ogg
-Keep outfitting Vanguard Mk II with stronger drives, weapons, and power cores --
+Keep outfitting <% state.sis.getShipName() %> with stronger drives, weapons, and power cores --
 the deeper you push into the Pale Drift, the harder the encounters hit.
 
 #(KNOW_ABOUT_SAMATRA) starbase-162.ogg
 You have located the Threshold -- the great rift where the Voice of Below bleeds into the Pale Drift!
 
 #(GOT_AWESOME_FLAGSHIP) starbase-163.ogg
-Vanguard Mk II is outfitted like a true Pale Drift dreadnought -- ready for anything!
+<% state.sis.getShipName() %> is outfitted like a true Pale Drift dreadnought -- ready for anything!
 
 #(GOT_BOMB) starbase-164.ogg
 You have secured the Precursor Harmonic Core from the Veshari!
@@ -693,8 +699,10 @@ You have secured the Precursor Harmonic Core from the Veshari!
 We need a Harmonic Core strong enough to collapse the Threshold tear from the inside.
 
 #(MUST_INCREASE_BOMB_STRENGTH) starbase-166.ogg
-The Harmonic Core is potent, Captain, yet uncoupled it cannot seal a fissure as vast as the Threshold.
-Awaken the Lattice Architects with the Flare Stabilizer and let them fuse it into the Vanguard's spine!
+The Harmonic Core is potent, Captain, yet uncoupled it cannot survive
+Under-Space ignition. Orbit two Precursor Rainbow Beacon worlds to awaken
+the Lattice Architects at Delta Lattice so they can fuse it cleanly into
+<% state.sis.getShipName() %>'s spine!
 
 #(MUST_ACQUIRE_AWESOME_FLEET) starbase-167.ogg
 Fill out a full battle wing of allied escorts before challenging the deepest cordon.
@@ -705,7 +713,7 @@ Present an Anchor relic (Stillness Ward, Vault Seal, or Harmonic Core) to swear 
 with the Iron Penitents so they stand down their cordon!
 
 #(CHMMR_IMPROVED_BOMB) starbase-169.ogg
-Your Vanguard now carries the amplified Harmonic Core -- ready to sing the Threshold shut!
+Your <% state.sis.getShipName() %> now carries the amplified Harmonic Core -- ready to sing the Threshold shut!
 
 #(GOT_AWESOME_FLEET) starbase-170.ogg
 Your allied Pale Drift armada is at peak strength!
@@ -718,10 +726,10 @@ and seal the Bleed before the Pale Drift goes silent forever!
 Keep the Lantern burning out there, Captain. Clear skies and steady headings.
 
 #(IMPROVE_1) starbase-173.ogg
-The rift tore off your Orion-Arm gear -- start rebuilding Vanguard Mk II's drives, refinery, and guns.
+The rift tore off your Orion-Arm gear -- start rebuilding <% state.sis.getShipName() %>'s drives, refinery, and guns.
 
 #(IMPROVE_2) starbase-174.ogg
-Push Vanguard Mk II to full combat spec -- the outer sectors hit hard.
+Push <% state.sis.getShipName() %> to full combat spec -- the outer sectors hit hard.
 
 #(NEED_THRUSTERS_1) starbase-175.ogg
 Bolt on at least 5 or 6 Rift-Shear Thrusters -- speed saves both fuel in HyperSpace and lives in combat.
@@ -730,26 +738,27 @@ Bolt on at least 5 or 6 Rift-Shear Thrusters -- speed saves both fuel in HyperSp
 Max out your thruster bays so you can outrun fast hostile craft on the outer rim.
 
 #(NEED_TURN_1) starbase-177.ogg
-Add Gyro-Phase Vanes so Vanguard Mk II pivots cleanly against agile interceptors.
+Add Gyro-Phase Vanes so <% state.sis.getShipName() %> pivots cleanly against agile interceptors.
 
 #(NEED_TURN_2) starbase-178.ogg
 Fill out your Gyro-Phase Vane slots for razor-sharp dogfight agility.
 
 #(NEED_GUNS_1) starbase-179.ogg
-Mount extra Rift-Arc Repeaters or better cannons so Vanguard Mk II holds its own in combat.
+Mount extra Rift-Arc Repeaters or better cannons so <% state.sis.getShipName() %> holds its own in combat.
 
 #(NEED_GUNS_2) starbase-180.ogg
 Upgrade to heavier ordnance from unfamiliar tech blueprints -- the deeper lanes are unforgiving.
 
 #(NEED_CREW_1) starbase-181.ogg
-Recruit at least 50 crew in Stasis Pods aboard Vanguard Mk II before venturing deep into the Drift.
+Recruit at least 50 crew in Stasis Pods aboard <% state.sis.getShipName() %> before venturing deep into the Drift.
 
 #(NEED_CREW_2) starbase-182.ogg
 Carry closer to 200 crew in Stasis Pods if you plan to assault heavy fortified sectors.
 
 #(NEED_FUEL_1) starbase-183.ogg
-Expand your Fuel Cells (and fit our Drift Refinery to refine ore in MANIFEST -> CARGO!) for longer
-HyperSpace legs.
+Expand <% state.sis.getShipName() %>'s Fuel Cells -- and fit our Arilou
+Drift Refinery so you can refine raw ore into fuel straight from your
+cargo hold on long HyperSpace runs.
 
 #(NEED_FUEL_2) starbase-184.ogg
 Install larger fuel cells for deep-frontier range.
@@ -919,7 +928,7 @@ Orz Unmasked.
 Done reviewing the sealed-zone dossiers.
 
 #(precursors)
-What left the Five Harmonic Anchors behind in the Pale Drift?
+What ancient builders left these beacons and relics across the Pale Drift?
 
 #(old_races)
 What happened to the civilizations that lived here before the Bleed?
@@ -949,7 +958,7 @@ Thanks for the history briefing.
 Can the Lantern's scholars analyze the relics we found?
 
 #(how_get_strong)
-What's the fastest way to strengthen the Vanguard and our fleet?
+What's the fastest way to strengthen <% state.sis.getShipName() %> and our fleet?
 
 #(what_do_now)
 Laleel, what should our next move in the Pale Drift be?

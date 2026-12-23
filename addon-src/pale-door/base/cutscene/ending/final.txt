@@ -51,7 +51,7 @@ FTC 3000
 
 #(Text fade-in)
 TFI Inside the True Threshold Heart,
-Vanguard Mk II's Precursor core
+your salvaged Precursor core
 finally fell silent.
 #(Wait)
 WAIT 2500
@@ -117,7 +117,7 @@ WAIT 500
 #(Text fade-in)
 TFI Across our speakers, Caretaker
 Laleel let out the tiredest laugh
-in forty thousand light-years.
+in fifty thousand Earth years.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -128,7 +128,7 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI 'Plumbing holds, Captain Reyes.
+TFI 'Plumbing holds, Captain.
 The cellar draft is finally sealed.'
 #(Wait)
 WAIT 2500
@@ -140,7 +140,7 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Our escape pod rode the calm
+TFI Our flagship rode the calm
 harmonic tide up out of the amber
 graveyard into TrueSpace...
 #(Wait)
@@ -167,8 +167,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI A Veshari Resonator and an
-Androsynth Echo hauled our
-silent hull back to Lantern.
+Androsynth Echo escorted our
+quiet hull back to Lantern.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -192,9 +192,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI ...and the mirror-echo of our
-own future Vanguard dissolved
-into harmless starlight.
+TFI ...leaving our mirror-echo free
+of the bitter cycle that once
+held it pinned above the spire.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -205,9 +205,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Across the rim, the twelve
-frontier stars dimmed by Drifting
-Silence flickered back to gold.
+TFI Across the rim, the creeping
+Drifting Silence halted in place;
+no more frontier stars went dark.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -219,7 +219,7 @@ WAIT 500
 
 #(Text fade-in)
 TFI For the first time since the
-Sa-Matra fell, the Precursor keel
+Sa-Matra fell, our Precursor keel
 sat quiet: clean phase, zero hum.
 #(Wait)
 WAIT 3500
@@ -245,8 +245,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI The Iron Penitents lowered their
-bronze shields; their two-century
-Oath of the Anchor was over.
+bronze shields; twenty millennia
+of silent vigil was finally over.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -324,7 +324,7 @@ WAIT 500
 
 #(Text fade-in)
 TFI And when the Pale Door pulled
-our salvaged Precursor hull in,
+our Vindicator-class hull across,
 she hired us as exterminators.
 #(Wait)
 WAIT 3000
@@ -415,7 +415,7 @@ WAIT 500
 #(Text fade-in)
 TFI ...showing the warm, familiar
 constellations of Sol waiting
-forty thousand light-years home.
+far across the galactic gulf.
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -491,8 +491,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI We lingered at The Lantern long
-enough to patch Vanguard Mk II's
-scarred Orion plating...
+enough to patch our flagship's
+scarred Orion-Arm plating...
 #(Wait)
 WAIT 3000
 #(Text fade-out)
@@ -573,7 +573,7 @@ FTC 700
 
 #(Text fade-in)
 TFI The hull didn't hum once.
-For the first time in five years,
+For the first time since the war,
 the silence actually felt peaceful.
 #(Wait)
 WAIT 3000

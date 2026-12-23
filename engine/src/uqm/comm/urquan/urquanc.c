@@ -381,7 +381,8 @@ LoserUrquan (RESPONSE_REF R)
 		AddEscortShips (CHMMR_SHIP, 1);
 		NPCPhrase (ABOUT_US);
 		snprintf (detail, sizeof detail,
-				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My Mirror Vanguard is locking onto your wing for the plunge into Under-Space!");
+				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My Mirror %s is locking onto your wing for the plunge into Under-Space!",
+				GLOBAL_SIS (ShipName));
 		SpliceTrack (NULL, detail, NULL, NULL);
 		setSegue (Segue_peace);
 		return;
@@ -393,13 +394,14 @@ LoserUrquan (RESPONSE_REF R)
 		if (PD5_HAS (PD5_KRAG_MERC_DEAL) || !PD8_IsStealthHull ())
 		{
 			snprintf (detail, sizeof detail,
-					"\nIn my timeline I stripped every cannon and hid in the dark -- until the Stillness swallowed The Lantern behind my back. You chose louder fire instead!");
+					"\nYour %s is running loud at Echo %d -- just like I was when the Stillness locked onto me. Keep your wits sharp in Under-Space, or quiet your hull before the dive!",
+					GLOBAL_SIS (ShipName), PD5_GetEchoLevel ());
 		}
 		else
 		{
 			snprintf (detail, sizeof detail,
-					"\nIn my timeline I smashed Krag's accord and flew loud into Alpha Plumbline! You walked the quieter path -- and you tracked %d of my 5 footprints!",
-					PD11_GetMirrorClueCount ());
+					"\nYou brought the %s in hushed at Echo %d -- and tracked %d of my footprints across the Drift. You're already walking a wiser line than I did.",
+					GLOBAL_SIS (ShipName), PD5_GetEchoLevel (), PD11_GetMirrorClueCount ());
 		}
 		SpliceTrack (NULL, detail, NULL, NULL);
 

@@ -21,11 +21,11 @@ SLYLANDRO_OVERRIDES = {
         "heard in two hundred and fifty millennia! I am Stone-Speaker Korrath of the\n"
         "Living Taalo Enclave, sheltering beneath this crystalline vault at Eta Ephemeris.\n"
         "Take this Taalo Resonance Stone into your bridge console: its silicon lattice\n"
-        "dampens your hull's Echo by two full levels, hides you from hunters Below,\n"
-        "and grants 1,500 RU of pure crystal resonance to steady your voyage!"
+        "dampens <% state.sis.getShipName() %>'s Echo by two full levels, hides you from\n"
+        "hunters Below, and grants 1,500 RU of pure crystal resonance to steady your voyage!"
     ),
     "HELLO_2": (
-        "Welcome back beneath the crystal shield, Captain of the Vanguard.\n"
+        "Welcome back beneath the crystal shield, Captain of <% state.sis.getShipName() %>.\n"
         "Our silicon spires hum warmly beside your Precursor keel. What memory\n"
         "from the old galaxy or the Stillness Frontier shall we weigh together?"
     ),
@@ -41,7 +41,7 @@ SLYLANDRO_OVERRIDES = {
     "URQUAN_NICE_GUYS": (
         "Our green-armored brothers survived across the threshold?! Oh, Captain --\n"
         "their dreadnoughts still grieve for an atrocity committed while their minds\n"
-        "were chained! Twenty thousand years is far too long for a loyal friend to wear\n"
+        "were chained! Twenty thousand Earth years is far too long for a loyal friend to wear\n"
         "sackcloth iron. Tell me: do they believe not one Taalo stone still breathes?"
     ),
     "not_same_urquan": "They swear no Taalo lived -- and they cordon the Drift to stop anyone from waking another horror.",
@@ -49,10 +49,10 @@ SLYLANDRO_OVERRIDES = {
         "Then carry our Taalo Resonance Stone directly to Warden Kael of the Iron\n"
         "Penitents! Hold it to your hail emitter when their Dreadnought intercepts you.\n"
         "No psychic mimic can counterfeit living Taalo silicon harmonics -- the moment\n"
-        "Warden Kael hears our true chime, twenty thousand years of grief will shatter,\n"
+        "Warden Kael hears our true chime, twenty thousand Earth years of grief will shatter,\n"
         "their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!"
     ),
-    "who_else": "You recognized our ship's salvaged Precursor keel! Did the Taalo actually know the Precursors?",
+    "who_else": "You recognized <% state.sis.getShipName() %>'s salvaged Precursor keel! Did the Taalo actually know the Precursors?",
     "PRECURSORS": (
         "We were their stone-masons and harmonic listeners before the Sentient Milieu\n"
         "even had a name! Everyone in the Orion Arm wonders why the Precursors vanished\n"
@@ -64,24 +64,24 @@ SLYLANDRO_OVERRIDES = {
         "Inside Under-Space itself! When you pierce the abyss with Portal Spawner Two,\n"
         "steer directly to coordinates 500.0 by 540.0 -- the Amber Sanctuary! There waits\n"
         "Archon Vael-Orr, the Last Builder, holding the ancient lock together from the\n"
-        "inside. Only the Archon knows how to close the Pale Door cleanly without\n"
-        "trapping the Stillness Frontier or tearing open the galaxy behind you!"
+        "inside. Only the Archon knows how to re-seat the Pale Door cleanly -- though\n"
+        "no ancient seal ever changes hands without a price."
     ),
     "what_about_history": "How has your Enclave stayed hidden from the Stillness and the Orz right here at Eta Ephemeris?",
     "ABOUT_HISTORY": (
         "The Orz call us *heavy dancers* and politely leave our crystal cavern untouched\n"
         "-- they know our shield keeps the rift seam from fraying under their boots.\n"
-        "As for the Stillness: we have watched another version of YOUR Vanguard Mk II\n"
-        "flash past our sensors months out of phase, screaming into Alpha Plumbline.\n"
-        "With our Resonance Stone aboard, your Mirror Self will finally pause and listen."
+        "As for the Stillness: we have watched a future echo of <% state.sis.getShipName() %>\n"
+        "flash past our sensors out of phase, screaming into Alpha Plumbline.\n"
+        "With our Resonance Stone aboard, your Mirror self will finally pause and listen."
     ),
     "what_about_biology": "How does this Taalo Resonance Stone lower our Echo and shield against the Stillness?",
     "ABOUT_BIOLOGY": (
         "Our thoughts move through crystalline silicon rather than wet nerves, so\n"
         "psychic compulsion and dimensional erasure slide off us like rain off basalt.\n"
-        "Your Resonance Stone wraps your salvaged Precursor core in that same quiet\n"
-        "geometry -- cutting two points off your Echo signature permanently, softening\n"
-        "Under-Space hunts, and unlocking calm parley with your own Mirror Vanguard."
+        "Your Resonance Stone wraps <% state.sis.getShipName() %>'s Precursor core in that same\n"
+        "quiet geometry -- cutting two points off your Echo permanently, softening\n"
+        "Under-Space hunts, and unlocking calm parley with your own Mirror hull."
     ),
     "bye": "Thank you, Stone-Speaker Korrath. We will bring your chime to Warden Kael -- and seek the Last Precursor!",
     "GOODBYE_1": (
@@ -101,14 +101,15 @@ SLYLANDRO_OVERRIDES = {
 PKUNK_OVERRIDES = {
     "NEUTRAL_HOMEWORLD_HELLO_1": (
         "At last... a keel of our own bronze-and-crystal ribs crosses the Amber Sanctuary,\n"
-        "piloted by steady mortal hands! Be not afraid, Captain of the Vanguard Mk II.\n"
+        "piloted by steady mortal hands! Be not afraid, Captain of <% state.sis.getShipName() %>.\n"
         "I am Archon Vael-Orr -- the last living Precursor left awake between the realms.\n"
         "Receive the Archon Seal, full crew restoration, full fuel tanks, and 4,000 RU\n"
-        "of refined Star-Core lattice! At the True Threshold Heart at 500.0 by 615.0,\n"
-        "you may now invoke THE PRECURSOR ACCORD -- the true healing we built this lock for."
+        "of refined Star-Core lattice! If you have healed the Taalo-Ur-Quan wound, made\n"
+        "peace with your Mirror self, and kept the Drift from total silence, you may\n"
+        "invoke THE PRECURSOR ACCORD at the True Threshold Heart at 500.0 by 615.0."
     ),
     "FRIENDLY_HOMEWORLD_HELLO_1": (
-        "The golden astrolabe turns calmly around your hull, Captain.\n"
+        "The golden astrolabe turns calmly around <% state.sis.getShipName() %>, Captain.\n"
         "My amber lantern still burns at 500.0 by 540.0. Ask whatever you wish\n"
         "before you carry the Precursor Accord to the True Threshold Heart."
     ),
@@ -119,53 +120,59 @@ PKUNK_OVERRIDES = {
         "tide that dissolves memory and starlight alike. We forged the Pale Door to hold\n"
         "it back, tuned the Rainbow, Diamond, and Black worlds as living counterweights,\n"
         "and stepped inside Under-Space ourselves as volunteer anchors to lock the bolt\n"
-        "from within. One by one, my kin faded into amber stone... leaving only me."
+        "from within. One by one, my kin froze into the amber walls of the Graveyard\n"
+        "all around you -- beside every Arilou rescue skiff that strayed too low --\n"
+        "leaving only me still awake."
     ),
-    "we_are_vindicator": "Why did the widening gap pull Vanguard Mk II -- and me specifically -- through the Pale Door?",
+    "we_are_vindicator": "Why did the widening gap pull <% state.sis.getShipName() %> -- and me specifically -- through the Pale Door?",
     "WHY_YOU_HERE": (
-        "When you destroyed the Sa-Matra five years ago, its detonation cracked the outer hinge\n"
-        "of my two-hundred-and-fifty-millennium seal. Earth and the Chmmr rebuilt your\n"
-        "flagship from our own salvaged Precursor hull ribs, and placed at its helm the\n"
-        "one mortal commander who had already refused to surrender free worlds to oblivion.\n"
-        "I held the Pale Door open for eleven heartbeats so your keel could reach me,\n"
-        "then closed the outer latch behind you before the Stillness could flood Sol."
+        "Two hands turned that latch together, Captain. Five Earth years to the day after\n"
+        "you shattered the Sa-Matra, its shockwave finally cracked my two-hundred-and-fifty-\n"
+        "millennium hinge. In a desperate future branch, your own Mirror self tried to yank\n"
+        "the Pale Door shut from inside, tearing a resonant snap backward across space.\n"
+        "When Earth and the Chmmr rebuilt <% state.sis.getShipName() %> from salvaged Vindicator\n"
+        "and Precursor ribs, my failing Anchor Lock caught that resonance for eleven\n"
+        "heartbeats -- pulling the one captain proven against oblivion across, then slamming\n"
+        "the outer gate shut before the Stillness could flood Sol."
     ),
     "what_about_culture": "What was your connection to the Taalo, the Arilou, and the Orz?",
     "ABOUT_CULTURE": (
         "The Taalo were our dearest pupils -- their silicon minds helped us calibrate\n"
         "the first harmonic shields, and hearing that Korrath's enclave still breathes\n"
         "at Eta Ephemeris warms a heart that has waited quarter of a million years.\n"
-        "The Arilou found our outer QuasiSpace nurseries and appointed themselves wardens\n"
-        "without ever reading the lower blueprints. As for the Orz? They are joyful\n"
-        "fingers poking through the floorboards from somewhere even older than us!"
+        "The Arilou found our outer QuasiSpace nurseries over fifty thousand Earth years\n"
+        "ago and appointed themselves wardens at The Lantern without ever reading the lower\n"
+        "blueprints. As for the Orz? They are joyful fingers poking through the floorboards\n"
+        "from somewhere even older than us!"
     ),
     "what_about_future": "How does THE PRECURSOR ACCORD differ from Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby?",
     "ABOUT_FUTURE": (
-        "Caretaker Laleel's Seal locks every survivor inside the Drift forever. Factor\n"
-        "Krag's Bleed-Off keeps the road home open, yet leaves the seam groaning under\n"
-        "constant pressure. The Static Cult's Lullaby buys quiet truce without healing\n"
-        "the broken hinge. Only THE PRECURSOR ACCORD uses my Archon key together with\n"
-        "your salvaged Precursor keel to re-seat the lock permanently -- quieting Below,\n"
-        "restoring every dimmed star, and opening a clean, painless gateway home to Sol!"
+        "Laleel's Seal locks every survivor inside the Drift forever. Krag's Bleed-Off\n"
+        "keeps a trade road open, yet leaves the seam groaning under tariffed pressure.\n"
+        "The Static Cult's Lullaby buys quiet truce without healing the broken hinge.\n"
+        "THE PRECURSOR ACCORD re-seats the lock cleanly and opens a serene silver highway\n"
+        "home to Sol -- yet even my Seal cannot erase the stars already lost to Drifting\n"
+        "Silence, and the hinge still demands ONE willing Precursor keel to stay behind\n"
+        "in the Amber Sanctuary as its living anchor."
     ),
-    "we_here_to_help": "Wait -- what happened to the Mirror Vanguard Mk II looping above Alpha Plumbline?",
+    "we_here_to_help": "Wait -- what happens to my Mirror self looping above Alpha Plumbline under the Accord?",
     "NEED_HELP": (
-        "A temporal echo shed the instant your Precursor keel snapped through the Pale\n"
-        "Door! Every doubt you rejected -- charging in loud without wisdom, or hiding\n"
-        "in bitter isolation -- crystallized into that alternate Vanguard six months out\n"
-        "of phase. If you brought your Mirror Clues, Stealth baffles, or the Taalo Stone\n"
-        "and resolved the paradox peacefully, your other self now flies beside you to\n"
-        "guard your flank all the way into the True Threshold Heart!"
+        "That temporal echo was shed the instant <% state.sis.getShipName() %> snapped through\n"
+        "the Pale Door -- every reckless instinct you outgrew, trapped six months out of\n"
+        "phase. Because you reconciled with your Mirror self instead of destroying them,\n"
+        "two versions of your Vindicator-class keel now exist where time allows only one.\n"
+        "Under the Precursor Accord, your Mirror self can take my vigil as the new living\n"
+        "anchor -- healing their paradox forever so YOUR ship may cross home to Sol!"
     ),
-    "we_need_help": "If I speak the Precursor Accord at the Heart, what happens to you, Archon Vael-Orr?",
+    "we_need_help": "If my Mirror takes the watch under the Accord, what happens to you, Archon Vael-Orr?",
     "GIVE_HELP": (
-        "Then for the first time in two hundred and fifty thousand years, my watch ends.\n"
-        "The lock will no longer need a living Precursor nailed to its hinge -- the\n"
-        "Rainbow, Diamond, and Black beacons and the Drift's own united peoples will hold\n"
-        "the balance effortlessly. I will step back through the open silver gate beside\n"
-        "your flagship and the Taalo Ark, and see ordinary blue starlight once again."
+        "Then for the first time in two hundred and fifty thousand years, my vigil ends.\n"
+        "Your Mirror self -- already unbound from normal time -- will hold the calm hinge\n"
+        "alongside the Rainbow, Diamond, and Black beacons and the Drift's united peoples.\n"
+        "I will finally step out of the Amber Sanctuary beside <% state.sis.getShipName() %>,\n"
+        "the Living Taalo Ark, and the healed Ur-Quan, and see ordinary blue starlight again."
     ),
-    "bye_friendly": "Hold steady, Archon Vael-Orr. I am flying to 500.0 by 615.0 to invoke THE PRECURSOR ACCORD!",
+    "bye_friendly": "Hold steady, Archon Vael-Orr. I am flying to 500.0 by 615.0 to speak THE PRECURSOR ACCORD!",
     "GOODBYE_FRIENDLY": (
         "Fly true, Heir of the Precursor Keel! Break any remaining Abyssal Tethers,\n"
         "enter the True Threshold Heart at 500.0 by 615.0, and speak THE PRECURSOR ACCORD.\n"
@@ -182,7 +189,7 @@ WAVE11_LANDER_OVERLAYS = {
             "STRIPPED DRIFT WAYSTATION:\n"
             "This Pale Drift waystation is a hollow shell -- AND beside its broken\n"
             "docking arm lies a charred human Drift Lander bearing YOUR OWN hull\n"
-            "serial number, stamped SIX MONTHS IN THE FUTURE! Its recovered black\n"
+            "serial number, stamped SIX CYCLES IN THE FUTURE! Its recovered black\n"
             "box plays a ragged recording in your own voice:\n\n"
             "'IF YOU ARE HEARING THIS, DO NOT RUSH ALPHA PLUMBLINE BLIND! TRACK\n"
             "OUR OWN TEMPORAL FOOTPRINTS FIRST -- AND FLY TO ETA EPHEMERIS AT\n"
@@ -192,15 +199,15 @@ WAVE11_LANDER_OVERLAYS = {
         (
             "ABANDONED DRIFT HULK:\n"
             "Another abandoned Pale Drift station picked clean down to the framing.\n"
-            "Welded to the airlock sits a familiar brass Vanguard service tag dated\n"
-            "six months ahead of your ship's chronometer -- another breadcrumb left\n"
-            "by your own future Mirror hull!"
+            "Welded to the airlock sits a familiar brass Vindicator-class service\n"
+            "tag stamped six cycles ahead of your ship's chronometer -- another\n"
+            "breadcrumb left by your own future Mirror hull!"
         ),
     ],
 }
 
 # =============================================================================
-# 4. DIALOGUE OVERLAYS (Mirror Vanguard Parley & Precursor Accord Updates)
+# 4. DIALOGUE OVERLAYS (Mirror Parley & Precursor Accord Updates)
 # =============================================================================
 WAVE11_DIALOGUE_OVERLAYS = {
     "URQUAN_OVERRIDES": {
@@ -210,22 +217,23 @@ WAVE11_DIALOGUE_OVERLAYS = {
             "Whether you slipped past my sensors on low Echo, traced my footprints\n"
             "across the Drift, or brought the living Taalo Resonance Stone from Eta\n"
             "Ephemeris -- thank god one version of us finally listened instead of\n"
-            "firing! Look at your hull monitor, Captain. I'm YOU -- six months out\n"
-            "of phase, the timeline branch you refused to become."
+            "firing! Look at your hull monitor, Captain. That's <% state.sis.getShipName() %>\n"
+            "six cycles out of phase -- the timeline branch you refused to become."
         ),
         "HAPPENS_NOW": (
             "Shatter Abyssal Tethers Alpha, Beta, and Gamma inside Under-Space, then\n"
             "fly to the True Threshold Heart at 500.0 by 615.0. And listen closely:\n"
-            "if you visited Stone-Speaker Korrath at Eta Ephemeris, check Under-Space\n"
-            "coordinates 500.0 by 540.0 first! The Last Living Precursor waits in the\n"
-            "Amber Sanctuary with a fourth path -- THE PRECURSOR ACCORD -- that heals\n"
-            "the Pale Door without sacrificing either realm!"
+            "if you visited Stone-Speaker Korrath at Eta Ephemeris, steer to Under-Space\n"
+            "500.0 by 540.0 first! Archon Vael-Orr waits in the Amber Sanctuary with a\n"
+            "fourth path -- THE PRECURSOR ACCORD. If the hinge still needs a living\n"
+            "anchor so you can fly home... well, I'm already out of phase with time."
         ),
         "ABOUT_US": (
             "I can either drop the Spire projection cleanly and dissolve into starlight\n"
-            "with +2,000 RU of loop telemetry -- OR synchronize our timelines right now\n"
-            "and I will align our phases, transfer +2,500 RU, and lock onto your\n"
-            "wing as an allied Under-Space Escort all the way to the True Heart!"
+            "with 2,000 RU of loop telemetry -- OR synchronize our timelines right now\n"
+            "so I align our phases, transfer 2,500 RU, and fly on <% state.sis.getShipName() %>'s\n"
+            "wing all the way into Under-Space. If Vael-Orr needs someone to take the\n"
+            "Anchor Watch at the end, I'll take it gladly."
         ),
     },
     "STARBASE_OVERRIDES": {
@@ -247,10 +255,12 @@ WAVE11_DIALOGUE_OVERLAYS = {
 
 # =============================================================================
 # 5. 4TH SECRET TRUE FINALE — THE PRECURSOR ACCORD (ending_precursor.txt)
+#    Bittersweet Cost: Your synchronized Mirror self stays behind in Under-Space
+#    as the new living Anchor in Vael-Orr's place so YOUR flagship flies home!
 # =============================================================================
 PRECURSOR_ACCORD_EPILOGUE = {
     "slug": "ending_precursor",
-    "title": "The Precursor Accord — Dawn Across Two Realms",
+    "title": "The Precursor Accord — The Living Anchor",
     "wave": "Secret Ending: The Precursor Accord",
     "image": "/img/ending-precursor.jpg",
     "music": "addons/pale-door/base/cutscene/ending/victoryf.ogg",
@@ -258,29 +268,30 @@ PRECURSOR_ACCORD_EPILOGUE = {
         {
             "frame": 6,  # epilogue-006.png (Precursor Accord bespoke painting!)
             "tfc": "F0C048",
-            "heading": "THE PRECURSOR ACCORD:\nTWO REALMS HEALED",
+            "heading": "THE PRECURSOR ACCORD:\nTHE LIVING ANCHOR",
             "beats": [
                 ("Inside the True Threshold Heart,\nyou laid Archon Vael-Orr's seal\nagainst your Precursor keel.", 3900),
-                ("Across the Stillness Frontier,\nevery Rainbow, Diamond, and Black\nworld sang in a single chord.", 3900),
-                ("The 250,000-year crack sealed\nwithout blast or wall -- quieting\nBelow into effortless slumber.", 4000),
+                ("Across the Stillness Frontier,\nevery Rainbow, Diamond, and Black\nworld answered in one deep chord.", 3900),
+                ("Then your Mirror flagship broke\nformation and slipped into the\nAmber Sanctuary to take the watch.", 4100),
             ],
         },
         {
             "frame": 7,  # epilogue-007.png (Precursor Accord Dawn Pan!)
             "tfc": "58D0E8",
             "beats": [
-                ("Out of the Amber Sanctuary stepped\nArchon Vael-Orr, the Last Builder,\nfree at last from an eternal watch.", 4000),
-                ("Beside your Vanguard sailed the\nLiving Taalo Ark -- welcomed home\nby weeping Ur-Quan Dreadnoughts.", 4000),
-                ("Caretaker Laleel switched off her\nnightlight; even Factor Krag waived\nthe toll for two whole weeks.", 4000),
+                ("'One of us was born out of time,'\nyour Mirror smiled on Channel Zero.\n'Go home to Sol. I'll hold the hinge.'", 4100),
+                ("Freed after 250,000 years, Archon\nVael-Orr stepped into starlight\nbeside the Living Taalo Ark...", 4000),
+                ("...while weeping Ur-Quan Wardens\nlowered their bronze shields and\nLaleel clicked her nightlight off.", 4000),
             ],
         },
         {
             "frame": 4,  # epilogue-004.png (Coalition Fleet Crossing Home)
             "tfc": "E8D888",
             "beats": [
-                ("Through a serene silver highway\nopened cleanly by the Accord,\nthe united fleet turned toward Sol.", 4000),
-                ("Earth, the Taalo, the Ur-Quan,\nand the Last Precursor crossed\ninto dawn -- Beyond the Pale Door.", 4400),
+                ("No more frontier stars would dim.\nThrough a calm silver highway,\nthe united fleet turned toward Sol.", 4000),
+                ("Behind you in amber peace, your\nother self kept the quiet vigil --\nwhile you crossed Beyond the Pale Door.", 4400),
             ],
         },
     ],
 }
+

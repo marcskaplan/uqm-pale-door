@@ -26,7 +26,7 @@ const ANCHORS_KEY = 'uqm_pale_door_anchors_v1';
 const CHAPTER_PRESETS = {
   1: {
     label: 'Lantern Arrival',
-    summary: 'Day 1 at Lantern Prime · Starter Vanguard, Pale Door Key (QuasiSpace) & 2 Arilou Skiffs',
+    summary: 'Arrival at Lantern Prime · Scrambled Clock (AY 51725 sync), Vindicator-Class Flagship & 2 Arilou Skiffs',
     cta: 'Launch Expedition',
     anchorsCompleted: [],
   },
@@ -2115,12 +2115,12 @@ function setupAutotestBridge(mod) {
         <button data-act="static" class="btn-ghost small">Warp [STATIC]</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders, Taalo &amp; Precursor (11.0):</span>
+        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders, Taalo &amp; Precursor (v0.21):</span>
         <button data-act="taalo" class="btn-ghost small">Living Taalo (Eta Ephemeris)</button>
         <button data-act="precursor" class="btn-ghost small">Hail Last Precursor</button>
         <button data-act="diamond" class="btn-ghost small">Diamond World #0</button>
         <button data-act="black" class="btn-ghost small">Black World #0</button>
-        <button data-act="hull-0" class="btn-ghost small">Vanguard Mk II</button>
+        <button data-act="hull-0" class="btn-ghost small">Vindicator-Class</button>
         <button data-act="hull-1" class="btn-ghost small">Wraith-Drifter</button>
         <button data-act="hull-2" class="btn-ghost small">Aegis Bastion</button>
         <button data-act="hull-3" class="btn-ghost small">Prism Sovereign</button>
@@ -2202,9 +2202,9 @@ function setupAutotestBridge(mod) {
       ].filter(Boolean).join(' · ') || 'SOLAR-SYS';
       const stealthTag = st.isStealthHull ? 'STEALTH' : 'LOUD';
       hud.textContent =
-        `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | ` +
-        `Hull: ${st.activeChassisName || 'Vanguard Mk II'} (${st.unlockedChassisCount || 1}/4) | Fuel: ${fuelStr} | RU: ${st.ru} | Cr: ${st.melnormeCredits || 0}\n` +
-        `Mirror: ${st.mirrorClues || 0}/5${st.mirrorAllied ? ' [WINGMAN]' : ''} | Taalo: ${st.taaloMet ? (st.taaloUrquanHealed ? 'REUNITED' : 'STONE') : '-'} | Precursor: ${st.precursorMet ? 'ACCORD' : '-'} | ` +
+        `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | Date: ${st.hudDateStr || '-'} | ` +
+        `Ship: ${st.shipName || 'Vindicator'} (${st.activeChassisName || 'Vindicator-Class'}, ${st.unlockedChassisCount || 1}/4) | Fuel: ${fuelStr} | RU: ${st.ru} | Cr: ${st.melnormeCredits || 0}\n` +
+        `Mirror: ${st.mirrorClues || 0}/5${st.mirrorAllied ? ' [WINGMAN]' : ''} | Taalo: ${st.taaloMet ? (st.taaloUrquanHealed ? 'REUNITED' : 'STONE') : '-'} | Precursor: ${st.precursorMet ? 'ACCORD' : '-'} | EndMask: ${st.unlockedEndingsMask ?? '-'} | ` +
         `Tech: ${st.krellTechCount || 0}/13 | Echo: ${st.echoLevel || 0}/10 [${stealthTag}] | Banner: "${st.lastSISMessage || ''}"` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);

@@ -703,7 +703,7 @@ InitGameStructures (void)
 
 	utf8StringCopy (GLOBAL_SIS (ShipName),
 			sizeof (GLOBAL_SIS (ShipName)),
-			"Vanguard II");
+			"Vindicator");
 	utf8StringCopy (GLOBAL_SIS (CommanderName),
 			sizeof (GLOBAL_SIS (CommanderName)),
 			"Reyes");
@@ -1428,6 +1428,37 @@ PD5_CheckHyperSpaceEcho (void)
  * ========================================================================= */
 
 static char g_pd8_last_phantom_hail[128] = "";
+
+int
+PD12_GetUnlockedEndingsMask (void)
+{
+	int mask = 0;
+
+	/* Krag's Controlled Bleed-Off: earned by reading the Dead Relay audit or dealing with Krag */
+	if (PD5_HAS (PD5_CLUE_RELAY_LOG)
+			|| PD5_HAS (PD5_KRAG_BLACKMAIL)
+			|| PD5_HAS (PD5_KRAG_MERC_DEAL))
+		mask |= PD12_END_BIT_KRAG;
+
+	/* Static Cult's Lullaby: earned ONLY by decoding the Beta Shoalstar Jammer peacefully */
+	if (PD5_HAS (PD5_JAMMER_DECODED))
+		mask |= PD12_END_BIT_STATIC;
+
+	/* The Precursor Accord: earned ONLY by Archon Vael-Orr + 20,000-yr Taalo-Ur-Quan Reunion
+	 * + Synchronized Mirror Anchor + Moral Clock restraint (<= 6 dimmed frontier stars) */
+	if (PD8_HAS (PD11_PRECURSOR_MET)
+			&& PD8_HAS (PD11_TAALO_URQUAN_HEALED)
+			&& PD8_HAS (PD11_MIRROR_ALLIED)
+			&& PD5_GetSilenceCount () <= 6)
+		mask |= PD12_END_BIT_ACCORD;
+
+	/* Caretaker Laleel's Seal: earned by confronting Laleel with the Vindicator Signet,
+	 * OR always available as the fallback baseline if zero other endings were unlocked. */
+	if (PD8_HAS (PD8_LALEEL_RELIC_SHOWN) || mask == 0)
+		mask |= PD12_END_BIT_LALEEL;
+
+	return mask;
+}
 
 int
 PD8_GetEndingChoice (void)

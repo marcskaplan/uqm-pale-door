@@ -3,11 +3,11 @@ Hold fire, warm-blooded traveler... your engines sing on a keel we have not
 heard in two hundred and fifty millennia! I am Stone-Speaker Korrath of the
 Living Taalo Enclave, sheltering beneath this crystalline vault at Eta Ephemeris.
 Take this Taalo Resonance Stone into your bridge console: its silicon lattice
-dampens your hull's Echo by two full levels, hides you from hunters Below,
-and grants 1,500 RU of pure crystal resonance to steady your voyage!
+dampens <% state.sis.getShipName() %>'s Echo by two full levels, hides you from
+hunters Below, and grants 1,500 RU of pure crystal resonance to steady your voyage!
 
 #(HELLO_2)	slylandro-001.ogg
-Welcome back beneath the crystal shield, Captain of the Vanguard.
+Welcome back beneath the crystal shield, Captain of <% state.sis.getShipName() %>.
 Our silicon spires hum warmly beside your Precursor keel. What memory
 from the old galaxy or the Stillness Frontier shall we weigh together?
 
@@ -56,7 +56,7 @@ The Ur-Quan are here too! Warden Kael's Iron Penitents guard the Drift in endles
 #(URQUAN_NICE_GUYS)	slylandro-010.ogg
 Our green-armored brothers survived across the threshold?! Oh, Captain --
 their dreadnoughts still grieve for an atrocity committed while their minds
-were chained! Twenty thousand years is far too long for a loyal friend to wear
+were chained! Twenty thousand Earth years is far too long for a loyal friend to wear
 sackcloth iron. Tell me: do they believe not one Taalo stone still breathes?
 
 #(not_same_urquan)
@@ -66,7 +66,7 @@ They swear no Taalo lived -- and they cordon the Drift to stop anyone from wakin
 Then carry our Taalo Resonance Stone directly to Warden Kael of the Iron
 Penitents! Hold it to your hail emitter when their Dreadnought intercepts you.
 No psychic mimic can counterfeit living Taalo silicon harmonics -- the moment
-Warden Kael hears our true chime, twenty thousand years of grief will shatter,
+Warden Kael hears our true chime, twenty thousand Earth years of grief will shatter,
 their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!
 
 #(we_gather)
@@ -100,7 +100,7 @@ their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!
 ...
 
 #(who_else)
-You recognized our ship's salvaged Precursor keel! Did the Taalo actually know the Precursors?
+You recognized <% state.sis.getShipName() %>'s salvaged Precursor keel! Did the Taalo actually know the Precursors?
 
 #(PRECURSORS)	slylandro-017.ogg
 We were their stone-masons and harmonic listeners before the Sentient Milieu
@@ -115,8 +115,8 @@ Wait -- ONE LIVING PRECURSOR is still alive?! Where?!
 Inside Under-Space itself! When you pierce the abyss with Portal Spawner Two,
 steer directly to coordinates 500.0 by 540.0 -- the Amber Sanctuary! There waits
 Archon Vael-Orr, the Last Builder, holding the ancient lock together from the
-inside. Only the Archon knows how to close the Pale Door cleanly without
-trapping the Stillness Frontier or tearing open the galaxy behind you!
+inside. Only the Archon knows how to re-seat the Pale Door cleanly -- though
+no ancient seal ever changes hands without a price.
 
 #(must_know_more)
 ...
@@ -158,9 +158,9 @@ How has your Enclave stayed hidden from the Stillness and the Orz right here at 
 #(ABOUT_HISTORY)	slylandro-024.ogg
 The Orz call us *heavy dancers* and politely leave our crystal cavern untouched
 -- they know our shield keeps the rift seam from fraying under their boots.
-As for the Stillness: we have watched another version of YOUR Vanguard Mk II
-flash past our sensors months out of phase, screaming into Alpha Plumbline.
-With our Resonance Stone aboard, your Mirror Self will finally pause and listen.
+As for the Stillness: we have watched a future echo of <% state.sis.getShipName() %>
+flash past our sensors out of phase, screaming into Alpha Plumbline.
+With our Resonance Stone aboard, your Mirror self will finally pause and listen.
 
 #(what_about_biology)
 How does this Taalo Resonance Stone lower our Echo and shield against the Stillness?
@@ -168,9 +168,9 @@ How does this Taalo Resonance Stone lower our Echo and shield against the Stilln
 #(ABOUT_BIOLOGY)	slylandro-025.ogg
 Our thoughts move through crystalline silicon rather than wet nerves, so
 psychic compulsion and dimensional erasure slide off us like rain off basalt.
-Your Resonance Stone wraps your salvaged Precursor core in that same quiet
-geometry -- cutting two points off your Echo signature permanently, softening
-Under-Space hunts, and unlocking calm parley with your own Mirror Vanguard.
+Your Resonance Stone wraps <% state.sis.getShipName() %>'s Precursor core in that same
+quiet geometry -- cutting two points off your Echo permanently, softening
+Under-Space hunts, and unlocking calm parley with your own Mirror hull.
 
 #(enough_info)
 ...

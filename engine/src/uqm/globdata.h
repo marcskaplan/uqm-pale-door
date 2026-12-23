@@ -1370,6 +1370,12 @@ extern const char *PD5_CheckHyperSpaceEcho (void);
 
 extern BOOLEAN PD5_OnRiftJumpSilenceCheck (BOOLEAN isUnderSpace);
 
+#define PD12_END_BIT_LALEEL       (1 << 0)
+#define PD12_END_BIT_KRAG         (1 << 1)
+#define PD12_END_BIT_STATIC       (1 << 2)
+#define PD12_END_BIT_ACCORD       (1 << 3)
+
+extern int PD12_GetUnlockedEndingsMask (void);
 extern int PD8_GetEndingChoice (void);
 extern void PD8_SetEndingChoice (int choice);
 extern BOOLEAN PD8_IsStealthHull (void);

@@ -705,24 +705,25 @@ PROBE_OVERRIDES = {
 # Rewritten Game Over cutscene TFI blocks (exact TFI count per file)
 GAMEOVER_TFI_OVERRIDES = {
     "base/cutscene/gameover/deathmarch.txt": [
-        "At the Threshold spire, the last Iron Penitent\nshield flickers out, and the Void-Shards\nopen the pale curtain wide.",
+        "At the Threshold Heart, the last Iron Penitent\nshield flickers out, and the Void-Shards\nopen the pale curtain wide.",
         "This is it.\n\nThe Pale Silence begins.",
         "Not only the Lantern goes dark --\nnot only the Pale Drift forgets its own name.",
-        "The Five Harmonic Anchors lie broken.\nThe Vanguard can no longer shout back\nagainst the Voice of Below.",
-        "One by one the Veshari chimes crack,\nthe Mycelid groves turn to white chalk,\nand Archivist Vance's bunkers fall quiet.",
-        "Across forty thousand light-years,\nthe Pale Door stands unsealed behind you --\nand a gentle, mirror-flat hush drifts toward Sol.",
+        "The Tuning Matrix falls mute.\nYour flagship can no longer shout back\nagainst the Voice of Below.",
+        "One by one the Veshari spires crack,\nthe Mycelid groves turn to white chalk,\nand Archivist Vance's bunkers fall quiet.",
+        "Across the unsealed Pale Door,\nthe breach stands wide behind you --\nand a gentle, mirror-flat hush drifts toward Sol.",
         "No war. No grief. No memory.\nOnly blank glass where living stars once sang.",
         "They would not understand.\n\nEverything must be still.",
         "Forever.",
     ],
     "base/cutscene/gameover/defeated.txt": [
-        "The Vanguard's hull breaks apart in the Pale Drift.\nOnly silence answers the Lantern's beacon now.",
+        "Your Precursor flagship breaks apart in the Pale Drift.\nOnly silence answers the Lantern's beacon now.",
     ],
     "base/cutscene/gameover/suicide.txt": [
         "Triggering a Precursor core with no Anchor lock?!\nEven Scout Clench saw that one coming.",
     ],
     "base/cutscene/gameover/surrendered.txt": [
-        "You lowered the Vanguard's shields before the Cordon.\nThe Iron Penitents seal your ship in silent quarantine.",
+        "You lowered your flagship's shields before the Cordon.\nThe Iron Penitents seal your ship in silent quarantine.",
     ],
 }
+
 

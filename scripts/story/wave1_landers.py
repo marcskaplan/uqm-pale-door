@@ -15,7 +15,7 @@ LANDER_WAVE1_OVERRIDES = {
             "magnetic restraints locked around its mandibles. Even sedated, its neural\n"
             "patterns are violently chaotic -- completely untouched by Stillness hush.\n"
             "Trader Krell or the outer collectors will pay a fortune for this specimen.\n"
-            "Returning to the Vanguard before it chews through the cargo bay."
+            "Returning to the flagship before it chews through the cargo bay."
         ),
         (
             "---- FIELD CONTAINMENT LOG ----\n"
@@ -94,18 +94,18 @@ LANDER_WAVE1_OVERRIDES = {
         (
             "LANTERN PERIMETER WARNING:\n"
             "Unidentified vessel: you are entering Lantern Prime quarantine airspace.\n"
-            "Transmit your Vanguard harmonic cipher immediately or clear the Waystation\n"
+            "Transmit your Precursor harmonic cipher immediately or clear the Waystation\n"
             "tether before automated defenses lock on."
         ),
     ],
     "base/lander/energy/eggcase.txt": [
         (
-            "DEEP-CRUST SPORE CASING:\n"
-            "Wedged beside a roaring sulfuric caldera lies a charred, diamond-hard shell\n"
-            "woven from engineered fungal filaments -- impervious to atmospheric entry\n"
-            "and mantle magma alike. Isotope readings match the cataclysmic crust fracture\n"
-            "that destroyed the Androsynth's First Haven! Archivist Vance at Echo Vault\n"
-            "needs to see this physical proof immediately."
+            "ABYSSAL CORE RESIDUE:\n"
+            "Wedged beside a roaring sulfuric caldera lies a scorched, diamond-hard\n"
+            "containment pod sheared free by an Under-Space pressure wave -- impervious\n"
+            "to atmospheric entry and mantle magma alike. Isotope readings match the\n"
+            "dimensional fracture recorded in Archivist Vance's Fatigue Black Boxes.\n"
+            "Echo Vault will want this physical telemetry sample logged immediately."
         ),
     ],
     "base/lander/energy/fwiffo.txt": [
@@ -136,7 +136,7 @@ LANDER_WAVE1_OVERRIDES = {
         (
             "REKINDLED GARRISON SLIPWAY:\n"
             "The orbital slipway stands ready to launch fresh escort craft, Captain,\n"
-            "though your Vanguard's escort wing is currently at full capacity.\n"
+            "though your flagship's escort wing is currently at full capacity.\n"
             "Return whenever you have an open bay."
         ),
         (
@@ -169,7 +169,7 @@ LANDER_WAVE1_OVERRIDES = {
             "CLENCH REFUGE NOTE:\n"
             "Captain! Beside a giant humming blue HyperWave Caster we found a waterproof\n"
             "note taped squarely to the chassis by the Spathi Drift-Refuge Council:\n\n"
-            "  DEAR LOUD HUMANS OF THE VANGUARD,\n"
+            "  DEAR LOUD HUMANS OF THE PRECURSOR FLAGSHIP,\n"
             "  WE HAVE SEALED OUR UNDERGROUND BUNKER HATCHES BEHIND TWELVE LAYERS OF\n"
             "  SOUNDPROOF FOAM SO THE STILLNESS CAN NEVER FIND US!\n"
             "  SADLY THIS MEANS WE CANNOT SEND ANY MORE ESCORTS. GOOD LUCK SEALING\n"

@@ -250,12 +250,20 @@ def clean_text_for_tts(raw_body: str, race: str) -> str:
     """Turn UQM dialogue text (with Lua <%...%>, Orz *emphasis* / $, -- dashes)
     into smooth, expressive English for neural TTS synthesis.
     """
+    # Pre-normalize 'the <% state.sis.getShipName() %>' / 'your <% state.sis.getShipName() %>' so TTS speaks naturally
+    raw_body = re.sub(
+        r"\b(the|your|my|this)\s+<%[^%]*getShipName\s*\(\s*\)[^%]*%>",
+        lambda m: f"{'my' if m.group(1).lower() == 'my' else 'your'} flagship",
+        raw_body,
+        flags=re.I,
+    )
+
     def repl_lua(m):
         expr = m.group(1).strip()
         if "getCaptainName" in expr:
             return "Captain"
         if "getShipName" in expr:
-            return "Vanguard"
+            return "your flagship"
         if "NEW_ALLIANCE_NAME" in expr:
             return "the Lantern Accord"
         q = re.findall(r'"([^"]+)"', expr)

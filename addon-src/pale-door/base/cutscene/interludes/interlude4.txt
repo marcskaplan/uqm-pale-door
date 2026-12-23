@@ -96,9 +96,9 @@ DRAW 6
 WAIT 300
 
 #(Beat 2)
-TFI It mirrors VANGUARD MK II --
+TFI It mirrors your own flagship --
 plate for scorched plate, down
-to your salvaged Precursor core.
+to your Vindicator-class keel.
 
 #(Wait)
 WAIT 3800

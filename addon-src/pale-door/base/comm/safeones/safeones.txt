@@ -146,7 +146,7 @@ Any chance the Refuge could spare some mineral resources for the coalition?
 No. We are hoarding every pebble for thicker bunker walls.
 
 #(resources_please)
-Now that we're allies, could you spare some minerals for the Vanguard?
+Now that we're allies, could you spare some minerals for <% state.sis.getShipName() %>?
 
 #(SORRY_NO_RESOURCES)	safeones-022.ogg
 Still no! Courage is yours, Captain; our minerals stay bolted to the floor!
@@ -183,7 +183,7 @@ The Iron Penitents near <% comm.getConstellation("Shifting", "thraddash") %> are
 though oddly polite compared to the old Ur-Quan. Still, we prefer watching them from three sectors away!
 
 #(ABOUT_HISTORY)	safeones-026.ogg
-Years before your Vanguard arrived, our Ultimate Retreat Flotilla panicked during the Ur-Quan War,
+Years before your <% state.sis.getShipName() %> arrived, our Ultimate Retreat Flotilla panicked during the Ur-Quan War,
 blundered straight into an Arilou QuasiSpace eddy, and tumbled out here in the Pale Drift!
 When we landed on this lush world below, ten thousand Drift Stalkers immediately decided Spathi taste
 like buttered pastries -- so we broke every altitude record evacuating onto this barren moon!
@@ -199,8 +199,9 @@ Stay away from <% comm.getConstellation("Shoalstar", "talking pet") %> -- there'
 coming out of there that gives every Spathi a migraine!
 
 #(ABOUT_PRECURSORS)	safeones-029.ogg
-Precursors built the Five Harmonic Anchors and then left through the Rainbow Worlds --
-which proves they had superb Spathi-level survival instincts!
+The Precursors built the Pale Door and the Rainbow counterweights and then
+locked themselves safely inside -- which proves they had superb Spathi-level
+survival instincts!
 
 #(little_mistake)
 Uh... sorry about that little oversight -- we thought we cleared all the surface beasts.
@@ -258,14 +259,14 @@ Our Precursor flagship and Anchor coalition are stronger than anything in the Dr
 Wake up from your heroic daydream, Captain! One shiny boat versus the cosmic Bleed?!
 
 #(yes_we_are)
-Look at the Vanguard -- a genuine Precursor starship! Isn't that proof enough?
+Look at <% state.sis.getShipName() %> -- a genuine Precursor starship! Isn't that proof enough?
 
 #(NO_YOURE_NOT)	safeones-039.ogg
 Oh, she's a lovely Precursor vessel, truly! One *singular* vessel!
 Show us ten thousand Precursor ships and we'll happily wave pom-poms from our bunker!
 
 #(how_prove)
-Fine -- what do I have to do to prove the Vanguard can actually protect you?
+Fine -- what do I have to do to prove <% state.sis.getShipName() %> can actually protect you?
 
 #(BETTER_IDEA)	safeones-040.ogg
 Hmm... instead of blasting our poor moon, how about a practical bravery test?

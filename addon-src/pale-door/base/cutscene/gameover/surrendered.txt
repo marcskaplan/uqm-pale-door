@@ -62,7 +62,7 @@ DRAW 0
 #(Fade-in a slide; param1=fade time)
 FTC 2500
 #(Text fade-in)
-TFI You lowered the Vanguard's shields before the Cordon.
+TFI You lowered your flagship's shields before the Cordon.
 The Iron Penitents seal your ship in silent quarantine.
 #(Wait)
 WAIT 2500

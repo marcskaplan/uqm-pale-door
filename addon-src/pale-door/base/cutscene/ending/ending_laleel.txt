@@ -133,7 +133,7 @@ TVA T
 #(Beat 1)
 TFI The Pale Door sealed shut behind
 you -- cutting off the road back
-to Sol, forty thousand LY away.
+to Sol across the gulf forever.
 
 #(Wait)
 WAIT 4000
@@ -148,9 +148,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI For the first time in two hundred
-years, Caretaker Laleel clicked
-The Lantern's nightlight off.
+TFI For the first time in fifty
+thousand Earth years, Laleel
+clicked The Lantern's light off.
 
 #(Wait)
 WAIT 4000
@@ -166,8 +166,8 @@ WAIT 300
 
 #(Beat 3)
 TFI 'No more drafts, Captain.'
-Across the Drift, every dimmed
-star flared back to warm gold.
+Across the rim, the creeping
+Drifting Silence halted for good.
 
 #(Wait)
 WAIT 4000

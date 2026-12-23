@@ -1,15 +1,15 @@
 #(HELLO_BEFORE_AMBUSH_1)	syreen-000.ogg
-Archivist Vance of the Androsynth Echoes -- step inside the Faraday
-cone, Captain Reyes. Stop treating those Fatigue Black Boxes like
-ordinary salvage and read them like a detective! Every single faction
-in the Pale Drift is hiding half the story.
+Archivist Vance of the Androsynth Echoes -- step inside the Faraday cone,
+Captain. Stop treating those Fatigue Black Boxes like ordinary salvage and
+read them like a detective! Every single faction in the Pale Drift is
+hiding half the story.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
-Frozen Ark's Box #1 exposes Laleel's pre-war Warden cover-up. Dead
-Relay's Box #2 catches the Arilou panicking over your salvaged
-Precursor ship right beside Krag's Section 4 audit. And Penitent
-Wreck's Box #3 proves Krag secretly cooled The Lantern at a loss while
-Static Cult noise held Below back! Bring 2+ Boxes + the Orz Membrane!
+Frozen Ark's Box One exposes Laleel's pre-war Warden cover-up. Dead Relay's
+Box Two catches the Arilou panicking over <% state.sis.getShipName() %>
+right beside Krag's Section 4 audit. And Penitent Wreck's Box Three proves
+Krag cooled The Lantern at a loss while Static Cult noise held Below back!
+Bring at least two Boxes plus the Orz Phase Membrane from Eta Ephemeris!
 
 #(HELLO_BEFORE_AMBUSH_3)	syreen-002.ogg
 Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.
@@ -43,17 +43,17 @@ Twenty-four of our ships made a blind emergency jump through QuasiSpace and cras
 in the Pale Drift. Seeing the <% state.sis.getShipName() %> alive gives us hope for the first time in decades.
 
 #(we_are_impressed)
-You survived the Orz purge AND forty thousand light-years of exile? We're impressed.
+You survived the Orz purge AND exile on the far side of the galaxy? We're impressed.
 
 #(SO_AM_I_CAPTAIN)	syreen-007.ogg
 Surviving is easy, Captain -- you just refuse to blink when the dark leans in.
 The hard part is staying human while you do it.
 
 #(HOW_CAN_YOU_BE_HERE)	syreen-008.ogg
-Hold on -- you still haven't told me the whole story.
-How did an Earth Precursor flagship cross forty thousand light-years into the Pale Drift?
-Did the Arilou finally open their Pale Door on purpose? And more importantly --
-what do you want from a handful of haunted Androsynth refugees?
+Hold on -- you still haven't told me the whole story. How did a rebuilt
+Earth Precursor flagship cross all this way into the Pale Drift? Did the
+Arilou finally open their door on purpose -- and what do you want from a
+handful of haunted Androsynth refugees?
 
 #(we_here_to_help)
 We're here to seal the Threshold, stop the Stillness, and bring every exile home to Sol!
@@ -112,10 +112,10 @@ Are you telling me something *engineered* that puncture? Do you have proof?
 No sample yet -- but everything in the planetary records points to engineered deep-crust pods.
 
 #(NEED_PROOF)	syreen-015.ogg
-Captain... if someone deliberately cracked First Haven and murdered four thousand of my people
-after we crawled forty thousand light-years from the Orz purge, I swear on every dead colonist:
-we will unseal the Stabilizer Vault, launch every Echo warship we have, and settle that debt!
-Bring me physical proof -- an intact spore shell or deep-crust sample. Until then, let the dead rest.
+Captain... bring me at least two Fatigue Black Boxes from the Frozen Ark,
+Dead Relay, or Penitent Wreck, plus an Orz Phase Membrane from Eta
+Ephemeris. Once our telemetry matches, we'll open Faraday Chamber Zero,
+forge your Abyssal Siphon, and launch our lead-shielded Echo fleet!
 
 #(have_proof)
 Archivist Vance -- I brought physical proof of what shattered your colony's crust.
@@ -124,7 +124,7 @@ Archivist Vance -- I brought physical proof of what shattered your colony's crus
 Transmit the scan immediately, Captain! Let me see it with my own eye!
 
 #(look_at_egg_sacks)
-Scan this deep-crust spore casing -- identical to the puncture residue on your old world.
+Scan these Fatigue Black Boxes -- every conflicting log points straight to Under-Space.
 
 #(HORRIBLE_TRUTH)	syreen-017.ogg
 My God... look at the thermal lattice on that casing! It matches the obsidian residue
@@ -146,14 +146,14 @@ that can help break the Void-Shard blockade at the Threshold.
 Tell me what happened the night the Androsynth vanished from the Orion Arm.
 
 #(ABOUT_WAR)	syreen-019.ogg
-We were scientists, Captain -- clones built to think faster and push further than Earth dared.
-When we cracked Inter-Dimensional Fatigue, we thought we'd found a shortcut past HyperSpace
-that would free us from Earth and the Ur-Quan alike.
-Instead, we poked a hole straight down into *Below*. The Orz came up through the tear
-smiling like children pulling wings off flies. Half our colonies vanished in a single night.
-Twenty-four survey ships fired their Fatigue drives blind, slammed through QuasiSpace,
-and tumbled out forty thousand light-years away into this mist-choked Drift.
-We dug lead bunkers into Echo Vault and swore never to open another blue channel again.
+We were scientists, Captain -- clones built to think faster and push
+further than Earth dared. When we cracked Inter-Dimensional Fatigue, we
+thought we'd found a shortcut past HyperSpace. Instead, we poked a hole
+straight down into *Below*. The Orz came up through the tear smiling like
+children pulling wings off flies. Half our colonies vanished in a single
+night. Twenty-four survey ships fired their drives blind, slammed through
+QuasiSpace, and tumbled out here on the far rim of the galaxy. We dug lead
+bunkers into Echo Vault and swore never to open a blue channel again.
 
 #(help_us)
 If you survived the Orz and hate the Stillness, why stay buried under lead?
@@ -177,9 +177,10 @@ Out here, we learned that chaos isn't a flaw in human thought -- it's our armor.
 What did you learn about the Orz and the Voice of Below?
 
 #(ABOUT_HOMEWORLD)	syreen-022.ogg
-The Orz aren't an alien empire, Captain -- they're projections from a deeper reality Below QuasiSpace!
-And the Stillness is what happens when Below leans too close to our universe.
-We tracked its fungal resonance signatures back toward <% comm.getStarName("Theta Shale", "egg case 0") %>.
+The Orz aren't an alien empire, Captain -- they're projections from a deeper
+reality beneath QuasiSpace! And the Stillness is what happens when Below
+leans too close to our universe. Our Faraday vaults tracked the breach all
+the way down into the Amber Graveyard.
 
 #(what_happened)
 What actually happened to your first colony world here in the Drift?
@@ -252,7 +253,7 @@ We already found the Iron Penitent Stabilizer Vault at <% comm.getStarName("Beta
 You already spotted the Stabilizer Vault?! Brilliant -- then we're halfway home!
 
 #(GIVE_SHUTTLE)	syreen-031.ogg
-Outstanding! Transferring the lead-shielded Echo Shuttle to your Vanguard's hangar now.
+Outstanding! Transferring the lead-shielded Echo Shuttle to <% state.sis.getShipName() %>'s hangar now.
 Fly straight back to <% comm.getStarName("Beta Sailsong", "ship vault") %>, unlock the Stabilizer Vault,
 and our Echo fleet will immediately join the Lantern Accord and push back the Stillness Sphere!
 
@@ -271,9 +272,9 @@ Unseal that Vault, come back in one piece, and I'll unlock the black-box archive
 shown another living soul.
 
 #(OK_FOUND_VAULT)	syreen-033.ogg
-The Stabilizer Vault is unsealed and our lead-shielded Echo fleet is airborne!
-You can feel the Stillness retreating from <% comm.getStarName("Alpha Nightgap", "mycon trap") %> already --
-our patrols around <% comm.getStarName("Alpha Nightgap", "mycon trap") %> are locked in, and Echo craft are now unlocked in the Lantern Dockyard!
+Faraday Chamber Zero is unsealed and our lead-shielded Echo fleet is
+airborne! Our Echo interceptors are now unlocked in The Lantern Dockyard,
+ready to escort <% state.sis.getShipName() %> into the dark!
 
 #(what_now)
 Are you sure our Echo patrols can hold the line once the Vault opens?
@@ -287,14 +288,14 @@ our ambush coming until twin plasma stilettos cut their hulls in half!
 We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!
 
 #(HERES_REWARD)	syreen-035.ogg
-Brilliant detective work, Captain Reyes! Lay those conflicting tapes
-side by side and the whole conspiracy snaps into focus: Laleel welded
-the amber floor shut out of guilt, the Arilou panicked when your
-rebuilt Precursor hull answered the widening gap, Krag's stingy
-spreadsheets were actually subsidizing The Lantern's coolant, and the
-Static Cult's absurd poetry was the only lullaby keeping Below asleep!
-Step into Faraday Chamber Zero -- we're braiding that Orz Phase
-Membrane into Portal Spawner #2: THE ABYSSAL SIPHON!
+Brilliant detective work, Captain! Lay those conflicting tapes side by side
+and the whole conspiracy snaps into focus: Laleel welded the amber floor
+shut out of guilt, the Arilou panicked when <% state.sis.getShipName() %>
+answered the widening gap, Krag's stingy spreadsheets were subsidizing The
+Lantern's coolant, and the Static Cult's absurd poetry was the only lullaby
+keeping Below asleep!
+Step into Faraday Chamber Zero -- we're braiding that Orz Phase Membrane
+into Portal Spawner Two: THE ABYSSAL SIPHON!
 
 #(bye_after_vault)
 Watch your flank out there, Archivist Vance.
@@ -303,8 +304,8 @@ Watch your flank out there, Archivist Vance.
 Clear skies and loud static, Captain. We'll meet again at the Long Door Home.
 
 #(HELLO_AFTER_AMBUSH_1)	syreen-037.ogg
-Our Echoes are flying free across the Drift -- even past <% comm.getStarName("Alpha Nightgap", "mycon trap") %>!
-Archivist Vance reporting: our lead-shielded fleet stands ready for the final push to the Threshold!
+Our Echoes are flying free across the Drift! Archivist Vance reporting:
+our lead-shielded fleet stands ready for the final dive into Under-Space!
 
 #(HELLO_AFTER_AMBUSH_2)	syreen-038.ogg
 Archivist Vance standing by, Captain. Our lead-shielded Echoes have your flank.
@@ -319,10 +320,11 @@ Echo Vault sensors are locked onto the Threshold. Ready when you are, Captain!
 Now that the Echo fleet is airborne, what's our next move against the Threshold?
 
 #(DO_THIS_AFTER_AMBUSH)	syreen-041.ogg
-With our Echoes flying from the Lantern Dockyard, the board is set for the endgame, Captain.
-Awaken the Lattice Architects at Delta Lattice via two Rainbow Worlds, fuse the Veshari
-Harmonic Core into your Vanguard's spine, and break the Stillness at the Threshold.
-No human ship could ever out-brawl Below alone -- strike with all Five Anchors in unison!
+With our Echoes flying from The Lantern Dockyard and the Abyssal Siphon
+mounted aboard <% state.sis.getShipName() %>, the board is set, Captain.
+Awaken the Lattice Architects at Delta Lattice via two Rainbow Beacons,
+fuse the Harmonic Core into your hull, unmask Alpha Plumbline, and dive
+Below to quiet the True Threshold Heart!
 
 #(what_about_you)
 What will you do while we prepare the final strike on the Threshold?
@@ -348,7 +350,8 @@ The Threshold is right behind that screen at <% comm.getStarName("Alpha Plumblin
 All Echo Vault lead-band channels report green. Waiting on your signal for the Threshold.
 
 #(GENERAL_INFO_AFTER_AMBUSH_4)	syreen-046.ogg
-Our sensors hold steady across the Drift. Keep pushing toward the Five Anchors, Captain.
+Our Faraday sensors hold steady across the Drift. Break the three Abyssal
+Tethers in Under-Space and finish what began at the Sa-Matra, Captain.
 
 #(bye_after_ambush)
 Signing off, Archivist Vance.
@@ -398,8 +401,8 @@ Our Echo strike wing is fueled, shielded, and waiting on your signal!
 Run through our Stabilizer Vault plan one more time, Vance.
 
 #(OK_REPEAT_PLAN)	syreen-055.ogg
-With the Stabilizer Vault open and our patrols guarding <% comm.getStarName("Alpha Nightgap", "mycon trap") %>,
-our Echo ships are yours at the Lantern Dockyard whenever you're ready for the Threshold!
+With Faraday Chamber Zero open and the Abyssal Siphon hot, our Echo ships
+are yours at The Lantern Dockyard whenever you're ready to dive Below!
 
 #(bye_before_ambush)
 Good hunting, Archivist Vance.
@@ -411,14 +414,15 @@ See you on the other side of the Vault, Captain.
 Archivist Vance -- once we seal the Threshold, will the Androsynth Echoes come home to Earth?
 
 #(ABOUT_US)	syreen-057.ogg
-Forty thousand light-years of exile is long enough, Captain.
-When the Long Door Home opens, the Androsynth Echoes will sail through it right beside the Vanguard.
+Decades of exile in lead bunkers is long enough, Captain. If a clean road
+home opens, the Androsynth Echoes will sail through it right beside
+<% state.sis.getShipName() %>.
 
 #(MORE_COMFORTABLE)	syreen-058.ogg
 Lead containment sealed. Acoustic dampeners at maximum. Stand clear of
-the coils -- I am splicing the Orz Phase Membrane straight into your
-Vanguard's rift projector to forge PORTAL SPAWNER #2: THE ABYSSAL SIPHON!
-Done! The Abyssal Siphon is now live in your Devices menu, and two Echo
+the coils -- I am splicing the Orz Phase Membrane straight into
+<% state.sis.getShipName() %>'s rift projector to forge PORTAL SPAWNER TWO:
+THE ABYSSAL SIPHON! Done! Your Abyssal Siphon is live, and two Echo
 interceptors have joined your wing!
 
 #(in_the_spirit)
@@ -441,11 +445,10 @@ True Threshold Heart at 500.0 : 615.0. Shatter all three Tethers first!
 Hold on, Vance -- shut that projection down! That frequency is making my teeth ache!
 
 #(OK_WONT_USE_HANDS)	syreen-061.ogg
-Don't panic, Captain -- that's just sub-harmonic feedback on the glass.
+Don't panic, Captain -- that's just sub-harmonic feedback on the lead glass.
 I'll mute the audio channel and show you only the visual telemetry...
-Look at this node here -- the Threshold...
-And this echo here -- Falayalaralfali...
-And this faint golden line pointing past the far rim -- the Eleventh Rainbow World.
+Look at this node here -- Alpha Plumbline... and deeper below it, the
+Amber Graveyard and the True Threshold Heart.
 
 #(why_lights_off)
 Why cut the lights inside Faraday Chamber Zero?
@@ -478,7 +481,7 @@ enter Under-Space! To leave, use the central Return Rift at 500.0 : 500.0
 or fire either Portal Spawner again for an emergency jump back to HyperSpace.
 
 #(are_you_sure_this_is_ok)
-Will the Vanguard's hull survive Under-Space pressure?
+Will <% state.sis.getShipName() %>'s hull survive Under-Space pressure?
 
 #(YES_SURE)	syreen-066.ogg
 With the Orz Phase Membrane braided into the Abyssal Siphon, yes! Without
@@ -489,33 +492,35 @@ can hunt the Stillness on their own home ground.
 Star Control never charted a third spatial realm below QuasiSpace.
 
 #(THEN_LET_ME_TEACH)	syreen-067.ogg
-One tactical tip before you activate the Abyssal Siphon, Captain:
-look closely at your Echo rating in OUTFIT VANGUARD. If you strip
-loud cannons or install Stealth Dampers to hit Echo 3 or lower,
-Under-Space hunters lose lock past 150 units -- AND your own Mirror
-Vanguard at Alpha Plumbline will actually talk instead of shooting!
-And don't ignore dimmed static stars on your chart -- there's real
-Vindicator salvage hidden under that white noise.
+One tactical tip before you activate the Abyssal Siphon, Captain: watch
+<% state.sis.getShipName() %>'s harmonic Echo rating carefully in The
+Lantern's outfitting bay. Strip loud cannons or fit Stealth Dampers to
+run whisper-quiet -- Under-Space hunters go half-blind against a silent
+hull, AND your own Mirror flagship at Alpha Plumbline will hold fire and
+talk! And don't ignore dimmed static stars on your chart -- there are
+ghosts of your old Vindicator hidden under that white noise.
 
 #(not_much_more_to_say)
 Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.
 
 #(THEN_STOP_TALKING)	syreen-068.ogg
-Copy the whole cipher onto your Vanguard's memory core right now --
+Copy the whole cipher onto <% state.sis.getShipName() %>'s memory core right now --
 we're wiping the chamber projector the second you step out.
 
 #(LATER)	syreen-069.ogg
 (...two hours of encrypted telemetry review later...)
-(...every harmonic frequency logged to the Vanguard's Precursor core...)
+(...every harmonic frequency logged to <% state.sis.getShipName() %>'s Precursor core...)
 (...Faraday Chamber Zero unsealing...)
 
 #(SEX_GOODBYE)	syreen-070.ogg
-Cipher locked into your bridge computer, Captain. Now get back to your ship --
-we both have a Threshold to close.
-Forty thousand light-years from Sol, it feels damned good to fight beside Earth again.
-When the Long Door Home opens, save a berth at Sol Station for the Androsynth Echoes.
+Abyssal Siphon locked into <% state.sis.getShipName() %>'s bridge relays,
+Captain. Head back to your ship -- we both have a rift to quiet. So far
+from Sol, it feels damned good to fly beside Earth again. If the road home
+opens, save a berth at Sol Station for the Androsynth Echoes.
 
 #(OUT_TAKES) syreen-071.ogg
-Archivist Vance here -- and before anyone asks, NO, I am NOT putting on the vintage
-silver Starbase jumpsuit! Do you have any idea how cold a lead-lined bunker gets?!
+Faraday Chamber Zero's shutters are open to real starlight for the first
+time in fifty years, Captain of <% state.sis.getShipName() %>. No more
+hiding in the dark behind two meters of lead -- the Androsynth Echoes owe
+you our future.
 

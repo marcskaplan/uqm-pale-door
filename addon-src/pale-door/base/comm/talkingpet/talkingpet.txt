@@ -90,7 +90,7 @@ How irritatingly durable you humans are! Let us tune this pulse a little higher.
 WHAT?! My compulsion chord bounced straight off your bridge?!
 You carry the STILLNESS WARD -- that cursed chaotic neural torus!!
 Fine! If my voice cannot bend your mind, let hardware do the work!
-Static Cultists -- scramble EVERY salvage drone in orbit and tear this Vanguard apart!
+Static Cultists -- scramble EVERY salvage drone in orbit and tear this <% state.sis.getShipName() %> apart!
 
 #(LETS_MAKE_A_DEAL)	talkingpet-013.ogg
 Ah... greetings again, extraordinarily well-shielded Captain!
@@ -104,7 +104,7 @@ THANK YOU! THANK YOU! THANK YOU--
 Fine!! Yes, I was lying! Are you happy?!
 What do you want from a trapped crystal relic -- smash my ring into quartz dust?!
 Wait... before you pull the trigger, consider a far smarter bargain:
-spare my core, take me aboard your Vanguard, and I will hand you the ONE key
+spare my core, take me aboard your <% state.sis.getShipName() %>, and I will hand you the ONE key
 that breaks the Threshold cordon wide open! Do we have a deal, Captain?
 
 #(what_kind_of_deal)
@@ -112,7 +112,7 @@ Spell out your bargain, Echo Translator -- no riddles.
 
 #(HELP_DEFEAT_URQUAN)	talkingpet-014.ogg
 Simple: you want to punch through the Iron Penitent cordon and shatter the Threshold.
-Even with your Vanguard's loud human static, the massed cordon around Alpha Plumbline will shred you.
+Even with <% state.sis.getShipName() %>'s loud human static, the massed cordon around Alpha Plumbline will shred you.
 I -- and ONLY I -- still resonate on the ancient psychic frequency that makes Ur-Quan
 minds freeze in sheer ancestral terror! Bring me to the Threshold system, let me strike
 ONE harmonic chord, and the entire cordon will scatter while you fly straight into the core!
@@ -176,7 +176,7 @@ Curse Trader Krell's big mouth and your Precursor archives!
 Fine -- yes, my ancestors ran a slightly overenthusiastic psychic empire. Worth a try!
 
 #(kill_you)
-We aren't carrying a ticking psychic bomb aboard the Vanguard. Powering weapons!
+We aren't carrying a ticking psychic bomb aboard <% state.sis.getShipName() %>. Powering weapons!
 
 #(PLEASE_DONT)	talkingpet-021.ogg
 Wait -- HOLD FIRE!! I am the last living fragment of an entire cosmic lineage!
@@ -196,7 +196,7 @@ and together we will bring the Iron Penitents and the Threshold to their knees!
 Ugh... fight the static... can't... let... the crystal... win...
 
 #(want_kill_2)
-I -- have -- no -- desire -- to -- smash -- your -- ring. Welcome -- aboard -- the -- Vanguard.
+I -- have -- no -- desire -- to -- smash -- your -- ring. Welcome -- aboard -- the -- <% state.sis.getShipName() %>.
 
 #(want_kill_3)
 Destroy you? Never! You are a lovely, helpful glowing eyeball!
@@ -225,7 +225,7 @@ You have zero sense of humor, Captain.
 
 #(GENERAL_INFO_ONBOARD_4)	talkingpet-027.ogg
 Actually, while sifting through my deepest resonance echoes, I recalled something useful:
-millennia ago, my ancestors unearthed a Precursor battle-spire far larger than your Vanguard --
+millennia ago, my ancestors unearthed a Precursor battle-spire far larger than your <% state.sis.getShipName() %> --
 a colossal harmonic fortress capable of bending space itself.
 When the Ur-Quan rose, they seized it. Here in the Drift, that very class of Precursor spire
 is what the Stillness corrupted into the Threshold! Ask the Architects how to crack its shell.
@@ -281,20 +281,21 @@ I am a millennia-old resonance intelligence, not a shipboard chat-bot. State you
 If we aren't orbiting the Threshold yet, make it brief.
 
 #(CYBORG_PEP_TALK)	talkingpet-040.ogg
-WE DID IT!! The Threshold's Void-Shard guard is shattered and the outer containment field is down!
-Fly your amplified Vanguard straight inside the shell and trigger the Harmonic Core pulse!
-Wait -- why did the cargo bay airlock just bolt shut?!
-CAPTAIN!! YOU'RE EJECTING IN THE ESCAPE POD AND LEAVING MY RING BOLTED TO THE BOMB?!
-LET ME OUT!! UNBOLT THE CONTAINMENT CLAMPS!! HELP!!
+THE PRECURSOR ACCORD LOCKED INTO THE HARMONIC CORE!
+'Archon Vael-Orr's Seal, Stone-Speaker Korrath's living Taalo chime, and
+your synchronized Mirror hull align across all three realms! Your Mirror
+breaks wing to take Vael-Orr's vigil in the Amber Sanctuary -- freeing the
+Last Precursor after 250,000 years so <% state.sis.getShipName() %> can
+cross home to Sol! NOW STRIKE THE TRUE HEART!'
 
 #(HUMAN_PEP_TALK)	talkingpet-041.ogg
-The True Threshold Heart looms ahead -- all three Abyssal Tethers are shattered!
-Your Vanguard Mk II's Precursor keel stops vibrating for a single
-heart-stopping second as the Fused Harmonic Core locks onto the Heart.
-Inside your helm, the Echo Translator opens a crystal-clear harmonic
-manifold: 'THREE FACTIONS TAUGHT YOU HOW THIS CELLAR WORKS, CAPTAIN.
-BEFORE WE ENGAGE THE HEART AND QUIET THE PRECURSOR CORE,
-CHOOSE WHOSE PHILOSOPHY WE WRITE INTO THE SIPHON!'
+The True Threshold Heart looms ahead -- all three Abyssal Tethers are
+shattered! <% state.sis.getShipName() %>'s Precursor keel stops vibrating
+for a single heart-stopping second as the Fused Harmonic Core locks onto
+the Heart. Inside your helm, the Echo Translator opens a crystal-clear
+harmonic manifold: 'EVERY TRUTH YOU EARNED ACROSS THE PALE DRIFT CONVERGES
+HERE, CAPTAIN. BEFORE WE ENGAGE THE HEART, CHOOSE WHICH PATH WE WRITE INTO
+THE SIPHON!'
 
 #(I_SENSE_MY_SLAVES)	talkingpet-042.ogg
 Wait... feel that vibration through the hull! The Iron Penitent cordon and the Threshold's
@@ -313,7 +314,7 @@ The Harmonic Core is un-amplified -- awaken the Lattice Architects to fuse it in
 Your escort wing is far too thin to survive the Void-Shard screen -- recruit more allies at the Lantern!
 
 #(SOUP_UP_FLAGSHIP)	talkingpet-047.ogg
-Your Vanguard needs heavier thrusters, dynamos, and cannons before entering Alpha Plumbline!
+Your <% state.sis.getShipName() %> needs heavier thrusters, dynamos, and cannons before entering Alpha Plumbline!
 
 #(COMEBACK_WHEN_READY)	talkingpet-048.ogg
 Fix those gaps before you wake the whole Threshold cordon, Captain.
@@ -332,40 +333,40 @@ Laleel's Seal -- lock the Pale Door permanently so the Drift stays safe forever,
 
 #(HERE_WE_GO)	talkingpet-050.ogg
 CARETAKER LALEEL'S SEAL LOCKED INTO THE HARMONIC CORE!
-'A warden's mercy, Captain Reyes -- safe, quiet, and final. When the
-Heart breaks, the Pale Door slams shut forever and The Lantern can
-finally dim its nightlight. You will not see Sol again, but nothing
-from Below will ever climb the stairs. NOW STRIKE THE TRUE HEART!'
+'A warden's mercy, Captain -- safe, quiet, and final. When the Heart
+breaks, the Pale Door slams shut forever and The Lantern can finally dim
+its nightlight. You will not see Sol again, but nothing from Below will
+ever climb the stairs. NOW STRIKE THE TRUE HEART!'
 
 #(im_scared)
 Static Cult's Lullaby -- tune the Heart to the white-noise chord and broker a gentle, dreaming truce with Below!
 
 #(STUPID_FOP)	talkingpet-051.ogg
 THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!
-'Zero triumphalism, zero explosions -- pure gentle snow across all
-three realms. Your Precursor keel's resonance dissolves into calm
-counter-phase, the Amber Graveyard exhales in peace, and Below goes
-back to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'
+'Zero triumphalism, zero explosions -- pure gentle snow across all three
+realms. <% state.sis.getShipName() %>'s resonance dissolves into calm
+counter-phase, the Amber Graveyard exhales in peace, and Below goes back
+to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'
 
 #(compel_that_ship)
 Krag's Bleed-Off -- vent the Siphon under Section 4 math: messy and tariff-ridden, yet it opens a trade bridge home to Sol!
 
 #(SAVING_MY_POWER)	talkingpet-052.ogg
 FACTOR KRAG'S CONTROLLED BLEED-OFF LOCKED INTO THE HARMONIC CORE!
-'Ha! Leave it to a Korrak accountant to turn a cosmic rift into a
-toll highway! The pressure valves will hiss, the paperwork will be
-interminable, and Krag will charge customs on every asteroid -- but
-the Pale Door stays open as a working bridge home to Earth!
-NOW STRIKE THE TRUE HEART AND OPEN THE LANE!'
+'Ha! Leave it to a Korrak accountant to turn a cosmic rift into a toll
+highway! The pressure valves will hiss, the paperwork will be endless, and
+Krag will charge customs on every asteroid -- yet the Pale Door stays open
+as a working bridge home to Earth! NOW STRIKE THE HEART AND OPEN THE LANE!'
 
 #(any_suggestions)
 You've got twenty thousand years of memory in that crystal -- what should we do next?
 
 #(SUGGESTION_1)	talkingpet-053.ogg
-First: mine exotic Drift worlds and buy Krell's blueprints until your Vanguard can take a punch.
+First: mine exotic Drift worlds and buy Krell's blueprints until your <% state.sis.getShipName() %> can take a punch.
 
 #(SUGGESTION_2)	talkingpet-054.ogg
-Second: explore every QuasiSpace portal, unite the Drift's survivors, and gather the Five Anchors.
+Second: chart the QuasiSpace portals, unite the Drift's survivors, and
+gather the Tuning Matrix, Abyssal Siphon, and Fused Harmonic Core.
 
 #(SUGGESTION_3)	talkingpet-055.ogg
 Third: study the schism between the Iron Penitents and the Stillness Void-Shards around Alpha Plumbline.
@@ -397,9 +398,10 @@ Still, I suppose boredom beats secrecy. Ask.
 Wait -- I checked the archives! YOUR kin were the psychic tyrants who broke the Ur-Quan!
 
 #(SO_WHAT)	talkingpet-062.ogg
-Fine, so I polished our PR a little! Would you have carried me aboard if I opened with
-'Hello, my ancestors drove the Ur-Quan insane for two thousand years'?
-Besides, that was ancient history -- today I'm helping you save forty thousand light-years of stars!
+Fine, so I polished our PR a little! Would you have carried me aboard if
+I opened with 'Hello, my ancestors drove the Ur-Quan insane for two
+thousand years'? Besides, that was ancient history -- today I'm helping
+you keep the whole Pale Drift from going dark!
 
 #(bye_onboard)
 Stay quiet in that containment ring. Comm closed.
@@ -476,7 +478,7 @@ Allow me to introduce myself properly: I am an awakened Echo Translator -- salva
 the fallen Iron Penitent dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>
 and wired back to full psychic sentience right here in this broadcast tower!
 Now my tower is silent, the Void-Shards are closing in, and YOU just dropped out of HyperSpace.
-Beam my containment ring aboard your Vanguard, Captain: I am the ONLY mind left in the Drift
+Beam my containment ring aboard your <% state.sis.getShipName() %>, Captain: I am the ONLY mind left in the Drift
 that can shatter the Threshold cordon! Take silence as consent -- transferring now!
 
 #(HELLO_AFTER_COMPEL_URQUAN)	talkingpet-073.ogg
@@ -484,7 +486,8 @@ WHY ARE YOU CALLING THE CARGO HOLD RIGHT NOW, YOU MANIAC?!
 THE CORDON IS SCATTERED!! FLY STRAIGHT AT THE THRESHOLD BEFORE MY CHORD FADES!!
 
 #(OUT_TAKES) talkingpet-074.ogg
-You thought leaving my brass ring bolted to the Vanguard's bomb was the end of me?!
-Hah! Wait until the sequel -- *Beyond the Pale Door II: The Echo Strikes Back*!
-Just wait till I find out where the Eleventh Rainbow World is hiding...
+Well, well -- you actually closed the Threshold Heart without blowing up
+your flagship OR spacing my brass ring, Captain of <% state.sis.getShipName() %>.
+Don't get sentimental, though: cargo bay three is still drafty, and I
+expect a window seat on the next voyage.
 

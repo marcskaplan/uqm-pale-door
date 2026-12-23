@@ -3,7 +3,7 @@ Return quickly, Captain -- the Lantern's beacon will hold steady for you.
 
 #(GIVE_FUEL) commander-001.ogg
 Our coronal siphon still has a reserve of refined HyperSpace propellant.
-Transferring 5 emergency fuel units to the Vanguard now.
+Transferring 5 emergency fuel units to <% state.sis.getShipName() %> now.
 
 #(GIVE_FUEL_AGAIN) commander-002.ogg
 That nearly drains our auxiliary tanks, Captain -- fly carefully until the main siphon stabilizes!
@@ -11,9 +11,9 @@ Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
 Easy, Captain -- wipe your boots on the airlock mat and hold fire!
-Caretaker Laleel here, minding The Lantern. You're the first human
-vessel ever to tumble through that gap alone from forty thousand
-light-years away -- and spatial shear peeled your weapons clean off.
+Caretaker Laleel here, minding The Lantern. <% state.sis.getShipName() %> just
+tore clean through that gap alone from forty thousand light-years away --
+spatial shear stripped your weapons bare and scrambled your ship's clocks!
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
 Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
@@ -58,15 +58,16 @@ The Lantern Accord. A welcoming name for travelers lost on this side of the rift
 The Resonance Fleet. Let's hope the neighbors appreciate a bold tune when you hail them!
 
 #(OK_THE_NAME_IS_EMPIRE) commander-015.ogg
-The Drift Vanguard! Bold, noisy, and impossible to forget. That will certainly turn heads out here.
+The Drift <% state.sis.getShipName() %>! Bold, noisy, and impossible to forget. That will certainly turn heads out here.
 
 #(FUEL_UP0) commander-016.ogg
 Receiving radioactive isotopes now, Captain. Routing directly into the Lantern's harmonic core...
 
 #(FUEL_UP1) commander-017.ogg
-...Anchor lock achieved! Power climbing into the green, Mist-screens holding!
+...Anchor lock achieved! Power climbing into the green, mist-screens holding!
 Our long-range array is finally online -- and look at that hull signature!
-That genuine Precursor alloy carried you forty thousand light-years without cracking!
+That salvaged Precursor alloy carried <% state.sis.getShipName() %> across
+the galactic gulf without cracking!
 
 #(WHAT_KIND_OF_IDIOT) commander-018.ogg
 Hold on -- your cargo bay is dry of radioactives! Without fuel-grade isotopes to stabilize
@@ -95,24 +96,24 @@ Every gram counts, Captain -- the Lantern won't forget this favor.
 This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,
 keeping watch on this side of the Pale Door for reasons my elders prefer to keep
 quiet. Only your Precursor-rebuilt flagship came through the rift!
-Before you depart, open OUTFIT VANGUARD and install our Arilou DRIFT REFINERY
+Before you depart, open OUTFIT <% state.sis.getShipName() %> and install our Arilou DRIFT REFINERY
 so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!
 Two Arilou Skiffs are already flying your wing.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-I recognize your hull, Captain -- and your record against the Ur-Quan
-and the Sa-Matra. Five years after that blast left a dead wasteland
-and a widening gap in space, Earth salvaged your shattered Vanguard
-wreck and fused it with Precursor artifacts to rebuild Vanguard Mk II
--- then picked the one veteran captain seasoned enough to investigate.
+I recognize that Vindicator-class frame, Captain -- and your record from
+the Ur-Quan war. Five Earth years to the day after the Sa-Matra exploded,
+Earth salvaged the wrecked Vindicator hull, fused it with Precursor relics
+to rebuild <% state.sis.getShipName() %>, and sent its veteran commander
+to investigate the widening scar left in empty space.
 
 #(URQUAN_LEFT) commander-026.ogg
-Only the Pale Door didn't wait for a polite survey! Something about YOU
-and that Precursor-rebuilt hull answered the widening gap, pulled
-Vanguard Mk II straight through ALONE, and slammed shut behind you.
-As for The Lantern? My people stationed this Arilou waystation out here
-long before you were born -- for reasons the Watchers never put on
-Earth's charts. Now we've got drafts in the ceiling and guests upstairs.
+Something in you and that Precursor-rebuilt keel answered the rift, pulled
+<% state.sis.getShipName() %> straight through alone, and slammed shut behind
+you. Time flows strangely out here, so forget Earth's calendar for now -- my
+people have tended The Lantern across this frontier for over fifty thousand
+Earth years. Once you dock, I'll sync your dead chronometer to Arilou Year
+51725 -- AY 51725 -- and patch the drafts in your hull.
 
 #(BASE_ON_MOON) commander-027.ogg
 Find a way back across the rift... yes, Captain, that is the puzzle before us.
@@ -195,12 +196,11 @@ Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refi
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-Come dock at The Lantern, have a mug of warm tea, and let me patch the
-plumbing on your Mk II hull. First order of business: open OUTFIT
-VANGUARD and equip our Arilou DRIFT REFINERY onto a hull slot so your
-cargo bay can turn mined ore into HyperSpace fuel out in deep space.
-And if you need unfamiliar gear or star charts, keep an eye out near
-supergiant stars -- Melnorme traders still drift out this far.
+Come dock at The Lantern, have a mug of warm tea, and let our Arilou
+drydock patch <% state.sis.getShipName() %>. First order of business: mount
+our Arilou Drift Refinery onto a hull slot in our outfitting bay so your
+cargo hold can turn mined ore directly into HyperSpace fuel out in deep space.
+And watch near supergiant stars -- Melnorme traders still drift this far out.
 
 #(overthrow_evil_aliens) 
 We will keep our eyes open, chart these stars carefully, and find a way back to Sol.
@@ -209,7 +209,7 @@ We will keep our eyes open, chart these stars carefully, and find a way back to 
 We gather whatever allies and tech we can out here, build a strong fleet, and fight our way home.
 
 #(cook_their_butts)
-Forty thousand light-years from home? Fine -- let's chart this frontier and blast our own way back!
+Stranded on the far rim of the galaxy? Fine -- let's chart this frontier and carve our own way home!
 
 #(where_get_radios)
 Where in the Lantern system can we mine radioactive ore quickly?
@@ -221,7 +221,7 @@ Understood, Laleel -- we're dropping landers for radioactives now.
 Transferring the radioactive ore to the Lantern's cores now.
 
 #(what_will_you_give_us)
-Once we stabilize the Lantern, what support can you offer the Vanguard?
+Once we stabilize the Lantern, what support can you offer <% state.sis.getShipName() %>?
 
 #(before_radios_we_need_info)
 Before we start mining, tell me where the Pale Door threw my ship.
@@ -233,7 +233,7 @@ This is the Precursor flagship <% state.sis.getShipName() %> -- and we're here t
 Consider us your emergency relief crew, Laleel -- what do you need?
 
 #(what_slave_planet)
-Hold on -- forty thousand light-years from Sol?! What happened to the Pale Door?
+Hold on -- the far rim of the galaxy?! What happened to the Pale Door?
 
 #(i_lied)
 All right, we're not an official Arilou supply ship -- just stranded humans trying to get home.
@@ -287,7 +287,7 @@ Just your automated relay humming green -- no hostiles on the Tether.
 We swept the Tether perimeter and cleared the threat, Laleel!
 
 #(oh_yes_big_fight)
-Oh, plenty of sparks out there -- nothing the Vanguard couldn't handle.
+Oh, plenty of sparks out there -- nothing <% state.sis.getShipName() %> couldn't handle.
 
 #(i_lied_it_was_abandoned)
 Okay, truth: it was just an automated beacon and a panicked Spathi lookout.
@@ -305,7 +305,7 @@ The Lantern Accord!
 The Resonance Fleet!
 
 #(name_4)
-The Drift Vanguard!
+The Drift Armada
 
 #(i_lost_my_lander)
 We lost our planetary lander out in the Drift -- can the Lantern fabricate another?

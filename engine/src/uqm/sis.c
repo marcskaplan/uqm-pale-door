@@ -494,28 +494,34 @@ void
 DateToString (char *buf, size_t bufLen,
 		BYTE month_index, BYTE day_index, COUNT year_index)
 {
-	switch (optDateFormat)
+	/* Pale Drift 0.20: Crossing the Pale Door scrambles Earth chronometers until
+	 * Caretaker Laleel docks your ship at The Lantern and syncs it to the
+	 * Arilou Drift Calendar (AY 51725, over 50,000 Earth years since The Lantern
+	 * was anchored out here). */
+	if (!GET_GAME_STATE (STARBASE_AVAILABLE))
 	{
-		case 1: /* MM.DD.YYYY */
-			snprintf (buf, bufLen, "%02d%s%02d%s%04d", month_index,
-					STR_MIDDLE_DOT, day_index, STR_MIDDLE_DOT, year_index);
-			break;
-		case 2: /* DD MMM YYYY */
-			snprintf (buf, bufLen, "%02d %s%s%04d", day_index,
-					GAME_STRING (MONTHS_STRING_BASE + month_index - 1),
-					STR_MIDDLE_DOT, year_index);
-			break;
-		case 3: /* DD.MM.YYYY */
-			snprintf (buf, bufLen, "%02d%s%02d%s%04d", day_index,
-					STR_MIDDLE_DOT, month_index, STR_MIDDLE_DOT,
-					year_index);
-			break;
-		case 0:
-		default: /* MMM DD.YYYY */
-			snprintf (buf, bufLen, "%s %02d%s%04d",
-					GAME_STRING (MONTHS_STRING_BASE + month_index - 1),
-					day_index, STR_MIDDLE_DOT, year_index);
-			break;
+		snprintf (buf, bufLen, "CLK ??%s????", STR_MIDDLE_DOT);
+		return;
+	}
+
+	{
+		static const UWORD monthStartDays[12] =
+		{
+			0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334
+		};
+		COUNT arilouYear = 51725u;
+		COUNT dayOfYear;
+		BYTE m = (month_index >= 1 && month_index <= 12) ? (month_index - 1) : 0;
+
+		if (year_index >= START_YEAR)
+			arilouYear = (COUNT)(51725u + (year_index - START_YEAR));
+
+		dayOfYear = (COUNT)(monthStartDays[m] + day_index);
+		if (dayOfYear == 0)
+			dayOfYear = 1;
+
+		snprintf (buf, bufLen, "AY%u%s%03u",
+				(unsigned)arilouYear, STR_MIDDLE_DOT, (unsigned)dayOfYear);
 	}
 }
 

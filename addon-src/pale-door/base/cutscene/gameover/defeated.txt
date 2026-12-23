@@ -59,7 +59,7 @@ DRAW 0
 #(Fade-in a slide; param1=fade time)
 FTC 2500
 #(Text fade-in)
-TFI The Vanguard's hull breaks apart in the Pale Drift.
+TFI Your Precursor flagship breaks apart in the Pale Drift.
 Only silence answers the Lantern's beacon now.
 #(Wait)
 WAIT 2500
