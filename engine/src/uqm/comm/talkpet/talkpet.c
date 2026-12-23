@@ -652,14 +652,13 @@ static UNICODE pd11_lbl_accord[160];
 static void
 ChooseFinalePhilosophy (RESPONSE_REF R)
 {
+	int unlockedMask;
+
 	if (R == PD11_R_PRECURSOR_ACCORD)
 	{
-		UNICODE detail[256];
 		PD8_SetEndingChoice (PD11_ENDING_PRECURSOR_CHOICE);
-		NPCPhrase (HERE_WE_GO);
-		snprintf (detail, sizeof detail,
-				"\nArchon Vael-Orr's Seal, the Taalo Mind-Shield, and your synchronized Mirror hull lock into true harmonic resonance!\nLet's heal Under-Space cleanly and let the Last Precursor rest!");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		/* Dedicated voiced Precursor Accord launch speech (repurposed unused CYBORG_PEP_TALK) */
+		NPCPhrase (CYBORG_PEP_TALK);
 		setSegue (Segue_hostile);
 		return;
 	}
@@ -685,15 +684,27 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 		return;
 	}
 
-	if (PD8_HAS (PD11_PRECURSOR_MET))
+	unlockedMask = PD12_GetUnlockedEndingsMask ();
+	if (unlockedMask & PD12_END_BIT_ACCORD)
 	{
 		snprintf (pd11_lbl_accord, sizeof pd11_lbl_accord,
-				"The Precursor Accord -- unite Archon Vael-Orr's Seal, the Taalo Mind-Shield, and our Mirror Timeline to heal the Pale Door forever!");
+				"The Precursor Accord -- free Archon Vael-Orr, let our Mirror take the Anchor Watch, and heal the Pale Door!");
 		DoResponsePhrase (PD11_R_PRECURSOR_ACCORD, ChooseFinalePhilosophy, pd11_lbl_accord);
 	}
-	Response (compel_urquan, ChooseFinalePhilosophy);
-	Response (compel_that_ship, ChooseFinalePhilosophy);
-	Response (im_scared, ChooseFinalePhilosophy);
+	else if (PD8_HAS (PD11_PRECURSOR_MET))
+	{
+		UNICODE note[256];
+		snprintf (note, sizeof note,
+				"\nArchon Vael-Orr's Precursor Accord remains unaligned -- it requires Taalo-Ur-Quan peace, a synchronized Mirror anchor, and at most 6 dimmed frontier stars (currently %d/12).",
+				PD5_GetSilenceCount ());
+		SpliceTrack (NULL, note, NULL, NULL);
+	}
+	if (unlockedMask & PD12_END_BIT_LALEEL)
+		Response (compel_urquan, ChooseFinalePhilosophy);
+	if (unlockedMask & PD12_END_BIT_KRAG)
+		Response (compel_that_ship, ChooseFinalePhilosophy);
+	if (unlockedMask & PD12_END_BIT_STATIC)
+		Response (im_scared, ChooseFinalePhilosophy);
 }
 
 static void

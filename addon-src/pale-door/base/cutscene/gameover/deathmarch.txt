@@ -79,7 +79,7 @@ FTC 3000
 #(Synchronize)
 SYNC 3000
 #(Text fade-in)
-TFI At the Threshold spire, the last Iron Penitent
+TFI At the Threshold Heart, the last Iron Penitent
 shield flickers out, and the Void-Shards
 open the pale curtain wide.
 #(Wait)
@@ -117,8 +117,8 @@ DRAW 1
 #(Wait)
 WAIT 500
 #(Text fade-in)
-TFI The Five Harmonic Anchors lie broken.
-The Vanguard can no longer shout back
+TFI The Tuning Matrix falls mute.
+Your flagship can no longer shout back
 against the Voice of Below.
 #(Wait)
 WAIT 9000
@@ -130,7 +130,7 @@ DRAW 1
 #(Wait)
 WAIT 500
 #(Text fade-in)
-TFI One by one the Veshari chimes crack,
+TFI One by one the Veshari spires crack,
 the Mycelid groves turn to white chalk,
 and Archivist Vance's bunkers fall quiet.
 #(Wait)
@@ -143,8 +143,8 @@ DRAW 1
 #(Wait)
 WAIT 200
 #(Text fade-in)
-TFI Across forty thousand light-years,
-the Pale Door stands unsealed behind you --
+TFI Across the unsealed Pale Door,
+the breach stands wide behind you --
 and a gentle, mirror-flat hush drifts toward Sol.
 #(Wait)
 WAIT 9000

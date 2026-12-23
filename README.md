@@ -1,28 +1,27 @@
-# The Ur-Quan Masters: Beyond the Pale Door
+# The Ur-Quan Masters: Beyond the Pale Door (`v0.21` Alpha/Beta)
 
-An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaMod 0.8.5 WebAssembly** — playable right in any modern browser with offline PWA support and zero server backend.
+An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaMod 0.8.5 WebAssembly** — playable directly in any modern browser with offline PWA support, **19 Neural AI voices**, **23 rotating ambient tracks**, an **Interactive 502-Star Galaxy Atlas**, and zero backend required.
 
 - **Play Online:** https://uqm-web-new.web.app
-- **Source Code:** https://github.com/marcskaplan/uqm-pale-door
-- **Walkthrough & Flowchart:** [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md)
+- **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html
+- **Walkthrough & Exact Seed `215908` Coordinates:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
+- **Authoritative Lore Bible (`v0.20+`):** [`docs/CANON.md`](docs/CANON.md)
 - **Visual Story Editor:** [`studio/Pale_Door_Story_Studio.html`](studio/Pale_Door_Story_Studio.html)
 
 ---
 
-## Story & Engine Overhaul (v2.1)
+## Story & Engine Overhaul (`v0.20` Canon Pass + `v0.21` Earned Endings)
 
-Four years after the fall of the Sa-Matra (Year 2159), an Arilou summons and a QuasiSpace fatigue-storm fling your Precursor flagship *Vanguard* and the **Lantern Waystation** forty thousand light-years from Sol into an uncharted cluster called **The Pale Drift**, where **The Stillness (Voice of Below)** turns entire civilizations *Numb*.
+**Five Earth years to the day after the Sa-Matra exploded**, the old battleground remains a dead wasteland with a slowly widening silver spatial gap. Earth and the Chmmr salvaged the ruined original *Vindicator* wreck, fused it with Precursor alloy into a new **Vindicator-class flagship** (named by the player), and sent its war-tested veteran captain to investigate. Something between captain and Precursor keel answered the rift — pulling your flagship across **alone**, slamming the Pale Door shut behind you, shearing your weapons bare, and scrambling your ship's clocks (`CLK ??·????`).
 
-### Key Changes Over Classic UQM
-- **Alien Home Sanctuary (`gensol.c`, `starbase.c`):** Sol, Earth, the Red Slave Shield, and Earth Starbase are replaced with the 6-world **Lantern Sanctuary** (*Shards of Falay*, *Beacon Hollow*, sapphire **Lantern Prime**, *Drifter's Veil*, *Still Deep*, *Quiet Rim*) and custom **Arilou Lantern Waystation** artwork.
-- **QuasiSpace Core Highway (`starmap.c`, `devices.c`, `globdata.c`, `gameev.c`):** Start on Day 1 with the **Pale Door Key** (**3 fuel/jump**, upgraded to **1 fuel/jump** at Falayalaralfali), **2 Arilou Skiff escorts**, **15 QuasiSpace portals** anchored beside every major Pale Drift hub & Anchor landmark, and an **8-day/month** natural Pale Door window.
-- **Pure 11-Faction Pale Drift Cast (`globdata.c`, `build.c`):** All 14 unused classic SC2 races are marked extinct (`DEAD_GUY`) and converted into silent Stillness-claimed ruins. Every active faction has bespoke 4-frame artwork and tightened dynamic `<% comm.getStarName(...) %>` clues.
-- **5 Reworked Harmonic Anchor Quests & Expanding Still Zone:**
-  - The **Stillness Sphere** actively expands on the StarMap and visibly shrinks (`PushBackStillness`) each time you restore an Anchor.
-  - Non-slavery **2,500 RU** Chime Sphere purchase on Korrak Prime (`druugec.c`).
-  - Direct **Stabilizer Vault / Echo Shuttle** quest with Archivist Vance (`syreenc.c`, `genvault.c`).
-  - **Flare Stabilizer** reward from the Arilou Watchers in QuasiSpace (`arilouc.c`) to awaken the **Lattice Architects** (`genchmmr.c`, `chmmrc.c`).
-  - Honorable **Oath of the Anchor** alliance with the **Iron Penitents** (`urquanc.c`)—no Dnyarri mind-control required.
+Waiting on the far side of the galaxy is **The Lantern** — an ancient Arilou lighthouse stationed out in the **Pale Drift** for **over 50,000 Earth years** (`Arilou Year AY 51725`).
+
+### Key Features Over Classic UQM
+- **Arilou Drift Calendar (`AY 51725`) & Custom Ship Name:** Clocks arrive scrambled (`CLK ??·????`) until Caretaker Laleel syncs your bridge to `AY51725·...` at The Lantern. Dialogue, combat banners, and the epilogue dynamically use your chosen flagship name (`<% state.sis.getShipName() %>`).
+- **Three Realms — TrueSpace, QuasiSpace & Under-Space ("Below"):** Carry **two distinct Portal Spawners** — the silver **Pale Door Key** (QuasiSpace) and Archivist Vance's **Abyssal Siphon** (blood-violet Under-Space, housing 3 Abyssal Tethers, the Amber Sanctuary, and the True Threshold Heart).
+- **33 Flagship Modules (3× Arsenal), 4 Swappable Chassis & Precursor Astrolabe:** Fit the Arilou **Drift Refinery** to refine ore into fuel in deep space, earn 13 tech tiers from **Trader Krell** by surveying **26 Rare Worlds** (10 Rainbow, 8 Prism-Diamond, 8 Obsidian Black), inspect & build 4 chassis (*Vindicator-Class*, *Wraith-Drifter*, *Aegis Bastion*, *Prism Sovereign*), and unlock the in-game **Precursor Astrolabe** starmap overlay.
+- **Unreliable Narrators, Active Mirror Mystery, Living Taalo & Last Precursor:** Cross-examine conflicting Fatigue Black Boxes, trace 5 temporal footprints of your out-of-phase **Mirror self**, discover **Stone-Speaker Korrath** (Living Taalo Enclave at Eta Ephemeris) to heal the 20,000-year Ur-Quan wound, and meet **Archon Vael-Orr, the Last Living Precursor**, inside Under-Space.
+- **Moral Clock, Earned Ending Gating & Dynamic Flag-Driven Epilogue (`v0.21`):** Every ending at the True Threshold Heart (*Laleel's Seal*, *Krag's Bleed-Off*, *Static Cult's Lullaby*, and the bittersweet *Precursor Accord*) is **genuinely earned** through your investigation and Moral Clock restraint, followed by a 2-page **Dynamic Campaign Chronicle** reflecting your ship name, `AY 51725+`, exact dimmed-star toll, Mirror's fate, and Drift Coalition allies.
 
 ---
 
@@ -30,58 +29,52 @@ Four years after the fall of the Sa-Matra (Year 2159), an Arilou summons and a Q
 
 ```text
 uqm-pale-door/
-├── engine/                 # Modified UQM MegaMod 0.8.5 C source (Emscripten/WASM + Pale Door rework)
-├── patches/
-│   └── pale-door-engine.patch  # Clean unified diff against upstream UQM MegaMod 0.8.5
+├── engine/                     # Modified UQM MegaMod 0.8.5 C source (Emscripten 3.1.74 WASM)
+├── docs/
+│   └── CANON.md                # Authoritative v0.20+ lore, timeline & ending-gate bible
+├── WALKTHROUGH.md              # Complete v0.21 walkthrough & Seed 215908 coordinate tables
 ├── scripts/
-│   ├── build-addon.py      # Builds public/assets/pale-door.uqm with strict tag/Lua/subtitle checks
-│   ├── apply-studio-patch.py   # Imports JSON patches & dragged portraits from Pale Door Story Studio
-│   ├── deploy-firebase.sh  # Firebase Hosting helper
-│   └── story/              # Rewritten world, hub, and faction story modules
-├── addon-src/pale-door/    # Custom artwork (.png/.ani), rewritten texts, and pale-door.rmp
+│   ├── build-addon.py          # Builds public/assets/pale-door.uqm + strict Lua/lore/RMP checks
+│   ├── dump-merged-dialogue.py # Merges all dialogue overlays & runs v0.20 Canon Pass linter
+│   ├── generate-neural-voices.py # Synthesizes 19-race Neural AI voice pack (pale-door-voices.uqm)
+│   ├── test-gameflow.py        # Solo headless Playwright 6-test end-to-end campaign verification
+│   ├── apply-studio-patch.py   # Imports JSON patches & portraits from Pale Door Story Studio
+│   └── story/                  # Modular story & dialogue overlay layers (through wave12_canon_pass)
+├── addon-src/pale-door/        # Custom artwork (.png/.ani), rewritten texts, music & pale-door.rmp
 ├── studio/
 │   └── Pale_Door_Story_Studio.html  # Visual drag-and-drop scene/portrait/dialogue editor
-├── docs/
-│   └── WALKTHROUGH.md      # Complete Seed 215908 walkthrough & Mermaid flowchart
-├── public/                 # Static web app, PWA service worker, compiled WASM & pale-door.uqm
-├── server.mjs              # Local COOP/COEP dev server (dual-stack)
-├── firebase.json           # Firebase Hosting COOP/COEP + cache configuration
-├── LICENSE                 # GNU General Public License v2 (Engine source code)
-└── COPYING-UQM             # Toys for Bob CC BY-NC-SA 2.5 content license & UQM terms
+├── public/                     # Web app, Interactive Star Atlas (/atlas.html), PWA SW, WASM & packs
+├── server.mjs                  # Local COOP/COEP dev server (required for SharedArrayBuffer)
+├── firebase.json               # Firebase Hosting COOP/COEP + cache headers
+├── LICENSE                     # GNU General Public License v2 (Engine source code)
+└── COPYING-UQM                 # Toys for Bob CC BY-NC-SA 2.5 content license & UQM terms
 ```
 
 ---
 
 ## Building From Source
 
-### 1. Obtain the Base UQM Content Archive
-Place `mm-0.8.5-content.uqm` from the official [UQM MegaMod 0.8.5 release](https://sourceforge.net/projects/uqm-mods/files/MegaMod/) at `public/assets/mm-0.8.5-content.uqm`.
-
-### 2. Rebuild the Story & Art Override Pack (`pale-door.uqm`)
+### 1. Validate Canon & Rebuild `pale-door.uqm`
 ```bash
+python3 scripts/dump-merged-dialogue.py --strict
 python3 scripts/build-addon.py
 ```
+`build-addon.py` automatically downloads and caches `public/assets/mm-0.8.5-content.uqm` if missing.
 
-Or edit scenes/dialogue/portraits visually in `studio/Pale_Door_Story_Studio.html`, export `pale-door-story-patch.json`, and apply it in one command:
-```bash
-python3 scripts/apply-studio-patch.py pale-door-story-patch.json
-```
-
-### 3. Compile the WebAssembly Engine (Emscripten)
+### 2. Compile the WebAssembly Engine (Emscripten `3.1.74`)
+> **Important:** Use **Emscripten `3.1.74`** (newer 5.x–7.x builds regress `-pthread` + `-sASYNCIFY` locking in Super Melee).
 ```bash
 source /path/to/emsdk/emsdk_env.sh
+export EMSCRIPTEN=1
 cd engine
-./build.sh uqm -j2
+./build.sh uqm -j$(nproc)
 cp UrQuanMasters.js UrQuanMasters.wasm ../public/wasm/
 ```
 
-### 4. Run Locally or Deploy to Firebase Hosting
+### 3. Preview Locally & Run End-to-End Tests
 ```bash
-# Local dev server (serves required COOP/COEP headers for SharedArrayBuffer)
 PORT=8081 node server.mjs
-
-# Deploy static public/ folder to Firebase Hosting
-npx firebase-tools deploy --only hosting --project <your-project-id>
+python3 -u scripts/test-gameflow.py --port 8089 --shots /tmp/uqm-e2e
 ```
 
 ---

@@ -327,7 +327,7 @@ GenerateSaMatra_generateOrbital (SOLARSYS_STATE *solarSys,
 					/* Pale Drift 11.0: Resolved Paradox — Mirror Vanguard Mk II joined as Under-Space Wingman! */
 					ReinitQueue (&GLOBAL (npc_built_ship_q));
 					DeltaSISGauges (0, 0, 2500);
-					DrawSISMessage ("MIRROR VANGUARD ALLIED! +2500 RU");
+					DrawSISMessage ("MIRROR WINGMAN ALLIED!");
 				}
 				else if (PD8_HAS (PD8_MIRROR_CALM_TALK))
 				{

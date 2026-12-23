@@ -24,11 +24,11 @@ static const PD9ChassisInfo g_pd9_chassis[PD9_NUM_CHASSIS] =
 {
 	{
 		PD9_CHASSIS_VANGUARD,
-		"Vanguard Mk II",
-		"VANGUARD II",
+		"Vindicator-Class",
+		"VINDICATOR",
 		"Balanced Flagship",
-		"Balanced Earth-Chmmr hull (Echo +0)",
-		"Starter flagship hull (always unlocked)",
+		"Rebuilt Vindicator Precursor hull (Echo +0)",
+		"Starter Vindicator-class hull (always unlocked)",
 		0, 100, 0, 0, 0, 0, 0, 100, 100,
 		SIS_BIG_MASK_PMAP_ANIM,
 		SIS_MED_MASK_PMAP_ANIM,

@@ -54,11 +54,12 @@
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	pkunk-013.ogg
 At last... a keel of our own bronze-and-crystal ribs crosses the Amber Sanctuary,
-piloted by steady mortal hands! Be not afraid, Captain of the Vanguard Mk II.
+piloted by steady mortal hands! Be not afraid, Captain of <% state.sis.getShipName() %>.
 I am Archon Vael-Orr -- the last living Precursor left awake between the realms.
 Receive the Archon Seal, full crew restoration, full fuel tanks, and 4,000 RU
-of refined Star-Core lattice! At the True Threshold Heart at 500.0 by 615.0,
-you may now invoke THE PRECURSOR ACCORD -- the true healing we built this lock for.
+of refined Star-Core lattice! If you have healed the Taalo-Ur-Quan wound, made
+peace with your Mirror self, and kept the Drift from total silence, you may
+invoke THE PRECURSOR ACCORD at the True Threshold Heart at 500.0 by 615.0.
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	pkunk-014.ogg
 ...
@@ -70,7 +71,7 @@ you may now invoke THE PRECURSOR ACCORD -- the true healing we built this lock f
 ...
 
 #(FRIENDLY_HOMEWORLD_HELLO_1)	pkunk-017.ogg
-The golden astrolabe turns calmly around your hull, Captain.
+The golden astrolabe turns calmly around <% state.sis.getShipName() %>, Captain.
 My amber lantern still burns at 500.0 by 540.0. Ask whatever you wish
 before you carry the Precursor Accord to the True Threshold Heart.
 
@@ -261,36 +262,38 @@ before you carry the Precursor Accord to the True Threshold Heart.
 ...
 
 #(we_are_vindicator)
-Why did the widening gap pull Vanguard Mk II -- and me specifically -- through the Pale Door?
+Why did the widening gap pull <% state.sis.getShipName() %> -- and me specifically -- through the Pale Door?
 
 #(WHY_YOU_HERE)	pkunk-063.ogg
-When you destroyed the Sa-Matra five years ago, its detonation cracked the outer hinge
-of my two-hundred-and-fifty-millennium seal. Earth and the Chmmr rebuilt your
-flagship from our own salvaged Precursor hull ribs, and placed at its helm the
-one mortal commander who had already refused to surrender free worlds to oblivion.
-I held the Pale Door open for eleven heartbeats so your keel could reach me,
-then closed the outer latch behind you before the Stillness could flood Sol.
+Two hands turned that latch together, Captain. Five Earth years to the day after
+you shattered the Sa-Matra, its shockwave finally cracked my two-hundred-and-fifty-
+millennium hinge. In a desperate future branch, your own Mirror self tried to yank
+the Pale Door shut from inside, tearing a resonant snap backward across space.
+When Earth and the Chmmr rebuilt <% state.sis.getShipName() %> from salvaged Vindicator
+and Precursor ribs, my failing Anchor Lock caught that resonance for eleven
+heartbeats -- pulling the one captain proven against oblivion across, then slamming
+the outer gate shut before the Stillness could flood Sol.
 
 #(we_here_to_help)
-Wait -- what happened to the Mirror Vanguard Mk II looping above Alpha Plumbline?
+Wait -- what happens to my Mirror self looping above Alpha Plumbline under the Accord?
 
 #(NEED_HELP)	pkunk-064.ogg
-A temporal echo shed the instant your Precursor keel snapped through the Pale
-Door! Every doubt you rejected -- charging in loud without wisdom, or hiding
-in bitter isolation -- crystallized into that alternate Vanguard six months out
-of phase. If you brought your Mirror Clues, Stealth baffles, or the Taalo Stone
-and resolved the paradox peacefully, your other self now flies beside you to
-guard your flank all the way into the True Threshold Heart!
+That temporal echo was shed the instant <% state.sis.getShipName() %> snapped through
+the Pale Door -- every reckless instinct you outgrew, trapped six months out of
+phase. Because you reconciled with your Mirror self instead of destroying them,
+two versions of your Vindicator-class keel now exist where time allows only one.
+Under the Precursor Accord, your Mirror self can take my vigil as the new living
+anchor -- healing their paradox forever so YOUR ship may cross home to Sol!
 
 #(we_need_help)
-If I speak the Precursor Accord at the Heart, what happens to you, Archon Vael-Orr?
+If my Mirror takes the watch under the Accord, what happens to you, Archon Vael-Orr?
 
 #(GIVE_HELP)	pkunk-065.ogg
-Then for the first time in two hundred and fifty thousand years, my watch ends.
-The lock will no longer need a living Precursor nailed to its hinge -- the
-Rainbow, Diamond, and Black beacons and the Drift's own united peoples will hold
-the balance effortlessly. I will step back through the open silver gate beside
-your flagship and the Taalo Ark, and see ordinary blue starlight once again.
+Then for the first time in two hundred and fifty thousand years, my vigil ends.
+Your Mirror self -- already unbound from normal time -- will hold the calm hinge
+alongside the Rainbow, Diamond, and Black beacons and the Drift's united peoples.
+I will finally step out of the Amber Sanctuary beside <% state.sis.getShipName() %>,
+the Living Taalo Ark, and the healed Ur-Quan, and see ordinary blue starlight again.
 
 #(exploring_universe)
 ...
@@ -358,7 +361,9 @@ we dug too deep beneath QuasiSpace and woke the Stillness -- an ancient entropy
 tide that dissolves memory and starlight alike. We forged the Pale Door to hold
 it back, tuned the Rainbow, Diamond, and Black worlds as living counterweights,
 and stepped inside Under-Space ourselves as volunteer anchors to lock the bolt
-from within. One by one, my kin faded into amber stone... leaving only me.
+from within. One by one, my kin froze into the amber walls of the Graveyard
+all around you -- beside every Arilou rescue skiff that strayed too low --
+leaving only me still awake.
 
 #(what_about_yehat)
 ...
@@ -373,9 +378,10 @@ What was your connection to the Taalo, the Arilou, and the Orz?
 The Taalo were our dearest pupils -- their silicon minds helped us calibrate
 the first harmonic shields, and hearing that Korrath's enclave still breathes
 at Eta Ephemeris warms a heart that has waited quarter of a million years.
-The Arilou found our outer QuasiSpace nurseries and appointed themselves wardens
-without ever reading the lower blueprints. As for the Orz? They are joyful
-fingers poking through the floorboards from somewhere even older than us!
+The Arilou found our outer QuasiSpace nurseries over fifty thousand Earth years
+ago and appointed themselves wardens at The Lantern without ever reading the lower
+blueprints. As for the Orz? They are joyful fingers poking through the floorboards
+from somewhere even older than us!
 
 #(elaborate_culture)
 ...
@@ -387,12 +393,13 @@ fingers poking through the floorboards from somewhere even older than us!
 How does THE PRECURSOR ACCORD differ from Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby?
 
 #(ABOUT_FUTURE)	pkunk-081.ogg
-Caretaker Laleel's Seal locks every survivor inside the Drift forever. Factor
-Krag's Bleed-Off keeps the road home open, yet leaves the seam groaning under
-constant pressure. The Static Cult's Lullaby buys quiet truce without healing
-the broken hinge. Only THE PRECURSOR ACCORD uses my Archon key together with
-your salvaged Precursor keel to re-seat the lock permanently -- quieting Below,
-restoring every dimmed star, and opening a clean, painless gateway home to Sol!
+Laleel's Seal locks every survivor inside the Drift forever. Krag's Bleed-Off
+keeps a trade road open, yet leaves the seam groaning under tariffed pressure.
+The Static Cult's Lullaby buys quiet truce without healing the broken hinge.
+THE PRECURSOR ACCORD re-seats the lock cleanly and opens a serene silver highway
+home to Sol -- yet even my Seal cannot erase the stars already lost to Drifting
+Silence, and the hinge still demands ONE willing Precursor keel to stay behind
+in the Amber Sanctuary as its living anchor.
 
 #(enough_about_you)
 ...
@@ -488,7 +495,7 @@ restoring every dimmed star, and opening a clean, painless gateway home to Sol!
 ...
 
 #(bye_friendly)
-Hold steady, Archon Vael-Orr. I am flying to 500.0 by 615.0 to invoke THE PRECURSOR ACCORD!
+Hold steady, Archon Vael-Orr. I am flying to 500.0 by 615.0 to speak THE PRECURSOR ACCORD!
 
 #(GOODBYE_FRIENDLY)	pkunk-100.ogg
 Fly true, Heir of the Precursor Keel! Break any remaining Abyssal Tethers,

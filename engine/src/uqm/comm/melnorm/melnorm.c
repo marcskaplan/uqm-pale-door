@@ -1865,7 +1865,8 @@ NatureOfConversation (RESPONSE_REF R)
 			DrawSISMessage ("ARTIFACT: VINDICATOR SIGNET");
 			NPCPhrase (SOLD_PRECURSOR_FIND);
 			snprintf (detail, sizeof detail,
-					"\nStranger still -- my Deep-Rim ledgers already show a duplicate account under YOUR Vanguard Mk II transponder, purchasing frontier charts weeks ahead of schedule!");
+					"\nStranger still -- my Deep-Rim ledgers already show a duplicate account under YOUR %s transponder, purchasing frontier charts weeks ahead of schedule!",
+					GLOBAL_SIS (ShipName));
 			SpliceTrack (NULL, detail, NULL, NULL);
 		}
 		else if (PLAYER_SAID (R, done_selling))

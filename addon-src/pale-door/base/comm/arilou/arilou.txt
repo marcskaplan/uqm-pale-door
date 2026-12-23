@@ -1,8 +1,10 @@
 #(INIT_HELLO)	arilou-000.ogg
-Ah... the Sa-Matra Captain from Sol, arriving alone through a door
-no human vessel was ever meant to cross! Yes, we have kept The Lantern
-watching this far shore for centuries. Step lightly in QuasiSpace,
-Captain -- the floor beneath our garden is thinner than we told Earth.
+Ah... the Sa-Matra veteran from Sol, arriving aboard <% state.sis.getShipName() %>
+through a door no human vessel was ever meant to cross! Yes, we have kept
+The Lantern watching this far shore for over fifty thousand Earth years --
+well into our fifty-second millennium, Arilou Year 51725. Step lightly in
+QuasiSpace, Captain -- the floor beneath our garden is thinner than we
+ever admitted to Earth.
 
 #(confused_by_hello)
 Why did the Pale Door pull our ship out here into this uncharted frontier?
@@ -17,10 +19,10 @@ can walk through the mist without forgetting its own name.
 Arilou! Something is wrong out on this frontier -- we want to find out what and get home.
 
 #(HAPPY_RESPONSE)	arilou-002.ogg
-Clever, stubborn, magnificent child!
-Even flung forty thousand light-years from Sol, your first instinct is to push back the dark.
-Do you know how precious that stubborn static is right now? The Sleepers among us
-call it crude. We Watchers call it the brightest flame left in these stars.
+Clever, stubborn, magnificent child! Even cast clear across the galaxy
+from Sol, your first instinct is to push back the dark. Do you know how
+precious that stubborn spark is right now? The Sleepers among us call it
+crude. We Watchers call it the brightest flame left in these stars.
 
 #(miffed_by_hello)
 Why did the Arilou hide The Lantern way out here beyond the Pale Door without telling Earth?
@@ -202,7 +204,7 @@ Some choices are weighed in council; others happen the instant the ice cracks.
 Do not mistake our secrecy for arrogance, Captain, or you will miss the hand pulling you clear.
 
 #(i_just_like_to_leave)
-Forget it. Open the fold and let the Vanguard leave.
+Forget it. Open the fold and let <% state.sis.getShipName() %> leave.
 
 #(SORRY_NO_LEAVE)	arilou-032.ogg
 Speak plainly before you break orbit, Captain -- words travel strangely inside this eddy.
@@ -376,7 +378,7 @@ Please... breathe and reconsider.
 Save the poetry -- let's see how fast a Watcher skiff really dodges!
 
 #(NO_FIGHT)	arilou-057.ogg
-We will never raise our lasers against the crew of the Vanguard, child.
+We will never raise our lasers against the crew of <% state.sis.getShipName() %>, child.
 
 #(im_sorry)
 Stand down, weapons! I'm sorry -- the Drift static got to my head.
@@ -393,9 +395,8 @@ Breaking channel. Clear skies, Watchers.
 When the static clears from your bridge, our eddy will answer you again.
 
 #(OUT_TAKES) arilou-060.ogg
-Did you truly think every silver gleam over Earth in 1947 was a weather balloon?
-Or that the strange hum in your headphones at 3 AM was just bad shielding?
-We have been tuning your static for a very long time, Captain.
-Keep the Lantern burning... and never let the galaxy go quiet.
-See you through the Pale Door...
+For fifty thousand Earth years we watched the glass floor tremble and told
+ourselves mortals could never carry that truth. We were wrong, Captain of
+<% state.sis.getShipName() %>. Keep the lantern light gentle wherever your
+keel sails next -- our Watchers will remember this turning of the age.
 

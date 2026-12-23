@@ -16,12 +16,11 @@ clear orbit before our Dredger cannons turn your flagship into furnace slag!
 Korrak Dredger -- why are you trying to loot the Veshari's Harmonic Core vault?
 
 #(GEN_INFO_AT_BOMB_PLANET)	druuge-003.ogg
-Loot?! Wash your mouth out with coolant, Captain! We're collecting an overdue invoice!
-Years back we traded those masked Veshari bell-heads a genuine Precursor Great Chime
-with our eyes squarely on the glowing Harmonic Core buried right under our hulls!
-They swore up and down the Chime would bring us 'cosmic prosperity' -- and then tried to pay us in poetry!
-So sure, maybe our boys pried three shiny crystals off their bell to settle the interest.
-Now stand clear while we haul this Core back to Korrak Prime, and we'll call it square!
+Loot?! Wash your mouth out with coolant, Captain! We're securing collateral
+under Section 4! When those masked Veshari bell-heads refused to share
+their Tuning Matrix for our pressure-bleed manifolds, my boys had to
+requisition it just to keep the frontier from imploding! Now stand clear
+while we stabilize this Harmonic Core before someone blows a gasket!
 
 #(we_get_bomb)
 That Harmonic Core is the only thing that can seal the Stillness. Step aside.
@@ -30,7 +29,7 @@ That Harmonic Core is the only thing that can seal the Stillness. Step aside.
 Hand over a genuine Precursor Harmonic Core for free? You must think we've gone Numb!
 
 #(then_we_take_bomb)
-Not happening, Korrak. The Vanguard is securing that Core right now.
+Not happening, Korrak. <% state.sis.getShipName() %> is securing that Core right now.
 
 #(FIGHT_FOR_BOMB)	druuge-005.ogg
 Then let our Dredgers pry it out of your wreckage!
@@ -296,7 +295,7 @@ explosions! My insurer won't cover a second Sa-Matra!
 Whoa, check your ledger, Captain -- you don't have enough funds/reserves on hand for that item!
 
 #(EXCHANGE_MADE)	druuge-056.ogg
-Stamped, welded, and transferred! Pleasure trading with the Vanguard!
+Stamped, welded, and transferred! Pleasure trading with <% state.sis.getShipName() %>!
 
 #(OK_DONE_BUYING)	druuge-057.ogg
 Closing your tab already? Fair enough -- the cranes are always warm!
@@ -326,7 +325,7 @@ I'll take that Three-Pronged Harmonic Fork.
 Let's buy the Glowing Salvage Rod.
 
 #(buy_rosy_sphere)
-Sign the Section 4 Waiver: Buy backup Tuning Matrix + 2 Dredgers (2,500 RU).
+Sign the Section 4 Waiver and pay twenty-five hundred RU for the backup Tuning Matrix and two Dredgers.
 
 #(done_buying)
 That's all we need to buy right now.
@@ -412,8 +411,8 @@ I get our vintage Signal Caster back AND I look like a trading genius to the Boa
 Promotion, here I come! Thank you, thank you, thank you, Captain!
 
 #(OUT_TAKES) druuge-076.ogg
-Listen, Director -- before we shoot the Pale Door sequel, my agent wants ten percent of the RU gross,
-a louder foundry theme, and my own line of Korrak Dredger action figures!
-Wait -- what? The sequel is called 'Korrak Prime: Furnace Boogaloo'?!
-Forget the royalties -- where do I sign?!
+Final audit closed and stamped in triplicate, Captain of <% state.sis.getShipName() %>.
+Against every actuarial forecast I filed, you actually kept the pressure
+valves from flattening my foundries. Keep the Section 4 Compliance Waiver --
+and don't expect free coolant next quarter.
 

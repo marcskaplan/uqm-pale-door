@@ -132,10 +132,10 @@ WAVE7_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/chmmrbase.txt": [
         (
-            "---- ARC 3 -- TWIN PRECURSOR BEACON LATTICE ----\n"
+            "---- TWIN PRECURSOR BEACON LATTICE ----\n"
             "Crystalline orbital cradle around the dormant Lattice Architects.\n"
-            "Decoded telemetry confirms Earth and the Chmmr rebuilt Vanguard\n"
-            "Mk II from the original Vanguard wreck and Precursor artifacts.\n"
+            "Decoded telemetry confirms Earth and the Chmmr rebuilt your\n"
+            "Vindicator-class flagship from salvaged Precursor artifacts.\n"
             "Orbit any TWO Precursor Rainbow Beacon Worlds to sync the Twin\n"
             "Lattice -- no solar flare engine needed -- and wake the Architects!"
         ),

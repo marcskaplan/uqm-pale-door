@@ -201,8 +201,8 @@ TVA T
 
 #(Beat 1)
 TFI Even the Orz stopped complaining
-about forbidden *double campers*,
-and all twelve quiet stars woke.
+about *double campers*, and the
+Drifting Silence stopped spreading.
 
 #(Wait)
 WAIT 4000
@@ -217,7 +217,7 @@ DRAW 4
 WAIT 300
 
 #(Beat 2)
-TFI When Vanguard Mk II drifted back
+TFI When your flagship drifted back
 toward Sol on silent baffles, the
 quiet below finally felt like peace.
 

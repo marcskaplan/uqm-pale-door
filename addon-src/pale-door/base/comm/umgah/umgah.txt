@@ -4,7 +4,7 @@ Har! Har! Har! We are the Static Cultists, high priests of raw HyperWave fuzz!
 Your Precursor hull is broadcasting the juiciest noise we've tuned in decades!
 
 #(HWLD_PRE_ZOMBIE_HELLO_2)	umgah-001.ogg
-Hey everybody, crank the gain! The noisy Vanguard captain tuned back into our tower!
+Hey everybody, crank the gain! The noisy <% state.sis.getShipName() %> captain tuned back into our tower!
 Har! Har! Should we prank-jam their shields or blast them for giggles? Har! Har!
 
 #(HWLD_PRE_ZOMBIE_HELLO_3)	umgah-002.ogg
@@ -76,7 +76,7 @@ CEASE. FIRE. WE. HAVE. CHANGED. FREQUENCIES. FLY. CLOSER. TO. OUR. CANNONS.
 RESISTANCE. TO. THE. GOLDEN. CHORD. IS. FUTILE.
 
 #(HOSTILE_HELLO_1)	umgah-020.ogg
-Hey, look! It's our glorious Savior from the Vanguard!
+Hey, look! It's our glorious Savior from <% state.sis.getShipName() %>!
 Honestly, 'Eternal Gratitude' got super boring after twenty minutes, so we switched channels
 back to blasting you for sport! Har! Har! We're wacky signal-scavengers, huh?!
 
@@ -108,9 +108,10 @@ Your heroic Static Cult reward is waiting at the tower!
 KZZZ--! OUR LULLABY DISH JUST BLEW WIDE OPEN! Fine, loud hero -- the
 intact Veshari Tuning Matrix just ejected into your tractor beam, and
 Krag's foundry is off our line! Just remember what our last tape showed
-before it snapped: our static worked for a hundred years... until YOUR
-Vanguard Mk II rang through the Pale Door. Bring that Matrix to Cantor
-Sola -- and pray your loud hull doesn't wake the amber graveyard!
+before it snapped: our static worked for a hundred years... until
+<% state.sis.getShipName() %> rang through the Pale Door. Bring that
+Matrix to Cantor Sola -- and pray your loud hull doesn't wake the amber
+graveyard!
 
 #(owe_me_big_time)
 You bet you owe me -- your brainwashed drones nearly peeled my paint!
@@ -251,12 +252,12 @@ NOTHING. UNUSUAL. OCCURRING. IN. TOWER. VERY. NORMAL. STATIC.
 Wait -- what happened when you plugged in that Echo Translator from the wreck?!
 
 #(WHAT_TPET)	umgah-043.ogg
-KZZZT-- ...you actually decoded the carrier instead of shooting?!
-Listen then, Captain, and feel your blood go cold. Our Static is NOT
-sabotage -- IT IS A LULLABY! For a full century, our white-noise chord
-kept the sleepers in Under-Space dreaming quietly in the amber. IT
-WORKED! Then YOU tore through the Pale Door in that salvaged Precursor
-Vanguard Mk II -- and YOU BROKE THE QUIET!
+KZZZT-- ...you actually decoded the carrier instead of shooting?! Listen
+then, Captain, and feel your blood go cold. Our Static is NOT sabotage --
+IT IS A LULLABY! For a full century, our white-noise chord kept the
+sleepers in Under-Space dreaming quietly in the amber. IT WORKED! Then YOU
+tore through the Pale Door aboard <% state.sis.getShipName() %> -- and YOU
+BROKE THE QUIET!
 
 #(you_told_us)
 You literally bragged about wiring it into your HyperWave dish!
@@ -298,7 +299,7 @@ LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN
 THAT PRECURSOR KEEL IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!
 
 #(we_vindicator)
-We're Vanguard Mk II from Earth -- the crew that shattered the Sa-Matra.
+We're <% state.sis.getShipName() %> from Earth -- the crew that shattered the Sa-Matra.
 
 #(GOOD_FOR_YOU_1)	umgah-049.ogg
 KZZZT-- *GASP!* TURN DOWN THE GAIN! IT'S THE SA-MATRA VETERAN!! You
@@ -311,9 +312,9 @@ We came to fix the Pale Door, not pick a fight with radio monks.
 
 #(GOOD_FOR_YOU_2)	umgah-050.ogg
 Every 'peaceful' Arilou, Chmmr, and human talks too loudly! You think
-you're rescuing the Drift, yet your upgraded Mk II ship is the loudest
-lighthouse bell in forty thousand light-years! Listen to our Jammer
-carrier closely before you fire a single shot!
+you're rescuing the Drift, yet <% state.sis.getShipName() %> is the loudest
+lighthouse bell on this side of the galaxy! Listen to our Jammer carrier
+closely before you fire a single shot!
 
 #(know_any_jokes)
 Wait -- why are you broadcasting badly mistranslated poems and blank forms?

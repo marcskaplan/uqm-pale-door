@@ -25,7 +25,7 @@ def prettify_lua(text: str) -> str:
         if "getCaptainName" in expr:
             return "Captain"
         if "getShipName" in expr:
-            return "Vanguard"
+            return "Vindicator"
         if "NEW_ALLIANCE_NAME" in expr:
             return "Lantern Accord"
         # Extract first quoted arg if present (e.g. comm.getStarName("Alpha Pavonis", ...))

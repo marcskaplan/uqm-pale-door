@@ -215,6 +215,11 @@ append_json_escaped (char *dst, size_t dstSize, size_t *pos, const char *src)
 		{
 			dst[(*pos)++] = ' ';
 		}
+		else if (c == 0xC2 && p[0] == 0xB7)
+		{
+			++p;
+			dst[(*pos)++] = '.';
+		}
 		else if (c >= 0x20 && c < 0x7F)
 		{
 			dst[(*pos)++] = (char)c;
@@ -332,7 +337,8 @@ refresh_json_snapshot (void)
 			"\"mirrorCalmTalk\":%s,\"orzDoubleCamper\":%s,\"detectiveSynthesis\":%s,"
 			"\"mirrorClues\":%d,\"mirrorAllied\":%s,\"taaloMet\":%s,"
 			"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
-			"\"endingChoice\":%d,\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
+			"\"endingChoice\":%d,\"unlockedEndingsMask\":%d,\"clockSynced\":%s,"
+			"\"staticStarsVisited\":%d,\"inStaticStar\":%s,"
 			"\"totalHullModules\":%d,\"krellTechCount\":%d,\"unlockedHullModules\":%d,\"musicRotations\":%d,"
 			"\"musicSwitchPaused\":%s,\"astrolabeLevel\":%d,"
 			"\"knownSphereCount\":%d,"
@@ -380,6 +386,8 @@ refresh_json_snapshot (void)
 			PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "true" : "false",
 			PD8_HAS (PD11_PRECURSOR_MET) ? "true" : "false",
 			PD8_GetEndingChoice (),
+			PD12_GetUnlockedEndingsMask (),
+			GET_GAME_STATE (STARBASE_AVAILABLE) ? "true" : "false",
 			PD8_GetStaticVisitedCount (),
 			(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)) ? "true" : "false",
 			PD8_GetTotalHullModules (),
@@ -427,6 +435,19 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"activeChassisName\":");
 	append_json_escaped (buf, cap, &pos,
 			PD9_GetChassisInfo (PD9_GetActiveChassis ())->name);
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"shipName\":");
+	append_json_escaped (buf, cap, &pos, GLOBAL_SIS (ShipName));
+
+	{
+		UNICODE hudDate[32] = "";
+		DateToString (hudDate, sizeof hudDate,
+				GLOBAL (GameClock.month_index),
+				GLOBAL (GameClock.day_index),
+				GLOBAL (GameClock.year_index));
+		pos += (size_t)snprintf (buf + pos, cap - pos, ",\"hudDateStr\":");
+		append_json_escaped (buf, cap, &pos, hudDate);
+	}
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"musicTrackKey\":");
 	append_json_escaped (buf, cap, &pos, PD10_GetCurrentMusicKey ());

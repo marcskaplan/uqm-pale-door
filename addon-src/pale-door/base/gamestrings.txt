@@ -1409,7 +1409,7 @@ The Lantern
 Caretaker Laleel
 
 #(Outfit Starship)
-Outfit Vanguard
+Outfit Flagship
 
 #(Shipyard)
 Lantern Dockyard
@@ -1587,7 +1587,7 @@ Enter a name
 FLAGSHIP
 
 #(Vindicator)
-Vanguard II
+Vindicator
 
 #(Zelnick)
 Reyes

@@ -224,7 +224,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     467: "- Precursor Beacon Worlds -",
     468: "The Lantern",
     469: "Caretaker Laleel",
-    470: "Outfit Vanguard",
+    470: "Outfit Flagship",
     471: "Lantern Dockyard",
     472: "Depart Lantern",
     475: "Caretaker Laleel",
@@ -326,7 +326,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     321: "Harmonic Helices",
     322: "Stillness Shards",
     # Default flagship / captain naming defaults
-    529: "Vanguard II",
+    529: "Vindicator",
     530: "Reyes",
     # Flagship Manifest weapon tier labels (615..617)
     615: "rift-arc",
@@ -468,32 +468,32 @@ INTRO_SCENES = [
         "frame": 0,  # intro-001.png (Sa-Matra Wasteland & Widening Gap)
         "tfc": "1018BC",
         "beats": [
-            ("Five years after the Sa-Matra\nexplosion, that old battleground\nremained a scarred, dead wasteland.", 3600),
-            ("In the wreckage, a pale silver\ngap slowly began widening,\nswallowing every survey probe.", 3600),
+            ("Five Earth years to the day after\nthe Sa-Matra exploded, that old\nbattleground stayed a dead waste.", 3800),
+            ("In the wreckage, a pale silver\ngap slowly began widening,\nswallowing every unmanned probe.", 3600),
         ],
     },
     {
-        "frame": 1,  # intro-002.png (Salvaged Precursor Vanguard Mk II)
+        "frame": 1,  # intro-002.png (Salvaged Vindicator-Class Precursor Flagship)
         "tfc": "505070",
         "beats": [
-            ("Earth salvaged your ruined\nVanguard and fused it with\nPrecursor relics: VANGUARD MK II.", 3800),
-            ("Your veteran instincts from the\nUr-Quan war made you the only\ncaptain trusted to explore it.", 3800),
+            ("Earth salvaged your ruined\nVindicator hull and fused it\nwith Precursor alloy and relics.", 3800),
+            ("Your veteran instincts from the\nUr-Quan war made you the only\ncaptain trusted to helm her in.", 3800),
         ],
     },
     {
-        "frame": 2,  # intro-003.png (Pulled through the Pale Door & slammed shut)
+        "frame": 2,  # intro-003.png (Pulled through the Pale Door & clocks scrambled)
         "tfc": "7828A8",
         "beats": [
-            ("As you probed the widening gap,\nit surged -- answering something\nin you and the Precursor hull.", 3800),
-            ("It pulled your ship through\nalone, slammed shut behind you,\nand sheared your weapons bare.", 3600),
+            ("As you probed the widening gap,\nit surged -- answering you and\nthe Precursor keel -- alone.", 3800),
+            ("The door slammed shut behind you,\nshearing weapons bare and scrambling\nyour ship's clocks into static.", 3800),
         ],
     },
     {
-        "frame": 3,  # intro-004.png (The Lantern ahead — already here!)
+        "frame": 3,  # intro-004.png (Dimming stars & The Lantern already here 50,000+ Earth years!)
         "tfc": "FCA030",
         "beats": [
-            ("Alone forty thousand light-years\nfrom home, you found an Arilou\nwaystation already here: THE LANTERN.", 3800),
-            ("Why did the Arilou hide it\nout here all along? Dock, refit,\nand uncover the Pale Drift.", 3800),
+            ("Far beyond Earth's charts, outer\nstars were already dimming cold.\nAhead shone one station: THE LANTERN.", 3800),
+            ("An Arilou lighthouse kept here for\nover fifty thousand Earth years.\nDock, sync time, and face the Drift.", 3800),
         ],
     },
 ]
@@ -516,7 +516,7 @@ STORY_INTERLUDES = [
         "music": "addons/pale-door/base/music/hyper-stillzone.ogg",
         "panels": [
             {
-                "frame": 0,  # interlude-000.png (Vanguard Mk II leaving The Lantern into uncharted HyperSpace)
+                "frame": 0,  # interlude-000.png (Flagship leaving The Lantern into uncharted HyperSpace)
                 "tfc": "801830",
                 "heading": "FIRST JUMP:\nINTO THE PALE DRIFT",
                 "beats": [
@@ -525,7 +525,7 @@ STORY_INTERLUDES = [
                 ],
             },
             {
-                "frame": 1,  # interlude-001.png (Vanguard Mk II scarred from the rift)
+                "frame": 1,  # interlude-001.png (Flagship scarred from the rift)
                 "tfc": "FCA030",
                 "beats": [
                     ("Across the quiet bridge, a faint\nArilou thought brushes your mind\nfrom The Lantern far behind you:", 3800),
@@ -600,12 +600,12 @@ STORY_INTERLUDES = [
         "music": "addons/pale-door/base/music/space-abyss.ogg",
         "panels": [
             {
-                "frame": 6,  # interlude-006.png (Mirror-loop Vanguard Mk II!)
+                "frame": 6,  # interlude-006.png (Mirror-loop Flagship!)
                 "tfc": "5890D8",
                 "heading": "ALPHA PLUMBLINE:\nTHE SHADOW MIRAGE",
                 "beats": [
                     ("When the Spire above Alpha\nPlumbline shatters like shimmer,\nit does not reveal a monster.", 3800),
-                    ("It mirrors VANGUARD MK II --\nplate for scorched plate, down\nto your salvaged Precursor core.", 3800),
+                    ("It mirrors your own flagship --\nplate for scorched plate, down\nto your Vindicator-class keel.", 3800),
                 ],
             },
             {
@@ -628,12 +628,12 @@ STORY_INTERLUDES = [
         "music": "addons/pale-door/base/music/underspace.ogg",
         "panels": [
             {
-                "frame": 7,  # interlude-007.png (Vanguard Mk II plunging Below!)
+                "frame": 7,  # interlude-007.png (Flagship plunging Below!)
                 "tfc": "B82848",
                 "heading": "THRESHOLD DESCENT:\nINTO UNDER-SPACE",
                 "beats": [
                     ("You are not diving Below to\nblow up another Sa-Matra. Your\nsalvaged Precursor keel rings.", 3800),
-                    ("Every heavy weapon bolted onto\nVanguard Mk II made you stronger\n-- and louder to what sleeps.", 3800),
+                    ("Every heavy weapon bolted onto\nyour hull made you stronger\n-- and louder to what sleeps.", 3800),
                 ],
             },
             {
@@ -650,43 +650,43 @@ STORY_INTERLUDES = [
 
 # Ending slideshow TFI replacements (exact 42 TFI blocks in base/cutscene/ending/final.txt)
 FINAL_TFI_REPLACEMENTS = [
-    "Inside the True Threshold Heart,\nVanguard Mk II's Precursor core\nfinally fell silent.",
+    "Inside the True Threshold Heart,\nyour salvaged Precursor core\nfinally fell silent.",
     "We didn't detonate a second\nSa-Matra. We calmed the bond\nbetween ship, captain, and rift.",
     "For one breathless second, the\namber veins of Under-Space drew\ntight around our keel.",
     "Then the Fused Harmonic Core\nanswered -- braided with Krag's\nbleed-off math and Cult lullaby.",
     "Instead of crushing the frontier\nlike a tin can, all three realms\nexhaled in steady unison.",
-    "Across our speakers, Caretaker\nLaleel let out the tiredest laugh\nin forty thousand light-years.",
-    "'Plumbing holds, Captain Reyes.\nThe cellar draft is finally sealed.'",
-    "Our escape pod rode the calm\nharmonic tide up out of the amber\ngraveyard into TrueSpace...",
+    "Across our speakers, Caretaker\nLaleel let out the tiredest laugh\nin fifty thousand Earth years.",
+    "'Plumbing holds, Captain.\nThe cellar draft is finally sealed.'",
+    "Our flagship rode the calm\nharmonic tide up out of the amber\ngraveyard into TrueSpace...",
     "...passing ancient Arilou skiffs\nand pre-war hulls drifting free\nof gravity at last.",
-    "A Veshari Resonator and an\nAndrosynth Echo hauled our\nsilent hull back to Lantern.",
+    "A Veshari Resonator and an\nAndrosynth Echo escorted our\nquiet hull back to Lantern.",
     "Shattering the three Abyssal\nTethers had snapped the causal\nloop at Alpha Plumbline...",
-    "...and the mirror-echo of our\nown future Vanguard dissolved\ninto harmless starlight.",
-    "Across the rim, the twelve\nfrontier stars dimmed by Drifting\nSilence flickered back to gold.",
-    "For the first time since the\nSa-Matra fell, the Precursor keel\nsat quiet: clean phase, zero hum.",
+    "...leaving our mirror-echo free\nof the bitter cycle that once\nheld it pinned above the spire.",
+    "Across the rim, the creeping\nDrifting Silence halted in place;\nno more frontier stars went dark.",
+    "For the first time since the\nSa-Matra fell, our Precursor keel\nsat quiet: clean phase, zero hum.",
     "Even the Static Cult filed a\nthree-page blank commendation\nand mistranslated a victory ode.",
-    "The Iron Penitents lowered their\nbronze shields; their two-century\nOath of the Anchor was over.",
+    "The Iron Penitents lowered their\nbronze shields; twenty millennia\nof silent vigil was finally over.",
     "Laleel invited me up to The\nLantern's observation deck,\ncarrying two chipped mugs.",
     "No more lighthouse keeper act.\nNo more hiding behind bad\nplumbing jokes.",
     "She admitted it plainly:\nThe Lantern had never been a\nbeacon to guide lost ships in.",
     "It was a nightlight left burning\nby a retired warden too guilty\nto step away from the switch.",
-    "And when the Pale Door pulled\nour salvaged Precursor hull in,\nshe hired us as exterminators.",
+    "And when the Pale Door pulled\nour Vindicator-class hull across,\nshe hired us as exterminators.",
     "I didn't argue. I just watched\nher reach over and gently click\nthe great amber nightlight down.",
     "With the Twin Beacon Lattice and\nArchivist Vance's Abyssal Siphon\nbalancing Krag's controlled bleed,",
     "the Long Door Home was opening\nwithout waking what sleeps Below.",
     "No tearing holes in QuasiSpace.\nNo new bodies for the amber\ngraveyard downstairs.",
     "A quiet, steady archway bloomed\nin blue-white counter-phase...",
-    "...showing the warm, familiar\nconstellations of Sol waiting\nforty thousand light-years home.",
+    "...showing the warm, familiar\nconstellations of Sol waiting\nfar across the galactic gulf.",
     "Ships from every corner of the\nDrift formed an uneasy, dryly\npolite honor guard.",
     "Veshari bells, Mycelid spore-pods,\nAndrosynth Faraday cruisers, and\neven a few sheepish Arilou skiffs.",
     "Factor Krag sent a barrel of\nKorrak cider plus an itemized\nSection 4 Compliance Waiver.",
     "The Pale Drift was no longer\na leaking cellar left behind by\nthe Sa-Matra detonation...",
     "...it was a properly vented bridge\nbetween two noisy arms of space.",
-    "We lingered at The Lantern long\nenough to patch Vanguard Mk II's\nscarred Orion plating...",
+    "We lingered at The Lantern long\nenough to patch our flagship's\nscarred Orion-Arm plating...",
     "...while Scout Clench took full\ncredit in seventeen unverified\nSpathi dispatches...",
     "...and Archivist Vance unlocked\nFaraday Chamber Zero to sunlight\nfor the first time in fifty years.",
     "Finally, we throttled up and\ncrossed the Pale Door homeward\ntoward Earth.",
-    "The hull didn't hum once.\nFor the first time in five years,\nthe silence actually felt peaceful.",
+    "The hull didn't hum once.\nFor the first time since the war,\nthe silence actually felt peaceful.",
     "Wait, Captain -- why is there an\nunread Section 9 addendum taped\nto the airlock from Krag?",
     "And why did Laleel slip a spare\nnightlight bulb into our cargo\nbay before we undocked?",
     "Well... we meant to fly straight\nhome and turn in our keys at\nSol Station...",
@@ -703,7 +703,7 @@ LANDER_TEXT_OVERRIDES = {
         "'DO NOT OPEN THE BLUE CHANNELS. BELOW LISTENS THROUGH CURIOSITY.'",
         "LOG FRAGMENT -- ARCHIVIST VANCE'S RECORD:\n"
         "'When the Orz came for our colonies, twenty-four ships jumped blindly into\n"
-        "a QuasiSpace tear. We emerged here, forty thousand light-years from Sol.\n"
+        "a QuasiSpace tear. We emerged here on the far side of the galaxy.\n"
         "We learned why the Bleed spared us: we wrapped our minds in static.'",
         "LOG FRAGMENT -- FINAL TRANSMISSION:\n"
         "'If any human ship ever crosses the Pale Door, look for our Echo Vault\n"
@@ -713,9 +713,9 @@ LANDER_TEXT_OVERRIDES = {
     "base/lander/energy/excavationsite.txt": [
         "PRECURSOR ANCHOR EXCAVATION:\n"
         "Immense crystalline pylons jut from the bedrock, etched with the same\n"
-        "harmonic wave-math found aboard the Vanguard. This site was an ancient\n"
-        "Anchor Foundry -- part of a Precursor evacuation ring leading past\n"
-        "the Pale Drift toward an uncharted Eleventh Rainbow World.",
+        "harmonic wave-math built into your salvaged Vindicator-class keel.\n"
+        "This site was an ancient Precursor counterweight foundry -- part of\n"
+        "the Rainbow, Diamond, and Black beacon network sealing Under-Space.",
     ],
     "base/lander/energy/stele.txt": [
         "IRON PENITENT OATH-STELE:\n"
@@ -725,21 +725,21 @@ LANDER_TEXT_OVERRIDES = {
         "Until the Bleed is sealed, we hold the Threshold Watch.'",
     ],
     "base/lander/energy/ultron.txt": [
-        "THE CRACKED GREAT CHIME:\n"
-        "Nestled inside a shattered glass reliquary lies the Veshari's sacred\n"
-        "Harmonic Resonator -- the Great Chime. Its crystal lattice is fractured,\n"
-        "silencing the counter-frequency that once kept Still Zones out of\n"
-        "Veshari space. With three matching crystal components, it can sing again.",
-        "RECOVERED ARTIFACT -- CRACKED CHIME:\n"
-        "Even broken, the Great Chime emits a faint musical pulse that clears\n"
+        "THE VESHARI TUNING MATRIX:\n"
+        "Nestled inside a crystalline reliquary lies the Veshari's sacred\n"
+        "Harmonic Resonator -- the Tuning Matrix. Its counter-frequency once\n"
+        "kept Still Zones out of Veshari space until it was siphoned away\n"
+        "during the Siphon Conspiracy.",
+        "RECOVERED ARTIFACT -- TUNING MATRIX:\n"
+        "The intact Tuning Matrix emits a steady musical pulse that clears\n"
         "sensor fog and pushes back the eerie silence of the Pale Drift.",
     ],
     "base/lander/energy/utwigbomb.txt": [
         "HARMONIC CORE VAULT:\n"
         "Resting on suspended magnetic needles is a Precursor Harmonic Core --\n"
-        "the centerpiece of the Five Anchors. Calibrated to resonant frequencies,\n"
-        "it does not merely explode: it collapses a Still Zone tear from within\n"
-        "and seals the Threshold against the Voice of Below.",
+        "entrusted to the Veshari choir for millennia. Once fused by the\n"
+        "Lattice Architects, it does not merely explode: it re-tunes the\n"
+        "Threshold Heart inside Under-Space against the Voice of Below.",
     ],
     "base/lander/energy/moonbase.txt": [
         "LANTERN TETHER -- RIFT RELAY:\n"
@@ -751,9 +751,9 @@ LANDER_TEXT_OVERRIDES = {
     "base/lander/energy/precursorbase.txt": [
         "PRECURSOR WAYFARER ARCHIVE:\n"
         "Rows of dormant star-charts illuminate as your lander approaches.\n"
-        "The Precursors did not vanish by accident: they retreated through a\n"
-        "chain of Rainbow Beacons when the first Stillness fissure cracked open\n"
-        "deep below QuasiSpace. The Vanguard's hull shares their anchor-alloy.",
+        "The Precursors did not vanish by accident: they stepped inside\n"
+        "Under-Space 250,000 Earth years ago to lock the Pale Door from within,\n"
+        "leaving Rainbow, Diamond, and Black beacons as living counterweights.",
     ],
     "base/lander/energy/motherark.txt": [
         "ANDROSYNTH ECHO ARK:\n"
@@ -765,37 +765,36 @@ LANDER_TEXT_OVERRIDES = {
         "dormant cores safely without drawing the attention of the Stillness.'",
     ],
     "base/lander/energy/sundevice.txt": [
-        "FLARE STABILIZER RECOVERED:\n"
-        "A Precursor solar-modulation engine capable of bending coronal plasma\n"
-        "into a blinding harmonic flare. In the Pale Drift, such bursts shatter\n"
-        "the sensory hush of Stillness patrols and awaken dormant Mycelid groves.",
+        "ABYSSAL SIPHON MODULE:\n"
+        "A dual-phase Precursor rift projector braided with an Orz Phase\n"
+        "Membrane. Activated from your Devices bay in HyperSpace, it parts\n"
+        "the amber floor into Under-Space.",
     ],
     "base/lander/energy/taalodevice.txt": [
-        "STILLNESS WARD RECOVERED:\n"
-        "Built by an extinct Drift civilization that resisted the Numbness for\n"
-        "three thousand years. Its spinning torus projects chaotic neural static\n"
-        "across a starship's hull, rendering the crew immune to Below's whisper.",
+        "ORZ PHASE MEMBRANE:\n"
+        "A shimmering violet lattice harvested from the Under-Space Door at\n"
+        "Eta Ephemeris. Woven into Archivist Vance's Abyssal Siphon, it lets\n"
+        "a starship dive beneath QuasiSpace without folding inside out.",
     ],
     "base/lander/energy/sphere.txt": [
         "CHIME SPHERE DETECTED:\n"
         "A flawless five-centimeter orb of singing rose-quartz, vibrating at\n"
-        "precisely the harmonic interval missing from the Veshari Great Chime.",
+        "a clean Precursor harmonic interval useful for hull calibration.",
         "CHIME SPHERE SECURED:\n"
-        "Lander telemetry confirms the sphere harmonizes cleanly with the\n"
-        "Vanguard's Precursor hull plating.",
+        "Lander telemetry confirms the sphere harmonizes cleanly with your\n"
+        "flagship's salvaged Precursor hull plating.",
     ],
     "base/lander/energy/spindle.txt": [
         "CRYSTAL SPINDLE DETECTED:\n"
         "A spiraling prism of clear Precursor quartz. When held near the hull,\n"
-        "it bends faint QuasiSpace light into a spectrum of eleven bands.",
+        "it bends faint QuasiSpace light into a spectrum of shimmering bands.",
         "CRYSTAL SPINDLE SECURED:\n"
-        "One of the three lost resonators needed to mend the Veshari Great Chime.",
+        "A rare Precursor harmonic resonator recovered intact from the ruins.",
     ],
     "base/lander/energy/aquahelix.txt": [
         "RESONANCE HELIX RECOVERED:\n"
         "A double-braided cylinder of luminescent sea-blue alloy. Its internal\n"
-        "fluid sings softly in response to human brainwaves -- the final key to\n"
-        "restoring the Veshari Great Chime.",
+        "fluid sings softly in harmony with your Precursor keel.",
     ],
     "base/lander/energy/syreenvault.txt": [
         "IRON PENITENT STABILIZER VAULT:\n"
@@ -812,7 +811,7 @@ LANDER_TEXT_OVERRIDES = {
     "base/lander/energy/urquanwreck.txt": [
         "PENITENT ANCHORITE WRECKAGE:\n"
         "The sundered hull of an Iron Penitent dreadnought that fought a Stillness\n"
-        "Void-Shard to a standstill centuries ago. Its black-box log still plays:\n"
+        "Void-Shard to a standstill millennia ago. Its black-box log still plays:\n"
         "'THE ANCHOR CORE SURVIVED. DELIVER IT TO THE LANTERN OR THE THRESHOLD.'",
         "ANCHOR CORE SALVAGED:\n"
         "Your lander extracts the intact Precursor-forged Anchor Core from the\n"

@@ -148,7 +148,7 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI Within a month, Korrak barges,
+TFI Within a cycle, Korrak barges,
 Earth freighters, and Veshari
 bells queued at Toll Gate One.
 
@@ -202,7 +202,7 @@ TVA T
 #(Beat 1)
 TFI Your Precursor core fell silent,
 the Amber Graveyard steadied, and
-Vanguard Mk II flew home to Sol!
+your flagship flew home to Sol!
 
 #(Wait)
 WAIT 4000

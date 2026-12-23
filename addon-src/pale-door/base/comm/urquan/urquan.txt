@@ -8,9 +8,10 @@ WAIT!! That harmonic signature -- you carry true Precursor Anchor resonance!!
 Hold fire... my carapace rings clear... speak, Precursor heir!
 
 #(INIT_URQUAN_WAKE_UP)	urquan-002.ogg
-Stand down all lances! Look at that vessel's Anchor harmonics -- the Bleed cannot touch them!
-Captain... for two centuries we believed only endless quarantine could hold back the Stillness.
-Speak the Oath of the Anchor -- show us you truly came to seal the Threshold!
+Stand down all lances! Look at <% state.sis.getShipName() %>'s harmonics --
+the Bleed cannot touch them! Captain... for twenty thousand Earth years we
+believed only endless quarantine could atone for the Taalo and hold back
+the Stillness. Speak the Oath of the Anchor -- show us why you came!
 
 #(where_am_i)
 Wait -- what just happened?! Where am I?!
@@ -23,8 +24,8 @@ Our Quarantine Edicts exist to keep the Bleed contained -- and you have broken t
 Ugh... why does my head feel like it's packed with wet static?
 
 #(HURTS_BECAUSE)	urquan-004.ogg
-Your reckless intrusion threatens two centuries of Anchorite vigil!
-Do not feign confusion before a Warden of the Third Doctrine!
+Your reckless intrusion threatens twenty thousand Earth years of Anchorite
+vigil! Do not feign confusion before a Warden of the Third Doctrine!
 
 #(what_about_2_weeks)
 Hold on -- my chronometer skipped two whole weeks! Where did the time go?!
@@ -70,8 +71,8 @@ Your human metaphors are gibberish! Give me tactical facts!
 Something took over my bridge -- pure alien mind control!
 
 #(WHAT_FELT_LIKE)	urquan-010.ogg
-NO... IT CANNOT HAVE FOLLOWED US FORTY THOUSAND LIGHT-YEARS!
-TELL ME QUICKLY, HUMAN: WHAT DID THIS COMPULSION FEEL LIKE?!
+NO... THAT ANCIENT COMPULSION CANNOT HAVE FOLLOWED US ACROSS THE GULF!
+TELL ME QUICKLY, HUMAN: WHAT DID THIS PRESENCE FEEL LIKE?!
 
 #(possessed_by_devil)
 Like being possessed by a demon wearing my own voice.
@@ -151,15 +152,15 @@ Stand down and submit to Anchorite inspection!
 Whether you slipped past my sensors on low Echo, traced my footprints
 across the Drift, or brought the living Taalo Resonance Stone from Eta
 Ephemeris -- thank god one version of us finally listened instead of
-firing! Look at your hull monitor, Captain. I'm YOU -- six months out
-of phase, the timeline branch you refused to become.
+firing! Look at your hull monitor, Captain. That's <% state.sis.getShipName() %>
+six cycles out of phase -- the timeline branch you refused to become.
 
 #(SUBSEQUENT_FLEE_HUMAN)	urquan-022.ogg
 Why are you still sailing through this dying Drift, human?!
 Flee before the Void-Shards reach your Lantern!
 
 #(why_flee)
-You're my future Vanguard Mk II?! How did you get trapped in this mirror loop?
+That's my own <% state.sis.getShipName() %>?! How did you get trapped in this mirror loop?
 
 #(FLEE_BECAUSE)	urquan-023.ogg
 By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and
@@ -175,27 +176,28 @@ How do I break the loop permanently when I dive into Under-Space?
 #(HAPPENS_NOW)	urquan-024.ogg
 Shatter Abyssal Tethers Alpha, Beta, and Gamma inside Under-Space, then
 fly to the True Threshold Heart at 500.0 by 615.0. And listen closely:
-if you visited Stone-Speaker Korrath at Eta Ephemeris, check Under-Space
-coordinates 500.0 by 540.0 first! The Last Living Precursor waits in the
-Amber Sanctuary with a fourth path -- THE PRECURSOR ACCORD -- that heals
-the Pale Door without sacrificing either realm!
+if you visited Stone-Speaker Korrath at Eta Ephemeris, steer to Under-Space
+500.0 by 540.0 first! Archon Vael-Orr waits in the Amber Sanctuary with a
+fourth path -- THE PRECURSOR ACCORD. If the hinge still needs a living
+anchor so you can fly home... well, I'm already out of phase with time.
 
 #(what_about_you)
 What happens to you -- my mirror hull -- once I leave Alpha Plumbline?
 
 #(ABOUT_US)	urquan-025.ogg
 I can either drop the Spire projection cleanly and dissolve into starlight
-with +2,000 RU of loop telemetry -- OR synchronize our timelines right now
-and I will align our phases, transfer +2,500 RU, and lock onto your
-wing as an allied Under-Space Escort all the way to the True Heart!
+with 2,000 RU of loop telemetry -- OR synchronize our timelines right now
+so I align our phases, transfer 2,500 RU, and fly on <% state.sis.getShipName() %>'s
+wing all the way into Under-Space. If Vael-Orr needs someone to take the
+Anchor Watch at the end, I'll take it gladly.
 
 #(bye_wars_over)
-Standing down weapons, Mirror Reyes. I'll quiet the Precursor core the right way.
+Standing down weapons, Mirror. I'll quiet the Precursor core the right way.
 
 #(GOODBYE_WARS_OVER)	urquan-026.ogg
-Good flying, quiet me. Transmitting +2,000 RU and dropping the Spire
-projection now -- zero shots fired. Give Laleel, Krag, and the Cult
-my regards before you flip the switch downstairs!
+Good flying, quiet me. Transmitting two thousand RU of loop telemetry and
+dropping the Spire projection now -- zero shots fired. Give Laleel, Krag,
+and the Cult my regards before you flip the switch downstairs!
 
 #(SEND_MESSAGE)	urquan-027.ogg
 AUTOMATED IRON PENITENT CORDON BEACON -- RECORDED EDICT:
@@ -237,7 +239,7 @@ Your crew shall be spared -- they merely obeyed orders.
 Yet a captain who breaches the Threshold quarantine without Anchor proof must answer in full!
 
 #(i_wont_surrender)
-Not a chance! The Vanguard answers to no quarantine!
+Not a chance! <% state.sis.getShipName() %> answers to no quarantine!
 
 #(BAD_CHOICE)	urquan-035.ogg
 Then you share the folly of every loud fool who fed the Bleed.
@@ -296,7 +298,7 @@ You're as stubborn as the Ur-Quan back in Orion, aren't you?
 Should you break the Threshold, human, our long vigil will end -- and the Iron Penitents will know peace.
 
 #(OUT_TAKES) urquan-043.ogg
-By the Third Doctrine -- the Path of the Anchor -- we endure in solemn bronze vigilance!
-...Honestly though, do you know how itchy this iron penance collar gets after two centuries?
-And nobody ever brings moisturizer to the Threshold Watch! I'm telling Laleel I want a raise!
+Twenty thousand Earth years of iron penance have ended at last, Captain of
+<% state.sis.getShipName() %>. The Path of the Anchor is fulfilled -- and
+our dreadnoughts stand beside free worlds by choice, never again by chain.
 

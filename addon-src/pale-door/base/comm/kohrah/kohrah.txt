@@ -2,14 +2,14 @@
 A psychic echo?! Useless! You cannot compel the Stillness -- there is no mind left here to bend!
 
 #(HELLO_AND_DIE_1)	kohrah-001.ogg
-WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF STATIC
-LULLABY, SHATTERED BY THE SA-MATRA VETERAN! Laleel's little amber
-nightlight cannot hide how loudly Vanguard Mk II rings across the Drift!
+WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF STATIC LULLABY,
+SHATTERED BY THE SA-MATRA VETERAN! Laleel's amber nightlight cannot hide
+how loudly <% state.sis.getShipName() %> rings across the Drift!
 
 #(HELLO_AND_DIE_2)	kohrah-002.ogg
 EVERY WEAPON YOU BOLT ONTO THAT HULL SHOUTS YOUR COORDINATES INTO THE
-AMBER GRAVEYARD! Look closely at the ancient Arilou skiffs frozen in
-our walls, Captain Reyes -- soon Vanguard Mk II joins the collection!
+AMBER GRAVEYARD! Look closely at the ancient Arilou skiffs frozen in our
+walls, Captain -- soon <% state.sis.getShipName() %> joins the collection!
 
 #(HELLO_AND_DIE_3)	kohrah-003.ogg
 AN ABYSSAL TETHER GUARDIAN STANDS BEFORE YOU! Destroy our Void-Shards
@@ -22,7 +22,7 @@ Do not struggle against the Bleed, Captain. Forgetting is not pain -- forgetting
 Every star you chart only delays the quiet. Let our hush-nova silence your engines.
 
 #(HELLO_AND_DIE_6)	kohrah-006.ogg
-Your Vanguard hums with old Precursor defiance. We erased their cities; we shall smooth your hull too.
+Your <% state.sis.getShipName() %> hums with old Precursor defiance. We erased their cities; we shall smooth your hull too.
 
 #(HELLO_AND_DIE_7)	kohrah-007.ogg
 Why fight to reopen a Long Door Home when silence waits right here?
@@ -32,8 +32,8 @@ Step into the Still Zone, small noise. You will not even miss your name.
 
 #(HELLO_SAMATRA)	kohrah-009.ogg
 ALL THREE ABYSSAL TETHERS HAVE FALLEN! STAND BEFORE THE THRESHOLD HEART
-AND DECIDE, CAPTAIN REYES: SEAL THE PALE DOOR FOREVER, OR REWRITE THE
-SIPHON BEFORE THE SILENCE CLAIMS EVERY STAR ON YOUR CHART!
+AND DECIDE, CAPTAIN OF <% state.sis.getShipName() %>: SEAL THE PALE DOOR
+FOREVER, OR REWRITE THE SIPHON BEFORE SILENCE CLAIMS EVERY STAR!
 
 #(WE_KILL_ALL_1)	kohrah-010.ogg
 The Iron Penitent cordon has fallen silent at last.
@@ -116,7 +116,7 @@ We're breaking contact. Somehow, we will seal the Threshold!
 We won't go quiet, Stillness. Not today!
 
 #(bye_frenzy_3)
-Keep talking -- we'll answer you with the Five Harmonic Anchors!
+Keep talking -- we'll answer you with a Fused Harmonic Core!
 
 #(bye_frenzy_4)
 Signing off. Your Pale Silence ends here!
@@ -134,7 +134,7 @@ Every chord you strike will fade into blank white glass.
 Rest, noisy traveler. Forget your way back to Sol.
 
 #(threat_1)
-Come near the Vanguard and we'll shatter your Void-Shard to dust!
+Come near <% state.sis.getShipName() %> and we'll shatter your Void-Shard to dust!
 
 #(RESISTANCE_IS_USELESS_1)	kohrah-026.ogg
 A hundred Precursor fleets and a thousand Drift civilizations made that exact boast.
@@ -163,14 +163,13 @@ A simpler answer for a simple spark: be quiet.
 Wait -- what you are doing to the Drift is wrong! Why do you do this thing?
 
 #(RESPONSE_TO_KEY_PHRASE)	kohrah-030.ogg
-THE QUESTION... the ancient chord... spoken in the old cadence.
-Human, two hundred thousand years ago the Precursors stood at the rim of the Threshold
-and asked that exact question before they fled down their Rainbow Trail.
-Listen once, spark, and hear the truth Caretaker Laleel never dared tell you.
-Below is not hatred. Below is the oldest silence in creation -- the deep floor beneath
-QuasiSpace where nothing aches, nothing remembers betrayal, and nothing ever burns.
-When the Precursors tore open QuasiSpace highways overhead, their bright, restless thoughts
-rained down upon us like scalding sparks. We did not climb upward out of malice.
+THE QUESTION... the ancient chord... spoken in the old cadence. Human,
+two hundred and fifty thousand Earth years ago the Precursors stood at the
+rim of the Threshold and asked that exact question before they sealed the
+door from inside. Listen once, spark, and hear the truth Laleel never dared
+tell you. Below is not hatred. Below is the oldest silence in creation --
+where nothing aches and nothing burns. When bright minds tore open
+QuasiSpace highways overhead, their clamor rained down like scalding sparks.
 We reached upward to close the noisy ceiling.
 
 #(why_do_you_destroy)
@@ -199,7 +198,7 @@ Then how did you turn proud Ur-Quan dreadnoughts into your Void-Shards?
 
 #(YOU_DIE)	kohrah-034.ogg
 Because no species in the galaxy ever screamed louder than the Ur-Quan.
-Centuries ago, their expeditionary vanguard followed a Precursor distress beacon into the Pale Drift.
+Centuries ago, their expeditionary <% state.sis.getShipName() %> followed a Precursor distress beacon into the Pale Drift.
 Even free of their ancient slave-masters, every Ur-Quan carried scars of the Excruciator --
 twenty millennia of phantom agony coiled inside their minds, driving them mad with terror.
 When their forward scouts approached the Threshold rift, the Voice of Below whispered one promise:
@@ -213,13 +212,11 @@ choosing eternal suffering over peace. Tell me, noisy human -- which half was tr
 I understand now... and it's still a lie. We're leaving.
 
 #(THEN_DIE)	kohrah-035.ogg
-No -- hear the final chord before your hull falls silent.
-The widening gap pulled your Precursor-rebuilt ship forty thousand light-years across
-the Pale Door because human minds are raw, stubborn, and messy -- full of grief you refuse to drop,
-loves you refuse to forget, and music that scrapes against Below like jagged glass.
-They called you a weapon. We see you as a creature thrashing in a fever, terrified of sleep.
-You have heard the truth of the Threshold, Captain.
-Now let our Void-Shards cool your fever forever.
+No -- hear the final chord before your hull falls silent. The widening gap
+pulled <% state.sis.getShipName() %> across the Pale Door because human
+minds are raw, stubborn, and messy -- full of grief you refuse to drop and
+music that scrapes against Below like jagged glass. Now let our Void-Shards
+cool your fever forever.
 
 #(what_are_you_hovering_over)
 What are those floating shards of white glass orbiting behind you?
@@ -261,17 +258,16 @@ Nothing you carry has value except the silence you will leave behind.
 What if we swear to leave the Pale Drift and never return?
 
 #(PLEADING_IS_USELESS_3)	kohrah-041.ogg
-To fly back through the Pale Door and carry your noisy clamor across forty thousand light-years?
+To fly back through the Pale Door and carry your noisy clamor home to Sol?
 Never. The Threshold will not rest until the doorway itself goes quiet.
 
 #(plead_4)
 We're not your enemies! The Iron Penitents are the ones fighting you!
 
 #(PLEADING_IS_USELESS_4)	kohrah-042.ogg
-You are right -- you are not an enemy. You are a spark drifting over dry grass.
-Small today, almost harmless... yet if a single human static-seed takes root in the Drift,
-the Five Anchors could sing again and wake every sleeping world.
-So we snuff the spark now.
+You are right -- you are not an enemy. You are a spark drifting over dry
+grass. Small today, almost harmless... yet if one human mind re-tunes the
+Pale Door, every sleeping world wakes in clamor. So we snuff the spark now.
 
 #(bye)
 We've heard enough of your lullaby. Prepare for combat!
@@ -284,8 +280,7 @@ The Lantern has gone dark. The Pale Drift is quiet at last -- and through the op
 a gentle hush begins to drift toward Sol...
 
 #(OUT_TAKES) kohrah-045.ogg
-Hush, noisy spark. Lay down your memory and rest in mirror-flat quiet...
-Wait -- who left a coffee mug inside my obsidian geometric halo?!
-CUT! CUT! Do you have any idea how hard it is to sound like an eldritch void
-when Scout Clench keeps sneezing on the soundstage?!
+The threshold stills... not in annihilation, nor in clamor, but in
+counter-phase. Carry your stubborn spark back beyond the glass, Captain of
+<% state.sis.getShipName() %>. Beneath the floor, silence waits without haste.
 

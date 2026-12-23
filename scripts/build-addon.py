@@ -108,7 +108,7 @@ FALLBACK_REPLACEMENTS = [
     (r"\bSpathiwa\b", "Spathi Refuge"),
     (r"\bFwiffo\b", "Scout Clench"),
     (r"\bUnzervalt\b", "Lantern Prime"),
-    (r"\bVindicator\b", "Vanguard"),
+    (r"\bVindicator\b", "<% state.sis.getShipName() %>"),
     (r"\bRosy Sphere\b", "Tuning Matrix"),
     (r"\bClear Spindle\b", "Crystal Spindle"),
     (r"\bAqua Helix\b", "Resonance Helix"),
@@ -537,6 +537,7 @@ def build_dialogues(z: zipfile.ZipFile):
         wave8_silent_hull,
         wave9_wonders_hulls,
         wave11_mirror_taalo_precursor,
+        wave12_canon_pass,
     )
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
@@ -557,6 +558,8 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave9_wonders_hulls.WAVE9_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS:
             overrides.update(wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave12_canon_pass.WAVE12_DIALOGUE_OVERLAYS:
+            overrides.update(wave12_canon_pass.WAVE12_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")
@@ -571,7 +574,7 @@ def build_dialogues(z: zipfile.ZipFile):
             # Estimate rendered length of <% comm.* %> using its prime star-name arg
             def _sub(m):
                 q = re.findall(r'"([^"]+)"', m.group(1))
-                return q[0] if q else "Vanguard"
+                return q[0] if q else "Vindicator"
             return len(re.sub(r"<%([^%]+)%>", _sub, s))
 
         def wrap_comm_npc_subtitles(body: str, max_vis: int = 106) -> str:
@@ -621,6 +624,9 @@ def build_dialogues(z: zipfile.ZipFile):
             else:
                 new_body = normalize_outside_lua(orig_body.strip("\n"))
 
+            # v0.20 Canon Pass: replace any lingering Vanguard / Captain Reyes with dynamic ship name / Captain
+            new_body = wave12_canon_pass.normalize_ship_and_captain_refs(new_body)
+
             # Never produce "Captain Captain" when the player names themselves "Captain"
             new_body = re.sub(
                 r"\bCaptain\s+<%[^%]*getCaptainName\s*\(\s*\)[^%]*%>",
@@ -641,7 +647,7 @@ def build_dialogues(z: zipfile.ZipFile):
                 assert call.startswith("<%") and call.endswith("%>"), (
                     f"{rel_path} #{tag}: malformed Lua call {call!r}"
                 )
-            # Intentional spoiler-free early-game tags where vanilla SC2 coordinate dumps are removed
+            # Intentional spoiler-free early-game tags & replaced obsolete SC2 plot targets
             ALLOW_DROP_PLOT_TAGS = {
                 ("base/comm/spathi/spathi.txt", "SORRY_ABOUT_THAT"),
                 ("base/comm/spathi/spathi.txt", "ABOUT_OTHER_RACES"),
@@ -660,6 +666,14 @@ def build_dialogues(z: zipfile.ZipFile):
                 ("base/comm/arilou/arilou.txt", "ABOUT_PORTAL"),
                 ("base/comm/arilou/arilou.txt", "ABOUT_TPET"),
                 ("base/comm/arilou/arilou.txt", "PORTAL_AGAIN"),
+                # v0.20 Canon Pass: obsolete 3-crystal / Mycon-trap / Flare-Stabilizer plot links
+                ("base/comm/supox/supox.txt", "TAKE_ULTRON"),
+                ("base/comm/supox/supox.txt", "ANCIENT_RHYME"),
+                ("base/comm/syreen/syreen.txt", "ABOUT_HOMEWORLD"),
+                ("base/comm/syreen/syreen.txt", "OK_FOUND_VAULT"),
+                ("base/comm/syreen/syreen.txt", "HELLO_AFTER_AMBUSH_1"),
+                ("base/comm/syreen/syreen.txt", "OK_REPEAT_PLAN"),
+                ("base/comm/chmmr/chmmr.txt", "DANGER_TO_US"),
             }
             if (
                 rel_path != "base/comm/melnorme/melnorme.txt"

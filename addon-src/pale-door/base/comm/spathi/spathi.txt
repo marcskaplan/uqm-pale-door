@@ -8,11 +8,11 @@ I thought you were one of those silent dark ships from out past the rim!
 Hold on -- who are you and how did a Spathi end up out here?
 
 #(I_FWIFFO)	spathi-001.ogg
-I am Scout Clench, Third-Class Rear-Guard Lookout! Years ago my patrol
-was fleeing an Ur-Quan rumor when our whole retreat convoy tumbled
-through an odd shimmer in space and came out forty thousand light-years
-from Spathiwa! My cousins left me out here as a lookout, my drive died,
-and I've been hiding behind this rock ever since!
+I am Scout Clench, Third-Class Rear-Guard Lookout! Years ago my patrol was
+fleeing an Ur-Quan rumor when our retreat convoy tumbled through an odd
+shimmer in space and came out clear across the galaxy from Spathiwa! My
+cousins left me out here as a lookout, my drive died, and I've been hiding
+behind this rock ever since!
 
 #(hi_there)
 Relax, little ship -- we're human! We just came through the Pale Door from Orion!
@@ -71,10 +71,10 @@ Enough talk -- battle stations!
 Sneak-attacking a lone explorer doesn't earn mercy out here, Clench!
 
 #(CLUTCH_MAVEN)	spathi-007.ogg
-My clutch maven warned me about days like this before I even grew my eye-stalks:
-'Clench,' she said, 'if you get flung forty thousand light-years from home and cornered
-by a giant Precursor dreadnought, slam the panic button, launch ALL the rear torpedoes,
-and pray you get lucky!'
+My clutch maven warned me about days like this before I even grew my
+eye-stalks: 'Clench,' she said, 'if you get flung clear across the galaxy
+and cornered by a giant Precursor dreadnought, slam the panic button,
+launch ALL the rear torpedoes, and pray you get lucky!'
 
 #(you_may_live)
 Relax, Clench -- we're not monsters. You can live.
@@ -121,11 +121,11 @@ tripwire lookout... and naturally, they rigged the straws so I lost!
 So your cousins left you posted on Quiet Rim to watch The Lantern?
 
 #(WHEN_URQUAN_ARRIVED)	spathi-014.ogg
-Don't look at me, Captain! My scout pod stumbled out here years ago
-looking for the safest hiding spot in the galaxy -- and then YOUR
-rebuilt Precursor Vanguard tore straight through the Pale Door alone!
-Even that eerie Arilou waystation -- The Lantern -- was ALREADY sitting
-out here waiting in the dark for centuries! What are they guarding?!
+Don't look at me, Captain! My scout pod stumbled out here years ago looking
+for the safest hiding spot in the galaxy -- and then <% state.sis.getShipName() %>
+tore straight through the Pale Door alone! Even that eerie Arilou waystation
+-- The Lantern -- was ALREADY sitting out here for fifty thousand Earth
+years! What are they guarding?!
 
 #(where_are_urquan)
 Have you seen any Ur-Quan or hostile patrols out here?
@@ -250,7 +250,7 @@ Whereas flying right behind YOUR enormous, heavily armed Precursor flagship...
 now THAT sounds statistically survivable!
 
 #(join_us)
-Come on, Clench -- fly escort with the Vanguard. You'll be way safer with us!
+Come on, Clench -- fly escort with <% state.sis.getShipName() %>. You'll be way safer with us!
 
 #(WILL_JOIN)	spathi-029.ogg
 Wait -- you'll let me fly behind your big armored Precursor hull where nothing can sneak up on me?!
@@ -288,7 +288,7 @@ You're even scarier than what's hiding past the rim, Captain!! Engaging maximum 
 closing BOTH eyes, and spamming every single rear homing torpedo I have!!
 
 #(INIT_ANGRY_HELLO_SPACE)	spathi-036.ogg
-YIKES!! It's the trigger-happy human from the Vanguard!! Why are you shooting at US
+YIKES!! It's the trigger-happy human from <% state.sis.getShipName() %>!! Why are you shooting at US
 when there are actual terrifying monsters prowling the outer stars?!
 
 #(SUBSEQUENT_ANGRY_HELLO_SPACE)	spathi-037.ogg
@@ -306,7 +306,7 @@ Hello again, loud human! Seen any terrifying ghost ships we should avoid today?
 Hello, brave human shield -- er, friend! Keeping the scary neighbors busy for us?
 
 #(SUBSEQUENT_FRIENDLY_HELLO_SPACE)	spathi-041.ogg
-...NO! Don't hit the Panic Button, you idiot, it's our human friend from the Vanguard!!
+...NO! Don't hit the Panic Button, you idiot, it's our human friend from <% state.sis.getShipName() %>!!
 Oh -- is the comm live?! Hello Captain! Everything's totally calm and brave over here!
 
 #(INIT_ALLIED_HELLO_SPACE)	spathi-042.ogg
@@ -410,7 +410,7 @@ and cranked their orbital warning buoys to 400 percent power to fake a huge terr
 Plus we never, EVER answer creepy whispers from the dark. Works like a charm!
 
 #(tell_us_about_you)
-How are the Spathi holding up forty thousand light-years from Spathiwa?
+How are the Spathi holding up so far from Spathiwa?
 
 #(ABOUT_US)	spathi-057.ogg
 Surprisingly well, once we bolted twelve extra locks onto our airlocks!
@@ -508,5 +508,5 @@ Fly brave, Captain -- we'll cheer loudly from three sectors back!
 AAAH!! Fine! If you must know, my vanished cousins hid near an <% comm.getColor("Orange", "spathi") %> star! Now let me run away!
 
 #(join_us_nomad)
-You're way safer flying wing with the Vanguard -- join our fleet, Clench!
+You're way safer flying wing with <% state.sis.getShipName() %> -- join our fleet, Clench!
 

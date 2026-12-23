@@ -339,7 +339,8 @@ SpathiOnPluto (RESPONSE_REF R)
 		DrawSISMessage ("MIRROR CLUE: CLENCH SIGHTING!");
 		NPCPhrase (ABOUT_OTHER_RACES);
 		snprintf (detail, sizeof detail,
-				"\nWait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black Vanguard Mk II rocketed past Quiet Rim yelling into a dead channel!\nSame hull ID, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!");
+				"\nWait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black %s rocketed past Quiet Rim yelling into a dead channel!\nSame Vindicator-class hull, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!",
+				GLOBAL_SIS (ShipName));
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 	else if (PLAYER_SAID (R, join_us))

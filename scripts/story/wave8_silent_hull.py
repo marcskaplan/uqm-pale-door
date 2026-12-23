@@ -23,9 +23,10 @@ WAVE8_LANDER_OVERLAYS = {
         (
             "---- WITNESS LOG A2 -- PRECURSOR SALVAGE INTERCEPT ----\n"
             "Encrypted Androsynth telemetry piggybacked on Warden 44-Null:\n"
-            "'Why did the Arilou panic five years after the Sa-Matra fell? Because\n"
-            "Earth salvaged the wrecked Vanguard with Precursor relics and sent the\n"
-            "veteran captain into the widening gap -- and Laleel waited with a net.'"
+            "'Why did the Arilou panic five Earth years after the Sa-Matra fell?\n"
+            "Earth salvaged the wrecked Vindicator hull with Precursor relics and\n"
+            "sent the war's veteran captain into the widening gap -- right into\n"
+            "Laleel's waiting watch.'"
         ),
         (
             "---- ARCHIVIST VANCE -- DETECTIVE BOARD CALLOUT ----\n"
@@ -41,7 +42,7 @@ WAVE8_LANDER_OVERLAYS = {
             "FATIGUE BLACK BOX 2 RECOVERED! Two clashing feeds share this tape:\n"
             "FEED 1 (ARILOU LONG-WATCH DISPATCH): 'CRITICAL BREACH! THE\n"
             "SA-MATRA NOVA CRACKED THE QUASISPACE FLOOR! KEEP THE LANTERN\n"
-            "NIGHTLIGHT STEADY -- IF THE HUMAN VANGUARD CROSSES, STAND WATCH!'\n\n"
+            "NIGHTLIGHT STEADY -- IF THE HUMAN PRECURSOR SHIP CROSSES, WATCH!'\n\n"
             "FEED 2 (KRAG AUDIT MEMO 99-B): 'THE STATIC CULT VIOLATED SECTION 4\n"
             "OF THE RIFT MAINTENANCE ACCORD! SHUTTING OFF THE SIPHON ABRUPTLY\n"
             "CRUSHES THE FRONTIER LIKE A TIN CAN!'\n"
@@ -69,13 +70,13 @@ WAVE8_LANDER_OVERLAYS = {
     ],
     "base/lander/energy/urquanbase.txt": [
         (
-            "---- SHADOW MIRAGE UNMASKED -- MIRROR VANGUARD MK II ----\n"
+            "---- SHADOW MIRAGE UNMASKED -- YOUR MIRROR HULL ----\n"
             "THE DARK SPIRE AT ALPHA PLUMBLINE JUST SHATTERED LIKE HEAT SHIMMER\n"
-            "-- REVEALING A FUTURE ECHO OF YOUR OWN VANGUARD MK II TRAPPED IN A\n"
-            "CAUSAL LOOP FROM TRYING TO FORCE THE PALE DOOR SHUT FROM INSIDE!\n\n"
-            "STEALTH NOTE: ENTERING ALPHA PLUMBLINE WITH ECHO 3 OR LOWER (STRIP\n"
-            "LOUD WEAPONS OR MOUNT STEALTH DAMPERS AT THE LANTERN) CALMS YOUR\n"
-            "MIRROR SELF FOR PEACEFUL DIALOGUE AND +2,000 RU WITHOUT COMBAT!\n\n"
+            "-- REVEALING A FUTURE ECHO OF YOUR OWN VINDICATOR-CLASS FLAGSHIP\n"
+            "TRAPPED IN A LOOP FROM TRYING TO FORCE THE PALE DOOR SHUT!\n\n"
+            "STEALTH NOTE: ENTERING ALPHA PLUMBLINE ON LOW ECHO (STRIP LOUD\n"
+            "WEAPONS OR MOUNT STEALTH DAMPERS AT THE LANTERN) CALMS YOUR\n"
+            "MIRROR SELF FOR PEACEFUL PARLEY WITHOUT A SINGLE SHOT FIRED!\n\n"
             "NOW ACTIVATE PORTAL SPAWNER 2 (ABYSSAL SIPHON) IN HYPERSPACE, BREAK\n"
             "TETHERS ALPHA-BETA-GAMMA, AND CHOOSE YOUR PHILOSOPHY AT THE HEART!"
         ),
@@ -92,7 +93,7 @@ WAVE8_LANDER_OVERLAYS = {
             "The Iron Penitent Quarantine Patrol is cleared and the violet ORZ\n"
             "PHASE MEMBRANE rises from the Under-Space Door! The Orz are in\n"
             "hilarious cosmic panic over your Sa-Matra signature -- calling your\n"
-            "Mirror Vanguard Mk II a forbidden *DOUBLE CAMPER* who broke every\n"
+            "Mirror flagship a forbidden *DOUBLE CAMPER* who broke every\n"
             "safety rule of *BELOW*!\n\n"
             "DELIVER THIS MEMBRANE + 2 CONFLICTING BLACK BOXES TO ARCHIVIST\n"
             "VANCE AT ECHO VAULT TO FORGE PORTAL SPAWNER 2 (ABYSSAL SIPHON)!"
@@ -377,9 +378,9 @@ FACTION_EPILOGUES = [
                 "frame": 0,  # epilogue-000.png (Laleel's Seal bespoke painting!)
                 "tfc": "D89838",
                 "beats": [
-                    ("The Pale Door sealed shut behind\nyou -- cutting off the road back\nto Sol, forty thousand LY away.", 4000),
-                    ("For the first time in two hundred\nyears, Caretaker Laleel clicked\nThe Lantern's nightlight off.", 4000),
-                    ("'No more drafts, Captain.'\nAcross the Drift, every dimmed\nstar flared back to warm gold.", 4000),
+                    ("The Pale Door sealed shut behind\nyou -- cutting off the road back\nto Sol across the gulf forever.", 4000),
+                    ("For the first time in fifty\nthousand Earth years, Laleel\nclicked The Lantern's light off.", 4000),
+                    ("'No more drafts, Captain.'\nAcross the rim, the creeping\nDrifting Silence halted for good.", 4000),
                 ],
             },
             {
@@ -413,7 +414,7 @@ FACTION_EPILOGUES = [
                 "tfc": "E06820",
                 "beats": [
                     ("It was loud. It was messy. Three\npressure valves blew sparks across\nQuasiSpace -- AND IT HELD.", 4000),
-                    ("Within a month, Korrak barges,\nEarth freighters, and Veshari\nbells queued at Toll Gate One.", 4000),
+                    ("Within a cycle, Korrak barges,\nEarth freighters, and Veshari\nbells queued at Toll Gate One.", 4000),
                     ("Krag sent you a barrel of foundry\ncider, a Section 4 Compliance\nWaiver, and an invoice for fuel.", 4000),
                 ],
             },
@@ -421,7 +422,7 @@ FACTION_EPILOGUES = [
                 "frame": 4,  # epilogue-004.png (Coalition Crossing Home)
                 "tfc": "50A8E8",
                 "beats": [
-                    ("Your Precursor core fell silent,\nthe Amber Graveyard steadied, and\nVanguard Mk II flew home to Sol!", 4000),
+                    ("Your Precursor core fell silent,\nthe Amber Graveyard steadied, and\nyour flagship flew home to Sol!", 4000),
                     ("Not a spotless miracle -- just a\nworking, tariff-laden bridge kept\nrunning by stubborn engineers.", 4200),
                 ],
             },
@@ -456,10 +457,11 @@ FACTION_EPILOGUES = [
                 "frame": 4,  # epilogue-004.png (Coalition Quiet Voyage)
                 "tfc": "80B0C0",
                 "beats": [
-                    ("Even the Orz stopped complaining\nabout forbidden *double campers*,\nand all twelve quiet stars woke.", 4000),
-                    ("When Vanguard Mk II drifted back\ntoward Sol on silent baffles, the\nquiet below finally felt like peace.", 4200),
+                    ("Even the Orz stopped complaining\nabout *double campers*, and the\nDrifting Silence stopped spreading.", 4000),
+                    ("When your flagship drifted back\ntoward Sol on silent baffles, the\nquiet below finally felt like peace.", 4200),
                 ],
             },
         ],
     },
 ]
+

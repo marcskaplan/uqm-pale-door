@@ -1,0 +1,58 @@
+# *UQM: Beyond the Pale Door* — Authoritative Canon Sheet (v0.20+)
+
+This document is the **single source of truth** for story, timeline, factions, relics, and endings. Every dialogue line, cutscene, planetary report, README, and walkthrough MUST agree with this sheet. Enforced automatically by `scripts/dump-merged-dialogue.py`.
+
+---
+
+## 1. Timeline & Calendar (`AY 51725`)
+
+- **No Earth calendar years in-world** (`2155`, `2159` are NEVER used in dialogue, cutscenes, or the ship HUD).
+- **Relative to Earth history (oblique):** You crossed the Pale Door **five Earth years to the day after the Sa-Matra exploded** — respecting whatever year a player finished *Star Control II*.
+- **Time runs differently in the Pale Drift:** Forty thousand light-years across the rift, Earth chronometers scramble on transit (**`CLK ??·????`** on the ship HUD before docking at The Lantern).
+- **The Arilou Drift Calendar (`AY 51725`):** The Arilou Watchers have kept station in the Pale Drift for **over 50,000 Earth years**. When Caretaker Laleel docks your ship at The Lantern, she syncs your chronometer to **Arilou Year `AY 51725`** (HUD format `AY51725·048`, advancing day-by-day to `AY51726·001`, etc.).
+- **Precursor timescale:** **250,000 Earth years ago**, the Precursors' QuasiSpace traffic woke the Stillness; they built the **Pale Door** as a lock and stepped into Under-Space as living anchors. *(Never `200,000` or `a million years`.)*
+- **Iron Penitent timescale:** **20,000 Earth years ago**, an Ur-Quan fleet — still carrying the Dnyarri/Taalo guilt — followed a Precursor distress beacon into the Drift and swore the Path of the Anchor. *(Never `two centuries`.)*
+
+---
+
+## 2. The Flagship & Player Identity
+
+- **Ship Model:** A rebuilt **Vindicator-class Precursor hull**, salvaged from the shattered *Vindicator* wreck and braced with recovered Precursor ribs.
+- **Ship Name:** Always the **player's chosen ship name** — `<% state.sis.getShipName() %>` in comm dialogue and `GLOBAL_SIS(ShipName)` in engine strings (defaulting to `Vindicator`, customizable at New Game). Never hardcode `"Vanguard"` or `"Vanguard Mk II"` in dialogue.
+  - *Neural Voice TTS rule:* Spoken audio renders `<% state.sis.getShipName() %>` neutrally as `"your flagship"` / `"the flagship"` so subtitles show the exact custom name the player chose without spoken-name mismatches.
+- **Why you crossed alone:** You were chosen as captain for your veteran experience against the Ur-Quan and the Sa-Matra when a widening rift opened in the wasteland where the Sa-Matra fell. Your ship was pulled across alone and the Pale Door snapped shut behind you.
+
+---
+
+## 3. Core Cosmology & The Single Twist
+
+| Pillar | Single Canonical Truth |
+| :--- | :--- |
+| **What the Stillness is** | An ancient, once-dormant intelligence **Below** QuasiSpace. 250,000 Earth years ago, heavy Precursor QuasiSpace traffic rained down like scalding sparks and woke it. It seeks to hush loud minds into mirror-flat silence — and even offers genuine respite to the traumatized Ur-Quan. |
+| **Why it is expanding NOW** | Five Earth years ago, the **Sa-Matra explosion** cracked the outer hinge of the Precursors' Pale Door lock. |
+| **Who pulled you through** | **Your future self (the Mirror)** — from a failed timeline where you reached the Heart and chose wrong — forced the Pale Door open backward through the rift to give you a second chance, while **Archon Vael-Orr's** dying Anchor Lock caught your Precursor-ribbed hull. |
+| **The Lantern & Caretaker Laleel** | An Arilou waystation anchored in the Pale Drift for **over 50,000 Earth years** — already here long before you arrived. Laleel's secret guilt (Order `44-Null`, stamped onto your old *Vindicator* bridge signet pulled from the Amber Graveyard): she saw the hinge cracking after the Sa-Matra blast and sealed the report instead of warning Earth. |
+| **Trader Krell (Melnorme)** | A **local Deep-Rim Melnorme Directorate** trader (never "stranded"). His Guild spans multiple spiral arms — explained **once** (`KNOW_BECAUSE`). He is strictly a **pure buyer** of rare anomalous world surveys and does not know where or how many exist. |
+| **Living Taalo & Eta Ephemeris** | One surviving Taalo Ark sleeps at **Eta Ephemeris**, guarded by guilt-ridden Iron Penitents. There is **one** Taalo relic — the **Taalo Resonance Stone** (no duplicate Stillness Ward / Orz Membrane clutter). |
+| **Under-Space & The Tethers** | The Precursors' anchor vault beneath QuasiSpace, where Archon **Vael-Orr** (the Last Living Precursor) is fading into the Amber Graveyard. The three **Silence Tethers** pin the corrupted lock; breaking them opens access to the True Threshold Heart. |
+| **Single Main Campaign** | **Dead Relay → Krag & Static Cult Lullaby → Veshari Tuning Matrix & Harmonic Core → Lattice Architects (2 Rainbow Beacons) → Vance & Abyssal Siphon (2 Fatigue Black Boxes + Orz Phase Key) → Alpha Plumbline Mirror Reveal → Under-Space Tethers & True Heart.** *(Purged: Five Harmonic Anchors, 3-Crystal Great Chime, Flare Stabilizer, Mycon spore trap, Escape Pod finale, Eleventh Rainbow World tease, "Un-Erased Captain" docstring.)* |
+
+---
+
+## 4. Earned Endings (v0.21)
+
+Every ending requires prior campaign choices and carries a real bittersweet cost:
+
+| Ending | Unlock Requirement | Bittersweet Price |
+| :--- | :--- | :--- |
+| **Laleel's Seal** | Confronted Laleel with the Vindicator Signet (`PD8_LALEEL_RELIC_SHOWN`) — or fallback if no other philosophy is unlocked | The Pale Door locks permanently; the Drift is safe, yet you and your crew never return to Sol. |
+| **Krag's Controlled Bleed-Off** | Recovered the Dead Relay coolant log (`PD5_CLUE_RELAY_LOG`) or struck Krag's deal (`PD5_KRAG_BLACKMAIL`) | Opens a messy, tariffed trade bridge home to Sol, yet the Stillness continues seeping and dimmed frontier stars remain dark. |
+| **Static Cult's Lullaby** | Peacefully decoded the Static Cult Jammer (`PD5_JAMMER_DECODED`, tower intact) | Brokers a dreaming truce with Below; the Drift survives, yet only quiet low-Echo vessels may cross HyperSpace. |
+| **The Precursor Accord** | **All four:** Met Archon Vael-Orr (`PD11_PRECURSOR_MET`) **+** Healed Iron Penitents with the Taalo Stone (`PD11_TAALO_URQUAN_HEALED`) **+** Synchronized Mirror Wingman (`PD11_MIRROR_ALLIED`) **+** Moral Clock ≤ 6 dimmed stars | **Your Mirror self takes Archon Vael-Orr's place as the living Under-Space Anchor.** Vael-Orr rests, the Pale Door heals cleanly, and YOUR flagship flies home — because a version of you chose to stay behind forever. |
+
+The **Dynamic Epilogue** (`Victory()` in `fmv.c`) renders personalized summary cards after the ending slides reflecting:
+1. Your custom flagship name (`GLOBAL_SIS(ShipName)`) and Drift date (`AY 51725+`)
+2. Exact Moral Clock outcome (how many stars dimmed and stayed dark vs. spared)
+3. The Mirror's fate (Living Anchor sacrifice vs. reconciled vs. lost in the loop)
+4. Iron Penitents & Living Taalo reunion status
+5. Drift Coalition allies (Veshari, Mycelids, Androsynth Echoes / Vance, Spathi / Clench, Korrak Syndicate, Caretaker Laleel)
