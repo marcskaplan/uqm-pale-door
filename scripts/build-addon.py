@@ -238,15 +238,15 @@ def rewrite_cutscene_assets(text: str) -> str:
     """Point cutscene ANI/ANI1X/ANI4X slides and MUSIC lines to custom Pale Drift assets."""
     replacements = [
         ("base/cutscene/intro/title.ani", "addons/pale-door/base/cutscene/intro/title.ani"),
-        ("addons/mm-hd/cutscene/intro/title.ani", "addons/pale-door/base/cutscene/intro/title.ani"),
+        ("addons/mm-hd/cutscene/intro/title.ani", "addons/pale-door-hd/base/cutscene/intro/title.ani"),
         ("base/cutscene/intro/intro.ani", "addons/pale-door/base/cutscene/intro/intro.ani"),
-        ("addons/mm-hd/cutscene/intro/intro.ani", "addons/pale-door/base/cutscene/intro/intro.ani"),
+        ("addons/mm-hd/cutscene/intro/intro.ani", "addons/pale-door-hd/base/cutscene/intro/intro.ani"),
         ("base/cutscene/intro/introx.mod", "addons/pale-door/base/cutscene/intro/introx.ogg"),
         ("base/cutscene/ending/ending.ani", "addons/pale-door/base/cutscene/ending/ending.ani"),
-        ("addons/mm-hd/cutscene/ending/ending.ani", "addons/pale-door/base/cutscene/ending/ending.ani"),
+        ("addons/mm-hd/cutscene/ending/ending.ani", "addons/pale-door-hd/base/cutscene/ending/ending.ani"),
         ("base/cutscene/ending/victoryf.mod", "addons/pale-door/base/cutscene/ending/victoryf.ogg"),
         ("base/cutscene/gameover/gameover.ani", "addons/pale-door/base/cutscene/gameover/gameover.ani"),
-        ("addons/mm-hd/cutscene/gameover/gameover.ani", "addons/pale-door/base/cutscene/gameover/gameover.ani"),
+        ("addons/mm-hd/cutscene/gameover/gameover.ani", "addons/pale-door-hd/base/cutscene/gameover/gameover.ani"),
         ("base/cutscene/gameover/deathmarch.ogg", "addons/pale-door/base/cutscene/gameover/deathmarch.ogg"),
         ("base/ships/urquan/dreadnought.mod", "addons/pale-door/base/comm/urquan/urquan.ogg"),
     ]
@@ -265,7 +265,7 @@ def build_tight_intro_script() -> str:
         "#(Load fonts)\nFONT1X 0 base/fonts/starcon.fon\n\n#(Load slide font)\nFONT1X 1 base/fonts/slides.fon\n\n",
         "#(Load HD fonts)\nFONT4X 0 addons/mm-hd/fonts/starcon.fon\n\n#(Load HD slide font)\nFONT4X 1 addons/mm-hd/fonts/slides.fon\n\n",
         "#(Title card)\nFONT 0\n\n#(Title ani)\nANI1X addons/pale-door/base/cutscene/intro/title.ani\n\n",
-        "#(Title ani HD)\nANI4X addons/pale-door/base/cutscene/intro/title.ani\n\n",
+        "#(Title ani HD)\nANI4X addons/pale-door-hd/base/cutscene/intro/title.ani\n\n",
         "#(Title music)\nMUSIC addons/pale-door/base/cutscene/intro/introx.ogg\n\n",
         "#(Title fade)\nTFC 000000\n\n#(Bottom align)\nTVA B\n\n",
         "#(Draw title backdrop)\nDRAW 1\n\n#(Fade in)\nFTC 1400\n\n#(Pause)\nWAIT 400\n\n",
@@ -278,8 +278,8 @@ def build_tight_intro_script() -> str:
 
     parts.extend([
         "#(Story slides)\nFONT 1\n\n",
-        "#(Intro art pack)\nANI addons/pale-door/base/cutscene/intro/intro.ani\n\n",
-        "#(Intro art pack HD)\nANI4X addons/pale-door/base/cutscene/intro/intro.ani\n\n",
+        "#(Intro art pack)\nANI1X addons/pale-door/base/cutscene/intro/intro.ani\n\n",
+        "#(Intro art pack HD)\nANI4X addons/pale-door-hd/base/cutscene/intro/intro.ani\n\n",
         "#(Top align)\nTVA T\n\n",
     ])
     for s_idx, scene in enumerate(world.INTRO_SCENES):
@@ -306,8 +306,8 @@ def build_interlude_script(interlude: dict) -> str:
         "#(Load fonts)\nFONT1X 0 base/fonts/starcon.fon\n\n#(Load slide font)\nFONT1X 1 base/fonts/slides.fon\n\n",
         "#(Load HD fonts)\nFONT4X 0 addons/mm-hd/fonts/starcon.fon\n\n#(Load HD slide font)\nFONT4X 1 addons/mm-hd/fonts/slides.fon\n\n",
         f"#(Interlude music)\nMUSIC {interlude['music']}\n\n",
-        "#(Interlude art pack)\nANI addons/pale-door/base/cutscene/interludes/interludes.ani\n\n",
-        "#(Interlude art pack HD)\nANI4X addons/pale-door/base/cutscene/interludes/interludes.ani\n\n",
+        "#(Interlude art pack)\nANI1X addons/pale-door/base/cutscene/interludes/interludes.ani\n\n",
+        "#(Interlude art pack HD)\nANI4X addons/pale-door-hd/base/cutscene/interludes/interludes.ani\n\n",
     ]
     for p_idx, panel in enumerate(interlude["panels"]):
         frame = panel["frame"]
@@ -340,8 +340,8 @@ def build_epilogue_script(epilogue: dict) -> str:
         "#(Load fonts)\nFONT1X 0 base/fonts/starcon.fon\n\n#(Load slide font)\nFONT1X 1 base/fonts/slides.fon\n\n",
         "#(Load HD fonts)\nFONT4X 0 addons/mm-hd/fonts/starcon.fon\n\n#(Load HD slide font)\nFONT4X 1 addons/mm-hd/fonts/slides.fon\n\n",
         f"#(Epilogue music)\nMUSIC {epilogue['music']}\n\n",
-        "#(Epilogue art pack)\nANI addons/pale-door/base/cutscene/ending/epilogues.ani\n\n",
-        "#(Epilogue art pack HD)\nANI4X addons/pale-door/base/cutscene/ending/epilogues.ani\n\n",
+        "#(Epilogue art pack)\nANI1X addons/pale-door/base/cutscene/ending/epilogues.ani\n\n",
+        "#(Epilogue art pack HD)\nANI4X addons/pale-door-hd/base/cutscene/ending/epilogues.ani\n\n",
     ]
     for p_idx, panel in enumerate(epilogue["panels"]):
         frame = panel["frame"]

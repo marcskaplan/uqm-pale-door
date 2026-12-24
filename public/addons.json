@@ -11,16 +11,34 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.23 \u2014 Silence, Echo, Requiems, Veshari Elders & Mirror Wingman",
+    "name": "Beyond the Pale Door v0.24 \u2014 MegaMod HD (1280\u00d7960), 76s Intro Score, Requiems & Mirror Wingman",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=32",
-    "packVersion": 32,
-    "sizeBytes": 16041666,
+    "url": "/assets/pale-door.uqm?v=34",
+    "packVersion": 34,
+    "sizeBytes": 16253451,
     "required": true
+  },
+  "hdBasePack": {
+    "id": "mm-hd",
+    "name": "UQM MegaMod 0.8.5 Official 4\u00d7 HD Pack (1280\u00d7960)",
+    "filename": "mm-0.8.5-hd-content.uqm",
+    "url": "/assets/mm-0.8.5-hd-content.uqm",
+    "packVersion": 1,
+    "sizeBytes": 239462118,
+    "required": false
+  },
+  "paleDoorHdPack": {
+    "id": "pale-door-hd",
+    "name": "Beyond the Pale Door v0.24 \u2014 4\u00d7 HD Art, Ships, Captains, Portraits & Cutscenes",
+    "filename": "pale-door-hd.uqm",
+    "url": "/assets/pale-door-hd.uqm?v=1",
+    "packVersion": 1,
+    "sizeBytes": 70984691,
+    "required": false
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.23 \u2014 19-Race Neural AI Spoken Voice Pack",
+    "name": "Beyond the Pale Door v0.24 \u2014 19-Race Neural AI Spoken Voice Pack",
     "filename": "pale-door-voices.uqm",
     "url": "/assets/pale-door-voices.uqm?v=18",
     "packVersion": 18,

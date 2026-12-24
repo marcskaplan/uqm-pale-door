@@ -36,10 +36,10 @@ FONT4X 1 addons/mm-hd/fonts/slides.fon
 MUSIC addons/pale-door/base/cutscene/ending/victoryf.ogg
 
 #(Epilogue art pack)
-ANI addons/pale-door/base/cutscene/ending/epilogues.ani
+ANI1X addons/pale-door/base/cutscene/ending/epilogues.ani
 
 #(Epilogue art pack HD)
-ANI4X addons/pale-door/base/cutscene/ending/epilogues.ani
+ANI4X addons/pale-door-hd/base/cutscene/ending/epilogues.ani
 
 #(Panel 1)
 TFC F0C048

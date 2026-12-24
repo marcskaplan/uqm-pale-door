@@ -62,13 +62,13 @@
             <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — the Vanguard crossing the Arilou rift into the Pale Drift" />
             <div class="hero-media-scrim"></div>
             <div class="hero-caption">
-              <span class="eyebrow">Alpha/Beta v0.23 · Silence, Echo &amp; Requiems · AY 51725 · 4 Earned Endings</span>
+              <span class="eyebrow">Alpha/Beta v0.24 · Optional MegaMod HD (1280×960) · 76s Intro Score · AY 51725 · 4 Earned Endings</span>
               <h1>The Ur-Quan Masters:<br />Beyond the Pale Door</h1>
               <p class="hero-lead">
                 Command your custom-named, Precursor-rebuilt <strong>Vindicator-class flagship</strong> across the Stillness Frontier —
-                manage your <strong>Echo-weighted Moral Clock</strong>, choose between <strong>Black-Box Requiems</strong> and strip-mining on dimmed stars,
-                counsel the <strong>Grieving Veshari Elders</strong>, fly beside your <strong>Phase-Silver Mirror Wingman</strong>, and meet
-                <strong>Archon Vael-Orr, the Last Living Precursor</strong> — complete with a <strong>Live Expedition HUD</strong>,
+                now with optional <strong>1-Click MegaMod HD (1280×960 · 4× Graphics)</strong>, an <strong>Echo-weighted Moral Clock</strong>,
+                <strong>Black-Box Requiems</strong>, the <strong>Grieving Veshari Elders</strong>, your <strong>Phase-Silver Mirror Wingman</strong>,
+                and <strong>Archon Vael-Orr, the Last Living Precursor</strong> — complete with a <strong>Live Expedition HUD</strong>,
                 <strong>Tactical Star Atlas</strong>, and <strong>Shareable Voyage Ledger Card</strong>.
               </p>
             </div>
@@ -99,6 +99,17 @@
             </div>
           </div>
 
+          <div class="explorer-strip" id="hd-strip">
+            <label class="explorer-toggle" for="opt-hd-mode-hero">
+              <input type="checkbox" id="opt-hd-mode-hero" />
+              <span class="explorer-switch" aria-hidden="true"></span>
+              <span class="explorer-copy">
+                <strong>MegaMod HD Mode (1280×960 · 4× Graphics) <span class="explorer-pill" id="hd-mode-pill">OFF</span></strong>
+                <span class="explorer-desc" id="hd-mode-desc">Enable crisp 1280×960 HD fonts, 4× ships, 4× animated captains, 4× portraits &amp; 1280×800 cutscenes (~295 MB one-time download, cached locally in browser IndexedDB). Leave OFF for instant 640×480 SD boot.</span>
+              </span>
+            </label>
+          </div>
+
           <div class="explorer-strip" id="explorer-strip">
             <label class="explorer-toggle" for="opt-story-explorer-hero">
               <input type="checkbox" id="opt-story-explorer-hero" />
@@ -113,7 +124,7 @@
 
           <div class="chapter-strip" id="chapter-strip" aria-label="Chapter Select">
             <div class="chapter-strip-head">
-              <span class="chapter-eyebrow">Alpha/Beta v0.23 · 1-Click Chapter Select</span>
+              <span class="chapter-eyebrow">Alpha/Beta v0.24 · 1-Click Chapter Select</span>
               <span class="chapter-active-summary" id="chapter-active-summary">Lantern Arrival (Scrambled Clock at Lantern Prime)</span>
             </div>
             <div class="chapter-pills" id="chapter-pills" role="radiogroup" aria-label="Starting Chapter">
@@ -462,8 +473,12 @@
         <div class="settings-grid">
           <div class="settings-group">
             <h4>Video &amp; Interface</h4>
+            <label class="toggle-row highlight-toggle">
+              <input type="checkbox" id="opt-hd-mode" />
+              <span>MegaMod HD Mode (1280×960 · 4× HD Art, Fonts, Ships &amp; Cutscenes · ~295 MB cached once)</span>
+            </label>
             <label class="field">
-              <span>Canvas Resolution</span>
+              <span>SD Canvas Resolution (when HD Mode is OFF)</span>
               <select id="opt-resolution">
                 <option value="640x480" selected>640 × 480 (2× Crisp Standard)</option>
                 <option value="320x240">320 × 240 (1× Classic Retro)</option>

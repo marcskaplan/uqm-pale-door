@@ -33,8 +33,26 @@ jobs:
           mkdir -p public/assets
           curl -fSL -o public/assets/mm-0.8.5-content.uqm https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm
 
-      - name: Verify pale-door.uqm rebuild
-        run: python3 scripts/build-addon.py
+      - name: Cache MegaMod 0.8.5 HD archive (228 MB)
+        id: cache-hd
+        uses: actions/cache@v4
+        with:
+          path: public/assets/mm-0.8.5-hd-content.uqm
+          key: uqm-mm-0.8.5-hd-content-v1
+
+      - name: Fetch MegaMod 0.8.5 HD archive (cached after first run)
+        if: steps.cache-hd.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p public/assets
+          curl -fSL -o public/assets/mm-0.8.5-hd-content.uqm "https://sourceforge.net/projects/uqm-mods/files/MegaMod/0.8.5/content/mm-0.8.5-hd-content.uqm/download"
+
+      - name: Install Pillow for HD addon builder
+        run: python3 -m pip install --quiet pillow
+
+      - name: Verify pale-door.uqm and build pale-door-hd.uqm
+        run: |
+          python3 scripts/build-addon.py
+          python3 scripts/build-hd-addon.py
 
       - name: Deploy PR preview to Firebase Hosting (uqm-web-new)
         uses: FirebaseExtended/action-hosting-deploy@v0
@@ -67,8 +85,26 @@ jobs:
           mkdir -p public/assets
           curl -fSL -o public/assets/mm-0.8.5-content.uqm https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm
 
-      - name: Verify pale-door.uqm rebuild
-        run: python3 scripts/build-addon.py
+      - name: Cache MegaMod 0.8.5 HD archive (228 MB)
+        id: cache-hd
+        uses: actions/cache@v4
+        with:
+          path: public/assets/mm-0.8.5-hd-content.uqm
+          key: uqm-mm-0.8.5-hd-content-v1
+
+      - name: Fetch MegaMod 0.8.5 HD archive (cached after first run)
+        if: steps.cache-hd.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p public/assets
+          curl -fSL -o public/assets/mm-0.8.5-hd-content.uqm "https://sourceforge.net/projects/uqm-mods/files/MegaMod/0.8.5/content/mm-0.8.5-hd-content.uqm/download"
+
+      - name: Install Pillow for HD addon builder
+        run: python3 -m pip install --quiet pillow
+
+      - name: Verify pale-door.uqm and build pale-door-hd.uqm
+        run: |
+          python3 scripts/build-addon.py
+          python3 scripts/build-hd-addon.py
 
       - name: Deploy to Firebase Hosting (uqm-web-new)
         uses: FirebaseExtended/action-hosting-deploy@v0

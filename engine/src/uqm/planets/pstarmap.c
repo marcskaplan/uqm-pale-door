@@ -138,12 +138,18 @@ universeToDispx (long ux)
 #define UNIVERSE_TO_DISPX(ux)  RES_SCALE (universeToDispx(ux))
 #define ORIG_UNIVERSE_TO_DISPX(ux)  universeToDispx(ux)
 
+/* Reserve the bottom 14 SD px (11px Tactical HUD footer + 3px margin)
+ * so stars near y=0 (e.g. Lantern 503.9:37.3 & Super Giant Alpha Braidstar 486.1:26.2)
+ * always render cleanly above the footer bar at 1x full-galaxy view. */
+#define STARMAP_ORIG_VIEW_H (ORIG_SIS_SCREEN_HEIGHT - 14)
+#define STARMAP_VIEW_H      (SIS_SCREEN_HEIGHT - RES_SCALE (14))
+
 static inline COORD
 universeToDispy (long uy)
 {
 	return signedDivWithError (((mapOrigin.y - uy) << zoomLevel)
-			* ORIG_SIS_SCREEN_HEIGHT, MAX_Y_UNIVERSE + 2)
-			+ ((ORIG_SIS_SCREEN_HEIGHT - 1) >> 1);
+			* STARMAP_ORIG_VIEW_H, MAX_Y_UNIVERSE + 2)
+			+ ((STARMAP_ORIG_VIEW_H - 1) >> 1);
 }
 #define UNIVERSE_TO_DISPY(uy)  RES_SCALE (universeToDispy(uy))
 #define ORIG_UNIVERSE_TO_DISPY(uy)  universeToDispy(uy)
@@ -161,9 +167,9 @@ dispxToUniverse (COORD dx)
 static inline COORD
 dispyToUniverse (COORD dy)
 {
-	return (((long)(((ORIG_SIS_SCREEN_HEIGHT - 1) >> 1) - dy)
+	return (((long)(((STARMAP_ORIG_VIEW_H - 1) >> 1) - dy)
 			* (MAX_Y_UNIVERSE + 2)) >> zoomLevel)
-			/ ORIG_SIS_SCREEN_HEIGHT + mapOrigin.y;
+			/ STARMAP_ORIG_VIEW_H + mapOrigin.y;
 }
 #define DISP_TO_UNIVERSEY(dy) dispyToUniverse(RES_DESCALE (dy))
 #define ORIG_DISP_TO_UNIVERSEY(dy) dispyToUniverse(dy)
@@ -183,8 +189,8 @@ static inline COORD
 universeToDispy2 (COORD uy)
 {
 	long v = signedDivWithError ((((long)mapOrigin.y - uy) << zoomLevel)
-		* SIS_SCREEN_HEIGHT, MAX_Y_UNIVERSE + 2)
-		+ ((SIS_SCREEN_HEIGHT - 1) >> 1);
+		* STARMAP_VIEW_H, MAX_Y_UNIVERSE + 2)
+		+ ((STARMAP_VIEW_H - 1) >> 1);
 	if (v > 32767) { return 32767; }
 	if (v < -32768) { return -32768; }
 	return v;
@@ -665,8 +671,8 @@ GetFuelRect (DRECT *r, SDWORD diameter, POINT corner)
 		width = -width;
 
 	height = RES_SCALE (signedDivWithError (((mapOrigin.y - diameter) << zoomLevel)
-			* ORIG_SIS_SCREEN_HEIGHT, MAX_Y_UNIVERSE + 2)
-			+ ((ORIG_SIS_SCREEN_HEIGHT - 1) >> 1))
+			* STARMAP_ORIG_VIEW_H, MAX_Y_UNIVERSE + 2)
+			+ ((STARMAP_ORIG_VIEW_H - 1) >> 1))
 			- UNIVERSE_TO_DISPY (0);// Cannot overflow in current HD resolution
 
 	if (height < 0)

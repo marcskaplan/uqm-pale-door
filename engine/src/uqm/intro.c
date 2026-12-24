@@ -923,7 +923,9 @@ DoPresentation (void *pIS)
 				DestroyMusic (pPIS->MusicRef);
 			}
 			pPIS->MusicRef = LoadMusicFile (pPIS->Buffer);
-			PlayMusic (pPIS->MusicRef, FALSE, 1);
+			/* Beyond the Pale Door: loop presentation MUSIC cleanly until the
+			 * cutscene ends and fades out over 1s (DITTY stays one-shot below). */
+			PlayMusic (pPIS->MusicRef, TRUE, 1);
 		}
 		else if (strcmp (Opcode, "DITTY") == 0)
 		{	/* set ditty */

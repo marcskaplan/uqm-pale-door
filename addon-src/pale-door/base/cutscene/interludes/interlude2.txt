@@ -36,10 +36,10 @@ FONT4X 1 addons/mm-hd/fonts/slides.fon
 MUSIC addons/pale-door/base/music/hyper-korrak.ogg
 
 #(Interlude art pack)
-ANI addons/pale-door/base/cutscene/interludes/interludes.ani
+ANI1X addons/pale-door/base/cutscene/interludes/interludes.ani
 
 #(Interlude art pack HD)
-ANI4X addons/pale-door/base/cutscene/interludes/interludes.ani
+ANI4X addons/pale-door-hd/base/cutscene/interludes/interludes.ani
 
 #(Panel 1)
 TFC D07828

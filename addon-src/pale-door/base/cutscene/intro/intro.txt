@@ -39,7 +39,7 @@ FONT 0
 ANI1X addons/pale-door/base/cutscene/intro/title.ani
 
 #(Title ani HD)
-ANI4X addons/pale-door/base/cutscene/intro/title.ani
+ANI4X addons/pale-door-hd/base/cutscene/intro/title.ani
 
 #(Title music)
 MUSIC addons/pale-door/base/cutscene/intro/introx.ogg
@@ -108,10 +108,10 @@ FTB 1000
 FONT 1
 
 #(Intro art pack)
-ANI addons/pale-door/base/cutscene/intro/intro.ani
+ANI1X addons/pale-door/base/cutscene/intro/intro.ani
 
 #(Intro art pack HD)
-ANI4X addons/pale-door/base/cutscene/intro/intro.ani
+ANI4X addons/pale-door-hd/base/cutscene/intro/intro.ani
 
 #(Top align)
 TVA T
