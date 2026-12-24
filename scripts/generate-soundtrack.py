@@ -624,20 +624,45 @@ def build_all_soundtrack():
         timbre="bell", drum_mode="static", reverb_mix=0.35, bell_ratio=3.0,
     )
 
-    # 21. Cutscene Intro — Beyond the Pale Door Crawl (D Dorian, 88 BPM, 10 bars = 27.3s)
+    # 21. Cutscene Intro — Beyond the Pale Door Crawl (D Dorian, 88 BPM, 28 bars = 76.4s)
+    # 4-movement arc: Title & Sa-Matra Victory -> Crateris Rift Dread -> Precursor Flagship -> Rift Surge Climax
     compose_track(
-        "cutscene/intro/introx.ogg", bpm=88, bars=10,
-        chords=[[50, 57, 62, 65], [48, 55, 60, 64], [46, 53, 58, 62], [45, 52, 57, 64],
-                [50, 57, 62, 65], [53, 60, 65, 69], [55, 62, 67, 71], [57, 64, 69, 73],
-                [50, 57, 62, 69], [45, 52, 57, 64]],
+        "cutscene/intro/introx.ogg", bpm=88, bars=28,
+        chords=[
+            # Movement I (bars 0..7): Title & Return Home After Sa-Matra
+            [50, 57, 62, 65], [48, 55, 60, 64], [46, 53, 58, 62], [45, 52, 57, 64],
+            [50, 57, 62, 65], [53, 60, 65, 69], [55, 62, 67, 71], [57, 64, 69, 73],
+            # Movement II (bars 8..15): Expanding Crateris Rift & Dimming Stars
+            [50, 57, 62, 65], [51, 58, 63, 67], [48, 55, 60, 63], [46, 53, 58, 62],
+            [45, 52, 57, 60], [43, 50, 55, 58], [46, 53, 58, 62], [45, 52, 57, 64],
+            # Movement III (bars 16..21): Alliance Precursor Flagship Commission
+            [50, 57, 62, 69], [53, 60, 65, 69], [55, 62, 67, 71], [57, 64, 69, 73],
+            [58, 65, 70, 74], [60, 67, 72, 76],
+            # Movement IV (bars 22..27): Rift Surge Climax & Resolution
+            [62, 69, 74, 77], [60, 67, 72, 76], [58, 65, 70, 74], [57, 64, 69, 73],
+            [50, 57, 62, 69], [45, 52, 57, 64],
+        ],
         bass_pattern=[0, None, 0, None, 7, None, 5, None],
         arp_pattern=[0, 1, 2, 3, 4, 3, 2, 1],
         melody=[
+            # Movement I (beats 0..31)
             (0, 74, 2.0), (2, 77, 2.0), (4, 76, 2.0), (6, 72, 2.0),
             (8, 70, 2.0), (10, 74, 2.0), (12, 76, 3.5),
             (16, 77, 2.0), (18, 81, 2.0), (20, 79, 2.0), (22, 77, 2.0),
-            (24, 79, 2.0), (26, 81, 2.0), (28, 83, 3.0),
-            (32, 86, 2.5), (34.5, 81, 1.5), (36, 76, 3.5),
+            (24, 79, 2.0), (26, 81, 2.0), (28, 83, 3.5),
+            # Movement II (beats 32..63): Eerie Crateris tension
+            (32, 74, 2.5), (34.5, 72, 1.5), (36, 75, 2.0), (38, 74, 2.0),
+            (40, 72, 2.0), (42, 70, 2.0), (44, 69, 3.5),
+            (48, 69, 2.0), (50, 72, 2.0), (52, 70, 2.0), (54, 67, 2.0),
+            (56, 70, 2.0), (58, 74, 2.0), (60, 76, 3.5),
+            # Movement III (beats 64..87): Alliance Precursor flagship rises
+            (64, 74, 1.5), (65.5, 77, 0.5), (66, 81, 2.0), (68, 77, 2.0), (70, 81, 2.0),
+            (72, 79, 2.0), (74, 83, 2.0), (76, 81, 2.0), (78, 85, 2.0),
+            (80, 82, 2.0), (82, 86, 2.0), (84, 84, 2.0), (86, 88, 2.0),
+            # Movement IV (beats 88..111): Rift surge & haunting resolve
+            (88, 86, 2.5), (90.5, 89, 1.5), (92, 88, 2.0), (94, 84, 2.0),
+            (96, 82, 2.0), (98, 86, 2.0), (100, 85, 3.5),
+            (104, 86, 2.5), (106.5, 81, 1.5), (108, 76, 3.5),
         ],
         timbre="warm", drum_mode="march", reverb_mix=0.44, pad_bright=0.52,
     )

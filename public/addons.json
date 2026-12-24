@@ -13,9 +13,9 @@
     "id": "pale-door",
     "name": "Beyond the Pale Door v0.23 \u2014 Silence, Echo, Requiems, Veshari Elders & Mirror Wingman",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=32",
-    "packVersion": 32,
-    "sizeBytes": 16041666,
+    "url": "/assets/pale-door.uqm?v=33",
+    "packVersion": 33,
+    "sizeBytes": 16253384,
     "required": true
   },
   "paleDoorVoicesPack": {
