@@ -98,7 +98,7 @@ WAIT 300
 #(Beat 2)
 TFI Your Fused Harmonic Core braided
 soft white noise through all three
-realms, quieting your Precursor keel.
+realms, quieting the Sa-Matra scar.
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 2
 WAIT 300
 
 #(Beat 2)
-TFI The Pale Door neither slammed nor
-roared -- it stayed gently ajar,
-open only to whisper-quiet hulls.
+TFI The Crateris rift stopped eating
+stars back in Orion, leaving only
+a hush-quiet doorway between arms.
 
 #(Wait)
 WAIT 4000
@@ -218,8 +218,8 @@ WAIT 300
 
 #(Beat 2)
 TFI When your flagship drifted back
-toward Sol on silent baffles, the
-quiet below finally felt like peace.
+toward Sol on silent baffles, both
+halves of space rested in peace.
 
 #(Wait)
 WAIT 4200

@@ -1,8 +1,8 @@
 #(WHY_YOU_HERE_1)	chmmr-000.ogg
-We are the Lattice Architects -- distant kin of the Chmmr who helped Earth
-salvage the ruined Vindicator and fuse it with Precursor relics into
-<% state.sis.getShipName() %>. Orbit any TWO Precursor Rainbow Beacon
-worlds to sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!
+We are the Lattice Architects -- distant kin of the Chmmr who helped the
+Alliance build <% state.sis.getShipName() %> on a Precursor hull fitted
+with ancient relics. Orbit any TWO Precursor Rainbow Beacon worlds to
+sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
 our crystalline matrices are locked in deep stasis... speak briefly, voyager.
@@ -118,7 +118,7 @@ I am Captain of the Precursor flagship <% state.sis.getShipName() %>.
 We are the Lantern Accord -- come through the Pale Door to seal the Threshold!
 
 #(i_am_silly)
-Just a stubborn captain with a rebuilt Precursor keel and Twin Beacon harmonics!
+Just a stubborn captain with a Precursor keel and Twin Beacon harmonics!
 
 #(WHY_HAVE_YOU_FREED_US)	chmmr-018.ogg
 TELL US -- HOW FAR HAS THE STILLNESS SPREAD ACROSS THE PALE DRIFT?
@@ -210,7 +210,7 @@ YOUR FLAGSHIP WILL NOT BE SACRIFICED LIKE THE OLD VINDICATOR -- THE FUSED
 HARMONIC CORE RE-TUNES THE THRESHOLD HEART WITHOUT SHATTERING <% state.sis.getShipName() %>.
 
 #(bummer_about_my_ship)
-That's a steep price for our old Precursor flagship... no way around it?
+Good -- we need <% state.sis.getShipName() %> intact to dive Below and stop the rift eating both halves of the galaxy.
 
 #(DEAD_SILENCE)	chmmr-035.ogg
 ONLY A FULL PRECURSOR FRAME CAN CARRY A RESONANCE PULSE STRONG ENOUGH TO SEAL BELOW FOREVER.
@@ -242,8 +242,8 @@ Do your sensors detect any final shift around the Threshold?
 THE STILLNESS IS CONCENTRATING ITS LAST VOID-SHARDS <% comm.swapIfSeeded("IN", "NEAR") %> <% comm.getConstellation("PLUMBLINE", "samatra") %>. STRIKE BEFORE IT RECOVERS!
 
 #(GENERAL_INFO_AFTER_BOMB_2)	chmmr-041.ogg
-THE PATH IS CLEAR. FLY DIRECTLY TO THE <% comm.getConstellation("PLUMBLINE", "samatra") %> SYSTEM
-AND DETONATE THE HARMONIC CORE INSIDE THE THRESHOLD!
+THE PATH IS CLEAR. UNMASK THE MIRROR AT <% comm.getConstellation("PLUMBLINE", "samatra") %>,
+DIVE INTO UNDER-SPACE, AND RE-TUNE THE TRUE THRESHOLD HEART TO CLOSE THE TWIN RIFT!
 
 #(what_do_after_bomb)
 What is our final step now?
@@ -257,7 +257,7 @@ Next stop: the Threshold. Wish us luck, Architects.
 
 #(GOODBYE_AFTER_BOMB)	chmmr-043.ogg
 MAY THE FUSED HARMONIC CORE CARRY <% state.sis.getShipName() %> SAFELY
-THROUGH UNDER-SPACE AND BACK TOWARD SOL, CAPTAIN!
+THROUGH UNDER-SPACE TO SAVE BOTH HALVES OF THE GALAXY, CAPTAIN!
 
 #(bye)
 We will return once we have the remaining Anchors.

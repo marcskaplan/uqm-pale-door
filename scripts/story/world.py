@@ -632,8 +632,8 @@ STORY_INTERLUDES = [
                 "tfc": "B82848",
                 "heading": "THRESHOLD DESCENT:\nINTO UNDER-SPACE",
                 "beats": [
-                    ("You are not diving Below to\nblow up another Sa-Matra. Your\nsalvaged Precursor keel rings.", 3800),
-                    ("Every heavy weapon bolted onto\nyour hull made you stronger\n-- and louder to what sleeps.", 3800),
+                    ("You are not diving Below to\nblow up another Sa-Matra -- you\nare here to end what it started.", 3800),
+                    ("Close the twin rift here, and\nthe expanding dark devouring\nCrateris and Earth dies with it.", 3800),
                 ],
             },
             {
@@ -650,7 +650,7 @@ STORY_INTERLUDES = [
 
 # Ending slideshow TFI replacements (exact 42 TFI blocks in base/cutscene/ending/final.txt)
 FINAL_TFI_REPLACEMENTS = [
-    "Inside the True Threshold Heart,\nyour salvaged Precursor core\nfinally fell silent.",
+    "Inside the True Threshold Heart,\nyour Precursor core finally\nfell silent across the seam.",
     "We didn't detonate a second\nSa-Matra. We calmed the bond\nbetween ship, captain, and rift.",
     "For one breathless second, the\namber veins of Under-Space drew\ntight around our keel.",
     "Then the Fused Harmonic Core\nanswered -- braided with Krag's\nbleed-off math and Cult lullaby.",
@@ -662,15 +662,15 @@ FINAL_TFI_REPLACEMENTS = [
     "A Veshari Resonator and an\nAndrosynth Echo escorted our\nquiet hull back to Lantern.",
     "Shattering the three Abyssal\nTethers had snapped the causal\nloop at Alpha Plumbline...",
     "...leaving our mirror-echo free\nof the bitter cycle that once\nheld it pinned above the spire.",
-    "Across the rim, the creeping\nDrifting Silence halted in place;\nno more frontier stars went dark.",
-    "For the first time since the\nSa-Matra fell, our Precursor keel\nsat quiet: clean phase, zero hum.",
+    "Across this rim, the Stillness\nhalted -- and far across space,\nthe Crateris rift finally closed.",
+    "For the first time since the\nSa-Matra fell, both halves of\nthe galaxy stood safe and quiet.",
     "Even the Static Cult filed a\nthree-page blank commendation\nand mistranslated a victory ode.",
     "The Iron Penitents lowered their\nbronze shields; twenty millennia\nof silent vigil was finally over.",
     "Laleel invited me up to The\nLantern's observation deck,\ncarrying two chipped mugs.",
     "No more lighthouse keeper act.\nNo more hiding behind bad\nplumbing jokes.",
     "She admitted it plainly:\nThe Lantern had never been a\nbeacon to guide lost ships in.",
     "It was a nightlight left burning\nby a retired warden too guilty\nto step away from the switch.",
-    "And when the Pale Door pulled\nour Vindicator-class hull across,\nshe hired us as exterminators.",
+    "And when the Pale Door pulled\nour Precursor-built hull across,\nshe hired us as exterminators.",
     "I didn't argue. I just watched\nher reach over and gently click\nthe great amber nightlight down.",
     "With the Twin Beacon Lattice and\nArchivist Vance's Abyssal Siphon\nbalancing Krag's controlled bleed,",
     "the Long Door Home was opening\nwithout waking what sleeps Below.",

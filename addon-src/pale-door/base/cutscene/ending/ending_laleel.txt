@@ -148,9 +148,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI For the first time in fifty
-thousand Earth years, Laleel
-clicked The Lantern's light off.
+TFI Back in Orion, the expanding
+Crateris rift collapsed at last,
+sparing Earth and the Alliance.
 
 #(Wait)
 WAIT 4000
@@ -165,9 +165,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 3)
-TFI 'No more drafts, Captain.'
-Across the rim, the creeping
-Drifting Silence halted for good.
+TFI Across this rim, the Stillness
+halted too. Laleel clicked The
+Lantern's nightlight off at last.
 
 #(Wait)
 WAIT 4000
@@ -201,8 +201,8 @@ TVA T
 
 #(Beat 1)
 TFI You never saw Earth again -- yet
-Veshari bells, Mycelid roots, and
-Vance's Echoes grew a new home.
+both halves of the galaxy lived,
+and the Drift built a new home.
 
 #(Wait)
 WAIT 4000

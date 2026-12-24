@@ -134,8 +134,8 @@ WAVE7_LANDER_OVERLAYS = {
         (
             "---- TWIN PRECURSOR BEACON LATTICE ----\n"
             "Crystalline orbital cradle around the dormant Lattice Architects.\n"
-            "Decoded telemetry confirms Earth and the Chmmr rebuilt your\n"
-            "Vindicator-class flagship from salvaged Precursor artifacts.\n"
+            "Decoded telemetry confirms the Alliance built your flagship on a\n"
+            "Precursor hull fitted with every relic they could gather.\n"
             "Orbit any TWO Precursor Rainbow Beacon Worlds to sync the Twin\n"
             "Lattice -- no solar flare engine needed -- and wake the Architects!"
         ),

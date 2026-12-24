@@ -719,12 +719,11 @@ Iron Penitents quarantine an ancient rift seam where the Orz slip upward from Be
 Clear that patrol and the Orz will grant you the Phase Membrane needed to survive Under-Space!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
-A fascinating piece of suppressed Earth telemetry, Captain: five Earth
-years after the Sa-Matra fell, your shattered original Vindicator was
-rebuilt with Precursor artifacts into <% state.sis.getShipName() %>, and
-only the veteran who broke that fortress could stabilize her core. Every
-heavy weapon blueprint I sell you raises that resonance right down into
-Under-Space. Caveat emptor!
+A fascinating piece of suppressed Alliance telemetry, Captain: five Earth
+years after the Sa-Matra fell, the Alliance built <% state.sis.getShipName() %>
+on a Precursor hull fitted with ancient relics and sent you to probe the
+expanding Crateris rift. Every heavy weapon blueprint I sell you raises that
+resonance right down into Under-Space. Caveat emptor!
 
 #(OK_BUY_HISTORY_6)	melnorme-120.ogg
 You think Factor Krag is a cartoon villain? Ha! His Section 4 Rift

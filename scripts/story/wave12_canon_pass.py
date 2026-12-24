@@ -263,12 +263,11 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "worlds across this frontier as living harmonic counterweights."
         ),
         "OK_BUY_HISTORY_5": (
-            "A fascinating piece of suppressed Earth telemetry, Captain: five Earth\n"
-            "years after the Sa-Matra fell, your shattered original Vindicator was\n"
-            "rebuilt with Precursor artifacts into <% state.sis.getShipName() %>, and\n"
-            "only the veteran who broke that fortress could stabilize her core. Every\n"
-            "heavy weapon blueprint I sell you raises that resonance right down into\n"
-            "Under-Space. Caveat emptor!"
+            "A fascinating piece of suppressed Alliance telemetry, Captain: five Earth\n"
+            "years after the Sa-Matra fell, the Alliance built <% state.sis.getShipName() %>\n"
+            "on a Precursor hull fitted with ancient relics and sent you to probe the\n"
+            "expanding Crateris rift. Every heavy weapon blueprint I sell you raises that\n"
+            "resonance right down into Under-Space. Caveat emptor!"
         ),
         "OK_BUY_ALIEN_RACE_16": (
             "THE DRIFTING SILENCE & QUIET HULLS: Watch your Starmap as your voyage\n"
@@ -831,6 +830,20 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "music that scrapes against Below like jagged glass. Now let our Void-Shards\n"
             "cool your fever forever."
         ),
+        "YOU_DIE": (
+            "Because no species in the galaxy ever screamed louder than the Ur-Quan.\n"
+            "Twenty thousand Earth years ago, their expeditionary spearhead followed a\n"
+            "Precursor distress beacon into the Pale Drift. Even free of their ancient\n"
+            "slave-masters, every Ur-Quan carried scars of the Excruciator -- millennia\n"
+            "of phantom agony coiled inside their minds, driving them mad with terror.\n"
+            "When their scouts approached the Threshold rift, the Voice of Below\n"
+            "whispered one promise: 'Lay down the memory of pain. Lay down your name.\n"
+            "Never hurt again.' Half of them wept and opened their airlocks to the\n"
+            "quiet. They became our Void-Shards -- serene, weightless, cured of rage.\n"
+            "The other half chained themselves in iron, calling themselves the Iron\n"
+            "Penitents, choosing eternal penance over peace. Tell me, noisy human --\n"
+            "which half was truly mad?"
+        ),
         "OUT_TAKES": (
             "The threshold stills... not in annihilation, nor in clamor, but in\n"
             "counter-phase. Carry your stubborn spark back beyond the glass, Captain of\n"
@@ -902,10 +915,10 @@ WAVE12_DIALOGUE_OVERLAYS = {
     # =========================================================================
     "CHMMR_OVERRIDES": {
         "WHY_YOU_HERE_1": (
-            "We are the Lattice Architects -- distant kin of the Chmmr who helped Earth\n"
-            "salvage the ruined Vindicator and fuse it with Precursor relics into\n"
-            "<% state.sis.getShipName() %>. Orbit any TWO Precursor Rainbow Beacon\n"
-            "worlds to sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!"
+            "We are the Lattice Architects -- distant kin of the Chmmr who helped the\n"
+            "Alliance build <% state.sis.getShipName() %> on a Precursor hull fitted\n"
+            "with ancient relics. Orbit any TWO Precursor Rainbow Beacon worlds to\n"
+            "sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!"
         ),
         "ABOUT_BOMB": (
             "Bring us the Veshari Harmonic Core alone -- no Echo Translator or mind\n"
@@ -936,7 +949,7 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "THE LATTICE IS AWAKE!! YOUR TWIN RAINBOW BEACON HARMONICS HAVE SHATTERED\n"
             "MILLENNIA OF STASIS! THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!"
         ),
-        "i_am_silly": "Just a stubborn captain with a rebuilt Precursor keel and Twin Beacon harmonics!",
+        "i_am_silly": "Just a stubborn captain with a Precursor keel and Twin Beacon harmonics!",
         "NEED_WEAPON": (
             "YOU DO NOT YET CARRY THE PRECURSOR HARMONIC CORE. RESTORE THE VESHARI\n"
             "TUNING MATRIX SO CANTOR SOLA ENTRUSTS THE HARMONIC CORE TO <% state.sis.getShipName() %>."
@@ -951,9 +964,14 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "YOUR FLAGSHIP WILL NOT BE SACRIFICED LIKE THE OLD VINDICATOR -- THE FUSED\n"
             "HARMONIC CORE RE-TUNES THE THRESHOLD HEART WITHOUT SHATTERING <% state.sis.getShipName() %>."
         ),
+        "bummer_about_my_ship": "Good -- we need <% state.sis.getShipName() %> intact to dive Below and stop the rift eating both halves of the galaxy.",
+        "GENERAL_INFO_AFTER_BOMB_2": (
+            "THE PATH IS CLEAR. UNMASK THE MIRROR AT <% comm.getConstellation(\"PLUMBLINE\", \"samatra\") %>,\n"
+            "DIVE INTO UNDER-SPACE, AND RE-TUNE THE TRUE THRESHOLD HEART TO CLOSE THE TWIN RIFT!"
+        ),
         "GOODBYE_AFTER_BOMB": (
             "MAY THE FUSED HARMONIC CORE CARRY <% state.sis.getShipName() %> SAFELY\n"
-            "THROUGH UNDER-SPACE AND BACK TOWARD SOL, CAPTAIN!"
+            "THROUGH UNDER-SPACE TO SAVE BOTH HALVES OF THE GALAXY, CAPTAIN!"
         ),
     },
 
@@ -966,39 +984,39 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "shattered! <% state.sis.getShipName() %>'s Precursor keel stops vibrating\n"
             "for a single heart-stopping second as the Fused Harmonic Core locks onto\n"
             "the Heart. Inside your helm, the Echo Translator opens a crystal-clear\n"
-            "harmonic manifold: 'EVERY TRUTH YOU EARNED ACROSS THE PALE DRIFT CONVERGES\n"
-            "HERE, CAPTAIN. BEFORE WE ENGAGE THE HEART, CHOOSE WHICH PATH WE WRITE INTO\n"
+            "harmonic manifold: 'CLOSE THE TWIN RIFT HERE, AND THE EXPANDING DARK\n"
+            "DEVOURING CRATERIS AND EARTH STOPS TOO. CHOOSE WHICH PATH WE WRITE INTO\n"
             "THE SIPHON!'"
         ),
         # Repurposed cleanly as the dedicated VOICED launch speech for THE PRECURSOR ACCORD!
         "CYBORG_PEP_TALK": (
             "THE PRECURSOR ACCORD LOCKED INTO THE HARMONIC CORE!\n"
             "'Archon Vael-Orr's Seal, Stone-Speaker Korrath's living Taalo chime, and\n"
-            "your synchronized Mirror hull align across all three realms! Your Mirror\n"
-            "breaks wing to take Vael-Orr's vigil in the Amber Sanctuary -- freeing the\n"
-            "Last Precursor after 250,000 years so <% state.sis.getShipName() %> can\n"
-            "cross home to Sol! NOW STRIKE THE TRUE HEART!'"
+            "your synchronized Mirror hull align across all three realms! The Crateris\n"
+            "rift heals on Orion's side while your Mirror takes Vael-Orr's vigil in\n"
+            "the Amber Sanctuary -- freeing the Last Precursor after 250,000 years so\n"
+            "<% state.sis.getShipName() %> can cross home to Sol! NOW STRIKE THE TRUE HEART!'"
         ),
         "HERE_WE_GO": (
             "CARETAKER LALEEL'S SEAL LOCKED INTO THE HARMONIC CORE!\n"
             "'A warden's mercy, Captain -- safe, quiet, and final. When the Heart\n"
-            "breaks, the Pale Door slams shut forever and The Lantern can finally dim\n"
-            "its nightlight. You will not see Sol again, but nothing from Below will\n"
-            "ever climb the stairs. NOW STRIKE THE TRUE HEART!'"
+            "locks, the twin rift in Crateris and across the Pale Drift slams shut\n"
+            "forever and Earth is spared. You will not see Sol again, yet both halves\n"
+            "of the galaxy will live. NOW STRIKE THE TRUE HEART!'"
         ),
         "SAVING_MY_POWER": (
             "FACTOR KRAG'S CONTROLLED BLEED-OFF LOCKED INTO THE HARMONIC CORE!\n"
-            "'Ha! Leave it to a Korrak accountant to turn a cosmic rift into a toll\n"
-            "highway! The pressure valves will hiss, the paperwork will be endless, and\n"
-            "Krag will charge customs on every asteroid -- yet the Pale Door stays open\n"
-            "as a working bridge home to Earth! NOW STRIKE THE HEART AND OPEN THE LANE!'"
+            "'Ha! Leave it to a Korrak accountant to turn the Sa-Matra rift into a\n"
+            "toll highway! The expanding dark in Crateris halts cold, the pressure\n"
+            "valves hiss, and Krag will charge customs on every asteroid -- yet the\n"
+            "Pale Door stays open as a working bridge home to Earth! NOW STRIKE THE HEART!'"
         ),
         "STUPID_FOP": (
             "THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!\n"
             "'Zero triumphalism, zero explosions -- pure gentle snow across all three\n"
-            "realms. <% state.sis.getShipName() %>'s resonance dissolves into calm\n"
-            "counter-phase, the Amber Graveyard exhales in peace, and Below goes back\n"
-            "to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'"
+            "realms. The Crateris breach stills back in Orion, the Amber Graveyard\n"
+            "exhales in peace, and Below goes back to sleep beside a whisper-quiet\n"
+            "Pale Door. STRIKE THE HEART!'"
         ),
         "SUGGESTION_2": (
             "Second: chart the QuasiSpace portals, unite the Drift's survivors, and\n"

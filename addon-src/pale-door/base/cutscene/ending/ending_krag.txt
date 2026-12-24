@@ -97,8 +97,8 @@ WAIT 300
 
 #(Beat 2)
 TFI Instead of slamming the rift shut,
-you rewrote the Abyssal Siphon as
-a permanent vented highway.
+you vented the twin Crateris seam
+into a stabilized trade highway.
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI Within a cycle, Korrak barges,
-Earth freighters, and Veshari
-bells queued at Toll Gate One.
+TFI The expanding dark in Crateris
+halted cold, and within a cycle
+Earth ships queued at Toll Gate 1.
 
 #(Wait)
 WAIT 4000
@@ -200,7 +200,7 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Your Precursor core fell silent,
+TFI Both halves of the galaxy held,
 the Amber Graveyard steadied, and
 your flagship flew home to Sol!
 

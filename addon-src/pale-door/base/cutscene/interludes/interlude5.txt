@@ -80,8 +80,8 @@ TVA T
 
 #(Beat 1)
 TFI You are not diving Below to
-blow up another Sa-Matra. Your
-salvaged Precursor keel rings.
+blow up another Sa-Matra -- you
+are here to end what it started.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 7
 WAIT 300
 
 #(Beat 2)
-TFI Every heavy weapon bolted onto
-your hull made you stronger
--- and louder to what sleeps.
+TFI Close the twin rift here, and
+the expanding dark devouring
+Crateris and Earth dies with it.
 
 #(Wait)
 WAIT 3800

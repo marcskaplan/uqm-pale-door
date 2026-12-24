@@ -1074,7 +1074,16 @@ def verify_pale_drift_lore():
     pat = re.compile("|".join(forbidden), re.I)
     crateris_allowed_files = {
         "base/cutscene/intro/intro.txt",
+        "base/cutscene/interludes/interlude5.txt",
+        "base/cutscene/ending/ending_laleel.txt",
+        "base/cutscene/ending/ending_krag.txt",
+        "base/cutscene/ending/ending_static.txt",
+        "base/cutscene/ending/ending_precursor.txt",
+        "base/cutscene/ending/final.txt",
         "base/comm/commander/commander.txt",
+        "base/comm/melnorme/melnorme.txt",
+        "base/comm/talkingpet/talkingpet.txt",
+        "base/lander/energy/androsynth_ruins.txt",
     }
     errors = []
     for sub in ("base/comm", "base/cutscene", "base/lander"):

@@ -51,8 +51,8 @@ FTC 3000
 
 #(Text fade-in)
 TFI Inside the True Threshold Heart,
-your salvaged Precursor core
-finally fell silent.
+your Precursor core finally
+fell silent across the seam.
 #(Wait)
 WAIT 2500
 #(Text fade-out)
@@ -205,9 +205,9 @@ DRAW 0
 WAIT 500
 
 #(Text fade-in)
-TFI Across the rim, the creeping
-Drifting Silence halted in place;
-no more frontier stars went dark.
+TFI Across this rim, the Stillness
+halted -- and far across space,
+the Crateris rift finally closed.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -219,8 +219,8 @@ WAIT 500
 
 #(Text fade-in)
 TFI For the first time since the
-Sa-Matra fell, our Precursor keel
-sat quiet: clean phase, zero hum.
+Sa-Matra fell, both halves of
+the galaxy stood safe and quiet.
 #(Wait)
 WAIT 3500
 #(Text fade-out)
@@ -324,7 +324,7 @@ WAIT 500
 
 #(Text fade-in)
 TFI And when the Pale Door pulled
-our Vindicator-class hull across,
+our Precursor-built hull across,
 she hired us as exterminators.
 #(Wait)
 WAIT 3000

@@ -809,6 +809,7 @@ function buildLaunchArgs(mode) {
     '--scale', s.scaler,
     '--meleezoom', s.meleezoom,
     '--extended',
+    '--seedtype', '3',
     '--customseed', '215908',
   ];
 
@@ -879,6 +880,36 @@ function patchUqmConfig(FS, settings) {
     if (!seen.has(k)) updated.push(`${k} = ${v}`);
   }
   FS.writeFile(cfgPath, updated.join('\n') + '\n');
+
+  // MegaMod reads seedType / customSeed from megamod.cfg (prefixed mm. on load)
+  const mmPath = `${CONFIG_DIR}/megamod.cfg`;
+  let mmLines = [];
+  try {
+    if (FS.analyzePath(mmPath).exists) {
+      mmLines = FS.readFile(mmPath, { encoding: 'utf8' }).split(/\r?\n/).filter((l) => l.trim().length > 0);
+    }
+  } catch {
+    mmLines = [];
+  }
+  const mmOverrides = new Map([
+    ['seedType', 'INT32:3'],
+    ['customSeed', 'INT32:215908'],
+  ]);
+  const mmSeen = new Set();
+  const mmUpdated = mmLines.map((line) => {
+    const eq = line.indexOf('=');
+    if (eq === -1) return line;
+    const key = line.slice(0, eq).trim();
+    if (mmOverrides.has(key)) {
+      mmSeen.add(key);
+      return `${key} = ${mmOverrides.get(key)}`;
+    }
+    return line;
+  });
+  for (const [k, v] of mmOverrides.entries()) {
+    if (!mmSeen.has(k)) mmUpdated.push(`${k} = ${v}`);
+  }
+  FS.writeFile(mmPath, mmUpdated.join('\n') + '\n');
 }
 
 function patchCheatsConfig(FS, settings) {

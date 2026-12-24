@@ -198,15 +198,17 @@ Then how did you turn proud Ur-Quan dreadnoughts into your Void-Shards?
 
 #(YOU_DIE)	kohrah-034.ogg
 Because no species in the galaxy ever screamed louder than the Ur-Quan.
-Centuries ago, their expeditionary <% state.sis.getShipName() %> followed a Precursor distress beacon into the Pale Drift.
-Even free of their ancient slave-masters, every Ur-Quan carried scars of the Excruciator --
-twenty millennia of phantom agony coiled inside their minds, driving them mad with terror.
-When their forward scouts approached the Threshold rift, the Voice of Below whispered one promise:
-'Lay down the memory of pain. Lay down your name. Never hurt again.'
-Half of them wept and opened their airlocks to the quiet. They became our Void-Shards --
-serene, weightless, cured of rage forever.
-The other half chained themselves in bronze and iron, calling themselves the Iron Penitents,
-choosing eternal suffering over peace. Tell me, noisy human -- which half was truly mad?
+Twenty thousand Earth years ago, their expeditionary spearhead followed a
+Precursor distress beacon into the Pale Drift. Even free of their ancient
+slave-masters, every Ur-Quan carried scars of the Excruciator -- millennia
+of phantom agony coiled inside their minds, driving them mad with terror.
+When their scouts approached the Threshold rift, the Voice of Below
+whispered one promise: 'Lay down the memory of pain. Lay down your name.
+Never hurt again.' Half of them wept and opened their airlocks to the
+quiet. They became our Void-Shards -- serene, weightless, cured of rage.
+The other half chained themselves in iron, calling themselves the Iron
+Penitents, choosing eternal penance over peace. Tell me, noisy human --
+which half was truly mad?
 
 #(guess_thats_all)
 I understand now... and it's still a lie. We're leaving.

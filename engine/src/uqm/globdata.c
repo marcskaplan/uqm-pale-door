@@ -551,21 +551,16 @@ InitGameStructures (void)
 	COUNT i;
 
 	InitGlobData ();
-	// Set Seed Type, then check/start StarSeed
+	/* Beyond the Pale Door: always lock deterministic Seed 215908 (OPTVAL_STAR)
+	 * so Lantern always spawns at (503.9 : 37.3) matching the Star Atlas across
+	 * every browser, build, and difficulty (never overridden by stale megamod.cfg
+	 * or Hard-mode random seed). */
+	optSeedType = OPTVAL_STAR;
+	optCustomSeed = 215908;
 	SET_GAME_STATE (SEED_TYPE, optSeedType);
 	GLOBAL_SIS (Difficulty) = optDifficulty;
 	GLOBAL_SIS (Extended) = optExtended;
 	GLOBAL_SIS (Nomad) = optNomad;
-	if (PrimeSeed)
-	{
-		optShipSeed = false;
-		optCustomSeed = PrimeA;
-	}
-	if (DIF_HARD && !PrimeSeed && !StarSeed)
-	{
-		srand (time (NULL));
-		optCustomSeed = (rand () % ((MAX_SEED - MIN_SEED) + MIN_SEED));
-	}
 	GLOBAL_SIS (Seed) = optCustomSeed;
 	GLOBAL_SIS (ShipSeed) = (optShipSeed ? 1 : 0);
 #ifdef DEBUG_STARSEED

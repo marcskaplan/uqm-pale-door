@@ -283,18 +283,18 @@ If we aren't orbiting the Threshold yet, make it brief.
 #(CYBORG_PEP_TALK)	talkingpet-040.ogg
 THE PRECURSOR ACCORD LOCKED INTO THE HARMONIC CORE!
 'Archon Vael-Orr's Seal, Stone-Speaker Korrath's living Taalo chime, and
-your synchronized Mirror hull align across all three realms! Your Mirror
-breaks wing to take Vael-Orr's vigil in the Amber Sanctuary -- freeing the
-Last Precursor after 250,000 years so <% state.sis.getShipName() %> can
-cross home to Sol! NOW STRIKE THE TRUE HEART!'
+your synchronized Mirror hull align across all three realms! The Crateris
+rift heals on Orion's side while your Mirror takes Vael-Orr's vigil in
+the Amber Sanctuary -- freeing the Last Precursor after 250,000 years so
+<% state.sis.getShipName() %> can cross home to Sol! NOW STRIKE THE TRUE HEART!'
 
 #(HUMAN_PEP_TALK)	talkingpet-041.ogg
 The True Threshold Heart looms ahead -- all three Abyssal Tethers are
 shattered! <% state.sis.getShipName() %>'s Precursor keel stops vibrating
 for a single heart-stopping second as the Fused Harmonic Core locks onto
 the Heart. Inside your helm, the Echo Translator opens a crystal-clear
-harmonic manifold: 'EVERY TRUTH YOU EARNED ACROSS THE PALE DRIFT CONVERGES
-HERE, CAPTAIN. BEFORE WE ENGAGE THE HEART, CHOOSE WHICH PATH WE WRITE INTO
+harmonic manifold: 'CLOSE THE TWIN RIFT HERE, AND THE EXPANDING DARK
+DEVOURING CRATERIS AND EARTH STOPS TOO. CHOOSE WHICH PATH WE WRITE INTO
 THE SIPHON!'
 
 #(I_SENSE_MY_SLAVES)	talkingpet-042.ogg
@@ -334,9 +334,9 @@ Laleel's Seal -- lock the Pale Door permanently so the Drift stays safe forever,
 #(HERE_WE_GO)	talkingpet-050.ogg
 CARETAKER LALEEL'S SEAL LOCKED INTO THE HARMONIC CORE!
 'A warden's mercy, Captain -- safe, quiet, and final. When the Heart
-breaks, the Pale Door slams shut forever and The Lantern can finally dim
-its nightlight. You will not see Sol again, but nothing from Below will
-ever climb the stairs. NOW STRIKE THE TRUE HEART!'
+locks, the twin rift in Crateris and across the Pale Drift slams shut
+forever and Earth is spared. You will not see Sol again, yet both halves
+of the galaxy will live. NOW STRIKE THE TRUE HEART!'
 
 #(im_scared)
 Static Cult's Lullaby -- tune the Heart to the white-noise chord and broker a gentle, dreaming truce with Below!
@@ -344,19 +344,19 @@ Static Cult's Lullaby -- tune the Heart to the white-noise chord and broker a ge
 #(STUPID_FOP)	talkingpet-051.ogg
 THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!
 'Zero triumphalism, zero explosions -- pure gentle snow across all three
-realms. <% state.sis.getShipName() %>'s resonance dissolves into calm
-counter-phase, the Amber Graveyard exhales in peace, and Below goes back
-to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'
+realms. The Crateris breach stills back in Orion, the Amber Graveyard
+exhales in peace, and Below goes back to sleep beside a whisper-quiet
+Pale Door. STRIKE THE HEART!'
 
 #(compel_that_ship)
 Krag's Bleed-Off -- vent the Siphon under Section 4 math: messy and tariff-ridden, yet it opens a trade bridge home to Sol!
 
 #(SAVING_MY_POWER)	talkingpet-052.ogg
 FACTOR KRAG'S CONTROLLED BLEED-OFF LOCKED INTO THE HARMONIC CORE!
-'Ha! Leave it to a Korrak accountant to turn a cosmic rift into a toll
-highway! The pressure valves will hiss, the paperwork will be endless, and
-Krag will charge customs on every asteroid -- yet the Pale Door stays open
-as a working bridge home to Earth! NOW STRIKE THE HEART AND OPEN THE LANE!'
+'Ha! Leave it to a Korrak accountant to turn the Sa-Matra rift into a
+toll highway! The expanding dark in Crateris halts cold, the pressure
+valves hiss, and Krag will charge customs on every asteroid -- yet the
+Pale Door stays open as a working bridge home to Earth! NOW STRIKE THE HEART!'
 
 #(any_suggestions)
 You've got twenty thousand years of memory in that crystal -- what should we do next?
