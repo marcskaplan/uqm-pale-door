@@ -49,8 +49,9 @@ jobs:
       - name: Install Pillow for HD addon builder
         run: python3 -m pip install --quiet pillow
 
-      - name: Verify pale-door.uqm and build pale-door-hd.uqm
+      - name: Verify canon lint, build pale-door.uqm and pale-door-hd.uqm
         run: |
+          python3 scripts/dump-merged-dialogue.py --strict
           python3 scripts/build-addon.py
           python3 scripts/build-hd-addon.py
 
@@ -101,8 +102,9 @@ jobs:
       - name: Install Pillow for HD addon builder
         run: python3 -m pip install --quiet pillow
 
-      - name: Verify pale-door.uqm and build pale-door-hd.uqm
+      - name: Verify canon lint, build pale-door.uqm and pale-door-hd.uqm
         run: |
+          python3 scripts/dump-merged-dialogue.py --strict
           python3 scripts/build-addon.py
           python3 scripts/build-hd-addon.py
 

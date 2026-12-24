@@ -23,5 +23,6 @@
 #include SDL_INCLUDE(SDL.h)
 
 extern void ProcessInputEvent (const SDL_Event *Event);
+extern void TFB_SyncCharacterMode (void);
 
 #endif

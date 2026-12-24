@@ -1968,7 +1968,8 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 		DrawFilledRectangle (&sep);
 
 		SetContextFont (TinyFont);
-		snprintf (leftBuf, sizeof leftBuf, "%dx %s", zoomMult, modeTag);
+		snprintf (leftBuf, sizeof leftBuf, "%dx %s STR:%d/8",
+				zoomMult, modeTag, PD13_GetRiftStrain ());
 		bt.align = ALIGN_LEFT;
 		bt.baseline.x = RES_SCALE (4);
 		bt.baseline.y = SIS_SCREEN_HEIGHT - RES_SCALE (3);
@@ -1979,7 +1980,7 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 		bt.align = ALIGN_RIGHT;
 		bt.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (4);
-		bt.pStr = "L:SCAN +/-:ZOOM C:CLEAN M:MAP";
+		bt.pStr = "L:SCAN F:LOG +/-:ZOOM C:CLEAN";
 		bt.CharCount = (COUNT)~0;
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		font_DrawText (&bt);
@@ -2988,6 +2989,228 @@ exit_lrs:
 	FlushInput ();
 	while (GetNextCharacter () != 0) {}
 	return lockedAutopilot;
+}
+
+static void
+PD14_RenderFootprintsLog (void)
+{
+	static const struct
+	{
+		DWORD flag;
+		const char *title;
+		const char *foundLine;
+		const char *hintLine;
+	} clues[5] = {
+		{
+			PD11_MIRROR_CLUE_CLENCH,
+			"[1] QUIET RIM SIGHTING (CLENCH)",
+			"Scorched twin ship raced past Lantern VI.",
+			"??? - Ask frontier scouts near Lantern"
+		},
+		{
+			PD11_MIRROR_CLUE_KRAG,
+			"[2] FUTURE INVOICE (FACTOR KRAG)",
+			"Section 4 ledger signed in your own hand.",
+			"??? - Audit salvage brokers at Korrak"
+		},
+		{
+			PD11_MIRROR_CLUE_VESHARI,
+			"[3] BROKEN BELL CHORD (SOLA)",
+			"Bell-Spire caught a shattered twin echo.",
+			"??? - Listen at Veshari Bell-Spire"
+		},
+		{
+			PD11_MIRROR_CLUE_LANDER,
+			"[4] CRASHED LANDER (BLUEFLASH)",
+			"Your hull serial & half-burned charts.",
+			"??? - Scan wrecks at Beta Blueflash"
+		},
+		{
+			PD11_MIRROR_CLUE_KRELL,
+			"[5] DUPLICATE LEDGER (KRELL)",
+			"Second captain ID on Melnorme array.",
+			"??? - Check Melnorme bridge records"
+		}
+	};
+	RECT box;
+	TEXT t;
+	char lineBuf[96];
+	int i;
+	int foundCount = PD11_GetMirrorClueCount ();
+	int silence = PD5_GetSilenceCount ();
+	int strain = PD13_GetRiftStrain ();
+	int echo = PD5_GetEchoLevel ();
+	BOOLEAN accordOk = (PD8_HAS (PD11_PRECURSOR_MET)
+			&& PD8_HAS (PD11_TAALO_URQUAN_HEALED)
+			&& PD8_HAS (PD11_MIRROR_ALLIED)
+			&& silence <= 6);
+
+	SetContext (SpaceContext);
+	BatchGraphics ();
+
+	/* Backdrop & Outer Frame */
+	box.corner.x = 0; box.corner.y = 0;
+	box.extent.width = SIS_SCREEN_WIDTH;
+	box.extent.height = SIS_SCREEN_HEIGHT;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x04, 0x08, 0x14, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x38, 0x98, 0xB8, 0xFF));
+
+	/* Header Box */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (4);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = RES_SCALE (24);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x13, 0x26, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (9);
+	t.baseline.y = RES_SCALE (12);
+	t.pStr = "MIRROR FOOTPRINTS LOG";
+	t.CharCount = (COUNT)~0;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	snprintf (lineBuf, sizeof lineBuf, "CLUES: %d/5", foundCount);
+	t.align = ALIGN_RIGHT;
+	t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+	t.pStr = lineBuf;
+	SetContextForeGroundColor (foundCount >= 5
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+	font_DrawText (&t);
+
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (9);
+	t.baseline.y = RES_SCALE (23);
+	if (PD8_HAS (PD11_MIRROR_ALLIED))
+	{
+		t.pStr = "STATUS: MIRROR WINGMAN SYNCHRONIZED!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+	}
+	else if (foundCount > 0)
+	{
+		t.pStr = "TRAIL OF YOUR FUTURE SELF ACROSS DRIFT";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+	}
+	else
+	{
+		t.pStr = "NO MIRROR CLUES RECORDED YET";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	}
+	font_DrawText (&t);
+
+	/* 5 Footprint Clue Cards */
+	for (i = 0; i < 5; ++i)
+	{
+		BOOLEAN found = PD8_HAS (clues[i].flag);
+		COORD ry = RES_SCALE (31 + i * 22);
+
+		box.corner.x = RES_SCALE (4);
+		box.corner.y = ry;
+		box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+		box.extent.height = RES_SCALE (20);
+		SetContextForeGroundColor (found
+				? BUILD_COLOR_RGBA (0x08, 0x1D, 0x24, 0xFF)
+				: BUILD_COLOR_RGBA (0x06, 0x0B, 0x18, 0xFF));
+		DrawFilledRectangle (&box);
+		PD12_DrawRectOutline (&box, found
+				? BUILD_COLOR_RGBA (0x2A, 0x8F, 0x7A, 0xFF)
+				: BUILD_COLOR_RGBA (0x1B, 0x30, 0x4A, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT;
+		t.baseline.x = RES_SCALE (9);
+		t.baseline.y = ry + RES_SCALE (8);
+		t.pStr = found ? (UNICODE *)clues[i].title : (UNICODE *)"[?] UNDISCOVERED FOOTPRINT";
+		SetContextForeGroundColor (found
+				? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
+				: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.baseline.y = ry + RES_SCALE (17);
+		t.pStr = (UNICODE *)(found ? clues[i].foundLine : clues[i].hintLine);
+		SetContextForeGroundColor (found
+				? BUILD_COLOR_RGBA (0xF1, 0xF5, 0xF9, 0xFF)
+				: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+	}
+
+	/* Bottom Accord Eligibility + Rift Strain Box */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (143);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (147);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x13, 0x26, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (9);
+	t.baseline.y = RES_SCALE (153);
+	snprintf (lineBuf, sizeof lineBuf, "ACCORD: VAEL[%c] TAALO[%c] MIR[%c] SIL:%d/6",
+			PD8_HAS (PD11_PRECURSOR_MET) ? '*' : '-',
+			PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? '*' : '-',
+			PD8_HAS (PD11_MIRROR_ALLIED) ? '*' : '-',
+			silence);
+	t.pStr = lineBuf;
+	SetContextForeGroundColor (accordOk
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+	font_DrawText (&t);
+
+	t.baseline.y = RES_SCALE (164);
+	snprintf (lineBuf, sizeof lineBuf, "STRAIN:%d/8  ECHO:%d/10  REQ:%d%s",
+			strain, echo, PD13_GetRequiemsRecorded (),
+			PD14_WasStarRelit () ? " (RELIT)" : "");
+	t.pStr = lineBuf;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SIS_SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (179);
+	t.pStr = "PRESS ESC / SPACE / F TO RETURN";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+}
+
+static void
+PD14_ShowFootprintsLog (void)
+{
+	int ticks = 0;
+
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+
+	PD14_RenderFootprintsLog ();
+	DrawSISMessage ("MIRROR FOOTPRINTS & ACCORD LOG");
+
+	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
+	{
+		UniChar ch;
+		UpdateInputState ();
+		if (ticks >= 4 && (PulsedInputState.menu[KEY_MENU_CANCEL]
+				|| PulsedInputState.menu[KEY_MENU_SELECT]
+				|| PulsedInputState.menu[KEY_MENU_SPECIAL]))
+			break;
+		while ((ch = GetNextCharacter ()) != 0)
+		{
+			if (ch == 'f' || ch == 'F' || ch == 27 || ch == ' ' || ch == '\r' || ch == '\n')
+				goto done_footprints;
+		}
+		SleepThread (ONE_SECOND / 30);
+		++ticks;
+	}
+done_footprints:
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
 }
 
 static void
@@ -4203,6 +4426,15 @@ DoMoveCursor (MENU_STATE *pMS)
 				UpdateFuelRequirement ();
 				PD12_SyncStarMapState (TRUE);
 			}
+			else if (testAct == 5)
+			{
+				PD14_ShowFootprintsLog ();
+				DrawStarMap (0, NULL);
+				last_buf[0] = '\0';
+				UpdateCursorInfo (last_buf);
+				UpdateFuelRequirement ();
+				PD12_SyncStarMapState (TRUE);
+			}
 		}
 
 		ZoomIn = ZoomOut = 0;
@@ -4211,7 +4443,7 @@ DoMoveCursor (MENU_STATE *pMS)
 		else if (PulsedInputState.menu[KEY_MENU_ZOOM_OUT])
 			ZoomOut = 1;
 
-		/* Friendly single-key StarMap shortcuts (+/-/0 zoom, L/S scan, C clean, M layers, P pin) */
+		/* Friendly single-key StarMap shortcuts (+/-/0 zoom, L/S scan, F footprints, C clean, M layers, P pin) */
 		while ((ch = GetNextCharacter ()) != 0)
 		{
 			if (ch == '+' || ch == '=')
@@ -4232,6 +4464,16 @@ DoMoveCursor (MENU_STATE *pMS)
 			else if (ch == 'l' || ch == 'L' || ch == 's' || ch == 'S')
 			{
 				PD12_ShowLongRangeScanner ();
+				DrawStarMap (0, NULL);
+				last_buf[0] = '\0';
+				UpdateCursorInfo (last_buf);
+				UpdateFuelRequirement ();
+				PD12_SyncStarMapState (TRUE);
+				break;
+			}
+			else if (ch == 'f' || ch == 'F')
+			{
+				PD14_ShowFootprintsLog ();
 				DrawStarMap (0, NULL);
 				last_buf[0] = '\0';
 				UpdateCursorInfo (last_buf);

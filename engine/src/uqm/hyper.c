@@ -1982,14 +1982,17 @@ SeedUniverse (void)
 	arilouSpaceCounter = GET_GAME_STATE (ARILOU_SPACE_COUNTER);
 	arilouSpaceSide = GET_GAME_STATE (ARILOU_SPACE_SIDE);
 
-	/* Beyond the Pale Door v0.23: Regional HyperSpace Music + Mid-Game Silence Tier Alerts + Sa-Matra Echo */
+	/* Beyond the Pale Door v0.26: Regional HyperSpace Music + Mid-Game Silence Tier Alerts + Stillness Voices + Sa-Matra Echo */
 	if (arilouSpaceSide <= 1)
 	{
 		static COUNT hsEchoTicks = 0;
+		int voiceTier = 0;
 		const char *tierAlert = PD13_CheckSilenceTierAlert ();
 		UpdateHyperRegionMusic ();
 		if (tierAlert)
 			DrawSISMessage (tierAlert);
+		if (PD14_CheckStillnessVoice (&voiceTier))
+			PD14_ShowStillnessTransmission (voiceTier);
 		if (PD5_GetEchoLevel () >= 5 && (++hsEchoTicks == 90 || (hsEchoTicks % 900) == 0))
 		{
 			const char *whisper = PD5_CheckHyperSpaceEcho ();

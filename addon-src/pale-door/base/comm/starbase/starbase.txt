@@ -489,11 +489,9 @@ Captain, our sensors spotted an erratic Precursor survey drone tumbling along th
 Its memory core may be corrupted by the Bleed -- watch out if it starts self-replicating!
 
 #(STARBASE_BULLETIN_18) starbase-119.ogg
-Captain, something eerie just hit the Lantern's sensor deck.
-Six of our most sensitive Drift navigators collapsed simultaneously during the last watch.
-Med-bay cleared them physically, yet all six reported the exact same dream:
-a vast, silent tide sweeping outward from the Threshold and swallowing a whole star-system at once.
-The Stillness Sphere is accelerating, Captain. Every Harmonic Anchor we light matters.
+Captain, something eerie just brushed the Lantern's sensor deck.
+Six of our most sensitive Drift navigators collapsed at the same instant, whispering
+that another frontier star just went quiet. Watch your rift strain out there.
 
 #(STARBASE_BULLETIN_19) starbase-120.ogg
 It is done, Captain! The Harmonic Core has been fused into <% state.sis.getShipName() %>'s weapon spine!
@@ -511,9 +509,8 @@ Just wanted it logged so the volunteers stay calm.
 
 #(STARBASE_BULLETIN_28) starbase-123.ogg
 Captain, I have verified cargo-dock logs showing crew transfers to the Korrak Syndicate.
-I don't care how urgent the Harmonic Anchors are -- we do NOT trade living volunteers for salvage!
-Word has already spread across the Lantern quarters;
-recruiting replacements is going to cost a fortune in RU.
+I don't care how badly we need Precursor salvage -- we do NOT trade living volunteers for ore!
+The Lantern runs on credits and minerals, never crew.
 
 #(STARBASE_BULLETIN_29) starbase-124.ogg
 Captain, our personnel manifests are flashing amber.
@@ -562,16 +559,16 @@ SUMMARY: Vital signs are rock-steady. Keep them safely chilled in Cargo until we
 archive ready to wake them.
 
 #(ABOUT_SPHERE) starbase-134.ogg
-SUBJECT: Chime Sphere. DATA: A singing orb of Precursor rose-quartz
-vibrating at a clean harmonic interval.
+SUBJECT: Quartz Tuning Node. DATA: A singing orb of Precursor rose-quartz
+vibrating at a clean harmonic interval. Valuable to the Veshari for calibrating their Tuning Matrix.
 
 #(ABOUT_HELIX) starbase-135.ogg
-SUBJECT: Resonance Helix. DATA: A braided sapphire cylinder whose resonant
-fluid harmonizes smoothly with Precursor hull plating.
+SUBJECT: Harmonic Conduit. DATA: A braided sapphire cylinder whose resonant
+fluid harmonizes smoothly with Precursor keel alloy.
 
 #(ABOUT_SPINDLE) starbase-136.ogg
-SUBJECT: Crystal Spindle. DATA: A Precursor quartz prism that refracts
-QuasiSpace carrier waves into shimmering harmonic bands.
+SUBJECT: Phase Prism. DATA: A Precursor quartz prism that refracts
+QuasiSpace carrier waves into shimmering bands for deep-rim navigation.
 
 #(ABOUT_ULTRON_0) starbase-137.ogg
 SUBJECT: Veshari Tuning Matrix. DATA: The Veshari's sacred harmonic
@@ -648,8 +645,8 @@ tourist trap, Captain -- definitely NOT genuine Precursor hardware.
 
 #(ABOUT_ARTIFACT_3) starbase-150.ogg
 SUBJECT: Korrak 'Glowing Salvage Rod'.
-DATA: Emits a dramatic cyan pulse courtesy of two standard lantern cells hidden behind a glued panel.
-SUMMARY: Pure Korrak novelty junk -- next time stick to the genuine rose-quartz Chime Sphere!
+DATA: Emits a dramatic cyan pulse courtesy of two standard lantern cells
+taped inside a pipe. Pure Korrak Prime tourist junk.
 
 #(LETS_SEE) starbase-151.ogg
 Let's check the Lantern tactical board...
@@ -709,9 +706,10 @@ the Lattice Architects at Delta Lattice so they can fuse it cleanly into
 Fill out a full battle wing of allied escorts before challenging the deepest cordon.
 
 #(MUST_ELIMINATE_URQUAN_GUARDS) starbase-168.ogg
-The Threshold is ringed by Stillness Void-Shards and wary Iron Penitents.
-Present an Anchor relic (Stillness Ward, Vault Seal, or Harmonic Core) to swear the Oath of the Anchor
-with the Iron Penitents so they stand down their cordon!
+The Threshold cordon is held by guilt-ridden Iron Penitents who swear no outsider
+may pass without living proof that the Taalo still endure -- the Taalo Resonance Stone.
+Without it, you will either have to quiet your hull below Echo 3 and slip past their watch,
+or fight your way straight through their Anchorite dreadnoughts.
 
 #(CHMMR_IMPROVED_BOMB) starbase-169.ogg
 Your <% state.sis.getShipName() %> now carries the amplified Harmonic Core -- ready to sing the Threshold shut!

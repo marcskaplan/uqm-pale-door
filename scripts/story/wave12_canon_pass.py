@@ -40,12 +40,12 @@ WAVE12_DIALOGUE_OVERLAYS = {
         ),
         "STARBASE_IS": (
             "Listen closely: the blast that shattered the Sa-Matra didn't stop in\n"
-            "Orion. It cracked the thin seam beneath space and opened a twin rift\n"
+            "Orion. It cracked the thin hinge beneath space and opened a twin rift\n"
             "right here on the far rim of the galaxy -- dimming stars into a cold\n"
-            "hush we call the Stillness. And it is no accident that the Alliance\n"
-            "chose you or that the rift pulled <% state.sis.getShipName() %> across:\n"
-            "my people have watched this shore for over fifty thousand Earth years,\n"
-            "and our Watchers foresaw your arrival long ago."
+            "hush the Stillness spreads. And it is no accident that the rift pulled\n"
+            "<% state.sis.getShipName() %> across: my people have watched this shore\n"
+            "for over fifty thousand Earth years, and our Watchers saw something\n"
+            "reach through from the other side of the seam before you ever crossed."
         ),
         "HAPPENED_TO_EARTH": (
             "If this creeping Stillness breaks loose, both halves of the galaxy\n"
@@ -1132,6 +1132,195 @@ WAVE12_DIALOGUE_OVERLAYS["ARILOU_OVERRIDES"].update({
     "FRIENDLY_SPACE_HELLO_1": (
         "Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.\n"
         "<% state.pd.getEchoComment(\"default\") %>"
+    ),
+})
+
+# =============================================================================
+# v0.26: Canon Sweep II — Zero legacy Anchor Proof / Chime Sphere / Stillness Ward /
+# fatigue-storm / stranded humans leftovers + Penitent Taalo Stone Blockade Rewrite
+# =============================================================================
+WAVE12_DIALOGUE_OVERLAYS["COMMANDER_OVERRIDES"].update({
+    "THE_WHAT_FROM_WHERE": (
+        "Easy, Captain -- <% state.sis.getShipName() %> made it through the Crateris rift in one piece!\n"
+        "Dock at The Lantern as soon as you're ready; our Arilou drydock bays will patch your hull\n"
+        "and fit our Drift Refinery so mined minerals keep your HyperSpace tanks full."
+    ),
+    "i_lied": (
+        "All right -- we're not an Arilou patrol vessel. Just an Orion flagship dragged through the rift."
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["STARBASE_OVERRIDES"].update({
+    "STARBASE_BULLETIN_18": (
+        "Captain, something eerie just brushed the Lantern's sensor deck.\n"
+        "Six of our most sensitive Drift navigators collapsed at the same instant, whispering\n"
+        "that another frontier star just went quiet. Watch your rift strain out there."
+    ),
+    "STARBASE_BULLETIN_28": (
+        "Captain, I have verified cargo-dock logs showing crew transfers to the Korrak Syndicate.\n"
+        "I don't care how badly we need Precursor salvage -- we do NOT trade living volunteers for ore!\n"
+        "The Lantern runs on credits and minerals, never crew."
+    ),
+    "ABOUT_SPHERE": (
+        "SUBJECT: Quartz Tuning Node. DATA: A singing orb of Precursor rose-quartz\n"
+        "vibrating at a clean harmonic interval. Valuable to the Veshari for calibrating their Tuning Matrix."
+    ),
+    "ABOUT_HELIX": (
+        "SUBJECT: Harmonic Conduit. DATA: A braided sapphire cylinder whose resonant\n"
+        "fluid harmonizes smoothly with Precursor keel alloy."
+    ),
+    "ABOUT_SPINDLE": (
+        "SUBJECT: Phase Prism. DATA: A Precursor quartz prism that refracts\n"
+        "QuasiSpace carrier waves into shimmering bands for deep-rim navigation."
+    ),
+    "ABOUT_ARTIFACT_3": (
+        "SUBJECT: Korrak 'Glowing Salvage Rod'.\n"
+        "DATA: Emits a dramatic cyan pulse courtesy of two standard lantern cells\n"
+        "taped inside a pipe. Pure Korrak Prime tourist junk."
+    ),
+    "MUST_ELIMINATE_URQUAN_GUARDS": (
+        "The Threshold cordon is held by guilt-ridden Iron Penitents who swear no outsider\n"
+        "may pass without living proof that the Taalo still endure -- the Taalo Resonance Stone.\n"
+        "Without it, you will either have to quiet your hull below Echo 3 and slip past their watch,\n"
+        "or fight your way straight through their Anchorite dreadnoughts."
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["MELNORME_OVERRIDES"].update({
+    "NO_FREE_LUNCH": (
+        "Oh, Captain -- I have a ledger here that would make Caretaker Laleel's eyelids twitch!\n"
+        "Star coordinates, buried Precursor chassis schematics, and deep-rim survey charts --\n"
+        "all yours once you bring fresh bio-data or rare world coordinates to balance the books."
+    ),
+    "BUY_INFO_INTRO": (
+        "My Deep-Rim Directorate archives span centuries of quiet observation across this frontier,\n"
+        "and my probe drones have been mapping the Pale Drift long before your rift cracked open.\n"
+        "Care to spend some Credits on hard-won intelligence?"
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["UTWIG_OVERRIDES"].update({
+    "HOPE_KILL_EACH_OTHER": (
+        "While our Resonators keep the Stillness Void-Shards tangled with the Iron Penitents,\n"
+        "use the breathing room to awaken the Lattice Architects and prepare for the plunge Below!"
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["DRUUGE_OVERRIDES"].update({
+    "OK_REGULAR_DEAL": (
+        "Fair enough, fair enough! No hard feelings on the Korrak trading floor.\n"
+        "When you realize you need that Veshari Tuning Matrix node, our smelters never close!"
+    ),
+    "way": "Deal! Wire the trade balance from our Lantern ledger -- hand over the Tuning Node.",
+    "OK_HERES_SPHERE": (
+        "BOOM!! Now THAT is how proper business gets done in the Pale Drift!\n"
+        "One genuine Precursor Tuning Node, crated in asbestos foam, heading straight to your hold!"
+    ),
+    "whats_the_sphere_again": "Remind me what makes that Precursor Tuning Node worth the trade.",
+    "WE_SELL_FOR_CREW": (
+        "For the Precursor Tuning Node we take a clean transfer from your Lantern ledger -- zero crew lost!\n"
+        "Bring salvage or credits whenever you want it, Syndicate promise!"
+    ),
+    "YOUR_LOSS": (
+        "Easy, easy! Put the phasers away, Captain -- those old furnace-contract jokes are strictly vintage!\n"
+        "Since the Lantern opened trade lanes, we deal strictly in credits and ore."
+    ),
+    "HAVE_SPHERE": (
+        "The genuine Veshari Tuning Node! Singing rose-quartz Precursor crystal!\n"
+        "Yours cleanly on the Lantern ledger -- no crew contracts, pure salvage commerce!"
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["SYREEN_OVERRIDES"].update({
+    "disease": (
+        "Careful, Vance -- when the Faraday lamps flicker like that, the whole chamber hums with Under-Space."
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["URQUAN_OVERRIDES"].update({
+    "SUBSEQUENT_URQUAN_WAKE_UP": (
+        "...Again your vessel approaches the Iron Penitent cordon without proof that the Taalo still live!\n"
+        "For twenty thousand Earth years we have stood vigil over the Frozen Ark in penance for our kin's\n"
+        "greatest sin. Present the Taalo Resonance Stone, withdraw on silent engines -- or answer our lances."
+    ),
+    "NO_UH_OH": (
+        "Is human chatter so careless that it forgets a twenty-thousand-year oath?\n"
+        "BRING LIVING PROOF OF THE TAALO -- OR TURN BACK BEFORE OUR ANCHORITES OPEN FIRE!"
+    ),
+    "NOPE": (
+        "A Warden does not lower his lance for empty promises.\n"
+        "Show us the Taalo Resonance Stone as living proof our old friends endured --\n"
+        "otherwise only silence or battle awaits at this line."
+    ),
+    "DISOBEDIENCE_PUNISHED": (
+        "Your crew shall be spared -- they merely obeyed their helm.\n"
+        "Yet a loud warship that forces our cordon without proof of the living Taalo\n"
+        "must face the Iron Penitents in combat!"
+    ),
+    "URQUAN_STORY": (
+        "Before the Doctrinal Conflict tore our kin apart in the Orion Arm, our expedition traced a\n"
+        "Precursor distress signal across the Pale Door -- carrying twenty thousand years of shame\n"
+        "for the Taalo who died shielding us from the Dnyarri. Here we swore the Path of the Anchor:\n"
+        "to guard the frozen Threshold against the Stillness until the day we might earn forgiveness."
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["ORZ_OVERRIDES"].update({
+    "hostile_2": "Cut the gibberish, Orz. Tell us where the Taalo Resonance Stone is or stand aside.",
+    "ANGRY_TAALO_HELLO_2": (
+        "Again the *silly cows* poking around the *sleeping stone-minds*! No more words -- leave!"
+    ),
+    "demand_to_land": "Stand aside, Orz -- we're landing on this world to commune with the sleeping Taalo.",
+    "FRIENDLY_PLACE": (
+        "Down beneath those craters sleeps a living *stone-mind* with a *Taalo Resonance Stone* --\n"
+        "built by the old friends who fled *Below* when the heavy doors groaned shut!"
+    ),
+    "may_we_land": "Would you mind if we sent a lander down to study the Taalo Resonance Stone?",
+})
+
+WAVE12_DIALOGUE_OVERLAYS["CHMMR_OVERRIDES"].update({
+    "HYBRID_PROCESS": (
+        "WE ARE THE LATTICE ARCHITECTS -- ANCIENT CRYSTALLINE CARETAKERS LEFT BEHIND BY THE PRECURSORS\n"
+        "TO MAINTAIN THE QUASISPACE BEACONS AND GUIDE WORTHY VESSELS TOWARD UNDER-SPACE."
+    ),
+    "NEED_DISTRACTION": (
+        "HOWEVER, YOU STILL NEED PROTECTION AGAINST THE THRESHOLD CORDON AND BELOW'S WHISPER.\n"
+        "OBTAIN THE TAALO RESONANCE STONE AT ETA EPHEMERIS -- OR QUIET YOUR HULL TO SLIP PAST THE WATCH."
+    ),
+    "PSYCHIC_WEAPONRY": (
+        "RECOVER THE TAALO RESONANCE STONE AT <% comm.getStarName(\"Eta Ephemeris\", \"taalo protector\") %> --\n"
+        "OR AID ARCHIVIST VANCE AT <% comm.getStarName(\"Threshold Key\", \"syreen\") %> TO FORGE THE ABYSSAL SIPHON."
+    ),
+})
+
+WAVE12_DIALOGUE_OVERLAYS["TALKINGPET_OVERRIDES"].update({
+    "CANT_COMPEL": (
+        "WHAT?! My compulsion chord bounced straight off <% state.sis.getShipName() %>'s bridge?!\n"
+        "You carry the TAALO RESONANCE STONE -- that stubborn stone-mind shield!!"
+    ),
+    "LETS_MAKE_A_DEAL": (
+        "Ah... greetings again, extraordinarily well-shielded Captain of <% state.sis.getShipName() %>!\n"
+        "Since your Taalo Resonance Stone shrugs off my whispers, let us talk trade instead."
+    ),
+    "COMING_ABOARD": (
+        "No tricks, Captain -- your Taalo Resonance Stone makes mind-bending you impossible anyway!\n"
+        "What an improbable alliance we are."
+    ),
+    "TRUST": (
+        "Because trust isn't required when our survival is wired to the same hull, Captain!\n"
+        "Your Taalo Resonance Stone already shields your bridge -- I'm strictly along to translate."
+    ),
+    "DONT_KILL": (
+        "Wait a second... HAHAHAHA!! Look at your bridge telemetry --\n"
+        "YOUR TAALO RESONANCE STONE ISN'T EVEN WIRED INTO YOUR BRIDGE RELAYS YET!!"
+    ),
+    "GENERAL_INFO_ONBOARD_7": (
+        "I am bored out of my faceted core down here. Send two ensigns down without their\n"
+        "Taalo Stone dampeners so I can make them juggle wrenches -- no? Spoilsport."
+    ),
+    "HELLO_AS_DEVICE_1": (
+        "Captain, that humming Taalo Resonance Stone on your hull is giving my crystal core a splitting migraine.\n"
+        "Turn the dampener down a notch before we talk!"
     ),
 })
 

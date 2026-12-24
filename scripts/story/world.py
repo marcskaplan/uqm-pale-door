@@ -163,9 +163,9 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     151: "Echo Link",
     152: "Harmonic Core",
     153: "Abyssal Siphon",
-    154: "Chime Sphere",
+    154: "Quartz Node",
     155: "Echo Helix",
-    156: "Crystal Spindle",
+    156: "Phase Prism",
     157: "Tuning Shard",
     158: "Tuning Shard",
     159: "Tuning Shard",
@@ -175,7 +175,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     163: "Korrak Log",
     164: "Taalo Stone",
     165: "Hull Blueprints",
-    166: "Anchor Log3",
+    166: "Rift Log",
     167: "Orz Membrane",
     168: "Black Box",
     169: "Black Box",
@@ -777,22 +777,22 @@ LANDER_TEXT_OVERRIDES = {
         "a starship dive beneath QuasiSpace without folding inside out.",
     ],
     "base/lander/energy/sphere.txt": [
-        "CHIME SPHERE DETECTED:\n"
+        "QUARTZ TUNING NODE DETECTED:\n"
         "A flawless five-centimeter orb of singing rose-quartz, vibrating at\n"
         "a clean Precursor harmonic interval useful for hull calibration.",
-        "CHIME SPHERE SECURED:\n"
-        "Lander telemetry confirms the sphere harmonizes cleanly with your\n"
+        "QUARTZ TUNING NODE SECURED:\n"
+        "Lander telemetry confirms the node harmonizes cleanly with your\n"
         "flagship's salvaged Precursor hull plating.",
     ],
     "base/lander/energy/spindle.txt": [
-        "CRYSTAL SPINDLE DETECTED:\n"
+        "PHASE PRISM DETECTED:\n"
         "A spiraling prism of clear Precursor quartz. When held near the hull,\n"
         "it bends faint QuasiSpace light into a spectrum of shimmering bands.",
-        "CRYSTAL SPINDLE SECURED:\n"
-        "A rare Precursor harmonic resonator recovered intact from the ruins.",
+        "PHASE PRISM SECURED:\n"
+        "A rare Precursor phase resonator recovered intact from the ruins.",
     ],
     "base/lander/energy/aquahelix.txt": [
-        "RESONANCE HELIX RECOVERED:\n"
+        "HARMONIC CONDUIT RECOVERED:\n"
         "A double-braided cylinder of luminescent sea-blue alloy. Its internal\n"
         "fluid sings softly in harmony with your Precursor keel.",
     ],

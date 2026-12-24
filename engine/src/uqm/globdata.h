@@ -983,6 +983,8 @@ START_GAME_STATE
 	ADD_GAME_STATE (PD9_FLAGS, 32)
 	/* Pale Drift v0.23 Silence, Echo, Requiems & Elders flags (rev 8) */
 	ADD_GAME_STATE (PD13_FLAGS, 32)
+	/* Pale Drift v0.26 Footprints, Requiem World Mask, Star Relit & Stillness Voices (rev 9) */
+	ADD_GAME_STATE (PD14_FLAGS, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 
@@ -1433,6 +1435,30 @@ extern int PD13_GetEldersChoice (void);
 extern void PD13_SetEldersChoice (int choice);
 extern const char *PD13_TriggerMirrorTetherBark (int tetherIdx);
 extern const char *PD13_GetLastMirrorBark (void);
+
+/* Pale Drift v0.26: Footprints Log, Requiem World Mask, Star Relighting & Stillness 3/6/9 Voices (PD14_FLAGS) */
+#define PD14_REQUIEM_MASK         0x0FFFu    /* Bits 0..11: exact dimmed-star slots where a Requiem was recorded */
+#define PD14_STAR_RELIT           (1u << 12) /* 3 delivered Requiems relit 1 dimmed frontier star (once/run) */
+#define PD14_STILLNESS_V1         (1u << 13) /* Stillness spoke at 3 dimmed stars */
+#define PD14_STILLNESS_V2         (1u << 14) /* Stillness spoke at 6 dimmed stars */
+#define PD14_STILLNESS_V3         (1u << 15) /* Stillness spoke at 9 dimmed stars */
+#define PD14_GHOST_STRAIN_TOGGLE  (1u << 16) /* Ghost stealth (Echo<=1) 1/16 QS strain toggle */
+#define PD14_PENITENT_SNEAK       (1u << 17) /* Slipped past Penitent cordon on low-Echo stealth (Echo<=3) */
+
+#define PD14_HAS(flag)   ((GET_GAME_STATE (PD14_FLAGS) & (flag)) != 0)
+#define PD14_SET(flag)   SET_GAME_STATE (PD14_FLAGS, GET_GAME_STATE (PD14_FLAGS) | (flag))
+#define PD14_CLR(flag)   SET_GAME_STATE (PD14_FLAGS, GET_GAME_STATE (PD14_FLAGS) & ~(flag))
+
+extern int PD14_GetMirrorCluesMask (void);
+extern BOOLEAN PD14_WasStarRelit (void);
+extern BOOLEAN PD14_DidJustRelightStar (void);
+extern BOOLEAN PD14_GetRequiemWorldNameAt (int slot, char *buf, size_t cap);
+extern int PD14_GetRequiemWorldNames (char *buf, size_t cap, int maxNames);
+extern BOOLEAN PD14_CheckStillnessVoice (int *outTier);
+extern void PD14_GetStillnessVoiceLines (int tier, const char **title,
+		const char **line1, const char **line2, const char **line3);
+extern const char *PD14_GetLastStillnessVoice (void);
+extern void PD14_ShowStillnessTransmission (int tier);
 
 #if defined(__cplusplus)
 }

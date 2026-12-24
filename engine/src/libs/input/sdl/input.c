@@ -402,7 +402,7 @@ is_numpad_char_event (const SDL_Event * Event)
 }
 
 void
-ProcessInputEvent (const SDL_Event *Event)
+TFB_SyncCharacterMode (void)
 {
 	if (!InputInitialized)
 		return;
@@ -418,6 +418,15 @@ ProcessInputEvent (const SDL_Event *Event)
 		set_character_mode = FALSE;
 		SDL_StopTextInput ();
 	}
+}
+
+void
+ProcessInputEvent (const SDL_Event *Event)
+{
+	if (!InputInitialized)
+		return;
+
+	TFB_SyncCharacterMode ();
 
 	/* "Block" numpad input when NUM_LOCK is on */
 	if (!is_numpad_char_event (Event))

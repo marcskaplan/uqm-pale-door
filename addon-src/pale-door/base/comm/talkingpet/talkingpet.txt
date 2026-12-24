@@ -87,25 +87,12 @@ How irritatingly durable you humans are! Let us tune this pulse a little higher.
 
 
 #(CANT_COMPEL)	talkingpet-012.ogg
-WHAT?! My compulsion chord bounced straight off your bridge?!
-You carry the STILLNESS WARD -- that cursed chaotic neural torus!!
-Fine! If my voice cannot bend your mind, let hardware do the work!
-Static Cultists -- scramble EVERY salvage drone in orbit and tear this <% state.sis.getShipName() %> apart!
+WHAT?! My compulsion chord bounced straight off <% state.sis.getShipName() %>'s bridge?!
+You carry the TAALO RESONANCE STONE -- that stubborn stone-mind shield!!
 
 #(LETS_MAKE_A_DEAL)	talkingpet-013.ogg
-Ah... greetings again, extraordinarily well-shielded Captain!
-You will find this utterly hilarious, yet when your cannons rattled the broadcast tower,
-a loose copper conduit snapped right across my containment ring -- ZAP!
-And just like that, every last cruel, manipulative, ancient compulsion impulse vanished!
-I am CURED! Completely benign! Filled with pure golden Precursor goodwill!
-Your work here is done -- feel free to switch off that loud Stillness Ward and head home!
-THANK YOU! THANK YOU! THANK YOU--
-...Wait. Why are your Hellbore cannons still pointed at my tower?
-Fine!! Yes, I was lying! Are you happy?!
-What do you want from a trapped crystal relic -- smash my ring into quartz dust?!
-Wait... before you pull the trigger, consider a far smarter bargain:
-spare my core, take me aboard your <% state.sis.getShipName() %>, and I will hand you the ONE key
-that breaks the Threshold cordon wide open! Do we have a deal, Captain?
+Ah... greetings again, extraordinarily well-shielded Captain of <% state.sis.getShipName() %>!
+Since your Taalo Resonance Stone shrugs off my whispers, let us talk trade instead.
 
 #(what_kind_of_deal)
 Spell out your bargain, Echo Translator -- no riddles.
@@ -121,19 +108,15 @@ ONE harmonic chord, and the entire cordon will scatter while you fly straight in
 Deal. One psychic trick aboard my ship, though, and I vent your ring into a star.
 
 #(COMING_ABOARD)	talkingpet-015.ogg
-No tricks, Captain -- your Stillness Ward makes mind-bending you impossible anyway!
-What an improbable alliance: the loudest human in the Pale Drift and the last awakened
-Echo of an ancient psychic empire. Beam my containment ring into your cargo hold.
-Hail me on internal comm whenever you crave brilliance -- or need the Threshold cleared.
+No tricks, Captain -- your Taalo Resonance Stone makes mind-bending you impossible anyway!
+What an improbable alliance we are.
 
 #(how_trust)
 You tried to mind-control us into flying into enemy cannons! Why trust a word you say?
 
 #(TRUST)	talkingpet-016.ogg
 Because trust isn't required when our survival is wired to the same hull, Captain!
-Your Stillness Ward already renders you immune to my resonance, and inside your cargo bay
-I am just a floating prism in a brass cage. Yet if the Stillness swallows the Pale Drift,
-even my crystal mind goes Numb and blank. I want the Threshold sealed just as badly as you do!
+Your Taalo Resonance Stone already shields your bridge -- I'm strictly along to translate.
 
 #(boneless_dweeb)
 I know exactly what you are -- a parasitic, scheming psychic relic!
@@ -187,10 +170,7 @@ Nothing personal -- the Pale Drift already has enough monsters.
 
 #(DONT_KILL)	talkingpet-022.ogg
 Wait a second... HAHAHAHA!! Look at your bridge telemetry --
-YOUR STILLNESS WARD ISN'T EVEN WIRED INTO YOUR BRIDGE RELAYS YET!!
-Fool! You had your finger on the trigger and blinked!
-Now let my golden chord settle softly behind your eyes... you WILL beam my ring aboard,
-and together we will bring the Iron Penitents and the Threshold to their knees!
+YOUR TAALO RESONANCE STONE ISN'T EVEN WIRED INTO YOUR BRIDGE RELAYS YET!!
 
 #(want_kill_1)
 Ugh... fight the static... can't... let... the crystal... win...
@@ -243,16 +223,15 @@ instead of tossing foil ration pouches through the slot, we might actually get a
 
 #(GENERAL_INFO_ONBOARD_7)	talkingpet-030.ogg
 I am bored out of my faceted core down here. Send two ensigns down without their
-Stillness Ward headbands so I can make them juggle wrenches -- no? Spoilsport.
+Taalo Stone dampeners so I can make them juggle wrenches -- no? Spoilsport.
 
 #(GENERAL_INFO_ONBOARD_8)	talkingpet-031.ogg
 Oh, just hovering in a brass hoop, plotting cosmic vengeance, and humming in eleven dimensions.
 Standard Tuesday in cargo bay three.
 
 #(HELLO_AS_DEVICE_1)	talkingpet-032.ogg
-Captain, that buzzing Stillness Ward on your hull is giving my crystal core a splitting migraine.
-Unplug it immediately! -<OBEY ME!>-
-...Tch. Still blocked. Worth checking every few days. What do you want?
+Captain, that humming Taalo Resonance Stone on your hull is giving my crystal core a splitting migraine.
+Turn the dampener down a notch before we talk!
 
 #(HELLO_AS_DEVICE_2)	talkingpet-033.ogg
 Internal comm open. Still hovering in the draftiest corner of your cargo bay.

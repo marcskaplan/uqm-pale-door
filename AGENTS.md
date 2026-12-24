@@ -51,6 +51,7 @@ Workflow: `.github/workflows/deploy-firebase.yml` (Firebase Hosting project `uqm
 - **Pull Request previews:** Opening or pushing to a same-repo PR targeting `main` rebuilds/validates `pale-door.uqm` and deploys a temporary Firebase Hosting preview channel (expires after 7 days), posting the preview URL directly on the PR.
 - **Live production deploy:** Merging/pushing to `main` (or triggering `workflow_dispatch`) deploys the `live` channel to **https://uqm-web-new.web.app**.
 - **Base archive caching:** CI caches `public/assets/mm-0.8.5-content.uqm` across runs and fetches it from `https://uqm-web-new.web.app/assets/mm-0.8.5-content.uqm` on cache misses.
+- **Canon & Dialogue Gate:** CI runs `python3 scripts/dump-merged-dialogue.py --strict` before deploy. Any PR that edits the intro, Caretaker Laleel, factions, or endings MUST update `docs/CANON.md` in the same PR and pass `--strict` with 0 flagged items.
 - Always commit updated `public/assets/pale-door.uqm` (and any `addon-src/` / `scripts/story/` / `public/img/` changes) before opening a PR or merging.
 
 ## Recompile WASM Engine (`engine/`)

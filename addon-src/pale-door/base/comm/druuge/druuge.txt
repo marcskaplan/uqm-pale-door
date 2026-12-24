@@ -51,17 +51,17 @@ Pass. Keep your furnace-deals for someone else.
 
 #(OK_REGULAR_DEAL)	druuge-009.ogg
 Fair enough, fair enough! No hard feelings on the Korrak trading floor.
-When you realize you need that singing rose-quartz Chime Sphere, our smelters never close!
+When you realize you need that Veshari Tuning Matrix node, our smelters never close!
 
 #(way)
-Deal! Wire the 2,500 RU from our Lantern ledger -- hand over the Chime Sphere.
+Deal! Wire the trade balance from our Lantern ledger -- hand over the Tuning Node.
 
 #(OK_HERES_SPHERE)	druuge-010.ogg
 BOOM!! Now THAT is how proper business gets done in the Pale Drift!
-One singing Chime Sphere, crated in asbestos foam, heading straight to your hold!
+One genuine Precursor Tuning Node, crated in asbestos foam, heading straight to your hold!
 
 #(whats_the_sphere_again)
-Remind me what makes that Chime Sphere worth 2,500 RU.
+Remind me what makes that Precursor Tuning Node worth the trade.
 
 #(SPHERE_IS)	druuge-011.ogg
 It's the complete Veshari Tuning Matrix -- insured, calibrated, and
@@ -69,16 +69,15 @@ tagged Form 7-A. Hand it to Cantor Sola at Bell-Spire and they'll hand
 over the Harmonic Core before you can say 'underwriting surcharge.'
 
 #(WE_SELL_FOR_CREW)	druuge-012.ogg
-For the Chime Sphere we take 2,500 RU straight from your Lantern ledger -- zero crew lost!
-For extra Dredger hulls or furnace fuel, we still trade for tough hands if your RU bin is dry.
+For the Precursor Tuning Node we take a clean transfer from your Lantern ledger -- zero crew lost!
+Bring salvage or credits whenever you want it, Syndicate promise!
 
 #(i_will_never_trade_crew)
 Not a single crew member gets traded to your furnaces. RU only -- take it or leave it.
 
 #(YOUR_LOSS)	druuge-013.ogg
 Easy, easy! Put the phasers away, Captain -- those old furnace-contract jokes are strictly vintage!
-Since the Lantern Waystation drifted in with crisp Precursor RU credits, our Foremen take hard currency!
-Bring 2,500 RU whenever you want the Chime Sphere -- zero crew harmed, Syndicate promise!
+Since the Lantern opened trade lanes, we deal strictly in credits and ore.
 
 #(isnt_this_slave_trading)
 Hold on -- I heard nasty rumors about how the Syndicate used to staff its furnaces.
@@ -103,8 +102,8 @@ Open the Korrak auction ledger -- let's see what's for sale.
 Now you're talking! Fire up the floodlights -- here's today's hot Korrak salvage:
 
 #(HAVE_SPHERE)	druuge-017.ogg
-The genuine Veshari Chime Sphere! Singing rose-quartz Precursor crystal!
-Yours cleanly for 2,500 RU -- no crew required!
+The genuine Veshari Tuning Node! Singing rose-quartz Precursor crystal!
+Yours cleanly on the Lantern ledger -- no crew contracts, pure salvage commerce!
 
 #(HAVE_ART_2)	druuge-018.ogg
 The Glowing Salvage Rod! Found it humming inside a derelict relay buoy!

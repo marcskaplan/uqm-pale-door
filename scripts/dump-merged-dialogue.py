@@ -97,6 +97,12 @@ CANON_RULES: list[tuple[str, str]] = [
     ("HARDCODED_VANGUARD_NAME", r"\bVanguard(\s+Mk\s*II)?\b"),
     ("HARDCODED_CAPTAIN_REYES", r"\b(Captain|Mirror)\s+Reyes\b"),
     ("UN_ERASED_OR_ELEVENTH_TEASE", r"\b(Eleventh (Rainbow )?(World|Beacon)|Un-Erased)\b"),
+    ("OLD_ANCHOR_PROOF", r"\b(anchor proof|harmonic anchors?|anchor relic)\b"),
+    ("OLD_CHIME_CRYSTALS", r"\b(chime sphere|crystal spindle|resonance helix)\b"),
+    ("OLD_FATIGUE_STORM", r"\bfatigue-storm\b"),
+    ("OLD_STRANDED_HUMANS", r"\bstranded humans\b"),
+    ("OLD_STILLNESS_WARD_VAULT_SEAL", r"\b(stillness ward|vault seal)\b"),
+    ("OLD_FARADAY_LAMP_CRUFT", r"skin is crawling"),
 ]
 
 # Allowed intentional hits (e.g. Spathi joke about blowing up their own escape pod)
@@ -151,7 +157,7 @@ def main():
             else:
                 seen_ins[body] = tag
 
-    # Also lint merged world cutscenes, epilogues, and planetary discovery logs
+    # Also lint merged world cutscenes, epilogues, planetary discovery logs, and gamestrings.txt
     if not args.faction:
         from story import world, wave8_silent_hull, wave11_mirror_taalo_precursor
         extra_docs: list[tuple[str, str, str]] = []
@@ -173,6 +179,8 @@ def main():
         for fname, texts in world.LANDER_TEXT_OVERRIDES.items():
             for idx, txt in enumerate(texts):
                 extra_docs.append(("lander", f"{Path(fname).stem}:{idx}", txt))
+        for g_idx, g_val in world.GAMESTRINGS_INDEX_OVERRIDES.items():
+            extra_docs.append(("gamestring", f"gs:{g_idx}", g_val))
         for src, tag, body in extra_docs:
             for rule_name, pat in CANON_RULES:
                 if src == "lander" and tag.startswith("destroyedbase") and rule_name == "OLD_POD_FINALE":

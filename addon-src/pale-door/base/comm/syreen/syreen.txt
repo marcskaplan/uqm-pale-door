@@ -467,7 +467,7 @@ Ha! Checking to see if my cyber-eye suddenly starts speaking in asterisks, Capta
 ...Relax. My sense of humor just got dark after forty years underground.
 
 #(disease)
-Not funny, Vance! Turn the deck lamps back on -- my skin is crawling.
+Careful, Vance -- when the Faraday lamps flicker like that, the whole chamber hums with Under-Space.
 
 #(JUST_RELAX)	syreen-064.ogg
 Steady, Captain. The Faraday cage is airtight -- just watch the final sixty seconds of the tape.

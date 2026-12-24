@@ -49,9 +49,8 @@ Do you have intelligence on the Pale Drift that could actually keep us alive?
 
 #(NO_FREE_LUNCH)	melnorme-007.ogg
 Oh, Captain -- I have a ledger here that would make Caretaker Laleel's eyelids twitch!
-Star coordinates, buried Anchor relics, what the Stillness actually feeds on, and why
-the Arilou didn't tell you the whole truth about the fatigue-storm.
-Establish a Bridge Credit account first, and we shall turn curiosity into survival.
+Star coordinates, buried Precursor chassis schematics, and deep-rim survey charts --
+all yours once you bring fresh bio-data or rare world coordinates to balance the books.
 
 #(giving_is_good_1)
 Credits?! I'm stranded clear across the galaxy from Sol -- shouldn't you cut a fellow traveler a break?
@@ -550,9 +549,9 @@ That's enough intelligence for now.
 Never mind -- no intel right now.
 
 #(BUY_INFO_INTRO)	melnorme-087.ogg
-My Precursor archives survived the fatigue-storm intact, and my probe drones have been
-mapping the Pale Drift nonstop since we arrived.
-75 Bridge Credits per verified dossier, star coordinate, or ancient history file. No refunds!
+My Deep-Rim Directorate archives span centuries of quiet observation across this frontier,
+and my probe drones have been mapping the Pale Drift long before your rift cracked open.
+Care to spend some Credits on hard-won intelligence?
 
 #(OK_BUY_INFO)	melnorme-088.ogg
 A wise captain always buys the map before sailing into fog!

@@ -317,24 +317,34 @@ ep_render_frame (const PD12EpilogueState *pES)
 			snprintf (allyBuf, sizeof allyBuf, "Solo flight -- %s held the line alone.", shipName);
 		ep_draw_row (122, "DRIFT COALITION ALLIES:", allyBuf, colCyan, colGreen);
 
-		if (PD13_GetEldersChoice () == PD13_ELDERS_PERSUADED)
-			ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
-					"Elders moved by Memory Archive; Bell-Spire rings!", colCyan, colGreen);
-		else if (PD13_GetEldersChoice () == PD13_ELDERS_RESPECTED)
-			ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
-					"Elders' hush honored; half-silent towers keep peace.", colCyan, colAmber);
-		else if (PD13_HasChorusResonance ())
-			ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
-					"Mycelid Chorus holds 3+ Requiems; dark stars remembered!", colCyan, colGreen);
-		else
 		{
-			snprintf (lineBuf, sizeof lineBuf,
-					"Requiems:%d  Stripped:%d  Rainbow:%d/10  Diam/Blk:%d/16",
-					PD13_GetRequiemsRecorded (),
-					PD13_GetStrippedStarsCount (),
-					PD9_GetRainbowFoundCount (),
-					PD9_GetDiamondFoundCount () + PD9_GetBlackFoundCount ());
-			ep_draw_row (150, "FRONTIER SURVEY & REQUIEMS:", lineBuf, colCyan, colWhite);
+			char reqNames[96] = "";
+			int nNamed = PD14_GetRequiemWorldNames (reqNames, sizeof reqNames, 3);
+			if (nNamed > 0)
+			{
+				const char *hdr = PD14_WasStarRelit ()
+						? "REQUIEMS CARRIED HOME (1 STAR RELIT!):"
+						: "REQUIEMS CARRIED HOME:";
+				snprintf (lineBuf, sizeof lineBuf,
+						"You carried the last song of %.36s home.", reqNames);
+				ep_draw_row (150, hdr, lineBuf, colCyan, colGreen);
+			}
+			else if (PD13_GetEldersChoice () == PD13_ELDERS_PERSUADED)
+				ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
+						"Elders moved by Memory Archive; Bell-Spire rings!", colCyan, colGreen);
+			else if (PD13_GetEldersChoice () == PD13_ELDERS_RESPECTED)
+				ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
+						"Elders' hush honored; half-silent towers keep peace.", colCyan, colAmber);
+			else
+			{
+				snprintf (lineBuf, sizeof lineBuf,
+						"Requiems:%d  Stripped:%d  Rainbow:%d/10  Diam/Blk:%d/16",
+						PD13_GetRequiemsRecorded (),
+						PD13_GetStrippedStarsCount (),
+						PD9_GetRainbowFoundCount (),
+						PD9_GetDiamondFoundCount () + PD9_GetBlackFoundCount ());
+				ep_draw_row (150, "FRONTIER SURVEY & REQUIEMS:", lineBuf, colCyan, colWhite);
+			}
 		}
 
 		snprintf (lineBuf, sizeof lineBuf,

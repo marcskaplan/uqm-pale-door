@@ -181,21 +181,31 @@ AlliedHome (RESPONSE_REF R)
 	{
 		int n = PD13_DeliverRequiemsToChorus ();
 		int tot = PD13_GetRequiemsDelivered ();
-		UNICODE detail[384];
+		BOOLEAN relit = PD14_DidJustRelightStar ();
+		char worldNames[128] = "";
+		UNICODE detail[448];
+		PD14_GetRequiemWorldNames (worldNames, sizeof worldNames, 3);
 		if (n > 0)
 			DeltaSISGauges (0, 0, n * 400);
 		NPCPhrase (ULTRON_IS_GREAT);
-		if (PD13_HasChorusResonance ())
+		if (relit)
+		{
+			DrawSISMessage ("CHORUS MIRACLE! 1 DARK STAR RELIT!");
+			snprintf (detail, sizeof detail,
+					"\nOur roots drink the last songs of %s (%d archived total)!\nA green-gold pulse ripples out from Spore-Heart -- ONE darkened frontier star rekindles! Your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
+					worldNames[0] ? worldNames : "those quiet worlds", tot);
+		}
+		else if (PD13_HasChorusResonance ())
 		{
 			DrawSISMessage ("MYCELID CHORUS RESONANCE! ECHO -1");
 			snprintf (detail, sizeof detail,
-					"\nOur roots drink every last harmonic of those %d dark star(s) (%d archived total)!\nThe Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
-					n, tot, GLOBAL_SIS (ShipName));
+					"\nOur roots drink every last harmonic of %s (%d archived total)!\nThe Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
+					worldNames[0] ? worldNames : "those dark stars", tot, GLOBAL_SIS (ShipName));
 		}
 		else
 		{
 			snprintf (detail, sizeof detail,
-					"\nRoot-Speaker Moss bows low and absorbs %d Dimmed-Star Requiem(s) into the memory-soil (%d of 3 needed for Chorus Resonance, +%d RU gratitude).\nBring %d more darkened world's song to weave a permanent calming resonance.",
+					"\nRoot-Speaker Moss bows low and absorbs %d Dimmed-Star Requiem(s) into the memory-soil (%d of 3 needed for Chorus Resonance, +%d RU gratitude).\nBring %d more darkened world's song to weave a calming resonance and relight a dark star.",
 					n, tot, n * 400, 3 - tot);
 			DrawSISMessage ("REQUIEM ARCHIVED AT SPORE-HEART");
 		}
@@ -433,21 +443,31 @@ NeutralSupox (RESPONSE_REF R)
 	{
 		int n = PD13_DeliverRequiemsToChorus ();
 		int tot = PD13_GetRequiemsDelivered ();
-		UNICODE detail[384];
+		BOOLEAN relit = PD14_DidJustRelightStar ();
+		char worldNames[128] = "";
+		UNICODE detail[448];
+		PD14_GetRequiemWorldNames (worldNames, sizeof worldNames, 3);
 		if (n > 0)
 			DeltaSISGauges (0, 0, n * 400);
 		NPCPhrase (GOOD_HINTS);
-		if (PD13_HasChorusResonance ())
+		if (relit)
+		{
+			DrawSISMessage ("CHORUS MIRACLE! 1 DARK STAR RELIT!");
+			snprintf (detail, sizeof detail,
+					"\nOur roots drink the last songs of %s (%d archived total)!\nA green-gold pulse ripples out from Spore-Heart -- ONE darkened frontier star rekindles! Your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
+					worldNames[0] ? worldNames : "those quiet worlds", tot);
+		}
+		else if (PD13_HasChorusResonance ())
 		{
 			DrawSISMessage ("MYCELID CHORUS RESONANCE! ECHO -1");
 			snprintf (detail, sizeof detail,
-					"\nOur roots drink every last harmonic of those %d dark star(s) (%d archived total)!\nThe Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
-					n, tot, GLOBAL_SIS (ShipName));
+					"\nOur roots drink every last harmonic of %s (%d archived total)!\nThe Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
+					worldNames[0] ? worldNames : "those dark stars", tot, GLOBAL_SIS (ShipName));
 		}
 		else
 		{
 			snprintf (detail, sizeof detail,
-					"\nRoot-Speaker Moss bows low and absorbs %d Dimmed-Star Requiem(s) into the memory-soil (%d of 3 needed for Chorus Resonance, +%d RU gratitude).\nBring %d more darkened world's song to weave a permanent calming resonance.",
+					"\nRoot-Speaker Moss bows low and absorbs %d Dimmed-Star Requiem(s) into the memory-soil (%d of 3 needed for Chorus Resonance, +%d RU gratitude).\nBring %d more darkened world's song to weave a calming resonance and relight a dark star.",
 					n, tot, n * 400, 3 - tot);
 			DrawSISMessage ("REQUIEM ARCHIVED AT SPORE-HEART");
 		}

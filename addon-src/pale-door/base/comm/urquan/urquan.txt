@@ -116,16 +116,16 @@ Sorry -- wrong sector, terrible headache, leaving now!
 You mock the Threshold Watch?! Then your hull will answer to our lances!
 
 #(SUBSEQUENT_URQUAN_WAKE_UP)	urquan-016.ogg
-...Again you breach the Iron Penitent cordon without Anchor proof!
-We spared your Precursor vessel once out of reverence for your hull.
-This time, the Third Doctrine demands we turn you back by force!
+...Again your vessel approaches the Iron Penitent cordon without proof that the Taalo still live!
+For twenty thousand Earth years we have stood vigil over the Frozen Ark in penance for our kin's
+greatest sin. Present the Taalo Resonance Stone, withdraw on silent engines -- or answer our lances.
 
 #(uh_oh)
 Uh oh. Wrong cordon again.
 
 #(NO_UH_OH)	urquan-017.ogg
-Is human static so chaotic that it cannot retain a single simple warning?
-BRING ANCHOR PROOF -- OR BE BROKEN UPON OUR LINE!
+Is human chatter so careless that it forgets a twenty-thousand-year oath?
+BRING LIVING PROOF OF THE TAALO -- OR TURN BACK BEFORE OUR ANCHORITES OPEN FIRE!
 
 #(stop_meeting)
 We really have to stop bumping into each other like this, Warden!
@@ -229,15 +229,17 @@ The Path of the Anchor demands absolute vigilance. Withdraw from our cordon!
 Lower your shields, Penitents -- we are here to seal the Threshold together!
 
 #(NOPE)	urquan-033.ogg
-A Warden does not lay down his lance on empty words.
-Bring proof of the Anchors (Stillness Ward, Vault Seal, or Harmonic Core)!
+A Warden does not lower his lance for empty promises.
+Show us the Taalo Resonance Stone as living proof our old friends endured --
+otherwise only silence or battle awaits at this line.
 
 #(i_surrender)
 Hold fire! We stand down and submit to your inspection!
 
 #(DISOBEDIENCE_PUNISHED)	urquan-034.ogg
-Your crew shall be spared -- they merely obeyed orders.
-Yet a captain who breaches the Threshold quarantine without Anchor proof must answer in full!
+Your crew shall be spared -- they merely obeyed their helm.
+Yet a loud warship that forces our cordon without proof of the living Taalo
+must face the Iron Penitents in combat!
 
 #(i_wont_surrender)
 Not a chance! <% state.sis.getShipName() %> answers to no quarantine!
@@ -259,11 +261,9 @@ By the Oath of the Anchor -- we carry the Precursor relics to seal the Threshold
 
 #(URQUAN_STORY)	urquan-037.ogg
 Before the Doctrinal Conflict tore our kin apart in the Orion Arm, our expedition traced a
-Precursor distress signal across QuasiSpace into the Pale Drift.
-We vowed never to enslave and never to cleanse -- only to anchor the breach until a worthy
-Precursor heir arrived with the Harmonic Anchors!
-You have proven your Oath! Our Anchorite dreadnoughts stand down from the Threshold cordon
-and pledge our shipyard schematics to your Lantern Accord!
+Precursor distress signal across the Pale Door -- carrying twenty thousand years of shame
+for the Taalo who died shielding us from the Dnyarri. Here we swore the Path of the Anchor:
+to guard the frozen Threshold against the Stillness until the day we might earn forgiveness.
 
 #(like_to_leave)
 Understood -- we'll turn around and leave your cordon.
