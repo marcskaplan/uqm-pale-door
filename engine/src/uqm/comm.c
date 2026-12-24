@@ -2460,7 +2460,17 @@ RaceCommunication (void)
 			COUNT tether = PD5_GET_PENDING_TETHER ();
 			if (tether >= 1 && tether <= 3)
 			{
+				const char *mirrorBark = NULL;
 				PD5_SET_PENDING_TETHER (0);
+				if (PD11_HasMirrorWingman ())
+				{
+					/* Ensure our phase-silver Mirror Wingman phases in beside us for Tether battles */
+					if (CountEscortShips (HUMAN_SHIP) == 0 && EscortFeasibilityStudy (HUMAN_SHIP) > 0)
+						AddEscortShips (HUMAN_SHIP, 1);
+					mirrorBark = PD13_TriggerMirrorTetherBark ((int)tether - 1);
+					if (mirrorBark)
+						DrawSISMessage (mirrorBark);
+				}
 				CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
 				if (DIFFICULTY != EASY)
 					CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
@@ -2476,6 +2486,8 @@ RaceCommunication (void)
 					else if (tether == 3) PD5_SET (PD5_TETHER_GAMMA_BROKEN);
 					PushBackStillness (120);
 					DeltaSISGauges (0, 0, 2500);
+					if (PD11_HasMirrorWingman ())
+						DrawSISMessage ("MIRROR WINGMAN: TETHER SHATTERED!");
 					log_add (log_Info,
 							"Pale Door 5.0: Shattered Under-Space Abyssal Tether %u (%d/3)!",
 							tether, (int)PD5_TETHERS_COUNT ());

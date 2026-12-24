@@ -176,7 +176,7 @@ Oh well -- more *loud noise* to keep the Stillness off our doorstep!
 
 #(NEUTRAL_SPACE_HELLO_1)	orz-029.ogg
 Hello extremely, <% state.sis.getShipName() %>! You make such bright static against the *Quiet*!
-Is it time for *games* yet?
+<% state.pd.getEchoComment("orz") %>
 
 #(NEUTRAL_SPACE_HELLO_2)	orz-030.ogg
 Pleasant *overlaps*! My *fingers* have been *anticipating* your noisy engines.

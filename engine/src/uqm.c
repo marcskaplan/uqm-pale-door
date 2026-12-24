@@ -1416,7 +1416,7 @@ static struct option longOptions[] =
 	{"submenu", 0, NULL, SUBMENU_OPT},
 	{"infinitecredits", 0, NULL, INFCRED_OPT},
 	{"customborder", 0, NULL, CUSTBORD_OPT},
-	{"seedtype", 0, NULL, SEEDTYPE_OPT},
+	{"seedtype", 1, NULL, SEEDTYPE_OPT},
 	{"customseed", 1, NULL, EXSEED_OPT},
 	{"shipseed", 0, NULL, SHIPSEED_OPT},
 	{"spherecolors", 0, NULL, SPHERECOLORS_OPT},

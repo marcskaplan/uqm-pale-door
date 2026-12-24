@@ -214,6 +214,7 @@ THE PATH OF THE ANCHOR. Until the Bleed is sealed, none shall disturb our watch!
 
 #(SUBSEQUENT_HELLO_1)	urquan-029.ogg
 The Iron Penitents hold the Threshold Watch. State your purpose or yield, human.
+<% state.pd.getEchoComment("penitent") %>
 
 #(SUBSEQUENT_HELLO_2)	urquan-030.ogg
 Our Anchorite dreadnoughts endure so the Stillness does not consume the stars. Stand aside.

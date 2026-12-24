@@ -378,10 +378,11 @@ LoserUrquan (RESPONSE_REF R)
 		UNICODE detail[384];
 		PD8_SET (PD11_MIRROR_ALLIED);
 		PD8_SET (PD8_MIRROR_CALM_TALK);
-		AddEscortShips (CHMMR_SHIP, 1);
+		AddEscortShips (HUMAN_SHIP, 1);
+		DrawSISMessage ("MIRROR WINGMAN JOINED FLEET!");
 		NPCPhrase (ABOUT_US);
 		snprintf (detail, sizeof detail,
-				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My Mirror %s is locking onto your wing for the plunge into Under-Space!",
+				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My phase-silver Mirror %s is locking onto your wing for the plunge into Under-Space!",
 				GLOBAL_SIS (ShipName));
 		SpliceTrack (NULL, detail, NULL, NULL);
 		setSegue (Segue_peace);

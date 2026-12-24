@@ -11,9 +11,10 @@ Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
 Easy, Captain -- wipe your boots on the airlock mat and hold fire!
-Caretaker Laleel here, minding The Lantern. <% state.sis.getShipName() %> just
-tore clean through that gap alone from forty thousand light-years away --
-spatial shear stripped your weapons bare and scrambled your ship's clocks!
+Caretaker Laleel here, minding The Lantern -- an Arilou waystation
+forty thousand light-years from Sol. We saw everything that happened
+at Crateris. Time flows strangely out here, so once you dock I'll
+sync your scrambled clocks to our calendar: Arilou Year 51725.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
 Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
@@ -93,27 +94,30 @@ Watch out for thermal hotspots and quakes when you drop your lander!
 Every gram counts, Captain -- the Lantern won't forget this favor.
 
 #(STARBASE_IS) commander-024.ogg
-This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,
-keeping watch on this side of the Pale Door for reasons my elders prefer to keep
-quiet. Only your Precursor-rebuilt flagship came through the rift!
-Before you depart, open OUTFIT <% state.sis.getShipName() %> and install our Arilou DRIFT REFINERY
-so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!
-Two Arilou Skiffs are already flying your wing.
+Listen closely: the blast that shattered the Sa-Matra didn't stop in
+Orion. It cracked the thin seam beneath space and opened a twin rift
+right here on the far rim of the galaxy -- dimming stars into a cold
+hush we call the Stillness. And it is no accident that the Alliance
+chose you or that the rift pulled <% state.sis.getShipName() %> across:
+my people have watched this shore for over fifty thousand Earth years,
+and our Watchers foresaw your arrival long ago.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-I recognize that Vindicator-class frame, Captain -- and your record from
-the Ur-Quan war. Five Earth years to the day after the Sa-Matra exploded,
-Earth salvaged the wrecked Vindicator hull, fused it with Precursor relics
-to rebuild <% state.sis.getShipName() %>, and sent its veteran commander
-to investigate the widening scar left in empty space.
+If this creeping Stillness breaks loose, both halves of the galaxy
+fall -- this frontier and Earth alike. You must finish what began at
+Crateris and find a way to close the rift from this side, Captain,
+even if sealing it leaves you stranded here forever. For the deeper
+truth of what stirs beneath the seam, visit our Elders at
+Falayalaralfali inside QuasiSpace.
 
 #(URQUAN_LEFT) commander-026.ogg
-Something in you and that Precursor-rebuilt keel answered the rift, pulled
-<% state.sis.getShipName() %> straight through alone, and slammed shut behind
-you. Time flows strangely out here, so forget Earth's calendar for now -- my
-people have tended The Lantern across this frontier for over fifty thousand
-Earth years. Once you dock, I'll sync your dead chronometer to Arilou Year
-51725 -- AY 51725 -- and patch the drafts in your hull.
+You won't have to fly blind. We Arilou have always watched humanity,
+Captain, so we know you've bargained with the Melnorme before -- their
+bridge-ships roam this side of the galaxy too, anchoring near supergiant
+stars to trade advanced tech for rare worlds and bio-scans. And before
+you jump out of this system, check the sixth planet, Quiet Rim: our
+listening array just caught a strange, frantic signal coming from its
+surface.
 
 #(BASE_ON_MOON) commander-027.ogg
 Find a way back across the rift... yes, Captain, that is the puzzle before us.
@@ -196,20 +200,20 @@ Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refi
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-Come dock at The Lantern, have a mug of warm tea, and let our Arilou
-drydock patch <% state.sis.getShipName() %>. First order of business: mount
-our Arilou Drift Refinery onto a hull slot in our outfitting bay so your
-cargo hold can turn mined ore directly into HyperSpace fuel out in deep space.
-And watch near supergiant stars -- Melnorme traders still drift this far out.
+Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --
+two Arilou Skiffs are already flying your wing. First, fit our Arilou Drift
+Refinery in the outfitting bay so mined ore turns straight into deep-space
+fuel. Whenever you're ready to visit our Elders at Falayalaralfali, trigger
+your Pale Door Key from Devices once you reach HyperSpace.
 
 #(overthrow_evil_aliens) 
-We will keep our eyes open, chart these stars carefully, and find a way back to Sol.
+We will check Quiet Rim, find Falayalaralfali, and learn how to close this rift -- whatever it costs.
 
 #(annihilate_those_monsters)
-We gather whatever allies and tech we can out here, build a strong fleet, and fight our way home.
+We gather whatever allies and tech we can out here, stop the Stillness, and finish what started at Crateris.
 
 #(cook_their_butts)
-Stranded on the far rim of the galaxy? Fine -- let's chart this frontier and carve our own way home!
+Save both halves of the galaxy? Fine -- let's chart this frontier and seal that rift for good!
 
 #(where_get_radios)
 Where in the Lantern system can we mine radioactive ore quickly?

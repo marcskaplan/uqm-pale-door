@@ -981,6 +981,8 @@ START_GAME_STATE
 	ADD_GAME_STATE (PD8_FLAGS, 32)
 	/* Pale Drift 9.0 Wonders & Hulls persistent flags (rev 7) */
 	ADD_GAME_STATE (PD9_FLAGS, 32)
+	/* Pale Drift v0.23 Silence, Echo, Requiems & Elders flags (rev 8) */
+	ADD_GAME_STATE (PD13_FLAGS, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 
@@ -1386,6 +1388,51 @@ extern const char *PD8_GetStaticPhantomHail (int slot);
 extern const char *PD8_GetLastPhantomHail (void);
 extern int PD11_GetMirrorClueCount (void);
 extern BOOLEAN PD11_HasMirrorWingman (void);
+
+/* Pale Drift v0.23: Silence, Echo, Requiems, Mid-Game Tiers & Veshari Elders (32-bit PD13_FLAGS) */
+#define PD13_REQUIEMS_SHIFT       0u         /* 4-bit count (0..12) of Recorded Dimmed-Star Requiems */
+#define PD13_REQUIEMS_MASK        (0xFu << PD13_REQUIEMS_SHIFT)
+#define PD13_STRIPPED_SHIFT       4u         /* 4-bit count (0..12) of Strip-Mined Dimmed Stars (+1 Echo scar each, capped +3) */
+#define PD13_STRIPPED_MASK        (0xFu << PD13_STRIPPED_SHIFT)
+#define PD13_REQUIEMS_DELIV_SHIFT 8u         /* 4-bit count (0..12) of Requiems delivered to Mycelid Chorus */
+#define PD13_REQUIEMS_DELIV_MASK  (0xFu << PD13_REQUIEMS_DELIV_SHIFT)
+#define PD13_CHORUS_RESONANCE     (1u << 12) /* >= 3 Requiems delivered to Mycelid Chorus (-1 Echo + epilogue remembrance) */
+#define PD13_ELDERS_SHIFT         13u        /* 2-bit Grieving Veshari Elders outcome: 0=unresolved, 1=persuaded, 2=respected hush */
+#define PD13_ELDERS_MASK          (3u << PD13_ELDERS_SHIFT)
+#define PD13_SILENCE_TIER_SHIFT   15u        /* 2-bit highest Silence Tier alert shown (0..3 for 0/3/6/9 dimmed stars) */
+#define PD13_SILENCE_TIER_MASK    (3u << PD13_SILENCE_TIER_SHIFT)
+#define PD13_RIFT_STRAIN_SHIFT    17u        /* 4-bit fine rift-strain accumulator (0..15; dims 1 star per 8 strain) */
+#define PD13_RIFT_STRAIN_MASK     (0xFu << PD13_RIFT_STRAIN_SHIFT)
+#define PD13_ELDERS_MET           (1u << 21) /* Heard the Grieving Veshari Elders' quiet plea at Bell-Spire */
+#define PD13_LALEEL_TIER_WARN     (1u << 22) /* Laleel issued mid-game Silence Tier warning */
+#define PD13_KRELL_TIER_WARN      (1u << 23) /* Krell issued mid-game Silence Tier warning */
+#define PD13_MIRROR_BARK_SHIFT    24u        /* 3-bit mask of Mirror Wingman Under-Space Tether radio barks delivered */
+#define PD13_MIRROR_BARK_MASK     (7u << PD13_MIRROR_BARK_SHIFT)
+
+#define PD13_ELDERS_UNRESOLVED    0
+#define PD13_ELDERS_PERSUADED     1          /* Persuaded via Mycelid Memory Archive / Requiems -> Choir holds */
+#define PD13_ELDERS_RESPECTED     2          /* Respected Elders' quiet hush -> bittersweet Bell-Spire split */
+
+#define PD13_HAS(flag)   ((GET_GAME_STATE (PD13_FLAGS) & (flag)) != 0)
+#define PD13_SET(flag)   SET_GAME_STATE (PD13_FLAGS, GET_GAME_STATE (PD13_FLAGS) | (flag))
+#define PD13_CLR(flag)   SET_GAME_STATE (PD13_FLAGS, GET_GAME_STATE (PD13_FLAGS) & ~(flag))
+
+extern int PD13_GetRequiemsRecorded (void);
+extern int PD13_GetRequiemsDelivered (void);
+extern int PD13_GetRequiemsUndelivered (void);
+extern int PD13_GetStrippedStarsCount (void);
+extern int PD13_GetRiftStrain (void);
+extern int PD13_GetSilenceTier (void);
+extern const char *PD13_CheckSilenceTierAlert (void);
+extern const char *PD13_GetLastSilenceAlert (void);
+extern BOOLEAN PD13_RecordRequiem (int slot);
+extern BOOLEAN PD13_StripMineStaticStar (int slot);
+extern int PD13_DeliverRequiemsToChorus (void);
+extern BOOLEAN PD13_HasChorusResonance (void);
+extern int PD13_GetEldersChoice (void);
+extern void PD13_SetEldersChoice (int choice);
+extern const char *PD13_TriggerMirrorTetherBark (int tetherIdx);
+extern const char *PD13_GetLastMirrorBark (void);
 
 #if defined(__cplusplus)
 }

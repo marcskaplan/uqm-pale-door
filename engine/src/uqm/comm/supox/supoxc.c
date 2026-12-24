@@ -177,6 +177,30 @@ AlliedHome (RESPONSE_REF R)
 
 		DISABLE_PHRASE (how_is_ultron);
 	}
+	else if (R == (RESPONSE_REF)0x71E1)
+	{
+		int n = PD13_DeliverRequiemsToChorus ();
+		int tot = PD13_GetRequiemsDelivered ();
+		UNICODE detail[384];
+		if (n > 0)
+			DeltaSISGauges (0, 0, n * 400);
+		NPCPhrase (ULTRON_IS_GREAT);
+		if (PD13_HasChorusResonance ())
+		{
+			DrawSISMessage ("MYCELID CHORUS RESONANCE! ECHO -1");
+			snprintf (detail, sizeof detail,
+					"\nOur roots drink every last harmonic of those %d dark star(s) (%d archived total)!\nThe Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
+					n, tot, GLOBAL_SIS (ShipName));
+		}
+		else
+		{
+			snprintf (detail, sizeof detail,
+					"\nRoot-Speaker Moss bows low and absorbs %d Dimmed-Star Requiem(s) into the memory-soil (%d of 3 needed for Chorus Resonance, +%d RU gratitude).\nBring %d more darkened world's song to weave a permanent calming resonance.",
+					n, tot, n * 400, 3 - tot);
+			DrawSISMessage ("REQUIEM ARCHIVED AT SPORE-HEART");
+		}
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
 	else if (EXTENDED && PLAYER_SAID (R, give_info))
 	{
 		NPCPhrase (GOOD_HINTS);
@@ -185,6 +209,14 @@ AlliedHome (RESPONSE_REF R)
 	}
 	SET_GAME_STATE (SUPOX_WAR_NEWS, News);
 
+	if (PD13_GetRequiemsUndelivered () > 0)
+	{
+		static UNICODE pd13_req_allied[128];
+		snprintf (pd13_req_allied, sizeof pd13_req_allied,
+				"Root-Speaker Moss, archive %d Dimmed-Star Requiem(s) in the Mycelid Chorus.",
+				PD13_GetRequiemsUndelivered ());
+		DoResponsePhrase ((RESPONSE_REF)0x71E1, AlliedHome, pd13_req_allied);
+	}
 	if (NumVisits >= 5)
 	{
 		if (!(News & (1 << 0)))
@@ -397,11 +429,44 @@ NeutralSupox (RESPONSE_REF R)
 			StartSphereTracking (DRUUGE_SHIP);
 		SET_GAME_STATE (SUPOX_ULTRON_HELP, 1);
 	}
+	else if (R == (RESPONSE_REF)0x71E1)
+	{
+		int n = PD13_DeliverRequiemsToChorus ();
+		int tot = PD13_GetRequiemsDelivered ();
+		UNICODE detail[384];
+		if (n > 0)
+			DeltaSISGauges (0, 0, n * 400);
+		NPCPhrase (GOOD_HINTS);
+		if (PD13_HasChorusResonance ())
+		{
+			DrawSISMessage ("MYCELID CHORUS RESONANCE! ECHO -1");
+			snprintf (detail, sizeof detail,
+					"\nOur roots drink every last harmonic of those %d dark star(s) (%d archived total)!\nThe Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by -1, and their names will endure in our Epilogue Canopy!",
+					n, tot, GLOBAL_SIS (ShipName));
+		}
+		else
+		{
+			snprintf (detail, sizeof detail,
+					"\nRoot-Speaker Moss bows low and absorbs %d Dimmed-Star Requiem(s) into the memory-soil (%d of 3 needed for Chorus Resonance, +%d RU gratitude).\nBring %d more darkened world's song to weave a permanent calming resonance.",
+					n, tot, n * 400, 3 - tot);
+			DrawSISMessage ("REQUIEM ARCHIVED AT SPORE-HEART");
+		}
+		SpliceTrack (NULL, detail, NULL, NULL);
+	}
 	else if (PLAYER_SAID (R, give_info))
 	{
 		NPCPhrase (GOOD_HINTS);
 
 		DISABLE_PHRASE (give_info);
+	}
+
+	if (PD13_GetRequiemsUndelivered () > 0)
+	{
+		static UNICODE pd13_req_neut[128];
+		snprintf (pd13_req_neut, sizeof pd13_req_neut,
+				"Root-Speaker Moss, archive %d Dimmed-Star Requiem(s) in the Mycelid Chorus.",
+				PD13_GetRequiemsUndelivered ());
+		DoResponsePhrase ((RESPONSE_REF)0x71E1, NeutralSupox, pd13_req_neut);
 	}
 
 	switch (GET_GAME_STATE (SUPOX_STACK2))

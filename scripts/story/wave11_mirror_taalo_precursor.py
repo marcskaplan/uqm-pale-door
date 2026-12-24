@@ -288,8 +288,8 @@ PRECURSOR_ACCORD_EPILOGUE = {
             "frame": 4,  # epilogue-004.png (Coalition Fleet Crossing Home)
             "tfc": "E8D888",
             "beats": [
-                ("No more frontier stars would dim.\nThrough a calm silver highway,\nthe united fleet turned toward Sol.", 4000),
-                ("Behind you in amber peace, your\nother self kept the quiet vigil --\nwhile you crossed Beyond the Pale Door.", 4400),
+                ("The Crateris rift closed in Orion\nand no more Drift stars dimmed.\nThe united fleet turned toward Sol.", 4000),
+                ("Behind you in amber peace, your\nother self kept the quiet vigil --\nas you crossed Beyond the Pale Door.", 4400),
             ],
         },
     ],

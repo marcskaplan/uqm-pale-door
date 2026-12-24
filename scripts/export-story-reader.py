@@ -251,11 +251,11 @@ def build_reader_json():
             })
 
     cutscene_specs = [
-        ("intro",            "Opening — The Pale Door & Vanguard Mk II (~42s)",      "base/cutscene/intro/intro.txt",              "Opening",        "/img/cutscene-intro-samatra.jpg"),
+        ("intro",            "Opening — The Pale Door & the Crateris Rift (~42s)",   "base/cutscene/intro/intro.txt",              "Opening",        "/img/cutscene-intro-samatra.jpg"),
         ("interlude1",       "Telepathic Whisper — Caretaker Laleel's Farewell",     "base/cutscene/interludes/interlude1.txt",    "Departure",      "/img/cutscene-stillness.jpg"),
         ("interlude2",       "The Dead Relay — Krag's Audit & The Cutout",           "base/cutscene/interludes/interlude2.txt",    "Siphon Trail",   "/img/cutscene-anchors.jpg"),
         ("interlude3",       "The Amber Graveyard — Below QuasiSpace",               "base/cutscene/interludes/interlude3.txt",    "Deep Reveal",    "/img/cutscene-intro-realms.jpg"),
-        ("interlude4",       "The Shadow Mirage — Mirror of the Vanguard",           "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
+        ("interlude4",       "The Shadow Mirage — Your Mirror Flagship",             "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
         ("interlude5",       "Descent into Under-Space — Silence the Core",          "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
         ("ending_laleel",    "Ending — Laleel's Seal (Safe, Trapped)",               "base/cutscene/ending/ending_laleel.txt",     "Ending A",       "/img/ending-laleel.jpg"),
         ("ending_krag",      "Ending — Krag's Bleed-Off (Open Trade Route)",         "base/cutscene/ending/ending_krag.txt",       "Ending B",       "/img/ending-krag.jpg"),
@@ -263,7 +263,7 @@ def build_reader_json():
         ("ending_precursor", "Secret Ending — The Precursor Accord (Two Realms Healed)", "base/cutscene/ending/ending_precursor.txt", "Ending D (Secret)", "/img/ending-precursor.jpg"),
         ("final",            "Victory — Default Chronicle Slide Show",               "base/cutscene/ending/final.txt",             "Chronicle",      "/img/cutscene-ending.jpg"),
         ("deathmarch",       "Game Over — The Pale Silence",                         "base/cutscene/gameover/deathmarch.txt",      "Game Over",      "/img/cutscene-deathmarch.jpg"),
-        ("defeated",         "Game Over — Vanguard Lost",                            "base/cutscene/gameover/defeated.txt",        "Game Over",      "/img/cutscene-defeated.jpg"),
+        ("defeated",         "Game Over — Flagship Lost",                            "base/cutscene/gameover/defeated.txt",        "Game Over",      "/img/cutscene-defeated.jpg"),
         ("suicide",          "Game Over — Unanchored Core",                          "base/cutscene/gameover/suicide.txt",         "Game Over",      "/img/cutscene-suicide.jpg"),
         ("surrendered",      "Game Over — Cordon Quarantine",                        "base/cutscene/gameover/surrendered.txt",     "Game Over",      "/img/cutscene-surrendered.jpg"),
     ]

@@ -193,7 +193,18 @@ const char *
 PD10_PickNextHyperMusicKey (int region, const char *curKey)
 {
 	int tries;
+	int sTier = PD13_GetSilenceTier ();
 	(void)region;
+	/* Mid-Game Silence Tiers 2 & 3 (6+/9+ dimmed stars): shift ambient tone darker */
+	if (sTier >= 3 && (!curKey || strcmp (curKey, HYPER_STILLZONE_MUSIC) != 0))
+		return HYPER_STILLZONE_MUSIC;
+	if (sTier >= 2 && (g_pd10_hyper_cursor & 1) == 0)
+	{
+		const char *dread = ((g_pd10_hyper_cursor & 2) == 0) ? HYPER_STILLZONE_MUSIC : HYPER_ECHO_MUSIC;
+		g_pd10_hyper_cursor = (g_pd10_hyper_cursor + 1) % HYPER_POOL_LEN;
+		if (!curKey || strcmp (dread, curKey) != 0)
+			return dread;
+	}
 	for (tries = 0; tries < HYPER_POOL_LEN; ++tries)
 	{
 		const char *cand = g_hyper_pool[g_pd10_hyper_cursor % HYPER_POOL_LEN];
@@ -215,9 +226,15 @@ PD10_PickNextUnderMusicKey (const char *curKey)
 const char *
 PD10_PickInitialSpaceMusicKey (const char *soiKey, int starIdx)
 {
-	/* For unaligned frontier stars (IP_MUSIC), vary the initial track across our 6 suites */
+	/* For unaligned frontier stars (IP_MUSIC), vary the initial track across our 6 suites;
+	 * at Silence Tier 2+ (6+ dark stars) lean into the eerie Abyss/Frontier suites. */
 	if (!soiKey || strcmp (soiKey, IP_MUSIC) == 0)
 	{
+		int sTier = PD13_GetSilenceTier ();
+		if (sTier >= 3)
+			return KOHRAH_SPACE_MUSIC;
+		if (sTier >= 2 && ((starIdx & 1) == 0))
+			return DRUUGE_SPACE_MUSIC;
 		int idx = (starIdx >= 0 ? starIdx : g_pd10_space_cursor) % SPACE_POOL_LEN;
 		g_pd10_space_cursor = (idx + 1) % SPACE_POOL_LEN;
 		return g_space_pool[idx];
@@ -229,6 +246,8 @@ const char *
 PD10_PickNextSpaceMusicKey (const char *curKey)
 {
 	int tries;
+	if (PD13_GetSilenceTier () >= 2 && (!curKey || strcmp (curKey, KOHRAH_SPACE_MUSIC) != 0))
+		return KOHRAH_SPACE_MUSIC;
 	for (tries = 0; tries < SPACE_POOL_LEN; ++tries)
 	{
 		const char *cand = g_space_pool[g_pd10_space_cursor % SPACE_POOL_LEN];

@@ -21,12 +21,12 @@ WAVE8_LANDER_OVERLAYS = {
             "and 3, then bring your evidence to Archivist Vance at Echo Vault!"
         ),
         (
-            "---- WITNESS LOG A2 -- PRECURSOR SALVAGE INTERCEPT ----\n"
+            "---- WITNESS LOG A2 -- PRECURSOR HULL INTERCEPT ----\n"
             "Encrypted Androsynth telemetry piggybacked on Warden 44-Null:\n"
             "'Why did the Arilou panic five Earth years after the Sa-Matra fell?\n"
-            "Earth salvaged the wrecked Vindicator hull with Precursor relics and\n"
-            "sent the war's veteran captain into the widening gap -- right into\n"
-            "Laleel's waiting watch.'"
+            "The Alliance built a Precursor hull fitted with every relic they\n"
+            "could gather and sent the war's veteran captain to probe Crateris\n"
+            "-- straight into Laleel's waiting watch.'"
         ),
         (
             "---- ARCHIVIST VANCE -- DETECTIVE BOARD CALLOUT ----\n"
@@ -379,15 +379,15 @@ FACTION_EPILOGUES = [
                 "tfc": "D89838",
                 "beats": [
                     ("The Pale Door sealed shut behind\nyou -- cutting off the road back\nto Sol across the gulf forever.", 4000),
-                    ("For the first time in fifty\nthousand Earth years, Laleel\nclicked The Lantern's light off.", 4000),
-                    ("'No more drafts, Captain.'\nAcross the rim, the creeping\nDrifting Silence halted for good.", 4000),
+                    ("Back in Orion, the expanding\nCrateris rift collapsed at last,\nsparing Earth and the Alliance.", 4000),
+                    ("Across this rim, the Stillness\nhalted too. Laleel clicked The\nLantern's nightlight off at last.", 4000),
                 ],
             },
             {
                 "frame": 4,  # epilogue-004.png (Coalition Fleet)
                 "tfc": "60B8C8",
                 "beats": [
-                    ("You never saw Earth again -- yet\nVeshari bells, Mycelid roots, and\nVance's Echoes grew a new home.", 4000),
+                    ("You never saw Earth again -- yet\nboth halves of the galaxy lived,\nand the Drift built a new home.", 4000),
                     ("A safe, quiet sanctuary sealed\nforever from Below... with two\nchipped tea mugs on the bridge.", 4200),
                 ],
             },
@@ -406,7 +406,7 @@ FACTION_EPILOGUES = [
                 "heading": "THE OPEN BRIDGE:\nKRAG'S BLEED-OFF",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou trusted Factor Krag's frantic\nSection 4 pressure spreadsheets.", 3800),
-                    ("Instead of slamming the rift shut,\nyou rewrote the Abyssal Siphon as\na permanent vented highway.", 3800),
+                    ("Instead of slamming the rift shut,\nyou vented the twin Crateris seam\ninto a stabilized trade highway.", 3800),
                 ],
             },
             {
@@ -414,7 +414,7 @@ FACTION_EPILOGUES = [
                 "tfc": "E06820",
                 "beats": [
                     ("It was loud. It was messy. Three\npressure valves blew sparks across\nQuasiSpace -- AND IT HELD.", 4000),
-                    ("Within a cycle, Korrak barges,\nEarth freighters, and Veshari\nbells queued at Toll Gate One.", 4000),
+                    ("The expanding dark in Crateris\nhalted cold, and within a cycle\nEarth ships queued at Toll Gate 1.", 4000),
                     ("Krag sent you a barrel of foundry\ncider, a Section 4 Compliance\nWaiver, and an invoice for fuel.", 4000),
                 ],
             },
@@ -422,7 +422,7 @@ FACTION_EPILOGUES = [
                 "frame": 4,  # epilogue-004.png (Coalition Crossing Home)
                 "tfc": "50A8E8",
                 "beats": [
-                    ("Your Precursor core fell silent,\nthe Amber Graveyard steadied, and\nyour flagship flew home to Sol!", 4000),
+                    ("Both halves of the galaxy held,\nthe Amber Graveyard steadied, and\nyour flagship flew home to Sol!", 4000),
                     ("Not a spotless miracle -- just a\nworking, tariff-laden bridge kept\nrunning by stubborn engineers.", 4200),
                 ],
             },
@@ -441,7 +441,7 @@ FACTION_EPILOGUES = [
                 "heading": "THE LULLABY TRUCE:\nQUIET BELOW",
                 "beats": [
                     ("Inside the True Threshold Heart,\nyou chose neither blast nor wall\n-- you chose the Cult's lullaby.", 3800),
-                    ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, quieting your Precursor keel.", 3800),
+                    ("Your Fused Harmonic Core braided\nsoft white noise through all three\nrealms, quieting the Sa-Matra scar.", 3800),
                 ],
             },
             {
@@ -449,7 +449,7 @@ FACTION_EPILOGUES = [
                 "tfc": "70A8E8",
                 "beats": [
                     ("Down in the Amber Graveyard, the\nancient Arilou skiffs and sleepers\nof Below exhaled into calm rest.", 4000),
-                    ("The Pale Door neither slammed nor\nroared -- it stayed gently ajar,\nopen only to whisper-quiet hulls.", 4000),
+                    ("The Crateris rift stopped eating\nstars back in Orion, leaving only\na hush-quiet doorway between arms.", 4000),
                     ("The Static Cult filed a 30-page\nblank commendation and butchered\na sonnet in the Captain's honor.", 4000),
                 ],
             },
@@ -458,7 +458,7 @@ FACTION_EPILOGUES = [
                 "tfc": "80B0C0",
                 "beats": [
                     ("Even the Orz stopped complaining\nabout *double campers*, and the\nDrifting Silence stopped spreading.", 4000),
-                    ("When your flagship drifted back\ntoward Sol on silent baffles, the\nquiet below finally felt like peace.", 4200),
+                    ("When your flagship drifted back\ntoward Sol on silent baffles, both\nhalves of space rested in peace.", 4200),
                 ],
             },
         ],

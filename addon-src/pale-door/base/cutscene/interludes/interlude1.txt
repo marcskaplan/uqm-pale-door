@@ -96,9 +96,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI Your salvaged Precursor engines
-thrum steady. Somewhere past this
-empty rim lies a road back home.
+TFI Your Precursor engines thrum
+steady. Both halves of the galaxy
+depend on what you uncover here.
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI 'Watch for Melnorme near giant
-stars, Captain -- and seek our
-sanctuary inside QuasiSpace.'
+TFI 'Remember the oath of the seam,
+Captain -- close the rift from this
+side, whatever the cost.'
 
 #(Wait)
 WAIT 4000

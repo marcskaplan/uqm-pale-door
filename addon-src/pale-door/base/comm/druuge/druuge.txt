@@ -149,6 +149,7 @@ If you want rare Precursor salvage, haul your cargo down to our smelter-hub at <
 
 #(SUBSEQUENT_SPACE_HELLO)	druuge-027.ogg
 Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime?
+<% state.pd.getEchoComment("krag") %>
 
 #(whats_up_in_space)
 Tell me about the Korrak Syndicate -- how do you stay sane out here in the Bleed?

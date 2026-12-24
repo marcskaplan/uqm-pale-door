@@ -351,18 +351,64 @@ RACE_DESC*
 init_human (void)
 {
 	RACE_DESC *RaceDescPtr;
+	BOOLEAN isMirror = (LOBYTE (GLOBAL (CurrentActivity)) != SUPER_MELEE
+			&& PD11_HasMirrorWingman ()) ? TRUE : FALSE;
 
-	if (IS_HD)
+	if (isMirror)
 	{
-		human_desc.characteristics.max_thrust = MAX_THRUST_HD;
-		human_desc.characteristics.thrust_increment = RES_SCALE (THRUST_INCREMENT);
-		human_desc.cyborg_control.WeaponRange = LONG_RANGE_WEAPON_HD;
+		/* Pale Drift v0.23 (#5): True Phase-Silver Mirror Flagship Wingman! */
+		human_desc.ship_info.crew_level = 30;
+		human_desc.ship_info.max_crew = 30;
+		human_desc.ship_info.energy_level = 30;
+		human_desc.ship_info.max_energy = 30;
+		human_desc.ship_info.race_strings_rsc = "ship.mirror.text";
+		human_desc.ship_info.icons_rsc = "ship.mirror.icons";
+		human_desc.ship_info.melee_icon_rsc = "ship.mirror.meleeicons";
+		human_desc.ship_data.ship_rsc[0] = "ship.mirror.graphics.large";
+		human_desc.ship_data.ship_rsc[1] = "ship.mirror.graphics.medium";
+		human_desc.ship_data.ship_rsc[2] = "ship.mirror.graphics.small";
+		human_desc.ship_data.captain_control.captain_rsc = "ship.mirror.graphics.captain";
+		human_desc.characteristics.energy_regeneration = 2;
+		human_desc.characteristics.energy_wait = 5;
+		human_desc.characteristics.weapon_energy_cost = 6;
+		human_desc.characteristics.weapon_wait = 6;
+		human_desc.characteristics.special_energy_cost = 2;
+		human_desc.characteristics.special_wait = 5;
+		human_desc.characteristics.max_thrust = IS_HD ? RES_SCALE (32) : 32;
+		human_desc.characteristics.thrust_increment = IS_HD ? RES_SCALE (5) : 5;
+		human_desc.cyborg_control.WeaponRange = IS_HD ? LONG_RANGE_WEAPON_HD : LONG_RANGE_WEAPON;
 	}
 	else
 	{
-		human_desc.characteristics.max_thrust = MAX_THRUST;
-		human_desc.characteristics.thrust_increment = THRUST_INCREMENT;
-		human_desc.cyborg_control.WeaponRange = LONG_RANGE_WEAPON;
+		human_desc.ship_info.crew_level = MAX_CREW;
+		human_desc.ship_info.max_crew = MAX_CREW;
+		human_desc.ship_info.energy_level = MAX_ENERGY;
+		human_desc.ship_info.max_energy = MAX_ENERGY;
+		human_desc.ship_info.race_strings_rsc = HUMAN_RACE_STRINGS;
+		human_desc.ship_info.icons_rsc = HUMAN_ICON_MASK_PMAP_ANIM;
+		human_desc.ship_info.melee_icon_rsc = HUMAN_MICON_MASK_PMAP_ANIM;
+		human_desc.ship_data.ship_rsc[0] = HUMAN_BIG_MASK_PMAP_ANIM;
+		human_desc.ship_data.ship_rsc[1] = HUMAN_MED_MASK_PMAP_ANIM;
+		human_desc.ship_data.ship_rsc[2] = HUMAN_SML_MASK_PMAP_ANIM;
+		human_desc.ship_data.captain_control.captain_rsc = HUMAN_CAPTAIN_MASK_PMAP_ANIM;
+		human_desc.characteristics.energy_regeneration = ENERGY_REGENERATION;
+		human_desc.characteristics.energy_wait = ENERGY_WAIT;
+		human_desc.characteristics.weapon_energy_cost = WEAPON_ENERGY_COST;
+		human_desc.characteristics.weapon_wait = WEAPON_WAIT;
+		human_desc.characteristics.special_energy_cost = SPECIAL_ENERGY_COST;
+		human_desc.characteristics.special_wait = SPECIAL_WAIT;
+		if (IS_HD)
+		{
+			human_desc.characteristics.max_thrust = MAX_THRUST_HD;
+			human_desc.characteristics.thrust_increment = RES_SCALE (THRUST_INCREMENT);
+			human_desc.cyborg_control.WeaponRange = LONG_RANGE_WEAPON_HD;
+		}
+		else
+		{
+			human_desc.characteristics.max_thrust = MAX_THRUST;
+			human_desc.characteristics.thrust_increment = THRUST_INCREMENT;
+			human_desc.cyborg_control.WeaponRange = LONG_RANGE_WEAPON;
+		}
 	}
 
 	human_desc.postprocess_func = human_postprocess;

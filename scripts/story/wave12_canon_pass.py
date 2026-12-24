@@ -33,31 +33,43 @@ WAVE12_DIALOGUE_OVERLAYS = {
     "COMMANDER_OVERRIDES": {
         "ARE_YOU_SUPPLY_SHIP": (
             "Easy, Captain -- wipe your boots on the airlock mat and hold fire!\n"
-            "Caretaker Laleel here, minding The Lantern. <% state.sis.getShipName() %> just\n"
-            "tore clean through that gap alone from forty thousand light-years away --\n"
-            "spatial shear stripped your weapons bare and scrambled your ship's clocks!"
+            "Caretaker Laleel here, minding The Lantern -- an Arilou waystation\n"
+            "forty thousand light-years from Sol. We saw everything that happened\n"
+            "at Crateris. Time flows strangely out here, so once you dock I'll\n"
+            "sync your scrambled clocks to our calendar: Arilou Year 51725."
+        ),
+        "STARBASE_IS": (
+            "Listen closely: the blast that shattered the Sa-Matra didn't stop in\n"
+            "Orion. It cracked the thin seam beneath space and opened a twin rift\n"
+            "right here on the far rim of the galaxy -- dimming stars into a cold\n"
+            "hush we call the Stillness. And it is no accident that the Alliance\n"
+            "chose you or that the rift pulled <% state.sis.getShipName() %> across:\n"
+            "my people have watched this shore for over fifty thousand Earth years,\n"
+            "and our Watchers foresaw your arrival long ago."
         ),
         "HAPPENED_TO_EARTH": (
-            "I recognize that Vindicator-class frame, Captain -- and your record from\n"
-            "the Ur-Quan war. Five Earth years to the day after the Sa-Matra exploded,\n"
-            "Earth salvaged the wrecked Vindicator hull, fused it with Precursor relics\n"
-            "to rebuild <% state.sis.getShipName() %>, and sent its veteran commander\n"
-            "to investigate the widening scar left in empty space."
+            "If this creeping Stillness breaks loose, both halves of the galaxy\n"
+            "fall -- this frontier and Earth alike. You must finish what began at\n"
+            "Crateris and find a way to close the rift from this side, Captain,\n"
+            "even if sealing it leaves you stranded here forever. For the deeper\n"
+            "truth of what stirs beneath the seam, visit our Elders at\n"
+            "Falayalaralfali inside QuasiSpace."
         ),
         "URQUAN_LEFT": (
-            "Something in you and that Precursor-rebuilt keel answered the rift, pulled\n"
-            "<% state.sis.getShipName() %> straight through alone, and slammed shut behind\n"
-            "you. Time flows strangely out here, so forget Earth's calendar for now -- my\n"
-            "people have tended The Lantern across this frontier for over fifty thousand\n"
-            "Earth years. Once you dock, I'll sync your dead chronometer to Arilou Year\n"
-            "51725 -- AY 51725 -- and patch the drafts in your hull."
+            "You won't have to fly blind. We Arilou have always watched humanity,\n"
+            "Captain, so we know you've bargained with the Melnorme before -- their\n"
+            "bridge-ships roam this side of the galaxy too, anchoring near supergiant\n"
+            "stars to trade advanced tech for rare worlds and bio-scans. And before\n"
+            "you jump out of this system, check the sixth planet, Quiet Rim: our\n"
+            "listening array just caught a strange, frantic signal coming from its\n"
+            "surface."
         ),
         "STARBASE_WILL_BE_READY": (
-            "Come dock at The Lantern, have a mug of warm tea, and let our Arilou\n"
-            "drydock patch <% state.sis.getShipName() %>. First order of business: mount\n"
-            "our Arilou Drift Refinery onto a hull slot in our outfitting bay so your\n"
-            "cargo hold can turn mined ore directly into HyperSpace fuel out in deep space.\n"
-            "And watch near supergiant stars -- Melnorme traders still drift this far out."
+            "Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --\n"
+            "two Arilou Skiffs are already flying your wing. First, fit our Arilou Drift\n"
+            "Refinery in the outfitting bay so mined ore turns straight into deep-space\n"
+            "fuel. Whenever you're ready to visit our Elders at Falayalaralfali, trigger\n"
+            "your Pale Door Key from Devices once you reach HyperSpace."
         ),
         "FUEL_UP1": (
             "...Anchor lock achieved! Power climbing into the green, mist-screens holding!\n"
@@ -65,7 +77,9 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "That salvaged Precursor alloy carried <% state.sis.getShipName() %> across\n"
             "the galactic gulf without cracking!"
         ),
-        "cook_their_butts": "Stranded on the far rim of the galaxy? Fine -- let's chart this frontier and carve our own way home!",
+        "cook_their_butts": "Save both halves of the galaxy? Fine -- let's chart this frontier and seal that rift for good!",
+        "overthrow_evil_aliens": "We will check Quiet Rim, find Falayalaralfali, and learn how to close this rift -- whatever it costs.",
+        "annihilate_those_monsters": "We gather whatever allies and tech we can out here, stop the Stillness, and finish what started at Crateris.",
         "what_slave_planet": "Hold on -- the far rim of the galaxy?! What happened to the Pale Door?",
         "name_4": "The Drift Armada",
     },
@@ -75,25 +89,29 @@ WAVE12_DIALOGUE_OVERLAYS = {
     # =========================================================================
     "STARBASE_OVERRIDES": {
         "STARBASE_IS_READY": (
-            "Docking clamps green, Captain. Welcome aboard The Lantern -- an Arilou\n"
-            "lighthouse watching this rim for over fifty thousand Earth years. I have\n"
-            "synced <% state.sis.getShipName() %>'s scrambled bridge chronometer to\n"
-            "Arilou Year 51725 -- AY 51725. Before you depart, visit our outfitting bay\n"
-            "to fit our Arilou Drift Refinery so you can refine mined ore into fuel in\n"
-            "deep space."
+            "Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge\n"
+            "chronometer is now synced to Arilou Year 51725, and our drydock bays are\n"
+            "open for <% state.sis.getShipName() %>. Outfitting, shipyards, and fuel\n"
+            "are at your command whenever you're ready."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Step into our outfitting bay to fit\n"
             "our Arilou Drift Refinery onto <% state.sis.getShipName() %> if you haven't\n"
             "already, offload any Drift ore you've gathered, or inspect the dockyard."
         ),
+        "STARBASE_BULLETIN_10": (
+            "That erratic distress signal from the sixth planet, Quiet Rim, is still\n"
+            "pinging our array, Captain. Whenever you have a moment, drop a lander\n"
+            "and see who is hiding out there."
+        ),
         "ABOUT_ARILOU": (
             "My own people, Captain? We have tended The Lantern out beyond Earth's\n"
             "charts for over fifty thousand Earth years -- that is why your synced\n"
-            "bridge ledger now reads Arilou Year 51725. Why the Watchers first raised\n"
-            "this lighthouse here is an old council matter my elders prefer left quiet.\n"
-            "Let's just say we've watched humanity a long time -- and we're glad you're\n"
-            "awake out here."
+            "bridge ledger reads Arilou Year 51725. If you want the deeper truth about\n"
+            "the Stillness stirring beneath QuasiSpace, speak with our Elders directly\n"
+            "at Falayalaralfali: trigger your Pale Door Key from Devices in HyperSpace,\n"
+            "or catch the natural silver rift that opens for eight days starting on the\n"
+            "fourteenth of each month."
         ),
         "ABOUT_FUEL": (
             "The Lantern's siphon taps Lantern Prime's corona directly, giving you pure\n"
@@ -154,6 +172,11 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "SUBJECT: Crystal Spindle. DATA: A Precursor quartz prism that refracts\n"
             "QuasiSpace carrier waves into shimmering harmonic bands."
         ),
+        "ABOUT_SHIELD": (
+            "SUBJECT: Taalo Resonance Stone. DATA: A living quartz chime gifted by\n"
+            "Stone-Speaker Korrath at <% comm.getStarName(\"Eta Ephemeris\", \"slyland\") %>. Dampens your hull's\n"
+            "Under-Space Echo by -2 and stills the Iron Penitents' twenty-thousand-year penance."
+        ),
         "ABOUT_ULTRON_0": (
             "SUBJECT: Veshari Tuning Matrix. DATA: The Veshari's sacred harmonic\n"
             "stabilizer, currently out of phase after being siphoned during Factor\n"
@@ -209,6 +232,18 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "precious that stubborn spark is right now? The Sleepers among us call it\n"
             "crude. We Watchers call it the brightest flame left in these stars."
         ),
+        "FRDLY_HOMEWORLD_HELLO_1": (
+            "Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace,\n"
+            "Captain! Laleel sent you right where you belong. Here where the glass is\n"
+            "clear, hear what we never dared tell Earth: beneath TrueSpace and\n"
+            "QuasiSpace lies a third, older abyss we call Below. Your Sa-Matra blast\n"
+            "rattled the floor separating both halves of the galaxy from that dark --\n"
+            "and heavy rift shocks or reckless portal jumps strain it further, slowly\n"
+            "dimming frontier stars into static. Do not panic: unite this frontier's\n"
+            "survivors to push the Stillness back, ask us about the Silence anytime,\n"
+            "and bring us an intact Precursor drive core from outer wreckage so we\n"
+            "can tune your Pale Door Key."
+        ),
         "OUT_TAKES": (
             "For fifty thousand Earth years we watched the glass floor tremble and told\n"
             "ourselves mortals could never carry that truth. We were wrong, Captain of\n"
@@ -228,12 +263,11 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "worlds across this frontier as living harmonic counterweights."
         ),
         "OK_BUY_HISTORY_5": (
-            "A fascinating piece of suppressed Earth telemetry, Captain: five Earth\n"
-            "years after the Sa-Matra fell, your shattered original Vindicator was\n"
-            "rebuilt with Precursor artifacts into <% state.sis.getShipName() %>, and\n"
-            "only the veteran who broke that fortress could stabilize her core. Every\n"
-            "heavy weapon blueprint I sell you raises that resonance right down into\n"
-            "Under-Space. Caveat emptor!"
+            "A fascinating piece of suppressed Alliance telemetry, Captain: five Earth\n"
+            "years after the Sa-Matra fell, the Alliance built <% state.sis.getShipName() %>\n"
+            "on a Precursor hull fitted with ancient relics and sent you to probe the\n"
+            "expanding Crateris rift. Every heavy weapon blueprint I sell you raises that\n"
+            "resonance right down into Under-Space. Caveat emptor!"
         ),
         "OK_BUY_ALIEN_RACE_16": (
             "THE DRIFTING SILENCE & QUIET HULLS: Watch your Starmap as your voyage\n"
@@ -796,6 +830,20 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "music that scrapes against Below like jagged glass. Now let our Void-Shards\n"
             "cool your fever forever."
         ),
+        "YOU_DIE": (
+            "Because no species in the galaxy ever screamed louder than the Ur-Quan.\n"
+            "Twenty thousand Earth years ago, their expeditionary spearhead followed a\n"
+            "Precursor distress beacon into the Pale Drift. Even free of their ancient\n"
+            "slave-masters, every Ur-Quan carried scars of the Excruciator -- millennia\n"
+            "of phantom agony coiled inside their minds, driving them mad with terror.\n"
+            "When their scouts approached the Threshold rift, the Voice of Below\n"
+            "whispered one promise: 'Lay down the memory of pain. Lay down your name.\n"
+            "Never hurt again.' Half of them wept and opened their airlocks to the\n"
+            "quiet. They became our Void-Shards -- serene, weightless, cured of rage.\n"
+            "The other half chained themselves in iron, calling themselves the Iron\n"
+            "Penitents, choosing eternal penance over peace. Tell me, noisy human --\n"
+            "which half was truly mad?"
+        ),
         "OUT_TAKES": (
             "The threshold stills... not in annihilation, nor in clamor, but in\n"
             "counter-phase. Carry your stubborn spark back beyond the glass, Captain of\n"
@@ -867,10 +915,10 @@ WAVE12_DIALOGUE_OVERLAYS = {
     # =========================================================================
     "CHMMR_OVERRIDES": {
         "WHY_YOU_HERE_1": (
-            "We are the Lattice Architects -- distant kin of the Chmmr who helped Earth\n"
-            "salvage the ruined Vindicator and fuse it with Precursor relics into\n"
-            "<% state.sis.getShipName() %>. Orbit any TWO Precursor Rainbow Beacon\n"
-            "worlds to sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!"
+            "We are the Lattice Architects -- distant kin of the Chmmr who helped the\n"
+            "Alliance build <% state.sis.getShipName() %> on a Precursor hull fitted\n"
+            "with ancient relics. Orbit any TWO Precursor Rainbow Beacon worlds to\n"
+            "sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!"
         ),
         "ABOUT_BOMB": (
             "Bring us the Veshari Harmonic Core alone -- no Echo Translator or mind\n"
@@ -901,7 +949,7 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "THE LATTICE IS AWAKE!! YOUR TWIN RAINBOW BEACON HARMONICS HAVE SHATTERED\n"
             "MILLENNIA OF STASIS! THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!"
         ),
-        "i_am_silly": "Just a stubborn captain with a rebuilt Precursor keel and Twin Beacon harmonics!",
+        "i_am_silly": "Just a stubborn captain with a Precursor keel and Twin Beacon harmonics!",
         "NEED_WEAPON": (
             "YOU DO NOT YET CARRY THE PRECURSOR HARMONIC CORE. RESTORE THE VESHARI\n"
             "TUNING MATRIX SO CANTOR SOLA ENTRUSTS THE HARMONIC CORE TO <% state.sis.getShipName() %>."
@@ -916,9 +964,14 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "YOUR FLAGSHIP WILL NOT BE SACRIFICED LIKE THE OLD VINDICATOR -- THE FUSED\n"
             "HARMONIC CORE RE-TUNES THE THRESHOLD HEART WITHOUT SHATTERING <% state.sis.getShipName() %>."
         ),
+        "bummer_about_my_ship": "Good -- we need <% state.sis.getShipName() %> intact to dive Below and stop the rift eating both halves of the galaxy.",
+        "GENERAL_INFO_AFTER_BOMB_2": (
+            "THE PATH IS CLEAR. UNMASK THE MIRROR AT <% comm.getConstellation(\"PLUMBLINE\", \"samatra\") %>,\n"
+            "DIVE INTO UNDER-SPACE, AND RE-TUNE THE TRUE THRESHOLD HEART TO CLOSE THE TWIN RIFT!"
+        ),
         "GOODBYE_AFTER_BOMB": (
             "MAY THE FUSED HARMONIC CORE CARRY <% state.sis.getShipName() %> SAFELY\n"
-            "THROUGH UNDER-SPACE AND BACK TOWARD SOL, CAPTAIN!"
+            "THROUGH UNDER-SPACE TO SAVE BOTH HALVES OF THE GALAXY, CAPTAIN!"
         ),
     },
 
@@ -931,39 +984,39 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "shattered! <% state.sis.getShipName() %>'s Precursor keel stops vibrating\n"
             "for a single heart-stopping second as the Fused Harmonic Core locks onto\n"
             "the Heart. Inside your helm, the Echo Translator opens a crystal-clear\n"
-            "harmonic manifold: 'EVERY TRUTH YOU EARNED ACROSS THE PALE DRIFT CONVERGES\n"
-            "HERE, CAPTAIN. BEFORE WE ENGAGE THE HEART, CHOOSE WHICH PATH WE WRITE INTO\n"
+            "harmonic manifold: 'CLOSE THE TWIN RIFT HERE, AND THE EXPANDING DARK\n"
+            "DEVOURING CRATERIS AND EARTH STOPS TOO. CHOOSE WHICH PATH WE WRITE INTO\n"
             "THE SIPHON!'"
         ),
         # Repurposed cleanly as the dedicated VOICED launch speech for THE PRECURSOR ACCORD!
         "CYBORG_PEP_TALK": (
             "THE PRECURSOR ACCORD LOCKED INTO THE HARMONIC CORE!\n"
             "'Archon Vael-Orr's Seal, Stone-Speaker Korrath's living Taalo chime, and\n"
-            "your synchronized Mirror hull align across all three realms! Your Mirror\n"
-            "breaks wing to take Vael-Orr's vigil in the Amber Sanctuary -- freeing the\n"
-            "Last Precursor after 250,000 years so <% state.sis.getShipName() %> can\n"
-            "cross home to Sol! NOW STRIKE THE TRUE HEART!'"
+            "your synchronized Mirror hull align across all three realms! The Crateris\n"
+            "rift heals on Orion's side while your Mirror takes Vael-Orr's vigil in\n"
+            "the Amber Sanctuary -- freeing the Last Precursor after 250,000 years so\n"
+            "<% state.sis.getShipName() %> can cross home to Sol! NOW STRIKE THE TRUE HEART!'"
         ),
         "HERE_WE_GO": (
             "CARETAKER LALEEL'S SEAL LOCKED INTO THE HARMONIC CORE!\n"
             "'A warden's mercy, Captain -- safe, quiet, and final. When the Heart\n"
-            "breaks, the Pale Door slams shut forever and The Lantern can finally dim\n"
-            "its nightlight. You will not see Sol again, but nothing from Below will\n"
-            "ever climb the stairs. NOW STRIKE THE TRUE HEART!'"
+            "locks, the twin rift in Crateris and across the Pale Drift slams shut\n"
+            "forever and Earth is spared. You will not see Sol again, yet both halves\n"
+            "of the galaxy will live. NOW STRIKE THE TRUE HEART!'"
         ),
         "SAVING_MY_POWER": (
             "FACTOR KRAG'S CONTROLLED BLEED-OFF LOCKED INTO THE HARMONIC CORE!\n"
-            "'Ha! Leave it to a Korrak accountant to turn a cosmic rift into a toll\n"
-            "highway! The pressure valves will hiss, the paperwork will be endless, and\n"
-            "Krag will charge customs on every asteroid -- yet the Pale Door stays open\n"
-            "as a working bridge home to Earth! NOW STRIKE THE HEART AND OPEN THE LANE!'"
+            "'Ha! Leave it to a Korrak accountant to turn the Sa-Matra rift into a\n"
+            "toll highway! The expanding dark in Crateris halts cold, the pressure\n"
+            "valves hiss, and Krag will charge customs on every asteroid -- yet the\n"
+            "Pale Door stays open as a working bridge home to Earth! NOW STRIKE THE HEART!'"
         ),
         "STUPID_FOP": (
             "THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!\n"
             "'Zero triumphalism, zero explosions -- pure gentle snow across all three\n"
-            "realms. <% state.sis.getShipName() %>'s resonance dissolves into calm\n"
-            "counter-phase, the Amber Graveyard exhales in peace, and Below goes back\n"
-            "to sleep beside a whisper-quiet Pale Door. STRIKE THE HEART!'"
+            "realms. The Crateris breach stills back in Orion, the Amber Graveyard\n"
+            "exhales in peace, and Below goes back to sleep beside a whisper-quiet\n"
+            "Pale Door. STRIKE THE HEART!'"
         ),
         "SUGGESTION_2": (
             "Second: chart the QuasiSpace portals, unite the Drift's survivors, and\n"
@@ -1023,6 +1076,64 @@ WAVE12_DIALOGUE_OVERLAYS = {
         ),
     },
 }
+
+# =============================================================================
+# v0.23: Echo-Aware Faction Greetings (driven live by state.pd.getEchoComment)
+# =============================================================================
+WAVE12_DIALOGUE_OVERLAYS["STARBASE_OVERRIDES"].update({
+    "NORMAL_HELLO_A": (
+        "Welcome back inside, Captain -- wipe the static off your hull plates.\n"
+        "<% state.pd.getEchoComment(\"laleel\") %>"
+    ),
+    "NORMAL_HELLO_B": (
+        "Coffee's lukewarm and the cellar floorboards are creaking, Captain.\n"
+        "<% state.pd.getEchoComment(\"laleel\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["MELNORME_OVERRIDES"].update({
+    "HELLO_NOW_DOWN_TO_BUSINESS_2": (
+        "Back again, Captain? My Bridge-Ship's vaults are open and my ledgers are freshly balanced.\n"
+        "<% state.pd.getEchoComment(\"krell\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["DRUUGE_OVERRIDES"].update({
+    "SUBSEQUENT_SPACE_HELLO": (
+        "Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime?\n"
+        "<% state.pd.getEchoComment(\"krag\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["UTWIG_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"] = (
+    WAVE12_DIALOGUE_OVERLAYS["UTWIG_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"]
+    + "\n<% state.pd.getEchoComment(\"veshari\") %>"
+)
+WAVE12_DIALOGUE_OVERLAYS["SUPOX_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"] = (
+    WAVE12_DIALOGUE_OVERLAYS["SUPOX_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"]
+    + "\n<% state.pd.getEchoComment(\"mycelid\") %>"
+)
+WAVE12_DIALOGUE_OVERLAYS["ORZ_OVERRIDES"].update({
+    "NEUTRAL_SPACE_HELLO_1": (
+        "Hello extremely, <% state.sis.getShipName() %>! You make such bright static against the *Quiet*!\n"
+        "<% state.pd.getEchoComment(\"orz\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["UMGAH_OVERRIDES"].update({
+    "HWLD_PRE_ZOMBIE_HELLO_1": (
+        "KZZZT-WHOA!! Tune the dial, brothers -- a human broke through the Pale Drift fog!\n"
+        "<% state.pd.getEchoComment(\"static\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["URQUAN_OVERRIDES"].update({
+    "SUBSEQUENT_HELLO_1": (
+        "The Iron Penitents hold the Threshold Watch. State your purpose or yield, human.\n"
+        "<% state.pd.getEchoComment(\"penitent\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["ARILOU_OVERRIDES"].update({
+    "FRIENDLY_SPACE_HELLO_1": (
+        "Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.\n"
+        "<% state.pd.getEchoComment(\"default\") %>"
+    ),
+})
 
 
 def normalize_ship_and_captain_refs(text: str) -> str:

@@ -1443,17 +1443,10 @@ CheckBulletins (BOOLEAN Repeat)
 					}
 					break;
 				case 5:
-					if (GET_GAME_STATE (ARILOU_MANNER) == 2)
-						BulletinMask |= 1L << b0;
-					else if (GET_GAME_STATE (PORTAL_SPAWNER)
-							&& (Repeat || EscortFeasibilityStudy (
-									ARILOU_SHIP)))
-					{
-#define NUM_GIFT_ARILOUS 3
-						pStr = STARBASE_BULLETIN_6;
-						if (!Repeat)
-							AddEscortShips (ARILOU_SHIP, NUM_GIFT_ARILOUS);
-					}
+					/* Beyond the Pale Door: the player already begins with 2 Arilou
+					 * Skiffs on wing at The Lantern; do not dump 3 extra gift Skiffs
+					 * on the second Starbase conversation. */
+					BulletinMask |= 1L << b0;
 					break;
 				case 6:
 					if (GET_GAME_STATE (ZOQFOT_DISTRESS) == 1)
@@ -1714,6 +1707,21 @@ NormalStarbase (RESPONSE_REF R)
 		}
 
 		SET_GAME_STATE (STARBASE_VISITED, 1);
+
+		/* Pale Drift v0.23: Mid-Game Silence Tier (3/6/9 dark stars) reactive warning from Laleel */
+		if (PD13_GetSilenceTier () >= 1 && !PD13_HAS (PD13_LALEEL_TIER_WARN))
+		{
+			UNICODE warn[320];
+			int sc = PD5_GetSilenceCount ();
+			int ec = PD5_GetEchoLevel ();
+			PD13_SET (PD13_LALEEL_TIER_WARN);
+			snprintf (warn, sizeof warn,
+					"\nCaptain, look out our viewport -- %d frontier stars have already gone dark into static!\nOur Lantern coils flicker harder every time a loud hull tears QuasiSpace. %s currently rings at Echo %d/10 -- strip loud cannons or seek the Mycelid Chorus if you want the Accord intact.",
+					sc, GLOBAL_SIS (ShipName), ec);
+			SpliceTrack (NULL, warn, NULL, NULL);
+			if (sc >= 6)
+				DrawSISMessage ("LANTERN BEACON DIMMING: SILENCE HIGH");
+		}
 	}
 
 	if (PD8_HAS (PD8_KRELL_RELIC) && !PD8_HAS (PD8_LALEEL_RELIC_SHOWN))

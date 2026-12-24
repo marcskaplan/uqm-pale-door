@@ -748,8 +748,8 @@ def build_credits():
     credits_txt = """#(Pale Door Title)
 17 C BEYOND THE PALE DOOR
 13 C
-A Total Conversion Sequel to Star Control II
-Master Edition (Pale Drift 4.0)
+An Unofficial Fan Total Conversion of The Ur-Quan Masters
+Alpha/Beta Release v0.23 (Silence & Echo)
 ................................................... 
  
 
@@ -759,9 +759,9 @@ Master Edition (Pale Drift 4.0)
 #(Story & World crew)
 13 C
 Marc Kaplan & Antigravity
-1,989 Bespoke Spoken Lines across 17 Factions
-33 Planetary Expedition Logs
-6 Painted Narrative Cutscenes
+2,000+ Bespoke Spoken Lines across 19 Voiced Roles
+33 Planetary Expedition Logs & 4 Earned Finale Endings
+Painted Intro, Interlude, Ending, & Epilogue Sequences
  
 
 #(Cast of the Pale Drift caption)
@@ -769,20 +769,18 @@ Marc Kaplan & Antigravity
 
 #(Cast of the Pale Drift)
 13 C
-Caretaker Laleel -- The Lantern Waystation
+Caretaker Laleel -- The Lantern Waystation (AY 51725)
 Archivist Vance -- Androsynth Echoes
-Cantor Sola & Harmonist Vesh -- Veshari Conclave
+Cantor Sola & Grieving Elders -- Veshari Bell-Spire
 Root-Speaker Moss -- Mycelid Chorus
 Factor Krag -- Korrak Syndicate
 Warden Kael -- Iron Penitents
+Stone-Speaker Korrath -- Living Taalo Enclave
+Archon Vael-Orr -- The Last Living Precursor
 The Choir of Silence -- The Stillness
-Scout Clench -- Quiet Rim Spathi Lookout
-Spathi Refuge Council -- Ultimate Retreat Flotilla
-The Lattice Architects -- Delta Lattice Forge
-Trader Krell -- Deep-Rim Melnorme Directorate
-Orz Unmasked -- The Smiling Reef
-Arilou Watchers -- Falayalaralfali
-The Static Cultists & Corrupted Relay Drones
+Scout Clench & Spathi Refuge Council
+The Lattice Architects & Trader Krell (Deep-Rim Melnorme)
+Orz Unmasked, Arilou Watchers, Static Cult & Relay Drones
  
 
 #(Visuals & Fleet Rework caption)
@@ -790,10 +788,10 @@ The Static Cultists & Corrupted Relay Drones
 
 #(Visuals & Fleet crew)
 13 C
-13 Reworked Pale Drift Ships & Combat Captains
-Custom Flagship Vanguard HUD & Lantern Dockyard
-The Threshold Final Boss Spire & Stasis Sentinels
-Painted Intro, Ending, & Game Over Cutscenes
+Reworked Pale Drift Ships & Animated Combat Captains
+4 Swappable Flagship Chassis & 33 Hull Modules
+Phase-Silver Mirror Wingman & Under-Space Tethers
+Custom Lantern Dockyard & Dynamic Epilogue Chronicle
  
 
 #(Original Soundtrack caption)
@@ -801,9 +799,9 @@ Painted Intro, Ending, & Game Over Cutscenes
 
 #(Original Soundtrack crew)
 13 C
-23 Seamless Original Pale Drift OGG Themes
+23 Seamless Rotating Pale Drift OGG Themes
 15 Custom Ship Victory Fanfares & Red Alert
-17 Faction Harmonic Alien Speech Voices
+19 Neural AI Faction Speech Voice Packs
  
 
 #(Engine & Web Port caption)
@@ -812,8 +810,8 @@ Painted Intro, Ending, & Game Over Cutscenes
 #(Engine & Web Port crew)
 13 C
 Emscripten 3.1.74 WebAssembly Runtime
-Chapter Select & Five Anchors Mission Tracker
-Interactive Story Reader & Story Explorer Mode
+Tactical StarMap, Native Long-Range Scanner & Live Atlas
+Live Expedition HUD, Shareable Voyage Card & Story Reader
  
 
 #(Original Masters caption)
@@ -821,8 +819,8 @@ Interactive Story Reader & Story Explorer Mode
 
 #(Original Masters)
 13 C
-STAR CONTROL II: THE UR-QUAN MASTERS
-Created by Fred Ford & Paul Reiche III
+THE UR-QUAN MASTERS
+Originally Created by Fred Ford & Paul Reiche III
 Toys for Bob (1992)
  
 
@@ -837,7 +835,7 @@ Volasaurus, Bummer6, Clay, Nackles42 & Contributors)
  
 
 #(Closing)
-17 C BEYOND THE ELEVENTH RAINBOW
+17 C THE LANTERN STAYS LIT
 
 #(Closing note)
 13 C

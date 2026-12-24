@@ -893,6 +893,21 @@ def build_rmp(z: zipfile.ZipFile):
                 emitted_keys.add(rkey)
                 matched += 1
 
+    # Pale Drift v0.23 (#5): Phase-Silver Mirror Flagship Wingman Sprite & String Suite
+    for rkey, rtype, rrel in [
+        ("ship.mirror.graphics.large", "GFXRES", "base/ships/mirror/mirror-big.ani"),
+        ("ship.mirror.graphics.medium", "GFXRES", "base/ships/mirror/mirror-med.ani"),
+        ("ship.mirror.graphics.small", "GFXRES", "base/ships/mirror/mirror-sml.ani"),
+        ("ship.mirror.icons", "GFXRES", "base/ships/mirror/mirror-icons.ani"),
+        ("ship.mirror.meleeicons", "GFXRES", "base/ships/mirror/mirror-meleeicons.ani"),
+        ("ship.mirror.graphics.captain", "GFXRES", "base/ships/mirror/mirror-cap.ani"),
+        ("ship.mirror.text", "STRTAB", "base/ships/mirror/mirror.txt"),
+    ]:
+        if (ADDON_DIR / rrel).exists():
+            rmp_lines.append(f"{rkey} = {rtype}:addons/pale-door/{rrel}")
+            emitted_keys.add(rkey)
+            matched += 1
+
     # Sanity check: ensure our critical assets made it into pale-door.rmp!
     rmp_text = "\n".join(rmp_lines) + "\n"
     for required_key in [
@@ -931,6 +946,9 @@ def build_rmp(z: zipfile.ZipFile):
         "ship.flagship.prism.large",
         "ship.flagship.prism.hyperspace",
         "graphics.flagship.prism",
+        "ship.mirror.graphics.large",
+        "ship.mirror.icons",
+        "ship.mirror.text",
         "graphics.life.0",
         "graphics.life.9",
         "graphics.life.25",
@@ -1054,15 +1072,30 @@ def verify_pale_drift_lore():
         r"\bCaptain\s+Captain\b", r"getCaptainName", r"\bdouble rear\b", r"\btwin blasters\b",
     ]
     pat = re.compile("|".join(forbidden), re.I)
+    crateris_allowed_files = {
+        "base/cutscene/intro/intro.txt",
+        "base/cutscene/interludes/interlude5.txt",
+        "base/cutscene/ending/ending_laleel.txt",
+        "base/cutscene/ending/ending_krag.txt",
+        "base/cutscene/ending/ending_static.txt",
+        "base/cutscene/ending/ending_precursor.txt",
+        "base/cutscene/ending/final.txt",
+        "base/comm/commander/commander.txt",
+        "base/comm/melnorme/melnorme.txt",
+        "base/comm/talkingpet/talkingpet.txt",
+        "base/lander/energy/androsynth_ruins.txt",
+    }
     errors = []
     for sub in ("base/comm", "base/cutscene", "base/lander"):
         for p in sorted((ADDON_DIR / sub).rglob("*.txt")):
+            rel = str(p.relative_to(ADDON_DIR)).replace("\\", "/")
             for ln_no, ln in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                 if ln.startswith("#("):
                     continue
-                m = pat.search(ln)
-                if m:
-                    errors.append(f"  {p.relative_to(ADDON_DIR)}:{ln_no} matched {m.group(0)!r}: {ln.strip()[:95]}")
+                for m in pat.finditer(ln):
+                    if rel in crateris_allowed_files and "crateris" in m.group(0).lower():
+                        continue
+                    errors.append(f"  {rel}:{ln_no} matched {m.group(0)!r}: {ln.strip()[:95]}")
     assert not errors, "Pale Drift lore/star-name integrity check failed:\n" + "\n".join(errors[:25])
     print("  [OK] Pale Drift lore & star-name integrity check (0 vanilla star/meta leaks)")
 

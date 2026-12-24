@@ -317,19 +317,32 @@ ep_render_frame (const PD12EpilogueState *pES)
 			snprintf (allyBuf, sizeof allyBuf, "Solo flight -- %s held the line alone.", shipName);
 		ep_draw_row (122, "DRIFT COALITION ALLIES:", allyBuf, colCyan, colGreen);
 
-		snprintf (lineBuf, sizeof lineBuf,
-				"Rainbow:%d/10  Diamond:%d/8  Black:%d/8  Static:%d",
-				PD9_GetRainbowFoundCount (),
-				PD9_GetDiamondFoundCount (),
-				PD9_GetBlackFoundCount (),
-				PD8_GetStaticVisitedCount ());
-		ep_draw_row (150, "FRONTIER SURVEY LOG:", lineBuf, colCyan, colWhite);
+		if (PD13_GetEldersChoice () == PD13_ELDERS_PERSUADED)
+			ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
+					"Elders moved by Memory Archive; Bell-Spire rings!", colCyan, colGreen);
+		else if (PD13_GetEldersChoice () == PD13_ELDERS_RESPECTED)
+			ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
+					"Elders' hush honored; half-silent towers keep peace.", colCyan, colAmber);
+		else if (PD13_HasChorusResonance ())
+			ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
+					"Mycelid Chorus holds 3+ Requiems; dark stars remembered!", colCyan, colGreen);
+		else
+		{
+			snprintf (lineBuf, sizeof lineBuf,
+					"Requiems:%d  Stripped:%d  Rainbow:%d/10  Diam/Blk:%d/16",
+					PD13_GetRequiemsRecorded (),
+					PD13_GetStrippedStarsCount (),
+					PD9_GetRainbowFoundCount (),
+					PD9_GetDiamondFoundCount () + PD9_GetBlackFoundCount ());
+			ep_draw_row (150, "FRONTIER SURVEY & REQUIEMS:", lineBuf, colCyan, colWhite);
+		}
 
 		snprintf (lineBuf, sizeof lineBuf,
-				"Clues:%d/5  Tech:%d/13  Hulls:%d/4  Endings:%d/4",
+				"Clues:%d/5  Tech:%d/13  Hulls:%d/4  Req:%d  End:%d/4",
 				PD11_GetMirrorClueCount (),
 				PD8_GetUnlockedKrellTechCount (),
 				PD9_GetUnlockedChassisCount (),
+				PD13_GetRequiemsRecorded (),
 				((PD12_GetUnlockedEndingsMask () & 1) ? 1 : 0)
 					+ ((PD12_GetUnlockedEndingsMask () & 2) ? 1 : 0)
 					+ ((PD12_GetUnlockedEndingsMask () & 4) ? 1 : 0)

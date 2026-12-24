@@ -2100,6 +2100,19 @@ DoFirstMeeting (RESPONSE_REF R)
 				break;
 		}
 		SET_GAME_STATE (MELNORME_BUSINESS_COUNT, business_count);
+
+		/* Pale Drift v0.23: Mid-Game Silence Tier warning from Trader Krell */
+		if (PD13_GetSilenceTier () >= 1 && !PD13_HAS (PD13_KRELL_TIER_WARN))
+		{
+			UNICODE warn[280];
+			int sc = PD5_GetSilenceCount ();
+			int ec = PD5_GetEchoLevel ();
+			PD13_SET (PD13_KRELL_TIER_WARN);
+			snprintf (warn, sizeof warn,
+					"\nBy the way, Captain -- %d frontier trade buoys just flatlined into static on my Bridge ledger.\nMy sensors clock %s at Echo %d/10; loud hulls tear QuasiSpace twice as fast, and dead stars are bad for commerce.",
+					sc, GLOBAL_SIS (ShipName), ec);
+			SpliceTrack (NULL, warn, NULL, NULL);
+		}
 	}
 	else if (PLAYER_SAID (R, we_are_from_alliance))
 	{

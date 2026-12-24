@@ -15,6 +15,8 @@
  */
 
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
 
 #define LUAUQM_INTERNAL
 #include "statefuncs.h"
@@ -51,6 +53,13 @@ static int luaUqm_state_sis_getShipName(lua_State *luaState);
 static int luaUqm_state_prop_get(lua_State *luaState);
 static int luaUqm_state_prop_set(lua_State *luaState);
 static int luaUqm_state_misc_alignText (lua_State *luaState);
+static int luaUqm_state_pd_getEcho (lua_State *luaState);
+static int luaUqm_state_pd_getSilence (lua_State *luaState);
+static int luaUqm_state_pd_getSilenceTier (lua_State *luaState);
+static int luaUqm_state_pd_getRequiems (lua_State *luaState);
+static int luaUqm_state_pd_getStripped (lua_State *luaState);
+static int luaUqm_state_pd_getEldersChoice (lua_State *luaState);
+static int luaUqm_state_pd_getEchoComment (lua_State *luaState);
 
 static const luaL_Reg stateClockFuncs[] = {
 	{ "getDate",         luaUqm_state_clock_getDate },
@@ -101,10 +110,21 @@ static const luaL_Reg stateMiscFuncs[] = {
 	{ NULL,              NULL },
 };
 
+static const luaL_Reg statePdFuncs[] = {
+	{ "getEcho",         luaUqm_state_pd_getEcho },
+	{ "getSilence",      luaUqm_state_pd_getSilence },
+	{ "getSilenceTier",  luaUqm_state_pd_getSilenceTier },
+	{ "getRequiems",     luaUqm_state_pd_getRequiems },
+	{ "getStripped",     luaUqm_state_pd_getStripped },
+	{ "getEldersChoice", luaUqm_state_pd_getEldersChoice },
+	{ "getEchoComment",  luaUqm_state_pd_getEchoComment },
+	{ NULL,              NULL },
+};
+
 int
 luaUqm_state_open(lua_State *luaState) {
-	// Create a table on the stack with space reserved for five fields.
-	lua_createtable(luaState, 0, 5);
+	// Create a table on the stack with space reserved for seven fields.
+	lua_createtable(luaState, 0, 7);
 
 	luaL_newlib(luaState, stateClockFuncs);
 	lua_setfield(luaState, -2, "clock");
@@ -123,6 +143,9 @@ luaUqm_state_open(lua_State *luaState) {
 
 	luaL_newlib(luaState, stateMiscFuncs);
 	lua_setfield(luaState, -2, "misc");
+
+	luaL_newlib(luaState, statePdFuncs);
+	lua_setfield(luaState, -2, "pd");
 
 	return 1;
 }
@@ -559,6 +582,144 @@ luaUqm_state_misc_alignText (lua_State *luaState)
 	luaUqm_delta._int = luaL_checkint (luaState, 1);
 	lua_pushstring (luaState, "");
 
+	return 1;
+}
+
+static int
+luaUqm_state_pd_getEcho (lua_State *luaState)
+{
+	lua_pushinteger (luaState, PD5_GetEchoLevel ());
+	return 1;
+}
+
+static int
+luaUqm_state_pd_getSilence (lua_State *luaState)
+{
+	lua_pushinteger (luaState, PD5_GetSilenceCount ());
+	return 1;
+}
+
+static int
+luaUqm_state_pd_getSilenceTier (lua_State *luaState)
+{
+	lua_pushinteger (luaState, PD13_GetSilenceTier ());
+	return 1;
+}
+
+static int
+luaUqm_state_pd_getRequiems (lua_State *luaState)
+{
+	lua_pushinteger (luaState, PD13_GetRequiemsRecorded ());
+	return 1;
+}
+
+static int
+luaUqm_state_pd_getStripped (lua_State *luaState)
+{
+	lua_pushinteger (luaState, PD13_GetStrippedStarsCount ());
+	return 1;
+}
+
+static int
+luaUqm_state_pd_getEldersChoice (lua_State *luaState)
+{
+	lua_pushinteger (luaState, PD13_GetEldersChoice ());
+	return 1;
+}
+
+/* [1] -> optional string faction key ("laleel", "krag", "veshari", "mycelid", "krell", "orz", "static", "penitent") */
+static int
+luaUqm_state_pd_getEchoComment (lua_State *luaState)
+{
+	const char *fac = luaL_optstring (luaState, 1, "default");
+	int echo = PD5_GetEchoLevel ();
+	char buf[220];
+
+	if (strcmp (fac, "laleel") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Your keel barely hums in our dock (Echo %d/10) -- keep running that quiet.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Your heavy modules are rattling my teacups at Echo %d/10 -- Below hears every loud jump!", echo);
+		else
+			snprintf (buf, sizeof buf, "Your Precursor keel hums steady at Echo %d/10.", echo);
+	}
+	else if (strcmp (fac, "krag") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Barely a whisper on my salvage radar (Echo %d/10) -- either you're running ghost-dark or stripped bare.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Echo %d/10! You're rattling my drydock tariffs and chewing through QuasiSpace pressure twice as fast!", echo);
+		else
+			snprintf (buf, sizeof buf, "Standard Echo %d/10 signature -- keep it off my Section 4 valves.", echo);
+	}
+	else if (strcmp (fac, "veshari") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "A hushed vessel enters Bell-Spire (Echo %d/10) -- our aching towers welcome your quiet approach.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Your flagship rings like a war-bell at Echo %d/10 -- our outer spires tremble at your arrival!", echo);
+		else
+			snprintf (buf, sizeof buf, "Your hull resonates clearly across our quartz towers (Echo %d/10).", echo);
+	}
+	else if (strcmp (fac, "mycelid") == 0)
+	{
+		if (PD13_HasChorusResonance ())
+			snprintf (buf, sizeof buf, "Our memory-roots recognize the Requiem weave around your keel -- thank you for remembering the dark stars!");
+		else if (echo <= 3)
+			snprintf (buf, sizeof buf, "Gentle footsteps across our canopy (Echo %d/10) -- our spores breathe easy beside a quiet hull.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Bright and thunderous (Echo %d/10)! Tread carefully -- loud ships wake the cold below.", echo);
+		else
+			snprintf (buf, sizeof buf, "Your warm keel vibrates softly through our roots (Echo %d/10).", echo);
+	}
+	else if (strcmp (fac, "krell") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Running dark at Echo %d/10 -- prudent way to preserve QuasiSpace trade lanes.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Sensors clock your flagship at Echo %d/10 -- formidable firepower, though loud hulls strain the rift fast.", echo);
+		else
+			snprintf (buf, sizeof buf, "Clean transponder read at Echo %d/10.", echo);
+	}
+	else if (strcmp (fac, "orz") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Ooh, very *quiet* *camper* (Echo %d/10)! Almost *invisible* to *below*!", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "WHOA! Very *LOUD* *shiny* *camper* (Echo %d/10)! *Below* is *smelling* your *frumple*!", echo);
+		else
+			snprintf (buf, sizeof buf, "Your *camper* hums at *medium* *buzz* (Echo %d/10)!", echo);
+	}
+	else if (strcmp (fac, "static") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Wait... your carrier wave is barely a whisper (Echo %d/10). Perhaps you respect the Lullaby after all.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "DEAFENING! Echo %d/10! Your howling flagship is ringing the dinner bell for Below!", echo);
+		else
+			snprintf (buf, sizeof buf, "Even at Echo %d/10, your bridge spills too much signal into the dark.", echo);
+	}
+	else if (strcmp (fac, "penitent") == 0)
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Disciplined silence, Captain (Echo %d/10). Our watch-arrays respect your restraint.", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Your Precursor signature blares at Echo %d/10! Dampen your output before you summon the Void-Shards!", echo);
+		else
+			snprintf (buf, sizeof buf, "Our quarantine sensors register your keel at Echo %d/10.", echo);
+	}
+	else
+	{
+		if (echo <= 3)
+			snprintf (buf, sizeof buf, "Your flagship glides dark and quiet (Echo %d/10).", echo);
+		else if (echo >= 7)
+			snprintf (buf, sizeof buf, "Your flagship rings loud across the Drift (Echo %d/10).", echo);
+		else
+			snprintf (buf, sizeof buf, "Your Precursor hull reads steady at Echo %d/10.", echo);
+	}
+
+	lua_pushstring (luaState, buf);
 	return 1;
 }
 

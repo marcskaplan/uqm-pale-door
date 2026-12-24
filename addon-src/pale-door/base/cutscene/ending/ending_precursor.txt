@@ -217,9 +217,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI No more frontier stars would dim.
-Through a calm silver highway,
-the united fleet turned toward Sol.
+TFI The Crateris rift closed in Orion
+and no more Drift stars dimmed.
+The united fleet turned toward Sol.
 
 #(Wait)
 WAIT 4000
@@ -236,7 +236,7 @@ WAIT 300
 #(Beat 2)
 TFI Behind you in amber peace, your
 other self kept the quiet vigil --
-while you crossed Beyond the Pale Door.
+as you crossed Beyond the Pale Door.
 
 #(Wait)
 WAIT 4400

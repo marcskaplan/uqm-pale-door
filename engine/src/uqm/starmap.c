@@ -1211,7 +1211,9 @@ SeedPlot (PLOT_LOCATION *plotmap, STAR_DESC *starmap)
 	for (i = 0; i < NUM_SOLAR_SYSTEMS; i++)
 		tried[i] = 0;
 #endif
-	COUNT timelimit = (GLOBAL (CurrentActivity) ? 600 : 20);
+	/* Beyond the Pale Door: give SeedPlot a full 60s budget even on New Game
+	 * so throttled browser tabs never time out and bump Seed 215908. */
+	COUNT timelimit = 600;
 #ifdef DEBUG_STARSEED_TRACE
 	timelimit = (GLOBAL (CurrentActivity) ? 3600 : 3600);
 #endif

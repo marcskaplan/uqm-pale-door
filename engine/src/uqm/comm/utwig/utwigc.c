@@ -196,6 +196,82 @@ ExitConversation (RESPONSE_REF R)
 }
 
 static void AlliedHome (RESPONSE_REF R);
+static void NeutralUtwig (RESPONSE_REF R);
+
+/* Pale Drift v0.23 (#7): The Grieving Veshari Elders (Tempted by Silence)
+ * Breaks the "everyone says stay loud" monoculture: a weary circle of elders
+ * genuinely craves the Stillness's painless hush. Persuade them via the Mycelid
+ * Memory Archive / recorded Dimmed-Star Requiems, or respect their quiet choice! */
+static void
+DoGrievingElders (RESPONSE_REF R)
+{
+	static UNICODE eld_persuade[128];
+	static UNICODE eld_respect[128];
+	static UNICODE eld_back[64];
+	UNICODE detail[440];
+	BOOLEAN hasMemory = (GET_GAME_STATE (SUPOX_VISITS) > 0
+			|| GET_GAME_STATE (SUPOX_HOME_VISITS) > 0
+			|| CheckAlliance (SUPOX_SHIP) == GOOD_GUY
+			|| PD13_GetRequiemsRecorded () > 0) ? TRUE : FALSE;
+
+	if (R == (RESPONSE_REF)0x71E5)
+	{
+		PD13_SetEldersChoice (PD13_ELDERS_PERSUADED);
+		DeltaSISGauges (0, 0, 1000);
+		if (EscortFeasibilityStudy (UTWIG_SHIP) > 0)
+			AddEscortShips (UTWIG_SHIP, 2);
+		DrawSISMessage ("VESHARI ELDERS PERSUADED! +1000 RU");
+		NPCPhrase (ULTRON_IS_GREAT);
+		snprintf (detail, sizeof detail,
+				"\nYou broadcast the Mycelid Memory Archive%s across the silent outer spires...\nOne by one, the Grieving Elders lift their quartz masks. 'If the roots remember our dead, we can bear the ache one more cycle.' Bell-Spire stands united -- +1,000 RU & Resonator escorts pledge to %s!",
+				PD13_GetRequiemsRecorded () > 0 ? " and your recorded Dimmed-Star Requiems" : "",
+				GLOBAL_SIS (ShipName));
+		SpliceTrack (NULL, detail, NULL, NULL);
+		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
+			AlliedHome ((RESPONSE_REF)0);
+		else
+			NeutralUtwig ((RESPONSE_REF)0);
+		return;
+	}
+	else if (R == (RESPONSE_REF)0x71E6)
+	{
+		PD13_SetEldersChoice (PD13_ELDERS_RESPECTED);
+		DrawSISMessage ("VESHARI ELDERS' HUSH RESPECTED");
+		NPCPhrase (ABOUT_US_2);
+		snprintf (detail, sizeof detail,
+				"\nThe eldest Cantor bows without bitterness. 'Thank you, Captain of %s -- no hero ever asked whether we were tired.'\nHalf of Bell-Spire lowers its chimes into voluntary serenity; their quiet blessing softens your passage through the Drift, shaping Bell-Spire's bittersweet epilogue.",
+				GLOBAL_SIS (ShipName));
+		SpliceTrack (NULL, detail, NULL, NULL);
+		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
+			AlliedHome ((RESPONSE_REF)0);
+		else
+			NeutralUtwig ((RESPONSE_REF)0);
+		return;
+	}
+
+	PD13_SET (PD13_ELDERS_MET);
+	NPCPhrase (ABOUT_US_2);
+	snprintf (detail, sizeof detail,
+			"\nCantor Sola drops her voice: 'Not every Veshari wants to keep ringing, Captain. Our Grieving Elders have watched %d frontier star(s) go dark and lost generations to the Stillness. They whisper that painless silence is mercy -- and they want to mute the outer towers forever.'",
+			PD5_GetSilenceCount ());
+	SpliceTrack (NULL, detail, NULL, NULL);
+
+	if (hasMemory)
+	{
+		snprintf (eld_persuade, sizeof eld_persuade,
+				"Play the Mycelid Memory Archive%s -- show the Elders memory is worth the ache!",
+				PD13_GetRequiemsRecorded () > 0 ? " & Requiems" : "");
+		DoResponsePhrase ((RESPONSE_REF)0x71E5, DoGrievingElders, eld_persuade);
+	}
+	snprintf (eld_respect, sizeof eld_respect,
+			"Respect the Elders' quiet choice -- no one should be forced to keep singing in pain.");
+	DoResponsePhrase ((RESPONSE_REF)0x71E6, DoGrievingElders, eld_respect);
+	snprintf (eld_back, sizeof eld_back,
+			hasMemory ? "I need a moment to think before answering them."
+			          : "Seek the Mycelid Chorus or record a Requiem first -- we'll return.");
+	DoResponsePhrase ((RESPONSE_REF)0x71E7,
+			(CheckAlliance (UTWIG_SHIP) == GOOD_GUY) ? AlliedHome : NeutralUtwig, eld_back);
+}
 
 static void
 AlliedHome (RESPONSE_REF R)
@@ -262,6 +338,12 @@ AlliedHome (RESPONSE_REF R)
 	}
 	SET_GAME_STATE (UTWIG_WAR_NEWS, News);
 
+	if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED)
+	{
+		static UNICODE pd13_eld_allied[] =
+				"Cantor Sola, why have your Grieving Elders muted the outer bell-towers?";
+		DoResponsePhrase ((RESPONSE_REF)0x71E4, DoGrievingElders, pd13_eld_allied);
+	}
 	if (NumVisits >= 5)
 	{
 		if (!(News & (1 << 0)))
@@ -454,6 +536,12 @@ NeutralUtwig (RESPONSE_REF R)
 				"Cantor Sola, did another Vindicator-class %s already visit your Bell-Spire?",
 				GLOBAL_SIS (ShipName));
 		DoResponsePhrase ((RESPONSE_REF)0x71D3, NeutralUtwig, pd11_lbl_veshari);
+	}
+	if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED)
+	{
+		static UNICODE pd13_eld_neut[] =
+				"Cantor Sola, why have your Grieving Elders muted the outer bell-towers?";
+		DoResponsePhrase ((RESPONSE_REF)0x71E4, DoGrievingElders, pd13_eld_neut);
 	}
 	switch (GET_GAME_STATE (UTWIG_STACK1))
 	{
