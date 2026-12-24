@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.24 \u2014 MegaMod HD (1280\u00d7960), 76s Intro Score, Requiems & Mirror Wingman",
+    "name": "Beyond the Pale Door v0.25 \u2014 MegaMod HD (1280\u00d7960), Spoiler-Free LRS & Wrapped Credits",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=34",
-    "packVersion": 34,
-    "sizeBytes": 16253451,
+    "url": "/assets/pale-door.uqm?v=35",
+    "packVersion": 35,
+    "sizeBytes": 16253317,
     "required": true
   },
   "hdBasePack": {
