@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door v0.22</title>
+  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door v0.25</title>
   <style>
     :root {
       --bg: #040711;
@@ -640,7 +640,7 @@
         <div class="brand-dot"></div>
         <div>
           <h1>Stillness Frontier Star Atlas</h1>
-          <p>Beyond the Pale Door v0.22 · Seed 215908</p>
+          <p>Beyond the Pale Door v0.25 · Seed 215908</p>
         </div>
       </div>
       <div class="live-pill" id="live-sync-pill" title="Automatically syncs live ship position, fuel, visited stars &amp; discovered spheres when the game is open">
@@ -1524,6 +1524,8 @@
           }
         }
 
+        const mystery = isMysteryScan(s);
+
         // Star Marker Icon
         if (dimmedNow || (!hidden && s.silence >= 0 && !isLiveConnected())) {
           ctx.setLineDash([2, 2]);
@@ -1533,7 +1535,17 @@
           ctx.setLineDash([]);
           ctx.fillStyle = dimmedNow ? '#e9d5ff' : '#cbd5e1';
           ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
-        } else if (!hidden && s.diamond >= 0) {
+        } else if (!hidden && mystery && isSystemAnomaly(s)) {
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.6;
+          const r = 6.5;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x + r, p.y);
+          ctx.lineTo(p.x, p.y + r); ctx.lineTo(p.x - r, p.y); ctx.closePath();
+          ctx.stroke();
+          ctx.fillStyle = '#fde68a';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+        } else if (!hidden && !mystery && s.diamond >= 0) {
           ctx.strokeStyle = '#22d3ee';
           ctx.lineWidth = s.diamond === 0 ? 2.1 : 1.4;
           const r = s.diamond === 0 ? 8.5 : 6.2;
@@ -1543,7 +1555,7 @@
           ctx.stroke();
           ctx.fillStyle = '#67e8f9';
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2); ctx.fill();
-        } else if (!hidden && s.black >= 0) {
+        } else if (!hidden && !mystery && s.black >= 0) {
           ctx.strokeStyle = '#c084fc';
           ctx.lineWidth = s.black === 0 ? 2.1 : 1.4;
           const r = s.black === 0 ? 8.0 : 6.0;
@@ -1553,19 +1565,19 @@
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.3, 0, Math.PI * 2); ctx.stroke();
-        } else if (!hidden && s.category === 'rainbow') {
+        } else if (!hidden && !mystery && s.category === 'rainbow') {
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#fef08a';
           ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
-        } else if (!hidden && (s.category === 'plot' || s.category === 'faction')) {
+        } else if (!hidden && !mystery && (s.category === 'plot' || s.category === 'faction')) {
           ctx.strokeStyle = s.plot === 1 ? '#fbbf24' : '#34d399';
           ctx.lineWidth = s.plot === 1 ? 2.3 : 1.5;
           ctx.beginPath(); ctx.arc(p.x, p.y, s.plot === 1 ? 9 : 6.2, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = s.plot === 1 ? '#fde68a' : '#6ee7b7';
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
-        } else if (s.category === 'krell') {
+        } else if (s.category === 'krell' && !mystery) {
           ctx.strokeStyle = '#fb923c';
           ctx.lineWidth = 1.4;
           ctx.strokeRect(p.x - 4.5, p.y - 4.5, 9, 9);
@@ -1610,13 +1622,13 @@
         ctx.restore();
 
         const wantLabel = isSel || isOrg || isHov || isPinned(s) || (layers.labels && active && !hidden && (
-          s.plot === 1 || s.diamond === 0 || s.black === 0 ||
-          (!isClean && (s.category === 'plot' || (currentFilter !== 'cool' && currentFilter !== 'all' && currentFilter !== 'rich'))) ||
+          s.plot === 1 || (!mystery && (s.diamond === 0 || s.black === 0)) ||
+          (!isClean && !mystery && (s.category === 'plot' || (currentFilter !== 'cool' && currentFilter !== 'all' && currentFilter !== 'rich'))) ||
           cam.zoom >= 1.9
         )) || (layers.labels && active && hidden && cam.zoom >= 2.2);
 
         if (wantLabel) {
-          labelsQueue.push({ s, p, isSel, isOrg, isHov, hidden, prio: isSel ? -3 : (isOrg ? -2 : (isHov ? -1 : starPriority(s))) });
+          labelsQueue.push({ s, p, isSel, isOrg, isHov, hidden, mystery, prio: isSel ? -3 : (isOrg ? -2 : (isHov ? -1 : starPriority(s))) });
         }
       }
 
@@ -1652,9 +1664,9 @@
       // 11. Priority De-Collided Labels
       labelsQueue.sort((a, b) => a.prio - b.prio);
       for (const item of labelsQueue) {
-        const { s, p, isSel, isOrg, isHov, hidden } = item;
-        const lbl = hidden ? s.name : (s.shortLabel || s.name);
-        ctx.font = (isSel || isOrg || s.plot === 1 || (!hidden && (s.diamond === 0 || s.black === 0)))
+        const { s, p, isSel, isOrg, isHov, hidden, mystery } = item;
+        const lbl = (hidden || mystery) ? s.name : (s.shortLabel || s.name);
+        ctx.font = (isSel || isOrg || s.plot === 1 || (!hidden && !mystery && (s.diamond === 0 || s.black === 0)))
           ? '700 11px Inter, system-ui, sans-serif'
           : '600 10px Inter, system-ui, sans-serif';
         const tw = ctx.measureText(lbl).width + 6;
@@ -1667,12 +1679,57 @@
         placedLabels.push({ x: bx, y: by, w: tw, h: bh });
         ctx.fillStyle = isSel ? 'rgba(14, 116, 144, 0.94)' : 'rgba(3, 6, 17, 0.78)';
         ctx.fillRect(bx, by, tw, bh);
-        ctx.fillStyle = isSel ? '#fff' : (isOrg ? '#6ee7b7' : (!hidden && s.diamond >= 0) ? '#67e8f9' : (!hidden && s.black >= 0) ? '#e9d5ff' : (!hidden && s.category === 'rainbow') ? '#fde68a' : '#e2e8f0');
+        ctx.fillStyle = isSel ? '#fff'
+          : (isOrg ? '#6ee7b7'
+          : (!hidden && mystery && isSystemAnomaly(s)) ? '#fde68a'
+          : (!hidden && !mystery && s.diamond >= 0) ? '#67e8f9'
+          : (!hidden && !mystery && s.black >= 0) ? '#e9d5ff'
+          : (!hidden && !mystery && s.category === 'rainbow') ? '#fde68a'
+          : '#e2e8f0');
         ctx.fillText(lbl, bx + 3, p.y + 3);
       }
 
       drawMinimap();
       if (lrsOpen && lrsCluster.length) drawLrsScope();
+    }
+
+    const ANOMALY_PLANET_TYPES = new Set([
+      'Prism-Diamond World',
+      'Obsidian Black World',
+      'Rainbow World',
+      'Precursor-Relic',
+      'Precursor-Beacon',
+    ]);
+
+    function isSystemAnomaly(s) {
+      if (!s || s.idx === 30) return false; // Lantern Home is known
+      if (s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow'
+        || s.category === 'plot' || s.category === 'faction') return true;
+      return (s.planets || []).some(pt => ANOMALY_PLANET_TYPES.has(pt));
+    }
+
+    function isMysteryScan(s) {
+      // In Fog-of-War mode, systems scanned by LRS but not yet visited keep exotic/artifact details masked!
+      if (!isFogActive()) return false;
+      if (!s || s.idx === 30) return false;
+      return !isVisited(s);
+    }
+
+    function isPlanetMaskedAnomaly(s, idx, pt) {
+      if (!isMysteryScan(s)) return false;
+      if (ANOMALY_PLANET_TYPES.has(pt)) return true;
+      if (idx === 0 && (s.category === 'plot' || s.category === 'faction')) return true;
+      return false;
+    }
+
+    function countSystemBioWorlds(s) {
+      const planets = s.planets || [];
+      let bioWorlds = 0;
+      for (const pt of planets) {
+        const pv = planetVisual(pt);
+        if (pv.bio >= 25) bioWorlds++;
+      }
+      return bioWorlds;
     }
 
     function renderBadges(s) {
@@ -1682,6 +1739,18 @@
       if (isPinned(s)) out.push('<span class="badge b-plot">Pinned</span>');
       if (isSpoiledHidden(s)) {
         out.push('<span class="badge b-static">Uncharted (Fog)</span>');
+        return out.join('');
+      }
+      if (isMysteryScan(s)) {
+        if (isSystemAnomaly(s)) {
+          out.push('<span class="badge b-rainbow">Planetary Anomaly Detected</span>');
+        }
+        const bioW = countSystemBioWorlds(s);
+        if (bioW > 0) {
+          out.push(`<span class="badge b-cool">Bio Signatures (${bioW})</span>`);
+        }
+        if (s.size === 2) out.push('<span class="badge b-krell">Supergiant</span>');
+        if (s.silence >= 0) out.push(`<span class="badge b-static">Static Signal</span>`);
         return out.join('');
       }
       if (s.diamond === 0) out.push('<span class="badge b-diamond">Diamond · Prism Hull</span>');
@@ -1697,6 +1766,8 @@
       if (s.hasRichWorld && s.diamond < 0 && s.black < 0 && s.category !== 'rainbow') {
         out.push('<span class="badge b-cool">Rich</span>');
       }
+      const bioW = countSystemBioWorlds(s);
+      if (bioW > 0) out.push(`<span class="badge b-cool">Bio (${bioW})</span>`);
       return out.join('');
     }
 
@@ -1740,6 +1811,7 @@
       if (showCard && !lrsOpen) ins.classList.remove('hidden');
 
       const hidden = isSpoiledHidden(s);
+      const mystery = isMysteryScan(s);
       document.getElementById('ins-name').textContent = s.name;
       document.getElementById('ins-coords').textContent = fmtCoord(s.x, s.y);
       document.getElementById('ins-badges').innerHTML = renderBadges(s);
@@ -1754,6 +1826,27 @@
         document.getElementById('ins-desc').textContent = `Fog-of-War active — fly within ${getScannerRangeUnits() / 10} ly for Long-Range Scanner telemetry, mark Visited, or switch to Full Atlas. Sector: ${s.region}.`;
         document.getElementById('ins-reward').style.display = 'none';
         document.getElementById('ins-planets').innerHTML = `<span class="p-chip">${(s.planets || []).length} unscanned orbit(s)</span>`;
+      } else if (mystery) {
+        const bioW = countSystemBioWorlds(s);
+        const parts = [`${COLOR_NAMES[s.color] || 'White'} ${SIZE_NAMES[s.size] || 'Dwarf'} · ${s.region} · ${(s.planets || []).length} world(s) scanned by LRS.`];
+        if (isSystemAnomaly(s)) {
+          parts.push('Planetary Anomaly Detected — enter orbit to classify exotic or Precursor-band signature.');
+        }
+        parts.push(bioW > 0 ? `Biological life signatures detected on ${bioW} world(s).` : 'No biological life signatures detected.');
+        document.getElementById('ins-desc').textContent = parts.join(' ');
+        document.getElementById('ins-reward').style.display = 'none';
+
+        const pWrap = document.getElementById('ins-planets');
+        pWrap.innerHTML = (s.planets || []).map((pt, idx) => {
+          const anom = isPlanetMaskedAnomaly(s, idx, pt);
+          const pv = planetVisual(pt);
+          const label = anom ? 'Planetary Anomaly' : pt;
+          const tag = anom ? ' · ANOM' : (pv.bio >= 25 ? ' · BIO' : '');
+          let cls = 'p-chip';
+          if (anom) cls += ' rainbow';
+          else if (pv.bio >= 25 || RICH_TYPES.has(pt)) cls += ' rich';
+          return `<span class="${cls}" data-pidx="${idx}" title="Click to inspect in Long-Range Scanner">${ROMAN[idx] || idx + 1}: ${label}${tag}</span>`;
+        }).join('');
       } else {
         const descParts = [];
         if (s.role) descParts.push(s.role);
@@ -1812,6 +1905,7 @@
       if (!s) return;
       selectedStar = s;
       const scanned = isSystemScanned(s);
+      const mystery = isMysteryScan(s);
       const ref = getShipPoint();
       const dLy = distUnits(ref, s);
       const burn = isLiveConnected() ? (liveNav.fuelBurnPct || 100) : 100;
@@ -1828,7 +1922,7 @@
       document.getElementById('lrs-kpi-spec').textContent = spec;
 
       document.getElementById('btn-lrs-autopilot').classList.toggle('hidden', !isLiveConnected());
-      document.getElementById('btn-lrs-reveal-all').classList.toggle('hidden', scanned);
+      document.getElementById('btn-lrs-reveal-all').classList.toggle('hidden', scanned && !mystery);
       document.getElementById('btn-lrs-pin').textContent = isPinned(s) ? '★ Unpin Star' : 'Pin Star';
 
       const pList = document.getElementById('lrs-planet-list');
@@ -1839,46 +1933,76 @@
         pList.innerHTML = `<div class="lrs-planet-row" style="color:#fbbf24;cursor:default;">Orbital manifest locked under Fog-of-War</div>`;
         pCard.innerHTML = `
           <h5><span>Signal Beyond LRS Perimeter</span><span style="color:#fbbf24;">${dLy.toFixed(1)} ly &gt; ${rangeLy} ly</span></h5>
-          <p style="color:var(--muted);">Fly within <strong>${rangeLy} ly</strong> (or install <strong>Precursor Astrolabe Mk I / Mk II</strong> at Trader Krell to extend LRS to 180 / 240 ly) for live orbital mineral &amp; anomaly telemetry — or switch to <strong>Full Atlas</strong>.</p>
+          <p style="color:var(--muted);">Fly within <strong>${rangeLy} ly</strong> (or install <strong>Precursor Astrolabe Mk I / Mk II</strong> at Trader Krell to extend LRS to 180 / 240 ly) for live orbital biological &amp; anomaly telemetry — or switch to <strong>Full Atlas</strong>.</p>
         `;
         drawLrsScope();
         return;
       }
 
       const planets = s.planets || [];
+      const bioWorlds = countSystemBioWorlds(s);
+      const hasAnom = isSystemAnomaly(s);
       if (lrsSelectedPlanet >= planets.length) lrsSelectedPlanet = 0;
+
+      const capParts = [`${planets.length} orbit(s)`];
+      if (hasAnom && mystery) capParts.push('Planetary Anomaly Detected');
+      capParts.push(bioWorlds > 0 ? `Bio Signatures (${bioWorlds})` : 'No Bio');
       document.getElementById('lrs-scope-caption').textContent = planets.length
-        ? `${planets.length} orbit(s) locked · Click any world to inspect`
+        ? capParts.join(' · ')
         : 'Empty stellar orbit — no planetary bodies';
 
-      pList.innerHTML = planets.length
+      const sensorBanner = [
+        hasAnom && mystery
+          ? `<div class="lrs-planet-row" style="cursor:default;border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.08);color:#fde68a;"><span><strong>&#9888; Planetary Anomaly Detected</strong></span><span style="font-size:10px;">VISIT TO CLASSIFY</span></div>`
+          : '',
+        `<div class="lrs-planet-row" style="cursor:default;color:${bioWorlds > 0 ? '#6ee7b7' : 'var(--muted)'};"><span>${bioWorlds > 0 ? `&#10022; Biological Signatures Detected (${bioWorlds} world${bioWorlds === 1 ? '' : 's'})` : 'No Biological Life Signatures Detected'}</span><span style="font-size:10px;">BIO SWEEP</span></div>`,
+      ].join('');
+
+      pList.innerHTML = sensorBanner + (planets.length
         ? planets.map((pt, i) => {
+            const anom = isPlanetMaskedAnomaly(s, i, pt);
             const pv = planetVisual(pt);
+            const dispName = anom ? 'Planetary Anomaly' : pt;
+            const dotCol = anom ? '#fbbf24' : (pv.bio >= 25 ? '#34d399' : pv.color);
+            const tag = anom
+              ? 'ANOMALY'
+              : (pv.bio >= 25 ? 'BIO' : (pv.min > 75 ? 'RICH' : (pv.min === 0 ? 'GAS' : 'STD')));
+            const tagCol = anom ? '#fbbf24' : (pv.bio >= 25 ? '#34d399' : 'var(--muted)');
             return `
               <div class="lrs-planet-row ${i === lrsSelectedPlanet ? 'active' : ''}" data-lrs-p="${i}">
                 <span style="display:flex;align-items:center;gap:7px;">
-                  <span class="lrs-planet-dot" style="background:${pv.color};box-shadow:0 0 6px ${pv.color};"></span>
-                  <strong>${ROMAN[i] || i + 1}:</strong> ${pt}
+                  <span class="lrs-planet-dot" style="background:${dotCol};box-shadow:0 0 6px ${dotCol};"></span>
+                  <strong>${ROMAN[i] || i + 1}:</strong> ${dispName}
                 </span>
-                <span style="font-size:10px;color:var(--muted);">${pv.min > 75 ? 'RICH' : (pv.min === 0 ? 'GAS' : 'STD')}</span>
+                <span style="font-size:10px;color:${tagCol};font-weight:700;">${tag}</span>
               </div>
             `;
           }).join('')
-        : `<div class="lrs-planet-row" style="cursor:default;color:var(--muted);">No planets orbiting this star.</div>`;
+        : `<div class="lrs-planet-row" style="cursor:default;color:var(--muted);">No planets orbiting this star.</div>`);
 
       if (planets.length > 0) {
         const pt = planets[lrsSelectedPlanet];
+        const anom = isPlanetMaskedAnomaly(s, lrsSelectedPlanet, pt);
         const pv = planetVisual(pt);
-        const extra = (lrsSelectedPlanet === 0 && s.reward) ? `<div style="margin-top:5px;color:#fde68a;">${s.reward}</div>` : '';
-        pCard.innerHTML = `
-          <h5><span>${ROMAN[lrsSelectedPlanet]} · ${pt}</span><span style="color:${pv.color};font-size:10.5px;">${pv.tag}</span></h5>
-          <div class="meter-row"><span style="width:54px;">Minerals</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.min}%;background:#38bdf8;"></div></div><span>${pv.min}%</span></div>
-          <div class="meter-row"><span style="width:54px;">Bio-Data</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.bio}%;background:#34d399;"></div></div><span>${pv.bio}%</span></div>
-          <div style="color:var(--muted);margin-top:4px;">${pv.note}</div>
-          ${extra}
-        `;
+        if (anom) {
+          pCard.innerHTML = `
+            <h5><span>${ROMAN[lrsSelectedPlanet]} · Planetary Anomaly</span><span style="color:#fbbf24;font-size:10.5px;">UNCLASSIFIED</span></h5>
+            <div class="meter-row"><span style="width:54px;">Minerals</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.min}%;background:#38bdf8;"></div></div><span>${pv.min}%</span></div>
+            <div class="meter-row"><span style="width:54px;">Bio-Data</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.bio}%;background:#34d399;"></div></div><span>${pv.bio}%</span></div>
+            <div style="color:var(--muted);margin-top:4px;">Unidentified exotic planetary signature or high-energy reading detected on long-range sweep. Enter orbit to scan and classify.</div>
+          `;
+        } else {
+          const extra = (!mystery && lrsSelectedPlanet === 0 && s.reward) ? `<div style="margin-top:5px;color:#fde68a;">${s.reward}</div>` : '';
+          pCard.innerHTML = `
+            <h5><span>${ROMAN[lrsSelectedPlanet]} · ${pt}</span><span style="color:${pv.color};font-size:10.5px;">${pv.tag}</span></h5>
+            <div class="meter-row"><span style="width:54px;">Minerals</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.min}%;background:#38bdf8;"></div></div><span>${pv.min}%</span></div>
+            <div class="meter-row"><span style="width:54px;">Bio-Data</span><div class="meter-bar"><div class="meter-fill" style="width:${pv.bio}%;background:#34d399;"></div></div><span>${pv.bio}%</span></div>
+            <div style="color:var(--muted);margin-top:4px;">${pv.note}</div>
+            ${extra}
+          `;
+        }
       } else {
-        pCard.innerHTML = `<h5><span>${s.name}</span><span>${spec}</span></h5><div style="color:var(--muted);">${s.notes || 'Deep-space navigational waypoint.'}</div>`;
+        pCard.innerHTML = `<h5><span>${s.name}</span><span>${spec}</span></h5><div style="color:var(--muted);">${mystery ? 'Deep-space stellar waypoint.' : (s.notes || 'Deep-space navigational waypoint.')}</div>`;
       }
       drawLrsScope();
     }
@@ -1927,30 +2051,40 @@
         const planets = s.planets || [];
         for (let i = 0; i < planets.length; i++) {
           const orad = planets.length === 1 ? 54 : (28 + (i / (planets.length - 1)) * 66);
-          const pv = planetVisual(planets[i]);
+          const pt = planets[i];
+          const pv = planetVisual(pt);
+          const anom = isPlanetMaskedAnomaly(s, i, pt);
+          const hasBio = pv.bio >= 25;
           const isSelP = i === lrsSelectedPlanet;
           const ang = (s.x * 0.05 + i * 1.52) + sweepAngle * (0.24 / (1 + i * 0.35));
           const px = cx + Math.cos(ang) * orad;
           const py = cy + Math.sin(ang) * orad;
 
-          lctx.strokeStyle = isSelP ? 'rgba(94, 234, 212, 0.72)' : 'rgba(148, 163, 184, 0.22)';
+          lctx.strokeStyle = isSelP
+            ? 'rgba(94, 234, 212, 0.78)'
+            : (anom ? 'rgba(251, 191, 36, 0.42)' : (hasBio ? 'rgba(52, 211, 153, 0.36)' : 'rgba(148, 163, 184, 0.22)'));
           lctx.lineWidth = isSelP ? 1.5 : 1;
           lctx.beginPath(); lctx.arc(cx, cy, orad, 0, Math.PI * 2); lctx.stroke();
 
+          if (anom || hasBio) {
+            lctx.strokeStyle = anom ? 'rgba(251, 191, 36, 0.85)' : 'rgba(52, 211, 153, 0.78)';
+            lctx.lineWidth = 1.25;
+            lctx.beginPath(); lctx.arc(px, py, pv.r + 3.0, 0, Math.PI * 2); lctx.stroke();
+          }
           if (isSelP) {
             lctx.strokeStyle = '#ffffff';
             lctx.lineWidth = 1.6;
-            lctx.beginPath(); lctx.arc(px, py, pv.r + 4.5, 0, Math.PI * 2); lctx.stroke();
+            lctx.beginPath(); lctx.arc(px, py, pv.r + 5.0, 0, Math.PI * 2); lctx.stroke();
           }
-          lctx.fillStyle = pv.color;
+          lctx.fillStyle = anom ? '#fbbf24' : (hasBio ? '#34d399' : pv.color);
           lctx.beginPath(); lctx.arc(px, py, pv.r, 0, Math.PI * 2); lctx.fill();
-          lctx.strokeStyle = pv.ring;
+          lctx.strokeStyle = anom ? '#fef3c7' : pv.ring;
           lctx.lineWidth = 1;
           lctx.beginPath(); lctx.arc(px, py, pv.r, 0, Math.PI * 2); lctx.stroke();
 
           lctx.font = '700 9px ui-monospace, Menlo, monospace';
-          lctx.fillStyle = isSelP ? '#fff' : '#cbd5e1';
-          lctx.fillText(ROMAN[i] || String(i + 1), px + pv.r + 3, py + 3);
+          lctx.fillStyle = isSelP ? '#fff' : (anom ? '#fde68a' : (hasBio ? '#6ee7b7' : '#cbd5e1'));
+          lctx.fillText(ROMAN[i] || String(i + 1), px + pv.r + 4, py + 3);
           lrsPlanetHitTargets.push({ i, x: px, y: py, r: pv.r + 8 });
         }
       } else {
@@ -1987,7 +2121,14 @@
       box.innerHTML = list.slice(0, 260).map(s => {
         const distHtml = refPt ? `<span class="dist-tag">${distUnits(refPt, s).toFixed(0)}ly</span>` : '';
         const hidden = isSpoiledHidden(s);
-        const subText = hidden ? `${s.region || 'Uncharted Frontier'}` : (s.role || (s.planets || []).slice(0, 3).join(', '));
+        const mystery = isMysteryScan(s);
+        const subText = hidden
+          ? `${s.region || 'Uncharted Frontier'}`
+          : mystery
+            ? (isSystemAnomaly(s)
+                ? 'Planetary Anomaly Detected — enter orbit to classify'
+                : `${(s.planets || []).length} orbit(s) in LRS sweep`)
+            : (s.role || (s.planets || []).slice(0, 3).join(', '));
         return `
           <div class="star-row ${selectedStar && selectedStar.idx === s.idx ? 'selected' : ''} ${originStar && originStar.idx === s.idx ? 'is-origin' : ''}" data-idx="${s.idx}">
             <div class="star-row-top">

@@ -1630,31 +1630,27 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 					astDetected = PD9_IsStarDetectedByAstrolabe (SDPtr, shipPt, &hKind);
 				}
 
-				if ((dSlot >= 0 && PD9_IsDiamondFound (dSlot))
-						|| ((hinted || astDetected) && hKind == PD9_WONDER_DIAMOND))
+				if (dSlot >= 0 && PD9_IsDiamondFound (dSlot))
 				{
 					POINT dp;
-					SetContextForeGroundColor (dSlot >= 0 && PD9_IsDiamondFound (dSlot)
-							? BUILD_COLOR_RGBA (0xA8, 0xF8, 0xFF, 0xFF)
-							: BUILD_COLOR_RGBA (0x58, 0xD8, 0xFF, 0xFF));
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0xF8, 0xFF, 0xFF));
 					dp.x = s.origin.x; dp.y = s.origin.y - RES_SCALE (3); DrawPoint (&dp);
 					dp.y = s.origin.y + RES_SCALE (3); DrawPoint (&dp);
 					dp.x = s.origin.x - RES_SCALE (3); dp.y = s.origin.y; DrawPoint (&dp);
 					dp.x = s.origin.x + RES_SCALE (3); DrawPoint (&dp);
 				}
-				else if ((bSlot >= 0 && PD9_IsBlackFound (bSlot))
-						|| ((hinted || astDetected) && hKind == PD9_WONDER_BLACK))
+				else if (bSlot >= 0 && PD9_IsBlackFound (bSlot))
 				{
 					POINT bp;
-					SetContextForeGroundColor (bSlot >= 0 && PD9_IsBlackFound (bSlot)
-							? BUILD_COLOR_RGBA (0xF8, 0xC6, 0x58, 0xFF)
-							: BUILD_COLOR_RGBA (0xC0, 0x6E, 0xFF, 0xFF));
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xF8, 0xC6, 0x58, 0xFF));
 					bp.x = s.origin.x - RES_SCALE (3); bp.y = s.origin.y - RES_SCALE (2); DrawPoint (&bp);
 					bp.x = s.origin.x + RES_SCALE (3); DrawPoint (&bp);
 					bp.y = s.origin.y + RES_SCALE (2); DrawPoint (&bp);
 					bp.x = s.origin.x - RES_SCALE (3); DrawPoint (&bp);
 				}
-				else if (astDetected && hKind == PD9_WONDER_RAINBOW)
+				else if (isStarMarked ((int)(SDPtr - star_array), "VISITED")
+						&& SDPtr->Index >= RAINBOW0_DEFINED
+						&& SDPtr->Index <= RAINBOW9_DEFINED)
 				{
 					POINT rp;
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFF, 0x86, 0xD8, 0xFF));
@@ -1663,6 +1659,16 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x78, 0xFF, 0xB8, 0xFF));
 					rp.x = s.origin.x + RES_SCALE (3); rp.y = s.origin.y - RES_SCALE (3); DrawPoint (&rp);
 					rp.x = s.origin.x - RES_SCALE (3); rp.y = s.origin.y + RES_SCALE (3); DrawPoint (&rp);
+				}
+				else if ((hinted || astDetected) && hKind != PD9_WONDER_NONE)
+				{
+					/* Unvisited anomaly ping: unified amber diamond until visited & classified */
+					POINT ap;
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+					ap.x = s.origin.x; ap.y = s.origin.y - RES_SCALE (3); DrawPoint (&ap);
+					ap.y = s.origin.y + RES_SCALE (3); DrawPoint (&ap);
+					ap.x = s.origin.x - RES_SCALE (3); ap.y = s.origin.y; DrawPoint (&ap);
+					ap.x = s.origin.x + RES_SCALE (3); DrawPoint (&ap);
 				}
 				else if (astrolabeLvl >= 1
 						&& STAR_TYPE (star_type) == SUPER_GIANT_STAR
@@ -2133,6 +2139,18 @@ PD12_DrawRectOutline (const RECT *box, Color col)
 	DrawFilledRectangle (&edge);
 }
 
+static BOOLEAN
+PD12_IsPlotAnomalyStar (const STAR_DESC *sd)
+{
+	if (!sd || sd->Index == 0)
+		return FALSE;
+	if (sd->Index == SOL_DEFINED)
+		return FALSE;
+	if (sd->Index >= MELNORME0_DEFINED && sd->Index <= MELNORME8_DEFINED)
+		return FALSE;
+	return TRUE;
+}
+
 static void
 PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 {
@@ -2152,14 +2170,24 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 	BOOLEAN astDet = FALSE;
 	BOOLEAN inRange;
 	BOOLEAN scanned;
+	BOOLEAN knownDetails;
+	BOOLEAN isRainbowStar = (sd->Index >= RAINBOW0_DEFINED
+			&& sd->Index <= RAINBOW9_DEFINED);
+	BOOLEAN isPlotAnomaly = PD12_IsPlotAnomalyStar (sd);
+	BOOLEAN hasAnomaly = FALSE;
 	COUNT oneWayFuel, roundTripFuel, onBoardFuel;
 	UNICODE sname[64] = "";
 	char lineBuf[96];
 	RECT box;
 	TEXT t;
 	int nPlan = 0;
+	int bioWorlds = 0;
+	int totalBioSignals = 0;
 	char planetNames[MAX_PLANETS][40];
-	BYTE planetKinds[MAX_PLANETS]; /* 0=normal,1=gas,2=diamond,3=black,4=rainbow,5=rich */
+	BYTE planetKinds[MAX_PLANETS]; /* 0=normal,1=gas,2=diamond,3=black,4=rainbow,5=rich,6=anomaly,7=bio */
+	COUNT planetBio[MAX_PLANETS];
+	COUNT planetMin[MAX_PLANETS];
+	BOOLEAN planetAnom[MAX_PLANETS];
 	int p;
 
 	if (!inHQSpace () && CurStarDescPtr)
@@ -2177,22 +2205,29 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 	if (astrolabeLvl >= 2 && !hinted)
 		astDet = PD9_IsStarDetectedByAstrolabe (sd, shipPt, &hKind);
 	scanned = (visited || inRange || sd->Index == SOL_DEFINED);
+	knownDetails = (visited || sd->Index == SOL_DEFINED
+			|| (dSlot >= 0 && PD9_IsDiamondFound (dSlot))
+			|| (bSlot >= 0 && PD9_IsBlackFound (bSlot)));
+	hasAnomaly = (dSlot >= 0 || bSlot >= 0 || isRainbowStar || isPlotAnomaly
+			|| hinted || astDet);
 
 	oneWayFuel = FuelRequiredTo (sd->star_pt);
 	roundTripFuel = oneWayFuel * 2;
 	onBoardFuel = (COUNT)GLOBAL_SIS (FuelOnBoard);
 	GetClusterName (sd, sname);
 
-	/* Side-effect-free orbital planet generation when within LRS range or visited */
+	/* Side-effect-free orbital planet + biological/mineral scan when within LRS range or visited */
 	if (scanned)
 	{
 		STAR_DESC *savedStar = CurStarDescPtr;
+		SOLARSYS_STATE *savedSolar = pSolarSysState;
 		RandomContext *savedRng = SysGenRNG;
 		RandomContext *localRng = RandomContext_New ();
 		if (localRng)
 		{
 			SOLARSYS_STATE tmpSys;
 			CurStarDescPtr = (STAR_DESC *)sd;
+			pSolarSysState = &tmpSys;
 			SysGenRNG = localRng;
 			RandomContext_SeedRandom (localRng, GetRandomSeedForStar (sd));
 			memset (&tmpSys, 0, sizeof tmpSys);
@@ -2200,12 +2235,17 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 			tmpSys.SunDesc[0].data_index = STAR_TYPE (sd->Type);
 			FillOrbits (&tmpSys, (BYTE)~0, tmpSys.PlanetDesc, FALSE);
 
-			if (sd->Index >= RAINBOW0_DEFINED && sd->Index <= RAINBOW9_DEFINED)
+			if (isRainbowStar)
 			{
 				nPlan = 1;
-				strncpy (planetNames[0], "Rainbow World", sizeof (planetNames[0]) - 1);
+				strncpy (planetNames[0],
+						knownDetails ? "Rainbow World" : "Planetary Anomaly",
+						sizeof (planetNames[0]) - 1);
 				planetNames[0][sizeof (planetNames[0]) - 1] = '\0';
-				planetKinds[0] = 4;
+				planetKinds[0] = knownDetails ? 4 : 6;
+				planetBio[0] = 0;
+				planetMin[0] = 0;
+				planetAnom[0] = TRUE;
 			}
 			else
 			{
@@ -2215,27 +2255,67 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 				{
 					const char *ptName = "World";
 					BYTE kind = 0;
+					BYTE pt = tmpSys.PlanetDesc[p].data_index & ~PLANET_SHIELDED;
+					COUNT lifeCnt = 0;
+					COUNT minCnt = 0;
+					BOOLEAN isAnomOrbit = FALSE;
+
+					/* Real side-effect-free planetary bio & mineral analysis */
+					if (pt < FIRST_GAS_GIANT)
+					{
+						DWORD seedVal;
+						tmpSys.PlanetDesc[p].pPrevDesc = tmpSys.SunDesc;
+						memset (&tmpSys.SysInfo, 0, sizeof tmpSys.SysInfo);
+						DoPlanetaryAnalysis (&tmpSys.SysInfo, &tmpSys.PlanetDesc[p]);
+						seedVal = RandomContext_GetSeed (localRng);
+						tmpSys.SysInfo.PlanetInfo.ScanSeed[BIOLOGICAL_SCAN] = seedVal;
+						lifeCnt = GenerateLifeForms (&tmpSys.SysInfo, GENERATE_ALL, NULL);
+						seedVal = RandomContext_GetSeed (localRng);
+						tmpSys.SysInfo.PlanetInfo.ScanSeed[MINERAL_SCAN] = seedVal;
+						minCnt = GenerateMineralDeposits (&tmpSys.SysInfo, GENERATE_ALL, NULL);
+					}
+
 					if (p == 0 && dSlot >= 0)
 					{
-						ptName = "Prism-Diamond";
-						kind = 2;
+						isAnomOrbit = TRUE;
+						ptName = knownDetails ? "Prism-Diamond" : "Planetary Anomaly";
+						kind = knownDetails ? 2 : 6;
 					}
 					else if (p == 0 && bSlot >= 0)
 					{
-						ptName = "Obsidian Black";
-						kind = 3;
+						isAnomOrbit = TRUE;
+						ptName = knownDetails ? "Obsidian Black" : "Planetary Anomaly";
+						kind = knownDetails ? 3 : 6;
 					}
 					else
 					{
-						BYTE pt = tmpSys.PlanetDesc[p].data_index & ~PLANET_SHIELDED;
+						if ((p == 0 && isPlotAnomaly)
+								|| pt == TREASURE_WORLD
+								|| pt == RAINBOW_WORLD)
+						{
+							isAnomOrbit = TRUE;
+							hasAnomaly = TRUE;
+						}
+
 						if (pt < FIRST_GAS_GIANT)
 						{
-							ptName = GAME_STRING (SCAN_STRING_BASE + 4 + pt);
-							if (pt == WATER_WORLD || pt == EMERALD_WORLD
-									|| pt == SAPPHIRE_WORLD || pt == RUBY_WORLD
-									|| pt == OPALESCENT_WORLD || pt == PRIMORDIAL_WORLD
-									|| pt == TREASURE_WORLD || pt == AURIC_WORLD)
-								kind = 5;
+							if (isAnomOrbit && !knownDetails)
+							{
+								ptName = "Planetary Anomaly";
+								kind = 6;
+							}
+							else
+							{
+								ptName = GAME_STRING (SCAN_STRING_BASE + 4 + pt);
+								if (lifeCnt > 0)
+									kind = 7;
+								else if (pt == WATER_WORLD || pt == EMERALD_WORLD
+										|| pt == SAPPHIRE_WORLD || pt == RUBY_WORLD
+										|| pt == OPALESCENT_WORLD || pt == PRIMORDIAL_WORLD
+										|| pt == TREASURE_WORLD || pt == AURIC_WORLD
+										|| minCnt >= 18)
+									kind = 5;
+							}
 						}
 						else if (pt < NUMBER_OF_PLANET_TYPES)
 						{
@@ -2243,13 +2323,24 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 							kind = 1;
 						}
 					}
+
+					if (lifeCnt > 0)
+					{
+						bioWorlds++;
+						totalBioSignals += (int)lifeCnt;
+					}
+
 					strncpy (planetNames[p], ptName ? ptName : "World",
 							sizeof (planetNames[p]) - 1);
 					planetNames[p][sizeof (planetNames[p]) - 1] = '\0';
 					planetKinds[p] = kind;
+					planetBio[p] = lifeCnt;
+					planetMin[p] = minCnt;
+					planetAnom[p] = isAnomOrbit;
 				}
 			}
 			CurStarDescPtr = savedStar;
+			pSolarSysState = savedSolar;
 			SysGenRNG = savedRng;
 			RandomContext_Delete (localRng);
 		}
@@ -2314,14 +2405,14 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 
 	/* Left Orbital Scope Box */
 	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (32);
-	box.extent.width = RES_SCALE (98);
+	box.extent.width = RES_SCALE (90);
 	box.extent.height = RES_SCALE (122);
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x05, 0x0A, 0x18, 0xFF));
 	DrawFilledRectangle (&box);
 	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1B, 0x41, 0x5C, 0xFF));
 
 	{
-		COORD cx = RES_SCALE (53);
+		COORD cx = RES_SCALE (49);
 		COORD cy = RES_SCALE (84);
 		DRECT dr;
 		LINE cl;
@@ -2331,18 +2422,18 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 
 		/* Crosshair */
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0F, 0x22, 0x3A, 0xFF));
-		cl.first.x = cx - RES_SCALE (40); cl.first.y = cy;
-		cl.second.x = cx + RES_SCALE (40); cl.second.y = cy;
+		cl.first.x = cx - RES_SCALE (37); cl.first.y = cy;
+		cl.second.x = cx + RES_SCALE (37); cl.second.y = cy;
 		DrawLine (&cl, 1);
-		cl.first.x = cx; cl.first.y = cy - RES_SCALE (40);
-		cl.second.x = cx; cl.second.y = cy + RES_SCALE (40);
+		cl.first.x = cx; cl.first.y = cy - RES_SCALE (37);
+		cl.second.x = cx; cl.second.y = cy + RES_SCALE (37);
 		DrawLine (&cl, 1);
 
 		/* Outer reticle ring */
-		dr.corner.x = cx - RES_SCALE (41);
-		dr.corner.y = cy - RES_SCALE (41);
-		dr.extent.width = RES_SCALE (82);
-		dr.extent.height = RES_SCALE (82);
+		dr.corner.x = cx - RES_SCALE (38);
+		dr.corner.y = cy - RES_SCALE (38);
+		dr.extent.width = RES_SCALE (76);
+		dr.extent.height = RES_SCALE (76);
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x15, 0x36, 0x52, 0xFF));
 		DrawOval (&dr, 0, IS_HD);
 
@@ -2350,7 +2441,7 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		{
 			for (p = 0; p < nPlan; ++p)
 			{
-				int orad = (nPlan == 1) ? 24 : (12 + (p * 27) / (nPlan - 1));
+				int orad = (nPlan == 1) ? 22 : (11 + (p * 24) / (nPlan - 1));
 				double ang = ((double)(sd->star_pt.x * 7 + p * 83) * 0.01745329);
 				COORD px = cx + RES_SCALE ((int)(cos (ang) * orad));
 				COORD py = cy + RES_SCALE ((int)(sin (ang) * orad));
@@ -2362,16 +2453,37 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 				dr.corner.y = cy - RES_SCALE (orad);
 				dr.extent.width = RES_SCALE (orad * 2);
 				dr.extent.height = RES_SCALE (orad * 2);
-				SetContextForeGroundColor (planetKinds[p] >= 2
-						? BUILD_COLOR_RGBA (0x2A, 0x62, 0x7A, 0xFF)
-						: BUILD_COLOR_RGBA (0x16, 0x2E, 0x48, 0xFF));
+				if (planetKinds[p] == 6 || (planetAnom[p] && !knownDetails))
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7A, 0x5A, 0x1E, 0xFF));
+				else if (planetBio[p] > 0)
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x14, 0x5A, 0x44, 0xFF));
+				else if (planetKinds[p] >= 2)
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x2A, 0x62, 0x7A, 0xFF));
+				else
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x16, 0x2E, 0x48, 0xFF));
 				DrawOval (&dr, 0, IS_HD);
 
-				if (planetKinds[p] == 2) pcol = BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF);
+				if (planetKinds[p] == 6) pcol = BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF);
+				else if (planetKinds[p] == 7) pcol = BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF);
+				else if (planetKinds[p] == 2) pcol = BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF);
 				else if (planetKinds[p] == 3) pcol = BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF);
 				else if (planetKinds[p] == 4) pcol = BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF);
-				else if (planetKinds[p] == 5) pcol = BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF);
+				else if (planetKinds[p] == 5) pcol = BUILD_COLOR_RGBA (0x38, 0xBD, 0xF8, 0xFF);
 				else if (planetKinds[p] == 1) pcol = BUILD_COLOR_RGBA (0x60, 0xA5, 0xFA, 0xFF);
+
+				/* Subtle sensor ping halo around bio or anomaly orbits */
+				if (planetAnom[p] || planetBio[p] > 0)
+				{
+					DRECT ping;
+					ping.corner.x = px - RES_SCALE (prad + 2);
+					ping.corner.y = py - RES_SCALE (prad + 2);
+					ping.extent.width = RES_SCALE ((prad + 2) * 2);
+					ping.extent.height = RES_SCALE ((prad + 2) * 2);
+					SetContextForeGroundColor (planetAnom[p]
+							? BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF)
+							: BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+					DrawOval (&ping, 0, IS_HD);
+				}
 
 				pbox.corner.x = px - RES_SCALE (prad);
 				pbox.corner.y = py - RES_SCALE (prad);
@@ -2419,11 +2531,24 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		t.baseline.x = cx;
 		if (scanned)
 		{
-			snprintf (lineBuf, sizeof lineBuf, "%d WORLD%s SCANNED",
-					nPlan, nPlan == 1 ? "" : "S");
+			if (hasAnomaly && !knownDetails)
+			{
+				snprintf (lineBuf, sizeof lineBuf, "%d ORB - ANOMALY!", nPlan);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			}
+			else if (bioWorlds > 0)
+			{
+				snprintf (lineBuf, sizeof lineBuf, "%d ORB - %d BIO", nPlan, bioWorlds);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+			}
+			else
+			{
+				snprintf (lineBuf, sizeof lineBuf, "%d WORLD%s SCANNED",
+						nPlan, nPlan == 1 ? "" : "S");
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+			}
 			t.baseline.y = RES_SCALE (147);
 			t.pStr = lineBuf;
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
 			font_DrawText (&t);
 		}
 		else
@@ -2442,16 +2567,16 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 	}
 
 	/* Right Telemetry & Fuel Box */
-	box.corner.x = RES_SCALE (105); box.corner.y = RES_SCALE (32);
-	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (109);
+	box.corner.x = RES_SCALE (97); box.corner.y = RES_SCALE (32);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (101);
 	box.extent.height = RES_SCALE (122);
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0E, 0x1F, 0xFF));
 	DrawFilledRectangle (&box);
 	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1B, 0x41, 0x5C, 0xFF));
 
 	{
-		COORD tx = RES_SCALE (110);
-		COORD ty = RES_SCALE (42);
+		COORD tx = RES_SCALE (101);
+		COORD ty = RES_SCALE (41);
 		char specBuf[32];
 
 		SetContextFont (TinyFont);
@@ -2472,7 +2597,7 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		font_DrawText (&t);
 
 		/* Fuel Computer */
-		ty += RES_SCALE (13);
+		ty += RES_SCALE (11);
 		snprintf (lineBuf, sizeof lineBuf, "DIST: %.1f LY", distUnits / 10.0);
 		t.baseline.y = ty;
 		t.pStr = lineBuf;
@@ -2509,8 +2634,8 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		}
 		font_DrawText (&t);
 
-		/* Special Tactical Status Tag */
-		ty += RES_SCALE (13);
+		/* Primary Sensor / Anomaly Status Tag (Spoiler-Free until visited!) */
+		ty += RES_SCALE (11);
 		t.baseline.y = ty;
 		if (dimmed)
 		{
@@ -2522,27 +2647,37 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 			t.pStr = "LANTERN HOME STATION";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
 		}
-		else if ((dSlot >= 0 && (PD9_IsDiamondFound (dSlot) || scanned))
-				|| ((hinted || astDet) && hKind == PD9_WONDER_DIAMOND))
+		else if (hasAnomaly && (scanned || hinted || astDet))
 		{
-			t.pStr = "PRISM-DIAMOND WONDER";
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF));
-		}
-		else if ((bSlot >= 0 && (PD9_IsBlackFound (bSlot) || scanned))
-				|| ((hinted || astDet) && hKind == PD9_WONDER_BLACK))
-		{
-			t.pStr = "OBSIDIAN BLACK WORLD";
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE9, 0xD5, 0xFF, 0xFF));
-		}
-		else if ((sd->Index >= RAINBOW0_DEFINED && sd->Index <= RAINBOW9_DEFINED && scanned)
-				|| (astDet && hKind == PD9_WONDER_RAINBOW))
-		{
-			t.pStr = "RAINBOW BEACON WORLD";
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			if (!knownDetails)
+			{
+				t.pStr = "PLANETARY ANOMALY DETECTED";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			}
+			else if (dSlot >= 0)
+			{
+				t.pStr = "PRISM-DIAMOND WONDER";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF));
+			}
+			else if (bSlot >= 0)
+			{
+				t.pStr = "OBSIDIAN BLACK WORLD";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE9, 0xD5, 0xFF, 0xFF));
+			}
+			else if (isRainbowStar)
+			{
+				t.pStr = "RAINBOW BEACON WORLD";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			}
+			else
+			{
+				t.pStr = "SURVEYED ANOMALY SITE";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+			}
 		}
 		else if (STAR_TYPE (sd->Type) == SUPER_GIANT_STAR)
 		{
-			t.pStr = "SUPERGIANT (KRELL?)";
+			t.pStr = "SUPERGIANT - TRADE SIGNAL?";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x92, 0x3C, 0xFF));
 		}
 		else if (pinned)
@@ -2562,35 +2697,72 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		}
 		font_DrawText (&t);
 
-		/* Orbital Planet Breakdown or Out-of-Range Upgrade Tip */
+		/* Biological Life Signature Telemetry + Orbital Breakdown */
 		if (scanned)
 		{
 			static const char *const rom[9] = {
 				"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"
 			};
-			int maxShow = (nPlan > 5) ? 5 : nPlan;
+			int maxShow = (nPlan > 4) ? 4 : nPlan;
+
+			ty += RES_SCALE (9);
+			t.baseline.y = ty;
+			if (bioWorlds > 0)
+			{
+				snprintf (lineBuf, sizeof lineBuf, "BIO: %d WRLD%s (%d SIG)",
+						bioWorlds, bioWorlds == 1 ? "" : "S", totalBioSignals);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+			}
+			else
+			{
+				snprintf (lineBuf, sizeof lineBuf, "BIO: NO LIFE SIGNATURES");
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+			}
+			t.pStr = lineBuf;
+			font_DrawText (&t);
+
 			for (p = 0; p < maxShow; ++p)
 			{
+				const char *tag = "";
+				if (planetKinds[p] == 6)
+					tag = "";
+				else if (planetBio[p] > 0)
+					tag = " [BIO]";
+				else if (planetKinds[p] == 5 || planetMin[p] >= 18)
+					tag = " [MIN]";
+
 				ty += RES_SCALE (9);
-				snprintf (lineBuf, sizeof lineBuf, "%s: %.16s", rom[p], planetNames[p]);
+				if (planetKinds[p] == 6)
+					snprintf (lineBuf, sizeof lineBuf, "%s: %.17s",
+							rom[p], planetNames[p]);
+				else if (tag[0] != '\0')
+					snprintf (lineBuf, sizeof lineBuf, "%s: %.13s%s",
+							rom[p], planetNames[p], tag);
+				else
+					snprintf (lineBuf, sizeof lineBuf, "%s: %.17s",
+							rom[p], planetNames[p]);
 				t.baseline.y = ty;
 				t.pStr = lineBuf;
-				if (planetKinds[p] == 2)
+				if (planetKinds[p] == 6)
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+				else if (planetKinds[p] == 7 || planetBio[p] > 0)
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF));
+				else if (planetKinds[p] == 2)
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
 				else if (planetKinds[p] == 3)
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE9, 0xD5, 0xFF, 0xFF));
 				else if (planetKinds[p] == 4)
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
 				else if (planetKinds[p] == 5)
-					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF));
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 				else
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
 				font_DrawText (&t);
 			}
-			if (nPlan > 5)
+			if (nPlan > 4)
 			{
 				ty += RES_SCALE (9);
-				snprintf (lineBuf, sizeof lineBuf, "+ %d MORE ORBITS", nPlan - 5);
+				snprintf (lineBuf, sizeof lineBuf, "+ %d MORE ORBITS", nPlan - 4);
 				t.baseline.y = ty;
 				t.pStr = lineBuf;
 				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
