@@ -747,80 +747,101 @@ def build_credits():
 
     credits_txt = """#(Pale Door Title)
 17 C BEYOND THE PALE DOOR
+
+#(Pale Door Subtitle)
 13 C
-An Unofficial Fan Total Conversion of The Ur-Quan Masters
-Alpha/Beta Release v0.23 (Silence & Echo)
-................................................... 
+An Unofficial Total Conversion
+of The Ur-Quan Masters
+Release v0.25 (Silence & Echo)
+................................
  
 
 #(Story & World caption)
-17 C STORY & WORLD DESIGN
+17 C STORY AND WORLD
 
 #(Story & World crew)
 13 C
 Marc Kaplan & Antigravity
-2,000+ Bespoke Spoken Lines across 19 Voiced Roles
-33 Planetary Expedition Logs & 4 Earned Finale Endings
-Painted Intro, Interlude, Ending, & Epilogue Sequences
+2,000+ Bespoke Spoken Lines
+across 19 Voiced Roles
+33 Planetary Expedition Logs
+& 4 Earned Finale Endings
+Painted Intro, Interlude,
+Ending & Epilogue Sequences
  
 
 #(Cast of the Pale Drift caption)
-17 C CAST OF THE PALE DRIFT
+17 C PALE DRIFT CAST
 
 #(Cast of the Pale Drift)
 13 C
-Caretaker Laleel -- The Lantern Waystation (AY 51725)
-Archivist Vance -- Androsynth Echoes
-Cantor Sola & Grieving Elders -- Veshari Bell-Spire
-Root-Speaker Moss -- Mycelid Chorus
+Caretaker Laleel
+Lantern Waystation (AY 51725)
+ 
+Archivist Vance
+Androsynth Echoes
+ 
+Cantor Sola & Grieving Elders
+Veshari Bell-Spire
+ 
+Root-Speaker Moss
+Mycelid Chorus
+ 
 Factor Krag -- Korrak Syndicate
 Warden Kael -- Iron Penitents
-Stone-Speaker Korrath -- Living Taalo Enclave
-Archon Vael-Orr -- The Last Living Precursor
-The Choir of Silence -- The Stillness
-Scout Clench & Spathi Refuge Council
-The Lattice Architects & Trader Krell (Deep-Rim Melnorme)
-Orz Unmasked, Arilou Watchers, Static Cult & Relay Drones
+Stone-Speaker Korrath -- Taalo
+Archon Vael-Orr -- Precursor
+Choir of Silence -- Stillness
+Scout Clench & Spathi Council
+Architects & Trader Krell
+Orz, Arilou & Static Cult
  
 
 #(Visuals & Fleet Rework caption)
-17 C ARTWORK & FLEET OVERHAUL
+17 C ART AND FLEET
 
 #(Visuals & Fleet crew)
 13 C
-Reworked Pale Drift Ships & Animated Combat Captains
-4 Swappable Flagship Chassis & 33 Hull Modules
-Phase-Silver Mirror Wingman & Under-Space Tethers
-Custom Lantern Dockyard & Dynamic Epilogue Chronicle
+Reworked Pale Drift Ships
+& Animated Combat Captains
+4 Swappable Flagship Chassis
+& 33 Exotic Hull Modules
+Phase-Silver Mirror Wingman
+& Under-Space Tethers
+Custom Lantern Dockyard
+& Dynamic Epilogue Chronicle
  
 
 #(Original Soundtrack caption)
-17 C ORIGINAL AUDIO & SOUNDTRACK
+17 C AUDIO AND MUSIC
 
 #(Original Soundtrack crew)
 13 C
-23 Seamless Rotating Pale Drift OGG Themes
-15 Custom Ship Victory Fanfares & Red Alert
-19 Neural AI Faction Speech Voice Packs
+23 Rotating Pale Drift Themes
+15 Ship Victory Fanfares
+19 Neural AI Voice Packs
  
 
 #(Engine & Web Port caption)
-17 C WASM ENGINE & WEB LAUNCHER
+17 C ENGINE AND WEB PORT
 
 #(Engine & Web Port crew)
 13 C
-Emscripten 3.1.74 WebAssembly Runtime
-Tactical StarMap, Native Long-Range Scanner & Live Atlas
-Live Expedition HUD, Shareable Voyage Card & Story Reader
+Emscripten 3.1.74 WASM Build
+MegaMod HD 1280x960 Mode
+Tactical StarMap & Native LRS
+Interactive Stillness Atlas
+Live HUD, Card & Story Reader
  
 
 #(Original Masters caption)
-17 C BASED ON THE IMMORTAL CLASSIC
+17 C ORIGINAL CLASSIC
 
 #(Original Masters)
 13 C
 THE UR-QUAN MASTERS
-Originally Created by Fred Ford & Paul Reiche III
+Originally Created by
+Fred Ford & Paul Reiche III
 Toys for Bob (1992)
  
 
@@ -830,8 +851,10 @@ Toys for Bob (1992)
 #(UQM MegaMod)
 13 C
 The Ur-Quan Masters Project
-UQM MegaMod 0.8.5 Crew (JHGuitarFreak, Kruzen,
-Volasaurus, Bummer6, Clay, Nackles42 & Contributors)
+UQM MegaMod 0.8.5 Crew:
+JHGuitarFreak, Kruzen,
+Volasaurus, Bummer6, Clay,
+Nackles42 & Contributors
  
 
 #(Closing)
@@ -839,8 +862,10 @@ Volasaurus, Bummer6, Clay, Nackles42 & Contributors)
 
 #(Closing note)
 13 C
-Thank you for sailing past the Pale Door, Captain.
-The Lantern stays lit for every traveler still awake.
+Thank you for sailing past
+the Pale Door, Captain.
+The Lantern stays lit for every
+traveler still awake.
  
 """
     (cr_dir / "credits.txt").write_text(credits_txt, encoding="utf-8", newline="\n")
