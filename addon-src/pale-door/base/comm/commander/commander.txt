@@ -93,12 +93,11 @@ Watch out for thermal hotspots and quakes when you drop your lander!
 Every gram counts, Captain -- the Lantern won't forget this favor.
 
 #(STARBASE_IS) commander-024.ogg
-This Arilou Waystation -- The Lantern -- has orbited Lantern Prime for centuries,
-keeping watch on this side of the Pale Door for reasons my elders prefer to keep
-quiet. Only your Precursor-rebuilt flagship came through the rift!
-Before you depart, open OUTFIT <% state.sis.getShipName() %> and install our Arilou DRIFT REFINERY
-so your cargo bay can refine mined minerals into HyperSpace fuel anywhere!
-Two Arilou Skiffs are already flying your wing.
+This Arilou Waystation -- The Lantern -- has kept vigil over this rim for
+over fifty thousand Earth years, watching a thin seam between TrueSpace
+and QuasiSpace. Lately, a creeping hush we call the Stillness has begun
+waking across that seam, dimming outer stars into static. If it breaks
+loose here, it will follow our old corridors straight back toward Earth.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
 I recognize that Vindicator-class frame, Captain -- and your record from
@@ -110,10 +109,11 @@ to investigate the widening scar left in empty space.
 #(URQUAN_LEFT) commander-026.ogg
 Something in you and that Precursor-rebuilt keel answered the rift, pulled
 <% state.sis.getShipName() %> straight through alone, and slammed shut behind
-you. Time flows strangely out here, so forget Earth's calendar for now -- my
-people have tended The Lantern across this frontier for over fifty thousand
-Earth years. Once you dock, I'll sync your dead chronometer to Arilou Year
-51725 -- AY 51725 -- and patch the drafts in your hull.
+you. Time flows strangely out here, so I'll sync your dead chronometer to
+Arilou Year 51725 -- AY 51725 -- and patch the drafts in your hull.
+For the deeper truth behind the Stillness -- and any real chance of
+reopening a door back to Sol -- you must visit our Elders at
+Falayalaralfali inside QuasiSpace.
 
 #(BASE_ON_MOON) commander-027.ogg
 Find a way back across the rift... yes, Captain, that is the puzzle before us.
@@ -196,11 +196,14 @@ Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refi
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-Come dock at The Lantern, have a mug of warm tea, and let our Arilou
-drydock patch <% state.sis.getShipName() %>. First order of business: mount
-our Arilou Drift Refinery onto a hull slot in our outfitting bay so your
-cargo hold can turn mined ore directly into HyperSpace fuel out in deep space.
-And watch near supergiant stars -- Melnorme traders still drift this far out.
+Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --
+two Arilou Skiffs are already flying your wing. First, fit our Arilou Drift
+Refinery in the outfitting bay so mined ore becomes deep-space fuel, and
+watch near supergiant stars for Melnorme traders who barter advanced gear
+for rare worlds and bio-scans. Once you reach HyperSpace, trigger your Pale
+Door Key from Devices to slip into QuasiSpace and consult Falayalaralfali --
+then chart this frontier, unite its survivors, and find a way to quiet
+the Stillness and open a passage home.
 
 #(overthrow_evil_aliens) 
 We will keep our eyes open, chart these stars carefully, and find a way back to Sol.

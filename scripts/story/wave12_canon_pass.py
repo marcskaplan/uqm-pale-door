@@ -37,6 +37,13 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "tore clean through that gap alone from forty thousand light-years away --\n"
             "spatial shear stripped your weapons bare and scrambled your ship's clocks!"
         ),
+        "STARBASE_IS": (
+            "This Arilou Waystation -- The Lantern -- has kept vigil over this rim for\n"
+            "over fifty thousand Earth years, watching a thin seam between TrueSpace\n"
+            "and QuasiSpace. Lately, a creeping hush we call the Stillness has begun\n"
+            "waking across that seam, dimming outer stars into static. If it breaks\n"
+            "loose here, it will follow our old corridors straight back toward Earth."
+        ),
         "HAPPENED_TO_EARTH": (
             "I recognize that Vindicator-class frame, Captain -- and your record from\n"
             "the Ur-Quan war. Five Earth years to the day after the Sa-Matra exploded,\n"
@@ -47,17 +54,21 @@ WAVE12_DIALOGUE_OVERLAYS = {
         "URQUAN_LEFT": (
             "Something in you and that Precursor-rebuilt keel answered the rift, pulled\n"
             "<% state.sis.getShipName() %> straight through alone, and slammed shut behind\n"
-            "you. Time flows strangely out here, so forget Earth's calendar for now -- my\n"
-            "people have tended The Lantern across this frontier for over fifty thousand\n"
-            "Earth years. Once you dock, I'll sync your dead chronometer to Arilou Year\n"
-            "51725 -- AY 51725 -- and patch the drafts in your hull."
+            "you. Time flows strangely out here, so I'll sync your dead chronometer to\n"
+            "Arilou Year 51725 -- AY 51725 -- and patch the drafts in your hull.\n"
+            "For the deeper truth behind the Stillness -- and any real chance of\n"
+            "reopening a door back to Sol -- you must visit our Elders at\n"
+            "Falayalaralfali inside QuasiSpace."
         ),
         "STARBASE_WILL_BE_READY": (
-            "Come dock at The Lantern, have a mug of warm tea, and let our Arilou\n"
-            "drydock patch <% state.sis.getShipName() %>. First order of business: mount\n"
-            "our Arilou Drift Refinery onto a hull slot in our outfitting bay so your\n"
-            "cargo hold can turn mined ore directly into HyperSpace fuel out in deep space.\n"
-            "And watch near supergiant stars -- Melnorme traders still drift this far out."
+            "Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --\n"
+            "two Arilou Skiffs are already flying your wing. First, fit our Arilou Drift\n"
+            "Refinery in the outfitting bay so mined ore becomes deep-space fuel, and\n"
+            "watch near supergiant stars for Melnorme traders who barter advanced gear\n"
+            "for rare worlds and bio-scans. Once you reach HyperSpace, trigger your Pale\n"
+            "Door Key from Devices to slip into QuasiSpace and consult Falayalaralfali --\n"
+            "then chart this frontier, unite its survivors, and find a way to quiet\n"
+            "the Stillness and open a passage home."
         ),
         "FUEL_UP1": (
             "...Anchor lock achieved! Power climbing into the green, mist-screens holding!\n"
@@ -75,12 +86,11 @@ WAVE12_DIALOGUE_OVERLAYS = {
     # =========================================================================
     "STARBASE_OVERRIDES": {
         "STARBASE_IS_READY": (
-            "Docking clamps green, Captain. Welcome aboard The Lantern -- an Arilou\n"
-            "lighthouse watching this rim for over fifty thousand Earth years. I have\n"
-            "synced <% state.sis.getShipName() %>'s scrambled bridge chronometer to\n"
-            "Arilou Year 51725 -- AY 51725. Before you depart, visit our outfitting bay\n"
-            "to fit our Arilou Drift Refinery so you can refine mined ore into fuel in\n"
-            "deep space."
+            "Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge\n"
+            "chronometer is now synced to Arilou Year 51725, and our drydock bays are\n"
+            "open. Fit our Arilou Drift Refinery onto <% state.sis.getShipName() %>\n"
+            "before you depart, and when you're ready to visit our Elders at\n"
+            "Falayalaralfali, trigger your Pale Door Key from Devices in HyperSpace."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Step into our outfitting bay to fit\n"
@@ -90,10 +100,11 @@ WAVE12_DIALOGUE_OVERLAYS = {
         "ABOUT_ARILOU": (
             "My own people, Captain? We have tended The Lantern out beyond Earth's\n"
             "charts for over fifty thousand Earth years -- that is why your synced\n"
-            "bridge ledger now reads Arilou Year 51725. Why the Watchers first raised\n"
-            "this lighthouse here is an old council matter my elders prefer left quiet.\n"
-            "Let's just say we've watched humanity a long time -- and we're glad you're\n"
-            "awake out here."
+            "bridge ledger reads Arilou Year 51725. If you want the deeper truth about\n"
+            "the Stillness stirring beneath QuasiSpace, speak with our Elders directly\n"
+            "at Falayalaralfali: trigger your Pale Door Key from Devices in HyperSpace,\n"
+            "or catch the natural silver rift that opens for eight days starting on the\n"
+            "fourteenth of each month."
         ),
         "ABOUT_FUEL": (
             "The Lantern's siphon taps Lantern Prime's corona directly, giving you pure\n"

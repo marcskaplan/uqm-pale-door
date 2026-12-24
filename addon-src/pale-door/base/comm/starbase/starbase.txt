@@ -149,12 +149,11 @@ Superb piloting and prospecting, Captain.
 Pure starship alloy, Captain! Let us turn this ore into hull steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
-Docking clamps green, Captain. Welcome aboard The Lantern -- an Arilou
-lighthouse watching this rim for over fifty thousand Earth years. I have
-synced <% state.sis.getShipName() %>'s scrambled bridge chronometer to
-Arilou Year 51725 -- AY 51725. Before you depart, visit our outfitting bay
-to fit our Arilou Drift Refinery so you can refine mined ore into fuel in
-deep space.
+Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge
+chronometer is now synced to Arilou Year 51725, and our drydock bays are
+open. Fit our Arilou Drift Refinery onto <% state.sis.getShipName() %>
+before you depart, and when you're ready to visit our Elders at
+Falayalaralfali, trigger your Pale Door Key from Devices in HyperSpace.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
@@ -298,10 +297,11 @@ not every battle out here is won with cannons.
 #(ABOUT_ARILOU) starbase-079.ogg
 My own people, Captain? We have tended The Lantern out beyond Earth's
 charts for over fifty thousand Earth years -- that is why your synced
-bridge ledger now reads Arilou Year 51725. Why the Watchers first raised
-this lighthouse here is an old council matter my elders prefer left quiet.
-Let's just say we've watched humanity a long time -- and we're glad you're
-awake out here.
+bridge ledger reads Arilou Year 51725. If you want the deeper truth about
+the Stillness stirring beneath QuasiSpace, speak with our Elders directly
+at Falayalaralfali: trigger your Pale Door Key from Devices in HyperSpace,
+or catch the natural silver rift that opens for eight days starting on the
+fourteenth of each month.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
 The Lattice Architects! Ancient crystalline builders whose starcraft share deep kinship
