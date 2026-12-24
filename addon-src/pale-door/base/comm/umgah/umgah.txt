@@ -1,7 +1,6 @@
 #(HWLD_PRE_ZOMBIE_HELLO_1)	umgah-000.ogg
-KZZZT-WHOA!! Tune the dial, brothers -- a genuine loud HUMAN broke through the Pale Drift fog!
-Har! Har! Har! We are the Static Cultists, high priests of raw HyperWave fuzz!
-Your Precursor hull is broadcasting the juiciest noise we've tuned in decades!
+KZZZT-WHOA!! Tune the dial, brothers -- a human broke through the Pale Drift fog!
+<% state.pd.getEchoComment("static") %>
 
 #(HWLD_PRE_ZOMBIE_HELLO_2)	umgah-001.ogg
 Hey everybody, crank the gain! The noisy <% state.sis.getShipName() %> captain tuned back into our tower!

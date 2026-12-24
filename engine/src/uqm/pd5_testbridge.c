@@ -3,6 +3,7 @@
 
 #include "pd5_testbridge.h"
 
+#include "build.h"
 #include "controls.h"
 #include "encount.h"
 #include "gamestr.h"
@@ -82,6 +83,7 @@ static BOOLEAN g_in_starbase = FALSE;
 static BOOLEAN g_in_comm = FALSE;
 static BOOLEAN g_in_battle = FALSE;
 static BOOLEAN g_in_encounter = FALSE;
+static BOOLEAN g_in_requiem_modal = FALSE;
 static int g_loaded_plot_idx = -1;
 static int g_active_interlude = 0;
 static int g_last_interlude = 0;
@@ -541,6 +543,24 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastReportText\":");
 	append_json_escaped (buf, cap, &pos, g_last_report_text);
 
+	pos += (size_t)snprintf (buf + pos, cap - pos,
+			",\"inRequiemModal\":%s,\"requiemsRecorded\":%d,\"requiemsDelivered\":%d,"
+			"\"strippedStars\":%d,\"chorusResonance\":%s,\"silenceTier\":%d,\"riftStrain\":%d,"
+			"\"eldersChoice\":%d,\"mirrorWingmanCount\":%d,\"lastSilenceAlert\":",
+			g_in_requiem_modal ? "true" : "false",
+			PD13_GetRequiemsRecorded (),
+			PD13_GetRequiemsDelivered (),
+			PD13_GetStrippedStarsCount (),
+			PD13_HasChorusResonance () ? "true" : "false",
+			PD13_GetSilenceTier (),
+			PD13_GetRiftStrain (),
+			PD13_GetEldersChoice (),
+			(int)CountEscortShips (HUMAN_SHIP));
+	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
+
+	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastMirrorBark\":");
+	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
+
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");
 	for (i = 0; i < PD5_GetSilenceCount () && pos + 80 < cap; ++i)
 	{
@@ -680,6 +700,49 @@ refresh_nav_json_snapshot (void)
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"curStarName\":");
 	append_json_escaped (buf, cap, &pos, curStarName);
+
+	/* Pale Drift v0.23: Live Expedition HUD (#8) & Shareable Voyage Card (#9) telemetry */
+	{
+		int alliesCount = 0;
+		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY) ++alliesCount;
+		if (CheckAlliance (SUPOX_SHIP) == GOOD_GUY) ++alliesCount;
+		if (PD5_HAS (PD5_ABYSSAL_SIPHON) || CheckAlliance (SYREEN_SHIP) == GOOD_GUY) ++alliesCount;
+		if (CheckAlliance (ORZ_SHIP) == GOOD_GUY || PD8_HAS (PD8_ORZ_DOUBLE_CAMPER)) ++alliesCount;
+		if (CheckAlliance (SPATHI_SHIP) == GOOD_GUY) ++alliesCount;
+		if (CheckAlliance (CHMMR_SHIP) == GOOD_GUY) ++alliesCount;
+		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED)) ++alliesCount;
+
+		pos += (size_t)snprintf (buf + pos, cap - pos,
+				",\"silenceTier\":%d,\"riftStrain\":%d,"
+				"\"requiemsRecorded\":%d,\"requiemsDelivered\":%d,"
+				"\"strippedStars\":%d,\"chorusResonance\":%s,"
+				"\"eldersChoice\":%d,\"mirrorClues\":%d,"
+				"\"mirrorAllied\":%s,\"taaloMet\":%s,"
+				"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
+				"\"laleelRelicShown\":%s,\"jammerDecoded\":%s,"
+				"\"unlockedEndingsMask\":%d,\"endingChoice\":%d,"
+				"\"tethersBroken\":%d,\"alliesCount\":%d,"
+				"\"wondersFound\":%d,\"krellTechCount\":%d,"
+				"\"unlockedChassisCount\":%d,\"activeInterlude\":%d,"
+				"\"lastSilenceAlert\":",
+				PD13_GetSilenceTier (), PD13_GetRiftStrain (),
+				PD13_GetRequiemsRecorded (), PD13_GetRequiemsDelivered (),
+				PD13_GetStrippedStarsCount (),
+				PD13_HasChorusResonance () ? "true" : "false",
+				PD13_GetEldersChoice (), PD11_GetMirrorClueCount (),
+				PD8_HAS (PD11_MIRROR_ALLIED) ? "true" : "false",
+				PD8_HAS (PD11_TAALO_MET) ? "true" : "false",
+				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "true" : "false",
+				PD8_HAS (PD11_PRECURSOR_MET) ? "true" : "false",
+				PD8_HAS (PD8_LALEEL_RELIC_SHOWN) ? "true" : "false",
+				PD5_HAS (PD5_JAMMER_DECODED) ? "true" : "false",
+				PD12_GetUnlockedEndingsMask (), PD8_GetEndingChoice (),
+				(int)PD5_TETHERS_COUNT (), alliesCount,
+				PD9_GetRainbowFoundCount () + PD9_GetDiamondFoundCount () + PD9_GetBlackFoundCount (),
+				PD8_GetUnlockedKrellTechCount (), PD9_GetUnlockedChassisCount (),
+				g_active_interlude);
+		append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
+	}
 
 	/* Visited star indices */
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"visited\":[");
@@ -1187,6 +1250,34 @@ pd5_test_on_input_frame (void)
 				pd5_test_complete_command ();
 				break;
 
+			case PD5_TCMD_SIM_RIFT_JUMP:
+			{
+				if (PD5_OnRiftJumpSilenceCheck (g_cmd_a1 != 0 ? TRUE : FALSE))
+				{
+					const char *alert = PD13_CheckSilenceTierAlert ();
+					if (alert)
+						DrawSISMessage (alert);
+				}
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_START_TETHER:
+			{
+				int tid = (g_cmd_a1 >= 1 && g_cmd_a1 <= 3) ? g_cmd_a1 : 1;
+				PD5_SET (PD5_IN_UNDERSPACE | PD5_INTERLUDE_5);
+				SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
+				GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (5760);
+				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (4420);
+				GLOBAL (ShipStamp.origin.x) = 5760;
+				GLOBAL (ShipStamp.origin.y) = 4420;
+				PD5_SET_PENDING_TETHER (tid);
+				NextActivity = MAKE_WORD (IN_HYPERSPACE, 0);
+				GLOBAL (CurrentActivity) = MAKE_WORD (IN_HYPERSPACE, 0) | START_ENCOUNTER;
+				pd5_test_complete_command ();
+				break;
+			}
+
 			default:
 				/* Handled by IP or Comm loop */
 				break;
@@ -1194,6 +1285,12 @@ pd5_test_on_input_frame (void)
 	}
 
 	refresh_json_snapshot ();
+}
+
+void
+pd5_test_set_requiem_modal (BOOLEAN active)
+{
+	g_in_requiem_modal = active;
 }
 
 static char *g_atlas_json_buf = NULL;

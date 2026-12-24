@@ -36,6 +36,7 @@
 #include "../element.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/graphics/drawable.h"
+#include "libs/inplib.h"
 #include "libs/mathlib.h"
 #include "libs/log.h"
 #include "options.h"
@@ -2703,26 +2704,213 @@ PlanetSide (POINT planetLoc)
 	LandingTakeoffSequence (&landerInputState, TRUE);
 	PSD.InTransit = FALSE;
 
-	/* Pale Drift 8.0: Playable [STATIC] star surface glitch payoff! */
+	/* Pale Drift v0.23: Playable [STATIC] star — Dimmed-Star Requiem vs. Strip-Mine Choice! */
 	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
 		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
+		const char *hail = PD8_GetStaticPhantomHail (sslot);
 		StopMusic ();
 		if (sslot >= 0 && !PD8_IsStaticStarVisited (sslot))
 		{
-			PD8_MarkStaticStarVisited (sslot);
-			DeltaSISGauges (0, 0, 1200);
-			if (PSD.ElementLevel + 5 <= MAX_SCROUNGED)
+			int sel = 0; /* 0 = Record Black-Box Requiem, 1 = Strip-Mine Wreckage */
+			int modalFrames = 0;
+			BOOLEAN decided = FALSE;
+			CONTEXT OldContext;
+			RECT clipR, box, optR;
+			TEXT t;
+			char lineBuf[96];
+
+			DrawSISMessage (hail);
+			DrawStatusMessage ("DIMMED STAR");
+
+			OldContext = SetContext (SpaceContext);
+			GetContextClipRect (&clipR);
+			LoadIntoExtraScreen (&clipR);
+			FlushInput ();
+			EnterCharacterMode ();
+			pd5_test_set_requiem_modal (TRUE);
+
+			while (!decided && !(GLOBAL (CurrentActivity) & CHECK_ABORT))
 			{
-				PSD.ElementAmounts[EXOTIC] += 5;
-				PSD.ElementLevel += 5;
+				UniChar ch;
+				DWORD t0 = GetTimeCounter ();
+				++modalFrames;
+
+				BatchGraphics ();
+				box.corner.x = RES_SCALE (8);
+				box.corner.y = RES_SCALE (10);
+				box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (16);
+				box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (20);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x09, 0x16, 0xFF));
+				DrawFilledRectangle (&box);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+				{
+					RECT ed;
+					ed = box; ed.extent.height = RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed.corner.y = box.corner.y + box.extent.height - RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed = box; ed.extent.width = RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed.corner.x = box.corner.x + box.extent.width - RES_SCALE (1); DrawFilledRectangle (&ed);
+				}
+
+				SetContextFont (TinyFont);
+				t.align = ALIGN_CENTER;
+				t.baseline.x = SIS_SCREEN_WIDTH >> 1;
+				t.CharCount = (COUNT)~0;
+
+				t.baseline.y = RES_SCALE (24);
+				t.pStr = "DIMMED STAR STATIC ANOMALY";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE9, 0xD5, 0xFF, 0xFF));
+				font_DrawText (&t);
+
+				t.baseline.y = RES_SCALE (36);
+				t.pStr = (UNICODE *)hail;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+				font_DrawText (&t);
+
+				snprintf (lineBuf, sizeof lineBuf, "REQ: %d  |  ECHO: %d/10  |  DARK: %d/12",
+						PD13_GetRequiemsRecorded (), PD5_GetEchoLevel (), PD5_GetSilenceCount ());
+				t.baseline.y = RES_SCALE (48);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+				font_DrawText (&t);
+
+				/* Option 0: Record Black-Box Requiem */
+				optR.corner.x = RES_SCALE (14);
+				optR.corner.y = RES_SCALE (56);
+				optR.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (28);
+				optR.extent.height = RES_SCALE (44);
+				SetContextForeGroundColor (sel == 0
+						? BUILD_COLOR_RGBA (0x0E, 0x2F, 0x3D, 0xFF)
+						: BUILD_COLOR_RGBA (0x0D, 0x13, 0x24, 0xFF));
+				DrawFilledRectangle (&optR);
+				SetContextForeGroundColor (sel == 0
+						? BUILD_COLOR_RGBA (0x2D, 0xD4, 0xBF, 0xFF)
+						: BUILD_COLOR_RGBA (0x33, 0x41, 0x55, 0xFF));
+				{
+					RECT ed;
+					ed = optR; ed.extent.height = RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed.corner.y = optR.corner.y + optR.extent.height - RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed = optR; ed.extent.width = RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed.corner.x = optR.corner.x + optR.extent.width - RES_SCALE (1); DrawFilledRectangle (&ed);
+				}
+				t.align = ALIGN_LEFT;
+				t.baseline.x = RES_SCALE (20);
+				t.baseline.y = RES_SCALE (68);
+				t.pStr = sel == 0 ? "> [1] RECORD BLACK-BOX REQUIEM" : "  [1] RECORD BLACK-BOX REQUIEM";
+				SetContextForeGroundColor (sel == 0
+						? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+						: BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+				font_DrawText (&t);
+				t.baseline.y = RES_SCALE (80);
+				t.pStr = "0 RU -- PRESERVE MEMORY FOR MYCELID CHORUS";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+				font_DrawText (&t);
+				t.baseline.y = RES_SCALE (91);
+				t.pStr = "3 DELIVERED: -1 ECHO RESONANCE + EPILOGUE";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+				font_DrawText (&t);
+
+				/* Option 1: Strip-Mine Wreckage */
+				optR.corner.y = RES_SCALE (106);
+				SetContextForeGroundColor (sel == 1
+						? BUILD_COLOR_RGBA (0x3B, 0x17, 0x26, 0xFF)
+						: BUILD_COLOR_RGBA (0x0D, 0x13, 0x24, 0xFF));
+				DrawFilledRectangle (&optR);
+				SetContextForeGroundColor (sel == 1
+						? BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF)
+						: BUILD_COLOR_RGBA (0x33, 0x41, 0x55, 0xFF));
+				{
+					RECT ed;
+					ed = optR; ed.extent.height = RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed.corner.y = optR.corner.y + optR.extent.height - RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed = optR; ed.extent.width = RES_SCALE (1); DrawFilledRectangle (&ed);
+					ed.corner.x = optR.corner.x + optR.extent.width - RES_SCALE (1); DrawFilledRectangle (&ed);
+				}
+				t.baseline.y = RES_SCALE (118);
+				t.pStr = sel == 1 ? "> [2] STRIP-MINE WRECKAGE" : "  [2] STRIP-MINE WRECKAGE";
+				SetContextForeGroundColor (sel == 1
+						? BUILD_COLOR_RGBA (0xFD, 0xE6, 0x8A, 0xFF)
+						: BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+				font_DrawText (&t);
+				t.baseline.y = RES_SCALE (130);
+				t.pStr = "+1200 RU + 5 EXOTIC ORE SALVAGE HAUL";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+				font_DrawText (&t);
+				t.baseline.y = RES_SCALE (141);
+				t.pStr = "WARNING: PERMANENT +1 ECHO HULL SCAR!";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+				font_DrawText (&t);
+
+				t.align = ALIGN_CENTER;
+				t.baseline.x = SIS_SCREEN_WIDTH >> 1;
+				t.baseline.y = SIS_SCREEN_HEIGHT - RES_SCALE (18);
+				t.pStr = "UP/DOWN OR 1/2  |  ENTER: CONFIRM";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+				font_DrawText (&t);
+				UnbatchGraphics ();
+
+				UpdateInputState ();
+				pd5_test_on_input_frame ();
+				if (modalFrames > 10)
+				{
+					if (PulsedInputState.menu[KEY_MENU_UP] || PulsedInputState.menu[KEY_MENU_DOWN])
+					{
+						sel = 1 - sel;
+						PlayMenuSound (MENU_SOUND_MOVE);
+					}
+					if (PulsedInputState.menu[KEY_MENU_SELECT])
+					{
+						decided = TRUE;
+					}
+					else if (PulsedInputState.menu[KEY_MENU_CANCEL])
+					{
+						sel = 0;
+						decided = TRUE;
+					}
+					while ((ch = GetNextCharacter ()) != 0)
+					{
+						if (ch == '1') { sel = 0; decided = TRUE; }
+						else if (ch == '2') { sel = 1; decided = TRUE; }
+					}
+				}
+				else
+				{
+					while (GetNextCharacter () != 0)
+						;
+				}
+				SleepThreadUntil (t0 + ONE_SECOND / 30);
 			}
-			DrawSISMessage (PD8_GetStaticPhantomHail (sslot));
-			DrawStatusMessage ("+1200RU +5EX");
+
+			pd5_test_set_requiem_modal (FALSE);
+			ExitCharacterMode ();
+			FlushInput ();
+			DrawFromExtraScreen (&clipR);
+			SetContext (OldContext);
+
+			if (sel == 0)
+			{
+				PD13_RecordRequiem (sslot);
+				snprintf (lineBuf, sizeof lineBuf, "REQUIEM #%d RECORDED", PD13_GetRequiemsRecorded ());
+				DrawSISMessage (hail);
+				DrawStatusMessage (lineBuf);
+			}
+			else
+			{
+				PD13_StripMineStaticStar (sslot);
+				DeltaSISGauges (0, 0, 1200);
+				if (PSD.ElementLevel + 5 <= MAX_SCROUNGED)
+				{
+					PSD.ElementAmounts[EXOTIC] += 5;
+					PSD.ElementLevel += 5;
+				}
+				snprintf (lineBuf, sizeof lineBuf, "+1200RU ECHO %d/10", PD5_GetEchoLevel ());
+				DrawSISMessage (hail);
+				DrawStatusMessage (lineBuf);
+			}
 		}
 		else
 		{
-			DrawSISMessage (PD8_GetStaticPhantomHail (sslot));
+			DrawSISMessage (hail);
 			DrawStatusMessage ("ECHO STATIC");
 		}
 	}

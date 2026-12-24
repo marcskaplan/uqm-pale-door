@@ -893,6 +893,21 @@ def build_rmp(z: zipfile.ZipFile):
                 emitted_keys.add(rkey)
                 matched += 1
 
+    # Pale Drift v0.23 (#5): Phase-Silver Mirror Flagship Wingman Sprite & String Suite
+    for rkey, rtype, rrel in [
+        ("ship.mirror.graphics.large", "GFXRES", "base/ships/mirror/mirror-big.ani"),
+        ("ship.mirror.graphics.medium", "GFXRES", "base/ships/mirror/mirror-med.ani"),
+        ("ship.mirror.graphics.small", "GFXRES", "base/ships/mirror/mirror-sml.ani"),
+        ("ship.mirror.icons", "GFXRES", "base/ships/mirror/mirror-icons.ani"),
+        ("ship.mirror.meleeicons", "GFXRES", "base/ships/mirror/mirror-meleeicons.ani"),
+        ("ship.mirror.graphics.captain", "GFXRES", "base/ships/mirror/mirror-cap.ani"),
+        ("ship.mirror.text", "STRTAB", "base/ships/mirror/mirror.txt"),
+    ]:
+        if (ADDON_DIR / rrel).exists():
+            rmp_lines.append(f"{rkey} = {rtype}:addons/pale-door/{rrel}")
+            emitted_keys.add(rkey)
+            matched += 1
+
     # Sanity check: ensure our critical assets made it into pale-door.rmp!
     rmp_text = "\n".join(rmp_lines) + "\n"
     for required_key in [
@@ -931,6 +946,9 @@ def build_rmp(z: zipfile.ZipFile):
         "ship.flagship.prism.large",
         "ship.flagship.prism.hyperspace",
         "graphics.flagship.prism",
+        "ship.mirror.graphics.large",
+        "ship.mirror.icons",
+        "ship.mirror.text",
         "graphics.life.0",
         "graphics.life.9",
         "graphics.life.25",

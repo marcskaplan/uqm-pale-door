@@ -44,6 +44,8 @@ enum
 	PD5_TCMD_HAIL_PRECURSOR = 27,        /* jump straight to Under-Space Amber Sanctuary (Archon Vael-Orr) */
 	PD5_TCMD_SET_PD8_FLAG = 28,          /* a1 = PD8/PD11 bitmask, a2 = 1 set / 0 clr */
 	PD5_TCMD_STARMAP_ACTION = 29,        /* a1 = 1 zoomIn, 2 zoomOut, 3 toggleClean, 4 openLRS, 5 closeLRS, 6 cycleLRS, 7 lockLRS */
+	PD5_TCMD_SIM_RIFT_JUMP = 30,         /* a1 = 0 QS jump / 1 US plunge (runs Echo-weighted Moral Clock check) */
+	PD5_TCMD_START_TETHER = 31,          /* a1 = 1..3 Abyssal Tether in Under-Space (for Mirror Wingman E2E) */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);
@@ -59,12 +61,13 @@ extern void pd5_test_set_in_cargo (BOOLEAN active);
 extern void pd5_test_set_in_starbase (BOOLEAN active);
 extern void pd5_test_set_in_battle (BOOLEAN active);
 extern void pd5_test_set_in_encounter (BOOLEAN active);
+extern void pd5_test_set_requiem_modal (BOOLEAN active);
 extern void pd5_test_on_star_loaded (int plotIdx);
 extern void pd5_test_set_interlude_state (int activeInterlude);
 extern void pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 		int numResponses, const char *const *responseTexts);
 
-/* Always-on live navigation telemetry & StarMap sync hooks (v0.22) */
+/* Always-on live navigation telemetry & StarMap sync hooks (v0.22+) */
 extern void pd12_set_starmap_state (BOOLEAN inStarMap, int zoom, int mode,
 		BOOLEAN declutter, BOOLEAN lrsOpen, int lrsStarIdx,
 		int cursorX, int cursorY);

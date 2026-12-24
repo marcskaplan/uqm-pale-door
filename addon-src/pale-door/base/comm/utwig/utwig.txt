@@ -35,6 +35,7 @@ Come, then -- let our resonators break your hull or break our silence!
 #(NEUTRAL_HOMEWORLD_HELLO_1)	utwig-008.ogg
 Welcome to Bell-Spire, outsider -- though the great crystal towers have
 not sung since our Tuning Matrix was siphoned out of the spire.
+<% state.pd.getEchoComment("veshari") %>
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	utwig-009.ogg
 The Stillness creeps closer every cycle. Without our Chime, we can only wait in silence.

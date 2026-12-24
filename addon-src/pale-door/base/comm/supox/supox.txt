@@ -10,6 +10,7 @@ Gentle roots greet the veteran Captain of <% state.sis.getShipName() %>.
 Even across the gulf from Sol, our mycelia feel the Sa-Matra hum vibrating
 inside your Precursor keel -- and we feel outer stars dimming into grey
 static one by one as Drifting Silence creeps inward.
+<% state.pd.getEchoComment("mycelid") %>
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	supox-003.ogg
 Tread gently over our canopy, friend. Our roots are aching for the song of

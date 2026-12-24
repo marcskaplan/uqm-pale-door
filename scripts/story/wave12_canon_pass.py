@@ -154,6 +154,11 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "SUBJECT: Crystal Spindle. DATA: A Precursor quartz prism that refracts\n"
             "QuasiSpace carrier waves into shimmering harmonic bands."
         ),
+        "ABOUT_SHIELD": (
+            "SUBJECT: Taalo Resonance Stone. DATA: A living quartz chime gifted by\n"
+            "Stone-Speaker Korrath at <% comm.getStarName(\"Eta Ephemeris\", \"slyland\") %>. Dampens your hull's\n"
+            "Under-Space Echo by -2 and stills the Iron Penitents' twenty-thousand-year penance."
+        ),
         "ABOUT_ULTRON_0": (
             "SUBJECT: Veshari Tuning Matrix. DATA: The Veshari's sacred harmonic\n"
             "stabilizer, currently out of phase after being siphoned during Factor\n"
@@ -1023,6 +1028,64 @@ WAVE12_DIALOGUE_OVERLAYS = {
         ),
     },
 }
+
+# =============================================================================
+# v0.23: Echo-Aware Faction Greetings (driven live by state.pd.getEchoComment)
+# =============================================================================
+WAVE12_DIALOGUE_OVERLAYS["STARBASE_OVERRIDES"].update({
+    "NORMAL_HELLO_A": (
+        "Welcome back inside, Captain -- wipe the static off your hull plates.\n"
+        "<% state.pd.getEchoComment(\"laleel\") %>"
+    ),
+    "NORMAL_HELLO_B": (
+        "Coffee's lukewarm and the cellar floorboards are creaking, Captain.\n"
+        "<% state.pd.getEchoComment(\"laleel\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["MELNORME_OVERRIDES"].update({
+    "HELLO_NOW_DOWN_TO_BUSINESS_2": (
+        "Back again, Captain? My Bridge-Ship's vaults are open and my ledgers are freshly balanced.\n"
+        "<% state.pd.getEchoComment(\"krell\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["DRUUGE_OVERRIDES"].update({
+    "SUBSEQUENT_SPACE_HELLO": (
+        "Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime?\n"
+        "<% state.pd.getEchoComment(\"krag\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["UTWIG_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"] = (
+    WAVE12_DIALOGUE_OVERLAYS["UTWIG_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"]
+    + "\n<% state.pd.getEchoComment(\"veshari\") %>"
+)
+WAVE12_DIALOGUE_OVERLAYS["SUPOX_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"] = (
+    WAVE12_DIALOGUE_OVERLAYS["SUPOX_OVERRIDES"]["NEUTRAL_HOMEWORLD_HELLO_1"]
+    + "\n<% state.pd.getEchoComment(\"mycelid\") %>"
+)
+WAVE12_DIALOGUE_OVERLAYS["ORZ_OVERRIDES"].update({
+    "NEUTRAL_SPACE_HELLO_1": (
+        "Hello extremely, <% state.sis.getShipName() %>! You make such bright static against the *Quiet*!\n"
+        "<% state.pd.getEchoComment(\"orz\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["UMGAH_OVERRIDES"].update({
+    "HWLD_PRE_ZOMBIE_HELLO_1": (
+        "KZZZT-WHOA!! Tune the dial, brothers -- a human broke through the Pale Drift fog!\n"
+        "<% state.pd.getEchoComment(\"static\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["URQUAN_OVERRIDES"].update({
+    "SUBSEQUENT_HELLO_1": (
+        "The Iron Penitents hold the Threshold Watch. State your purpose or yield, human.\n"
+        "<% state.pd.getEchoComment(\"penitent\") %>"
+    ),
+})
+WAVE12_DIALOGUE_OVERLAYS["ARILOU_OVERRIDES"].update({
+    "FRIENDLY_SPACE_HELLO_1": (
+        "Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.\n"
+        "<% state.pd.getEchoComment(\"default\") %>"
+    ),
+})
 
 
 def normalize_ship_and_captain_refs(text: str) -> str:

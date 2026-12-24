@@ -6,7 +6,7 @@ their weight in gold. Shall we open an account and talk business?
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_2)	melnorme-001.ogg
 Back again, Captain? My Bridge-Ship's vaults are open and my ledgers are freshly balanced.
-Whenever you're ready to trade, just say the word.
+<% state.pd.getEchoComment("krell") %>
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_3)	melnorme-002.ogg
 Well met beyond the Pale Door, Captain! Bring me fresh biological specimens or verified

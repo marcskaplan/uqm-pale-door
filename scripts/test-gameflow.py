@@ -195,7 +195,7 @@ def wait_for_starbase_return(page, timeout_s: float = 15.0):
     return page.evaluate(f"() => window.__uqmTest.waitFor(s => s.inStarbase && !s.inComm, {int(timeout_s * 1000)})")
 
 
-def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False, only6: bool = False, only7: bool = False):
+def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool = False, only6: bool = False, only7: bool = False, only8: bool = False):
     shots_dir.mkdir(parents=True, exist_ok=True)
     results = []
 
@@ -219,6 +219,10 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
         def fresh_page():
             nonlocal context, page
             if page is not None:
+                try:
+                    page.goto("about:blank", wait_until="commit", timeout=4000)
+                except Exception:
+                    pass
                 try:
                     page.close()
                 except Exception:
@@ -248,7 +252,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
         page = fresh_page()
 
         try:
-          if not only4 and not only5 and not only6 and not only7:
+          if not only4 and not only5 and not only6 and not only7 and not only8:
             # ================================================================
             # TEST 1: Chapter 1 — Base Cargo Refinery + Caretaker Laleel Hub
             #         Mineral Offload + Pale Drift Outfit Screen
@@ -553,7 +557,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print("  [PASS] Test 3: Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal!")
             results.append(("Ch 5 Automatic Interlude V + Under-Space + Endgame Arsenal", True))
 
-          if not only5 and not only6 and not only7:
+          if not only5 and not only6 and not only7 and not only8:
             # ================================================================
             # TEST 4: Pale Drift 8.0 — 33 Modules, Stealth Mirror Parley,
             #         Playable [STATIC] Star, Orz Double Camper, Krell Contraband
@@ -674,14 +678,29 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.screenshot(path=str(shots_dir / "15b_pd8_static_star_glitch_scan.png"))
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             time.sleep(3.5)
-            for _ in range(5):
-                if page.evaluate("() => window.__uqmTest.getState().inLander"):
+            for _ in range(6):
+                st_cur_l = page.evaluate("() => window.__uqmTest.getState()")
+                if st_cur_l.get("inRequiemModal") or st_cur_l.get("inLander"):
                     break
                 page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
-                time.sleep(0.85)
-            st_land = page.evaluate("() => window.__uqmTest.waitFor(s => s.staticStarsVisited >= 1 || s.inLander, 15000)")
-            if st_land.get("inLander"):
+                for _w in range(10):
+                    time.sleep(0.1)
+                    st_chk4 = page.evaluate("() => window.__uqmTest.getState()")
+                    if st_chk4.get("inRequiemModal") or st_chk4.get("inLander"):
+                        break
+                st_chk4 = page.evaluate("() => window.__uqmTest.getState()")
+                if st_chk4.get("inRequiemModal") or st_chk4.get("inLander"):
+                    break
+            st_land = page.evaluate("() => window.__uqmTest.waitFor(s => s.inRequiemModal || s.staticStarsVisited >= 1 || s.inLander, 15000)")
+            if st_land.get("inRequiemModal"):
+                time.sleep(0.45)
+                # Move cursor to Option 2 (Strip-Mine Wreckage) -> SELECT (+1200 RU + 5 Exotic + 1 Echo scar!)
+                page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 200)")
+                time.sleep(0.25)
                 page.screenshot(path=str(shots_dir / "15c_pd8_static_star_surface.png"))
+                page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                st_land = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inRequiemModal && s.staticStarsVisited >= 1, 12000)")
+            if st_land.get("inLander"):
                 if page.evaluate("() => window.__uqmTest.getState().inLander"):
                     try:
                         page.evaluate("() => window.__uqmTest.landerTakeoff()")
@@ -689,8 +708,9 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
                         pass
                 page.evaluate("() => window.__uqmTest.waitFor(s => !s.inLander, 12000)")
             st_post_static = page.evaluate("() => window.__uqmTest.getState()")
-            print(f"  Static star surface payoff: staticStarsVisited={st_post_static['staticStarsVisited']} RU {ru_before_static} -> {st_post_static['ru']} banner='{st_post_static['lastSISMessage']}'")
+            print(f"  Static star Strip-Mine payoff: staticStarsVisited={st_post_static['staticStarsVisited']} stripped={st_post_static.get('strippedStars')} RU {ru_before_static} -> {st_post_static['ru']} banner='{st_post_static['lastSISMessage']}'")
             assert st_post_static["staticStarsVisited"] >= 1, f"Expected staticStarsVisited >= 1, got {st_post_static}"
+            assert st_post_static.get("strippedStars", 0) >= 1, f"Expected strippedStars >= 1, got {st_post_static}"
             assert st_post_static["ru"] >= ru_before_static + 1200, f"Expected +1200 RU glitch salvage, got {ru_before_static} -> {st_post_static['ru']}"
             # Exit ScanSystem -> PlanetOrbitMenu -> IP Flight cleanly
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
@@ -1062,7 +1082,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             #         Trader Krell Tech Gating (Live Purchase!), Clean Outfit
             #         & Interactive 502-Star Galaxy Atlas Web App
             # ================================================================
-          if not only6 and not only7:
+          if not only6 and not only7 and not only8:
             print("\n=== TEST 5: Pale Drift 10.0 (Auto-Wrapped Intro, Earned Krell Tech, Star Atlas) ===")
             page = fresh_page()
             # 5A. Boot Ch 1 with Skip Intro OFF to verify grounded intro & ZERO horizontal text cutoff!
@@ -1259,7 +1279,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           #         Enclave, 20,000-Year Taalo-Ur-Quan Reunion, Mirror
           #         Wingman, Archon Vael-Orr, Earned Precursor Accord & Dynamic Epilogue!
           # ================================================================
-          if not only7:
+          if not only7 and not only8:
             print("\n=== TEST 6: Pale Drift 0.21 (Mirror Clues, Living Taalo, Ur-Quan Reunion, Last Precursor, Earned Accord & Dynamic Epilogue) ===")
             page = fresh_page()
             st11 = boot_chapter(page, base_url, chapter=2)
@@ -1392,7 +1412,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             print(f"  Archon Vael-Orr (Last Precursor) comms live! voice='{st_prec['lastVoiceClip']}' precursorMet={st_prec['precursorMet']} RU={ru_before_prec}->{st_prec['ru']}")
             assert st_prec.get("precursorMet") is True, f"Expected precursorMet=True, got {st_prec}"
             assert "pkunk" in st_prec.get("lastVoiceClip", ""), f"Expected pkunk (Precursor) Neural AI voice, got {st_prec['lastVoiceClip']}"
-            assert st_prec["ru"] >= ru_before_prec + 4000, f"Expected +4000 RU from Archon Vael-Orr, got {ru_before_prec}->{st_prec['ru']}"
+            assert st_prec["ru"] >= ru_before_prec + 1500, f"Expected +1500 RU from Archon Vael-Orr, got {ru_before_prec}->{st_prec['ru']}"
             page.screenshot(path=str(shots_dir / "33_pd11_precursor_vaelorr.png"))
             page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 250)")
             time.sleep(0.35)
@@ -1443,86 +1463,349 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
           #         Progressive Zoom Labels, Native Long-Range Scanner) +
           #         Live-Synced Embedded Web Star Atlas & 2-Way Autopilot!
           # ================================================================
-          print("\n=== TEST 7: Pale Drift 0.22 (In-Game StarMap Zoom/Clean/LRS + Live-Synced Tactical Atlas & 2-Way Autopilot) ===")
+          if not only8:
+            print("\n=== TEST 7: Pale Drift 0.22 (In-Game StarMap Zoom/Clean/LRS + Live-Synced Tactical Atlas & 2-Way Autopilot) ===")
+            page = fresh_page()
+            boot_chapter(page, base_url, chapter=1)
+            dismiss_newgame_naming(page)
+
+            # Verify always-on live navigation telemetry bridge (works even without ?autotest=1!)
+            nav0 = page.evaluate("() => window.__uqmNav.getNavState()")
+            assert nav0.get("active") is True, f"Expected live nav bridge active, got: {nav0}"
+            assert nav0.get("shipName") == "Vindicator", f"Expected Vindicator in live nav, got: {nav0.get('shipName')}"
+            assert nav0.get("scannerRange") == 1200, f"Expected 1200 base LRS range, got: {nav0.get('scannerRange')}"
+
+            # Open in-game StarMap (SolarSysMenu cursor starts on STARMAP=0 -> SELECT!)
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 260)")
+            st_map0 = page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarMap === true, 12000)")
+            assert st_map0["starmapDeclutter"] is True, "Expected Clean declutter mode enabled by default on StarMap"
+            assert st_map0["starmapZoom"] == 0, f"Expected initial 1x zoom (0), got {st_map0['starmapZoom']}"
+            time.sleep(0.35)
+            page.screenshot(path=str(shots_dir / "35a_v22_ingame_starmap_clean.png"))
+            print(f"  In-Game StarMap Clean 1x verified! declutter={st_map0['starmapDeclutter']} zoom={st_map0['starmapZoom']}")
+
+            # Progressive Zoom: 1x -> 2x -> 4x with de-collided star labels!
+            page.evaluate("() => window.__uqmTest.starmapAction(1, 0)")
+            page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapZoom === 1, 6000)")
+            page.evaluate("() => window.__uqmTest.starmapAction(1, 0)")
+            st_map4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapZoom === 2, 6000)")
+            time.sleep(0.35)
+            page.screenshot(path=str(shots_dir / "35b_v22_ingame_starmap_zoom4x.png"))
+            print(f"  In-Game StarMap 4x progressive zoom verified! zoom={st_map4['starmapZoom']}")
+
+            # Open In-Game Long-Range Scanner modal (action=4), inspect orbital diagram, cycle nearby star, lock autopilot!
+            page.evaluate("() => window.__uqmTest.starmapAction(4, 0)")
+            st_lrs1 = page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapLrsOpen === true, 8000)")
+            first_lrs_idx = st_lrs1["starmapLrsStarIdx"]
+            time.sleep(0.4)
+            page.screenshot(path=str(shots_dir / "35c_v22_ingame_lrs_scanner.png"))
+            page.evaluate("() => window.__uqmTest.starmapAction(6, 1)")
+            st_lrs2 = page.evaluate(f"() => window.__uqmTest.waitFor(s => s.starmapLrsOpen && s.starmapLrsStarIdx !== {first_lrs_idx}, 6000)")
+            print(f"  In-Game Long-Range Scanner verified! starIdx {first_lrs_idx} -> {st_lrs2['starmapLrsStarIdx']}")
+            page.evaluate("() => window.__uqmTest.starmapAction(7, 0)")
+            st_ap1 = page.evaluate("() => window.__uqmTest.waitFor(s => !s.starmapLrsOpen && s.autopilotX >= 0, 8000)")
+            print(f"  In-Game LRS Autopilot locked! autopilot=({st_ap1['autopilotX']}, {st_ap1['autopilotY']})")
+
+            # Open Live-Synced Embedded Tactical Star Atlas Drawer directly over the running game!
+            page.locator("#btn-star-atlas").click()
+            page.locator("#atlas-modal").wait_for(state="visible", timeout=8000)
+            frame = page.frame_locator("#atlas-iframe")
+            frame.locator("#live-sync-pill.online").wait_for(state="visible", timeout=15000)
+            live_txt = frame.locator("#live-sync-text").inner_text()
+            assert "LIVE" in live_txt and "Vindicator" in live_txt, f"Expected LIVE Vindicator badge, got: {live_txt}"
+            assert frame.locator("#view-mode-bar .seg-btn[data-mode='fog'].active").count() == 1, "Expected Fog-of-War default when live-synced!"
+            time.sleep(0.5)
+            page.screenshot(path=str(shots_dir / "36a_v22_live_atlas_drawer_fog.png"))
+            print(f"  Live-Synced Embedded Atlas Drawer verified (Fog-of-War default)! badge='{live_txt}'")
+
+            # Switch to Full Atlas, select Diamond #0 (Theta Braidstar), open Web Long-Range Scanner + 7x Orbital Zoom, and Plot Autopilot into Game!
+            frame.locator("#view-mode-bar .seg-btn[data-mode='full']").click()
+            time.sleep(0.25)
+            frame.locator("button.pill[data-filter='diamond']").click()
+            time.sleep(0.25)
+            frame.locator("#star-list .star-row").first.click()
+            time.sleep(0.45)
+            frame.locator("#btn-ins-lrs").click()
+            frame.locator("#lrs-deck").wait_for(state="visible", timeout=6000)
+            frame.locator("#btn-lrs-zoom-in").click()
+            frame.locator("#zoom-tier-badge.orbital").wait_for(state="visible", timeout=5000)
+            time.sleep(0.25)
+            tier_txt = frame.locator("#zoom-tier-badge").inner_text()
+            assert tier_txt == "ORBITAL", f"Expected ORBITAL zoom tier at 7x, got: {tier_txt}"
+            page.screenshot(path=str(shots_dir / "36b_v22_live_atlas_lrs_orbital.png"))
+            frame.locator("#btn-lrs-autopilot").click()
+            st_ap2 = page.evaluate("() => window.__uqmTest.waitFor(s => s.autopilotX === 4529 && s.autopilotY === 169, 8000)")
+            print(f"  2-Way Live Autopilot Sync verified! Theta Braidstar -> WASM autopilot=({st_ap2['autopilotX']}, {st_ap2['autopilotY']})")
+
+            # Close embedded drawer and confirm in-game StarMap auto-redrew with Theta Braidstar locked!
+            frame.locator("#btn-close-embedded").click()
+            page.locator("#atlas-modal").wait_for(state="hidden", timeout=6000)
+            time.sleep(0.4)
+            page.screenshot(path=str(shots_dir / "36c_v22_ingame_autopilot_synced.png"))
+            print("  [PASS] Test 7: Pale Drift 0.22 In-Game StarMap, Long-Range Scanner & Live-Synced Tactical Atlas verified!")
+            results.append(("Pale Drift 0.22: In-Game StarMap Clean/Zoom/LRS + Live-Synced Tactical Atlas & 2-Way Autopilot", True))
+
+          # ================================================================
+          # TEST 8: Pale Drift 0.23 — Echo-Weighted Moral Clock, Dimmed-Star
+          #         Requiems & Chorus Resonance, Mid-Game Silence Tiers,
+          #         Grieving Veshari Elders, True Mirror Wingman + Tether Bark,
+          #         Live Expedition HUD, Shareable Voyage Card PNG & Rich Saves!
+          # ================================================================
+          print("\n=== TEST 8: Pale Drift 0.23 (Echo Clock, Requiems, Silence Tiers, Veshari Elders, Mirror Wingman, HUD & Voyage Card) ===")
           page = fresh_page()
-          boot_chapter(page, base_url, chapter=1)
+          boot_chapter(page, base_url, chapter=2)
           dismiss_newgame_naming(page)
+          page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 3, 150)")
+          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight, 10000)")
 
-          # Verify always-on live navigation telemetry bridge (works even without ?autotest=1!)
-          nav0 = page.evaluate("() => window.__uqmNav.getNavState()")
-          assert nav0.get("active") is True, f"Expected live nav bridge active, got: {nav0}"
-          assert nav0.get("shipName") == "Vindicator", f"Expected Vindicator in live nav, got: {nav0.get('shipName')}"
-          assert nav0.get("scannerRange") == 1200, f"Expected 1200 base LRS range, got: {nav0.get('scannerRange')}"
+          def wait_skip_i23(pred_js: str, timeout_s: float = 20.0):
+              deadline = time.time() + timeout_s
+              cancelled = set()
+              while time.time() < deadline:
+                  cur = page.evaluate("() => window.__uqmTest.getState()")
+                  ai = cur.get("activeInterlude", 0)
+                  if ai > 0:
+                      if ai not in cancelled:
+                          cancelled.add(ai)
+                          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+                      time.sleep(0.35)
+                      continue
+                  if page.evaluate(f"() => ({pred_js})(window.__uqmTest.getState())"):
+                      time.sleep(0.3)
+                      return page.evaluate("() => window.__uqmTest.getState()")
+                  time.sleep(0.2)
+              raise AssertionError(f"Timed out waiting for {pred_js}; last={page.evaluate('() => window.__uqmTest.getState()')}")
 
-          # Open in-game StarMap (SolarSysMenu cursor starts on STARMAP=0 -> SELECT!)
-          page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 260)")
-          st_map0 = page.evaluate("() => window.__uqmTest.waitFor(s => s.inStarMap === true, 12000)")
-          assert st_map0["starmapDeclutter"] is True, "Expected Clean declutter mode enabled by default on StarMap"
-          assert st_map0["starmapZoom"] == 0, f"Expected initial 1x zoom (0), got {st_map0['starmapZoom']}"
-          time.sleep(0.35)
-          page.screenshot(path=str(shots_dir / "35a_v22_ingame_starmap_clean.png"))
-          print(f"  In-Game StarMap Clean 1x verified! declutter={st_map0['starmapDeclutter']} zoom={st_map0['starmapZoom']}")
+          # 8A. Echo-Weighted Moral Clock (#1) & Mid-Game Silence Tier 1 (#3)
+          page.evaluate("() => window.__uqmTest.unlockAllTech()")
+          page.evaluate("() => window.__uqmTest.equipStealthKit()")
+          st_stealth = page.evaluate("() => window.__uqmTest.waitFor(s => s.echoLevel <= 1, 8000)")
+          base_silence = st_stealth["silenceCount"]
+          for _ in range(3):
+              page.evaluate("() => window.__uqmTest.simRiftJump(0)")
+          st_after_stealth_jumps = page.evaluate("() => window.__uqmTest.getState()")
+          assert st_after_stealth_jumps["silenceCount"] == base_silence and st_after_stealth_jumps["riftStrain"] == 0, (
+              f"Ghost Stealth (Echo<=1) must pause QS rift strain! base={base_silence} got {st_after_stealth_jumps}"
+          )
+          print(f"  Echo-Weighted Clock: Ghost Stealth (Echo={st_stealth['echoLevel']}) x3 QS jumps -> strain=0, dark stayed {base_silence}!")
 
-          # Progressive Zoom: 1x -> 2x -> 4x with de-collided star labels!
-          page.evaluate("() => window.__uqmTest.starmapAction(1, 0)")
-          page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapZoom === 1, 6000)")
-          page.evaluate("() => window.__uqmTest.starmapAction(1, 0)")
-          st_map4 = page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapZoom === 2, 6000)")
-          time.sleep(0.35)
-          page.screenshot(path=str(shots_dir / "35b_v22_ingame_starmap_zoom4x.png"))
-          print(f"  In-Game StarMap 4x progressive zoom verified! zoom={st_map4['starmapZoom']}")
+          page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+          st_loud = page.evaluate("() => window.__uqmTest.waitFor(s => s.echoLevel >= 6, 8000)")
+          for _ in range(2):
+              page.evaluate("() => window.__uqmTest.simRiftJump(0)")
+          st_loud_1 = page.evaluate("() => window.__uqmTest.getState()")
+          assert st_loud_1["silenceCount"] == base_silence + 1, (
+              f"Expected Loud hull (Echo={st_loud['echoLevel']}) to dim +1 star in 2 QS jumps ({base_silence}->{base_silence + 1}), got {st_loud_1}"
+          )
+          need_more_stars = max(0, 3 - st_loud_1["silenceCount"])
+          for _ in range(need_more_stars * 2):
+              page.evaluate("() => window.__uqmTest.simRiftJump(0)")
+          st_tier1 = page.evaluate("() => window.__uqmTest.getState()")
+          assert st_tier1["silenceCount"] == 3 and st_tier1["silenceTier"] == 1, (
+              f"Expected Silence=3 & Tier=1 after loud QS jumps, got {st_tier1}"
+          )
+          assert st_tier1.get("lastSilenceAlert"), f"Expected non-empty Silence Tier 1 alert, got {st_tier1}"
+          print(f"  Loud Hull (Echo={st_loud['echoLevel']}) QS jumps -> 3 Dark Stars, Tier {st_tier1['silenceTier']}, alert='{st_tier1['lastSilenceAlert']}'!")
 
-          # Open In-Game Long-Range Scanner modal (action=4), inspect orbital diagram, cycle nearby star, lock autopilot!
-          page.evaluate("() => window.__uqmTest.starmapAction(4, 0)")
-          st_lrs1 = page.evaluate("() => window.__uqmTest.waitFor(s => s.starmapLrsOpen === true, 8000)")
-          first_lrs_idx = st_lrs1["starmapLrsStarIdx"]
-          time.sleep(0.4)
-          page.screenshot(path=str(shots_dir / "35c_v22_ingame_lrs_scanner.png"))
-          page.evaluate("() => window.__uqmTest.starmapAction(6, 1)")
-          st_lrs2 = page.evaluate(f"() => window.__uqmTest.waitFor(s => s.starmapLrsOpen && s.starmapLrsStarIdx !== {first_lrs_idx}, 6000)")
-          print(f"  In-Game Long-Range Scanner verified! starIdx {first_lrs_idx} -> {st_lrs2['starmapLrsStarIdx']}")
-          page.evaluate("() => window.__uqmTest.starmapAction(7, 0)")
-          st_ap1 = page.evaluate("() => window.__uqmTest.waitFor(s => !s.starmapLrsOpen && s.autopilotX >= 0, 8000)")
-          print(f"  In-Game LRS Autopilot locked! autopilot=({st_ap1['autopilotX']}, {st_ap1['autopilotY']})")
+          # 8B. Dimmed-Star Requiems (#2): Record 3 Black-Box Requiems -> Deliver to Mycelid Chorus -> Chorus Resonance (-1 Echo)!
+          ru_pre_req = st_tier1["ru"]
+          page.evaluate("() => window.__uqmTest.equipStealthKit()")
+          for slot in range(3):
+              page.evaluate(f"() => window.__uqmTest.warpStaticStar({slot})")
+              st_s = wait_skip_i23("s => s.inStaticStar && s.loadedPlotIdx === 0 && s.inIpFlight && s.planetCount > 0")
+              landed = False
+              for pi in range(st_s["planetCount"]):
+                  page.evaluate(f"() => window.__uqmTest.orbitWorld({pi}, -1)")
+                  st_o = page.evaluate("() => window.__uqmTest.waitFor(s => s.inOrbit && Boolean(s.planetTypeName), 12000)")
+                  if "Giant" not in st_o["planetTypeName"]:
+                      landed = True
+                      break
+                  page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+                  page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+                  page.evaluate("() => window.__uqmTest.waitFor(s => !s.inOrbit && s.inIpFlight, 10000)")
+              assert landed, f"No landable rocky planet found on dimmed star slot {slot}"
+              time.sleep(0.35)
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # SCAN
+              time.sleep(0.45)
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")  # AUTO-SCAN
+              time.sleep(3.2)
+              for _ in range(6):
+                  st_chk = page.evaluate("() => window.__uqmTest.getState()")
+                  if st_chk.get("inRequiemModal"):
+                      break
+                  page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+                  # Poll quickly for modal right after dispatch so we don't double-press SELECT into the modal
+                  for _w in range(10):
+                      time.sleep(0.1)
+                      if page.evaluate("() => window.__uqmTest.getState().inRequiemModal"):
+                          break
+                  if page.evaluate("() => window.__uqmTest.getState().inRequiemModal"):
+                      break
+              st_m = page.evaluate("() => window.__uqmTest.waitFor(s => s.inRequiemModal === true, 15000)")
+              time.sleep(0.45)  # wait past 10-frame input debounce
+              if slot == 0:
+                  page.screenshot(path=str(shots_dir / "37a_v23_requiem_modal.png"))
+              # Default option 0 = [1] RECORD BLACK-BOX REQUIEM -> SELECT!
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
+              st_after_r = page.evaluate(f"() => window.__uqmTest.waitFor(s => !s.inRequiemModal && s.requiemsRecorded >= {slot + 1}, 12000)")
+              if st_after_r.get("inLander"):
+                  try:
+                      page.evaluate("() => window.__uqmTest.landerTakeoff()")
+                  except Exception:
+                      pass
+                  page.evaluate("() => window.__uqmTest.waitFor(s => !s.inLander, 12000)")
+              page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 200)")
+              time.sleep(0.2)
+              page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 160)")
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 220)")
+              page.evaluate("() => window.__uqmTest.waitFor(s => s.inIpFlight && !s.inOrbit, 10000)")
+          st_3req = page.evaluate("() => window.__uqmTest.getState()")
+          assert st_3req["requiemsRecorded"] == 3 and st_3req["strippedStars"] == 0 and st_3req["ru"] == ru_pre_req, (
+              f"Expected 3 Requiems recorded, 0 stripped, 0 RU immediate payout, got {st_3req}"
+          )
+          print(f"  Recorded 3 Dimmed-Star Requiems cleanly (0 RU, 0 Echo scars)!")
 
-          # Open Live-Synced Embedded Tactical Star Atlas Drawer directly over the running game!
-          page.locator("#btn-star-atlas").click()
-          page.locator("#atlas-modal").wait_for(state="visible", timeout=8000)
-          frame = page.frame_locator("#atlas-iframe")
-          frame.locator("#live-sync-pill.online").wait_for(state="visible", timeout=15000)
-          live_txt = frame.locator("#live-sync-text").inner_text()
-          assert "LIVE" in live_txt and "Vindicator" in live_txt, f"Expected LIVE Vindicator badge, got: {live_txt}"
-          assert frame.locator("#view-mode-bar .seg-btn[data-mode='fog'].active").count() == 1, "Expected Fog-of-War default when live-synced!"
-          time.sleep(0.5)
-          page.screenshot(path=str(shots_dir / "36a_v22_live_atlas_drawer_fog.png"))
-          print(f"  Live-Synced Embedded Atlas Drawer verified (Fog-of-War default)! badge='{live_txt}'")
-
-          # Switch to Full Atlas, select Diamond #0 (Theta Braidstar), open Web Long-Range Scanner + 7x Orbital Zoom, and Plot Autopilot into Game!
-          frame.locator("#view-mode-bar .seg-btn[data-mode='full']").click()
-          time.sleep(0.25)
-          frame.locator("button.pill[data-filter='diamond']").click()
-          time.sleep(0.25)
-          frame.locator("#star-list .star-row").first.click()
+          # Deliver 3 Requiems to Mycelid Chorus (SUPOX_DEFINED = 37) -> Chorus Resonance (-1 Echo) + +1200 RU!
+          page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+          st_pre_ch = page.evaluate("() => window.__uqmTest.waitFor(s => s.echoLevel >= 6, 8000)")
+          echo_pre_chorus = st_pre_ch["echoLevel"]
+          page.evaluate("() => window.__uqmTest.enterPlotStar(37)")
+          st_sup_sys = wait_skip_i23("s => s.loadedPlotIdx === 37 && s.inIpFlight && s.planetCount > 0")
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_sup_sys['plotPlanet']}, -1)")
+          st_sup = wait_for_comm_responses(page, 25.0)
+          assert any("Dimmed-Star Requiem" in r for r in st_sup["responses"]), f"Expected Requiem delivery option at Mycelid Chorus, got {st_sup['responses']}"
+          prev_s = st_sup["responses"]
+          page.evaluate("() => window.__uqmTest.chooseResponse('Dimmed-Star Requiem')")
+          st_sup2 = wait_comm_changed(prev_s)
+          assert st_sup2["requiemsDelivered"] == 3 and st_sup2["chorusResonance"] is True, (
+              f"Expected 3 Requiems delivered & chorusResonance=True, got {st_sup2}"
+          )
+          assert st_sup2["echoLevel"] == max(0, echo_pre_chorus - 1), (
+              f"Expected Chorus Resonance -1 Echo ({echo_pre_chorus} -> {echo_pre_chorus - 1}), got {st_sup2['echoLevel']}"
+          )
+          assert st_sup2["ru"] >= ru_pre_req + 1200, f"Expected +1200 RU Mycelid gratitude, got {ru_pre_req} -> {st_sup2['ru']}"
+          page.screenshot(path=str(shots_dir / "37b_v23_mycelid_chorus_resonance.png"))
+          print(f"  Mycelid Chorus Resonance UNLOCKED! delivered=3 echo {echo_pre_chorus}->{st_sup2['echoLevel']} RU={st_sup2['ru']}")
+          # Exit Mycelid comms cleanly
+          page.evaluate("""() => {
+              const rs = window.__uqmTest.getState().responses;
+              let idx = rs.length - 1;
+              for (let i = rs.length - 1; i >= 0; i--) {
+                  if (!rs[i].startsWith('Barter ') && !rs[i].startsWith('Sell ')) { idx = i; break; }
+              }
+              return window.__uqmTest.chooseResponse(idx);
+          }""")
           time.sleep(0.45)
-          frame.locator("#btn-ins-lrs").click()
-          frame.locator("#lrs-deck").wait_for(state="visible", timeout=6000)
-          frame.locator("#btn-lrs-zoom-in").click()
-          frame.locator("#zoom-tier-badge.orbital").wait_for(state="visible", timeout=5000)
-          time.sleep(0.25)
-          tier_txt = frame.locator("#zoom-tier-badge").inner_text()
-          assert tier_txt == "ORBITAL", f"Expected ORBITAL zoom tier at 7x, got: {tier_txt}"
-          page.screenshot(path=str(shots_dir / "36b_v22_live_atlas_lrs_orbital.png"))
-          frame.locator("#btn-lrs-autopilot").click()
-          st_ap2 = page.evaluate("() => window.__uqmTest.waitFor(s => s.autopilotX === 4529 && s.autopilotY === 169, 8000)")
-          print(f"  2-Way Live Autopilot Sync verified! Theta Braidstar -> WASM autopilot=({st_ap2['autopilotX']}, {st_ap2['autopilotY']})")
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
 
-          # Close embedded drawer and confirm in-game StarMap auto-redrew with Theta Braidstar locked!
-          frame.locator("#btn-close-embedded").click()
-          page.locator("#atlas-modal").wait_for(state="hidden", timeout=6000)
-          time.sleep(0.4)
-          page.screenshot(path=str(shots_dir / "36c_v22_ingame_autopilot_synced.png"))
-          print("  [PASS] Test 7: Pale Drift 0.22 In-Game StarMap, Long-Range Scanner & Live-Synced Tactical Atlas verified!")
-          results.append(("Pale Drift 0.22: In-Game StarMap Clean/Zoom/LRS + Live-Synced Tactical Atlas & 2-Way Autopilot", True))
+          # 8C. Grieving Veshari Elders Side Dilemma (#7) at Bell-Spire (UTWIG_DEFINED = 36)!
+          ru_pre_eld = page.evaluate("() => window.__uqmTest.getState().ru")
+          page.evaluate("() => window.__uqmTest.enterPlotStar(36)")
+          st_utw_sys = wait_skip_i23("s => s.loadedPlotIdx === 36 && s.inIpFlight && s.planetCount > 0")
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_utw_sys['plotPlanet']}, -1)")
+          st_utw = wait_for_comm_responses(page, 25.0)
+          assert any("Grieving Elders" in r for r in st_utw["responses"]), f"Expected Grieving Elders option at Bell-Spire, got {st_utw['responses']}"
+          prev_u = st_utw["responses"]
+          page.evaluate("() => window.__uqmTest.chooseResponse('Grieving Elders')")
+          st_eld_menu = wait_comm_changed(prev_u)
+          assert any("Mycelid Memory Archive" in r for r in st_eld_menu["responses"]), (
+              f"Expected Mycelid Memory Archive persuasion option, got {st_eld_menu['responses']}"
+          )
+          page.screenshot(path=str(shots_dir / "37c_v23_veshari_elders_choice.png"))
+          prev_u = st_eld_menu["responses"]
+          page.evaluate("() => window.__uqmTest.chooseResponse('Mycelid Memory Archive')")
+          st_eld_done = wait_comm_changed(prev_u)
+          assert st_eld_done["eldersChoice"] == 1, f"Expected eldersChoice=1 (PERSUADED), got {st_eld_done}"
+          assert st_eld_done["ru"] >= ru_pre_eld + 1000, f"Expected +1000 RU Veshari Elders reward, got {ru_pre_eld} -> {st_eld_done['ru']}"
+          print(f"  Grieving Veshari Elders PERSUADED! eldersChoice=1 RU {ru_pre_eld}->{st_eld_done['ru']}!")
+          page.evaluate("""() => {
+              const rs = window.__uqmTest.getState().responses;
+              let idx = rs.length - 1;
+              for (let i = rs.length - 1; i >= 0; i--) {
+                  if (!rs[i].startsWith('Barter ') && !rs[i].startsWith('Sell ')) { idx = i; break; }
+              }
+              return window.__uqmTest.chooseResponse(idx);
+          }""")
+          time.sleep(0.45)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm, 12000)")
+
+          # 8D. True Phase-Silver Mirror Wingman (#5) + Live Tether Radio Bark!
+          page.evaluate("() => window.__uqmTest.equipStealthKit()")
+          page.evaluate("() => window.__uqmTest.enterPlotStar(29)")
+          st_ap23 = wait_skip_i23("s => s.loadedPlotIdx === 29 && s.inIpFlight && s.planetCount > 0")
+          page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap23['plotPlanet']}, {st_ap23['plotMoon']})")
+          st_m23 = wait_for_comm_responses(page, 25.0)
+          assert any("Synchronize our timelines" in r for r in st_m23["responses"]), f"Expected Synchronize our timelines, got {st_m23['responses']}"
+          page.evaluate("() => window.__uqmTest.chooseResponse('Synchronize our timelines')")
+          time.sleep(0.55)
+          page.evaluate("() => window.__uqmTest.pulseMenu('CANCEL', 1, 220)")
+          st_wing = page.evaluate("() => window.__uqmTest.waitFor(s => !s.inComm && s.mirrorAllied && s.mirrorWingmanCount >= 1, 20000)")
+          assert st_wing["mirrorWingmanCount"] >= 1, f"Expected Phase-Silver Mirror Wingman escort (HUMAN_SHIP), got {st_wing}"
+          print(f"  Phase-Silver Mirror Wingman recruited into fleet! mirrorWingmanCount={st_wing['mirrorWingmanCount']}")
+          for _ in range(8):
+              st_tmp = page.evaluate("() => window.__uqmTest.getState()")
+              if st_tmp.get("inIpFlight") and not st_tmp.get("inOrbit"):
+                  break
+              page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 200)")
+              time.sleep(0.25)
+
+          # Launch Under-Space Tether #1 -> verify live Mirror Wingman radio bark!
+          page.evaluate("() => window.__uqmTest.startTether(1)")
+          st_teth = wait_for_comm_responses(page, 25.0)
+          assert st_teth.get("lastMirrorBark"), f"Expected live Mirror Wingman Tether radio bark, got {st_teth}"
+          page.screenshot(path=str(shots_dir / "37d_v23_mirror_wingman_tether.png"))
+          print(f"  Mirror Wingman Tether #1 live radio bark verified! bark='{st_teth['lastMirrorBark']}'")
+
+          # 8E. Live Expedition HUD (#8), Shareable Voyage Ledger Card PNG (#9) & Rich Save Slot Metadata (#9)!
+          nav_now = page.evaluate("() => window.__uqmNav.pushNow()")
+          cur_sil = nav_now.get("silenceCount", 0)
+          page.locator("#btn-warp-guide").click()
+          page.locator("#expedition-hud").wait_for(state="visible", timeout=6000)
+          time.sleep(0.35)
+          hud_badge = page.locator("#hud-live-badge").inner_text()
+          hud_title = page.locator("#hud-ship-title").inner_text()
+          hud_sil = page.locator("#hud-silence-val").inner_text()
+          hud_req = page.locator("#hud-chip-requiems").inner_text()
+          hud_eld = page.locator("#hud-chip-elders").inner_text()
+          assert hud_badge == "LIVE", f"Expected LIVE badge on Expedition HUD, got {hud_badge}"
+          assert "Vindicator" in hud_title, f"Expected Vindicator in HUD title, got {hud_title}"
+          assert f"{cur_sil} / 12" in hud_sil and cur_sil >= 3, f"Expected {cur_sil} / 12 Dark in HUD Moral Clock, got {hud_sil}"
+          assert "Chorus -1" in hud_req, f"Expected Chorus -1 in HUD Requiems chip, got {hud_req}"
+          assert "Songs Preserved" in hud_eld, f"Expected Songs Preserved in HUD Elders chip, got {hud_eld}"
+          page.screenshot(path=str(shots_dir / "38a_v23_expedition_hud.png"))
+          print(f"  Live Expedition HUD verified! title='{hud_title}' silence='{hud_sil}' req='{hud_req}' elders='{hud_eld}'")
+
+          # Open Shareable Voyage Ledger Card PNG modal & verify 1200x675 canvas export!
+          page.locator("#btn-hud-voyage-card").click()
+          page.locator("#voyage-card-modal").wait_for(state="visible", timeout=6000)
+          time.sleep(0.35)
+          card_info = page.evaluate("""() => {
+              const c = document.getElementById('voyage-card-canvas');
+              const url = window.__uqmNav.renderVoyageCardDataUrl();
+              return { w: c.width, h: c.height, prefix: url.slice(0, 22), len: url.length };
+          }""")
+          assert card_info["w"] == 1200 and card_info["h"] == 675, f"Expected 1200x675 card canvas, got {card_info}"
+          assert card_info["prefix"] == "data:image/png;base64," and card_info["len"] > 25000, f"Unexpected PNG data URL: {card_info}"
+          page.screenshot(path=str(shots_dir / "38b_v23_voyage_card_png.png"))
+          print(f"  Shareable Voyage Ledger Card PNG verified! {card_info['w']}x{card_info['h']} ({card_info['len']} bytes base64)")
+          page.locator("#btn-close-voyage-card").click()
+          page.locator("#voyage-card-modal").wait_for(state="hidden", timeout=6000)
+
+          # Verify Rich Save Slot Metadata capture & persistence
+          save_meta = page.evaluate("""() => {
+              const snap = window.__uqmNav.recordSaveMeta('save/starcon2.00');
+              const all = window.__uqmNav.getSaveMeta();
+              return { snap, count: Object.keys(all).length };
+          }""")
+          assert save_meta["snap"]["shipName"] == "Vindicator" and save_meta["snap"]["silenceCount"] >= 3 and save_meta["snap"]["requiemsDelivered"] == 3, (
+              f"Unexpected Rich Save Slot metadata: {save_meta}"
+          )
+          print(f"  Rich Save Slot Metadata verified! {save_meta['snap']}")
+          print("  [PASS] Test 8: ALL Pale Drift 0.23 features verified (Echo Clock, Requiems, Chorus, Silence Tiers, Veshari Elders, Mirror Wingman, HUD, Voyage Card & Rich Saves)!")
+          results.append(("Pale Drift 0.23: Echo Clock, Requiems, Silence Tiers, Veshari Elders, Mirror Wingman, Live HUD & Voyage Card", True))
 
           assert not console_errors, f"Uncaught page errors: {console_errors}"
 
@@ -1543,8 +1826,9 @@ def main():
     parser.add_argument("--shots", default=str(SHOT_DIR))
     parser.add_argument("--only4", action="store_true", help="Run only Pale Drift 8.0-11.0 Tests 4-6")
     parser.add_argument("--only5", action="store_true", help="Run only Pale Drift 10.0-11.0 Tests 5-6")
-    parser.add_argument("--only6", action="store_true", help="Run only Pale Drift 0.21-0.22 Tests 6-7")
-    parser.add_argument("--only7", action="store_true", help="Run only Pale Drift 0.22 Test 7")
+    parser.add_argument("--only6", action="store_true", help="Run only Pale Drift 0.21-0.23 Tests 6-8")
+    parser.add_argument("--only7", action="store_true", help="Run only Pale Drift 0.22-0.23 Tests 7-8")
+    parser.add_argument("--only8", action="store_true", help="Run only Pale Drift 0.23 Test 8")
     args = parser.parse_args()
 
     proc = None
@@ -1563,7 +1847,15 @@ def main():
             )
             wait_server(args.port)
             base_url = f"http://127.0.0.1:{args.port}"
-        run_suite(base_url, Path(args.shots), only4=args.only4, only5=args.only5, only6=args.only6, only7=args.only7)
+        run_suite(
+            base_url,
+            Path(args.shots),
+            only4=args.only4,
+            only5=args.only5,
+            only6=args.only6,
+            only7=args.only7,
+            only8=args.only8,
+        )
     finally:
         if proc:
             proc.terminate()

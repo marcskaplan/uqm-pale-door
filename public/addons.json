@@ -11,16 +11,16 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.21 \u2014 Canon Pass, Earned Endings & Dynamic Epilogue",
+    "name": "Beyond the Pale Door v0.23 \u2014 Silence, Echo, Requiems, Veshari Elders & Mirror Wingman",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=28",
-    "packVersion": 28,
-    "sizeBytes": 15961476,
+    "url": "/assets/pale-door.uqm?v=29",
+    "packVersion": 29,
+    "sizeBytes": 16041680,
     "required": true
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.21 \u2014 19-Race Neural AI Spoken Voice Pack",
+    "name": "Beyond the Pale Door v0.23 \u2014 19-Race Neural AI Spoken Voice Pack",
     "filename": "pale-door-voices.uqm",
     "url": "/assets/pale-door-voices.uqm?v=15",
     "packVersion": 15,

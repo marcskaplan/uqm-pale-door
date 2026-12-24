@@ -29,8 +29,9 @@
       <button id="btn-render-mode" class="btn-ghost hidden" title="Toggle Crisp/Smooth Scaling">Crisp Pixels</button>
       <button id="btn-touch" class="btn-ghost hidden" title="Toggle On-Screen Controls">Touch Pad</button>
       <button id="btn-star-atlas" class="btn-ghost btn-accent-ghost" title="Open Live-Synced Tactical Star Atlas &amp; Long-Range Scanner">Star Atlas</button>
-      <button id="btn-warp-guide" class="btn-ghost" title="Seed 215908 Bubble Warp Coordinates">Warp Guide</button>
-      <button id="btn-open-reader" class="btn-ghost" title="Read all 17 factions, 33 ruins &amp; 6 cutscenes in-browser">Story Reader</button>
+      <button id="btn-warp-guide" class="btn-ghost" title="Live Expedition HUD &amp; Seed 215908 Warp Guide">Expedition HUD</button>
+      <button id="btn-voyage-card" class="btn-ghost btn-gold-ghost" title="Preview &amp; Download Shareable Voyage Ledger Card (PNG)">Voyage Card</button>
+      <button id="btn-open-reader" class="btn-ghost" title="Read all 19 factions, 33 ruins &amp; 6 cutscenes in-browser">Story Reader</button>
       <button id="btn-controls-modal" class="btn-ghost" title="Flight Controls">Controls</button>
       <button id="btn-console" class="btn-ghost" title="Toggle Engine Log">Log</button>
       <button id="btn-fullscreen" class="btn-ghost hidden" title="Fullscreen">Fullscreen</button>
@@ -47,20 +48,28 @@
       <canvas id="starfield-canvas" class="starfield-canvas" aria-hidden="true"></canvas>
       <canvas id="canvas" class="game-canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
 
+      <div id="epilogue-card-toast" class="epilogue-card-toast hidden" role="status" aria-live="polite">
+        <span class="epilogue-toast-copy">
+          <strong>Campaign Epilogue Reached</strong>
+          <span>Save a shareable chronicle card of your voyage.</span>
+        </span>
+        <button type="button" id="btn-epilogue-voyage-card" class="btn-primary small">Voyage Card (PNG)</button>
+      </div>
+
       <div id="launcher-overlay" class="launcher-overlay">
         <div class="hero-card">
           <div class="hero-media">
             <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — the Vanguard crossing the Arilou rift into the Pale Drift" />
             <div class="hero-media-scrim"></div>
             <div class="hero-caption">
-              <span class="eyebrow">Alpha/Beta v0.22 · Tactical StarMap &amp; Long-Range Scanner · AY 51725 · 4 Earned Endings</span>
+              <span class="eyebrow">Alpha/Beta v0.23 · Silence, Echo &amp; Requiems · AY 51725 · 4 Earned Endings</span>
               <h1>The Ur-Quan Masters:<br />Beyond the Pale Door</h1>
               <p class="hero-lead">
                 Command your custom-named, Precursor-rebuilt <strong>Vindicator-class flagship</strong> across the Stillness Frontier —
-                trace your own <strong>future Mirror self</strong>, discover the <strong>Living Taalo Enclave</strong> behind the crystal shield
-                at Eta Ephemeris, heal the 20,000-year <strong>Taalo–Ur-Quan wound</strong>, and dive into Under-Space to meet
-                <strong>Archon Vael-Orr, the Last Living Precursor</strong> — with an overhauled <strong>Long-Range Scanner</strong>,
-                <strong>live-synced 502-star Tactical Atlas</strong>, <strong>4 earned endings</strong>, and a <strong>Dynamic Campaign Epilogue</strong>.
+                manage your <strong>Echo-weighted Moral Clock</strong>, choose between <strong>Black-Box Requiems</strong> and strip-mining on dimmed stars,
+                counsel the <strong>Grieving Veshari Elders</strong>, fly beside your <strong>Phase-Silver Mirror Wingman</strong>, and meet
+                <strong>Archon Vael-Orr, the Last Living Precursor</strong> — complete with a <strong>Live Expedition HUD</strong>,
+                <strong>Tactical Star Atlas</strong>, and <strong>Shareable Voyage Ledger Card</strong>.
               </p>
             </div>
           </div>
@@ -99,12 +108,12 @@
                 <span class="explorer-desc">Auto-enables Bubble Warp (instant StarMap teleport), God Mode, Infinite Fuel/RU/Credits &amp; paused Stillness timer so you can tour every faction, Living Taalo &amp; Last Precursor in minutes.</span>
               </span>
             </label>
-            <button type="button" id="btn-hero-warp-guide" class="btn-ghost small">Warp &amp; Under-Space →</button>
+            <button type="button" id="btn-hero-warp-guide" class="btn-ghost small">Expedition HUD &amp; Warp →</button>
           </div>
 
           <div class="chapter-strip" id="chapter-strip" aria-label="Chapter Select">
             <div class="chapter-strip-head">
-              <span class="chapter-eyebrow">Alpha/Beta v0.22 · 1-Click Chapter Select</span>
+              <span class="chapter-eyebrow">Alpha/Beta v0.23 · 1-Click Chapter Select</span>
               <span class="chapter-active-summary" id="chapter-active-summary">Lantern Arrival (Scrambled Clock at Lantern Prime)</span>
             </div>
             <div class="chapter-pills" id="chapter-pills" role="radiogroup" aria-label="Starting Chapter">
@@ -495,7 +504,7 @@
             </label>
             <label class="toggle-row highlight-toggle">
               <input type="checkbox" id="opt-ai-voices" checked />
-              <span>AI Spoken Voices — 17 Unique Alien Voice Actors &amp; Acoustic FX (cached offline)</span>
+              <span>AI Spoken Voices — 19 Unique Alien Voice Actors &amp; Acoustic FX (cached offline)</span>
             </label>
             <label class="toggle-row">
               <input type="checkbox" id="opt-subtitles" checked />
@@ -559,7 +568,7 @@
           <table class="saves-table">
             <thead>
               <tr>
-                <th>Slot / File</th>
+                <th>Slot / Expedition</th>
                 <th>Size</th>
                 <th>Last Saved</th>
                 <th>Action</th>
@@ -652,26 +661,63 @@
     <aside class="warp-drawer">
       <div class="warp-drawer-header">
         <div>
-          <span class="eyebrow">Seed 215908 · Story Explorer Atlas</span>
-          <h3 id="warp-drawer-title">Pale Drift Bubble Warp Guide</h3>
+          <span class="eyebrow">Seed 215908 · Live Expedition Telemetry</span>
+          <h3 id="warp-drawer-title">Expedition HUD &amp; Warp Guide</h3>
         </div>
         <button type="button" id="btn-close-warp" class="btn-ghost small">Close ✕</button>
       </div>
 
       <div class="warp-drawer-status" id="warp-drawer-status"></div>
 
-      <section class="anchors-tracker" id="anchors-tracker" aria-label="Five Harmonic Anchors Tracker">
-        <div class="anchors-tracker-head">
+      <section class="expedition-hud" id="expedition-hud" aria-label="Live Expedition HUD">
+        <div class="exp-hud-head">
           <div>
-            <strong>Five Harmonic Anchors Tracker</strong>
-            <span class="anchors-count" id="anchors-tracker-count">0 / 5 Restored</span>
+            <div class="exp-hud-title-row">
+              <strong id="hud-ship-title">Vindicator-Class Flagship</strong>
+              <span class="exp-live-badge" id="hud-live-badge">STANDBY</span>
+            </div>
+            <span class="exp-hud-sub" id="hud-ship-sub">Launch campaign to stream live Echo, Moral Clock &amp; Investigation leads.</span>
           </div>
-          <button type="button" id="btn-reset-anchors" class="btn-ghost small">Reset</button>
+          <button type="button" id="btn-hud-voyage-card" class="btn-ghost small btn-gold-ghost">Voyage Card</button>
         </div>
-        <div class="anchors-progress-track">
-          <div class="anchors-progress-fill" id="anchors-progress-fill" style="width: 0%"></div>
+
+        <div class="exp-meters-grid">
+          <div class="exp-meter-card">
+            <div class="exp-meter-top">
+              <span class="exp-meter-label">Hull Echo</span>
+              <span class="exp-meter-val" id="hud-echo-val">0 / 10</span>
+            </div>
+            <div class="exp-bar-track">
+              <div class="exp-bar-fill echo" id="hud-echo-bar" style="width: 0%"></div>
+            </div>
+            <span class="exp-meter-note" id="hud-echo-note">Ghost Stealth — QS Rift Strain Paused</span>
+          </div>
+
+          <div class="exp-meter-card">
+            <div class="exp-meter-top">
+              <span class="exp-meter-label">Moral Clock</span>
+              <span class="exp-meter-val" id="hud-silence-val">0 / 12 Dark</span>
+            </div>
+            <div class="exp-bar-track">
+              <div class="exp-bar-fill silence" id="hud-silence-bar" style="width: 0%"></div>
+            </div>
+            <span class="exp-meter-note" id="hud-silence-note">Tier 0 Quiet · Strain 0/8</span>
+          </div>
         </div>
-        <ul class="anchors-checklist" id="anchors-checklist"></ul>
+
+        <div id="hud-silence-alert" class="exp-alert-line hidden"></div>
+
+        <div class="exp-stat-strip" id="hud-stat-strip">
+          <span class="exp-chip" id="hud-chip-requiems">Requiems: 0 rec · 0 deliv</span>
+          <span class="exp-chip" id="hud-chip-scars">Scars: 0</span>
+          <span class="exp-chip" id="hud-chip-elders">Veshari Elders: Unmet</span>
+        </div>
+
+        <div class="exp-section-label">Active Leads &amp; Fleet</div>
+        <div class="exp-leads-grid" id="hud-leads-grid"></div>
+
+        <div class="exp-section-label">Earned Endings <span id="hud-endings-count">(0 / 4)</span></div>
+        <div class="exp-endings-grid" id="hud-endings-grid"></div>
       </section>
 
       <div class="warp-howto">
@@ -687,6 +733,30 @@
         <p class="muted">Loading Seed 215908 star atlas...</p>
       </div>
     </aside>
+  </div>
+
+  <div id="voyage-card-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="voyage-card-title">
+    <div class="modal-card voyage-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Shareable Campaign Chronicle · 1200 × 675 PNG</span>
+          <h3 id="voyage-card-title">Stillness Frontier Voyage Ledger Card</h3>
+        </div>
+        <button type="button" id="btn-close-voyage-card" class="btn-ghost small">Close ✕</button>
+      </div>
+      <div class="voyage-card-body">
+        <div class="voyage-canvas-wrap">
+          <canvas id="voyage-card-canvas" width="1200" height="675"></canvas>
+        </div>
+        <div class="voyage-card-actions">
+          <span class="muted" id="voyage-card-status">Rendered live from your flagship telemetry.</span>
+          <div class="btn-row">
+            <button type="button" id="btn-copy-voyage-summary" class="btn-secondary">Copy Summary</button>
+            <button type="button" id="btn-download-voyage-png" class="btn-primary">Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="/app.js"></script>

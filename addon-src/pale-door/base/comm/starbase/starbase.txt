@@ -21,11 +21,11 @@ I know your holds are humming, Captain, but listen to this first.
 
 #(NORMAL_HELLO_A) starbase-007.ogg
 Welcome back inside, Captain -- wipe the static off your hull plates.
-The frontier pipes are groaning again and another distant star blinked.
+<% state.pd.getEchoComment("laleel") %>
 
 #(NORMAL_HELLO_B) starbase-008.ogg
 Coffee's lukewarm and the cellar floorboards are creaking, Captain.
-Please tell me you didn't poke any dark corners without checking first.
+<% state.pd.getEchoComment("laleel") %>
 
 #(NORMAL_HELLO_C) starbase-009.ogg
 Ah, my favorite Sa-Matra veteran returns. My teacup actually rattled
@@ -604,8 +604,9 @@ SUMMARY: Worth a massive fuel trade back on Korrak Prime, or handy if you ever n
 bunker.
 
 #(ABOUT_SHIELD) starbase-143.ogg
-SUBJECT: Stillness Ward. DATA: An ancient neural-static torus that shields your crew's minds from
-Below's whisper -- and proves your Anchor oath to the Iron Penitents and Lattice Architects.
+SUBJECT: Taalo Resonance Stone. DATA: A living quartz chime gifted by
+Stone-Speaker Korrath at <% comm.getStarName("Eta Ephemeris", "slyland") %>. Dampens your hull's
+Under-Space Echo by -2 and stills the Iron Penitents' twenty-thousand-year penance.
 
 #(ABOUT_EGGCASE_0) starbase-144.ogg
 SUBJECT: Petrified Core-Shell Fragment.

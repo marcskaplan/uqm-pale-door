@@ -865,18 +865,23 @@ PrecursorDialogue (RESPONSE_REF R)
 static void
 Intro (void)
 {
-	/* Pale Drift 11.0: Archon Vael-Orr — The Last Living Precursor inside Under-Space! */
+	/* Pale Drift v0.23: Archon Vael-Orr — The Last Living Precursor inside Under-Space!
+	 * Balanced survival stabilizer (+25% emergency fuel, +15 crew, +1500 RU) so the final
+	 * push into the True Threshold Heart keeps genuine Under-Space survival tension. */
 	if (!PD8_HAS (PD11_PRECURSOR_MET))
 	{
 		COUNT maxCrew = GetCrewPodCapacity ();
 		DWORD maxFuel = GetFuelTankCapacity ();
-		SIZE crewAdd = (maxCrew > GLOBAL_SIS (CrewEnlisted))
-				? (SIZE)(maxCrew - GLOBAL_SIS (CrewEnlisted)) : 0;
-		SIZE fuelAdd = (maxFuel > GLOBAL_SIS (FuelOnBoard))
-				? (SIZE)(maxFuel - GLOBAL_SIS (FuelOnBoard)) : 0;
+		COUNT crewRoom = (maxCrew > GLOBAL_SIS (CrewEnlisted))
+				? (COUNT)(maxCrew - GLOBAL_SIS (CrewEnlisted)) : 0;
+		DWORD fuelRoom = (maxFuel > GLOBAL_SIS (FuelOnBoard))
+				? (DWORD)(maxFuel - GLOBAL_SIS (FuelOnBoard)) : 0;
+		SIZE crewAdd = (SIZE)(crewRoom < 15 ? crewRoom : 15);
+		DWORD quarterFuel = maxFuel / 4;
+		SIZE fuelAdd = (SIZE)(fuelRoom < quarterFuel ? fuelRoom : quarterFuel);
 		PD8_SET (PD11_PRECURSOR_MET);
-		DeltaSISGauges (crewAdd, fuelAdd, 4000);
-		DrawSISMessage ("ARCHON SEAL GRANTED! +4000 RU");
+		DeltaSISGauges (crewAdd, fuelAdd, 1500);
+		DrawSISMessage ("ARCHON SEAL GRANTED! +25% FUEL");
 		NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_1);
 	}
 	else

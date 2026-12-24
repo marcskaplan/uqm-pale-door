@@ -20,6 +20,7 @@
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/lua/luacomm.h"
+#include <stdio.h>
 
 static LOCDATA blackurq_desc =
 {
@@ -463,6 +464,16 @@ Intro (void)
 			}
 
 			DieHuman ((RESPONSE_REF)0);
+		}
+		if (inUnderSpace () && PD11_HasMirrorWingman ())
+		{
+			const char *bark = PD13_GetLastMirrorBark ();
+			if (bark && bark[0] != '\0')
+			{
+				UNICODE line[220];
+				snprintf (line, sizeof line, "\n[WINGMAN COMMS] %s", bark);
+				SpliceTrack (NULL, line, NULL, NULL);
+			}
 		}
 		SET_GAME_STATE (KOHR_AH_VISITS, NumVisits);
 	}

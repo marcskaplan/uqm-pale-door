@@ -21,47 +21,42 @@ const CONTENT_DB_NAME = 'UqmPaleDoorContentCache';
 const CONTENT_STORE = 'packages';
 const SETTINGS_KEY = 'uqm_pale_door_settings_v1';
 const EXTRA_ADDONS_KEY = 'uqm_pale_door_extra_addons_v1';
-const ANCHORS_KEY = 'uqm_pale_door_anchors_v1';
+const LAST_VOYAGE_KEY = 'uqm_pale_door_last_voyage_v1';
+const SAVE_META_KEY = 'uqm_pale_door_save_meta_v1';
 
 const CHAPTER_PRESETS = {
   1: {
     label: 'Lantern Arrival',
     summary: 'Arrival at Lantern Prime · Scrambled Clock (AY 51725 sync), Vindicator-Class Flagship & 2 Arilou Skiffs',
     cta: 'Launch Expedition',
-    anchorsCompleted: [],
   },
   2: {
     label: 'The Siphon Conspiracy',
     summary: 'Starts at Korrak Furnace with Dead Relay Carrier Log — confront Krag & choose Peace vs Mercenary Path!',
     cta: 'Launch Chapter 2',
-    anchorsCompleted: ['siphon'],
   },
   3: {
     label: 'Forging Portal Spawner #2 (Abyssal Siphon)',
     summary: 'Starts at Echo Vault with 3 Fatigue Black Boxes + Orz Phase Membrane — enter Faraday Chamber Zero!',
     cta: 'Launch Chapter 3',
-    anchorsCompleted: ['siphon', 'abyssal'],
   },
   4: {
     label: 'Shadow Spire & First Dive into Under-Space',
     summary: 'Starts at Alpha Plumbline with BOTH Portal Spawners (Pale Door Key + Abyssal Siphon) & Fused Core!',
     cta: 'Launch Chapter 4',
-    anchorsCompleted: ['siphon', 'abyssal', 'beacons'],
   },
   5: {
     label: 'Heart of Under-Space ("Below")',
     summary: 'Spawns DIRECTLY INSIDE UNDER-SPACE (500.0 : 482.0) — 1 Tether left before The True Threshold Heart!',
     cta: 'Dive Into Under-Space (Ch 5)',
-    anchorsCompleted: ['siphon', 'abyssal', 'beacons', 'spire'],
   },
 };
 
-const HARMONIC_ANCHORS = [
-  { id: 'siphon', title: '1. Unravel the Siphon Conspiracy', sub: 'Dead Relay Carrier Log -> Factor Krag -> Break Static Cult Jammer (Peace) or 2,500 RU Deal -> Harmonic Core' },
-  { id: 'abyssal', title: '2. Forge Portal Spawner #2 (Abyssal Siphon)', sub: '2+ Fatigue Black Boxes + Eta Ephemeris Orz Phase Membrane -> Archivist Vance Faraday Chamber Zero' },
-  { id: 'beacons', title: '3. Sync Twin Precursor Rainbow Beacons', sub: 'Orbit any 2 Rainbow Beacon Worlds -> Lattice Architects awaken at Delta Lattice & fuse Harmonic Core' },
-  { id: 'spire', title: '4. Unmask the Shadow Spire Projection', sub: 'Breach Alpha Plumbline (142.5 : 540.4) -> Fire Abyssal Siphon in HyperSpace to tear into Under-Space' },
-  { id: 'underspace', title: '5. Shatter 3 Abyssal Tethers & True Heart', sub: 'Inside Under-Space: break Alpha (576:442), Beta (424:448), Gamma (500:390) -> True Heart (500:615)!' },
+const ENDING_DEFS = [
+  { id: 1, mask: 1, name: "Laleel's Seal", short: 'Seal' },
+  { id: 2, mask: 2, name: "Krag's Bleed-Off", short: 'Bleed-Off' },
+  { id: 3, mask: 4, name: "Static's Lullaby", short: 'Lullaby' },
+  { id: 4, mask: 8, name: 'Precursor Accord', short: 'Accord' },
 ];
 
 const state = {
@@ -69,7 +64,10 @@ const state = {
   cachedPackages: new Map(),
   extraAddons: new Set(),
   selectedChapter: 1,
-  anchorsDone: new Set(),
+  lastNav: null,
+  lastHudDigest: '',
+  saveMeta: {},
+  knownSaveMtimes: new Map(),
   module: null,
   running: false,
   audioMuted: false,
@@ -130,6 +128,10 @@ const els = {
   btnHeroReader: document.getElementById('btn-hero-reader'),
   btnHeroWarpGuide: document.getElementById('btn-hero-warp-guide'),
   btnWarpGuide: document.getElementById('btn-warp-guide'),
+  btnVoyageCard: document.getElementById('btn-voyage-card'),
+  btnHudVoyageCard: document.getElementById('btn-hud-voyage-card'),
+  btnEpilogueVoyageCard: document.getElementById('btn-epilogue-voyage-card'),
+  epilogueCardToast: document.getElementById('epilogue-card-toast'),
   btnOpenReader: document.getElementById('btn-open-reader'),
   btnAudio: document.getElementById('btn-audio'),
   btnTouch: document.getElementById('btn-touch'),
@@ -153,10 +155,31 @@ const els = {
 
   chapterPills: document.getElementById('chapter-pills'),
   chapterActiveSummary: document.getElementById('chapter-active-summary'),
-  anchorsTrackerCount: document.getElementById('anchors-tracker-count'),
-  anchorsProgressFill: document.getElementById('anchors-progress-fill'),
-  anchorsChecklist: document.getElementById('anchors-checklist'),
-  btnResetAnchors: document.getElementById('btn-reset-anchors'),
+
+  expeditionHud: document.getElementById('expedition-hud'),
+  hudShipTitle: document.getElementById('hud-ship-title'),
+  hudLiveBadge: document.getElementById('hud-live-badge'),
+  hudShipSub: document.getElementById('hud-ship-sub'),
+  hudEchoVal: document.getElementById('hud-echo-val'),
+  hudEchoBar: document.getElementById('hud-echo-bar'),
+  hudEchoNote: document.getElementById('hud-echo-note'),
+  hudSilenceVal: document.getElementById('hud-silence-val'),
+  hudSilenceBar: document.getElementById('hud-silence-bar'),
+  hudSilenceNote: document.getElementById('hud-silence-note'),
+  hudSilenceAlert: document.getElementById('hud-silence-alert'),
+  hudChipRequiems: document.getElementById('hud-chip-requiems'),
+  hudChipScars: document.getElementById('hud-chip-scars'),
+  hudChipElders: document.getElementById('hud-chip-elders'),
+  hudLeadsGrid: document.getElementById('hud-leads-grid'),
+  hudEndingsCount: document.getElementById('hud-endings-count'),
+  hudEndingsGrid: document.getElementById('hud-endings-grid'),
+
+  voyageCardModal: document.getElementById('voyage-card-modal'),
+  voyageCardCanvas: document.getElementById('voyage-card-canvas'),
+  voyageCardStatus: document.getElementById('voyage-card-status'),
+  btnCloseVoyageCard: document.getElementById('btn-close-voyage-card'),
+  btnCopyVoyageSummary: document.getElementById('btn-copy-voyage-summary'),
+  btnDownloadVoyagePng: document.getElementById('btn-download-voyage-png'),
 
   warpDrawer: document.getElementById('warp-drawer'),
   btnCloseWarp: document.getElementById('btn-close-warp'),
@@ -646,11 +669,87 @@ function renderExtraAddonsUI() {
   }
 }
 
+function loadSaveMeta() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SAVE_META_KEY) || '{}');
+    state.saveMeta = parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    state.saveMeta = {};
+  }
+}
+
+function saveSaveMeta() {
+  try {
+    localStorage.setItem(SAVE_META_KEY, JSON.stringify(state.saveMeta));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function snapshotSaveMetaFromNav(nav) {
+  if (!nav || !nav.active) return null;
+  const starOrRealm = nav.curStarName || (nav.realm ? nav.realm.toUpperCase() : 'HyperSpace');
+  return {
+    shipName: nav.shipName || 'Vindicator',
+    chassisName: nav.chassisName || 'Vindicator-Class',
+    hudDateStr: nav.hudDateStr || 'AY51725',
+    location: starOrRealm,
+    silenceCount: Number(nav.silenceCount) || 0,
+    silenceTier: Number(nav.silenceTier) || 0,
+    echoLevel: Number(nav.echoLevel) || 0,
+    requiemsRecorded: Number(nav.requiemsRecorded) || 0,
+    requiemsDelivered: Number(nav.requiemsDelivered) || 0,
+    ru: Number(nav.ru) || 0,
+    capturedAt: Date.now(),
+  };
+}
+
+function recordSaveSlotMeta(path, navOverride = null) {
+  const nav = navOverride || (window.__uqmNav?.getNavState?.()) || state.lastNav;
+  const snap = snapshotSaveMetaFromNav(nav);
+  if (!snap || !path) return null;
+  const norm = path.startsWith(CONFIG_DIR) ? path : `${CONFIG_DIR}/${path.replace(/^\/+/, '')}`;
+  state.saveMeta[norm] = snap;
+  saveSaveMeta();
+  return snap;
+}
+
+async function captureUpdatedSaveMetadata() {
+  try {
+    const files = await listIdbfsFiles();
+    const saveFiles = files.filter((f) => f.path.includes('/save/') && !f.path.endsWith('/save'));
+    const nav = (window.__uqmNav?.getNavState?.()) || state.lastNav;
+    let changed = false;
+    for (const f of saveFiles) {
+      const stamp = `${f.timestamp}:${f.size}`;
+      const prev = state.knownSaveMtimes.get(f.path);
+      if (prev !== stamp) {
+        state.knownSaveMtimes.set(f.path, stamp);
+        if (nav && nav.active) {
+          const snap = snapshotSaveMetaFromNav(nav);
+          if (snap) {
+            state.saveMeta[f.path] = snap;
+            changed = true;
+          }
+        }
+      }
+    }
+    if (changed) saveSaveMeta();
+  } catch {
+    // Best-effort rich metadata capture
+  }
+}
+
 async function refreshSavesUI() {
   try {
     const files = await listIdbfsFiles();
     const saveFiles = files.filter((f) => f.path.includes('/save/') && !f.path.endsWith('/save'));
     els.metaSavesCount.textContent = `${saveFiles.length} ${saveFiles.length === 1 ? 'slot' : 'slots'}`;
+    for (const f of saveFiles) {
+      if (!state.knownSaveMtimes.has(f.path)) {
+        state.knownSaveMtimes.set(f.path, `${f.timestamp}:${f.size}`);
+      }
+    }
 
     let totalCacheBytes = 0;
     for (const pkg of state.cachedPackages.values()) totalCacheBytes += pkg.sizeBytes;
@@ -669,15 +768,26 @@ async function refreshSavesUI() {
       const tr = document.createElement('tr');
       const shortName = f.path.replace(`${CONFIG_DIR}/`, '');
       const dateStr = new Date(f.timestamp).toLocaleString();
+      const meta = state.saveMeta[f.path] || state.saveMeta[shortName] || null;
+      const metaHtml = meta
+        ? `<div class="save-slot-meta">
+             <span class="save-meta-badge">${escapeHtml(meta.shipName)} · ${escapeHtml(meta.hudDateStr)}</span>
+             <span class="save-meta-badge muted">${escapeHtml(meta.location)}</span>
+             <span class="save-meta-badge amber">Silence ${meta.silenceCount}/12 · Echo ${meta.echoLevel}/10</span>
+             <span class="save-meta-badge muted">${Number(meta.ru || 0).toLocaleString()} RU</span>
+           </div>`
+        : '';
       tr.innerHTML = `
-        <td><code>${shortName}</code></td>
+        <td><code>${escapeHtml(shortName)}</code>${metaHtml}</td>
         <td>${formatBytes(f.size)}</td>
-        <td>${dateStr}</td>
+        <td>${escapeHtml(dateStr)}</td>
         <td><button class="btn-danger small">Delete</button></td>
       `;
       tr.querySelector('button').onclick = async () => {
         if (!confirm(`Delete save file ${shortName}?`)) return;
         await deleteIdbfsFile(f.path);
+        delete state.saveMeta[f.path];
+        saveSaveMeta();
         await refreshSavesUI();
       };
       els.savesTbody.appendChild(tr);
@@ -847,14 +957,15 @@ function setupIdbfsSyncHook(FS) {
     }
     state.syncInFlight = true;
     state.syncPending = false;
-    FS.syncfs(false, (err) => {
+    FS.syncfs(false, async (err) => {
       state.syncInFlight = false;
       if (err) {
         appendLog(`IndexedDB sync error: ${err}`, true);
         setStatus('error', 'Save sync failed');
       } else {
         setStatus('running', 'Saved to Browser');
-        refreshSavesUI();
+        await captureUpdatedSaveMetadata();
+        await refreshSavesUI();
         setTimeout(() => {
           if (state.running) {
             setStatus('running', els.optStoryExplorer.checked ? 'Story Explorer Active' : 'Pale Door Active');
@@ -922,7 +1033,7 @@ async function launchGame(mode = 'main') {
       voicesData = await ensurePackageInCache(voicesPkg, (loaded, total, fromCache) => {
         const pct = total > 0 ? 56 + Math.round((loaded / total) * 20) : 66;
         showLoading(
-          fromCache ? 'Loading 17-Race Neural AI Voices' : 'Downloading 17-Race Neural AI Voice Pack',
+          fromCache ? 'Loading 19-Race Neural AI Voices' : 'Downloading 19-Race Neural AI Voice Pack',
           `${voicesPkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
           pct
         );
@@ -1194,6 +1305,7 @@ async function exportSavesBackup() {
     app: 'uqm-pale-door',
     exportedAt: new Date().toISOString(),
     configDir: CONFIG_DIR,
+    saveMetadata: state.saveMeta,
     files: files.map((f) => ({
       path: f.path,
       timestamp: f.timestamp,
@@ -1238,6 +1350,10 @@ async function importSavesBackup(file) {
     });
   } finally {
     db.close();
+  }
+  if (parsed.saveMetadata && typeof parsed.saveMetadata === 'object') {
+    state.saveMeta = { ...state.saveMeta, ...parsed.saveMetadata };
+    saveSaveMeta();
   }
   await refreshSavesUI();
 }
@@ -1308,58 +1424,616 @@ function renderWarpGuide(stops) {
     .join('');
 }
 
-function loadAnchors() {
+/* ==================== v0.23 Live Expedition HUD & Shareable Voyage Card ==================== */
+function loadLastVoyage() {
   try {
-    const raw = JSON.parse(localStorage.getItem(ANCHORS_KEY) || '[]');
-    state.anchorsDone = new Set(Array.isArray(raw) ? raw : []);
+    const raw = JSON.parse(localStorage.getItem(LAST_VOYAGE_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      state.lastNav = raw;
+    }
   } catch {
-    state.anchorsDone = new Set();
+    state.lastNav = null;
   }
 }
 
-function saveAnchors() {
+function persistLastVoyage(nav) {
+  if (!nav || !nav.active) return;
+  state.lastNav = nav;
   try {
-    localStorage.setItem(ANCHORS_KEY, JSON.stringify([...state.anchorsDone]));
+    localStorage.setItem(LAST_VOYAGE_KEY, JSON.stringify(nav));
   } catch {
-    // Ignore storage errors
+    // Ignore storage quota errors
   }
 }
 
-function renderAnchorsTracker() {
-  if (!els.anchorsChecklist) return;
-  const doneCount = HARMONIC_ANCHORS.filter((a) => state.anchorsDone.has(a.id)).length;
-  if (els.anchorsTrackerCount) {
-    els.anchorsTrackerCount.textContent = `${doneCount} / ${HARMONIC_ANCHORS.length} Restored`;
+function getEffectiveVoyageNav() {
+  if (state.lastNav && state.lastNav.active) {
+    return { nav: state.lastNav, source: state.running ? 'live' : 'cached' };
   }
-  if (els.anchorsProgressFill) {
-    els.anchorsProgressFill.style.width = `${Math.round((doneCount / HARMONIC_ANCHORS.length) * 100)}%`;
-  }
-  els.anchorsChecklist.innerHTML = HARMONIC_ANCHORS.map((a) => {
-    const done = state.anchorsDone.has(a.id);
-    return `
-      <li>
-        <label class="anchor-item ${done ? 'done' : ''}">
-          <input type="checkbox" data-anchor-id="${escapeHtml(a.id)}" ${done ? 'checked' : ''} />
-          <span class="anchor-item-copy">
-            <span class="anchor-item-title">${escapeHtml(a.title)}</span>
-            <span class="anchor-item-sub">${escapeHtml(a.sub)}</span>
-          </span>
-        </label>
-      </li>`;
-  }).join('');
+  return {
+    nav: {
+      active: false,
+      shipName: 'Vindicator',
+      chassisName: 'Vindicator-Class',
+      hudDateStr: 'AY51725.001',
+      curStarName: 'Lantern Prime',
+      realm: 'system',
+      shipX: 1752,
+      shipY: 1450,
+      ru: 0,
+      echoLevel: 1,
+      silenceCount: 0,
+      silenceTier: 0,
+      riftStrain: 0,
+      requiemsRecorded: 0,
+      requiemsDelivered: 0,
+      strippedStars: 0,
+      chorusResonance: false,
+      eldersChoice: 0,
+      mirrorClues: 0,
+      mirrorAllied: false,
+      taaloMet: false,
+      taaloUrquanHealed: false,
+      precursorMet: false,
+      laleelRelicShown: false,
+      jammerDecoded: false,
+      unlockedEndingsMask: 0,
+      endingChoice: 0,
+      tethersBroken: 0,
+      alliesCount: 0,
+      wondersFound: 0,
+      krellTechCount: 0,
+      unlockedChassisCount: 1,
+      activeInterlude: 0,
+      lastSilenceAlert: '',
+    },
+    source: 'standby',
+  };
+}
 
-  els.anchorsChecklist.querySelectorAll('input[data-anchor-id]').forEach((cb) => {
-    cb.addEventListener('change', () => {
-      const id = cb.dataset.anchorId;
-      if (cb.checked) state.anchorsDone.add(id);
-      else state.anchorsDone.delete(id);
-      saveAnchors();
-      renderAnchorsTracker();
-    });
+function describeEchoProfile(echo, chorusResonance) {
+  const e = Number(echo) || 0;
+  let base;
+  if (e <= 1) base = 'Ghost Stealth — QS Rift Strain Paused';
+  else if (e <= 3) base = 'Low Echo — 1 Dark Star per 8 QS Jumps';
+  else if (e <= 5) base = 'Balanced Echo — 1 Dark Star per 4 QS Jumps';
+  else base = 'Loud Echo — 1 Dark Star per 2 QS Jumps!';
+  return chorusResonance ? `${base} (Chorus -1)` : base;
+}
+
+function describeSilenceTier(tier, strain) {
+  const t = Number(tier) || 0;
+  const s = Number(strain) || 0;
+  const labels = ['Tier 0 Quiet', 'Tier 1 Rising', 'Tier 2 Dimming', 'Tier 3 Critical'];
+  return `${labels[Math.min(3, Math.max(0, t))]} · Rift Strain ${s}/8`;
+}
+
+function describeEldersOutcome(code) {
+  if (code === 1) return { label: 'Veshari Elders: Songs Preserved', cls: 'good' };
+  if (code === 2) return { label: 'Veshari Elders: Quiet Hush', cls: 'gold' };
+  return { label: 'Veshari Elders: Unmet', cls: '' };
+}
+
+function describeEndingName(choiceId) {
+  const def = ENDING_DEFS.find((d) => d.id === Number(choiceId));
+  return def ? def.name : 'Expedition In Progress';
+}
+
+function renderExpeditionHud(navOverride = null, force = false) {
+  if (!els.expeditionHud) return;
+  const eff = navOverride ? { nav: navOverride, source: state.running && navOverride.active ? 'live' : 'cached' } : getEffectiveVoyageNav();
+  const n = eff.nav;
+  const digest = JSON.stringify([
+    eff.source,
+    n.shipName,
+    n.chassisName,
+    n.hudDateStr,
+    n.curStarName,
+    n.realm,
+    n.ru,
+    n.echoLevel,
+    n.silenceCount,
+    n.silenceTier,
+    n.riftStrain,
+    n.requiemsRecorded,
+    n.requiemsDelivered,
+    n.strippedStars,
+    n.chorusResonance,
+    n.eldersChoice,
+    n.mirrorClues,
+    n.mirrorAllied,
+    n.taaloMet,
+    n.taaloUrquanHealed,
+    n.precursorMet,
+    n.jammerDecoded,
+    n.laleelRelicShown,
+    n.wondersFound,
+    n.unlockedEndingsMask,
+    n.endingChoice,
+    n.lastSilenceAlert,
+  ]);
+  if (!force && digest === state.lastHudDigest) return;
+  state.lastHudDigest = digest;
+
+  const loc = n.curStarName || (n.realm ? n.realm.toUpperCase() : 'HyperSpace');
+  if (els.hudShipTitle) {
+    els.hudShipTitle.textContent = `${n.shipName || 'Vindicator'} · ${n.chassisName || 'Vindicator-Class'}`;
+  }
+  if (els.hudLiveBadge) {
+    els.hudLiveBadge.textContent = eff.source === 'live' ? 'LIVE' : eff.source === 'cached' ? 'LAST VOYAGE' : 'STANDBY';
+    els.hudLiveBadge.className = `exp-live-badge ${eff.source === 'live' ? 'live' : eff.source === 'cached' ? 'cached' : ''}`;
+  }
+  if (els.hudShipSub) {
+    els.hudShipSub.textContent =
+      eff.source === 'standby'
+        ? 'Launch a campaign to stream live Echo, Moral Clock & Investigation leads.'
+        : `${n.hudDateStr || 'AY51725'} · ${loc} · ${Number(n.ru || 0).toLocaleString()} RU · Allies ${n.alliesCount || 0}/7`;
+  }
+
+  const echo = Math.max(0, Math.min(10, Number(n.echoLevel) || 0));
+  const silence = Math.max(0, Math.min(12, Number(n.silenceCount) || 0));
+  if (els.hudEchoVal) els.hudEchoVal.textContent = `${echo} / 10`;
+  if (els.hudEchoBar) els.hudEchoBar.style.width = `${Math.round((echo / 10) * 100)}%`;
+  if (els.hudEchoNote) els.hudEchoNote.textContent = describeEchoProfile(echo, Boolean(n.chorusResonance));
+
+  if (els.hudSilenceVal) els.hudSilenceVal.textContent = `${silence} / 12 Dark`;
+  if (els.hudSilenceBar) els.hudSilenceBar.style.width = `${Math.round((silence / 12) * 100)}%`;
+  if (els.hudSilenceNote) els.hudSilenceNote.textContent = describeSilenceTier(n.silenceTier, n.riftStrain);
+
+  if (els.hudSilenceAlert) {
+    if (n.lastSilenceAlert) {
+      els.hudSilenceAlert.textContent = `⚠ ${n.lastSilenceAlert}`;
+      els.hudSilenceAlert.classList.remove('hidden');
+    } else {
+      els.hudSilenceAlert.classList.add('hidden');
+    }
+  }
+
+  if (els.hudChipRequiems) {
+    const rec = Number(n.requiemsRecorded) || 0;
+    const deliv = Number(n.requiemsDelivered) || 0;
+    els.hudChipRequiems.textContent = n.chorusResonance
+      ? `Requiems: ${rec} rec · ${deliv} deliv · Chorus -1`
+      : `Requiems: ${rec} rec · ${deliv} deliv`;
+    els.hudChipRequiems.className = `exp-chip ${n.chorusResonance || deliv > 0 ? 'good' : ''}`;
+  }
+  if (els.hudChipScars) {
+    const scars = Number(n.strippedStars) || 0;
+    els.hudChipScars.textContent = scars > 0 ? `Strip-Mine Scars: ${scars} (+${Math.min(3, scars)} Echo)` : 'Strip-Mine Scars: 0';
+    els.hudChipScars.className = `exp-chip ${scars > 0 ? 'warn' : ''}`;
+  }
+  if (els.hudChipElders) {
+    const eld = describeEldersOutcome(Number(n.eldersChoice) || 0);
+    els.hudChipElders.textContent = eld.label;
+    els.hudChipElders.className = `exp-chip ${eld.cls}`;
+  }
+
+  if (els.hudLeadsGrid) {
+    const leads = [
+      { label: `Mirror Clues ${n.mirrorClues || 0}/5`, done: (n.mirrorClues || 0) >= 3 || Boolean(n.mirrorAllied) },
+      { label: n.mirrorAllied ? 'Mirror Wingman ✓' : 'Mirror Wingman', done: Boolean(n.mirrorAllied) },
+      { label: n.taaloMet ? 'Living Taalo ✓' : 'Living Taalo', done: Boolean(n.taaloMet) },
+      { label: n.taaloUrquanHealed ? 'Taalo–Ur-Quan Healed ✓' : 'Taalo–Ur-Quan', done: Boolean(n.taaloUrquanHealed) },
+      { label: n.precursorMet ? 'Archon Vael-Orr ✓' : 'Last Precursor', done: Boolean(n.precursorMet) },
+      { label: n.jammerDecoded ? 'Jammer Decoded ✓' : 'Static Jammer', done: Boolean(n.jammerDecoded) },
+      { label: n.laleelRelicShown ? 'Laleel Signet ✓' : 'Laleel Signet', done: Boolean(n.laleelRelicShown) },
+      { label: `Wonders ${n.wondersFound || 0}/26`, done: (n.wondersFound || 0) >= 2 },
+    ];
+    els.hudLeadsGrid.innerHTML = leads
+      .map((l) => `<span class="exp-lead-pill ${l.done ? 'done' : ''}">${escapeHtml(l.label)}</span>`)
+      .join('');
+  }
+
+  const mask = Number(n.unlockedEndingsMask) || 0;
+  const chosen = Number(n.endingChoice) || 0;
+  const unlockedCount = ENDING_DEFS.filter((d) => (mask & d.mask) !== 0).length;
+  if (els.hudEndingsCount) {
+    els.hudEndingsCount.textContent = `(${unlockedCount} / 4)`;
+  }
+  if (els.hudEndingsGrid) {
+    els.hudEndingsGrid.innerHTML = ENDING_DEFS.map((d) => {
+      const unlocked = (mask & d.mask) !== 0;
+      const isChosen = chosen === d.id;
+      const badge = isChosen ? 'CHOSEN' : unlocked ? 'READY' : 'LOCKED';
+      return `<div class="exp-ending-pill ${unlocked ? 'unlocked' : ''} ${isChosen ? 'chosen' : ''}">
+        <span>${escapeHtml(d.name)}</span>
+        <span style="font-family:var(--font-mono);font-size:0.64rem;opacity:0.85;">${badge}</span>
+      </div>`;
+    }).join('');
+  }
+}
+
+function buildVoyageTextSummary(navOverride = null) {
+  const { nav: n } = navOverride ? { nav: navOverride } : getEffectiveVoyageNav();
+  const mask = Number(n.unlockedEndingsMask) || 0;
+  const unlockedCount = ENDING_DEFS.filter((d) => (mask & d.mask) !== 0).length;
+  const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
+  const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
+  return [
+    `UQM: Beyond the Pale Door (v0.23 · Seed 215908) — Voyage Ledger`,
+    `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
+    `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
+    `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
+    `Requiems: ${n.requiemsRecorded || 0} recorded / ${n.requiemsDelivered || 0} delivered · Strip-Mine Scars: ${n.strippedStars || 0} · ${eld}`,
+    `Fleet & Lore: Mirror ${n.mirrorAllied ? 'Wingman Allied' : `${n.mirrorClues || 0}/5 clues`} · Taalo ${n.taaloUrquanHealed ? 'Reunited' : n.taaloMet ? 'Discovered' : 'Unmet'} · Precursor ${n.precursorMet ? 'Met' : 'Unmet'} · Allies ${n.alliesCount || 0}/7 · Wonders ${n.wondersFound || 0}/26`,
+    `Play free in-browser: https://uqm-web-new.web.app`,
+  ].join('\n');
+}
+
+function renderVoyageCardCanvas(navOverride = null) {
+  const canvas = els.voyageCardCanvas;
+  if (!canvas) return null;
+  const { nav: n, source } = navOverride
+    ? { nav: navOverride, source: 'live' }
+    : getEffectiveVoyageNav();
+  const ctx = canvas.getContext('2d');
+  const W = 1200;
+  const H = 675;
+  canvas.width = W;
+  canvas.height = H;
+
+  // 1. Deep cosmos gradient background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#040912');
+  bg.addColorStop(0.55, '#091626');
+  bg.addColorStop(1, '#0d1424');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle nebula glow accents
+  const glowA = ctx.createRadialGradient(230, 170, 10, 230, 170, 360);
+  glowA.addColorStop(0, 'rgba(98, 223, 208, 0.16)');
+  glowA.addColorStop(1, 'rgba(98, 223, 208, 0)');
+  ctx.fillStyle = glowA;
+  ctx.fillRect(0, 0, W, H);
+
+  const glowB = ctx.createRadialGradient(970, 480, 10, 970, 480, 380);
+  glowB.addColorStop(0, 'rgba(230, 179, 90, 0.15)');
+  glowB.addColorStop(1, 'rgba(230, 179, 90, 0)');
+  ctx.fillStyle = glowB;
+  ctx.fillRect(0, 0, W, H);
+
+  // Deterministic seeded starfield
+  let seed = 215908;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < 145; i++) {
+    const x = rand() * W;
+    const y = rand() * H;
+    const r = 0.6 + rand() * 1.5;
+    const a = 0.18 + rand() * 0.6;
+    ctx.fillStyle = i % 7 === 0 ? `rgba(98,223,208,${a})` : i % 11 === 0 ? `rgba(230,179,90,${a})` : `rgba(226,241,246,${a})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Astrolabe hairline rings in background
+  ctx.save();
+  ctx.strokeStyle = 'rgba(98, 223, 208, 0.08)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(310, 380, 195, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(310, 380, 138, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Outer Precursor-gold & cyan double frame
+  ctx.strokeStyle = 'rgba(230, 179, 90, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = 'rgba(98, 223, 208, 0.25)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(32, 32, W - 64, H - 64);
+
+  // Corner reticles
+  const corners = [
+    [24, 24, 1, 1],
+    [W - 24, 24, -1, 1],
+    [24, H - 24, 1, -1],
+    [W - 24, H - 24, -1, -1],
+  ];
+  ctx.strokeStyle = '#62dfd0';
+  ctx.lineWidth = 3;
+  for (const [cx, cy, dx, dy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + dy * 22);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx + dx * 22, cy);
+    ctx.stroke();
+  }
+
+  // Top Header Strip
+  ctx.fillStyle = '#62dfd0';
+  ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.23  ·  SEED 215908', 56, 68);
+
+  const dateText = `${n.hudDateStr || 'AY51725.001'}  ·  ${(n.curStarName || n.realm || 'STILLNESS FRONTIER').toUpperCase()}`;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#e6b35a';
+  ctx.font = '700 15px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(dateText, W - 56, 68);
+  ctx.textAlign = 'left';
+
+  // Ship Name + Chassis Title
+  ctx.fillStyle = '#f2fbff';
+  ctx.font = '800 44px Inter, -apple-system, sans-serif';
+  ctx.fillText(`FLAGSHIP ${(n.shipName || 'Vindicator').toUpperCase()}`, 56, 124);
+
+  ctx.fillStyle = '#9bb7c3';
+  ctx.font = '600 19px Inter, -apple-system, sans-serif';
+  ctx.fillText(
+    `${n.chassisName || 'Vindicator-Class'}  ·  ${Number(n.ru || 0).toLocaleString()} RU  ·  ${n.krellTechCount || 0}/13 Krell Modules  ·  ${n.unlockedChassisCount || 1}/4 Hulls`,
+    56,
+    156
+  );
+
+  // Top-right Ending Seal Badge
+  const mask = Number(n.unlockedEndingsMask) || 0;
+  const unlockedCount = ENDING_DEFS.filter((d) => (mask & d.mask) !== 0).length;
+  const chosenEnding = describeEndingName(n.endingChoice);
+  const pillX = W - 360;
+  const pillY = 88;
+  ctx.fillStyle = Number(n.endingChoice) > 0 ? 'rgba(230, 179, 90, 0.16)' : 'rgba(98, 223, 208, 0.12)';
+  ctx.strokeStyle = Number(n.endingChoice) > 0 ? '#e6b35a' : 'rgba(98, 223, 208, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(pillX, pillY, 304, 72, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#9bb7c3';
+  ctx.font = '700 12px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(Number(n.endingChoice) > 0 ? 'FINAL VERDICT SEALED' : 'CAMPAIGN STATUS', pillX + 16, pillY + 24);
+  ctx.fillStyle = Number(n.endingChoice) > 0 ? '#fde68a' : '#62dfd0';
+  ctx.font = '800 22px Inter, -apple-system, sans-serif';
+  ctx.fillText(chosenEnding, pillX + 16, pillY + 52);
+
+  // Horizontal divider
+  ctx.strokeStyle = 'rgba(130, 198, 210, 0.24)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(56, 180);
+  ctx.lineTo(W - 56, 180);
+  ctx.stroke();
+
+  // LEFT PANEL: Moral Clock 12-Star Constellation & Hull Echo
+  const lx = 56;
+  const ly = 204;
+  const lw = 510;
+  const lh = 382;
+  ctx.fillStyle = 'rgba(7, 15, 25, 0.78)';
+  ctx.strokeStyle = 'rgba(98, 223, 208, 0.25)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(lx, ly, lw, lh, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  const silenceCount = Math.max(0, Math.min(12, Number(n.silenceCount) || 0));
+  const sparedCount = 12 - silenceCount;
+  const echoLevel = Math.max(0, Math.min(10, Number(n.echoLevel) || 0));
+
+  ctx.fillStyle = '#62dfd0';
+  ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText('MORAL CLOCK · FRONTIER CONSTELLATION', lx + 22, ly + 32);
+
+  ctx.fillStyle = '#f2fbff';
+  ctx.font = '800 28px Inter, -apple-system, sans-serif';
+  ctx.fillText(`${sparedCount} / 12 Stars Spared`, lx + 22, ly + 68);
+
+  ctx.fillStyle = silenceCount >= 6 ? '#fca5a5' : '#9bb7c3';
+  ctx.font = '600 14px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(`${describeSilenceTier(n.silenceTier, n.riftStrain)}`, lx + 22, ly + 92);
+
+  // Draw 12 frontier stars in a balanced 2x6 constellation grid
+  for (let i = 0; i < 12; i++) {
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    const sx = lx + 56 + col * 80;
+    const sy = ly + 142 + row * 68;
+    const isDark = i < silenceCount;
+    if (isDark) {
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sx - 6, sy - 6);
+      ctx.lineTo(sx + 6, sy + 6);
+      ctx.moveTo(sx + 6, sy - 6);
+      ctx.lineTo(sx - 6, sy + 6);
+      ctx.stroke();
+    } else {
+      const sg = ctx.createRadialGradient(sx, sy, 1, sx, sy, 18);
+      sg.addColorStop(0, '#fff7dc');
+      sg.addColorStop(0.45, 'rgba(98, 223, 208, 0.85)');
+      sg.addColorStop(1, 'rgba(98, 223, 208, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Hull Echo Meter inside Left Panel
+  ctx.fillStyle = '#e6b35a';
+  ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(`SA-MATRA HULL ECHO : ${echoLevel} / 10`, lx + 22, ly + 278);
+
+  const barX = lx + 22;
+  const barY = ly + 292;
+  const barW = lw - 44;
+  ctx.fillStyle = 'rgba(255,255,255,0.09)';
+  ctx.beginPath();
+  ctx.roundRect(barX, barY, barW, 14, 7);
+  ctx.fill();
+
+  const echoGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+  echoGrad.addColorStop(0, '#62dfd0');
+  echoGrad.addColorStop(0.55, '#e6b35a');
+  echoGrad.addColorStop(1, '#e26d6d');
+  ctx.fillStyle = echoGrad;
+  ctx.beginPath();
+  ctx.roundRect(barX, barY, Math.max(12, Math.round((echoLevel / 10) * barW)), 14, 7);
+  ctx.fill();
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 14px Inter, -apple-system, sans-serif';
+  ctx.fillText(describeEchoProfile(echoLevel, Boolean(n.chorusResonance)), lx + 22, ly + 332);
+
+  const reqText = n.chorusResonance
+    ? `Requiems: ${n.requiemsRecorded || 0} rec · ${n.requiemsDelivered || 0} deliv · CHORUS RESONANCE ACTIVE`
+    : `Requiems: ${n.requiemsRecorded || 0} rec · ${n.requiemsDelivered || 0} deliv · Strip-Mine Scars: ${n.strippedStars || 0}`;
+  ctx.fillStyle = n.chorusResonance ? '#6ee7b7' : '#9bb7c3';
+  ctx.font = '600 13px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(reqText, lx + 22, ly + 360);
+
+  // RIGHT PANEL: Campaign Choices, Allies & Endings Ledger
+  const rx = 590;
+  const ry = 204;
+  const rw = W - rx - 56;
+  const rh = 382;
+  ctx.fillStyle = 'rgba(7, 15, 25, 0.78)';
+  ctx.strokeStyle = 'rgba(230, 179, 90, 0.28)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(rx, ry, rw, rh, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#e6b35a';
+  ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText('CAMPAIGN CHRONICLE & FACTION VERDICTS', rx + 22, ry + 32);
+
+  const eldOutcome =
+    n.eldersChoice === 1
+      ? 'Persuaded via Mycelid Archive (Songs Preserved)'
+      : n.eldersChoice === 2
+        ? 'Quiet Hush Respected at Bell-Spire'
+        : 'Unresolved';
+  const rows = [
+    ['Grieving Veshari Elders', eldOutcome, n.eldersChoice > 0],
+    ['Phase-Silver Mirror Wingman', n.mirrorAllied ? 'Allied in Under-Space Fleet' : `${n.mirrorClues || 0} / 5 Mirror Clues Traced`, Boolean(n.mirrorAllied)],
+    ['Living Taalo & Ur-Quan', n.taaloUrquanHealed ? '20,000-Year Wound Healed' : n.taaloMet ? 'Living Taalo Enclave Met' : 'Uncharted behind Crystal Shield', Boolean(n.taaloMet)],
+    ['Last Living Precursor', n.precursorMet ? 'Archon Vael-Orr — Accord Sealed' : 'Unmet in Under-Space', Boolean(n.precursorMet)],
+    ['Static Cult & Lantern', `${n.jammerDecoded ? 'Lullaby Decoded' : 'Jammer Active'} · ${n.laleelRelicShown ? 'Laleel Signet Shown' : 'Warden Unconfronted'}`, Boolean(n.jammerDecoded || n.laleelRelicShown)],
+    ['Drift Coalition & Wonders', `${n.alliesCount || 0} / 7 Allies · ${n.wondersFound || 0} / 26 Wonders · ${n.tethersBroken || 0} / 3 Tethers`, (n.alliesCount || 0) >= 3 || (n.wondersFound || 0) >= 2],
+  ];
+
+  let curY = ry + 66;
+  for (const [k, v, lit] of rows) {
+    ctx.fillStyle = '#6f8b98';
+    ctx.font = '700 11px "JetBrains Mono", Menlo, monospace';
+    ctx.fillText(k.toUpperCase(), rx + 22, curY);
+    ctx.fillStyle = lit ? '#e7f3f6' : '#94a3b8';
+    ctx.font = '600 16px Inter, -apple-system, sans-serif';
+    ctx.fillText(v, rx + 22, curY + 20);
+    curY += 44;
+  }
+
+  // Unlocked Endings Strip inside Right Panel
+  ctx.fillStyle = '#62dfd0';
+  ctx.font = '700 12px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(`EARNED ENDINGS (${unlockedCount} / 4)`, rx + 22, ry + 334);
+
+  const chipW = (rw - 44 - 18) / 4;
+  ENDING_DEFS.forEach((d, idx) => {
+    const cx = rx + 22 + idx * (chipW + 6);
+    const cy = ry + 344;
+    const unlocked = (mask & d.mask) !== 0;
+    const chosen = Number(n.endingChoice) === d.id;
+    ctx.fillStyle = chosen ? 'rgba(98, 223, 208, 0.24)' : unlocked ? 'rgba(230, 179, 90, 0.16)' : 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = chosen ? '#62dfd0' : unlocked ? '#e6b35a' : 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(cx, cy, chipW, 24, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = unlocked ? '#fff6dc' : '#6f8b98';
+    ctx.font = '700 11px "JetBrains Mono", Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.short.toUpperCase(), cx + chipW / 2, cy + 16);
   });
+  ctx.textAlign = 'left';
+
+  // Footer Signature Bar
+  ctx.fillStyle = '#6f8b98';
+  ctx.font = '600 13px "JetBrains Mono", Menlo, monospace';
+  ctx.fillText(
+    `COORDS (${((n.shipX || 0) / 10).toFixed(1)} : ${((n.shipY || 0) / 10).toFixed(1)})  ·  TELEMETRY: ${source.toUpperCase()}`,
+    56,
+    H - 46
+  );
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#62dfd0';
+  ctx.fillText('PLAY FREE IN BROWSER  ·  uqm-web-new.web.app', W - 56, H - 46);
+  ctx.textAlign = 'left';
+
+  return canvas.toDataURL('image/png');
 }
 
-function selectChapter(chapNum, syncAnchors = true) {
+function openVoyageCard(navOverride = null) {
+  if (!els.voyageCardModal) return;
+  els.warpDrawer?.classList.add('hidden');
+  const fresh = navOverride || (window.__uqmNav?.getNavState?.()) || state.lastNav;
+  if (fresh && fresh.active) persistLastVoyage(fresh);
+  renderVoyageCardCanvas(fresh && fresh.active ? fresh : null);
+  if (els.voyageCardStatus) {
+    const { source, nav } = fresh && fresh.active ? { source: 'live', nav: fresh } : getEffectiveVoyageNav();
+    els.voyageCardStatus.textContent =
+      source === 'live'
+        ? `Live flagship snapshot: ${nav.shipName || 'Vindicator'} · ${nav.hudDateStr || 'AY51725'} · Silence ${nav.silenceCount || 0}/12 · Echo ${nav.echoLevel || 0}/10`
+        : source === 'cached'
+          ? `Last voyage snapshot: ${nav.shipName || 'Vindicator'} · ${nav.hudDateStr || 'AY51725'}`
+          : 'Preview card — launch a campaign to populate live flagship telemetry.';
+  }
+  els.voyageCardModal.classList.remove('hidden');
+}
+
+function closeVoyageCard() {
+  if (!els.voyageCardModal) return;
+  els.voyageCardModal.classList.add('hidden');
+  if (state.running) els.gameCanvas.focus();
+}
+
+function downloadVoyageCardPng() {
+  const dataUrl = renderVoyageCardCanvas();
+  if (!dataUrl) return;
+  const { nav } = getEffectiveVoyageNav();
+  const slug = String(nav.shipName || 'vindicator')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'vindicator';
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = `pale-door-voyage-${slug}-${new Date().toISOString().slice(0, 10)}.png`;
+  a.click();
+  if (els.voyageCardStatus) {
+    els.voyageCardStatus.textContent = 'Downloaded 1200 × 675 Voyage Ledger Card PNG!';
+  }
+}
+
+async function copyVoyageSummary() {
+  const text = buildVoyageTextSummary();
+  try {
+    await navigator.clipboard.writeText(text);
+    if (els.voyageCardStatus) els.voyageCardStatus.textContent = 'Voyage chronicle summary copied to clipboard!';
+  } catch {
+    if (els.voyageCardStatus) els.voyageCardStatus.textContent = 'Clipboard unavailable — use Download PNG instead.';
+  }
+}
+
+function selectChapter(chapNum) {
   const chap = CHAPTER_PRESETS[chapNum] ? Number(chapNum) : 1;
   state.selectedChapter = chap;
   const preset = CHAPTER_PRESETS[chap];
@@ -1374,16 +2048,13 @@ function selectChapter(chapNum, syncAnchors = true) {
   if (els.btnLaunchMain) {
     els.btnLaunchMain.textContent = preset.cta;
   }
-  if (syncAnchors && chap > 1) {
-    for (const id of preset.anchorsCompleted) state.anchorsDone.add(id);
-    saveAnchors();
-    renderAnchorsTracker();
-  }
 }
 
 async function openWarpDrawer() {
   syncExplorerUI(els.optStoryExplorer.checked);
-  renderAnchorsTracker();
+  const fresh = window.__uqmNav?.getNavState?.();
+  if (fresh && fresh.active) persistLastVoyage(fresh);
+  renderExpeditionHud(null, true);
   els.warpDrawer.classList.remove('hidden');
   try {
     const data = await loadStoryData();
@@ -1817,14 +2488,19 @@ function setupEventHandlers() {
   els.chapterPills?.querySelectorAll('.chapter-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       const chap = Number(btn.dataset.chapter) || 1;
-      selectChapter(chap, true);
+      selectChapter(chap);
     });
   });
 
-  els.btnResetAnchors?.addEventListener('click', () => {
-    state.anchorsDone.clear();
-    saveAnchors();
-    renderAnchorsTracker();
+  // Shareable Voyage Ledger Card (PNG) triggers
+  els.btnVoyageCard?.addEventListener('click', () => openVoyageCard());
+  els.btnHudVoyageCard?.addEventListener('click', () => openVoyageCard());
+  els.btnEpilogueVoyageCard?.addEventListener('click', () => openVoyageCard());
+  els.btnCloseVoyageCard?.addEventListener('click', closeVoyageCard);
+  els.btnDownloadVoyagePng?.addEventListener('click', downloadVoyageCardPng);
+  els.btnCopyVoyageSummary?.addEventListener('click', copyVoyageSummary);
+  els.voyageCardModal?.addEventListener('click', (e) => {
+    if (e.target === els.voyageCardModal) closeVoyageCard();
   });
 
   els.btnAudio.addEventListener('click', () => {
@@ -2008,6 +2684,16 @@ function setupLiveNavBridge(mod) {
 
   function pushNavSnapshot() {
     const data = getNavState();
+    if (data && data.active) {
+      persistLastVoyage(data);
+    }
+    if (els.warpDrawer && !els.warpDrawer.classList.contains('hidden')) {
+      renderExpeditionHud(data && data.active ? data : null, false);
+    }
+    if (els.epilogueCardToast) {
+      const inEpilogue = Boolean(data && data.active && Number(data.activeInterlude) >= 121);
+      els.epilogueCardToast.classList.toggle('hidden', !inEpilogue);
+    }
     const payload = { type: 'nav-state', data };
     try {
       localStorage.setItem(LIVE_NAV_KEY, JSON.stringify({ ts: Date.now(), data }));
@@ -2065,6 +2751,14 @@ function setupLiveNavBridge(mod) {
     toggleMarker: (idx) => mod.ccall('pd12_toggle_star_marker', 'number', ['number'], [idx]),
     openAtlas: () => window.__uqmAtlasDrawer?.open?.(),
     closeAtlas: () => window.__uqmAtlasDrawer?.close?.(),
+    openExpeditionHud: () => openWarpDrawer(),
+    closeExpeditionHud: () => closeWarpDrawer(),
+    openVoyageCard: (navOv) => openVoyageCard(navOv),
+    closeVoyageCard: () => closeVoyageCard(),
+    renderVoyageCardDataUrl: (navOv) => renderVoyageCardCanvas(navOv),
+    getSaveMeta: () => ({ ...state.saveMeta }),
+    recordSaveMeta: (slotPath, navOv) => recordSaveSlotMeta(slotPath, navOv),
+    refreshSavesUI: () => refreshSavesUI(),
   };
 }
 
@@ -2112,6 +2806,8 @@ function setupAutotestBridge(mod) {
     HAIL_PRECURSOR: 27,
     SET_PD8_FLAG: 28,
     STARMAP_ACTION: 29,
+    SIM_RIFT_JUMP: 30,
+    START_TETHER: 31,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -2201,6 +2897,8 @@ function setupAutotestBridge(mod) {
     hailPrecursor: () => exec(TCMD.HAIL_PRECURSOR),
     setPd8Flag: (mask, val = 1) => exec(TCMD.SET_PD8_FLAG, mask, val),
     starmapAction: (action, arg = 0) => exec(TCMD.STARMAP_ACTION, action, arg),
+    simRiftJump: (isUnderSpace = 0) => exec(TCMD.SIM_RIFT_JUMP, isUnderSpace),
+    startTether: (tetherId = 1) => exec(TCMD.START_TETHER, tetherId),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;
@@ -2230,7 +2928,7 @@ function setupAutotestBridge(mod) {
         <button data-act="static" class="btn-ghost small">Warp [STATIC]</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders, Taalo &amp; Precursor (v0.21):</span>
+        <span style="color:#67e8f9;font-weight:600;margin-right:2px;">Wonders, Taalo &amp; Precursor (v0.23):</span>
         <button data-act="taalo" class="btn-ghost small">Living Taalo (Eta Ephemeris)</button>
         <button data-act="precursor" class="btn-ghost small">Hail Last Precursor</button>
         <button data-act="diamond" class="btn-ghost small">Diamond World #0</button>
@@ -2303,6 +3001,7 @@ function setupAutotestBridge(mod) {
       const fuelStr = `${((st.fuel || 0) / 100).toFixed(1)}/${((st.fuelCap || 0) / 100).toFixed(0)}`;
       const modes = [
         st.activeInterlude > 0 && `INTERLUDE-${st.activeInterlude}`,
+        st.inRequiemModal && 'REQUIEM-MODAL',
         st.inBattle && 'BATTLE',
         st.inLander && 'LANDER',
         st.inEncounter && 'ENCOUNTER',
@@ -2319,7 +3018,8 @@ function setupAutotestBridge(mod) {
       hud.textContent =
         `[${modes}] Star: ${st.starName || '-'} (${(st.starX / 10).toFixed(1)}, ${(st.starY / 10).toFixed(1)}) | Date: ${st.hudDateStr || '-'} | ` +
         `Ship: ${st.shipName || 'Vindicator'} (${st.activeChassisName || 'Vindicator-Class'}, ${st.unlockedChassisCount || 1}/4) | Fuel: ${fuelStr} | RU: ${st.ru} | Cr: ${st.melnormeCredits || 0}\n` +
-        `Mirror: ${st.mirrorClues || 0}/5${st.mirrorAllied ? ' [WINGMAN]' : ''} | Taalo: ${st.taaloMet ? (st.taaloUrquanHealed ? 'REUNITED' : 'STONE') : '-'} | Precursor: ${st.precursorMet ? 'ACCORD' : '-'} | EndMask: ${st.unlockedEndingsMask ?? '-'} | ` +
+        `Silence: ${st.silenceCount || 0}/12 (T${st.silenceTier || 0}, Strain ${st.riftStrain || 0}/8) | Requiems: ${st.requiemsRecorded || 0}/${st.requiemsDelivered || 0}${st.chorusResonance ? ' [CHORUS -1]' : ''} | Scars: ${st.strippedStars || 0} | Elders: ${st.eldersChoice || 0}\n` +
+        `Mirror: ${st.mirrorClues || 0}/5${st.mirrorAllied ? ` [WINGMAN x${st.mirrorWingmanCount || 0}]` : ''} | Taalo: ${st.taaloMet ? (st.taaloUrquanHealed ? 'REUNITED' : 'STONE') : '-'} | Precursor: ${st.precursorMet ? 'ACCORD' : '-'} | EndMask: ${st.unlockedEndingsMask ?? '-'} | ` +
         `Tech: ${st.krellTechCount || 0}/13 | Echo: ${st.echoLevel || 0}/10 [${stealthTag}] | Banner: "${st.lastSISMessage || ''}"` +
         (st.responses?.length ? `\nResponses: ${st.responses.map((r, i) => `[${i}] ${r}`).join('  |  ')}` : '');
     }, 350);
@@ -2333,10 +3033,25 @@ async function init() {
 
   loadSettings();
   loadExtraAddons();
-  loadAnchors();
+  loadSaveMeta();
+  loadLastVoyage();
   setupEventHandlers();
-  selectChapter(1, false);
-  renderAnchorsTracker();
+  selectChapter(1);
+  renderExpeditionHud(null, true);
+
+  // Pre-launch nav/HUD helper stub (enhanced by setupLiveNavBridge once WASM boots)
+  window.__uqmNav = {
+    getNavState: () => state.lastNav || { active: false },
+    openExpeditionHud: () => openWarpDrawer(),
+    closeExpeditionHud: () => closeWarpDrawer(),
+    openVoyageCard: (navOv) => openVoyageCard(navOv),
+    closeVoyageCard: () => closeVoyageCard(),
+    renderVoyageCardDataUrl: (navOv) => renderVoyageCardCanvas(navOv),
+    getSaveMeta: () => ({ ...state.saveMeta }),
+    recordSaveMeta: (slotPath, navOv) => recordSaveSlotMeta(slotPath, navOv),
+    refreshSavesUI: () => refreshSavesUI(),
+  };
+
   setupTouchControls();
   startStarfield();
   updateGamepadStatus();

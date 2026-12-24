@@ -869,7 +869,12 @@ ArilouSpaceTransition (void)
 	{
 		PD5_CLR (PD5_ENTERING_UNDERSPACE);
 		PD5_SET (PD5_IN_UNDERSPACE);
-		PD5_OnRiftJumpSilenceCheck (TRUE);
+		if (PD5_OnRiftJumpSilenceCheck (TRUE))
+		{
+			const char *alert = PD13_CheckSilenceTierAlert ();
+			if (alert)
+				DrawSISMessage (alert);
+		}
 		SET_GAME_STATE (PORTAL_COUNTER, 0);
 		SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
 		/* Spawn right near the Under-Space Return Rift (500.0 : 482.0) */
@@ -881,9 +886,14 @@ ArilouSpaceTransition (void)
 
 	if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 	{
-		// From HyperSpace to QuasiSpace — Moral Clock: repeated portal tears slowly dim frontier stars
+		// From HyperSpace to QuasiSpace — Moral Clock: Echo-weighted portal strain dims frontier stars
 		PD5_CLR (PD5_IN_UNDERSPACE);
-		PD5_OnRiftJumpSilenceCheck (FALSE);
+		if (PD5_OnRiftJumpSilenceCheck (FALSE))
+		{
+			const char *alert = PD13_CheckSilenceTierAlert ();
+			if (alert)
+				DrawSISMessage (alert);
+		}
 		GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (QUASI_SPACE_X);
 		GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (QUASI_SPACE_Y);
 		if (GET_GAME_STATE (PORTAL_COUNTER) == 0)
@@ -1972,11 +1982,14 @@ SeedUniverse (void)
 	arilouSpaceCounter = GET_GAME_STATE (ARILOU_SPACE_COUNTER);
 	arilouSpaceSide = GET_GAME_STATE (ARILOU_SPACE_SIDE);
 
-	/* Beyond the Pale Door 7.0: Regional HyperSpace Music + Double-Edged Sa-Matra Echo */
+	/* Beyond the Pale Door v0.23: Regional HyperSpace Music + Mid-Game Silence Tier Alerts + Sa-Matra Echo */
 	if (arilouSpaceSide <= 1)
 	{
 		static COUNT hsEchoTicks = 0;
+		const char *tierAlert = PD13_CheckSilenceTierAlert ();
 		UpdateHyperRegionMusic ();
+		if (tierAlert)
+			DrawSISMessage (tierAlert);
 		if (PD5_GetEchoLevel () >= 5 && (++hsEchoTicks == 90 || (hsEchoTicks % 900) == 0))
 		{
 			const char *whisper = PD5_CheckHyperSpaceEcho ();

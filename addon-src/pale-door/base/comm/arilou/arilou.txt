@@ -36,7 +36,7 @@ the crack will follow our old corridors straight back to Earth.
 
 #(FRIENDLY_SPACE_HELLO_1)	arilou-004.ogg
 Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.
-Step gently whenever you pass between stars, Captain.
+<% state.pd.getEchoComment("default") %>
 
 #(FRIENDLY_SPACE_HELLO_2)	arilou-005.ogg
 Hello again, clever child. Your curiosity cuts right through the mist

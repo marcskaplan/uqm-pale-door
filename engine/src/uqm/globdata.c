@@ -1155,35 +1155,42 @@ PD5_AdvanceSilence (int delta, const char *reason)
 BOOLEAN
 PD5_OnRiftJumpSilenceCheck (BOOLEAN isUnderSpace)
 {
-	DWORD flags = GET_GAME_STATE (PD8_FLAGS);
-	DWORD count = (flags & PD11_QS_JUMP_MASK) >> PD11_QS_JUMP_SHIFT;
-	DWORD nextCount;
+	DWORD cur;
+	int echo, addStrain, strain;
 
 	/* First Under-Space plunge is already counted once by Interlude V */
 	if (isUnderSpace && !PD5_HAS (PD5_INTERLUDE_5))
 		return FALSE;
 
-	nextCount = (count + 1u) & 3u;
-	SET_GAME_STATE (PD8_FLAGS,
-			(flags & ~PD11_QS_JUMP_MASK) | (nextCount << PD11_QS_JUMP_SHIFT));
-
-	/* QuasiSpace dims 1 star only on every 4th jump (jumps #4, #8, #12...);
-	 * repeat Under-Space plunges dim 1 star every 2nd plunge. */
+	/* Pale Drift v0.23: Echo-Weighted Moral Clock!
+	 * Threshold = 8 rift strain points per dimmed frontier star:
+	 *   Ghost Stealth (Echo <= 1): QS +0 (paused!), US +1 (1/8 plunges)
+	 *   Stealth Hull  (Echo 2..3): QS +1 (1/8 jumps), US +2 (1/4 plunges)
+	 *   Balanced Hull (Echo 4..5): QS +2 (1/4 jumps), US +4 (1/2 plunges)
+	 *   Loud Dread    (Echo >= 6): QS +4 (1/2 jumps), US +8 (every plunge!) */
+	echo = PD5_GetEchoLevel ();
 	if (isUnderSpace)
-	{
-		if ((nextCount & 1u) == 0u)
-		{
-			PD5_AdvanceSilence (1, "underspace_strain");
-			return TRUE;
-		}
-		return FALSE;
-	}
+		addStrain = (echo <= 1) ? 1 : (echo <= 3 ? 2 : (echo <= 5 ? 4 : 8));
+	else
+		addStrain = (echo <= 1) ? 0 : (echo <= 3 ? 1 : (echo <= 5 ? 2 : 4));
 
-	if (nextCount == 0u)
+	if (addStrain <= 0)
+		return FALSE;
+
+	cur = GET_GAME_STATE (PD13_FLAGS);
+	strain = (int)((cur & PD13_RIFT_STRAIN_MASK) >> PD13_RIFT_STRAIN_SHIFT) + addStrain;
+	if (strain >= 8)
 	{
-		PD5_AdvanceSilence (1, "quasispace_strain");
+		strain -= 8;
+		if (strain > 15)
+			strain = 15;
+		SET_GAME_STATE (PD13_FLAGS,
+				(cur & ~PD13_RIFT_STRAIN_MASK) | (((DWORD)strain & 0xFu) << PD13_RIFT_STRAIN_SHIFT));
+		PD5_AdvanceSilence (1, isUnderSpace ? "underspace_echo_strain" : "quasispace_echo_strain");
 		return TRUE;
 	}
+	SET_GAME_STATE (PD13_FLAGS,
+			(cur & ~PD13_RIFT_STRAIN_MASK) | (((DWORD)strain & 0xFu) << PD13_RIFT_STRAIN_SHIFT));
 	return FALSE;
 }
 
@@ -1249,8 +1256,8 @@ extern int PD9_GetChassisEchoDelta (void);
 int
 PD5_GetEchoLevel (void)
 {
-	int echo = 1; /* Base 2155 Sa-Matra neural signature ("The Un-Erased") */
-	int i, drives = 0;
+	int echo = 1; /* Base Sa-Matra Precursor keel signature */
+	int i, drives = 0, scars;
 
 	for (i = 0; i < NUM_DRIVE_SLOTS; ++i)
 	{
@@ -1269,12 +1276,25 @@ PD5_GetEchoLevel (void)
 
 	echo += PD9_GetChassisEchoDelta ();
 
-	if (PD8_HAS (PD11_TAALO_MET))
-		echo -= 2; /* Taalo Resonance Stone dampens Under-Space psychic lock! */
 	if (PD5_HAS (PD5_ABYSSAL_SIPHON))
 		echo += 1;
 	if (GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2)
 		echo += 1;
+
+	/* Cap raw hardware/device Echo at 10 before applying spiritual/story
+	 * harmonics so Taalo Stone (-2) and Chorus Resonance (-1) visibly calm
+	 * even maxed-out exotic arsenals. */
+	if (echo > 10)
+		echo = 10;
+
+	if (PD8_HAS (PD11_TAALO_MET))
+		echo -= 2; /* Taalo Resonance Stone dampens Under-Space psychic lock! */
+	if (PD13_HasChorusResonance ())
+		echo -= 1; /* Mycelid Chorus Resonance (3+ delivered Requiems) calms hull harmonics */
+	scars = PD13_GetStrippedStarsCount ();
+	if (scars > 3)
+		scars = 3;
+	echo += scars; /* Strip-mining dimmed stars leaves permanent +1 Echo hull scars (up to +3) */
 
 	if (echo < 1)
 		echo = 1;
@@ -1552,6 +1572,200 @@ const char *
 PD8_GetLastPhantomHail (void)
 {
 	return g_pd8_last_phantom_hail;
+}
+
+/* ==================== Pale Drift v0.23: Requiems, Silence Tiers, Elders & Mirror Barks ==================== */
+
+static char g_pd13_last_silence_alert[128] = "";
+static char g_pd13_last_mirror_bark[160] = "";
+
+int
+PD13_GetRequiemsRecorded (void)
+{
+	return (int)((GET_GAME_STATE (PD13_FLAGS) & PD13_REQUIEMS_MASK) >> PD13_REQUIEMS_SHIFT);
+}
+
+int
+PD13_GetRequiemsDelivered (void)
+{
+	return (int)((GET_GAME_STATE (PD13_FLAGS) & PD13_REQUIEMS_DELIV_MASK) >> PD13_REQUIEMS_DELIV_SHIFT);
+}
+
+int
+PD13_GetRequiemsUndelivered (void)
+{
+	int rec = PD13_GetRequiemsRecorded ();
+	int del = PD13_GetRequiemsDelivered ();
+	return (rec > del) ? (rec - del) : 0;
+}
+
+int
+PD13_GetStrippedStarsCount (void)
+{
+	return (int)((GET_GAME_STATE (PD13_FLAGS) & PD13_STRIPPED_MASK) >> PD13_STRIPPED_SHIFT);
+}
+
+int
+PD13_GetRiftStrain (void)
+{
+	return (int)((GET_GAME_STATE (PD13_FLAGS) & PD13_RIFT_STRAIN_MASK) >> PD13_RIFT_STRAIN_SHIFT);
+}
+
+int
+PD13_GetSilenceTier (void)
+{
+	int s = PD5_GetSilenceCount ();
+	if (s >= 9)
+		return 3;
+	if (s >= 6)
+		return 2;
+	if (s >= 3)
+		return 1;
+	return 0;
+}
+
+const char *
+PD13_CheckSilenceTierAlert (void)
+{
+	int curTier = PD13_GetSilenceTier ();
+	DWORD flags = GET_GAME_STATE (PD13_FLAGS);
+	int seenTier = (int)((flags & PD13_SILENCE_TIER_MASK) >> PD13_SILENCE_TIER_SHIFT);
+
+	if (curTier <= seenTier)
+		return NULL;
+
+	SET_GAME_STATE (PD13_FLAGS,
+			(flags & ~PD13_SILENCE_TIER_MASK) | (((DWORD)curTier & 3u) << PD13_SILENCE_TIER_SHIFT));
+
+	if (curTier == 1)
+		snprintf (g_pd13_last_silence_alert, sizeof g_pd13_last_silence_alert,
+				"SILENCE TIER I: %d STARS DARK! STILLNESS RISES", PD5_GetSilenceCount ());
+	else if (curTier == 2)
+		snprintf (g_pd13_last_silence_alert, sizeof g_pd13_last_silence_alert,
+				"SILENCE TIER II: %d STARS DARK! ACCORD AT RISK", PD5_GetSilenceCount ());
+	else
+		snprintf (g_pd13_last_silence_alert, sizeof g_pd13_last_silence_alert,
+				"SILENCE TIER III: %d STARS DARK! LANTERN DIMS", PD5_GetSilenceCount ());
+
+	log_add (log_Info, "Pale Drift v0.23: %s", g_pd13_last_silence_alert);
+	return g_pd13_last_silence_alert;
+}
+
+const char *
+PD13_GetLastSilenceAlert (void)
+{
+	return g_pd13_last_silence_alert;
+}
+
+BOOLEAN
+PD13_RecordRequiem (int slot)
+{
+	DWORD cur;
+	int rec;
+	if (slot < 0 || slot >= PD5_MAX_SILENCE_STARS || PD8_IsStaticStarVisited (slot))
+		return FALSE;
+	PD8_MarkStaticStarVisited (slot);
+	cur = GET_GAME_STATE (PD13_FLAGS);
+	rec = (int)((cur & PD13_REQUIEMS_MASK) >> PD13_REQUIEMS_SHIFT);
+	if (rec < PD5_MAX_SILENCE_STARS)
+		++rec;
+	SET_GAME_STATE (PD13_FLAGS,
+			(cur & ~PD13_REQUIEMS_MASK) | (((DWORD)rec & 0xFu) << PD13_REQUIEMS_SHIFT));
+	log_add (log_Info, "Pale Drift v0.23: Recorded Dimmed-Star Requiem #%d (slot=%d)", rec, slot);
+	return TRUE;
+}
+
+BOOLEAN
+PD13_StripMineStaticStar (int slot)
+{
+	DWORD cur;
+	int stp;
+	if (slot < 0 || slot >= PD5_MAX_SILENCE_STARS || PD8_IsStaticStarVisited (slot))
+		return FALSE;
+	PD8_MarkStaticStarVisited (slot);
+	cur = GET_GAME_STATE (PD13_FLAGS);
+	stp = (int)((cur & PD13_STRIPPED_MASK) >> PD13_STRIPPED_SHIFT);
+	if (stp < PD5_MAX_SILENCE_STARS)
+		++stp;
+	SET_GAME_STATE (PD13_FLAGS,
+			(cur & ~PD13_STRIPPED_MASK) | (((DWORD)stp & 0xFu) << PD13_STRIPPED_SHIFT));
+	log_add (log_Info, "Pale Drift v0.23: Strip-Mined Dimmed Star #%d (slot=%d, echo=%d)",
+			stp, slot, PD5_GetEchoLevel ());
+	return TRUE;
+}
+
+int
+PD13_DeliverRequiemsToChorus (void)
+{
+	int undeliv = PD13_GetRequiemsUndelivered ();
+	DWORD cur;
+	int total;
+	if (undeliv <= 0)
+		return 0;
+	total = PD13_GetRequiemsDelivered () + undeliv;
+	if (total > PD5_MAX_SILENCE_STARS)
+		total = PD5_MAX_SILENCE_STARS;
+	cur = GET_GAME_STATE (PD13_FLAGS);
+	cur = (cur & ~PD13_REQUIEMS_DELIV_MASK) | (((DWORD)total & 0xFu) << PD13_REQUIEMS_DELIV_SHIFT);
+	if (total >= 3)
+		cur |= PD13_CHORUS_RESONANCE;
+	SET_GAME_STATE (PD13_FLAGS, cur);
+	log_add (log_Info, "Pale Drift v0.23: Delivered %d Requiem(s) to Mycelid Chorus (total=%d, resonance=%d)",
+			undeliv, total, (total >= 3) ? 1 : 0);
+	return undeliv;
+}
+
+BOOLEAN
+PD13_HasChorusResonance (void)
+{
+	return PD13_HAS (PD13_CHORUS_RESONANCE) ? TRUE : FALSE;
+}
+
+int
+PD13_GetEldersChoice (void)
+{
+	return (int)((GET_GAME_STATE (PD13_FLAGS) & PD13_ELDERS_MASK) >> PD13_ELDERS_SHIFT);
+}
+
+void
+PD13_SetEldersChoice (int choice)
+{
+	DWORD cur;
+	if (choice < 0 || choice > 2)
+		choice = 0;
+	cur = GET_GAME_STATE (PD13_FLAGS) & ~PD13_ELDERS_MASK;
+	SET_GAME_STATE (PD13_FLAGS, cur | (((DWORD)choice & 3u) << PD13_ELDERS_SHIFT) | PD13_ELDERS_MET);
+	log_add (log_Info, "Pale Drift v0.23: Grieving Veshari Elders outcome -> %d", choice);
+}
+
+const char *
+PD13_TriggerMirrorTetherBark (int tetherIdx)
+{
+	static const char *const barks[3] =
+	{
+		"MIRROR %s: LOCKING ON TETHER ALPHA -- DON'T LET THE AMBER GRAB YOU!",
+		"MIRROR %s: MATCHING YOUR PHASE ON TETHER BETA -- HIT IT TOGETHER!",
+		"MIRROR %s: LAST TETHER DOWN! I'LL HOLD THE ANCHOR GATE AT THE HEART!"
+	};
+	DWORD cur, bit;
+	const char *shipName = (GLOBAL_SIS (ShipName)[0] != '\0') ? GLOBAL_SIS (ShipName) : "Vindicator";
+
+	if (!PD11_HasMirrorWingman () || tetherIdx < 0 || tetherIdx > 2)
+		return NULL;
+	bit = (1u << (PD13_MIRROR_BARK_SHIFT + (unsigned)tetherIdx));
+	cur = GET_GAME_STATE (PD13_FLAGS);
+	if (cur & bit)
+		return NULL;
+	SET_GAME_STATE (PD13_FLAGS, cur | bit);
+	snprintf (g_pd13_last_mirror_bark, sizeof g_pd13_last_mirror_bark, barks[tetherIdx], shipName);
+	log_add (log_Info, "Pale Drift v0.23: Mirror Wingman bark [Tether %d]: %s", tetherIdx, g_pd13_last_mirror_bark);
+	return g_pd13_last_mirror_bark;
+}
+
+const char *
+PD13_GetLastMirrorBark (void)
+{
+	return g_pd13_last_mirror_bark;
 }
 
 void
