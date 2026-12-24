@@ -1079,7 +1079,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v46';
+const WASM_BUILD_TAG = 'v49';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -1702,7 +1702,7 @@ function getEffectiveVoyageNav() {
 function describeEchoProfile(echo, chorusResonance) {
   const e = Number(echo) || 0;
   let base;
-  if (e <= 1) base = 'Ghost Stealth — QS Rift Strain Paused';
+  if (e <= 1) base = 'Ghost Stealth — 1 Dark Star per 16 QS Jumps';
   else if (e <= 3) base = 'Low Echo — 1 Dark Star per 8 QS Jumps';
   else if (e <= 5) base = 'Balanced Echo — 1 Dark Star per 4 QS Jumps';
   else base = 'Loud Echo — 1 Dark Star per 2 QS Jumps!';
@@ -1747,8 +1747,13 @@ function renderExpeditionHud(navOverride = null, force = false) {
     n.requiemsDelivered,
     n.strippedStars,
     n.chorusResonance,
+    n.starRelit,
+    n.penitentSnuck,
+    n.mycelidFreed,
+    n.mycelidFreedMethod,
     n.eldersChoice,
     n.mirrorClues,
+    n.mirrorCluesMask,
     n.mirrorAllied,
     n.taaloMet,
     n.taaloUrquanHealed,
@@ -1759,6 +1764,8 @@ function renderExpeditionHud(navOverride = null, force = false) {
     n.unlockedEndingsMask,
     n.endingChoice,
     n.lastSilenceAlert,
+    n.lastStillnessVoice,
+    n.requiemWorlds,
   ]);
   if (!force && digest === state.lastHudDigest) return;
   state.lastHudDigest = digest;
@@ -1789,7 +1796,10 @@ function renderExpeditionHud(navOverride = null, force = false) {
   if (els.hudSilenceNote) els.hudSilenceNote.textContent = describeSilenceTier(n.silenceTier, n.riftStrain);
 
   if (els.hudSilenceAlert) {
-    if (n.lastSilenceAlert) {
+    if (n.lastStillnessVoice) {
+      els.hudSilenceAlert.textContent = `✦ STILLNESS: "${n.lastStillnessVoice}"`;
+      els.hudSilenceAlert.classList.remove('hidden');
+    } else if (n.lastSilenceAlert) {
       els.hudSilenceAlert.textContent = `⚠ ${n.lastSilenceAlert}`;
       els.hudSilenceAlert.classList.remove('hidden');
     } else {
@@ -1800,9 +1810,11 @@ function renderExpeditionHud(navOverride = null, force = false) {
   if (els.hudChipRequiems) {
     const rec = Number(n.requiemsRecorded) || 0;
     const deliv = Number(n.requiemsDelivered) || 0;
+    const relitTag = n.starRelit ? ' · Star Relit!' : '';
+    const worldsTag = n.requiemWorlds ? ` (${n.requiemWorlds})` : '';
     els.hudChipRequiems.textContent = n.chorusResonance
-      ? `Requiems: ${rec} rec · ${deliv} deliv · Chorus -1`
-      : `Requiems: ${rec} rec · ${deliv} deliv`;
+      ? `Requiems: ${rec} rec · ${deliv} deliv · Chorus -1${relitTag}${worldsTag}`
+      : `Requiems: ${rec} rec · ${deliv} deliv${worldsTag}`;
     els.hudChipRequiems.className = `exp-chip ${n.chorusResonance || deliv > 0 ? 'good' : ''}`;
   }
   if (els.hudChipScars) {
@@ -1817,15 +1829,17 @@ function renderExpeditionHud(navOverride = null, force = false) {
   }
 
   if (els.hudLeadsGrid) {
+    const accordReady = Boolean(n.precursorMet) && Boolean(n.taaloUrquanHealed) && Boolean(n.mirrorAllied) && silence <= 6;
     const leads = [
-      { label: `Mirror Clues ${n.mirrorClues || 0}/5`, done: (n.mirrorClues || 0) >= 3 || Boolean(n.mirrorAllied) },
+      { label: n.mycelidFreed ? 'Cunning Freed ✓ (-1 Echo)' : 'Cunning: Hushed (Mycelids)', done: Boolean(n.mycelidFreed) },
+      { label: `Footprints ${n.mirrorClues || 0}/5 (StarMap F)`, done: (n.mirrorClues || 0) >= 3 || Boolean(n.mirrorAllied) },
       { label: n.mirrorAllied ? 'Mirror Wingman ✓' : 'Mirror Wingman', done: Boolean(n.mirrorAllied) },
       { label: n.taaloMet ? 'Living Taalo ✓' : 'Living Taalo', done: Boolean(n.taaloMet) },
-      { label: n.taaloUrquanHealed ? 'Taalo–Ur-Quan Healed ✓' : 'Taalo–Ur-Quan', done: Boolean(n.taaloUrquanHealed) },
+      { label: n.taaloUrquanHealed ? 'Taalo–Ur-Quan Healed ✓' : (n.penitentSnuck ? 'Cordon Snuck ✓' : 'Taalo–Ur-Quan'), done: Boolean(n.taaloUrquanHealed) || Boolean(n.penitentSnuck) },
       { label: n.precursorMet ? 'Archon Vael-Orr ✓' : 'Last Precursor', done: Boolean(n.precursorMet) },
       { label: n.jammerDecoded ? 'Jammer Decoded ✓' : 'Static Jammer', done: Boolean(n.jammerDecoded) },
       { label: n.laleelRelicShown ? 'Laleel Signet ✓' : 'Laleel Signet', done: Boolean(n.laleelRelicShown) },
-      { label: `Wonders ${n.wondersFound || 0}/26`, done: (n.wondersFound || 0) >= 2 },
+      { label: `Accord: Vael${n.precursorMet ? '✓' : '✗'} Taalo${n.taaloUrquanHealed ? '✓' : '✗'} Mir${n.mirrorAllied ? '✓' : '✗'} Sil ${silence}/6`, done: accordReady },
     ];
     els.hudLeadsGrid.innerHTML = leads
       .map((l) => `<span class="exp-lead-pill ${l.done ? 'done' : ''}">${escapeHtml(l.label)}</span>`)
@@ -1858,11 +1872,11 @@ function buildVoyageTextSummary(navOverride = null) {
   const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
   const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
   return [
-    `UQM: Beyond the Pale Door (v0.23 · Seed 215908) — Voyage Ledger`,
+    `UQM: Beyond the Pale Door (v0.26 · Seed 215908) — Voyage Ledger`,
     `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
     `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
-    `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
-    `Requiems: ${n.requiemsRecorded || 0} recorded / ${n.requiemsDelivered || 0} delivered · Strip-Mine Scars: ${n.strippedStars || 0} · ${eld}`,
+    `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.mycelidFreed ? ' [Cunning Freed -1]' : ''}${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
+    `Cunning (Mycelids): ${n.mycelidFreed ? 'Freed from Stillness!' : 'Hushed'} · Requiems: ${n.requiemsRecorded || 0} rec / ${n.requiemsDelivered || 0} deliv${n.requiemWorlds ? ` (${n.requiemWorlds})` : ''} · ${eld}`,
     `Fleet & Lore: Mirror ${n.mirrorAllied ? 'Wingman Allied' : `${n.mirrorClues || 0}/5 clues`} · Taalo ${n.taaloUrquanHealed ? 'Reunited' : n.taaloMet ? 'Discovered' : 'Unmet'} · Precursor ${n.precursorMet ? 'Met' : 'Unmet'} · Allies ${n.alliesCount || 0}/7 · Wonders ${n.wondersFound || 0}/26`,
     `Play free in-browser: https://uqm-web-new.web.app`,
   ].join('\n');
@@ -1958,7 +1972,7 @@ function renderVoyageCardCanvas(navOverride = null) {
   // Top Header Strip
   ctx.fillStyle = '#62dfd0';
   ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
-  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.23  ·  SEED 215908', 56, 68);
+  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.26  ·  SEED 215908', 56, 68);
 
   const dateText = `${n.hudDateStr || 'AY51725.001'}  ·  ${(n.curStarName || n.realm || 'STILLNESS FRONTIER').toUpperCase()}`;
   ctx.textAlign = 'right';
@@ -2099,12 +2113,14 @@ function renderVoyageCardCanvas(navOverride = null) {
   ctx.font = '600 14px Inter, -apple-system, sans-serif';
   ctx.fillText(describeEchoProfile(echoLevel, Boolean(n.chorusResonance)), lx + 22, ly + 332);
 
-  const reqText = n.chorusResonance
-    ? `Requiems: ${n.requiemsRecorded || 0} rec · ${n.requiemsDelivered || 0} deliv · CHORUS RESONANCE ACTIVE`
-    : `Requiems: ${n.requiemsRecorded || 0} rec · ${n.requiemsDelivered || 0} deliv · Strip-Mine Scars: ${n.strippedStars || 0}`;
-  ctx.fillStyle = n.chorusResonance ? '#6ee7b7' : '#9bb7c3';
+  const reqText = n.requiemWorlds
+    ? `Songs carried home: ${n.requiemWorlds}${n.starRelit ? ' · 1 STAR RELIT!' : ''}`
+    : n.chorusResonance
+      ? `Requiems: ${n.requiemsRecorded || 0} rec · ${n.requiemsDelivered || 0} deliv · CHORUS RESONANCE ACTIVE`
+      : `Requiems: ${n.requiemsRecorded || 0} rec · ${n.requiemsDelivered || 0} deliv · Strip-Mine Scars: ${n.strippedStars || 0}`;
+  ctx.fillStyle = n.chorusResonance || n.requiemWorlds ? '#6ee7b7' : '#9bb7c3';
   ctx.font = '600 13px "JetBrains Mono", Menlo, monospace';
-  ctx.fillText(reqText, lx + 22, ly + 360);
+  ctx.fillText(reqText.slice(0, 62), lx + 22, ly + 360);
 
   // RIGHT PANEL: Campaign Choices, Allies & Endings Ledger
   const rx = 590;
@@ -2130,7 +2146,7 @@ function renderVoyageCardCanvas(navOverride = null) {
         ? 'Quiet Hush Respected at Bell-Spire'
         : 'Unresolved';
   const rows = [
-    ['Grieving Veshari Elders', eldOutcome, n.eldersChoice > 0],
+    ['Cunning (Mycelids) & Veshari', `${n.mycelidFreed ? 'Cunning Freed from Stillness!' : 'Cunning Still Hushed'} · ${eldOutcome}`, Boolean(n.mycelidFreed) || n.eldersChoice > 0],
     ['Phase-Silver Mirror Wingman', n.mirrorAllied ? 'Allied in Under-Space Fleet' : `${n.mirrorClues || 0} / 5 Mirror Clues Traced`, Boolean(n.mirrorAllied)],
     ['Living Taalo & Ur-Quan', n.taaloUrquanHealed ? '20,000-Year Wound Healed' : n.taaloMet ? 'Living Taalo Enclave Met' : 'Uncharted behind Crystal Shield', Boolean(n.taaloMet)],
     ['Last Living Precursor', n.precursorMet ? 'Archon Vael-Orr — Accord Sealed' : 'Unmet in Under-Space', Boolean(n.precursorMet)],

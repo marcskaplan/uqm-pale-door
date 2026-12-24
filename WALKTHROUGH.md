@@ -1,58 +1,65 @@
-# *UQM: Beyond the Pale Door* — Alpha/Beta `v0.23` Walkthrough
+# *UQM: Beyond the Pale Door* — Alpha/Beta `v0.26` Walkthrough
 
-**Release:** `v0.23` (Alpha/Beta — **`v0.20` Canon Pass** + **`v0.21` Earned Endings** + **`v0.22` Tactical StarMap** + **`v0.23` Silence, Echo, Requiems, Grieving Veshari Elders, Mirror Wingman, Live Expedition HUD & Voyage Card**, `packVersion: 29`, Voices `v15`, 19 Neural AI Voices)  
+**Release:** `v0.26` (Alpha/Beta — **`v0.24` 1-Click MegaMod HD `1280×960` + 76s Intro Score** + **`v0.25` Spoiler-Free Planetary Anomaly LRS & Bio Sweeps** + **`v0.26` Footprints Log, Penitent Taalo Blockade, Stillness 3/6/9 Voices, Requiem Star Relighting & Epilogue World Names**, `packVersion: 36`, 19 Neural AI Voices)  
 **Canonical Lore Bible:** [`docs/CANON.md`](docs/CANON.md)  
 **Canonical Map Seed:** `215908`  
-**Live Game:** https://uqm-web-new.web.app  
+**Live Game (MegaMod HD 1280×960):** https://uqm-web-new.web.app/?hd=1  
+**Live Game (Standard SD):** https://uqm-web-new.web.app  
 **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html  
 **Printable High-Res Star Map PNG:** https://uqm-web-new.web.app/img/stillness-frontier-atlas.png
 
 ---
 
-## 1. Grounded Origin, Scrambled Clocks (`AY 51725`) & Your Custom Flagship
+## 1. Grounded Origin, Crateris Twin Rift (`AY 51725`) & Your Custom Flagship
 
-- **Five Earth Years to the Day After the Sa-Matra:** The old battleground stayed a scarred wasteland with a slowly widening silver gap that swallowed every unmanned probe.
+- **The Crateris Twin Rift (Five Earth Years After the Sa-Matra):** The Sa-Matra explosion at Delta Crateris cracked the outer hinge of the Precursors' Pale Door lock and tore twin rifts across 40,000 light-years. The cold hush spreading from both cracks is the ancient **Stillness** reaching up from Below.
 - **Rebuilt Vindicator-Class Flagship (Your Chosen Name):** Earth and the Chmmr salvaged the ruined original *Vindicator* wreck and fused it with Precursor alloy and relics into a rebuilt **Vindicator-class flagship** — carrying whatever name you choose at launch (default ***Vindicator***; dynamically referenced across dialogue, combat banners, and the Dynamic Epilogue!).
-- **Alone Across the Rift — Scrambled Arrival Clock:** Chosen for your veteran experience against the Ur-Quan, you probed the widening gap — and something between you, your Precursor keel, your future Mirror echo, and Archon Vael-Orr's failing Anchor Lock answered, pulling your ship across **alone**, slamming the Pale Door shut behind you, shearing your weapons bare, and scrambling your ship's clocks (`CLK ??·????` on the HUD!).
+- **Alone Across the Rift — Scrambled Arrival Clock:** Chosen for your veteran experience against the Ur-Quan, you probed the widening Crateris rift — and your future **Mirror** self reached back through the broken hinge while **Archon Vael-Orr's** dying Anchor Lock caught your Precursor keel, pulling your ship across **alone**, slamming the Pale Door shut behind you, shearing your weapons bare, and scrambling your ship's clocks (`CLK ??·????` on the HUD!).
 - **The 50,000-Year Arilou Lantern & Arilou Year `AY 51725`:** Time runs differently on the far side of the galaxy. Waiting ahead is **The Lantern** — an ancient Arilou lighthouse kept here for **over 50,000 Earth years**. When you dock, **Caretaker Laleel** syncs your dead chronometer to **Arilou Year `AY 51725`** (`AY51725·048` on your HUD!).
 - **Uncharted Frontier & Hostile Patrols:** Zero alien borders are spoiled on Day 1 — each territory reveals naturally as you meet its people. Expect genuine combat danger across the Drift: Stillness Void-Shards, Iron Penitent quarantine patrols, Korrak Dredgers, Static Cult Broadcasters, and runaway Relay Drones will all intercept and test your flagship!
 
 ---
 
-## 2. Active Mirror Mystery, Living Taalo, Veshari Elders & the Last Precursor
+## 2. Active Mirror Mystery, In-Game Footprints Log, Living Taalo & the Last Precursor
 
-### A. Active Mirror Mystery (5 Temporal Footprints + Phase-Silver Mirror Wingman!)
-Five encounters across the Drift reveal unsettling sightings of a **second copy of your own flagship** operating **six cycles out of phase**:
+### A. Active Mirror Mystery (5 Temporal Footprints + In-Game `F` Log + Mirror Wingman!)
+Press **`F`** anywhere on the in-game **StarMap** to open the **Mirror Footprints Log**, which tracks all five sightings of your out-of-phase twin alongside your live **Precursor Accord Eligibility** (`VAEL / TAALO / MIR / SIL`) and **Rift Strain (`x/8`)**:
 1. **Scout Clench (`Quiet Rim`, Lantern VI):** Swears he saw your exact flagship roar past *yesterday* with battle-scorched plating.
 2. **Factor Krag (`Beta Smiling Reef 364.1 : 251.2`):** Holds an unpaid future repair invoice signed in your name, dated six cycles ahead!
 3. **Cantor Sola (`Eta Longreach 620.8 : 422.9`):** Heard your hull's exact harmonic signature shattering a Veshari bell-echo before you arrived.
 4. **Crashed Future Drift Lander (`Beta Blueflash 570.4 : 97.9`):** Land on the stripped waystation to pull a charred lander bearing **your own serial number** and a recording in your own voice — warning you not to rush Alpha Plumbline blind and pointing directly to **Eta Ephemeris (`174.0 : 42.3`)**!
 5. **Trader Krell (`Alpha Braidstar 486.1 : 26.2`):** Notes a duplicate Precursor keel transponder pinging across Deep-Rim trade buoys.
 
-- **Dynamic Mirror Confrontation (`Alpha Plumbline 142.5 : 540.4`):** Approach Alpha Plumbline with **Stealth (`Echo <= 3`)**, OR **`2+` Mirror Clues**, OR the **Taalo Resonance Stone** to unlock calm parley with your Mirror self — who reflects the **timeline branch you rejected** (`Loud Zealot` if you fly quiet, or `Silent Ghost` if you fly armed!).
-- **Phase-Silver Mirror Wingman (`v0.23`):** Choose **"Synchronize our timelines -- fly beside me into Under-Space as my Mirror Wingman!"** to earn **`+2,500 RU`**, recruit a bespoke **Phase-Silver Mirror Flagship** into your escort roster (with live `[WINGMAN COMMS]` radio break-ins across all 3 Under-Space Tether battles!), and satisfy a core prerequisite of **The Precursor Accord**!
+- **Dynamic Mirror Confrontation (`Alpha Plumbline 142.5 : 540.4`):** Approach Alpha Plumbline with **Stealth (`Echo <= 3`)**, OR **`1+` Mirror Clues**, OR the **Taalo Resonance Stone** to unlock calm parley with your Mirror self — who dynamically cites **only the exact footprints you actually discovered**!
+- **Phase-Silver Mirror Wingman:** Synchronizing timelines recruits a bespoke **Phase-Silver Mirror Flagship** into your escort roster (with live `[WINGMAN COMMS]` radio break-ins across all 3 Under-Space Tether battles!) and satisfies a core prerequisite of **The Precursor Accord**.
 
-### B. Living Taalo Enclave & the 20,000-Year Taalo–Ur-Quan Reunion
+### B. Living Taalo Enclave & the Iron Penitent Taalo Blockade (`v0.26`)
 - **Stone-Speaker Korrath (`Eta Ephemeris 174.0 : 42.3`, main planet):** Orbit the Frozen Ark at **Eta Ephemeris** to hail **Stone-Speaker Korrath** of the **Living Taalo Enclave** *(bespoke portrait & 18th Neural AI voice)*. Twenty thousand Earth years ago, when the Dnyarri forced the Ur-Quan to hunt their oldest friends, one Taalo Ark slipped through a hairline shimmer here and raised a crystalline shield.
-- **Rewards:** Grants **`+1,500 RU`**, the physical **Taalo Resonance Stone** in your Devices bay (permanent **`-2` Echo dampening** + unlocks Mirror parley), and reveals Under-Space coordinates **`500.0 : 540.0`**.
-- **20,000-Year Taalo–Ur-Quan Reunion (`Warden Kael`, Iron Penitents):** Hail any **Iron Penitent Dreadnought** carrying the Taalo Resonance Stone and present Korrath's chime. Recognizing living Taalo harmonics ends 20,000 Earth years of penance — lifting the quarantine peacefully, allying the Ur-Quan, pushing back the Stillness (`+60`), and awarding **`+3,000 RU`** + **2 Iron Penitent Anchorite escorts**!
+- **Taalo Resonance Stone:** Grants the physical **Taalo Resonance Stone** in your Devices bay (permanent **`-2` Echo dampening** + unlocks Mirror parley) and reveals Under-Space coordinates **`500.0 : 540.0`**.
+- **Iron Penitent Cordon (`Warden Kael`, Ur-Quan Blockade):** The Iron Penitents hold a 20,000-year quarantine and demand **living proof that the Taalo endure**:
+  - **Present the Taalo Resonance Stone:** Ends 20,000 Earth years of penance peacefully, allies the Iron Penitents, pushes back the Stillness, and adds **2 Anchorite dreadnoughts** to your escort fleet!
+  - **Without the Stone — Sneak Past (`Echo <= 3`) or Fight:** Cut reactors on a low-Echo hull (`Echo <= 3`) to drift silently past their watch without firing a shot; if your hull runs loud (`Echo > 3`), their scopes lock on and you must fight your way through!
 
-### C. The Grieving Veshari Elders (`v0.23` Side Dilemma at Bell-Spire)
-- **Cantor Sola (`Eta Longreach 620.8 : 422.9`):** Inside Bell-Spire comms, ask about the **Grieving Veshari Elders** — exhausted bell-keepers tempted to let the painless hush of the Stillness silence their grief.
-  - **Persuade via Mycelid Memory Archive / Recorded Requiems:** Show them that grief preserved in living song beats oblivion — awards **`+1,000 RU`** + **2 Veshari Resonator escorts** and records their renewal in your Dynamic Epilogue!
-  - **Respect Their Quiet Choice:** Honor their autonomy in silence — recorded in the Dynamic Epilogue Ledger.
+### C. Freeing the Hushed Mycelid Chorus (`Cunning 570.8 : 460.4`) & Grieving Veshari Elders
+- **Cunning Starts Dimmed on Day 1 (`Spore-Heart`):** Open your StarMap on Day 1 and you will see **`Cunning`** already glowing in pale violet-grey static with a purple stillness halo (`Cunning (HUSHED)`). Cycles before you crossed the Door, the Stillness wrapped the gentle **Mycelid Chorus** beneath frost-glass.
+- **Break the Hush — Four Living Resonance Paths:** Fly to `Cunning` (`570.8 : 460.4`) and orbit `Spore-Heart` (Planet I) to hear Root-Speaker Moss pleading through the frost-haze. Shatter the Stillness over Cunning using **ANY ONE** of four earned resonances:
+  1. **Taalo Resonance Stone** (from Eta Ephemeris)
+  2. **Restored Veshari Harmonic Chord** (from Bell-Spire at Eta Longreach)
+  3. **Inverted Static Cult Lullaby** (peacefully decoded at Beta Shoalstar)
+  4. **2+ Recorded Dimmed-Star Requiems**
+- **Liberation Payoff:** Triggers the **Cunning Rekindled** sequence — physically transforming `Cunning` back into a blazing emerald star on the StarMap, allying the Mycelid Chorus (`+4` Spore-Pods, `+1,500 RU`, permanent **`-1` Echo Canopy Blessing**), unlocking Requiem Archiving & Star Relighting, and unlocking living proof for the **Grieving Veshari Elders** at Bell-Spire (`Eta Longreach 620.8 : 422.9`)!
 
 ### D. Archon Vael-Orr, The Last Living Precursor
 - **Under-Space Node 7 — `AMBER SANCTUARY (PRECURSOR ARCHON)` (`US 500.0 : 540.0`):** After entering crimson-violet Under-Space with Portal Spawner 2 (Archivist Vance's **Abyssal Siphon**), steer to **`500.0 : 540.0`** to meet **Archon Vael-Orr** *(bespoke portrait & 19th Neural AI voice)*.
 - **The 250,000-Year Secret Answered:** Quarter of a million Earth years ago, the Precursors dug beneath QuasiSpace and woke the Stillness. They forged the Pale Door, tuned the Rainbow, Diamond, and Black worlds as counterweights, and stepped inside Under-Space as volunteer living anchors — freezing one by one into the walls of the **Amber Graveyard** (beside later Arilou rescue skiffs) until only Vael-Orr remained awake.
-- **Archon Seal & The Bittersweet Cost:** Speaking with Vael-Orr grants a modest emergency Amber Sanctuary stabilizer (**`+25%` fuel cap**, **`+15` crew**, **`+1,500 RU`**) — preserving final-dive resource tension. To invoke **The Precursor Accord** at the Heart, the 250,000-year hinge still demands one willing Precursor keel to stay behind in Vael-Orr's place — a watch your **synchronized Mirror self** volunteers to take!
+- **Archon Seal & The Bittersweet Cost:** Speaking with Vael-Orr grants a modest emergency Amber Sanctuary stabilizer (**`+25%` fuel cap**, **`+15` crew**). To invoke **The Precursor Accord** at the Heart, the 250,000-year hinge still demands one willing Precursor keel to stay behind in Vael-Orr's place — a watch your **synchronized Mirror self** volunteers to take!
 
 ---
 
 ## 3. Arilou Drift Refinery, Trader Krell's 13 Tech Tiers & Precursor Astrolabe
 
 - **Equipping the Arilou Drift Refinery *(Required for Ore-to-Fuel!)*:** At launch, your damaged flagship cannot refine minerals into fuel. Dock at **The Lantern**, open **Outfit Flagship**, and mount the Arilou **Drift Refinery** (`2,000 RU`, stocked on Day 1 alongside Stasis Pod, Salvage Bay, Fuel Cell, and Rift Repeater). Once fitted, open **Manifest → Cargo** anywhere in deep space to refine ALL 8 mineral classes directly into HyperSpace fuel!
-- **Precursor Astrolabe (In-Game Starmap Upgrade):** Installing **Ghost-Echo Scanner** (Krell Tech Tier 4) unlocks **Astrolabe Mk I** (shows QuasiSpace portal exits, visited Wonders, and fuel reach rings on the in-game Starmap); commissioning the ***Prism Sovereign*** hull unlocks **Astrolabe Mk II** (live fuel-distance readout + Deep-Rim sector tracking).
+- **Precursor Astrolabe (In-Game Starmap Upgrade):** Installing **Ghost-Echo Scanner** (Krell Tech Tier 4) unlocks **Astrolabe Mk I** (shows QuasiSpace portal exits, visited Wonders, and fuel reach rings on the in-game Starmap); commissioning the ***Prism Sovereign*** hull unlocks **Astrolabe Mk II** (240 ly LRS sweep + Deep-Rim anomaly detection).
 - **Earned Exotic Tech via Trader Krell *(Pure Consumer of Rare Worlds!)*:** Trader Krell does NOT know where Rare Worlds hide or how many exist — he is a pure consumer who pays explorers to chart them! Sell bio-scans and Rare Worlds to fund all **13 Krell Tech Tiers**:
 
 | Krell Tech Tier | Credit Cost | Newly Unlocked Lantern Hull Modules |
@@ -83,7 +90,7 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 | **Rainbow World (*Precursor-Beacon*)** | 10 | Iridescent prismatic globe; heavy isotopes & Ozone | **+500 Cr & +2,500 RU** | 5,000 Cr · 25,000 RU |
 | **Diamond World (*Prism-Diamond World*)** | 8 | Faceted ice-white & prism-cyan crystal peaks; huge *Harmonic Helices* | **+750 Cr & +4,000 RU** | 6,000 Cr · 32,000 RU |
 | **Black World (*Obsidian Black World*)** | 8 | Light-drinking pitch-black obsidian laced with violet-gold Under-Space cracks | **+1,000 Cr & +5,500 RU** | 8,000 Cr · 44,000 RU |
-| **All 26 Wonders Combined** | **26** | Marked on the Interactive Star Atlas (`/atlas.html`) | — | **19,000 Cr + 101,000 RU** |
+| **All 26 Wonders Combined** | **26** | Detected as **"Planetary Anomaly Detected"** on LRS until visited! | — | **19,000 Cr + 101,000 RU** |
 
 - **Interactive Ship Blueprint Viewer & Lantern Fabrication:** Preview all 4 chassis in rotating 360° schematic view via Trader Krell's **Ship Blueprints** menu, buy the *Wraith-Drifter* blueprint (or discover *Aegis Bastion* / *Prism Sovereign* blueprints on Rare Worlds — tracked in your Devices bay!), then fabricate and commission any owned hull at **Caretaker Laleel's Hull Bay** at The Lantern:
   - ***Vindicator-Class*** (Starter · `Echo 0`): Balanced salvaged Precursor flagship carrying your custom name.
@@ -93,37 +100,38 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 
 ---
 
-## 5. Echo-Weighted Moral Clock, Requiems, Earned Endings & Dynamic Epilogue (`v0.23`)
+## 5. Echo-Weighted Moral Clock, Stillness Voices, Requiems & Earned Endings (`v0.26`)
 
-- **Echo-Weighted Moral Clock & Mid-Game Silence Tiers (`v0.23`):** Your hull's **Sa-Matra Echo (`0–10`)** directly sets how fast QuasiSpace jumps add Rift Strain (`8` strain = `1` permanently dimmed frontier star):
-  - **Ghost Stealth (`Echo <= 1`):** QuasiSpace rift strain is **paused** (`0` strain/jump)!
+- **Echo-Weighted Moral Clock & Stillness Transmissions (`v0.26`):** Your hull's **Sa-Matra Echo (`0–10`)** directly sets how fast QuasiSpace jumps add **Rift Strain (`x/8`**, visible live on the StarMap footer and Expedition HUD — `8` strain = `1` dimmed frontier star):
+  - **Ghost Stealth (`Echo <= 1`):** `+1` strain every 2nd QS jump (`1` dark star per `16` QS jumps; `+1` per Under-Space plunge).
   - **Low Echo (`2–3`):** `+1` strain/jump (`1` dark star per `8` QS jumps).
   - **Balanced Echo (`4–5`):** `+2` strain/jump (`1` dark star per `4` QS jumps).
   - **Loud Hull (`Echo >= 6`):** `+4` strain/jump (`1` dark star per `2` QS jumps — Under-Space hears every jump!).
-  - Crossing **3 / 6 / 9 dark stars** triggers bridge **Silence Tier (`1 / 2 / 3`)** alerts, shifts ambient exploration tracks darker at Tier 2+, and unlocks reactive Laleel & Krell warnings. Nine Drift factions also comment live on your Echo level!
-- **Dimmed-Star Requiems vs. Strip-Mining (`v0.23` — 12 Permanent `[STATIC]` Stars):** Landing on any dimmed star opens an interactive tactical choice:
-  - **`[1] Record Black-Box Requiem` (`0 RU`):** Capture the lost beacon's final signal and deliver it to the **Mycelid Chorus** (`+400 RU` gratitude each; **`3+` delivered unlocks permanent Mycelid Chorus Resonance `-1` Echo + Remembrance Epilogue beat**!). Dimmed stars remain permanently dark.
-  - **`[2] Strip-Mine Wreckage` (`+1,200 RU` + `5` Exotics):** Immediate salvage payout at the cost of a permanent **`+1` Echo hull scar** (capped `+3`).
+  - **The Stillness Speaks at 3, 6 & 9 Dimmed Stars:** Crossing **3, 6, and 9 darkened stars** triggers a direct, serene transmission from **The Stillness** on your bridge (*"Three more voices rest, Captain..."* / *"Six lamps folded into dusk..."* / *"Nine choruses stilled; the Lantern flickers..."*), alongside darkened ambient exploration tracks and reactive Laleel & Krell warnings.
+- **Dimmed-Star Requiems, Star Relighting & Epilogue World Names (`v0.26`):** Landing on any dimmed star opens an interactive tactical choice:
+  - **`[1] Record Black-Box Requiem`:** Capture the lost star's final song and deliver it to the **Mycelid Chorus**. Delivering **3 Requiems** unlocks permanent **Mycelid Chorus Resonance (`-1` Echo)** AND **relights 1 darkened frontier star** (once per campaign — offering a real recovery path toward the Accord!). Every world whose Requiem you recorded is named personally in the **Dynamic Epilogue Chronicle** and **Shareable Voyage Card** (*"You carried the last song of ... home."*).
+  - **`[2] Strip-Mine Wreckage`:** Immediate salvage payout (`+1,200 RU` + `5` Exotics) at the cost of a permanent **`+1` Echo hull scar** (capped `+3`).
 - **Core Campaign Flow:**
   1. **The Siphon Conspiracy:** Recover the Dead Relay audit log (**`Gamma Tidepool 500.6 : 501.1`**), confront **Factor Krag** (**`Beta Smiling Reef 364.1 : 251.2`**), smash OR **peacefully decode** the Static Cult Jammer (**`Beta Shoalstar 879.1 : 354.1`** by running a Fourier pass on their lullaby carrier!), and claim the Harmonic Core at **Veshari Bell-Spire** (**`Eta Longreach 620.8 : 422.9`** — plus counsel the **Grieving Veshari Elders**!).
-  2. **Living Taalo, Witness Logs & Orz *Double Camper*:** Visit **Beta Blueflash (`570.4 : 97.9`)** for the crashed future lander, orbit **Eta Ephemeris (`174.0 : 42.3`)** to meet **Stone-Speaker Korrath** (Taalo Resonance Stone + Witness Log A), heal the **Iron Penitents** (`Warden Kael`), visit the **Orz Door (`Alpha Ephemeris 200.4 : 44.1`)**, recover Witness Log C (`Epsilon Stingveil 629.1 : 220.8`), and forge the **Abyssal Siphon** with **Archivist Vance** (`Threshold Key 74.2 : 226.8`).
-  3. **Krell's Amber Graveyard Salvage → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage (after learning of Under-Space/Mirror) to receive the physical **Vindicator Signet** in your Devices bay, then confront **Caretaker Laleel** at The Lantern (`+3,000 RU` + Warden 04 confession).
-  4. **Lattice Forge & Mirror Paradox:** Chart 2+ Rainbow Beacons for **Lattice Forge** (`Delta Lattice 725.0 : 458.3`), unmask **Alpha Plumbline (`142.5 : 540.4`)** & synchronize timelines (`+2,500 RU` + **Phase-Silver Mirror Wingman**), then fire the **Abyssal Siphon** to descend into Under-Space.
+  2. **Living Taalo, Penitent Cordon & Orz *Double Camper*:** Visit **Beta Blueflash (`570.4 : 97.9`)** for the crashed future lander, orbit **Eta Ephemeris (`174.0 : 42.3`)** to meet **Stone-Speaker Korrath** (Taalo Resonance Stone + Witness Log A), heal or stealth past the **Iron Penitents** (`Warden Kael`), visit the **Orz Door (`Alpha Ephemeris 200.4 : 44.1`)**, recover Witness Log C (`Epsilon Stingveil 629.1 : 220.8`), and forge the **Abyssal Siphon** with **Archivist Vance** (`Threshold Key 74.2 : 226.8`).
+  3. **Krell's Amber Graveyard Salvage → Laleel's Confession:** Ask **Trader Krell** about Amber Graveyard salvage (after learning of Under-Space/Mirror) to receive the physical **Vindicator Signet** in your Devices bay, then confront **Caretaker Laleel** at The Lantern (Warden 04 confession).
+  4. **Lattice Forge & Mirror Paradox:** Chart 2+ Rainbow Beacons for **Lattice Forge** (`Delta Lattice 725.0 : 458.3`), unmask **Alpha Plumbline (`142.5 : 540.4`)** & synchronize timelines (**Phase-Silver Mirror Wingman**), then fire the **Abyssal Siphon** to descend into Under-Space.
   5. **True Threshold Heart (`US 500.0 : 615.0`) — 4 Gated, Earned Endings + Dynamic Epilogue + Shareable Voyage Card:**
      Shatter **Tethers Alpha (`576:442`), Beta (`424:448`), and Gamma (`500:390`)** alongside your **Mirror Wingman**, visit **Archon Vael-Orr (`500.0 : 540.0`)**, and enter the Heart. **Only philosophies you actually earned appear:**
      - **Caretaker Laleel's Seal** *(Requires confronting Laleel with the Vindicator Signet, or fallback if 0 others earned)* — Safe sanctuary sealed forever from Below; you stay in the Drift while Laleel clicks off her 50,000-year nightlight.
      - **Factor Krag's Controlled Bleed-Off** *(Requires reading the Dead Relay audit or dealing with Krag)* — Loud, messy, tariff-laden toll highway home to Sol.
      - **The Static Cult's Lullaby** *(Requires peacefully decoding the Beta Shoalstar Jammer — locked if you blew it up!)* — Gentle counter-phase truce with Below; whisper-quiet hulls cross home.
      - **The Precursor Accord** *(Secret 4th Ending — Requires ALL FOUR: meeting Archon Vael-Orr + healing the 20,000-yr Taalo–Ur-Quan wound + synchronizing your Mirror Wingman + Moral Clock `<= 6` dimmed stars!)* — Your **Mirror self** takes Vael-Orr's eternal vigil in the Amber Sanctuary as the new Living Anchor, freeing the Last Precursor after 250,000 Earth years so YOUR flagship, the Living Taalo Ark, and the healed Ur-Quan sail home to Sol!
-     - **2-Page Dynamic Epilogue Ledger & Shareable Voyage Card (PNG):** Immediately after your ending slides, a native full-screen epilogue ledger displays your custom **ship name**, **Arilou Year (`AY51725+`)**, **active hull chassis**, exact **Moral Clock dimmed-star toll**, **Requiems & Chorus Resonance**, **Grieving Veshari Elders fate**, **Mirror's fate**, **Taalo–Ur-Quan & Vael-Orr outcomes**, and **Drift Coalition allies** — and lets you click **`Voyage Card (PNG)`** to download a crisp 1200×675 chronicle card!
+     - **2-Page Dynamic Epilogue Ledger & Shareable Voyage Card (PNG):** Immediately after your ending slides, a native full-screen epilogue ledger displays your custom **ship name**, **Arilou Year (`AY51725+`)**, **active hull chassis**, exact **Moral Clock dimmed-star toll**, the **exact names of the worlds whose Requiems you recorded**, **Mirror's fate**, **Taalo–Ur-Quan & Vael-Orr outcomes**, and **Drift Coalition allies** — and lets you click **`Voyage Card (PNG)`** to download a crisp 1200×675 chronicle card!
 
 ---
 
-## 6. Tactical StarMap, Live Expedition HUD & Exact Star Atlas Coordinates (`v0.23` · Seed `215908`)
+## 6. MegaMod HD (`1280×960`), Spoiler-Free LRS, Footprints Log & Star Atlas (`v0.26` · Seed `215908`)
 
-- **Live Expedition HUD & Rich Save Slots (`v0.23`):** Click **`Expedition HUD`** in the top bar anytime while flying to monitor your live **Hull Echo (`X/10`)**, **Moral Clock (`X/12` + Silence Tier + Rift Strain)**, **Requiems & Scars**, **Veshari Elders**, **Active Investigation Leads**, and **Earned Endings (`X/4`)**. Every browser save slot automatically records ship name, `AY51725` date, current star, Silence count, and Echo level in the Save Manager!
-- **In-Game UQM StarMap (`v0.22`):** Opens in decluttered **Clean** mode (`C`/`G` toggles classic grid) with your active **Long-Range Scanner perimeter ring** (`120 ly` Base · `180 ly` Astrolabe Mk I · `240 ly` Astrolabe Mk II). Press **`+`/`-`/`0`** to zoom `1x`–`16x` with priority de-collided star labels, **`L`** (or `Home`) to open the **Native Long-Range Scanner** (live orbital diagram, planet classes, fuel reach computer, `< LEFT/RIGHT >` cluster sweep, `Enter` to lock Autopilot, `P` to pin), and **`M`** to cycle map layers.
-- **2-Way Live-Synced Star Atlas Drawer:** Click **`Star Atlas`** in the top bar while flying (or open **https://uqm-web-new.web.app/atlas.html** in a second tab). Defaults to **Fog-of-War** synced with your live ship position, fuel, visited stars, discovered alien spheres, and LRS range — switch to **Clean** or **Full Atlas** anytime, zoom past `4.5x` for live animated **Orbital System Views**, open the interactive **Long-Range Scanner Deck**, and click **`Plot Autopilot in Game`** to lock your course directly into the running engine!
+- **1-Click MegaMod HD Mode (`v0.24`):** Toggle **MegaMod HD Mode (`1280×960 · 4× Graphics`)** on the launcher (or append `?hd=1`) for crisp 4× fonts, 4× ships, 4× combat captains, 4× portraits, and 1280×800 cutscenes cached in chunked browser IndexedDB.
+- **Spoiler-Free Planetary Anomaly LRS & Bio Sweeps (`v0.25`):** Press **`L`** on the in-game StarMap (or open the LRS Deck in `/atlas.html`) to sweep systems within `120 / 180 / 240 LY`. Unvisited Prism-Diamond, Obsidian Black, Rainbow, Precursor-Relic, and Plot worlds report **`PLANETARY ANOMALY DETECTED`** (amber orbital rings, zero spoilers) until visited, while live biological lifeform sweeps display **`BIO: N WRLDS (M SIG)`** and `[BIO]` / `[MIN]` orbit tags!
+- **In-Game Footprints Log (`v0.26`):** Press **`F`** on the StarMap anytime to inspect all 5 Mirror Footprints, live **Accord Eligibility** (`VAEL / TAALO / MIR / SIL`), and **Rift Strain (`x/8`)**.
+- **Live Expedition HUD & 2-Way Live-Synced Star Atlas:** Click **`Expedition HUD`** or **`Star Atlas`** in the top bar anytime while flying (or open **https://uqm-web-new.web.app/atlas.html**) to monitor live Echo, Moral Clock, Rift Strain, Stillness transmissions, Accord readiness, and Fog-of-War navigation.
 - **Printable High-Res Poster:** Download the 2400×1800 chart at **https://uqm-web-new.web.app/img/stillness-frontier-atlas.png**.
 
 ### Main Campaign Hubs & Key Systems

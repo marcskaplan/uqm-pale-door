@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.25 \u2014 MegaMod HD (1280\u00d7960), Spoiler-Free LRS & Wrapped Credits",
+    "name": "Beyond the Pale Door v0.26 \u2014 Hushed Cunning, Footprints Log, Penitent Blockade, Stillness Voices & Requiem Worlds",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=35",
-    "packVersion": 35,
-    "sizeBytes": 16253317,
+    "url": "/assets/pale-door.uqm?v=37",
+    "packVersion": 37,
+    "sizeBytes": 16252468,
     "required": true
   },
   "hdBasePack": {

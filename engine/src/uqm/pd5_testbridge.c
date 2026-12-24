@@ -717,7 +717,9 @@ refresh_nav_json_snapshot (void)
 				",\"silenceTier\":%d,\"riftStrain\":%d,"
 				"\"requiemsRecorded\":%d,\"requiemsDelivered\":%d,"
 				"\"strippedStars\":%d,\"chorusResonance\":%s,"
-				"\"eldersChoice\":%d,\"mirrorClues\":%d,"
+				"\"starRelit\":%s,\"penitentSnuck\":%s,"
+				"\"mycelidFreed\":%s,\"mycelidRescueMethod\":%d,\"mycelidFreedMethod\":%d,"
+				"\"eldersChoice\":%d,\"mirrorClues\":%d,\"mirrorCluesMask\":%d,"
 				"\"mirrorAllied\":%s,\"taaloMet\":%s,"
 				"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
 				"\"laleelRelicShown\":%s,\"jammerDecoded\":%s,"
@@ -730,7 +732,13 @@ refresh_nav_json_snapshot (void)
 				PD13_GetRequiemsRecorded (), PD13_GetRequiemsDelivered (),
 				PD13_GetStrippedStarsCount (),
 				PD13_HasChorusResonance () ? "true" : "false",
+				PD14_WasStarRelit () ? "true" : "false",
+				PD14_HAS (PD14_PENITENT_SNEAK) ? "true" : "false",
+				PD14_IsMycelidFreed () ? "true" : "false",
+				PD14_GetMycelidRescueMethod (),
+				PD14_GetMycelidFreedMethod (),
 				PD13_GetEldersChoice (), PD11_GetMirrorClueCount (),
+				PD14_GetMirrorCluesMask (),
 				PD8_HAS (PD11_MIRROR_ALLIED) ? "true" : "false",
 				PD8_HAS (PD11_TAALO_MET) ? "true" : "false",
 				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "true" : "false",
@@ -743,6 +751,16 @@ refresh_nav_json_snapshot (void)
 				PD8_GetUnlockedKrellTechCount (), PD9_GetUnlockedChassisCount (),
 				g_active_interlude);
 		append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
+
+		pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastStillnessVoice\":");
+		append_json_escaped (buf, cap, &pos, PD14_GetLastStillnessVoice ());
+
+		{
+			char reqList[192] = "";
+			PD14_GetRequiemWorldNames (reqList, sizeof reqList, 6);
+			pos += (size_t)snprintf (buf + pos, cap - pos, ",\"requiemWorlds\":");
+			append_json_escaped (buf, cap, &pos, reqList);
+		}
 	}
 
 	/* Visited star indices */

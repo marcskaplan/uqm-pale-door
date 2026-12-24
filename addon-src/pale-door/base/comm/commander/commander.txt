@@ -24,11 +24,9 @@ Another lander lost to the Drift?!
 Our fabricators are printing a replacement now -- please bring this one back intact, Captain!
 
 #(THE_WHAT_FROM_WHERE) commander-006.ogg
-Thank the stars -- your Precursor hull survived the QuasiSpace shear intact!
-Listen quickly, Captain: our Waystation -- The Lantern -- took heavy harmonic damage
-during the fatigue-storm. Our primary tether cores are flickering, and without fresh
-radioactive elements from this system we cannot stabilize our QuasiSpace anchor.
-Will you help us get the Lantern's cores back into the green?
+Easy, Captain -- <% state.sis.getShipName() %> made it through the Crateris rift in one piece!
+Dock at The Lantern as soon as you're ready; our Arilou drydock bays will patch your hull
+and fit our Drift Refinery so mined minerals keep your HyperSpace tanks full.
 
 #(ABOUT_TIME) commander-007.ogg
 By the Watchers, you made it! Our harmonic tether was minutes from slipping into the Bleed!
@@ -95,12 +93,12 @@ Every gram counts, Captain -- the Lantern won't forget this favor.
 
 #(STARBASE_IS) commander-024.ogg
 Listen closely: the blast that shattered the Sa-Matra didn't stop in
-Orion. It cracked the thin seam beneath space and opened a twin rift
+Orion. It cracked the thin hinge beneath space and opened a twin rift
 right here on the far rim of the galaxy -- dimming stars into a cold
-hush we call the Stillness. And it is no accident that the Alliance
-chose you or that the rift pulled <% state.sis.getShipName() %> across:
-my people have watched this shore for over fifty thousand Earth years,
-and our Watchers foresaw your arrival long ago.
+hush the Stillness spreads. And it is no accident that the rift pulled
+<% state.sis.getShipName() %> across: my people have watched this shore
+for over fifty thousand Earth years, and our Watchers saw something
+reach through from the other side of the seam before you ever crossed.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
 If this creeping Stillness breaks loose, both halves of the galaxy
@@ -114,10 +112,10 @@ Falayalaralfali inside QuasiSpace.
 You won't have to fly blind. We Arilou have always watched humanity,
 Captain, so we know you've bargained with the Melnorme before -- their
 bridge-ships roam this side of the galaxy too, anchoring near supergiant
-stars to trade advanced tech for rare worlds and bio-scans. And before
-you jump out of this system, check the sixth planet, Quiet Rim: our
-listening array just caught a strange, frantic signal coming from its
-surface.
+stars to trade advanced tech for rare worlds and bio-scans. Check the
+sixth planet, Quiet Rim, before leaving -- we caught a frantic signal
+there -- and look for the pale hushed star Cunning on your chart, where
+the gentle Mycelid Chorus fell under a Stillness frost-veil before you arrived.
 
 #(BASE_ON_MOON) commander-027.ogg
 Find a way back across the rift... yes, Captain, that is the puzzle before us.
@@ -240,7 +238,7 @@ Consider us your emergency relief crew, Laleel -- what do you need?
 Hold on -- the far rim of the galaxy?! What happened to the Pale Door?
 
 #(i_lied)
-All right, we're not an official Arilou supply ship -- just stranded humans trying to get home.
+All right -- we're not an Arilou patrol vessel. Just an Orion flagship dragged through the rift.
 
 #(plumb_out)
 Bad news -- our holds are empty of radioactives right now.

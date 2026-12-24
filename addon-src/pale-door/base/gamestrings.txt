@@ -461,13 +461,13 @@ Harmonic Core
 Abyssal Siphon
 
 #(Rosy Sphere)
-Chime Sphere
+Quartz Node
 
 #(Aqua Helix)
 Echo Helix
 
 #(Clear Spindle)
-Crystal Spindle
+Phase Prism
 
 #(Broken Ultron)
 Tuning Shard
@@ -497,7 +497,7 @@ Taalo Stone
 Hull Blueprints
 
 #(3 DataPlate)
-Anchor Log3
+Rift Log
 
 #(Taalo Shield)
 Orz Membrane

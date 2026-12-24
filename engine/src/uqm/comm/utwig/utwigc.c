@@ -172,10 +172,18 @@ ExitConversation (RESPONSE_REF R)
 				SET_GAME_STATE (UTWIG_HOSTILE, 0);
 
 				SetRaceAllied (UTWIG_SHIP, TRUE);
-				/* Consequence of Arc 1 choice: Peace Path unites Veshari + Mycelids + Korrak;
-				 * Mercenary Deal wins Veshari + Korrak while Mycelids stay independent! */
-				if (!PD5_HAS (PD5_KRAG_MERC_DEAL) || PD5_HAS (PD5_JAMMER_BROKEN))
+				/* Pale Drift v0.26: Do not auto-ally the Mycelids while Cunning is still trapped
+				 * under the Stillness hush -- instead urge the player to carry Bell-Spire's
+				 * Harmonic Chord straight to Cunning (570.8 : 460.4) to shatter their frost-veil! */
+				if (PD14_IsMycelidFreed ()
+						&& (!PD5_HAS (PD5_KRAG_MERC_DEAL) || PD5_HAS (PD5_JAMMER_BROKEN)))
 					SetRaceAllied (SUPOX_SHIP, TRUE);
+				else if (!PD14_IsMycelidFreed ())
+				{
+					SpliceTrack (NULL,
+							"\nCantor Sola grips the console: 'Now that our Harmonic Core rings true, carry this chord straight to Cunning (570.8 : 460.4)! Our oldest partners -- the Mycelid Chorus -- went dim under the Stillness before you arrived. Break the frost-hush over Spore-Heart and bring their green sun back!'",
+							NULL, NULL);
+				}
 			}
 		}
 	}
@@ -200,8 +208,8 @@ static void NeutralUtwig (RESPONSE_REF R);
 
 /* Pale Drift v0.23 (#7): The Grieving Veshari Elders (Tempted by Silence)
  * Breaks the "everyone says stay loud" monoculture: a weary circle of elders
- * genuinely craves the Stillness's painless hush. Persuade them via the Mycelid
- * Memory Archive / recorded Dimmed-Star Requiems, or respect their quiet choice! */
+ * genuinely craves the Stillness's painless hush. Persuade them via the freed
+ * Mycelid Chorus / recorded Dimmed-Star Requiems, or respect their quiet choice! */
 static void
 DoGrievingElders (RESPONSE_REF R)
 {
@@ -209,8 +217,7 @@ DoGrievingElders (RESPONSE_REF R)
 	static UNICODE eld_respect[128];
 	static UNICODE eld_back[64];
 	UNICODE detail[440];
-	BOOLEAN hasMemory = (GET_GAME_STATE (SUPOX_VISITS) > 0
-			|| GET_GAME_STATE (SUPOX_HOME_VISITS) > 0
+	BOOLEAN hasMemory = (PD14_IsMycelidFreed ()
 			|| CheckAlliance (SUPOX_SHIP) == GOOD_GUY
 			|| PD13_GetRequiemsRecorded () > 0) ? TRUE : FALSE;
 

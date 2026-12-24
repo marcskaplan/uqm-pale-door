@@ -195,7 +195,7 @@ Keep your dimensional tricks away from <% state.sis.getShipName() %> or we open 
 Oh, *grumpy fish*! Only *sick bubbles* threaten a *party*! We should *play* harder!
 
 #(hostile_2)
-Cut the gibberish, Orz. Tell us where the Stillness Ward is or stand aside.
+Cut the gibberish, Orz. Tell us where the Taalo Resonance Stone is or stand aside.
 
 #(HOSTILITY_IS_BAD_2)	orz-034.ogg
 *Extra prickly campers* need *special dancing* to loosen their hull-plates! Party time!
@@ -335,7 +335,7 @@ Hey!! *Not-campers* trespassing on the *Ward Playground*!
 No *picnic* for *silly cows*! Get off this rock before Orz *dance*!
 
 #(ANGRY_TAALO_HELLO_2)	orz-056.ogg
-Again the *silly cows* poking around the *Stillness Ward*! No more words -- leave!
+Again the *silly cows* poking around the *sleeping stone-minds*! No more words -- leave!
 
 #(FRIENDLY_ALLIED_TAALO_HELLO_1)	orz-057.ogg
 EEEEP! The *DOUBLE CAMPER* returns to our *Under-Space Door*! Please do
@@ -347,7 +347,7 @@ sock and spoils the *happy party*!
 I *smell* bright static! Welcome back to the *Ward Playground*, *happy campers*!
 
 #(demand_to_land)
-Stand aside, Orz -- we're landing on this world to recover the Stillness Ward.
+Stand aside, Orz -- we're landing on this world to commune with the sleeping Taalo.
 
 #(NO_DEMAND)	orz-059.ogg
 NNNNgggggaaahhhhh!!!!!! *Demanding* is *maximum frumple*!!
@@ -373,17 +373,15 @@ teeth* in the *amber museum* think a *double camper* is VERY RUDE!
 What makes this planet a 'Ward Playground'?
 
 #(FRIENDLY_PLACE)	orz-063.ogg
-Down beneath those craters sits an ancient Precursor *Stillness Ward* --
-built by the old *stone-minds* who fled before the *Dnyarri* and the *Quiet*.
-It bends psychic static in hilarious loops! Orz love watching the ripples *in between*.
-Your *slow-time* crew can even use it to keep your brains loud when the Threshold hums!
+Down beneath those craters sleeps a living *stone-mind* with a *Taalo Resonance Stone* --
+built by the old friends who fled *Below* when the heavy doors groaned shut!
 
 #(ANGRY_PLACE)	orz-064.ogg
 This reef belongs to *Orz*! Go away to <% comm.getStarName("Alpha Ephemeris", "orz") %>
 before we *pinch* your hull!
 
 #(may_we_land)
-Would you mind if we sent a lander down to study the Stillness Ward?
+Would you mind if we sent a lander down to study the Taalo Resonance Stone?
 
 #(SURE_LAND)	orz-065.ogg
 YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!

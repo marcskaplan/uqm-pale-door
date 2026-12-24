@@ -280,10 +280,12 @@ UrquanHypno (RESPONSE_REF R)
 	}
 }
 
-#define PD11_R_TAALO_STONE ((RESPONSE_REF)0x71C1)
-#define PD11_R_MIRROR_ALLY ((RESPONSE_REF)0x71C2)
+#define PD11_R_TAALO_STONE   ((RESPONSE_REF)0x71C1)
+#define PD11_R_MIRROR_ALLY   ((RESPONSE_REF)0x71C2)
+#define PD14_R_STEALTH_SLIP  ((RESPONSE_REF)0x71C3)
 static UNICODE pd11_lbl_taalo[128];
 static UNICODE pd11_lbl_mirror_ally[128];
+static UNICODE pd14_lbl_stealth_slip[128];
 
 static void
 NormalUrquan (RESPONSE_REF R)
@@ -307,6 +309,33 @@ NormalUrquan (RESPONSE_REF R)
 		setSegue (Segue_peace);
 		return;
 	}
+	else if (R == PD14_R_STEALTH_SLIP)
+	{
+		int echo = PD5_GetEchoLevel ();
+		UNICODE detail[320];
+		if (echo <= 3)
+		{
+			PD14_SET (PD14_PENITENT_SNEAK);
+			DrawSISMessage ("SLIPPED PAST PENITENT CORDON (STEALTH)");
+			NPCPhrase (URQUAN_STORY);
+			snprintf (detail, sizeof detail,
+					"\n...Hold weapons, Anchorites. Our lances register only cold drift-slag at Echo %d -- no loud drive dares cross the cordon.\n(Your hushed %s ghosts past the Iron Penitent blockade without firing a shot!)",
+					echo, GLOBAL_SIS (ShipName));
+			SpliceTrack (NULL, detail, NULL, NULL);
+			setSegue (Segue_peace);
+			return;
+		}
+		else
+		{
+			NPCPhrase (DISOBEDIENCE_PUNISHED);
+			snprintf (detail, sizeof detail,
+					"\nFoolish human -- %s roars across our scopes at Echo %d! Without living proof that the Taalo endure, or a hull hushed to Echo 3 or less, none pass our cordon alive!",
+					GLOBAL_SIS (ShipName), echo);
+			SpliceTrack (NULL, detail, NULL, NULL);
+			setSegue (Segue_hostile);
+			return;
+		}
+	}
 	else if (PLAYER_SAID (R, i_surrender))
 	{
 		NPCPhrase (DISOBEDIENCE_PUNISHED);
@@ -316,37 +345,50 @@ NormalUrquan (RESPONSE_REF R)
 	}
 	else
 	{
-		BOOLEAN hasAnchorProof = (GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
-				|| GET_GAME_STATE (SHIP_VAULT_UNLOCKED)
-				|| GET_GAME_STATE (UTWIG_BOMB_ON_SHIP)
-				|| GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2);
+		BOOLEAN hasTaaloProof = (PD8_HAS (PD11_TAALO_MET)
+				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP));
 
 		if (PLAYER_SAID (R, key_phrase))
 		{
 			NPCPhrase (URQUAN_STORY);
 			SET_GAME_STATE (KNOW_URQUAN_STORY, 2);
 
-			/* Beyond the Pale Door: Speaking the Oath of the Anchor with Harmonic Proof
-			 * wins the Iron Penitents' alliance and opens the Threshold cordon! */
-			if (hasAnchorProof && !GET_GAME_STATE (URQUAN_MESSED_UP))
+			/* v0.26: Only living proof of the Taalo (Taalo Resonance Stone)
+			 * heals the Iron Penitents and ends the cordon peacefully! */
+			if (hasTaaloProof && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
 			{
+				PD8_SET (PD11_TAALO_URQUAN_HEALED);
 				SetRaceAllied (URQUAN_SHIP, TRUE);
 				SET_GAME_STATE (URQUAN_MESSED_UP, 1);
 				PushBackStillness (40);
 				setSegue (Segue_peace);
 				return;
 			}
+			else if (!hasTaaloProof)
+			{
+				NPCPhrase (NOPE);
+			}
 		}
 
-		if (PD8_HAS (PD11_TAALO_MET) && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		if (hasTaaloProof && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
 		{
 			snprintf (pd11_lbl_taalo, sizeof pd11_lbl_taalo,
 					"Warden Kael -- hold fire! The Taalo SURVIVED at Eta Ephemeris! Take Stone-Speaker Korrath's Resonance Stone!");
 			DoResponsePhrase (PD11_R_TAALO_STONE, NormalUrquan, pd11_lbl_taalo);
 		}
+		else if (!PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		{
+			int echo = PD5_GetEchoLevel ();
+			if (echo <= 3)
+				snprintf (pd14_lbl_stealth_slip, sizeof pd14_lbl_stealth_slip,
+						"[Stealth Echo %d] Cut reactors and drift silently past the Penitent cordon!", echo);
+			else
+				snprintf (pd14_lbl_stealth_slip, sizeof pd14_lbl_stealth_slip,
+						"[Stealth Attempt - Echo %d, TOO LOUD] Try to slip past their blockade without Taalo proof.", echo);
+			DoResponsePhrase (PD14_R_STEALTH_SLIP, NormalUrquan, pd14_lbl_stealth_slip);
+		}
 		Response (you_must_surrender, CombatIsInevitable);
-		if (GET_GAME_STATE (KNOW_URQUAN_STORY) == 1
-				|| (hasAnchorProof && !GET_GAME_STATE (URQUAN_MESSED_UP)))
+		if (GET_GAME_STATE (KNOW_URQUAN_STORY) == 1 || hasTaaloProof)
 		{
 			Response (key_phrase, NormalUrquan);
 		}
@@ -375,15 +417,51 @@ LoserUrquan (RESPONSE_REF R)
 {
 	if (R == PD11_R_MIRROR_ALLY)
 	{
-		UNICODE detail[384];
+		UNICODE detail[448];
+		char clueBuf[220] = "";
+		int nFound = 0;
+		const char *items[5];
+
+		if (PD8_HAS (PD11_MIRROR_CLUE_CLENCH))
+			items[nFound++] = "Clench's Quiet Rim sighting";
+		if (PD8_HAS (PD11_MIRROR_CLUE_KRAG))
+			items[nFound++] = "Krag's future-dated invoice";
+		if (PD8_HAS (PD11_MIRROR_CLUE_VESHARI))
+			items[nFound++] = "Sola's broken bell chord";
+		if (PD8_HAS (PD11_MIRROR_CLUE_LANDER))
+			items[nFound++] = "my crashed lander at Beta Blueflash";
+		if (PD8_HAS (PD11_MIRROR_CLUE_KRELL))
+			items[nFound++] = "Krell's duplicate bridge ledger";
+
+		if (nFound > 0)
+		{
+			int i;
+			for (i = 0; i < nFound; ++i)
+			{
+				if (i > 0)
+					strncat (clueBuf, (i == nFound - 1) ? " and " : ", ",
+							sizeof (clueBuf) - strlen (clueBuf) - 1);
+				strncat (clueBuf, items[i], sizeof (clueBuf) - strlen (clueBuf) - 1);
+			}
+		}
+
 		PD8_SET (PD11_MIRROR_ALLIED);
 		PD8_SET (PD8_MIRROR_CALM_TALK);
 		AddEscortShips (HUMAN_SHIP, 1);
 		DrawSISMessage ("MIRROR WINGMAN JOINED FLEET!");
 		NPCPhrase (ABOUT_US);
-		snprintf (detail, sizeof detail,
-				"\nYou actually found my footprints across the Drift -- Clench's sighting, Krag's invoice, even my crashed lander -- and you didn't repeat my mistake!\nSynchronizing phase clocks now. My phase-silver Mirror %s is locking onto your wing for the plunge into Under-Space!",
-				GLOBAL_SIS (ShipName));
+		if (nFound > 0)
+		{
+			snprintf (detail, sizeof detail,
+					"\nYou actually followed my footprints -- %s -- and refused to repeat my mistake!\nSynchronizing phase clocks now. My phase-silver Mirror %s is locking onto your wing for the plunge into Under-Space!",
+					clueBuf, GLOBAL_SIS (ShipName));
+		}
+		else
+		{
+			snprintf (detail, sizeof detail,
+					"\nYou slipped in quiet without even chasing my footprints across the Drift -- and still refused to repeat my mistake!\nSynchronizing phase clocks now. My phase-silver Mirror %s is locking onto your wing for the plunge into Under-Space!",
+					GLOBAL_SIS (ShipName));
+		}
 		SpliceTrack (NULL, detail, NULL, NULL);
 		setSegue (Segue_peace);
 		return;

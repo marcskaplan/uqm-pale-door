@@ -138,6 +138,8 @@ TFB_ProcessEvents ()
 {
 	SDL_Event Event;
 
+	TFB_SyncCharacterMode ();
+
 	while (SDL_PollEvent (&Event) > 0)
 	{
 		/* Run through the InputEvent filter. */

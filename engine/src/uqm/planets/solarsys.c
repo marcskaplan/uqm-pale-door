@@ -2287,8 +2287,13 @@ ResetSolarSys (void)
 
 	playSpaceMusic ();
 
-	/* Pale Drift 8.0: 1-line phantom radio hail from the 2155 Vindicator inside [STATIC] stars! */
-	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	/* Pale Drift v0.26: Hushed Mycelid homeworld distress whisper vs. [STATIC] phantom hail */
+	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+	{
+		DrawSISMessage ("...someone bright? Spore-Heart freezes in the hush...");
+		DrawStatusMessage ("HUSHED WORLD");
+	}
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
 		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
 		const char *hail = PD8_GetStaticPhantomHail (sslot);

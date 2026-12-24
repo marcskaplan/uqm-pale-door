@@ -398,8 +398,8 @@ in the heart of <% comm.getConstellation("Plumbline", "samatra") %>. Strike true
 What does the Tuning Matrix advise we do next?
 
 #(HOPE_KILL_EACH_OTHER)	utwig-057.ogg
-While our Resonators keep the Void-Shards tangled with the Iron Penitents,
-use the breathing room to unite the remaining Harmonic Anchors and awaken the Lattice Architects!
+While our Resonators keep the Stillness Void-Shards tangled with the Iron Penitents,
+use the breathing room to awaken the Lattice Architects and prepare for the plunge Below!
 
 #(how_is_ultron)
 How is Bell-Spire holding up now that the Tuning Matrix sings again?

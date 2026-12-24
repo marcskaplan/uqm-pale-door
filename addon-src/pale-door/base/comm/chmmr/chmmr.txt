@@ -17,9 +17,8 @@ our focus is stretched thin holding the forge quiet... state your need.
 Who are you? Why is this whole world sealed inside a crystalline stasis shell?
 
 #(HYBRID_PROCESS)	chmmr-004.ogg
-we are the lattice architects -- ancient crystalline caretakers left behind by the precursors
-to maintain the harmonic anchors of the pale drift.
-when the stillness first cracked quasi-space, we sealed our forge in thermal stasis to survive.
+WE ARE THE LATTICE ARCHITECTS -- ANCIENT CRYSTALLINE CARETAKERS LEFT BEHIND BY THE PRECURSORS
+TO MAINTAIN THE QUASISPACE BEACONS AND GUIDE WORTHY VESSELS TOWARD UNDER-SPACE.
 
 #(need_help)
 The Bleed is swallowing the Pale Drift! We need your help to seal the Threshold!
@@ -144,7 +143,7 @@ WE HAVE UPLOADED THE EXACT COORDINATES OF THE THRESHOLD TO YOUR NAV-COMPUTER.
 
 #(NEED_DISTRACTION)	chmmr-022.ogg
 HOWEVER, YOU STILL NEED PROTECTION AGAINST THE THRESHOLD CORDON AND BELOW'S WHISPER.
-OBTAIN THE STILLNESS WARD -- OR SWEAR THE OATH OF THE ANCHOR WITH THE IRON PENITENTS!
+OBTAIN THE TAALO RESONANCE STONE AT ETA EPHEMERIS -- OR QUIET YOUR HULL TO SLIP PAST THE WATCH.
 
 #(HAVE_TALKING_PET)	chmmr-023.ogg
 EXCELLENT: YOUR ANCHOR RESONANCE AND WARDING WILL CLEAR THE IRON PENITENT CORDON!
@@ -187,9 +186,8 @@ AND THEY WILL ENTRUST THE CORE TO YOU FREELY!
 How do we clear the Iron Penitents and survive the Threshold's whisper?
 
 #(PSYCHIC_WEAPONRY)	chmmr-031.ogg
-RECOVER THE STILLNESS WARD AT <% comm.getStarName("Eta Ephemeris", "taalo protector") %> --
-OR AID ARCHIVIST VANCE AT <% comm.getStarName("Threshold Key", "syreen") %> TO UNSEAL THE STABILIZER VAULT --
-THEN SWEAR THE OATH OF THE ANCHOR WITH ANY IRON PENITENT PATROL!
+RECOVER THE TAALO RESONANCE STONE AT <% comm.getStarName("Eta Ephemeris", "taalo protector") %> --
+OR AID ARCHIVIST VANCE AT <% comm.getStarName("Threshold Key", "syreen") %> TO FORGE THE ABYSSAL SIPHON.
 
 #(what_now)
 What happens when you fuse the Harmonic Core into <% state.sis.getShipName() %>?
