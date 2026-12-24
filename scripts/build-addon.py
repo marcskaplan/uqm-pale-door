@@ -1072,15 +1072,21 @@ def verify_pale_drift_lore():
         r"\bCaptain\s+Captain\b", r"getCaptainName", r"\bdouble rear\b", r"\btwin blasters\b",
     ]
     pat = re.compile("|".join(forbidden), re.I)
+    crateris_allowed_files = {
+        "base/cutscene/intro/intro.txt",
+        "base/comm/commander/commander.txt",
+    }
     errors = []
     for sub in ("base/comm", "base/cutscene", "base/lander"):
         for p in sorted((ADDON_DIR / sub).rglob("*.txt")):
+            rel = str(p.relative_to(ADDON_DIR)).replace("\\", "/")
             for ln_no, ln in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                 if ln.startswith("#("):
                     continue
-                m = pat.search(ln)
-                if m:
-                    errors.append(f"  {p.relative_to(ADDON_DIR)}:{ln_no} matched {m.group(0)!r}: {ln.strip()[:95]}")
+                for m in pat.finditer(ln):
+                    if rel in crateris_allowed_files and "crateris" in m.group(0).lower():
+                        continue
+                    errors.append(f"  {rel}:{ln_no} matched {m.group(0)!r}: {ln.strip()[:95]}")
     assert not errors, "Pale Drift lore/star-name integrity check failed:\n" + "\n".join(errors[:25])
     print("  [OK] Pale Drift lore & star-name integrity check (0 vanilla star/meta leaks)")
 

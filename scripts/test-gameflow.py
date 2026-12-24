@@ -355,7 +355,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             # Select TALK TO COMMANDER (Starbase menu index 0!)
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 250)")
             st_hub = wait_for_comm_responses(page, 25.0)
-            print(f"  Caretaker Laleel Hub OPENED & STAYED OPEN! voice='{st_hub['lastVoiceClip']}' responses={st_hub['responses']}")
+            print(f"  Caretaker Laleel Hub OPENED & STAYED OPEN! voice='{st_hub['lastVoiceClip']}' arilouEscorts={st_hub.get('arilouEscortCount')} responses={st_hub['responses']}")
+            assert st_hub.get("arilouEscortCount") == 2, f"Second Lantern visit must NOT dump extra Arilou Skiffs! got {st_hub.get('arilouEscortCount')}"
             has_min = any("mineral" in r.lower() or "offload" in r.lower() or "cargo" in r.lower() or "load" in r.lower() for r in st_hub["responses"])
             assert has_min, f"Expected mineral offload response in Laleel hub, got {st_hub['responses']}"
             page.screenshot(path=str(shots_dir / "03_ch1_laleel_hub_minerals.png"))

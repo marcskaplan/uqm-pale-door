@@ -33,42 +33,43 @@ WAVE12_DIALOGUE_OVERLAYS = {
     "COMMANDER_OVERRIDES": {
         "ARE_YOU_SUPPLY_SHIP": (
             "Easy, Captain -- wipe your boots on the airlock mat and hold fire!\n"
-            "Caretaker Laleel here, minding The Lantern. <% state.sis.getShipName() %> just\n"
-            "tore clean through that gap alone from forty thousand light-years away --\n"
-            "spatial shear stripped your weapons bare and scrambled your ship's clocks!"
+            "Caretaker Laleel here, minding The Lantern -- an Arilou waystation\n"
+            "forty thousand light-years from Sol. We saw everything that happened\n"
+            "at Crateris. Time flows strangely out here, so once you dock I'll\n"
+            "sync your scrambled clocks to our calendar: Arilou Year 51725."
         ),
         "STARBASE_IS": (
-            "This Arilou Waystation -- The Lantern -- has kept vigil over this rim for\n"
-            "over fifty thousand Earth years, watching a thin seam between TrueSpace\n"
-            "and QuasiSpace. Lately, a creeping hush we call the Stillness has begun\n"
-            "waking across that seam, dimming outer stars into static. If it breaks\n"
-            "loose here, it will follow our old corridors straight back toward Earth."
+            "Listen closely: the blast that shattered the Sa-Matra didn't stop in\n"
+            "Orion. It cracked the thin seam beneath space and opened a twin rift\n"
+            "right here on the far rim of the galaxy -- dimming stars into a cold\n"
+            "hush we call the Stillness. And it is no accident that the Alliance\n"
+            "chose you or that the rift pulled <% state.sis.getShipName() %> across:\n"
+            "my people have watched this shore for over fifty thousand Earth years,\n"
+            "and our Watchers foresaw your arrival long ago."
         ),
         "HAPPENED_TO_EARTH": (
-            "I recognize that Vindicator-class frame, Captain -- and your record from\n"
-            "the Ur-Quan war. Five Earth years to the day after the Sa-Matra exploded,\n"
-            "Earth salvaged the wrecked Vindicator hull, fused it with Precursor relics\n"
-            "to rebuild <% state.sis.getShipName() %>, and sent its veteran commander\n"
-            "to investigate the widening scar left in empty space."
+            "If this creeping Stillness breaks loose, both halves of the galaxy\n"
+            "fall -- this frontier and Earth alike. You must finish what began at\n"
+            "Crateris and find a way to close the rift from this side, Captain,\n"
+            "even if sealing it leaves you stranded here forever. For the deeper\n"
+            "truth of what stirs beneath the seam, visit our Elders at\n"
+            "Falayalaralfali inside QuasiSpace."
         ),
         "URQUAN_LEFT": (
-            "Something in you and that Precursor-rebuilt keel answered the rift, pulled\n"
-            "<% state.sis.getShipName() %> straight through alone, and slammed shut behind\n"
-            "you. Time flows strangely out here, so I'll sync your dead chronometer to\n"
-            "Arilou Year 51725 -- AY 51725 -- and patch the drafts in your hull.\n"
-            "For the deeper truth behind the Stillness -- and any real chance of\n"
-            "reopening a door back to Sol -- you must visit our Elders at\n"
-            "Falayalaralfali inside QuasiSpace."
+            "You won't have to fly blind. We Arilou have always watched humanity,\n"
+            "Captain, so we know you've bargained with the Melnorme before -- their\n"
+            "bridge-ships roam this side of the galaxy too, anchoring near supergiant\n"
+            "stars to trade advanced tech for rare worlds and bio-scans. And before\n"
+            "you jump out of this system, check the sixth planet, Quiet Rim: our\n"
+            "listening array just caught a strange, frantic signal coming from its\n"
+            "surface."
         ),
         "STARBASE_WILL_BE_READY": (
             "Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --\n"
             "two Arilou Skiffs are already flying your wing. First, fit our Arilou Drift\n"
-            "Refinery in the outfitting bay so mined ore becomes deep-space fuel, and\n"
-            "watch near supergiant stars for Melnorme traders who barter advanced gear\n"
-            "for rare worlds and bio-scans. Once you reach HyperSpace, trigger your Pale\n"
-            "Door Key from Devices to slip into QuasiSpace and consult Falayalaralfali --\n"
-            "then chart this frontier, unite its survivors, and find a way to quiet\n"
-            "the Stillness and open a passage home."
+            "Refinery in the outfitting bay so mined ore turns straight into deep-space\n"
+            "fuel. Whenever you're ready to visit our Elders at Falayalaralfali, trigger\n"
+            "your Pale Door Key from Devices once you reach HyperSpace."
         ),
         "FUEL_UP1": (
             "...Anchor lock achieved! Power climbing into the green, mist-screens holding!\n"
@@ -76,7 +77,9 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "That salvaged Precursor alloy carried <% state.sis.getShipName() %> across\n"
             "the galactic gulf without cracking!"
         ),
-        "cook_their_butts": "Stranded on the far rim of the galaxy? Fine -- let's chart this frontier and carve our own way home!",
+        "cook_their_butts": "Save both halves of the galaxy? Fine -- let's chart this frontier and seal that rift for good!",
+        "overthrow_evil_aliens": "We will check Quiet Rim, find Falayalaralfali, and learn how to close this rift -- whatever it costs.",
+        "annihilate_those_monsters": "We gather whatever allies and tech we can out here, stop the Stillness, and finish what started at Crateris.",
         "what_slave_planet": "Hold on -- the far rim of the galaxy?! What happened to the Pale Door?",
         "name_4": "The Drift Armada",
     },
@@ -88,14 +91,18 @@ WAVE12_DIALOGUE_OVERLAYS = {
         "STARBASE_IS_READY": (
             "Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge\n"
             "chronometer is now synced to Arilou Year 51725, and our drydock bays are\n"
-            "open. Fit our Arilou Drift Refinery onto <% state.sis.getShipName() %>\n"
-            "before you depart, and when you're ready to visit our Elders at\n"
-            "Falayalaralfali, trigger your Pale Door Key from Devices in HyperSpace."
+            "open for <% state.sis.getShipName() %>. Outfitting, shipyards, and fuel\n"
+            "are at your command whenever you're ready."
         ),
         "RETURN_HELLO": (
             "The Lantern docks are green, Captain. Step into our outfitting bay to fit\n"
             "our Arilou Drift Refinery onto <% state.sis.getShipName() %> if you haven't\n"
             "already, offload any Drift ore you've gathered, or inspect the dockyard."
+        ),
+        "STARBASE_BULLETIN_10": (
+            "That erratic distress signal from the sixth planet, Quiet Rim, is still\n"
+            "pinging our array, Captain. Whenever you have a moment, drop a lander\n"
+            "and see who is hiding out there."
         ),
         "ABOUT_ARILOU": (
             "My own people, Captain? We have tended The Lantern out beyond Earth's\n"
@@ -224,6 +231,18 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "from Sol, your first instinct is to push back the dark. Do you know how\n"
             "precious that stubborn spark is right now? The Sleepers among us call it\n"
             "crude. We Watchers call it the brightest flame left in these stars."
+        ),
+        "FRDLY_HOMEWORLD_HELLO_1": (
+            "Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace,\n"
+            "Captain! Laleel sent you right where you belong. Here where the glass is\n"
+            "clear, hear what we never dared tell Earth: beneath TrueSpace and\n"
+            "QuasiSpace lies a third, older abyss we call Below. Your Sa-Matra blast\n"
+            "rattled the floor separating both halves of the galaxy from that dark --\n"
+            "and heavy rift shocks or reckless portal jumps strain it further, slowly\n"
+            "dimming frontier stars into static. Do not panic: unite this frontier's\n"
+            "survivors to push the Stillness back, ask us about the Silence anytime,\n"
+            "and bring us an intact Precursor drive core from outer wreckage so we\n"
+            "can tune your Pale Door Key."
         ),
         "OUT_TAKES": (
             "For fifty thousand Earth years we watched the glass floor tremble and told\n"

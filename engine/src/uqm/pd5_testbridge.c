@@ -546,7 +546,7 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos,
 			",\"inRequiemModal\":%s,\"requiemsRecorded\":%d,\"requiemsDelivered\":%d,"
 			"\"strippedStars\":%d,\"chorusResonance\":%s,\"silenceTier\":%d,\"riftStrain\":%d,"
-			"\"eldersChoice\":%d,\"mirrorWingmanCount\":%d,\"lastSilenceAlert\":",
+			"\"eldersChoice\":%d,\"mirrorWingmanCount\":%d,\"arilouEscortCount\":%d,\"lastSilenceAlert\":",
 			g_in_requiem_modal ? "true" : "false",
 			PD13_GetRequiemsRecorded (),
 			PD13_GetRequiemsDelivered (),
@@ -555,7 +555,8 @@ refresh_json_snapshot (void)
 			PD13_GetSilenceTier (),
 			PD13_GetRiftStrain (),
 			PD13_GetEldersChoice (),
-			(int)CountEscortShips (HUMAN_SHIP));
+			(int)CountEscortShips (HUMAN_SHIP),
+			(int)CountEscortShips (ARILOU_SHIP));
 	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastMirrorBark\":");

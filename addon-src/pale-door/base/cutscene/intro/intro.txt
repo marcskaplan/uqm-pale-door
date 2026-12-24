@@ -77,7 +77,7 @@ WAIT 250
 
 #(Title beat 2)
 TFI An original sequel on UQM 0.8.5
-Forty thousand light-years from Sol
+After the fall of the Sa-Matra
 
 #(Wait)
 WAIT 2800
@@ -117,7 +117,7 @@ ANI4X addons/pale-door/base/cutscene/intro/intro.ani
 TVA T
 
 #(Scene 1)
-TFC 1018BC
+TFC C85818
 
 #(Draw frame)
 DRAW 0
@@ -126,9 +126,9 @@ DRAW 0
 FTC 600
 
 #(Beat 1)
-TFI Five Earth years to the day after
-the Sa-Matra exploded, that old
-battleground stayed a dead waste.
+TFI You returned to Earth a hero
+after shattering the Sa-Matra
+and ending the Ur-Quan war.
 
 #(Wait)
 WAIT 3800
@@ -143,12 +143,12 @@ DRAW 0
 WAIT 350
 
 #(Beat 2)
-TFI In the wreckage, a pale silver
-gap slowly began widening,
-swallowing every unmanned probe.
+TFI Yet where the Utwig bomb tore
+that dreadnought apart, something
+strange was quietly brewing.
 
 #(Wait)
-WAIT 3600
+WAIT 3800
 
 #(Fade text)
 TFO
@@ -163,7 +163,7 @@ WAIT 350
 FTB 650
 
 #(Scene 2)
-TFC 505070
+TFC 5028A8
 
 #(Draw frame)
 DRAW 1
@@ -172,9 +172,9 @@ DRAW 1
 FTC 600
 
 #(Beat 1)
-TFI Earth salvaged your ruined
-Vindicator hull and fused it
-with Precursor alloy and relics.
+TFI A pale rift was spreading through
+TrueSpace from the Sa-Matra site,
+expanding in every direction.
 
 #(Wait)
 WAIT 3800
@@ -189,12 +189,12 @@ DRAW 1
 WAIT 350
 
 #(Beat 2)
-TFI Your veteran instincts from the
-Ur-Quan war made you the only
-captain trusted to helm her in.
+TFI Delta, Beta, and Gamma Crateris
+dimmed and began dying out, one
+star after another swallowed dark.
 
 #(Wait)
-WAIT 3800
+WAIT 4000
 
 #(Fade text)
 TFO
@@ -209,7 +209,7 @@ WAIT 350
 FTB 650
 
 #(Scene 3)
-TFC 7828A8
+TFC 505070
 
 #(Draw frame)
 DRAW 2
@@ -218,9 +218,9 @@ DRAW 2
 FTC 600
 
 #(Beat 1)
-TFI As you probed the widening gap,
-it surged -- answering you and
-the Precursor keel -- alone.
+TFI With your Ur-Quan war experience,
+the Alliance chose you to probe
+the edge of the Crateris anomaly.
 
 #(Wait)
 WAIT 3800
@@ -235,9 +235,9 @@ DRAW 2
 WAIT 350
 
 #(Beat 2)
-TFI The door slammed shut behind you,
-shearing weapons bare and scrambling
-your ship's clocks into static.
+TFI They built you a Precursor hull
+fitted with every relic and
+artifact the Alliance could gather.
 
 #(Wait)
 WAIT 3800
@@ -255,7 +255,7 @@ WAIT 350
 FTB 650
 
 #(Scene 4)
-TFC FCA030
+TFC 7828A8
 
 #(Draw frame)
 DRAW 3
@@ -264,9 +264,9 @@ DRAW 3
 FTC 600
 
 #(Beat 1)
-TFI Far beyond Earth's charts, outer
-stars were already dimming cold.
-Ahead shone one station: THE LANTERN.
+TFI Holding a cautious perimeter,
+you stayed clear of the core --
+until the rift suddenly surged.
 
 #(Wait)
 WAIT 3800
@@ -281,12 +281,12 @@ DRAW 3
 WAIT 350
 
 #(Beat 2)
-TFI An Arilou lighthouse kept here for
-over fifty thousand Earth years.
-Dock, sync time, and face the Drift.
+TFI Five Earth years to the day after
+the Sa-Matra fell, it dragged you
+in, tore weapons bare, and shut.
 
 #(Wait)
-WAIT 3800
+WAIT 4000
 
 #(Fade text)
 TFO

@@ -455,45 +455,45 @@ SHIP_TEXT_OVERRIDES = {
     ],
 }
 
-# Tight Opening Intro (~40s, 11 crisp TFI beats — grounded origin, zero late-game spoilers!)
+# Tight Opening Intro (~40s, Captain's POV only, strict chronological order, zero Arilou/Lantern spoilers!)
 # Mid- and late-game unreliable reveals trigger dynamically via STORY_INTERLUDES below.
 INTRO_TITLE_BEATS = [
     ("THE UR-QUAN MASTERS:\nBEYOND THE PALE DOOR", 2600),
-    ("An original sequel on UQM 0.8.5\nForty thousand light-years from Sol", 2800),
+    ("An original sequel on UQM 0.8.5\nAfter the fall of the Sa-Matra", 2800),
     ("Honoring the open-source legacy\nof Fred Ford & Paul Reiche III", 2400),
 ]
 
 INTRO_SCENES = [
     {
-        "frame": 0,  # intro-001.png (Sa-Matra Wasteland & Widening Gap)
-        "tfc": "1018BC",
+        "frame": 0,  # intro-000.png (Sa-Matra exploding after the Utwig bomb)
+        "tfc": "C85818",
         "beats": [
-            ("Five Earth years to the day after\nthe Sa-Matra exploded, that old\nbattleground stayed a dead waste.", 3800),
-            ("In the wreckage, a pale silver\ngap slowly began widening,\nswallowing every unmanned probe.", 3600),
+            ("You returned to Earth a hero\nafter shattering the Sa-Matra\nand ending the Ur-Quan war.", 3800),
+            ("Yet where the Utwig bomb tore\nthat dreadnought apart, something\nstrange was quietly brewing.", 3800),
         ],
     },
     {
-        "frame": 1,  # intro-002.png (Salvaged Vindicator-Class Precursor Flagship)
+        "frame": 1,  # intro-001.png (Growing pale rift swallowing stars in Crateris)
+        "tfc": "5028A8",
+        "beats": [
+            ("A pale rift was spreading through\nTrueSpace from the Sa-Matra site,\nexpanding in every direction.", 3800),
+            ("Delta, Beta, and Gamma Crateris\ndimmed and began dying out, one\nstar after another swallowed dark.", 4000),
+        ],
+    },
+    {
+        "frame": 2,  # intro-002.png (Precursor-built flagship approaching the edge of the rift)
         "tfc": "505070",
         "beats": [
-            ("Earth salvaged your ruined\nVindicator hull and fused it\nwith Precursor alloy and relics.", 3800),
-            ("Your veteran instincts from the\nUr-Quan war made you the only\ncaptain trusted to helm her in.", 3800),
+            ("With your Ur-Quan war experience,\nthe Alliance chose you to probe\nthe edge of the Crateris anomaly.", 3800),
+            ("They built you a Precursor hull\nfitted with every relic and\nartifact the Alliance could gather.", 3800),
         ],
     },
     {
-        "frame": 2,  # intro-003.png (Pulled through the Pale Door & clocks scrambled)
+        "frame": 3,  # intro-003.png (Flagship sucked in 5 years to the day, stripped & thrown through)
         "tfc": "7828A8",
         "beats": [
-            ("As you probed the widening gap,\nit surged -- answering you and\nthe Precursor keel -- alone.", 3800),
-            ("The door slammed shut behind you,\nshearing weapons bare and scrambling\nyour ship's clocks into static.", 3800),
-        ],
-    },
-    {
-        "frame": 3,  # intro-004.png (Dimming stars & The Lantern already here 50,000+ Earth years!)
-        "tfc": "FCA030",
-        "beats": [
-            ("Far beyond Earth's charts, outer\nstars were already dimming cold.\nAhead shone one station: THE LANTERN.", 3800),
-            ("An Arilou lighthouse kept here for\nover fifty thousand Earth years.\nDock, sync time, and face the Drift.", 3800),
+            ("Holding a cautious perimeter,\nyou stayed clear of the core --\nuntil the rift suddenly surged.", 3800),
+            ("Five Earth years to the day after\nthe Sa-Matra fell, it dragged you\nin, tore weapons bare, and shut.", 4000),
         ],
     },
 ]
@@ -521,7 +521,7 @@ STORY_INTERLUDES = [
                 "heading": "FIRST JUMP:\nINTO THE PALE DRIFT",
                 "beats": [
                     ("The Lantern's beacon drops behind\nyou. Ahead stretch five hundred\nstars with none of Earth's maps.", 3800),
-                    ("Your salvaged Precursor engines\nthrum steady. Somewhere past this\nempty rim lies a road back home.", 3800),
+                    ("Your Precursor engines thrum\nsteady. Both halves of the galaxy\ndepend on what you uncover here.", 3800),
                 ],
             },
             {
@@ -529,7 +529,7 @@ STORY_INTERLUDES = [
                 "tfc": "FCA030",
                 "beats": [
                     ("Across the quiet bridge, a faint\nArilou thought brushes your mind\nfrom The Lantern far behind you:", 3800),
-                    ("'Watch for Melnorme near giant\nstars, Captain -- and seek our\nsanctuary inside QuasiSpace.'", 4000),
+                    ("'Remember the oath of the seam,\nCaptain -- close the rift from this\nside, whatever the cost.'", 4000),
                 ],
             },
         ],

@@ -50,16 +50,16 @@ were so loud and contradictory they fled in confusion! Splendid work, Captain.
 Did your charts bring you to us, Captain, or did the wind lean your way?
 
 #(FRDLY_HOMEWORLD_HELLO_1)	arilou-008.ogg
-Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace, Captain!
-Out in TrueSpace you saw only mystery, so hear the truth here where the glass is clear:
-we built The Lantern centuries ago to watch a thin seam separating TrueSpace, QuasiSpace,
-and a deeper abyss Below. Five years ago, when you shattered the Sa-Matra, that shockwave
-rattled the floor beneath us -- and your salvaged Precursor hull answered the crack.
-Watch your Starmap slowly over time: heavy rift shocks and repeated QuasiSpace tears
-dim distant frontier stars into static -- a creeping pressure we call the Drifting Silence.
-It moves slowly, Captain, so do not panic: use portals thoughtfully, unite frontier allies
-to push the Stillness back, and ask us about the Silence anytime. And if you recover an
-intact Precursor drive core from outer wreckage, bring it here so we can tune your keys.
+Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace,
+Captain! Laleel sent you right where you belong. Here where the glass is
+clear, hear what we never dared tell Earth: beneath TrueSpace and
+QuasiSpace lies a third, older abyss we call Below. Your Sa-Matra blast
+rattled the floor separating both halves of the galaxy from that dark --
+and heavy rift shocks or reckless portal jumps strain it further, slowly
+dimming frontier stars into static. Do not panic: unite this frontier's
+survivors to push the Stillness back, ask us about the Silence anytime,
+and bring us an intact Precursor drive core from outer wreckage so we
+can tune your Pale Door Key.
 
 #(FRDLY_HOMEWORLD_HELLO_2)	arilou-009.ogg
 Welcome back to Falayalaralfali, Captain. Every time you visit, the hush recedes a little further.

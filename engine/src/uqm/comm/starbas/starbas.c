@@ -1443,17 +1443,10 @@ CheckBulletins (BOOLEAN Repeat)
 					}
 					break;
 				case 5:
-					if (GET_GAME_STATE (ARILOU_MANNER) == 2)
-						BulletinMask |= 1L << b0;
-					else if (GET_GAME_STATE (PORTAL_SPAWNER)
-							&& (Repeat || EscortFeasibilityStudy (
-									ARILOU_SHIP)))
-					{
-#define NUM_GIFT_ARILOUS 3
-						pStr = STARBASE_BULLETIN_6;
-						if (!Repeat)
-							AddEscortShips (ARILOU_SHIP, NUM_GIFT_ARILOUS);
-					}
+					/* Beyond the Pale Door: the player already begins with 2 Arilou
+					 * Skiffs on wing at The Lantern; do not dump 3 extra gift Skiffs
+					 * on the second Starbase conversation. */
+					BulletinMask |= 1L << b0;
 					break;
 				case 6:
 					if (GET_GAME_STATE (ZOQFOT_DISTRESS) == 1)

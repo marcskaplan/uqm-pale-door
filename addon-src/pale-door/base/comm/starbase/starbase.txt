@@ -151,9 +151,8 @@ Pure starship alloy, Captain! Let us turn this ore into hull steel.
 #(STARBASE_IS_READY) starbase-045.ogg
 Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge
 chronometer is now synced to Arilou Year 51725, and our drydock bays are
-open. Fit our Arilou Drift Refinery onto <% state.sis.getShipName() %>
-before you depart, and when you're ready to visit our Elders at
-Falayalaralfali, trigger your Pale Door Key from Devices in HyperSpace.
+open for <% state.sis.getShipName() %>. Outfitting, shipyards, and fuel
+are at your command whenever you're ready.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
@@ -461,8 +460,9 @@ Another faint Melnorme trade beacon drifted across our outer receivers near a su
 star, Captain. They're still out there if you need supplies or unfamiliar technology.
 
 #(STARBASE_BULLETIN_10) starbase-112.ogg
-Our local array caught a faint, erratic distress ping coming from the outermost planet
-of this very system -- Quiet Rim. Might be a malfunctioning buoy, or someone hiding out there.
+That erratic distress signal from the sixth planet, Quiet Rim, is still
+pinging our array, Captain. Whenever you have a moment, drop a lander
+and see who is hiding out there.
 
 #(STARBASE_BULLETIN_11) starbase-113.ogg
 Captain, Scout Clench's Spathi flotilla just panicked at a passing shadow and bolted for their bunker!
