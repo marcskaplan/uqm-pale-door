@@ -671,8 +671,8 @@ GetFuelRect (DRECT *r, SDWORD diameter, POINT corner)
 		width = -width;
 
 	height = RES_SCALE (signedDivWithError (((mapOrigin.y - diameter) << zoomLevel)
-			* ORIG_SIS_SCREEN_HEIGHT, MAX_Y_UNIVERSE + 2)
-			+ ((ORIG_SIS_SCREEN_HEIGHT - 1) >> 1))
+			* STARMAP_ORIG_VIEW_H, MAX_Y_UNIVERSE + 2)
+			+ ((STARMAP_ORIG_VIEW_H - 1) >> 1))
 			- UNIVERSE_TO_DISPY (0);// Cannot overflow in current HD resolution
 
 	if (height < 0)

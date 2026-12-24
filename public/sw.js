@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v44';
+const CACHE_VERSION = 'uqm-pale-door-v45';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -116,19 +116,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Paired WASM engine assets: cache-first for fast offline boots
+  // Paired WASM engine assets: network-first so fresh builds activate on first reload, with offline cache fallback
   if (ENGINE_ASSETS.includes(url.pathname)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(ENGINE_CACHE);
+        try {
+          const netResp = await fetch(new Request(req, { cache: 'no-cache' }));
+          if (netResp && netResp.ok) {
+            await cache.put(url.pathname, netResp.clone());
+            return withIsolationHeaders(netResp);
+          }
+        } catch {
+          // Offline fallback
+        }
         const cached = await cache.match(url.pathname);
         if (cached) return withIsolationHeaders(cached);
-
-        const netResp = await fetch(req);
-        if (netResp && netResp.ok) {
-          await cache.put(url.pathname, netResp.clone());
-        }
-        return withIsolationHeaders(netResp);
+        return new Response('Engine unavailable offline.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
       })()
     );
     return;

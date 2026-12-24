@@ -1079,6 +1079,8 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
+const WASM_BUILD_TAG = 'v45';
+
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
     if (typeof window.createUqmModule === 'function') {
@@ -1086,7 +1088,7 @@ function loadEmscriptenScript() {
       return;
     }
     const script = document.createElement('script');
-    script.src = '/wasm/UrQuanMasters.js';
+    script.src = `/wasm/UrQuanMasters.js?v=${WASM_BUILD_TAG}`;
     script.async = true;
     script.onload = () => {
       if (typeof window.createUqmModule === 'function') {
@@ -1232,7 +1234,7 @@ async function launchGame(mode = 'main') {
 
     const moduleInstance = await createUqmModule({
       canvas: els.gameCanvas,
-      locateFile: (filename) => `/wasm/${filename}`,
+      locateFile: (filename) => `/wasm/${filename}?v=${WASM_BUILD_TAG}`,
       noInitialRun: true,
       print: (text) => appendLog(text, false),
       printErr: (text) => appendLog(text, true),
