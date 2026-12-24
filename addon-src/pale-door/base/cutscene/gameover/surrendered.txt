@@ -46,7 +46,7 @@ FONT 0
 ANI1X addons/pale-door/base/cutscene/gameover/gameover.ani
 
 #(Set ANIM to draw slides from)
-ANI4X addons/pale-door/base/cutscene/gameover/gameover.ani
+ANI4X addons/pale-door-hd/base/cutscene/gameover/gameover.ani
 
 #(Set text fade in/out color; 0xRRGGBB)
 TFC 880000

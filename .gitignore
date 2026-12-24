@@ -9,8 +9,12 @@ engine/build.vars
 *.d
 *.a
 
-# Large upstream base archive (download mm-0.8.5-content.uqm from UQM MegaMod 0.8.5)
+# Large upstream base archives (downloaded from UQM MegaMod 0.8.5 / cached in CI)
 public/assets/mm-0.8.5-content.uqm
+public/assets/mm-0.8.5-hd-content.uqm
+# Generated 4x HD addon pack (built deterministically via scripts/build-hd-addon.py)
+public/assets/pale-door-hd.uqm
+addon-src/pale-door-hd/
 
 # Packaged tarballs & local logs
 *.tar.gz

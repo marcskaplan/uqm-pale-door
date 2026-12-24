@@ -34,7 +34,7 @@ FONT4X 0 addons/mm-hd/fonts/slides.fon
 ANI1X addons/pale-door/base/cutscene/ending/ending.ani
 
 #(Set ANIM to draw animation frames from)
-ANI4X addons/pale-door/base/cutscene/ending/ending.ani
+ANI4X addons/pale-door-hd/base/cutscene/ending/ending.ani
 
 #(Set text vertical position; can be T=top, B=bottom, M=middle)
 TVA T

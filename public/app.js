@@ -148,6 +148,12 @@ const els = {
   importSavesInput: document.getElementById('import-saves-input'),
   btnResetConfig: document.getElementById('btn-reset-config'),
 
+  hdStrip: document.getElementById('hd-strip'),
+  hdModePill: document.getElementById('hd-mode-pill'),
+  hdModeDesc: document.getElementById('hd-mode-desc'),
+  optHdModeHero: document.getElementById('opt-hd-mode-hero'),
+  optHdMode: document.getElementById('opt-hd-mode'),
+
   explorerStrip: document.getElementById('explorer-strip'),
   explorerPill: document.getElementById('explorer-pill'),
   optStoryExplorerHero: document.getElementById('opt-story-explorer-hero'),
@@ -285,6 +291,9 @@ function openContentDb() {
   });
 }
 
+const IDB_CHUNK_BYTES = 16 * 1024 * 1024; // 16 MB chunks stay well under Chromium's 128 MB IDB IPC limit
+const IDB_CHUNK_SEP = '::chunk::';
+
 async function listCachedPackages() {
   const db = await openContentDb();
   try {
@@ -296,12 +305,16 @@ async function listCachedPackages() {
         const cursor = req.result;
         if (cursor) {
           const val = cursor.value;
-          map.set(val.filename, {
-            filename: val.filename,
-            sizeBytes: val.data ? val.data.byteLength : val.sizeBytes || 0,
-            updatedAt: val.updatedAt || Date.now(),
-            custom: Boolean(val.custom),
-          });
+          if (val && typeof val.filename === 'string' && !val.filename.includes(IDB_CHUNK_SEP)) {
+            map.set(val.filename, {
+              filename: val.filename,
+              sizeBytes: val.sizeBytes || (val.data ? val.data.byteLength : 0),
+              updatedAt: val.updatedAt || Date.now(),
+              custom: Boolean(val.custom),
+              chunked: Boolean(val.chunked),
+              chunkCount: val.chunkCount || 0,
+            });
+          }
           cursor.continue();
         } else {
           resolve(map);
@@ -314,15 +327,49 @@ async function listCachedPackages() {
   }
 }
 
-async function getCachedPackageData(filename) {
+async function getIdbRecordRaw(db, key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CONTENT_STORE, 'readonly');
+    const req = tx.objectStore(CONTENT_STORE).get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function putIdbRecordRaw(db, record) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CONTENT_STORE, 'readwrite');
+    tx.objectStore(CONTENT_STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getCachedPackageData(filename, onProgress = null) {
   const db = await openContentDb();
   try {
-    return await new Promise((resolve, reject) => {
-      const tx = db.transaction(CONTENT_STORE, 'readonly');
-      const req = tx.objectStore(CONTENT_STORE).get(filename);
-      req.onsuccess = () => resolve(req.result ? req.result.data : null);
-      req.onerror = () => reject(req.error);
-    });
+    const rec = await getIdbRecordRaw(db, filename);
+    if (!rec) return null;
+    if (!rec.chunked) {
+      if (!rec.data) return null;
+      const out = new Uint8Array(rec.data);
+      if (onProgress) onProgress(out.byteLength, out.byteLength, true);
+      return out;
+    }
+    const total = Number(rec.sizeBytes) || 0;
+    const count = Number(rec.chunkCount) || 0;
+    if (total <= 0 || count <= 0) return null;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (let i = 0; i < count; i++) {
+      const ch = await getIdbRecordRaw(db, `${filename}${IDB_CHUNK_SEP}${i}`);
+      if (!ch || !ch.data) return null; // Incomplete cache -> trigger clean re-download
+      const view = new Uint8Array(ch.data);
+      out.set(view, offset);
+      offset += view.byteLength;
+      if (onProgress) onProgress(offset, total, true);
+    }
+    return offset === total ? out : null;
   } finally {
     db.close();
   }
@@ -331,11 +378,32 @@ async function getCachedPackageData(filename) {
 async function putCachedPackage(record) {
   const db = await openContentDb();
   try {
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(CONTENT_STORE, 'readwrite');
-      tx.objectStore(CONTENT_STORE).put(record);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
+    const bytes = record.data instanceof Uint8Array ? record.data : new Uint8Array(record.data);
+    if (bytes.byteLength <= IDB_CHUNK_BYTES * 2) {
+      await putIdbRecordRaw(db, { ...record, sizeBytes: bytes.byteLength, chunked: false, data: bytes });
+      return;
+    }
+    const chunkCount = Math.ceil(bytes.byteLength / IDB_CHUNK_BYTES);
+    for (let i = 0; i < chunkCount; i++) {
+      const start = i * IDB_CHUNK_BYTES;
+      const end = Math.min(bytes.byteLength, start + IDB_CHUNK_BYTES);
+      // Slice creates an independent compact buffer for each IPC write
+      const slice = bytes.slice(start, end);
+      await putIdbRecordRaw(db, {
+        filename: `${record.filename}${IDB_CHUNK_SEP}${i}`,
+        parent: record.filename,
+        chunkIndex: i,
+        data: slice,
+      });
+    }
+    await putIdbRecordRaw(db, {
+      filename: record.filename,
+      packVersion: record.packVersion || 1,
+      sizeBytes: bytes.byteLength,
+      updatedAt: record.updatedAt || Date.now(),
+      custom: Boolean(record.custom),
+      chunked: true,
+      chunkCount,
     });
   } finally {
     db.close();
@@ -345,9 +413,17 @@ async function putCachedPackage(record) {
 async function deleteCachedPackage(filename) {
   const db = await openContentDb();
   try {
+    const rec = await getIdbRecordRaw(db, filename);
+    const keysToDelete = [filename];
+    if (rec && rec.chunked && rec.chunkCount > 0) {
+      for (let i = 0; i < rec.chunkCount; i++) {
+        keysToDelete.push(`${filename}${IDB_CHUNK_SEP}${i}`);
+      }
+    }
     await new Promise((resolve, reject) => {
       const tx = db.transaction(CONTENT_STORE, 'readwrite');
-      tx.objectStore(CONTENT_STORE).delete(filename);
+      const store = tx.objectStore(CONTENT_STORE);
+      for (const k of keysToDelete) store.delete(k);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
@@ -475,6 +551,7 @@ async function deleteIdbfsFile(filePath) {
 /* ==================== Settings & Persistence ==================== */
 function getSettingsFromUI() {
   return {
+    hdMode: Boolean(els.optHdMode ? els.optHdMode.checked : els.optHdModeHero?.checked),
     resolution: els.optResolution.value,
     scaler: els.optScaler.value,
     meleezoom: els.optMeleeZoom.value,
@@ -489,6 +566,25 @@ function getSettingsFromUI() {
     stereosfx: els.optStereoSfx.checked,
     storyExplorer: els.optStoryExplorer.checked,
   };
+}
+
+function syncHdModeUI(enabled) {
+  const on = Boolean(enabled);
+  if (els.optHdModeHero) els.optHdModeHero.checked = on;
+  if (els.optHdMode) els.optHdMode.checked = on;
+  if (els.hdStrip) els.hdStrip.classList.toggle('active', on);
+  if (els.hdModePill) {
+    const hasHdBase = state.catalog?.hdBasePack && state.cachedPackages.has(state.catalog.hdBasePack.filename);
+    const hasPdHd = state.catalog?.paleDoorHdPack && state.cachedPackages.has(state.catalog.paleDoorHdPack.filename);
+    if (on && hasHdBase && hasPdHd) {
+      els.hdModePill.textContent = 'ON · CACHED';
+    } else {
+      els.hdModePill.textContent = on ? 'ON · 1280×960' : 'OFF';
+    }
+  }
+  if (els.optResolution) {
+    els.optResolution.disabled = on;
+  }
 }
 
 function syncExplorerUI(enabled) {
@@ -514,9 +610,11 @@ function saveSettings() {
 }
 
 function loadSettings() {
+  const urlHd = new URLSearchParams(window.location.search).get('hd');
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) {
+      syncHdModeUI(urlHd === '1');
       syncExplorerUI(false);
       return;
     }
@@ -533,8 +631,10 @@ function loadSettings() {
     if (typeof s.orbits === 'boolean') els.optOrbits.checked = s.orbits;
     if (typeof s.smartap === 'boolean') els.optSmartAp.checked = s.smartap;
     if (typeof s.stereosfx === 'boolean') els.optStereoSfx.checked = s.stereosfx;
+    syncHdModeUI(urlHd === '1' ? true : urlHd === '0' ? false : Boolean(s.hdMode));
     syncExplorerUI(Boolean(s.storyExplorer));
   } catch {
+    syncHdModeUI(urlHd === '1');
     syncExplorerUI(false);
   }
 }
@@ -576,9 +676,14 @@ async function getCachedPackageRecord(filename) {
 async function ensurePackageInCache(pkg, onProgress) {
   const record = await getCachedPackageRecord(pkg.filename);
   const expectedVersion = pkg.packVersion || 1;
-  if (record && record.data && (record.packVersion || 1) === expectedVersion) {
-    if (onProgress) onProgress(record.data.byteLength, record.data.byteLength, true);
-    return new Uint8Array(record.data);
+  if (record && (record.packVersion || 1) === expectedVersion) {
+    if (record.chunked) {
+      const assembled = await getCachedPackageData(pkg.filename, onProgress);
+      if (assembled) return assembled;
+    } else if (record.data) {
+      if (onProgress) onProgress(record.data.byteLength, record.data.byteLength, true);
+      return new Uint8Array(record.data);
+    }
   }
 
   const resp = await fetch(pkg.url);
@@ -610,16 +715,20 @@ async function ensurePackageInCache(pkg, onProgress) {
     if (onProgress) onProgress(data.byteLength, data.byteLength, false);
   }
 
-  await putCachedPackage({
-    filename: pkg.filename,
-    packVersion: expectedVersion,
-    sizeBytes: data.byteLength,
-    updatedAt: Date.now(),
-    custom: false,
-    data,
-  });
-  state.cachedPackages = await listCachedPackages();
-  updateMetaUI();
+  try {
+    await putCachedPackage({
+      filename: pkg.filename,
+      packVersion: expectedVersion,
+      sizeBytes: data.byteLength,
+      updatedAt: Date.now(),
+      custom: false,
+      data,
+    });
+    state.cachedPackages = await listCachedPackages();
+    updateMetaUI();
+  } catch (cacheErr) {
+    appendLog(`Cache skipped for ${pkg.filename} (continuing in RAM): ${cacheErr?.message || cacheErr}`);
+  }
   return data;
 }
 
@@ -627,14 +736,21 @@ async function ensurePackageInCache(pkg, onProgress) {
 function updateMetaUI() {
   const hasBase = state.catalog && state.cachedPackages.has(state.catalog.baseContent.filename);
   const hasPaleDoor = state.catalog && state.cachedPackages.has(state.catalog.paleDoorPack.filename);
+  const hasHdBase = state.catalog?.hdBasePack && state.cachedPackages.has(state.catalog.hdBasePack.filename);
+  const hasPdHd = state.catalog?.paleDoorHdPack && state.cachedPackages.has(state.catalog.paleDoorHdPack.filename);
 
   if (hasBase && hasPaleDoor) {
-    els.metaPackStatus.textContent = 'Cached Locally';
+    els.metaPackStatus.textContent = hasHdBase && hasPdHd ? 'SD + HD Cached' : 'Cached Locally';
   } else if (hasPaleDoor) {
     els.metaPackStatus.textContent = 'Ready (26 MB first boot)';
   } else {
     els.metaPackStatus.textContent = 'Ready (28 MB first boot)';
   }
+
+  if (els.hdModeDesc && hasHdBase && hasPdHd) {
+    els.hdModeDesc.textContent = 'HD packs cached locally in browser IndexedDB — launches immediately in crisp 1280×960 4× HD (fonts, ships, animated captains, portraits & 1280×800 cutscenes).';
+  }
+  syncHdModeUI(Boolean(els.optHdMode?.checked || els.optHdModeHero?.checked));
 
   if (state.swReady && hasBase && hasPaleDoor) {
     els.metaOfflineStatus.textContent = 'Ready Offline';
@@ -800,13 +916,15 @@ async function refreshSavesUI() {
 /* ==================== Config & Launch Args ==================== */
 function buildLaunchArgs(mode) {
   const s = getSettingsFromUI();
+  const res = s.hdMode ? '1280x960' : s.resolution;
+  const scaler = s.hdMode ? 'none' : s.scaler;
   const args = [
     '--contentdir', CONTENT_DIR,
     '--configdir', CONFIG_DIR,
     '--sound', 'openal',
     '--windowed',
-    '--res', s.resolution,
-    '--scale', s.scaler,
+    '--res', res,
+    '--scale', scaler,
     '--meleezoom', s.meleezoom,
     '--extended',
     '--seedtype', '3',
@@ -849,20 +967,22 @@ function patchUqmConfig(FS, settings) {
   }
 
   let blowup = 1;
-  if (settings.resolution === '320x240') blowup = 0;
+  if (settings.hdMode) {
+    blowup = 0; // Native CanvasWidth=1280, CanvasHeight=960 (320<<2 x 240<<2)
+  } else if (settings.resolution === '320x240') blowup = 0;
   else if (settings.resolution === '640x480') blowup = 1;
   else if (settings.resolution === '960x720') blowup = 2;
 
+  // UQM loads uqm.cfg with LoadResourceIndex(configDir, "uqm.cfg", "config."),
+  // so keys inside uqm.cfg MUST be unprefixed (e.g. resolutionfactor, loresBlowupScale).
   const overrides = new Map([
-    ['config.resolutionfactor', 'INT32:0'],
-    ['config.loresBlowupScale', `INT32:${blowup}`],
-    ['config.audiodriver', 'STRING:openal'],
-    ['config.fullscreen', 'INT32:0'],
-    ['config.speech', `BOOLEAN:${settings.aiVoices ? 'true' : 'false'}`],
-    ['config.speechvol', 'INT32:100'],
-    ['config.subtitles', `BOOLEAN:${settings.subtitles ? 'true' : 'false'}`],
-    ['config.seedType', 'INT32:3'],
-    ['config.customSeed', 'INT32:215908'],
+    ['resolutionfactor', `INT32:${settings.hdMode ? 2 : 0}`],
+    ['loresBlowupScale', `INT32:${blowup}`],
+    ['audiodriver', 'STRING:openal'],
+    ['fullscreen', 'INT32:0'],
+    ['speech', `BOOLEAN:${settings.aiVoices ? 'true' : 'false'}`],
+    ['speechvol', 'INT32:100'],
+    ['subtitles', `BOOLEAN:${settings.subtitles ? 'true' : 'false'}`],
   ]);
 
   const seen = new Set();
@@ -999,7 +1119,11 @@ function setupIdbfsSyncHook(FS) {
         await refreshSavesUI();
         setTimeout(() => {
           if (state.running) {
-            setStatus('running', els.optStoryExplorer.checked ? 'Story Explorer Active' : 'Pale Door Active');
+            const s = getSettingsFromUI();
+            const label = s.hdMode
+              ? (s.storyExplorer ? 'HD Story Explorer Active' : 'Pale Door HD (1280×960)')
+              : (s.storyExplorer ? 'Story Explorer Active' : 'Pale Door Active');
+            setStatus('running', label);
           }
         }, 2000);
       }
@@ -1038,8 +1162,8 @@ async function launchGame(mode = 'main') {
   try {
     const preSettings = getSettingsFromUI();
     const basePkg = state.catalog.baseContent;
-    const baseData = await ensurePackageInCache(basePkg, (loaded, total, fromCache) => {
-      const pct = total > 0 ? 6 + Math.round((loaded / total) * 34) : 20;
+    let baseData = await ensurePackageInCache(basePkg, (loaded, total, fromCache) => {
+      const pct = total > 0 ? 6 + Math.round((loaded / total) * 20) : 16;
       showLoading(
         fromCache ? 'Loading Cached Base Archive' : 'Downloading Base Archive (First Boot)',
         `${basePkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
@@ -1048,8 +1172,8 @@ async function launchGame(mode = 'main') {
     });
 
     const palePkg = state.catalog.paleDoorPack;
-    const paleData = await ensurePackageInCache(palePkg, (loaded, total, fromCache) => {
-      const pct = total > 0 ? 40 + Math.round((loaded / total) * 16) : 48;
+    let paleData = await ensurePackageInCache(palePkg, (loaded, total, fromCache) => {
+      const pct = total > 0 ? 26 + Math.round((loaded / total) * 14) : 33;
       showLoading(
         fromCache ? 'Loading Pale Door Story Pack' : 'Downloading Beyond the Pale Door Pack',
         `${palePkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
@@ -1057,12 +1181,38 @@ async function launchGame(mode = 'main') {
       );
     });
 
+    let hdBasePkg = null;
+    let hdBaseData = null;
+    let pdHdPkg = null;
+    let pdHdData = null;
+    if (preSettings.hdMode && state.catalog.hdBasePack && state.catalog.paleDoorHdPack) {
+      hdBasePkg = state.catalog.hdBasePack;
+      hdBaseData = await ensurePackageInCache(hdBasePkg, (loaded, total, fromCache) => {
+        const pct = total > 0 ? 40 + Math.round((loaded / total) * 22) : 50;
+        showLoading(
+          fromCache ? 'Loading Cached MegaMod HD Pack' : 'Downloading MegaMod 0.8.5 HD Pack (Cached Once)',
+          `${hdBasePkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
+          pct
+        );
+      });
+
+      pdHdPkg = state.catalog.paleDoorHdPack;
+      pdHdData = await ensurePackageInCache(pdHdPkg, (loaded, total, fromCache) => {
+        const pct = total > 0 ? 62 + Math.round((loaded / total) * 10) : 67;
+        showLoading(
+          fromCache ? 'Loading Cached Pale Door 4× HD Art' : 'Downloading Pale Door 4× HD Pack (Cached Once)',
+          `${pdHdPkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
+          pct
+        );
+      });
+    }
+
     let voicesPkg = null;
     let voicesData = null;
     if (preSettings.aiVoices && state.catalog.paleDoorVoicesPack) {
       voicesPkg = state.catalog.paleDoorVoicesPack;
       voicesData = await ensurePackageInCache(voicesPkg, (loaded, total, fromCache) => {
-        const pct = total > 0 ? 56 + Math.round((loaded / total) * 20) : 66;
+        const pct = total > 0 ? 72 + Math.round((loaded / total) * 10) : 77;
         showLoading(
           fromCache ? 'Loading 19-Race Neural AI Voices' : 'Downloading 19-Race Neural AI Voice Pack',
           `${voicesPkg.filename} — ${formatBytes(loaded)} / ${formatBytes(total)}`,
@@ -1077,7 +1227,7 @@ async function launchGame(mode = 'main') {
       if (data) extraFiles.push({ filename, data: new Uint8Array(data) });
     }
 
-    showLoading('Compiling WebAssembly Engine', 'Booting Pale Door WASM runtime...', 80);
+    showLoading('Compiling WebAssembly Engine', 'Booting Pale Door WASM runtime...', 84);
     const createUqmModule = await loadEmscriptenScript();
 
     const moduleInstance = await createUqmModule({
@@ -1103,15 +1253,32 @@ async function launchGame(mode = 'main') {
     }
     const FS = moduleInstance.FS;
 
-    showLoading('Mounting Virtual Filesystem', 'Activating Pale Drift overrides, AI Voices & IndexedDB saves...', 90);
+    showLoading(
+      'Mounting Virtual Filesystem',
+      preSettings.hdMode
+        ? 'Activating MegaMod HD (1280×960), Pale Door 4× Art, AI Voices & IndexedDB saves...'
+        : 'Activating Pale Drift overrides, AI Voices & IndexedDB saves...',
+      91
+    );
 
     FS.mkdirTree(`${CONTENT_DIR}/packages`);
     FS.mkdirTree(`${CONTENT_DIR}/addons`);
     FS.writeFile(`${CONTENT_DIR}/version`, '0.8.5\n');
     FS.writeFile(`${CONTENT_DIR}/packages/${basePkg.filename}`, baseData);
+    baseData = null;
     FS.writeFile(`${CONTENT_DIR}/addons/${palePkg.filename}`, paleData);
+    paleData = null;
+    if (hdBasePkg && hdBaseData) {
+      FS.writeFile(`${CONTENT_DIR}/addons/${hdBasePkg.filename}`, hdBaseData);
+      hdBaseData = null;
+    }
+    if (pdHdPkg && pdHdData) {
+      FS.writeFile(`${CONTENT_DIR}/addons/${pdHdPkg.filename}`, pdHdData);
+      pdHdData = null;
+    }
     if (voicesPkg && voicesData) {
       FS.writeFile(`${CONTENT_DIR}/addons/${voicesPkg.filename}`, voicesData);
+      voicesData = null;
     }
 
     for (const addon of extraFiles) {
@@ -1129,6 +1296,9 @@ async function launchGame(mode = 'main') {
     const settings = getSettingsFromUI();
     patchUqmConfig(FS, settings);
     patchCheatsConfig(FS, settings);
+    if (settings.hdMode) {
+      appendLog('MegaMod HD Mode ENABLED: 1280×960 native canvas (mm-hd + pale-door-hd 4× graphics).');
+    }
     if (settings.storyExplorer) {
       appendLog('Story Explorer Mode ENABLED: Bubble Warp, Full God Mode, Infinite Fuel/RU/Credits, Stillness Paused, All Ships Unlocked.');
     }
@@ -1145,7 +1315,12 @@ async function launchGame(mode = 'main') {
     els.btnOpenReader?.classList.add('hidden');
     els.commandDeck.classList.add('hidden');
     hideLoading();
-    setStatus('running', settings.storyExplorer ? 'Story Explorer Active' : 'Pale Door Active');
+    setStatus(
+      'running',
+      settings.hdMode
+        ? (settings.storyExplorer ? 'HD Story Explorer Active' : 'Pale Door HD (1280×960)')
+        : (settings.storyExplorer ? 'Story Explorer Active' : 'Pale Door Active')
+    );
 
     const args = buildLaunchArgs(mode);
     appendLog(`Launching Beyond the Pale Door: ${args.join(' ')}`);
@@ -2442,6 +2617,16 @@ function setupEventHandlers() {
     els.optSkipIntro, els.optNebulae, els.optOrbits,
     els.optSmartAp, els.optStereoSfx,
   ].filter(Boolean).forEach((el) => el.addEventListener('change', saveSettings));
+
+  // Sync MegaMod HD Mode between Hero strip and Display & Audio tab
+  els.optHdModeHero?.addEventListener('change', () => {
+    syncHdModeUI(els.optHdModeHero.checked);
+    saveSettings();
+  });
+  els.optHdMode?.addEventListener('change', () => {
+    syncHdModeUI(els.optHdMode.checked);
+    saveSettings();
+  });
 
   // Sync Story Explorer Mode between Hero strip and Display & Audio tab
   els.optStoryExplorerHero?.addEventListener('change', () => {

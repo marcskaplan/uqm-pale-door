@@ -194,6 +194,10 @@ LoadKernel (int argc, char *argv[])
 	if (loadAddon ("pale-door"))
 		SpaceMusicOK = TRUE;
 
+	/* Beyond the Pale Door HD: Layer 4x HD graphics over pale-door when MegaMod HD is active */
+	if (IS_HD && loadAddon ("pale-door-hd"))
+		log_add (log_Info, "Pale Door HD: 4x HD visual override pack active (1280x960)");
+
 	/* Beyond the Pale Door 5.0: Full 17-Faction Neural AI Spoken Voice Pack */
 	if (optSpeech && loadAddon ("pale-door-voices"))
 	{
