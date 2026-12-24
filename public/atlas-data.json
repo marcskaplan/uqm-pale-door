@@ -6978,7 +6978,7 @@
     {
       "idx": 261,
       "name": "Cunning",
-      "shortLabel": "Mycelid Spore-Heart",
+      "shortLabel": "Mycelid Spore-Heart (Hushed)",
       "x": 5708,
       "y": 4604,
       "plot": 37,
@@ -6989,9 +6989,9 @@
       "silence": -1,
       "category": "faction",
       "region": "Eastern Chime Reaches",
-      "role": "Mycelid Chorus",
-      "notes": "Fungal archivists preserving vanished Drift memories and the Precursor tuning rhyme.",
-      "reward": "Faction Dialogue & Fleet Ally",
+      "role": "Mycelid Chorus \u2014 Hushed by Stillness",
+      "notes": "Starts visibly dimmed beneath a Stillness frost-veil! Break the hush from orbit with any living resonance (Taalo Stone, Veshari Harmonic Chord, Inverted Static Lullaby, or 2+ Requiems) to rekindle Cunning's green sun.",
+      "reward": "Rescue Quest \u00b7 Fleet Ally & -1 Echo",
       "hasRichWorld": true,
       "planets": [
         "Amber Furnace-Giant",

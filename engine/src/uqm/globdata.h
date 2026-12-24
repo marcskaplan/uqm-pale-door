@@ -1444,6 +1444,15 @@ extern const char *PD13_GetLastMirrorBark (void);
 #define PD14_STILLNESS_V3         (1u << 15) /* Stillness spoke at 9 dimmed stars */
 #define PD14_GHOST_STRAIN_TOGGLE  (1u << 16) /* Ghost stealth (Echo<=1) 1/16 QS strain toggle */
 #define PD14_PENITENT_SNEAK       (1u << 17) /* Slipped past Penitent cordon on low-Echo stealth (Echo<=3) */
+#define PD14_MYCELID_FREED        (1u << 18) /* Shattered the Stillness over Cunning and freed the Mycelid Chorus */
+#define PD14_MYCELID_METHOD_SHIFT 19
+#define PD14_MYCELID_METHOD_MASK  (0x7u << PD14_MYCELID_METHOD_SHIFT) /* 1=Taalo, 2=Veshari, 3=Lullaby, 4=Requiems */
+
+#define PD14_RESCUE_NONE     0
+#define PD14_RESCUE_TAALO    1
+#define PD14_RESCUE_VESHARI  2
+#define PD14_RESCUE_LULLABY  3
+#define PD14_RESCUE_REQUIEMS 4
 
 #define PD14_HAS(flag)   ((GET_GAME_STATE (PD14_FLAGS) & (flag)) != 0)
 #define PD14_SET(flag)   SET_GAME_STATE (PD14_FLAGS, GET_GAME_STATE (PD14_FLAGS) | (flag))
@@ -1459,6 +1468,12 @@ extern void PD14_GetStillnessVoiceLines (int tier, const char **title,
 		const char **line1, const char **line2, const char **line3);
 extern const char *PD14_GetLastStillnessVoice (void);
 extern void PD14_ShowStillnessTransmission (int tier);
+extern BOOLEAN PD14_IsMycelidFreed (void);
+extern int PD14_GetMycelidRescueMethod (void);
+extern int PD14_GetMycelidFreedMethod (void);
+extern const char *PD14_GetMycelidRescueLabel (int method);
+extern BOOLEAN PD14_FreeMycelidChorus (int method);
+extern void PD14_ShowMycelidLiberation (int method);
 
 #if defined(__cplusplus)
 }

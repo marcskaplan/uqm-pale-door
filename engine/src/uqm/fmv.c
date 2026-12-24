@@ -279,15 +279,18 @@ ep_render_frame (const PD12EpilogueState *pES)
 			ep_draw_row (66, "CARETAKER LALEEL (THE LANTERN):",
 					"Kept Warden 04's secret behind warm tea & jokes.", colGold, colMuted);
 
-		if (PD5_HAS (PD5_JAMMER_DECODED))
-			ep_draw_row (94, "FACTOR KRAG & THE STATIC CULT:",
-					"Lullaby decoded; Krag & Cult shared bleed-off.", colCyan, colGreen);
-		else if (PD5_HAS (PD5_KRAG_MERC_DEAL))
-			ep_draw_row (94, "FACTOR KRAG & THE STATIC CULT:",
-					"Section 4 deal signed; Mycelid groves left alone.", colCyan, colAmber);
+		if (PD14_IsMycelidFreed ())
+		{
+			snprintf (lineBuf, sizeof lineBuf,
+					"Freed via %s -- Spore-Heart blooms!",
+					PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ()));
+			ep_draw_row (94, "CUNNING & THE MYCELID CHORUS:", lineBuf, colCyan, colGreen);
+		}
 		else
-			ep_draw_row (94, "FACTOR KRAG & THE STATIC CULT:",
-					"Beta Shoalstar Jammer smashed; Veshari freed.", colCyan, colWhite);
+		{
+			ep_draw_row (94, "CUNNING & THE MYCELID CHORUS:",
+					"Cunning's canopy slept on beneath frost-glass.", colCyan, colAmber);
+		}
 
 		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
 		{
@@ -315,6 +318,8 @@ ep_render_frame (const PD12EpilogueState *pES)
 		}
 		if (allies == 0)
 			snprintf (allyBuf, sizeof allyBuf, "Solo flight -- %s held the line alone.", shipName);
+		else if (PD5_HAS (PD5_JAMMER_DECODED))
+			strncat (allyBuf, " (+Lullaby)", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		ep_draw_row (122, "DRIFT COALITION ALLIES:", allyBuf, colCyan, colGreen);
 
 		{

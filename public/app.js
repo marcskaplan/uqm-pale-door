@@ -1079,7 +1079,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v48';
+const WASM_BUILD_TAG = 'v49';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -1749,6 +1749,8 @@ function renderExpeditionHud(navOverride = null, force = false) {
     n.chorusResonance,
     n.starRelit,
     n.penitentSnuck,
+    n.mycelidFreed,
+    n.mycelidFreedMethod,
     n.eldersChoice,
     n.mirrorClues,
     n.mirrorCluesMask,
@@ -1829,6 +1831,7 @@ function renderExpeditionHud(navOverride = null, force = false) {
   if (els.hudLeadsGrid) {
     const accordReady = Boolean(n.precursorMet) && Boolean(n.taaloUrquanHealed) && Boolean(n.mirrorAllied) && silence <= 6;
     const leads = [
+      { label: n.mycelidFreed ? 'Cunning Freed ✓ (-1 Echo)' : 'Cunning: Hushed (Mycelids)', done: Boolean(n.mycelidFreed) },
       { label: `Footprints ${n.mirrorClues || 0}/5 (StarMap F)`, done: (n.mirrorClues || 0) >= 3 || Boolean(n.mirrorAllied) },
       { label: n.mirrorAllied ? 'Mirror Wingman ✓' : 'Mirror Wingman', done: Boolean(n.mirrorAllied) },
       { label: n.taaloMet ? 'Living Taalo ✓' : 'Living Taalo', done: Boolean(n.taaloMet) },
@@ -1869,11 +1872,11 @@ function buildVoyageTextSummary(navOverride = null) {
   const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
   const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
   return [
-    `UQM: Beyond the Pale Door (v0.23 · Seed 215908) — Voyage Ledger`,
+    `UQM: Beyond the Pale Door (v0.26 · Seed 215908) — Voyage Ledger`,
     `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
     `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
-    `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
-    `Requiems: ${n.requiemsRecorded || 0} recorded / ${n.requiemsDelivered || 0} delivered · Strip-Mine Scars: ${n.strippedStars || 0} · ${eld}`,
+    `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.mycelidFreed ? ' [Cunning Freed -1]' : ''}${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
+    `Cunning (Mycelids): ${n.mycelidFreed ? 'Freed from Stillness!' : 'Hushed'} · Requiems: ${n.requiemsRecorded || 0} rec / ${n.requiemsDelivered || 0} deliv${n.requiemWorlds ? ` (${n.requiemWorlds})` : ''} · ${eld}`,
     `Fleet & Lore: Mirror ${n.mirrorAllied ? 'Wingman Allied' : `${n.mirrorClues || 0}/5 clues`} · Taalo ${n.taaloUrquanHealed ? 'Reunited' : n.taaloMet ? 'Discovered' : 'Unmet'} · Precursor ${n.precursorMet ? 'Met' : 'Unmet'} · Allies ${n.alliesCount || 0}/7 · Wonders ${n.wondersFound || 0}/26`,
     `Play free in-browser: https://uqm-web-new.web.app`,
   ].join('\n');
@@ -1969,7 +1972,7 @@ function renderVoyageCardCanvas(navOverride = null) {
   // Top Header Strip
   ctx.fillStyle = '#62dfd0';
   ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
-  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.23  ·  SEED 215908', 56, 68);
+  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.26  ·  SEED 215908', 56, 68);
 
   const dateText = `${n.hudDateStr || 'AY51725.001'}  ·  ${(n.curStarName || n.realm || 'STILLNESS FRONTIER').toUpperCase()}`;
   ctx.textAlign = 'right';
@@ -2143,7 +2146,7 @@ function renderVoyageCardCanvas(navOverride = null) {
         ? 'Quiet Hush Respected at Bell-Spire'
         : 'Unresolved';
   const rows = [
-    ['Grieving Veshari Elders', eldOutcome, n.eldersChoice > 0],
+    ['Cunning (Mycelids) & Veshari', `${n.mycelidFreed ? 'Cunning Freed from Stillness!' : 'Cunning Still Hushed'} · ${eldOutcome}`, Boolean(n.mycelidFreed) || n.eldersChoice > 0],
     ['Phase-Silver Mirror Wingman', n.mirrorAllied ? 'Allied in Under-Space Fleet' : `${n.mirrorClues || 0} / 5 Mirror Clues Traced`, Boolean(n.mirrorAllied)],
     ['Living Taalo & Ur-Quan', n.taaloUrquanHealed ? '20,000-Year Wound Healed' : n.taaloMet ? 'Living Taalo Enclave Met' : 'Uncharted behind Crystal Shield', Boolean(n.taaloMet)],
     ['Last Living Precursor', n.precursorMet ? 'Archon Vael-Orr — Accord Sealed' : 'Unmet in Under-Space', Boolean(n.precursorMet)],

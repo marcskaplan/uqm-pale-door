@@ -1686,7 +1686,8 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 			if (dimmedBySilence)
 			{
-				/* Pale Drift 7.0 Moral Clock: starlight dimming into grey-violet static */
+				/* Pale Drift 7.0 / v0.26: starlight dimming into grey-violet static
+				 * (plus an unmistakable violet stillness ring around hushed Cunning!) */
 				POINT sp;
 				s.frame = SetRelFrameIndex (star_frame,
 						DWARF_STAR * NUM_STAR_COLORS + WHITE_BODY);
@@ -1701,6 +1702,16 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 				DrawPoint (&sp);
 				sp.y = s.origin.y + RES_SCALE (2);
 				DrawPoint (&sp);
+				if (PD14_IsHushedHomeworld (SDPtr))
+				{
+					DRECT hr;
+					hr.corner.x = s.origin.x - RES_SCALE (5);
+					hr.corner.y = s.origin.y - RES_SCALE (5);
+					hr.extent.width = RES_SCALE (10);
+					hr.extent.height = RES_SCALE (10);
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+					DrawOval (&hr, 0, IS_HD);
+				}
 			}
 			else if (optShowVisitedStars && isStarMarked (i, "VISITED")
 					&& which_starmap == NORMAL_STARMAP
@@ -2640,7 +2651,9 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		t.baseline.y = ty;
 		if (dimmed)
 		{
-			t.pStr = "STATIC SILENCE STAR";
+			t.pStr = PD14_IsHushedHomeworld (sd)
+					? "HUSHED BY STILLNESS"
+					: "STATIC SILENCE STAR";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
 		}
 		else if (sd->Index == SOL_DEFINED)
@@ -3163,7 +3176,7 @@ PD14_RenderFootprintsLog (void)
 			: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
 	font_DrawText (&t);
 
-	t.baseline.y = RES_SCALE (164);
+	t.baseline.y = RES_SCALE (163);
 	snprintf (lineBuf, sizeof lineBuf, "STRAIN:%d/8  ECHO:%d/10  REQ:%d%s",
 			strain, echo, PD13_GetRequiemsRecorded (),
 			PD14_WasStarRelit () ? " (RELIT)" : "");
@@ -3171,9 +3184,22 @@ PD14_RenderFootprintsLog (void)
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 	font_DrawText (&t);
 
+	t.baseline.y = RES_SCALE (173);
+	if (PD14_IsMycelidFreed ())
+	{
+		t.pStr = "CUNNING: MYCELID CHORUS FREED! (-1 ECHO)";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+	}
+	else
+	{
+		t.pStr = "CUNNING (570.8:460.4): HUSHED BY STILLNESS";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+	}
+	font_DrawText (&t);
+
 	t.align = ALIGN_CENTER;
 	t.baseline.x = SIS_SCREEN_WIDTH / 2;
-	t.baseline.y = RES_SCALE (179);
+	t.baseline.y = RES_SCALE (186);
 	t.pStr = "PRESS ESC / SPACE / F TO RETURN";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 	font_DrawText (&t);
@@ -3494,7 +3520,8 @@ UpdateCursorInfo (UNICODE *prevbuf)
 			{
 				UNICODE dimBuf[CURSOR_INFO_BUFSIZE] = "";
 				utf8StringCopy (dimBuf, sizeof (dimBuf), buf);
-				snprintf (buf, sizeof buf, "%.230s (STATIC)", dimBuf);
+				snprintf (buf, sizeof buf, "%.230s %s", dimBuf,
+						PD14_IsHushedHomeworld (BestSDPtr) ? "(HUSHED)" : "(STATIC)");
 			}
 			else if (!PD5_HAS (PD5_IN_UNDERSPACE)
 					&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)

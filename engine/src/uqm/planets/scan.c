@@ -284,7 +284,12 @@ PrintCoarseScanPC (void)
 	t.pStr = buf;
 	t.CharCount = (COUNT)~0;
 
-	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+	{
+		snprintf (buf, sizeof (buf), "HUSHED - STILLNESS FROST VEIL");
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
+	}
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
 		snprintf (buf, sizeof (buf), "STATIC - RIFT ECHO ANOMALY");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
@@ -470,7 +475,12 @@ PrintCoarseScan3DO (void)
 	t.baseline.y = SCAN_TITLE_Y;
 	t.pStr = buf;
 	t.CharCount = (COUNT)~0;
-	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+	{
+		snprintf (buf, sizeof (buf), "HUSHED - STILLNESS FROST VEIL");
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
+	}
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
 		snprintf (buf, sizeof (buf), "STATIC - RIFT ECHO ANOMALY");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));

@@ -1244,8 +1244,17 @@ PD5_IsReservedFrontierStar (const STAR_DESC *sd)
 }
 
 BOOLEAN
+PD14_IsHushedHomeworld (const STAR_DESC *sd)
+{
+	return (sd && sd->Index == SUPOX_DEFINED && !PD14_HAS (PD14_MYCELID_FREED))
+			? TRUE : FALSE;
+}
+
+BOOLEAN
 PD5_IsStarDimmedBySilence (const STAR_DESC *sd)
 {
+	if (PD14_IsHushedHomeworld (sd))
+		return TRUE;
 	return (PD8_GetStaticStarSlot (sd) >= 0) ? TRUE : FALSE;
 }
 
@@ -1292,13 +1301,15 @@ PD5_GetEchoLevel (void)
 		echo += 1;
 
 	/* Cap raw hardware/device Echo at 10 before applying spiritual/story
-	 * harmonics so Taalo Stone (-2) and Chorus Resonance (-1) visibly calm
-	 * even maxed-out exotic arsenals. */
+	 * harmonics so Taalo Stone (-2), Canopy Blessing (-1), and Chorus
+	 * Resonance (-1) visibly calm even maxed-out exotic arsenals. */
 	if (echo > 10)
 		echo = 10;
 
 	if (PD8_HAS (PD11_TAALO_MET))
 		echo -= 2; /* Taalo Resonance Stone dampens Under-Space psychic lock! */
+	if (PD14_HAS (PD14_MYCELID_FREED))
+		echo -= 1; /* Freeing the Mycelid Chorus of Cunning grants permanent Canopy Blessing (-1 Echo) */
 	if (PD13_HasChorusResonance ())
 		echo -= 1; /* Mycelid Chorus Resonance (3+ delivered Requiems) calms hull harmonics */
 	scars = PD13_GetStrippedStarsCount ();
@@ -2041,6 +2052,243 @@ PD14_ShowStillnessTransmission (int tier)
 	{
 		UpdateInputState ();
 		if (ticks >= 12 && (PulsedInputState.menu[KEY_MENU_SELECT]
+				|| PulsedInputState.menu[KEY_MENU_CANCEL]
+				|| PulsedInputState.menu[KEY_MENU_SPECIAL]))
+			break;
+		SleepThread (ONE_SECOND / 20);
+		++ticks;
+	}
+	FlushInput ();
+	SetContext (oldCtx);
+}
+
+BOOLEAN
+PD14_IsMycelidFreed (void)
+{
+	return PD14_HAS (PD14_MYCELID_FREED) ? TRUE : FALSE;
+}
+
+int
+PD14_GetMycelidRescueMethod (void)
+{
+	if (PD8_HAS (PD11_TAALO_MET) || GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+		return PD14_RESCUE_TAALO;
+	if (GET_GAME_STATE (UTWIG_HAVE_ULTRON) || GET_GAME_STATE (UTWIG_BOMB_ON_SHIP)
+			|| CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
+		return PD14_RESCUE_VESHARI;
+	if (PD5_HAS (PD5_JAMMER_DECODED))
+		return PD14_RESCUE_LULLABY;
+	if (PD13_GetRequiemsRecorded () >= 2)
+		return PD14_RESCUE_REQUIEMS;
+	return PD14_RESCUE_NONE;
+}
+
+int
+PD14_GetMycelidFreedMethod (void)
+{
+	if (!PD14_HAS (PD14_MYCELID_FREED))
+		return PD14_RESCUE_NONE;
+	return (int)((GET_GAME_STATE (PD14_FLAGS) & PD14_MYCELID_METHOD_MASK)
+			>> PD14_MYCELID_METHOD_SHIFT);
+}
+
+const char *
+PD14_GetMycelidRescueLabel (int method)
+{
+	switch (method)
+	{
+		case PD14_RESCUE_TAALO:
+			return "Taalo Resonance Stone";
+		case PD14_RESCUE_VESHARI:
+			return "Veshari Harmonic Chord";
+		case PD14_RESCUE_LULLABY:
+			return "Inverted Static Lullaby";
+		case PD14_RESCUE_REQUIEMS:
+			return "Recorded Star Requiems";
+		default:
+			return "Living Resonance";
+	}
+}
+
+BOOLEAN
+PD14_FreeMycelidChorus (int method)
+{
+	DWORD cur;
+	if (PD14_HAS (PD14_MYCELID_FREED))
+		return FALSE;
+	if (method < PD14_RESCUE_TAALO || method > PD14_RESCUE_REQUIEMS)
+		method = PD14_GetMycelidRescueMethod ();
+	if (method == PD14_RESCUE_NONE)
+		method = PD14_RESCUE_VESHARI;
+
+	cur = GET_GAME_STATE (PD14_FLAGS) & ~PD14_MYCELID_METHOD_MASK;
+	cur |= PD14_MYCELID_FREED
+			| (((DWORD)method & 0x7u) << PD14_MYCELID_METHOD_SHIFT);
+	SET_GAME_STATE (PD14_FLAGS, cur);
+
+	SetRaceAllied (SUPOX_SHIP, TRUE);
+	StartSphereTracking (SUPOX_SHIP);
+	SetHomeworldKnown (SUPOX_HOME);
+	SET_GAME_STATE (SUPOX_HOSTILE, 0);
+	DeltaSISGauges (0, 0, 1500);
+	if (EscortFeasibilityStudy (SUPOX_SHIP) > 0)
+	{
+		AddEscortShips (SUPOX_SHIP, 4);
+		PrepareShip (SUPOX_SHIP);
+	}
+	log_add (log_Info, "Pale Drift v0.26: Freed Mycelid Chorus of Cunning via %s!",
+			PD14_GetMycelidRescueLabel (method));
+	return TRUE;
+}
+
+void
+PD14_ShowMycelidLiberation (int method)
+{
+	CONTEXT oldCtx;
+	RECT box, inner;
+	TEXT t;
+	char lineBuf[96];
+	int frame, ticks = 0;
+	const char *mLabel = PD14_GetMycelidRescueLabel (method);
+
+	DrawSISMessage ("STILLNESS BROKEN! CUNNING REKINDLED!");
+
+	oldCtx = SetContext (SpaceContext);
+	for (frame = 0; frame < 18 && !(GLOBAL (CurrentActivity) & CHECK_ABORT); ++frame)
+	{
+		BOOLEAN broke = (frame >= 9);
+		int r = 10 + frame * 3;
+		DRECT dr;
+
+		BatchGraphics ();
+
+		box.corner.x = RES_SCALE (8);
+		box.corner.y = RES_SCALE (26);
+		box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (16);
+		box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (52);
+		SetContextForeGroundColor (broke
+				? BUILD_COLOR_RGBA (0x04, 0x16, 0x12, 0xFF)
+				: BUILD_COLOR_RGBA (0x0A, 0x06, 0x18, 0xFF));
+		DrawFilledRectangle (&box);
+
+		inner = box;
+		SetContextForeGroundColor (broke
+				? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+				: BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+		{
+			RECT edge;
+			edge.corner = inner.corner; edge.extent.width = inner.extent.width; edge.extent.height = RES_SCALE (1);
+			DrawFilledRectangle (&edge);
+			edge.corner.y = inner.corner.y + inner.extent.height - RES_SCALE (1);
+			DrawFilledRectangle (&edge);
+			edge.corner = inner.corner; edge.extent.width = RES_SCALE (1); edge.extent.height = inner.extent.height;
+			DrawFilledRectangle (&edge);
+			edge.corner.x = inner.corner.x + inner.extent.width - RES_SCALE (1);
+			DrawFilledRectangle (&edge);
+		}
+
+		/* Expanding resonance shockwave cracking the violet Stillness ring around Cunning */
+		dr.corner.x = (SIS_SCREEN_WIDTH / 2) - RES_SCALE (r);
+		dr.corner.y = RES_SCALE (76) - RES_SCALE (r / 2);
+		dr.extent.width = RES_SCALE (r * 2);
+		dr.extent.height = RES_SCALE (r);
+		SetContextForeGroundColor (broke
+				? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
+				: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+		DrawOval (&dr, 0, IS_HD);
+
+		/* Central Sun of Cunning transforming from pale grey-violet frost to a radiant emerald star */
+		{
+			int sr = broke ? 13 : 8;
+			int cr;
+			COORD cx = SIS_SCREEN_WIDTH / 2;
+			COORD cy = RES_SCALE (76);
+			for (cr = sr; cr >= 1; --cr)
+			{
+				DRECT srRect;
+				srRect.corner.x = cx - RES_SCALE (cr);
+				srRect.corner.y = cy - RES_SCALE (cr);
+				srRect.extent.width = RES_SCALE (cr * 2);
+				srRect.extent.height = RES_SCALE (cr * 2);
+				if (broke)
+				{
+					if (cr <= 4)
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0xEC, 0xFD, 0xF5, 0xFF));
+					else if (cr <= 8)
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF));
+					else
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x10, 0xB9, 0x81, 0xFF));
+				}
+				else
+				{
+					SetContextForeGroundColor (cr <= 4
+							? BUILD_COLOR_RGBA (0xD8, 0xCC, 0xEC, 0xFF)
+							: BUILD_COLOR_RGBA (0x7E, 0x6F, 0x9C, 0xFF));
+				}
+				DrawOval (&srRect, 0, IS_HD);
+			}
+			if (broke)
+			{
+				LINE ray;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA7, 0xF3, 0xD0, 0xFF));
+				ray.first.x = cx - RES_SCALE (24); ray.first.y = cy;
+				ray.second.x = cx + RES_SCALE (24); ray.second.y = cy;
+				DrawLine (&ray, 1);
+				ray.first.x = cx; ray.first.y = cy - RES_SCALE (20);
+				ray.second.x = cx; ray.second.y = cy + RES_SCALE (20);
+				DrawLine (&ray, 1);
+			}
+		}
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_CENTER;
+		t.baseline.x = SIS_SCREEN_WIDTH / 2;
+		t.CharCount = (COUNT)~0;
+		t.baseline.y = RES_SCALE (44);
+		t.pStr = broke
+				? "CUNNING REKINDLED -- MYCELIDS FREE!"
+				: "CHANNELING RESONANCE INTO CUNNING...";
+		SetContextForeGroundColor (broke
+				? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
+				: BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		snprintf (lineBuf, sizeof lineBuf, "KEY: %s", mLabel);
+		t.baseline.y = RES_SCALE (114);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+		font_DrawText (&t);
+
+		t.baseline.y = RES_SCALE (126);
+		t.pStr = broke
+				? "The frost-hush shatters across Spore-Heart!"
+				: "Violet static cracks under living harmonic fire...";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xF8, 0xFA, 0xFC, 0xFF));
+		font_DrawText (&t);
+
+		if (broke)
+		{
+			t.baseline.y = RES_SCALE (138);
+			t.pStr = "MYCELID CHORUS ALLIED  |  -1 ECHO  |  +1500 RU";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = RES_SCALE (154);
+			t.pStr = "PRESS SPACE / ESC TO CONTINUE";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+		}
+
+		UnbatchGraphics ();
+		SleepThread (ONE_SECOND / 12);
+	}
+
+	FlushInput ();
+	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT) && ticks < 140)
+	{
+		UpdateInputState ();
+		if (ticks >= 6 && (PulsedInputState.menu[KEY_MENU_SELECT]
 				|| PulsedInputState.menu[KEY_MENU_CANCEL]
 				|| PulsedInputState.menu[KEY_MENU_SPECIAL]))
 			break;

@@ -59,10 +59,10 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "You won't have to fly blind. We Arilou have always watched humanity,\n"
             "Captain, so we know you've bargained with the Melnorme before -- their\n"
             "bridge-ships roam this side of the galaxy too, anchoring near supergiant\n"
-            "stars to trade advanced tech for rare worlds and bio-scans. And before\n"
-            "you jump out of this system, check the sixth planet, Quiet Rim: our\n"
-            "listening array just caught a strange, frantic signal coming from its\n"
-            "surface."
+            "stars to trade advanced tech for rare worlds and bio-scans. Check the\n"
+            "sixth planet, Quiet Rim, before leaving -- we caught a frantic signal\n"
+            "there -- and look for the pale hushed star Cunning on your chart, where\n"
+            "the gentle Mycelid Chorus fell under a Stillness frost-veil before you arrived."
         ),
         "STARBASE_WILL_BE_READY": (
             "Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --\n"

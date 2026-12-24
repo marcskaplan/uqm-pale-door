@@ -112,10 +112,10 @@ Falayalaralfali inside QuasiSpace.
 You won't have to fly blind. We Arilou have always watched humanity,
 Captain, so we know you've bargained with the Melnorme before -- their
 bridge-ships roam this side of the galaxy too, anchoring near supergiant
-stars to trade advanced tech for rare worlds and bio-scans. And before
-you jump out of this system, check the sixth planet, Quiet Rim: our
-listening array just caught a strange, frantic signal coming from its
-surface.
+stars to trade advanced tech for rare worlds and bio-scans. Check the
+sixth planet, Quiet Rim, before leaving -- we caught a frantic signal
+there -- and look for the pale hushed star Cunning on your chart, where
+the gentle Mycelid Chorus fell under a Stillness frost-veil before you arrived.
 
 #(BASE_ON_MOON) commander-027.ogg
 Find a way back across the rift... yes, Captain, that is the puzzle before us.

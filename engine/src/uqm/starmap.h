@@ -112,6 +112,7 @@ extern void setStarMarked (const int star_index, const char *marker_state);
 extern STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1];
 
 extern BOOLEAN PD5_IsStarDimmedBySilence (const STAR_DESC *sd);
+extern BOOLEAN PD14_IsHushedHomeworld (const STAR_DESC *sd);
 extern const STAR_DESC *PD5_GetDimmedStar (int slot);
 extern int PD8_GetStaticStarSlot (const STAR_DESC *sd);
 

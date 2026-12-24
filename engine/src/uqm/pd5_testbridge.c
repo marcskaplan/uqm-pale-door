@@ -718,6 +718,7 @@ refresh_nav_json_snapshot (void)
 				"\"requiemsRecorded\":%d,\"requiemsDelivered\":%d,"
 				"\"strippedStars\":%d,\"chorusResonance\":%s,"
 				"\"starRelit\":%s,\"penitentSnuck\":%s,"
+				"\"mycelidFreed\":%s,\"mycelidRescueMethod\":%d,\"mycelidFreedMethod\":%d,"
 				"\"eldersChoice\":%d,\"mirrorClues\":%d,\"mirrorCluesMask\":%d,"
 				"\"mirrorAllied\":%s,\"taaloMet\":%s,"
 				"\"taaloUrquanHealed\":%s,\"precursorMet\":%s,"
@@ -733,6 +734,9 @@ refresh_nav_json_snapshot (void)
 				PD13_HasChorusResonance () ? "true" : "false",
 				PD14_WasStarRelit () ? "true" : "false",
 				PD14_HAS (PD14_PENITENT_SNEAK) ? "true" : "false",
+				PD14_IsMycelidFreed () ? "true" : "false",
+				PD14_GetMycelidRescueMethod (),
+				PD14_GetMycelidFreedMethod (),
 				PD13_GetEldersChoice (), PD11_GetMirrorClueCount (),
 				PD14_GetMirrorCluesMask (),
 				PD8_HAS (PD11_MIRROR_ALLIED) ? "true" : "false",

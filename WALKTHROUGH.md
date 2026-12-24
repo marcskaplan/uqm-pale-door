@@ -40,10 +40,14 @@ Press **`F`** anywhere on the in-game **StarMap** to open the **Mirror Footprint
   - **Present the Taalo Resonance Stone:** Ends 20,000 Earth years of penance peacefully, allies the Iron Penitents, pushes back the Stillness, and adds **2 Anchorite dreadnoughts** to your escort fleet!
   - **Without the Stone — Sneak Past (`Echo <= 3`) or Fight:** Cut reactors on a low-Echo hull (`Echo <= 3`) to drift silently past their watch without firing a shot; if your hull runs loud (`Echo > 3`), their scopes lock on and you must fight your way through!
 
-### C. The Grieving Veshari Elders (Side Dilemma at Bell-Spire)
-- **Cantor Sola (`Eta Longreach 620.8 : 422.9`):** Inside Bell-Spire comms, ask about the **Grieving Veshari Elders** — exhausted bell-keepers tempted to let the painless hush of the Stillness silence their grief.
-  - **Persuade via Mycelid Memory Archive / Recorded Requiems:** Show them that grief preserved in living song beats oblivion — recruits **2 Veshari Resonator escorts** and records their renewal in your Dynamic Epilogue!
-  - **Respect Their Quiet Choice:** Honor their autonomy in silence — recorded in the Dynamic Epilogue Ledger.
+### C. Freeing the Hushed Mycelid Chorus (`Cunning 570.8 : 460.4`) & Grieving Veshari Elders
+- **Cunning Starts Dimmed on Day 1 (`Spore-Heart`):** Open your StarMap on Day 1 and you will see **`Cunning`** already glowing in pale violet-grey static with a purple stillness halo (`Cunning (HUSHED)`). Cycles before you crossed the Door, the Stillness wrapped the gentle **Mycelid Chorus** beneath frost-glass.
+- **Break the Hush — Four Living Resonance Paths:** Fly to `Cunning` (`570.8 : 460.4`) and orbit `Spore-Heart` (Planet I) to hear Root-Speaker Moss pleading through the frost-haze. Shatter the Stillness over Cunning using **ANY ONE** of four earned resonances:
+  1. **Taalo Resonance Stone** (from Eta Ephemeris)
+  2. **Restored Veshari Harmonic Chord** (from Bell-Spire at Eta Longreach)
+  3. **Inverted Static Cult Lullaby** (peacefully decoded at Beta Shoalstar)
+  4. **2+ Recorded Dimmed-Star Requiems**
+- **Liberation Payoff:** Triggers the **Cunning Rekindled** sequence — physically transforming `Cunning` back into a blazing emerald star on the StarMap, allying the Mycelid Chorus (`+4` Spore-Pods, `+1,500 RU`, permanent **`-1` Echo Canopy Blessing**), unlocking Requiem Archiving & Star Relighting, and unlocking living proof for the **Grieving Veshari Elders** at Bell-Spire (`Eta Longreach 620.8 : 422.9`)!
 
 ### D. Archon Vael-Orr, The Last Living Precursor
 - **Under-Space Node 7 — `AMBER SANCTUARY (PRECURSOR ARCHON)` (`US 500.0 : 540.0`):** After entering crimson-violet Under-Space with Portal Spawner 2 (Archivist Vance's **Abyssal Siphon**), steer to **`500.0 : 540.0`** to meet **Archon Vael-Orr** *(bespoke portrait & 19th Neural AI voice)*.
