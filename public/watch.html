@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playthrough Theater — UQM: Beyond the Pale Door v0.27.2</title>
+  <meta name="theme-color" content="#060c11" />
+  <meta name="description" content="Watch the complete 5-episode, 55-minute 30 FPS MegaMod HD playthrough of UQM: Beyond the Pale Door v0.27.2 with 19 Neural AI Voices and all 4 endings." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060c11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2362dfd0' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='%23e6b35a'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-abyss: #060c11;
+      --bg-panel: #0c1720;
+      --bg-elevated: #11212d;
+      --bg-card: rgba(12, 23, 32, 0.88);
+      --border-subtle: rgba(130, 198, 210, 0.16);
+      --border-strong: rgba(130, 198, 210, 0.36);
+      --ink-primary: #e7f3f6;
+      --ink-secondary: #9bb7c3;
+      --ink-muted: #6f8b98;
+      --accent-cyan: #62dfd0;
+      --accent-cyan-deep: #1e7c74;
+      --accent-amber: #e6b35a;
+      --accent-violet: #b692f6;
+      --accent-emerald: #4ade80;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 90% 55% at 18% 0%, rgba(30, 124, 116, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 88% 12%, rgba(230, 179, 90, 0.10), transparent 55%),
+        var(--bg-abyss);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(6, 12, 17, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-cyan);
+      background: radial-gradient(circle at center, var(--accent-amber) 0%, var(--accent-amber) 34%, transparent 38%);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(17, 33, 45, 0.72);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2bb8a8, #1c7b73);
+      border-color: rgba(98, 223, 208, 0.55);
+      color: #041316;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #43d3c3, #23968c);
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-amber {
+      border-color: rgba(230, 179, 90, 0.42);
+      background: rgba(230, 179, 90, 0.11);
+      color: #f6cf83;
+    }
+
+    .btn-amber:hover {
+      border-color: var(--accent-amber);
+      background: rgba(230, 179, 90, 0.20);
+    }
+
+    .btn-cyan {
+      border-color: rgba(98, 223, 208, 0.4);
+      background: rgba(98, 223, 208, 0.10);
+      color: var(--accent-cyan);
+    }
+
+    .btn-cyan:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(98, 223, 208, 0.18);
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px 20px 52px;
+    }
+
+    /* Series Header Banner */
+    .series-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(12, 23, 32, 0.94), rgba(17, 33, 45, 0.78));
+    }
+
+    .series-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .series-banner h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .series-subtitle {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      max-width: 720px;
+    }
+
+    .series-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 12, 17, 0.65);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    /* Cinema Grid */
+    .cinema-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cinema-grid.wide-mode {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Player Column */
+    .player-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .player-shell {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #020508;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(98, 223, 208, 0.08);
+    }
+
+    .player-viewport {
+      position: relative;
+      width: 100%;
+      /* Exact 1280x960 (4:3) MegaMod HD frame with a responsive height cap so controls stay on screen */
+      aspect-ratio: 4 / 3;
+      max-height: 76vh;
+      background: #020508;
+    }
+
+    .player-viewport iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #020508;
+    }
+
+    .player-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: radial-gradient(circle at center, rgba(17, 33, 45, 0.92), rgba(4, 9, 14, 0.98));
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .player-loading.hidden {
+      opacity: 0;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(98, 223, 208, 0.2);
+      border-top-color: var(--accent-cyan);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .player-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      background: rgba(12, 23, 32, 0.96);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Episode Dossier Card */
+    .dossier-card {
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .dossier-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .ep-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .dossier-card h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .dossier-summary {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      font-size: 0.93rem;
+      line-height: 1.62;
+    }
+
+    .scenes-heading {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+    }
+
+    .scene-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .scene-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 12, 17, 0.56);
+    }
+
+    .scene-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .scene-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+    }
+
+    .scene-dur {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .scene-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .dossier-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tech-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tech-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(98, 223, 208, 0.09);
+      border: 1px solid rgba(98, 223, 208, 0.22);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Playlist Rail */
+    .playlist-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .playlist-header h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+    }
+
+    .playlist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cinema-grid.wide-mode .playlist-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .ep-card {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 11px;
+      align-items: center;
+      width: 100%;
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 12, 17, 0.62);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .ep-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(17, 33, 45, 0.76);
+      transform: translateY(-1px);
+    }
+
+    .ep-card.active {
+      border-color: var(--accent-cyan);
+      background: linear-gradient(135deg, rgba(30, 124, 116, 0.28), rgba(17, 33, 45, 0.92));
+      box-shadow: 0 0 0 1px rgba(98, 223, 208, 0.25);
+    }
+
+    .ep-thumb-wrap {
+      position: relative;
+      width: 112px;
+      height: 76px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #020508;
+      border: 1px solid rgba(130, 198, 210, 0.2);
+      flex-shrink: 0;
+    }
+
+    .ep-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ep-num-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(6, 12, 17, 0.86);
+      border: 1px solid rgba(98, 223, 208, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .ep-dur-badge {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(6, 12, 17, 0.88);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: #fff;
+    }
+
+    .ep-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ep-card-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.28;
+    }
+
+    .ep-card-sub {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ep-card-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .ep-card-status .now-playing {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .ep-card-status .watched-badge {
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .rail-footer {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .rail-footer p {
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1080px) {
+      .cinema-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .playlist-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .page-wrap {
+        padding: 14px 12px 40px;
+      }
+      .dossier-card {
+        padding: 15px 14px;
+      }
+      .ep-card {
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+      .ep-thumb-wrap {
+        width: 96px;
+        height: 66px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">Beyond the Pale Door</span>
+        <span class="brand-sub">Playthrough Theater · v0.27.2 · 30 FPS MegaMod HD</span>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Site Navigation">
+      <a class="btn btn-primary" href="/">Play Game</a>
+      <a class="btn btn-cyan" href="/atlas.html">Star Atlas</a>
+      <a class="btn btn-amber" href="https://drive.google.com/drive/folders/1XgjKatjgQn4K4JbsEWkO9LPaoFb_K-ol" target="_blank" rel="noopener">Drive Folder &#8599;</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="series-banner">
+      <div>
+        <span class="series-eyebrow">Full-Story Real-Time Campaign Series · Seed 215908</span>
+        <h1>Beyond the Pale Door — Complete 5-Episode Playthrough</h1>
+        <p class="series-subtitle">
+          Watch the entire story from the Crateris Twin Rift opening through every faction, QuasiSpace, the Living Taalo, Archon Vael-Orr, Under-Space, and all four earned endings — captured live in 1280×960 MegaMod HD with synced 48 kHz music and 19 Neural AI Voices.
+        </p>
+      </div>
+      <div class="series-stats" aria-label="Series Technical Specs">
+        <span class="stat-pill"><strong>5</strong> Episodes</span>
+        <span class="stat-pill"><strong>55m 26s</strong> Total</span>
+        <span class="stat-pill"><strong>1280×960</strong> · 30 FPS</span>
+        <span class="stat-pill"><strong>19</strong> AI Voices</span>
+      </div>
+    </section>
+
+    <div class="cinema-grid" id="cinema-grid">
+      <!-- Primary Video Stage + Episode Dossier -->
+      <section class="player-column" aria-label="Video Player">
+        <div class="player-shell">
+          <div class="player-viewport">
+            <div class="player-loading" id="player-loading">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="player-loading-text">Loading Episode 1 HD stream...</span>
+            </div>
+            <iframe
+              id="drive-player"
+              title="Beyond the Pale Door Episode Player"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+
+          <div class="player-toolbar">
+            <div class="toolbar-left">
+              <button type="button" class="btn" id="btn-prev-ep">&#8592; Prev Episode</button>
+              <button type="button" class="btn btn-cyan" id="btn-next-ep">Next Episode &#8594;</button>
+              <button type="button" class="btn" id="btn-toggle-watched">Mark Watched</button>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="btn" id="btn-wide-mode" title="Toggle Theater Wide Layout">Wide View</button>
+              <a class="btn btn-amber" id="btn-open-drive" href="#" target="_blank" rel="noopener">Open in Drive &#8599;</a>
+            </div>
+          </div>
+        </div>
+
+        <article class="dossier-card" id="episode-dossier">
+          <div class="dossier-head">
+            <div>
+              <span class="ep-kicker" id="dossier-kicker">Episode 1 of 5 · 14m 44s</span>
+              <h2 id="dossier-title">Through the Pale Door</h2>
+            </div>
+            <a class="btn btn-primary" id="btn-play-chapter" href="/?chapter=1">Play Chapter 1 in Game &#8594;</a>
+          </div>
+          <p class="dossier-summary" id="dossier-summary"></p>
+          <h3 class="scenes-heading">Scenes Included in This Episode</h3>
+          <ul class="scene-list" id="dossier-scenes"></ul>
+          <div class="dossier-footer">
+            <div class="tech-tags" id="dossier-tags"></div>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);" id="dossier-audit"></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Episode Playlist Sidebar -->
+      <aside class="playlist-rail" aria-label="Episode Playlist">
+        <div class="playlist-header">
+          <h3>Campaign Episodes</h3>
+          <span class="progress-counter" id="watched-counter">0 / 5 watched</span>
+        </div>
+        <div class="playlist-items" id="playlist-items" role="list"></div>
+        <div class="rail-footer">
+          <p>
+            Tip: Click the fullscreen icon inside the player for crisp 1280×960 HD playback, or jump straight into any episode's chapter inside the live WebAssembly game.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const EPISODES = [
+      {
+        num: 1,
+        chapter: 1,
+        fileId: '1ssllj4YPfZImaHCb3b0QwVVQyiocGQJn',
+        title: 'Through the Pale Door',
+        runtime: '14:44',
+        sizeMb: '80.9 MB',
+        meanDb: '-13.4 dB',
+        thumb: '/img/hero-pale-door.jpg',
+        tagline: 'Opening Cutscene · Caretaker Laleel (AY 51725) · Scout Clench · Trader Krell',
+        summary: 'Five Earth years after the Sa-Matra detonation, the Crateris Twin Rift pulls your rebuilt Vindicator-class flagship across the Pale Door with scrambled clocks. Tour the Day-1 StarMap, Long-Range Scanner, and F Footprints Log, dock at The Lantern Waystation to meet Caretaker Laleel (syncing to Arilou Year AY 51725), uncover Mirror Clue #1 from Scout Clench, and browse Trader Krell’s 360° Wraith-Drifter Blueprints and Drift Rumor Market.',
+        tags: ['76s Opening Score', 'Caretaker Laleel', 'Scout Clench', 'Trader Krell', '360° Blueprints', 'Rumor Market'],
+        scenes: [
+          { title: 'Prologue — The Crateris Twin Rift', dur: '1:20', desc: 'Full 76s HD opening intro cutscene and original score straight into Lantern arrival (CLK ??.????).' },
+          { title: 'The Lantern Waystation & Caretaker Laleel', dur: '4:52', desc: 'Day-1 StarMap showing Hushed Cunning, LRS anomaly sweep, F Log, and Laleel’s full AY 51725 briefing & gossip.' },
+          { title: 'Interlude I & Quiet Rim (Scout Clench)', dur: '2:58', desc: 'Story Interlude I followed by landing on Lantern Planet VI to rescue Scout Clench and log Mirror Clue #1.' },
+          { title: 'Trader Krell & The Deep Rim', dur: '5:20', desc: 'Melnorme Directorate introduction, interactive 360° Ship Blueprint Viewer, Rumor Market leads, and faction gossip.' },
+        ],
+      },
+      {
+        num: 2,
+        chapter: 2,
+        fileId: '1AycSqqMHtK7vFVUTUviySoEzivfkRkYy',
+        title: 'The Siphon & the Frontier',
+        runtime: '13:30',
+        sizeMb: '82.0 MB',
+        meanDb: '-12.8 dB',
+        thumb: '/img/korrak.jpg',
+        tagline: 'Factor Krag · Static Cult Jammer · Cantor Sola · Chief Vance · Frontier Trails',
+        summary: 'Uncover the truth behind the Siphon Conspiracy. Meet Factor Krag at Beta Smiling Reef and learn why halting the Siphon recklessly would crush the frontier, peacefully decode the Static Cult’s White-Noise Lullaby Jammer, commune with Cantor Sola at the Veshari Bell-Spire, hear Chief Vance’s First-Hush Arilou secret, and trace three signature frontier ruins including Brightdoor I’s 300-year skiff and Scout Lira’s 5-year-old note.',
+        tags: ['Interlude II', 'Factor Krag', 'Static Cult Lullaby', 'Veshari Bell-Spire', 'Chief Vance', 'Frontier Ruins'],
+        scenes: [
+          { title: 'Interlude II & Factor Krag', dur: '4:13', desc: 'The Siphon Conspiracy interlude, Korrak Prime mineral barter, Section 4 audit truth, and dockside gossip.' },
+          { title: 'The Static Cult Lullaby', dur: '1:38', desc: 'Choosing to decode rather than smash the White-Noise Jammer — unlocking the Static Lullaby philosophy.' },
+          { title: 'Cantor Sola & The Veshari Bell-Spire', dur: '2:38', desc: 'Learning of the shattered Tuning Matrix and the Veshari’s harmony against the encroaching Frost.' },
+          { title: 'Chief Vance & Androsynth Echoes', dur: '3:06', desc: 'Black-box Siphon telemetry, Professor Halvorsen’s logs, and the hidden First-Hush Watch-Skiff secret.' },
+          { title: 'Signature Frontier Lore Trails', dur: '1:37', desc: 'Gamma Braidstar I (Fifth Lamp), Brightdoor I (300-yr Skiff + Scout Lira), and Beta Blueflash (Mirror Clue #4).' },
+        ],
+      },
+      {
+        num: 3,
+        chapter: 3,
+        fileId: '1kmCHUw6EmurB70DR5sksuzhbtKUcODKp',
+        title: 'Above & Between',
+        runtime: '11:25',
+        sizeMb: '75.9 MB',
+        meanDb: '-12.5 dB',
+        thumb: '/img/cutscene-intro-realms.jpg',
+        tagline: 'QuasiSpace & Falayalaralfali · Lattice & Orz · Living Taalo · Freeing Cunning · HD Combat',
+        summary: 'Pierce the veil into emerald QuasiSpace to confront the Arilou Watchers at Falayalaralfali, awaken the Delta Lattice Architects, hear the Orz panic over your "Double Camper" echo, discover Stone-Speaker Korrath of the Living Taalo Enclave to heal 20,000 years of Ur-Quan Penitent grief, shatter the Frost-Veil over Hushed Cunning to free the rhyming Mycelid Chorus, and test your exotic flagship arsenal in live 30 FPS HD combat.',
+        tags: ['Interlude III', 'Live QuasiSpace', 'Orz Double Camper', 'Living Taalo', 'Warden Kael Reunion', 'Hushed Cunning Freed'],
+        scenes: [
+          { title: 'Interlude III & Falayalaralfali', dur: '2:50', desc: 'The Amber Graveyard reveal, live emerald QuasiSpace flight, and full Arilou Watchers parley.' },
+          { title: 'Lattice Architects & The Orz', dur: '2:59', desc: 'Awakening Delta Lattice with Twin Beacons and meeting the Orz at Alpha Ephemeris.' },
+          { title: 'The Living Taalo & Iron Penitents', dur: '3:50', desc: 'Communing with Stone-Speaker Korrath and presenting the Resonance Stone to lift Warden Kael’s blockade.' },
+          { title: 'Liberating Hushed Cunning', dur: '1:03', desc: 'Shattering the Frost-Veil, rekindling Cunning’s emerald sun, and hearing the rhyming Mycelid liberation.' },
+          { title: 'Exotic Arsenal Space Combat', dur: '0:26', desc: '30 FPS MegaMod HD live battle: fully upgraded Vindicator vs. Stillness Void-Shard.' },
+        ],
+      },
+      {
+        num: 4,
+        chapter: 4,
+        fileId: '1_3hAUdmiwr3Am0hpoqQ4yEOHlVmOyl4I',
+        title: 'The Mirror & Under-Space',
+        runtime: '09:06',
+        sizeMb: '59.1 MB',
+        meanDb: '-11.3 dB',
+        thumb: '/img/precursor-vaelorr.jpg',
+        tagline: 'Dimmed-Star Requiems · Alpha Plumbline Mirror Parley · Archon Vael-Orr · Abyssal Tethers',
+        summary: 'Survey a dimmed [STATIC] frontier star to record a Black-Box Requiem, approach Alpha Plumbline under a low-echo Stealth Hull to synchronize timelines with your future Mirror self as an allied Wingman, descend through Interlude V into Under-Space to meet Archon Vael-Orr — the Last Living Precursor — and challenge Abyssal Tether #1 with live Mirror Wingman radio support.',
+        tags: ['Black-Box Requiem', 'Interlude IV', 'Mirror Wingman', 'Interlude V', 'Archon Vael-Orr', 'Abyssal Tether'],
+        scenes: [
+          { title: 'Dimmed-Star Requiems', dur: '0:39', desc: 'Entering extinguished Beta Plumbline, phantom Vindicator hail, and preserving Requiem #1.' },
+          { title: 'Interlude IV & Alpha Plumbline Mirror Parley', dur: '2:11', desc: 'The Shadow Mirage reveal and calm Stealth-Hull timeline synchronization with Mirror Captain Reyes.' },
+          { title: 'Interlude V & Archon Vael-Orr', dur: '4:24', desc: 'Descent into Under-Space and the 250,000-year secret of why the Precursors vanished.' },
+          { title: 'Under-Space StarMap & Abyssal Tether #1', dur: '1:38', desc: 'Completed 5/5 F Footprints Log, Under-Space navigation, and Abyssal Tether clash with live Mirror bark.' },
+        ],
+      },
+      {
+        num: 5,
+        chapter: 5,
+        fileId: '19LVEESTubh-NFk6T1dFMyO44WTQ9-4ic',
+        title: 'The True Heart & All 4 Endings',
+        runtime: '06:42',
+        sizeMb: '36.0 MB',
+        meanDb: '-14.4 dB',
+        thumb: '/img/ending-precursor.jpg',
+        tagline: 'True Threshold Heart · Precursor Accord · Laleel’s Seal · Krag’s Bleed-Off · Static Lullaby',
+        summary: 'Stand before the True Threshold Heart in Under-Space with all four earned philosophies unlocked on your upgraded AY 51725 flagship, then witness every single ending cutscene and 2-page Dynamic Epilogue Ledger back-to-back: The Precursor Accord (Canonical True Ending), Caretaker Laleel’s Seal, Factor Krag’s Controlled Bleed-Off, and the Static Cult’s Lullaby.',
+        tags: ['True Threshold Heart', 'Precursor Accord', 'Laleel’s Seal', 'Krag’s Bleed-Off', 'Static Lullaby', 'Dynamic Epilogues'],
+        scenes: [
+          { title: 'The True Threshold Heart Finale', dur: '1:18', desc: 'All four unlocked finale philosophies presented inside the Heart before locking in the Precursor Accord.' },
+          { title: 'True Ending — The Precursor Accord', dur: '1:21', desc: 'Your Mirror takes the Anchor Watch, Archon Vael-Orr steps into starlight, and the united fleet flies home to Sol.' },
+          { title: 'Alternate Ending I — Laleel’s Seal', dur: '1:15', desc: 'The Pale Door locks in amber-gold peace forever, saving the Drift while leaving Vindicator on the far shore.' },
+          { title: 'Alternate Ending II — Krag’s Bleed-Off', dur: '1:16', desc: 'Venting the Crateris seam into a loud, tariff-ridden trade highway home (plus foundry cider & a fuel invoice).' },
+          { title: 'Alternate Ending III — Static Cult’s Lullaby', dur: '1:15', desc: 'Braiding soft white noise across all three realms for a quiet, dreaming truce with Below.' },
+        ],
+      },
+    ];
+
+    const STORAGE_KEY = 'pale_door_theater_v1';
+    const state = {
+      currentEp: 1,
+      watched: new Set(),
+      wide: false,
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.watched)) {
+            parsed.watched.forEach((n) => state.watched.add(Number(n)));
+          }
+          if (parsed.lastEp >= 1 && parsed.lastEp <= EPISODES.length) {
+            state.currentEp = Number(parsed.lastEp);
+          }
+        }
+      } catch (_) {}
+
+      const params = new URLSearchParams(window.location.search);
+      const qEp = Number(params.get('ep'));
+      if (qEp >= 1 && qEp <= EPISODES.length) {
+        state.currentEp = qEp;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lastEp: state.currentEp,
+          watched: Array.from(state.watched).sort((a, b) => a - b),
+        }));
+      } catch (_) {}
+    }
+
+    const els = {
+      grid: document.getElementById('cinema-grid'),
+      iframe: document.getElementById('drive-player'),
+      loading: document.getElementById('player-loading'),
+      loadingText: document.getElementById('player-loading-text'),
+      btnPrev: document.getElementById('btn-prev-ep'),
+      btnNext: document.getElementById('btn-next-ep'),
+      btnWatched: document.getElementById('btn-toggle-watched'),
+      btnWide: document.getElementById('btn-wide-mode'),
+      btnOpenDrive: document.getElementById('btn-open-drive'),
+      btnPlayChapter: document.getElementById('btn-play-chapter'),
+      kicker: document.getElementById('dossier-kicker'),
+      title: document.getElementById('dossier-title'),
+      summary: document.getElementById('dossier-summary'),
+      scenes: document.getElementById('dossier-scenes'),
+      tags: document.getElementById('dossier-tags'),
+      audit: document.getElementById('dossier-audit'),
+      playlist: document.getElementById('playlist-items'),
+      watchedCounter: document.getElementById('watched-counter'),
+    };
+
+    els.iframe.addEventListener('load', () => {
+      els.loading.classList.add('hidden');
+    });
+
+    function renderPlaylist() {
+      els.playlist.innerHTML = '';
+      els.watchedCounter.textContent = `${state.watched.size} / ${EPISODES.length} watched`;
+
+      EPISODES.forEach((ep) => {
+        const isActive = ep.num === state.currentEp;
+        const isWatched = state.watched.has(ep.num);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `ep-card${isActive ? ' active' : ''}`;
+        card.setAttribute('aria-current', isActive ? 'true' : 'false');
+        card.dataset.ep = String(ep.num);
+
+        card.innerHTML = `
+          <div class="ep-thumb-wrap">
+            <img src="${ep.thumb}" alt="Episode ${ep.num}: ${ep.title}" loading="lazy" />
+            <span class="ep-num-badge">EP ${ep.num}</span>
+            <span class="ep-dur-badge">${ep.runtime}</span>
+          </div>
+          <div class="ep-meta">
+            <span class="ep-card-title">${ep.title}</span>
+            <span class="ep-card-sub">${ep.tagline}</span>
+            <span class="ep-card-status">
+              ${isActive ? '<span class="now-playing">&#9654; Now Playing</span>' : `<span>${ep.sizeMb} · 30 FPS</span>`}
+              ${isWatched ? '<span class="watched-badge">&#10003; Watched</span>' : ''}
+            </span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => selectEpisode(ep.num, true));
+        els.playlist.appendChild(card);
+      });
+    }
+
+    function selectEpisode(epNum, pushUrl = false) {
+      const ep = EPISODES.find((e) => e.num === epNum) || EPISODES[0];
+      state.currentEp = ep.num;
+      saveState();
+
+      // Update iframe embed
+      const previewUrl = `https://drive.google.com/file/d/${ep.fileId}/preview`;
+      if (els.iframe.src !== previewUrl) {
+        els.loadingText.textContent = `Loading Episode ${ep.num}: ${ep.title}...`;
+        els.loading.classList.remove('hidden');
+        els.iframe.src = previewUrl;
+        els.iframe.title = `Episode ${ep.num}: ${ep.title} — UQM: Beyond the Pale Door`;
+      }
+
+      // Update toolbar controls
+      els.btnPrev.disabled = ep.num <= 1;
+      els.btnNext.disabled = ep.num >= EPISODES.length;
+      const isWatched = state.watched.has(ep.num);
+      els.btnWatched.textContent = isWatched ? '✓ Watched' : 'Mark Watched';
+      els.btnOpenDrive.href = `https://drive.google.com/file/d/${ep.fileId}/view`;
+      els.btnPlayChapter.href = `/?chapter=${ep.chapter}`;
+      els.btnPlayChapter.textContent = `Play Chapter ${ep.chapter} in Game →`;
+
+      // Update Dossier
+      els.kicker.textContent = `Episode ${ep.num} of ${EPISODES.length} · ${ep.runtime} · MegaMod HD (1280×960)`;
+      els.title.textContent = ep.title;
+      els.summary.textContent = ep.summary;
+
+      els.scenes.innerHTML = ep.scenes.map((sc) => `
+        <li class="scene-item">
+          <div class="scene-item-top">
+            <span class="scene-title">${sc.title}</span>
+            <span class="scene-dur">${sc.dur}</span>
+          </div>
+          <p class="scene-desc">${sc.desc}</p>
+        </li>
+      `).join('');
+
+      els.tags.innerHTML = ep.tags.map((t) => `<span class="tech-tag">${t}</span>`).join('');
+      els.audit.textContent = `30.0 FPS · 0 drops · ${ep.meanDb} · ${ep.sizeMb}`;
+
+      document.title = `Ep ${ep.num}: ${ep.title} — Beyond the Pale Door Theater`;
+
+      if (pushUrl) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('ep', String(ep.num));
+        window.history.replaceState({}, '', nextUrl.toString());
+      }
+
+      renderPlaylist();
+    }
+
+    els.btnPrev.addEventListener('click', () => {
+      if (state.currentEp > 1) selectEpisode(state.currentEp - 1, true);
+    });
+
+    els.btnNext.addEventListener('click', () => {
+      state.watched.add(state.currentEp);
+      if (state.currentEp < EPISODES.length) {
+        selectEpisode(state.currentEp + 1, true);
+      } else {
+        saveState();
+        renderPlaylist();
+      }
+    });
+
+    els.btnWatched.addEventListener('click', () => {
+      if (state.watched.has(state.currentEp)) {
+        state.watched.delete(state.currentEp);
+      } else {
+        state.watched.add(state.currentEp);
+      }
+      saveState();
+      els.btnWatched.textContent = state.watched.has(state.currentEp) ? '✓ Watched' : 'Mark Watched';
+      renderPlaylist();
+    });
+
+    els.btnWide.addEventListener('click', () => {
+      state.wide = !state.wide;
+      els.grid.classList.toggle('wide-mode', state.wide);
+      els.btnWide.textContent = state.wide ? 'Standard View' : 'Wide View';
+    });
+
+    // Keyboard shortcuts: [ and ] to switch episodes
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === '[' && state.currentEp > 1) selectEpisode(state.currentEp - 1, true);
+      if (e.key === ']' && state.currentEp < EPISODES.length) selectEpisode(state.currentEp + 1, true);
+    });
+
+    loadSavedState();
+    selectEpisode(state.currentEp, false);
+  </script>
+</body>
+</html>

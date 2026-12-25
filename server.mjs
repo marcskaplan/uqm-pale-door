@@ -26,22 +26,28 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-function setIsolationHeaders(res) {
+function setIsolationHeaders(res, allowCrossOriginEmbeds = false) {
+  if (allowCrossOriginEmbeds) {
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    res.setHeader('Cross-Origin-Embedder-Policy', 'unsafe-none');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    return;
+  }
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
 }
 
-function streamFile(req, res, filePath, contentType) {
+function streamFile(req, res, filePath, contentType, allowCrossOriginEmbeds = false) {
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      setIsolationHeaders(res);
+      setIsolationHeaders(res, allowCrossOriginEmbeds);
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not found');
       return;
     }
 
-    setIsolationHeaders(res);
+    setIsolationHeaders(res, allowCrossOriginEmbeds);
     const cacheHeader =
       filePath.endsWith('.jpg')
         ? 'public, max-age=86400'
@@ -87,6 +93,8 @@ const server = http.createServer((req, res) => {
     console.log(`[${new Date().toISOString()}] OUT ${req.method} ${req.url} -> ${res.statusCode}`);
   });
   if (reqPath === '/') reqPath = '/index.html';
+  if (reqPath === '/watch') reqPath = '/watch.html';
+  const allowCrossOriginEmbeds = reqPath === '/watch.html';
 
   const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(PUBLIC_DIR, safePath);
@@ -98,7 +106,7 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(fullPath).toLowerCase();
-  streamFile(req, res, fullPath, MIME_TYPES[ext] || 'application/octet-stream');
+  streamFile(req, res, fullPath, MIME_TYPES[ext] || 'application/octet-stream', allowCrossOriginEmbeds);
 });
 
 server.listen(PORT, () => {

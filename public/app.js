@@ -2725,6 +2725,10 @@ function setupEventHandlers() {
       selectChapter(chap);
     });
   });
+  const urlChapter = Number(new URLSearchParams(window.location.search).get('chapter'));
+  if (urlChapter >= 1 && urlChapter <= 5) {
+    selectChapter(urlChapter);
+  }
 
   // Shareable Voyage Ledger Card (PNG) triggers
   els.btnVoyageCard?.addEventListener('click', () => openVoyageCard());
@@ -3276,7 +3280,8 @@ async function init() {
   loadSaveMeta();
   loadLastVoyage();
   setupEventHandlers();
-  selectChapter(1);
+  const initChapter = Number(new URLSearchParams(window.location.search).get('chapter'));
+  selectChapter(initChapter >= 1 && initChapter <= 5 ? initChapter : 1);
   renderExpeditionHud(null, true);
 
   // Pre-launch nav/HUD helper stub (enhanced by setupLiveNavBridge once WASM boots)
