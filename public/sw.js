@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v58';
+const CACHE_VERSION = 'uqm-pale-door-v59';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -111,8 +111,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // .uqm archives are persisted directly in IndexedDB by app.js
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) {
+  // .uqm archives are persisted directly in IndexedDB by app.js; /watch embeds cross-origin video iframes and must not get COEP require-corp
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/assets/') ||
+    url.pathname === '/watch' ||
+    url.pathname === '/watch.html'
+  ) {
     return;
   }
 
