@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'uqm-pale-door-v59';
+const CACHE_VERSION = 'uqm-pale-door-v60';
 const ENGINE_CACHE = `${CACHE_VERSION}-engine`;
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
@@ -151,7 +151,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
-        const cacheKey = req.mode === 'navigate' ? '/index.html' : url.pathname;
+        const cacheKey =
+          req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')
+            ? '/index.html'
+            : url.pathname;
         try {
           const netResp = await fetch(req);
           if (netResp && netResp.ok) {

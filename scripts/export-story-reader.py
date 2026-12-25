@@ -280,16 +280,126 @@ def build_reader_json():
                 "slides": parse_cutscene_slides(cpath),
             })
 
+    # Export v0.27 World Depth: 5 Lore Trails (20 logs), 36 Frontier POIs, 14-Faction Gossip, 21 Reacts, 12 Krell Rumors, 14 Biomes
+    from story import world_depth_data as wd
+
+    TRAIL_NAMES = {
+        1: "Concord of Five Lamps",
+        2: "Precursor Surveyor's Diary",
+        3: "Penitent Deserter",
+        4: "Hollowed Child's Letters",
+        5: "Watchman's Notes",
+    }
+    FAC_LABELS = {
+        "arilou": "The Arilou Watchers & Laleel",
+        "melnorme": "Trader Krell (Melnorme Directorate)",
+        "spathi": "Scout Clench & Spathi Refuge",
+        "druuge": "Factor Krag (Korrak Syndicate)",
+        "utwig": "Cantor Sola (Veshari Bell-Spire)",
+        "supox": "Root-Speaker Moss (Mycelid Chorus)",
+        "umgah": "Null-Nine (The Static Cult)",
+        "chmmr": "The Lattice Architects",
+        "syreen": "Chief Researcher Vance (Androsynth)",
+        "urquan": "Warden Kael (Iron Penitents)",
+        "kohrah": "The Stillness (Below)",
+        "orz": "Orz (Alpha Ephemeris)",
+        "slylandro": "Stone-Speaker Korrath (Living Taalo)",
+        "pkunk": "Archon Vael-Orr (Last Precursor)",
+    }
+
+    lore_trails = []
+    frontier_pois = []
+    for sid, ux10, uy10, pidx, sname, kind, trail_id, step_num, title, report, ru in wd.FRONTIER_SITES:
+        rec = {
+            "id": sid,
+            "star": sname,
+            "coords": f"{ux10 / 10.0:.1f} : {uy10 / 10.0:.1f}",
+            "planet": pidx + 1,
+            "kind": "Lore Trail" if kind == 1 else "Frontier POI",
+            "trailId": trail_id,
+            "trailName": TRAIL_NAMES.get(trail_id, ""),
+            "step": step_num,
+            "title": title,
+            "report": report,
+            "rewardRu": ru,
+        }
+        if kind == 1:
+            lore_trails.append(rec)
+        else:
+            frontier_pois.append(rec)
+    lore_trails.sort(key=lambda r: (r["trailId"], r["step"]))
+
+    gossip_by_fac = {}
+    for fac_slug, opener in wd.FACTION_GOSSIP_OPENERS.items():
+        gossip_by_fac[fac_slug] = {
+            "id": fac_slug,
+            "name": FAC_LABELS.get(fac_slug, fac_slug.title()),
+            "opener": opener,
+            "topics": [],
+            "reacts": [],
+        }
+    for fac_slug, tidx, _, _, _, open_lbl, known_lbl, reply in wd.FACTION_GOSSIP:
+        grp = gossip_by_fac.setdefault(fac_slug, {
+            "id": fac_slug,
+            "name": FAC_LABELS.get(fac_slug, fac_slug.title()),
+            "opener": "",
+            "topics": [],
+            "reacts": [],
+        })
+        grp["topics"].append({
+            "index": tidx,
+            "prompt": known_lbl or open_lbl,
+            "earlyPrompt": open_lbl,
+            "reply": reply,
+        })
+    for rid, fac_slug, rtxt in wd.REACTIVE_GREETINGS:
+        grp = gossip_by_fac.setdefault(fac_slug, {
+            "id": fac_slug,
+            "name": FAC_LABELS.get(fac_slug, fac_slug.title()),
+            "opener": "",
+            "topics": [],
+            "reacts": [],
+        })
+        grp["reacts"].append({"id": rid, "text": rtxt})
+    faction_gossip = list(gossip_by_fac.values())
+
+    krell_rumors = [
+        {
+            "id": rid,
+            "title": title,
+            "linkedSiteId": linked_site,
+            "verifiedLead": linked_site >= 0,
+            "rumor": rtxt,
+            "payoff": ptxt or "",
+        }
+        for rid, title, linked_site, _, rtxt, ptxt in wd.KRELL_RUMORS
+    ]
+
+    biome_surveys = [
+        {"name": bname, "description": desc, "xenofauna": bio}
+        for bname, desc, bio in wd.BIOME_SURVEYS
+    ]
+
     payload = {
         "generatedFrom": "addon-src/pale-door",
         "factions": factions,
         "landers": landers,
         "cutscenes": cutscenes,
         "warpGuide": WARP_GUIDE,
+        "loreTrails": lore_trails,
+        "frontierPois": frontier_pois,
+        "factionGossip": faction_gossip,
+        "krellRumors": krell_rumors,
+        "biomeSurveys": biome_surveys,
     }
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size_kb = OUT_JSON.stat().st_size / 1024.0
-    print(f"  [OK] Exported {OUT_JSON.relative_to(ROOT)} ({len(factions)} factions, {len(landers)} lander logs, {len(cutscenes)} cutscenes, {size_kb:.1f} KB)")
+    print(
+        f"  [OK] Exported {OUT_JSON.relative_to(ROOT)} "
+        f"({len(factions)} factions, {len(landers)} lander logs, {len(cutscenes)} cutscenes, "
+        f"{len(lore_trails)} lore trail logs, {len(frontier_pois)} frontier POIs, "
+        f"{len(faction_gossip)} gossip factions, {len(krell_rumors)} Krell rumors, {len(biome_surveys)} biomes, {size_kb:.1f} KB)"
+    )
 
 
 if __name__ == "__main__":

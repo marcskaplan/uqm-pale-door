@@ -11,7 +11,7 @@ static const char *const g_pd15_gossip_open[PD15_FAC_COUNT] = {
 	"Lower your gain before we speak names, Captain. Names carry signal, and signal travels downward -- yet if you must know who is shouting loudest in this arm, ask softly.",
 	"Specify the regional faction or historical anomaly you wish to query. Our crystal strata maintain current behavioral probability models for all neighboring polities.",
 	"Sure, let us compare notes on the neighborhood before the next coolant line blows. Which local power are we trying not to get killed by today, Captain?",
-	"An Iron Penitent does not trade in idle gossip. Yet if knowledge of the Drift's powers serves your watch over Eta Ephemeris, state your inquiry plainly.",
+	"An Iron Penitent does not trade in idle gossip. Yet if knowledge of the Drift's powers serves the watch over Eta Ephemeris, state your inquiry plainly.",
 	"You wish to know how the loud children upstairs appear from beneath the glass. Ask calmly, Captain. We have listened to all of them for a very long time.",
 	"Ooh, *story time* about the other *campers* in *light space*! Orz love *watching* who splashes the *puddles*! Ask which *neighbor* you want to *poke*!",
 	"Stone listens for ages without hurrying, Captain. Ask of any people walking beneath these stars, and I will tell you how their footsteps feel through the basalt.",

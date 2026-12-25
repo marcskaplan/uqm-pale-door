@@ -38,11 +38,11 @@
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.27.2 \u2014 19-Race Neural AI Spoken Voice Pack (+ Rhyming Mycelid React & Per-Faction Openers)",
+    "name": "Beyond the Pale Door v0.27.3 — 19-Race Neural AI Spoken Voice Pack (+ Penitent Opener Polish)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=23",
-    "packVersion": 23,
-    "sizeBytes": 56914920,
+    "url": "/assets/pale-door-voices.uqm?v=24",
+    "packVersion": 24,
+    "sizeBytes": 56914830,
     "required": false
   },
   "addons": [

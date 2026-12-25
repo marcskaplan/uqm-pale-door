@@ -50,7 +50,7 @@ FACTION_GOSSIP_OPENERS: dict[str, str] = {
     ),
     "urquan": (
         "An Iron Penitent does not trade in idle gossip. Yet if knowledge of the Drift's powers "
-        "serves your watch over Eta Ephemeris, state your inquiry plainly."
+        "serves the watch over Eta Ephemeris, state your inquiry plainly."
     ),
     "kohrah": (
         "You wish to know how the loud children upstairs appear from beneath the glass. Ask calmly, "

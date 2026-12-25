@@ -137,7 +137,7 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
   - *Rival:* **Orz** — *"Non-Euclidean trespassers who fold straight corridors into origami ducks."*
   - *Unreliable Misconception:* Assumes **Scout Clench** is a cunning Spathi counter-intelligence mastermind feigning cowardice to map Lattice blind spots.
 
-### 9. Commander Vance & The Androsynth Echoes (`syreen`)
+### 9. Chief Researcher Vance & The Androsynth Echoes (`syreen`)
 - **Origin:** Descendants and phase-echoed survivors of the Orion-Arm Androsynth experiment who slipped sideways through QuasiSpace into the Drift and built research stations along the Abyssal Siphon.
 - **What They Want:** Decode the **Abyssal Siphon** black boxes, find out what really happened to their kin in the Orz fold, and keep a bridge open to a sane universe.
 - **What They Fear:** That their own dimensional tinkering — like Earth's Sa-Matra blast — is what keeps tearing holes for Below to reach through.
