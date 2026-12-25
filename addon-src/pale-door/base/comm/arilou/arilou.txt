@@ -82,30 +82,28 @@ For eons we shaped ourselves to glide silently between realities, free of clumsy
 That serenity was our shield -- until something below began humming through the cracks.
 It does not smash minds like the Dnyarri; it soothes them until memory and purpose dissolve.
 Our Sleepers welcome the hush. We Watchers refuse to forget who we are.
-If you drop by Beta Smiling Reef, do not mention my name to Factor Krag.
-Last century he actually dispatched a notary barge to invoice The Lantern for fifty thousand years of
-unpaid 'lighthouse zoning fees' under the defunct Concord of Five Lamps!
-Meanwhile the Mycelid Chorus over in Cunning have always been model neighbors — polite tenants who wipe
-their spores at the mat and hum in tune with the radiator.
+Five thousand years ago, when the Concord of Five Lamps kept open lanes between the Mycelid Chorus, the
+Veshari, and the early Korrak guilds, The Lantern was almost a lively harbor.
+Even today our archives still wonder who chiselled the fifth signatory off the Lamp One charter --
+and whether the Hollowed nomads still remember that name.
 
 #(GENERAL_INFO_2)	arilou-013.ogg
 Millennia ago we watched humanity paint fire on cave walls, argue over stars, and build impossible dreams.
 Your thoughts are messy, emotional, contradictory -- pure cognitive static!
 Trying to hush a human mind is like trying to silence a thunderstorm with a whisper.
-Oh, and take Trader Krell with a pinch of salt, Captain.
-Lovely manners, dreadful rumors — just a harmless travelling peddler who stumbled through a loose
-QuasiSpace seam with a pocketful of glossy star-charts.
-Though if you ever feel a tug inside QuasiSpace eddies, keep your thrusters brisk: the Undertow Court are
-dreadfully prickly about Arilou traffic crossing their parlor without tipping the doorman.
+I still keep three docking bays heated for Choir-Refugee barges drifting inward ahead of the frost.
+Between Trader Krell's supergiant brokers, Factor Krag's toll tugs, and Chief Vance's leaking Siphon
+monitors, everyone in this arm is improvising on borrowed time --
+and the Arilou Watch waited far too long to say so aloud.
 
 #(GENERAL_INFO_3)	arilou-014.ogg
 The Precursors knew how fragile the floor between spaces can be, Captain.
 Long before they vanished, they placed quiet counterweights across this rim to keep
 the currents steady. Now those currents are fraying.
-Before the First Hush dimmed fourteen outer suns three centuries ago, the Drift was almost noisy enough to
-feel cozy. Even the Tally's old star-counting obelisks used to chime once a season.
-Now we have Static Cult monks misfiling tax forms for peace, Iron Penitents brooding over Eta Ephemeris
-like iron statues, and Veshari bells ringing loud enough to rattle my teacups from across the sector.
+Before the First Hush dimmed fourteen outer suns three centuries ago, even the Tally's old star-counting
+obelisks used to chime once a season. Now we have Static Cult monks scrambling traffic bands out of sheer
+terror, Iron Penitents brooding over Eta Ephemeris like bronze statues, and Veshari bells ringing loud
+enough to tremble my windows.
 
 #(GENERAL_INFO_4)	arilou-015.ogg
 Be wary of smiling strangers who speak of 'below' and 'happy campers,' Captain.
@@ -149,10 +147,10 @@ What can you tell us about anyone else living out on this frontier?
 We do not meddle in the ledgers of younger travelers, Captain -- though if you seek
 worldly charts or unfamiliar hardware, the Melnorme still anchor their trading vessels
 around supergiant stars out this way.
-Between us — not a word to the Quiet-Keepers on the Council — our youngest Watch scouts have been leaving
-off-ledger notes on unmarked frontier moons since before the First Hush.
-If your scanners ping an unlisted energy trail on a quiet world, land and read it.
-Half the real history of this arm — from Precursor survey diaries to the fallen Concord of Five Lamps —
+Between us -- not a word to the Quiet-Keepers on the Council --
+our youngest Watch scouts have been leaving off-ledger notes on unmarked frontier moons since before the
+First Hush. If your scanners ping an unlisted energy trail on a quiet world, land and read it.
+Half the real history of this arm -- from Precursor survey diaries to the fallen Concord of Five Lamps --
 never made it into official Lantern pamphlets.
 
 #(ARILOU_HINTS_3)	arilou-021.ogg

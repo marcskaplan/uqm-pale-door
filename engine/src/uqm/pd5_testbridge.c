@@ -91,6 +91,8 @@ static int g_last_interlude = 0;
 static int g_comm_race = -1;
 static int g_comm_num_resp = 0;
 static char g_comm_resps[10][160];
+static int g_last_save_ok = -1;
+static int g_last_load_ok = -1;
 
 /* Single-slot atomic command mailbox (JS writes -> Starcon2Main executes) */
 static int g_cmd_seq = 0;
@@ -561,13 +563,21 @@ refresh_json_snapshot (void)
 	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos,
-			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,\"knowledgeMask\":%u,\"leadCount\":%d,\"lastMirrorBark\":",
+			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,"
+			"\"knowledgeMask\":%u,\"leadCount\":%d,\"pd15SiteMaskLo\":%u,\"pd15SiteMaskHi\":%u,"
+			"\"pd15RumorMask\":%u,\"pd15ReactMask\":%u,\"lastSaveOk\":%d,\"lastLoadOk\":%d,\"lastMirrorBark\":",
 			PD15_GetLoreTrailsFound (),
 			PD15_GetPoisFound (),
 			PD15_GetGossipHeardCount (),
 			PD15_GetRumorsHeardCount (),
 			PD15_GetKnowledgeMask (),
-			PD15_GetStarLeadCount ());
+			PD15_GetStarLeadCount (),
+			(unsigned)PD15_GetSiteMaskLo (),
+			(unsigned)PD15_GetSiteMaskHi (),
+			(unsigned)PD15_GetRumorMask (),
+			(unsigned)PD15_GetReactMask (),
+			g_last_save_ok,
+			g_last_load_ok);
 	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");
@@ -1356,6 +1366,29 @@ pd5_test_on_input_frame (void)
 								| CHECK_LOAD;
 					}
 				}
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_SAVE_GAME:
+			{
+				COUNT slot = (COUNT)((g_cmd_a1 >= 0 && g_cmd_a1 < 50) ? g_cmd_a1 : 0);
+				SUMMARY_DESC sd;
+				memset (&sd, 0, sizeof sd);
+				g_last_save_ok = SaveGame (slot, &sd, "AutotestSave") ? 1 : 0;
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_LOAD_GAME:
+			{
+				COUNT slot = (COUNT)((g_cmd_a1 >= 0 && g_cmd_a1 < 50) ? g_cmd_a1 : 0);
+				/* Simulate a cold restart / InitGameStructures wipe of static session state
+				 * before loading from uqmsave.NN to prove true disk persistence! */
+				PD15_ResetSessionCounters ();
+				g_last_load_ok = LoadGame (slot, NULL, NULL, FALSE) ? 1 : 0;
+				if (g_last_load_ok)
+					GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE) | CHECK_LOAD;
 				pd5_test_complete_command ();
 				break;
 			}

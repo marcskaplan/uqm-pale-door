@@ -47,6 +47,8 @@ enum
 	PD5_TCMD_SIM_RIFT_JUMP = 30,         /* a1 = 0 QS jump / 1 US plunge (runs Echo-weighted Moral Clock check) */
 	PD5_TCMD_START_TETHER = 31,          /* a1 = 1..3 Abyssal Tether in Under-Space (for Mirror Wingman E2E) */
 	PD5_TCMD_WARP_FRONTIER_SITE = 32,    /* a1 = 0..55 Authored Lore Trail or Frontier POI star */
+	PD5_TCMD_SAVE_GAME = 33,             /* a1 = save slot 0..49 (saves real uqmsave.NN to disk) */
+	PD5_TCMD_LOAD_GAME = 34,             /* a1 = save slot 0..49 (wipes session counters & loads uqmsave.NN) */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

@@ -9,7 +9,139 @@ Consumed by:
 from __future__ import annotations
 
 # =============================================================================
-# 1. INTERACTIVE FACTION GOSSIP MENUS (14 Factions x 4 Topics = 56 Speeches)
+# 1A. PER-FACTION GOSSIP OPENERS (14 Distinct In-Voice Openings -> gossip_open_<fac>.ogg)
+# =============================================================================
+FACTION_GOSSIP_OPENERS: dict[str, str] = {
+    "arilou": (
+        "Fifty thousand years at this window teaches you how every neighbor walks down the hall, "
+        "Captain. Pour yourself a cup if you wish, and ask whom you need to understand."
+    ),
+    "melnorme": (
+        "A wise captain prices the neighbors before plotting a route. Ask freely, Captain -- "
+        "Directorate intelligence on the Drift's powers is complimentary while we trade."
+    ),
+    "spathi": (
+        "You want my Threat-Avoidance Dossier on everyone out here? Keep your voice down, lock "
+        "the hatch, and pick a suspect, Captain -- I have ranked them all from mildly alarming to existential."
+    ),
+    "druuge": (
+        "Every faction in this sector owes me a tariff, a coolant gasket, or an apology. "
+        "Pick whichever headache you want audited first, Captain."
+    ),
+    "utwig": (
+        "Every people in the Drift carries a key and a wound, Captain. Name the neighbor you "
+        "wish our choir to weigh, and we shall answer truthfully."
+    ),
+    "supox": (
+        "Ask of the neighbors who share our wide night, who sings in the frost and who shelters "
+        "the light. Name any banner that sails through the grey, and our roots shall reply in our rhyming old way."
+    ),
+    "umgah": (
+        "Lower your gain before we speak names, Captain. Names carry signal, and signal travels "
+        "downward -- yet if you must know who is shouting loudest in this arm, ask softly."
+    ),
+    "chmmr": (
+        "Specify the regional faction or historical anomaly you wish to query. Our crystal strata "
+        "maintain current behavioral probability models for all neighboring polities."
+    ),
+    "syreen": (
+        "Sure, let us compare notes on the neighborhood before the next coolant line blows. "
+        "Which local power are we trying not to get killed by today, Captain?"
+    ),
+    "urquan": (
+        "An Iron Penitent does not trade in idle gossip. Yet if knowledge of the Drift's powers "
+        "serves your watch over Eta Ephemeris, state your inquiry plainly."
+    ),
+    "kohrah": (
+        "You wish to know how the loud children upstairs appear from beneath the glass. Ask calmly, "
+        "Captain. We have listened to all of them for a very long time."
+    ),
+    "orz": (
+        "Ooh, *story time* about the other *campers* in *light space*! Orz love *watching* who "
+        "splashes the *puddles*! Ask which *neighbor* you want to *poke*!"
+    ),
+    "slylandro": (
+        "Stone listens for ages without hurrying, Captain. Ask of any people walking beneath these "
+        "stars, and I will tell you how their footsteps feel through the basalt."
+    ),
+    "pkunk": (
+        "Two hundred and fifty thousand years in amber leaves one curious about the living sky "
+        "above. Ask what I make of the peoples who inherited our hinge, Captain."
+    ),
+}
+
+# =============================================================================
+# 1B. ONCE-ONLY PER-FACTION REACTIVE GREETINGS (21 Unique Voiced Lines -> react_NN.ogg)
+#     Each (id, faction_slug, text) maps 1:1 to bit `id` in persistent PD15_REACT_FLAGS.
+# =============================================================================
+REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
+    (0, "orz",
+     "WHOA! *DOUBLE CAMPER* right outside the window! Two shiny hats on one head! "
+     "Please park your *folded twin* outside before the *party* pinches!"),
+    (1, "arilou",
+     "Two identical silhouettes on my docking radar. Tell your phase-silver twin they are welcome "
+     "at The Lantern too, Captain, though I am not brewing a second pot of tea for a paradox."),
+    (2, "kohrah",
+     "You brought your own echo beside you on your wing. Two lanterns singing in unison. "
+     "We will turn both of them down together when the time comes."),
+    (3, "druuge",
+     "Hold every turret -- are those Iron Penitent escort transponders on your tail? Tell Warden "
+     "Kael for the hundredth time that I am NOT an Orion Druuge slaver. My invoices are bonded and legal."),
+    (4, "spathi",
+     "AAAAAH! YOU BROUGHT IRON PENITENT DREADNOUGHTS?! I am officially relocating to the "
+     "sub-basement of my bunker -- do not let them look at my hull!"),
+    (5, "utwig",
+     "The bronze Dreadnoughts of Eta Ephemeris sail in quiet chord beside you. Perhaps our choir "
+     "archives truly misjudged the Iron Penitents all these millennia."),
+    (6, "utwig",
+     "Our northern spires caught the resonance the instant Cunning's ice cracked. The Mycelid "
+     "bass-line has returned to our evening hymns, Captain. Our choir is in your debt."),
+    (7, "arilou",
+     "Cunning's green sun just flared back across my watch-board, Captain. I had forgotten how "
+     "much warmer the Drift looks when a dark star remembers how to burn."),
+    (8, "syreen",
+     "My telemetry techs just popped the emergency coolant cider -- Cunning's thermal signature "
+     "jumped two hundred Kelvin in ten seconds. Nice work thawing out the neighbors, Captain."),
+    (9, "utwig",
+     "Our border pickets report you struck a salvage bargain with Factor Krag while our Tuning "
+     "Matrix still lies silent. Korrak tugs have grown brazen along our outer bells since."),
+    (10, "druuge",
+     "Half my outer coolant barges are dodging Veshari picket bells because nobody has settled "
+     "their Tuning Matrix mess yet. Do you have any idea what that does to my hull premiums?"),
+    (11, "arilou",
+     "Three more outer-rim beacons went cold on my watch-board overnight, Captain. The "
+     "Choir-Refugee Convoy is docking wherever they can find a warm port. We are running out of hallway."),
+    (12, "melnorme",
+     "Grave ledger updates from the rim, Captain: three more outer colonies ceased broadcasting "
+     "overnight, and Choir-Refugee freighters are jamming every supergiant lane."),
+    (13, "supox",
+     "Three more outer lanterns faded into frost tonight, Captain. Refugees crowd the warm core "
+     "lanes, clutching half-remembered songs before the cold can take their names."),
+    (14, "arilou",
+     "The Choir-Refugee Convoy just crossed our inner patrol line ahead of the spreading frost. "
+     "I opened our spare berths, though The Lantern was never built to shelter a whole frontier."),
+    (15, "druuge",
+     "Choir-Refugee barges are piling into every inner lane ahead of the frost, Captain. Half of "
+     "them have no docking permits -- and for once I told my clerks to waive the harbor fee."),
+    (16, "utwig",
+     "Long-range bells just relayed the Choir-Refugee Convoy fleeing inward from the dark rim. "
+     "Our spires are ringing low guide-tones to bring their stragglers home."),
+    (17, "kohrah",
+     "You carry Black-Box Requiems from our quieted stars. Why wake sleeping songs when cool "
+     "glass already gave them rest?"),
+    (18, "supox",
+     "Bright songs hum within your hold, Requiem voices brave and bold. Bring them home to "
+     "Cunning's glade, so no lost world shall ever fade."),
+    (19, "urquan",
+     "Your hull enters our perimeter almost unheard -- low Echo, disciplined drive. An Iron "
+     "Penitent respects quiet resolve over bluster."),
+    (20, "umgah",
+     "Please -- throttle down your reactor harmonics, Captain. You are ringing at eight-plus "
+     "decibels. Even our thickest white noise cannot hide a beacon that bright from Below."),
+]
+
+# =============================================================================
+# 1C. INTERACTIVE FACTION GOSSIP MENUS (14 Factions x 4 Topics = 56 Speeches)
 #    Non-linear knowledge-gated schema:
 #      (faction_id, topic_idx 0..3, hard_req, known_mask, grants_mask,
 #       open_label, known_label, npc_reply)
@@ -20,58 +152,59 @@ from __future__ import annotations
 #    Topics per docs/WORLD.md: 0=Ally, 1=Rival, 2=Unreliable Misconception, 3=Ancient/Frontier Rumor
 # =============================================================================
 FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
-    # 0: LALEEL / ARILOU (arilou)
+    # 0: LALEEL / ARILOU (arilou) — weary guilt & quiet keeper register (zero Clench-style "!")
     ("arilou", 0, "", "SUPOX", "SUPOX|KOHRAH",
      "Who out here in the Drift do you actually trust?",
      "What do you think of the Mycelid Chorus?",
-     "Sweetest neighbors in forty thousand light-years, Captain! The Mycelid Chorus wipe their spores "
-     "at the airlock mat, hum in harmony with The Lantern's boiler pipes, and never try to annex a "
-     "star system just to improve their quarterly yield. When Cunning froze beneath the Stillness veil, "
-     "half our Watchers lost sleep."),
+     "The gentlest neighbors in forty thousand light-years, Captain. The Mycelid Chorus wipe their "
+     "spores at the airlock mat, hum in tune with The Lantern's old heating pipes, and never try "
+     "to annex a star just to lift a quarterly yield. When Cunning froze beneath the Stillness "
+     "veil, half our Watchers lost sleep."),
     ("arilou", 1, "", "DRUUGE", "DRUUGE|CONCORD",
      "Who gives The Lantern the most trouble out here?",
      "What is your grievance with Factor Krag?",
-     "Oh, Factor Krag! Last century that shameless Korrak broker actually sent a notarized tugboat to "
-     "invoice The Lantern for fifty thousand years of unpaid 'lighthouse zoning tariffs' under the dead "
-     "Concord of Five Lamps! I served his bailiff chamomile tea until he forgot which century he worked in."),
+     "Factor Krag. Last century that tireless Korrak broker actually sent a notarized tugboat to "
+     "invoice The Lantern for fifty thousand years of unpaid lighthouse zoning tariffs under the "
+     "dead Concord of Five Lamps -- never mind that the Concord only existed for six centuries; "
+     "Krag bills retroactively. I poured his bailiff chamomile until he forgot which millennium he worked in."),
     ("arilou", 2, "", "MELNORME", "MELNORME",
      "Are there any traders or brokers worth meeting in this arm?",
      "What do you make of Trader Krell and his Directorate?",
-     "Trader Krell? Oh, a charming little travelling peddler who must have slipped through a loose "
-     "QuasiSpace seam with a satchel of glossy charts! Harmless fellow, truly -- though I do wonder "
+     "Trader Krell? A polite little travelling peddler who must have slipped through a loose "
+     "QuasiSpace seam with a satchel of glossy charts. Harmless fellow, truly -- though I do wonder "
      "how a lone shopkeeper keeps finding bridge relics that never crossed our customs desk."),
     ("arilou", 3, "", "FIRST_HUSH", "FIRST_HUSH|ARILOU",
      "Are there older secrets in the Drift than The Lantern's charts show?",
      "What off-ledger notes did your scouts hide after the First Hush?",
-     "Keep your voice down -- the Quiet-Keepers hate when I say this. Younger Arilou scouts hid "
+     "Keep your voice down -- the Quiet-Keepers hate when I admit this. Younger Arilou scouts hid "
      "off-ledger notes on unmarked moons starting at Epsilon Braidstar (487.2, 40.8). And if you ever "
-     "feel QuasiSpace eddies tugging your hull, blame the Undertow Court: snooty eddy-aristocrats who "
+     "feel QuasiSpace eddies tugging your hull, blame the Undertow Court: prickly eddy-aristocrats who "
      "have resented Arilou foot-traffic since the First Hush."),
 
     # 1: TRADER KRELL (melnorme)
     ("melnorme", 0, "", "CHMMR", "CHMMR",
      "Which clients out here actually pay their bills on time?",
      "How do the Lattice Architects treat Directorate traders?",
-     "Ah, the Lattice Architects! My favorite clients in the entire Drift. Zero haggling, immaculate "
+     "Ah, the Lattice Architects. My favorite clients in the entire Drift. Zero haggling, immaculate "
      "payment on the microsecond -- though insisting every receipt be etched in heptagonal prime "
      "notation does give my junior accountants migraines."),
     ("melnorme", 1, "", "DRUUGE", "DRUUGE|KESH|SUPOX",
      "Who is your biggest competitor along the trade lanes?",
      "Why the rivalry with Factor Krag's Korrak Syndicate?",
      "Krag calls himself a grand salvage broker when he does not even own a proper supergiant -- just "
-     "three rusted fuel barges and a rubber stamp! Even worse, his rogue outer-rim captains quietly "
+     "three rusted fuel barges and a rubber stamp. Even worse, his rogue outer-rim captains quietly "
      "buy looted Black-Box Requiems from the Kesh Salvage Clans whenever the Mycelids look away."),
     ("melnorme", 2, "UMGAH", "UMGAH", "UMGAH|DRUUGE",
      "What is your honest assessment of the Static Cult?",
      "What is your honest assessment of the Static Cult?",
-     "Mark my ledger, Captain: the Static Cult's 'holy white noise' is ninety percent theater! "
+     "Mark my ledger, Captain: the Static Cult's 'holy white noise' is ninety percent theater. "
      "My analysts are convinced they are a Korrak tax-shelter front designed specifically to jam "
-     "Directorate price tickers across the rim. Nobody files blank tax forms out of pure piety!"),
+     "Directorate price tickers across the rim. Nobody files blank tax forms out of pure piety."),
     ("melnorme", 3, "", "CONCORD", "CONCORD",
      "Was there ever a peaceful trade era out here before the Drift went dark?",
      "Do you remember the Concord of Five Lamps?",
      "Before the Tariff Schism shattered it five thousand years ago, the Concord of Five Lamps was "
-     "a golden age of trade, song, and decent bridge coffee! Look at Gamma Braidstar (492.3, 29.4) "
+     "a golden age of trade, song, and decent bridge coffee. Look at Gamma Braidstar (492.3, 29.4) "
      "if you want to trace how greed starved the outer lamps -- and tell me if you find a working "
      "espresso roaster while you are down there."),
 
@@ -79,72 +212,72 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("spathi", 0, "", "ARILOU", "ARILOU",
      "Who in the Drift do you actually trust?",
      "Who in the Drift do you actually trust?",
-     "Caretaker Laleel at The Lantern, hands down! Thick triple-plated bulkheads, soothing herbal tea, "
+     "Caretaker Laleel at The Lantern, hands down. Thick triple-plated bulkheads, soothing herbal tea, "
      "zero surprise boarding parties! If I could weld my scouting pod directly onto her pantry hull "
-     "and declare it an independent protectorate, I would retire tomorrow!"),
+     "and declare it an independent protectorate, I would retire tomorrow."),
     ("spathi", 1, "", "UTWIG", "UTWIG",
      "Which local power out here scares you the most?",
      "Why do the Veshari Bell-Spire terrify you so much?",
      "ARE YOU KIDDING ME, CAPTAIN?! We are trapped in a haunted dark attic full of frost-monsters "
      "that hunt noise, and the Veshari response is to build three-mile-tall brass gongs and whack "
-     "them with hammers! They might as well broadcast free dinner coupons to Below!"),
+     "them with hammers! They might as well broadcast free dinner coupons to Below."),
     ("spathi", 2, "URQUAN|TAALO", "TAALO", "URQUAN|TAALO|DRUUGE",
      "Have you heard any rumors about what the Iron Penitents are guarding?",
      "Have you heard anything about the Living Taalo at Eta Ephemeris?",
      "Oh, those! I intercepted a Korrak tavern rumor saying the Iron Penitents have spent twenty "
      "thousand years bowing to a pile of giant decorative boulders called 'Taalo' because they got "
-     "bored waiting for a war! Honestly, worshipping rocks sounds much safer than ringing bells."),
+     "bored waiting for a war. Honestly, worshipping rocks sounds much safer than ringing bells."),
     ("spathi", 3, "", "CONCORD", "CONCORD",
      "Have you found any safe hiding spots in this part of space?",
      "What happened to your Atlas of Safe Places to Hide?",
-     "Still one page long and completely blank, Captain! Last week I tried hiding at Alpha Aegis "
+     "Still one page long and completely blank, Captain. Last week I tried hiding at Alpha Aegis "
      "(501.4, 58.4), and an automated five-thousand-year-old Concord station blasted harvest-festival "
-     "polkas at maximum gain! Nothing in this Drift knows how to shut up except the scary things!"),
+     "polkas at maximum gain! Nothing in this Drift knows how to shut up except the scary things."),
 
     # 3: FACTOR KRAG (druuge)
     ("druuge", 0, "", "SYREEN", "SYREEN",
      "Which faction here actually respects an honest contract?",
      "Which faction here actually respects an honest contract?",
-     "Chief Vance over at the Androsynth Echo stations! Loud mouth, dreadful university jokes, "
+     "Chief Vance over at the Androsynth Echo stations. Loud mouth, dreadful university jokes, "
      "and the ONLY engineer in this sector who checks a Siphon pressure gauge before swinging a "
      "wrench. Without her gaskets and my bleed-off math, half the Drift would have imploded by now."),
     ("druuge", 1, "", "UTWIG", "UTWIG|CONCORD",
      "Who is your biggest headache along the trade lanes?",
      "Why are you and Cantor Sola always at each other's throats?",
-     "Five thousand years of unpaid Five-Lamp harbor invoices, Captain! Her Veshari ancestors took "
+     "Five thousand years of unpaid Five-Lamp harbor invoices, Captain. Her Veshari ancestors took "
      "our Syndicate's fuel credit, lost the outer lamps in the Tariff Schism, and now pay us in "
-     "'resonant gratitude'! Try feeding a coolant crew on resonant gratitude and see how fast they strike!"),
+     "'resonant gratitude.' Try feeding a coolant crew on resonant gratitude and see how fast they strike."),
     ("druuge", 2, "ARILOU", "ARILOU", "ARILOU|PRECURSOR",
      "What is your theory about Caretaker Laleel and The Lantern?",
      "What is your theory about Caretaker Laleel and The Lantern?",
-     "Wake up and read the tonnage, Captain! An Arilou waystation sitting tax-free over the prime "
+     "Wake up and read the tonnage, Captain. An Arilou waystation sitting tax-free over the prime "
      "rift seam for fifty thousand years? Laleel is sitting on an entire vault of Precursor bullion "
-     "in that lighthouse and hiding behind 'celestial caretaker' diplomatic immunity!"),
+     "in that lighthouse and hiding behind 'celestial caretaker' diplomatic immunity."),
     ("druuge", 3, "FIRST_HUSH|KESH|URQUAN", "KESH|FIRST_HUSH", "FIRST_HUSH|KESH|URQUAN",
      "What do you know about the raiders prowling the darkened stars?",
      "What do you know about the Kesh Salvage Clans and the First Hush?",
      "Three centuries ago the First Hush dimmed fourteen outer suns and wrecked my best shipping lanes. "
      "Now the Kesh Salvage Clans prowl those dark systems stripping Requiem black boxes off dead moons. "
      "Listen -- I run a licensed bleed-off cartel, NOT a grave-robbing ring, no matter what those "
-     "bronze-plated Iron Penitents think!"),
+     "bronze-plated Iron Penitents think."),
 
     # 4: CANTOR SOLA / VESHARI (utwig)
     ("utwig", 0, "", "SUPOX", "SUPOX|CONCORD",
      "Who in the Drift shares your choir's bond?",
      "Tell me about your bond with the Mycelid Chorus.",
-     "The Mycelids of Cunning were our oldest duet partners back when the Five Lamps still blazed! "
+     "The Mycelids of Cunning were our oldest duet partners back when the Five Lamps still blazed. "
      "They sang the deep root-bass while our bronze spires carried the treble across the rim. "
      "When Cunning fell beneath the Stillness frost-veil, half our choir wept into their tuning forks."),
     ("utwig", 1, "", "UMGAH", "UMGAH|FIRST_HUSH",
      "Who out here tries to silence your bells?",
      "Why do the Static Cult anger your choir so deeply?",
-     "Vandals pouring white gravel straight into heaven's organ pipes! They call it a 'lullaby' "
+     "Vandals pouring white gravel straight into heaven's organ pipes. They call it a 'lullaby' "
      "born in the First Hush, yet every song they scramble is another memory surrendered to frost. "
      "Though I confess... our own banished Bellwright Exiles whisper similar heresies about silent bells."),
     ("utwig", 2, "URQUAN|TAALO", "URQUAN", "URQUAN|TAALO|CONCORD",
      "What do your choir archives say about the Iron Penitents?",
      "What do your choir archives say about the Iron Penitents?",
-     "Dark iron giants brooding over Eta Ephemeris! Our senior Cantors swear they stripped the bronze "
+     "Dark iron giants brooding over Eta Ephemeris. Our senior Cantors swear they stripped the bronze "
      "from a fallen Concord bell-tower to plate those dreadnought hulls. Yet strangely, our oldest "
      "hymnals say a deep living stone beneath their blockade once taught our founders how to tune a star."),
     ("utwig", 3, "", "CONCORD", "CONCORD|DRUUGE|TALLY",
@@ -159,54 +292,55 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("supox", 0, "", "UTWIG|ARILOU", "UTWIG|ARILOU|SYREEN",
      "Who among the Drift's peoples have been kind to your Chorus?",
      "How do your roots remember the Veshari and Caretaker Laleel?",
-     "Cantor Sola's bells are loud before noon, yet their low bronze chords make our spore-caps bloom! "
+     "Cantor Sola's bells are loud before noon, yet their low bronze chords make our spore-caps bloom. "
      "And Caretaker Laleel leaves fresh rain on her sill -- though keep it a secret, or Laleel will chill, "
-     "that our tendrils trade midnight lab-gossip with Chief Vance upon the far hill!"),
+     "that our tendrils trade midnight lab-gossip with Chief Vance upon the far hill."),
     ("supox", 1, "", "KESH", "KESH",
      "Who threatens the darkened stars besides the Stillness?",
      "What can you tell me about the Kesh Salvage Clans?",
-     "The Kesh Salvage Clans prowl where outer suns dim, stripping Requiems off moons at the frost-covered rim! "
+     "The Kesh Salvage Clans prowl where outer suns dim, stripping Requiems off moons at the frost-covered rim. "
      "Our Chorus keeps voices so dead worlds stay whole; the Kesh peel their bark just to fill a fuel bowl."),
     ("supox", 2, "ORZ", "ORZ", "ORZ",
      "What does the Chorus make of the Orz?",
      "What does the Chorus make of the Orz?",
      "What wild noisy tendrils poke in through our wall! Our botanist elders have studied them all, "
-     "and swear that the Orz are just swamp-vines unpruned, splashing through space slightly over-attuned! "
+     "and swear that the Orz are just swamp-vines unpruned, splashing through space slightly over-attuned. "
      "Just give them a trellis and never ask where their roots disappear in the greenhouse air."),
     ("supox", 3, "", "CONCORD", "CONCORD|DRUUGE",
      "Does your root-archive hold any forgotten secret about the Drift's past?",
      "Does your root-archive hold any secret about the Concord of Five Lamps?",
      "Here is a secret kept buried below from the Tariff Schism five millennia ago: "
-     "two Korrak Syndicate barges broke their own guild's command, and towed three seed-ships from a dying sun's sand! "
+     "two Korrak Syndicate barges broke their own guild's command, and towed three seed-ships from a dying sun's sand. "
      "Even tight-fisted ledger-lords carry warm sap when winter closes its merciless trap."),
 
-    # 6: STATIC CULT (umgah)
+    # 6: STATIC CULT (umgah) — fragile, frightened sincerity beneath the jokes
     ("umgah", 0, "", "FIRST_HUSH", "FIRST_HUSH",
      "Is there anyone in the Drift whose quiet you admire?",
      "Tell me more about the Hollowed who survived the First Hush.",
-     "The Hollowed, Captain! Border nomads who survived the First Hush three centuries ago by choosing "
+     "The Hollowed, Captain. Border families who survived the First Hush three centuries ago by choosing "
      "partial Stillness instead of shouting at the dark. Check Beta Braidstar (491.1, 18.0) if you "
-     "ever want to read a Hollowed child's letters -- at least SOMEONE out here knows how to whisper "
-     "in a cosmic library!"),
+     "ever want to read a Hollowed child's letters. We tell jokes about paperwork so our hands stop "
+     "shaking, yet the Hollowed actually paid the full price of quiet."),
     ("umgah", 1, "", "DRUUGE", "DRUUGE",
      "Whose broadcasts annoy your order the most?",
      "Why do you jam Factor Krag's shipping lanes relentlessly?",
-     "Because the man broadcasts overdue fuel invoices in forty-decibel neon! He is a walking dinner "
-     "bell for Below! Every time we scramble his spreadsheets into turnip-soup recipes, we buy the "
-     "entire frontier another peaceful Tuesday -- and Arch-Scrambler Null-Nine gets to test a fresh limerick!"),
+     "Because the man broadcasts overdue fuel invoices in forty-decibel neon -- a dinner bell rung "
+     "right over the cellar hatch. Every time we scramble his manifests into nonsense, we buy the "
+     "frontier another quiet night. If Arch-Scrambler Null-Nine sneaks a bad limerick into the hiss, "
+     "well, fear is easier to bear when you can laugh at it."),
     ("umgah", 2, "CHMMR", "CHMMR", "CHMMR",
      "What are the Lattice Architects really building with their Beacons?",
      "What are the Lattice Architects really building with their Beacons?",
-     "Do not fall for their smooth crystal geometry, Captain! Our finest scramblers proved the Lattice "
-     "are wiring the entire Drift into a giant mathematical opera meant to summon a SECOND Sa-Matra! "
-     "Only our holy static keeps their tuning prisms from shattering the ceiling!"),
+     "Do not trust their smooth crystal geometry, Captain. Our scramblers are convinced the Lattice "
+     "are wiring this arm into a giant mathematical opera meant to summon a second Sa-Matra. "
+     "Our white noise is the only blanket keeping those tuning prisms from waking what sleeps Below."),
     ("umgah", 3, "", "FIRST_HUSH", "FIRST_HUSH",
      "How did your white-noise Lullaby begin?",
      "How did your Lullaby begin during the First Hush?",
      "In the terror of the First Hush, three hundred years ago, when fourteen bright rim stars winked "
      "out in a single season. Loud fleets fired everything they had and vanished; one terrified clerk "
      "accidentally jammed his own SOS with white noise and blank tax forms -- and the frost sailed "
-     "right past his hull. Thus wisdom was born."),
+     "right past his hull. We have been whispering ever since."),
 
     # 7: LATTICE ARCHITECTS (chmmr)
     ("chmmr", 0, "", "MELNORME", "MELNORME|PRECURSOR",
@@ -219,7 +353,7 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("chmmr", 1, "ORZ", "ORZ", "ORZ",
      "Why do the Orz provoke such alarm in your crystal array?",
      "Why do the Orz provoke such alarm in your crystal array?",
-     "Non-Euclidean trespassers! Whenever our surveyors plot a clean geodesic through QuasiSpace, "
+     "Non-Euclidean trespassers. Whenever our surveyors plot a clean geodesic through QuasiSpace, "
      "an Orz 'finger' folds the corridor into an asymmetrical origami duck. You cannot calibrate a "
      "three-realm hinge while an uninvited guest rearranges your axes for sport."),
     ("chmmr", 2, "SPATHI", "SPATHI", "SPATHI|MIRROR",
@@ -236,11 +370,11 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "hundred and fifty thousand years ago. Also beware the Tally's primitive Concord census obelisks: "
      "their crude abacus math keeps out-predicting our prisms, which is statistically unacceptable."),
 
-    # 8: CHIEF VANCE / ANDROSYNTH ECHOES (syreen)
+    # 8: CHIEF VANCE / ANDROSYNTH ECHOES (syreen) — exhausted, defensive irony + strengthened Arilou secret
     ("syreen", 0, "", "DRUUGE", "DRUUGE|FIRST_HUSH",
      "Who out here actually helps keep your stations running?",
      "How do you tolerate partnering with Factor Krag?",
-     "Because Factor Krag is the only broker in this arm whose fuel gaskets actually hold vacuum! "
+     "Because Factor Krag is the only broker in this arm whose fuel gaskets actually hold vacuum. "
      "Sure, he serves battery-acid coffee and bills us for oxygen breathed during meetings, yet when "
      "the Abyssal Siphon spiked during the First Hush, Krag's barges showed up with coolant while "
      "everyone else sent prayers."),
@@ -253,10 +387,11 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("syreen", 2, "ARILOU", "ARILOU", "ARILOU|PRECURSOR|FIRST_HUSH",
      "What do your researchers suspect about Caretaker Laleel?",
      "What do your researchers suspect about Caretaker Laleel?",
-     "Off the record? Half my lab swears Caretaker Laleel is an antique Precursor hologram running "
-     "a cozy boarding-house disguise at The Lantern! During the First Hush we salvaged a black box "
-     "from a crashed Arilou watch-skiff -- the Watchers knew about Under-Space and Archon Vael-Orr "
-     "centuries before your hull ever crossed the rift."),
+     "Off the record? Half my lab jokes Caretaker Laleel is an antique Precursor hologram running "
+     "a boarding-house disguise at The Lantern. The part we do not joke about sits in our vault: "
+     "a black box pulled from a crashed Arilou watch-skiff during the First Hush. Its logs prove "
+     "the Watchers detected the surge early -- and deliberately chose not to warn those fourteen "
+     "frontier stars, for fear a loud evacuation would wake even more of Below."),
     ("syreen", 3, "", "FIRST_HUSH", "FIRST_HUSH",
      "What happened to the outer colonies when the stars first dimmed?",
      "What happened to the outer colonies when the First Hush struck?",
@@ -265,7 +400,7 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "into the Hollowed. And we name every weird frontier leak after our worst thesis advisors just "
      "to keep from losing our minds."),
 
-    # 9: WARDEN KAEL / IRON PENITENTS (urquan)
+    # 9: WARDEN KAEL / IRON PENITENTS (urquan) — austere grief
     ("urquan", 0, "", "TAALO", "TAALO",
      "Why do the Iron Penitents guard this sector with such devotion?",
      "Why do the Iron Penitents guard Eta Ephemeris with such devotion?",
@@ -277,44 +412,45 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "Who in this Drift do the Iron Penitents count as enemies?",
      "What is your quarrel with the Stillness and the Korrak Syndicate?",
      "The Stillness offers the same poison the Dnyarri offered: cease hurting by ceasing to be yourself. "
-     "Never again! As for Factor Krag's Korrak Syndicate -- greedy merchants smelling unmistakably of "
-     "Orion's old Druuge slave-brokers! My gunners ask permission to clear Beta Smiling Reef every cycle."),
+     "Never again. As for Factor Krag's Korrak Syndicate -- greedy merchants smelling unmistakably of "
+     "Orion's old Druuge slave-brokers. My gunners request leave to clear Beta Smiling Reef every cycle."),
     ("urquan", 2, "DRUUGE", "DRUUGE", "DRUUGE",
      "Wait -- you think the Korrak Syndicate are Orion Druuge?",
      "Wait -- you think the Korrak Syndicate are Orion Druuge?",
      "Look at their scarred hulls, their furnace-red ledgers, and their habit of pricing living crews "
-     "like spare ore! Whether they crawled through an older rift or sprouted from the same rotten "
+     "like spare ore. Whether they crawled through an older rift or sprouted from the same rotten "
      "seed, no Korrak barge will ever dock within ten parsecs of Eta Ephemeris while my shields stand."),
     ("urquan", 3, "FIRST_HUSH", "FIRST_HUSH", "FIRST_HUSH",
      "Was there really a Penitent deserter during the First Hush?",
      "Was there really a Penitent deserter during the First Hush?",
-     "Who told you that?! ...Lower your voice, Captain. Three hundred years ago a junior captain broke "
+     "Who spoke of that? ...Lower your voice, Captain. Three hundred years ago a junior captain broke "
      "formation to escort three Choir-Refugee barges clear of the frost line. His hidden confession "
      "trail begins at Delta Aegis (533.8, 35.5). I buried his court-martial docket myself. Some oaths "
      "are kept better by mercy than by bronze."),
 
-    # 10: THE STILLNESS (kohrah)
+    # 10: THE STILLNESS (kohrah) — chilling, uncanny courtesy; ZERO exclamation marks, never jokes
     ("kohrah", 0, "", "UMGAH|FIRST_HUSH", "UMGAH|FIRST_HUSH",
      "Are there any mortals in the Drift you actually spare?",
      "Why do you spare the Static Cult and the Hollowed?",
      "Two quiet tribes earned our gentleness. The Static Cult turned down the bright bands for three "
-     "centuries with clumsy static and terrible limericks. And the Hollowed nomads living inside our "
+     "centuries with clumsy static and crooked verse. And the Hollowed nomads living inside our "
      "dimmed First-Hush stars accepted cool twilight willingly. They understood that a muted lamp "
      "burns longer than a screaming forge."),
     ("kohrah", 1, "", "UTWIG|PRECURSOR", "UTWIG|PRECURSOR",
      "Why do the noisy peoples of this Drift provoke your wrath?",
      "Why do the Veshari and Archon Vael-Orr provoke your wrath?",
      "Imagine trying to rest while upstairs landlords drop scalding QuasiSpace sparks onto your roof "
-     "for two hundred and fifty thousand years -- that was Vael-Orr's Precursor traffic! And now the "
-     "Veshari hammer bronze bells over Eta Longreach like toddlers banging pots at midnight. Even an "
-     "abyss eventually rises to turn off the noise."),
+     "for two hundred and fifty thousand years. That was Vael-Orr's Precursor traffic. Now the "
+     "Veshari hammer bronze bells over Eta Longreach without pause. Even an abyss eventually rises "
+     "to turn off the noise."),
     ("kohrah", 2, "", "", "",
      "Why do you blame Earth for the rift that opened here?",
      "Why do you blame Earth for the rift that opened here?",
-     "Do not play innocent, Captain! Your loud little Orion species detonated an ancient Precursor "
-     "super-weapon directly on top of the Pale Door's outer hinge and tore a silver window forty "
-     "thousand light-years wide! Naturally we assumed humanity had issued a formal challenge -- why "
-     "else would anyone strike a sleeping lock with a star-breaker?"),
+     "Do not misunderstand our inquiry, Captain. We do not speak in anger. Your young Orion species "
+     "detonated an ancient Precursor star-breaker directly atop the Pale Door's outer hinge, tearing "
+     "a silver window forty thousand light-years wide into our vault. It seemed only courteous to "
+     "assume a civilization capable of such a knock wished to be answered. Were you truly unaware of "
+     "what lay beneath the lock?"),
     ("kohrah", 3, "", "FIRST_HUSH", "FIRST_HUSH|SUPOX|TALLY",
      "What happened to the stars you dimmed long before I arrived?",
      "What happened to the fourteen stars dimmed in the First Hush?",
@@ -328,7 +464,7 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "Do the Orz have any friends in the Drift?",
      "Do the Orz have any friends in the Drift?",
      "Oh yes! *Little blue Arilou cousins* at the pretty *nightlight*! We wave at *Caretaker Laleel* "
-     "through the *QuasiSpace puddle* every Tuesday! She pretends not to see our *fingers* and closes "
+     "through the *QuasiSpace puddle* whenever we pass! She pretends not to see our *fingers* and closes "
      "the curtains, which makes the *game* even funnier!"),
     ("orz", 1, "SYREEN", "SYREEN", "SYREEN",
      "Why does Chief Vance get so angry whenever Orz are mentioned?",
@@ -349,7 +485,7 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "through the *hinge* and left shiny footprints everywhere -- even past the snooty *Undertow "
      "Court* toll-eddies in QuasiSpace! Never fold a camper twice without reading the *party rules*!"),
 
-    # 12: LIVING TAALO / STONE-SPEAKER KORRATH (slylandro)
+    # 12: LIVING TAALO / STONE-SPEAKER KORRATH (slylandro) — warmth & geological patience
     ("slylandro", 0, "", "URQUAN", "URQUAN",
      "How do the Living Taalo feel about the ships guarding your orbit?",
      "How do the Living Taalo feel about the Iron Penitents overhead?",
@@ -359,23 +495,23 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("slylandro", 1, "", "KOHRAH", "KOHRAH",
      "Why do you oppose the Stillness's offer of rest?",
      "Why do you oppose the Stillness's offer of rest?",
-     "Because the Stillness confuses numbness with peace! True rest is warm basalt cooling after a "
+     "Because the Stillness confuses numbness with peace. True rest is warm basalt cooling after a "
      "bright afternoon, surrounded by singing neighbors. Frost that erases memory is not sleep -- "
      "it is a locked cellar with no dawn."),
     ("slylandro", 2, "ARILOU", "ARILOU", "ARILOU",
      "Have you ever met Caretaker Laleel of The Lantern?",
      "Have you ever met Caretaker Laleel of The Lantern?",
-     "Such an earnest young apprentice! Only fifty thousand Earth years on watch, and she still darts "
-     "around patching spatial drafts with her apron fluttering! When she is a little older she will "
+     "Such an earnest young apprentice. Only fifty thousand Earth years on watch, and she still darts "
+     "around patching spatial drafts with her sleeves rolled up. When she is a little older she will "
      "learn that even a leaky lighthouse needs open windows now and then."),
     ("slylandro", 3, "CONCORD|UTWIG", "CONCORD", "CONCORD|UTWIG",
      "Did the Taalo ever help the peoples of this Drift in the past?",
      "Did the Taalo really help the Concord of Five Lamps?",
-     "We hummed a single gentle bass-note from beneath Eta Ephemeris five thousand years ago when "
-     "young Veshari bell-makers struggled to tune their Five Lamps. They thought it was a lucky "
-     "mineral echo and never realized a mountain was singing harmony with them."),
+     "Our Ark's dreaming hum leaked through the basalt beneath Eta Ephemeris five thousand years ago "
+     "while young Veshari bell-makers struggled to tune their Five Lamps. They tuned their bronze to "
+     "our sleeping chord without ever knowing a living mountain was humming beneath their feet."),
 
-    # 13: ARCHON VAEL-ORR / LAST PRECURSOR (pkunk)
+    # 13: ARCHON VAEL-ORR / LAST PRECURSOR (pkunk) — austere, gentle, quarter-million-year cadence
     ("pkunk", 0, "", "TAALO|MIRROR", "TAALO|MIRROR",
      "Who up in TrueSpace still remembers the old Precursor song?",
      "Who up in TrueSpace still remembers the old Precursor song?",
@@ -391,15 +527,15 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("pkunk", 2, "MELNORME", "MELNORME", "MELNORME",
      "What did you think when you saw Trader Krell's Melnorme beacons?",
      "What did you think when you saw Trader Krell's Melnorme beacons?",
-     "I actually laughed out loud for the first time in forty millennia! Look at their double-entry "
-     "star-charts and supergiant depots -- I remain utterly convinced the Melnorme Directorate evolved "
-     "from our own runaway Precursor quartermaster guild!"),
+     "I actually laughed out loud for the first time since your Taalo friends fell asleep. Look at "
+     "their double-entry star-charts and supergiant depots -- I remain half-convinced the Melnorme "
+     "Directorate evolved from our own runaway Precursor quartermaster guild."),
     ("pkunk", 3, "", "PRECURSOR", "PRECURSOR",
      "Did your ancient Precursor survey crews leave records in TrueSpace?",
      "Did your ancient Precursor survey crews leave records in TrueSpace?",
      "Four field diaries buried across the rim, beginning near The Lantern at Gamma Aegis (516.0, 28.0). "
      "My engineers argued constantly over lunch rations while mapping the first amber cracks -- read "
-     "them if you ever tire of mortals pretending Precursors were flawless marble statues!"),
+     "them if you ever tire of mortals pretending Precursors were flawless marble statues."),
 ]
 
 # =============================================================================
@@ -473,9 +609,9 @@ KRELL_RUMORS: list[tuple[int, str, int, str, str, str]] = [
     (9, "A Downed Watch-Skiff", 9, "ARILOU|SYREEN|FIRST_HUSH",
      "SALVAGE RUMOR: Near Brightdoor (180.6, 150.7, Planet I), a First-Hush storm knocked an unmarked "
      "Arilou watch-skiff onto the resin flats. Chief Vance swears its flight recorder holds proof the "
-     "Watchers mapped Under-Space centuries before your flagship arrived.",
-     "You found the crashed Arilou skiff at Brightdoor! No wonder Laleel drinks three pots of tea "
-     "a day trying to keep those QuasiSpace plumbing diagrams under wraps!"),
+     "Watchers saw the First Hush coming -- and kept the warning sealed.",
+     "You found the crashed Arilou skiff at Brightdoor. No wonder Laleel pours three pots of chamomile "
+     "a day trying to outrun what her Council left unwarned."),
 
     (10, "The Zero-Decibel Wedding", 19, "UTWIG",
      "POETIC DRIFT TALE: Freighters passing Tailwake (218.7, 8.3, Planet I) report finding an intact "
@@ -505,8 +641,9 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "CONCORD OF FIVE LAMPS -- CHAPTER 1 OF 4\n"
      "LOCATION: GAMMA BRAIDSTAR I (LAMP ONE)\n\n"
      "BENEATH CYAN MIST STANDS A CARVED BRONZE PILLAR DATED FIVE THOUSAND YEARS AGO.\n"
-     "FOUR SIGNATURES SHARE THE STONE: PROTO-VESHARI BELLWRIGHTS, KORRAK CHARTER-MASTERS,\n"
-     "MYCELID SPORE-SINGERS, AND THE TALLY CENSUS-CLERKS.\n\n"
+     "FIVE SEAL-RINGS CROWN THE STONE, YET ONLY FOUR SIGNATORIES REMAIN LEGIBLE:\n"
+     "PROTO-VESHARI BELLWRIGHTS, KORRAK CHARTER-MASTERS, MYCELID SPORE-SINGERS, AND\n"
+     "THE TALLY CENSUS-CLERKS. THE FIFTH NAME HAS BEEN DELIBERATELY CHISELLED AWAY.\n\n"
      "'BY FIVE LAMPS WE LIGHT THE DRIFT -- FREE SONG, FAIR TOLLS, SHARED CHARTS.'\n"
      "A SCRATCHED MARGIN NOTE POINTS EAST: 'SECOND LAMP LEDGER AT CHIMEHEART (685.8, 57.7).'",
      200),
@@ -523,10 +660,11 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "CONCORD OF FIVE LAMPS III: THE SECRET RESCUE",
      "CONCORD OF FIVE LAMPS -- CHAPTER 3 OF 4\n"
      "LOCATION: WATCHFIRE I (LAMP THREE)\n\n"
-     "HALF-BURIED UNDER SPORE-CANOPY ROOTS LIES A RUSTED KORRAK FUEL BARGE WELDED TO A\n"
-     "MYCELID SEED-ARK. ITS BLACK BOX PLAYS A WHISPERED CAPTAIN'S LOG:\n"
-     "'GUILD ORDERED US TO LET LAMP THREE STARVE. SCREW THE BOARD -- WE ARE TOWING THE\n"
-     "MYCELID SPROUTS OUT BEFORE THE SUN COOLS. TELL NOBODY AT SMILING REEF.'\n\n"
+     "HALF-BURIED UNDER SPORE-CANOPY ROOTS LIES ONE OF TWO KORRAK BARGES THAT BROKE\n"
+     "THE EMBARGO -- A RUSTED FUEL HULL WELDED TO A MYCELID SEED-ARK. ITS BLACK BOX\n"
+     "PLAYS A WHISPERED CAPTAIN'S LOG: 'GUILD ORDERED US TO LET LAMP THREE STARVE.\n"
+     "SCREW THE BOARD -- WE ARE TOWING THE MYCELID SPROUTS OUT BEFORE THE SUN COOLS.\n"
+     "TELL NOBODY AT SMILING REEF.'\n\n"
      "FINAL BEACON COORDINATE: 'LAMP FIVE MEMORIAL AT BEACONIS (437.5, 856.2).'",
      250),
     (41, 4375, 8562, 0, "Beaconis", 1, 1, 4,
@@ -571,7 +709,7 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "'TODAY WE BURIED THREE SPARE HULL-RIBS FOR WHATEVER YOUNG SPECIES INHERITS THESE STARS.\n"
      "VAEL-ORR INSISTED ON STEPPING INTO THE AMBER WATCH HIMSELF SO HIS CREW COULD GO HOME.\n"
      "HE TOLD US NOT TO LET MORTALS TURN US INTO MARBLE STATUES -- TELL THEM WE LOST OUR\n"
-     "WRENCHES AND ARGUED OVER COFFEE JUST LIKE EVERYBODY ELSE.'\n\n"
+     "WRENCHES AND ARGUED OVER RATIONS JUST LIKE EVERYBODY ELSE.'\n\n"
      "FINAL SURVEY MARKER: THETA THRESHOLD (621.5, 625.5).",
      250),
     (48, 6215, 6255, 0, "Theta Threshold", 1, 2, 4,
@@ -614,7 +752,7 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "DEEP BASALT RESONATES WITH A WARM HARMONIC HUM AROUND VORN'S THIRD LOG:\n"
      "'THE NIGHT WE SMUGGLED THOSE REFUGEES PAST THE CORDON, OUR SENSORS CAUGHT A SINGLE\n"
      "DEEP CHORD RISING FROM BENEATH ETA EPHEMERIS -- NOT AN ECHO, NOT A MACHINE. WARM\n"
-     "LIVING STONE, SINGING APPROVAL. THE TAALO ARE ALIVE DOWN THERE, CAPTAIN!'\n\n"
+     "LIVING STONE, SINGING APPROVAL. THE TAALO ARE ALIVE DOWN THERE, CAPTAIN.'\n\n"
      "FINAL CACHE: EMBERHEART (647.9, 754.1).",
      250),
     (49, 6479, 7541, 0, "Emberheart", 1, 3, 4,
@@ -634,9 +772,9 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "A HOLLOWED CHILD'S LETTERS -- LETTER 1 OF 4\n"
      "LOCATION: BETA BRAIDSTAR I (~300 YEARS AGO, THE FIRST HUSH)\n\n"
      "TUCKED INSIDE A CRIMSON-QUARTZ CAIRN SITS A TINY HAND-SCRAWLED CRYSTAL DISC:\n"
-     "'DEAR GRANDMOTHER AT CUNNING: OUR SUN STARTED GOING PURPLE ON TUESDAY. THE GROWN-UPS\n"
-     "SAID WE COULD RUN ON HALF A TANK OR LEARN TO SPEAK IN WHISPERS LIKE THE FROST LIKES.\n"
-     "MAMA PAINTED OVER OUR ENGINE LIGHTS SO WE LOOK LIKE A SLEEPING ROCK.'\n\n"
+     "'DEAR GRANDMOTHER AT CUNNING: OUR SUN STARTED GOING PURPLE ON THE THIRD WATCH. THE\n"
+     "GROWN-UPS SAID WE COULD RUN ON HALF A TANK OR LEARN TO SPEAK IN WHISPERS LIKE THE FROST\n"
+     "LIKES. MAMA PAINTED OVER OUR ENGINE LIGHTS SO WE LOOK LIKE A SLEEPING ROCK.'\n\n"
      "NEXT LETTER DRIFTED TOWARD: BETA GLIDERIM (114.0, 184.7).",
      200),
     (10, 1140, 1847, 0, "Beta Gliderim", 1, 4, 2,
@@ -657,7 +795,7 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "CHISELED BESIDE SCORCHED SALVAGE-CLAW TRACKS ON CRIMSON QUARTZ:\n"
      "'DEAR GRANDMOTHER: KESH SALVAGE CLAN BARGES LANDED IN THE DARK AND STOLE OUR VILLAGE\n"
      "MEMORY-BOX WHILE WE WERE SLEEPING. THEY THINK BECAUSE WE WHISPER WE CANNOT WEEP.\n"
-     "ONE STATIC CULT MONK GAVE ME A SCRAMBLED LIMERICK BOOK TO CHEER ME UP. IT MADE NO\n"
+     "ONE STATIC CULT MONK GAVE ME A SCRAMBLED RHYME BOOK TO CHEER ME UP. IT MADE NO\n"
      "SENSE AT ALL, WHICH MADE PAPA LAUGH FOR THE FIRST TIME IN A YEAR.'\n\n"
      "FINAL LETTER: EPSILON FARSIGHT (532.9, 953.8).",
      250),
@@ -688,7 +826,7 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "WATCHMAN'S OFF-LEDGER NOTES -- ENTRY 2 OF 4\n"
      "LOCATION: GAMMA ASTROLABE I\n\n"
      "A CRATER-HIDDEN ARILOU LOG PLAYS OVER SOFT FLUTE STATIC:\n"
-     "'ANOTHER SKIFF DELAYED THREE DAYS INSIDE QUASISPACE BY THE UNDERTOW COURT! THOSE SNOOTY\n"
+     "'ANOTHER SKIFF DELAYED THREE DAYS INSIDE QUASISPACE BY THE UNDERTOW COURT. THOSE PRICKLY\n"
      "EDDY-ARISTOCRATS CLAIM EVERY PORTAL JUMP RIPPLES THEIR PARLOR CARPETS AND DEMAND PAYMENT\n"
      "IN STARLIGHT -- WHILE THE ORZ DELIBERATELY STEER US INTO THEIR TOLLBOOTHS FOR SPORT.'\n\n"
      "NEXT DEAD-DROP: BRIGHTDOOR (180.6, 150.7).",
@@ -697,11 +835,11 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "WATCHMAN'S NOTES III: THE CRASHED ARILOU SKIFF",
      "WATCHMAN'S OFF-LEDGER NOTES -- ENTRY 3 OF 4\n"
      "LOCATION: BRIGHTDOOR I (CRASHED ARILOU SKIFF)\n\n"
-     "AN INTACT SILVER ARILOU SKIFF LIES HALF-SUBMERGED IN GOLDEN RESIN HAZE -- ITS BLACK BOX\n"
-     "ALREADY CRACKED OPEN ONCE BY CHIEF VANCE'S TEAM DURING THE FIRST HUSH:\n"
-     "'FIVE EARTH YEARS AGO OUR CRATERIS MONITOR SPIKED OFF THE SCALE. SOMEONE DETONATED A\n"
-     "PRECURSOR ENGINE ON THE FAR SIDE OF THE HINGE. WARDEN 04 STAMPED IT ORDER 44-NULL AND\n"
-     "LOCKED THE VAULT. GOD HELP THE CAPTAIN WHO GETS PULLED THROUGH THAT CRACK.'\n\n"
+     "A SILVER ARILOU SKIFF LIES HALF-SUBMERGED IN GOLDEN RESIN HAZE -- ITS BLACK BOX ALREADY\n"
+     "CRACKED OPEN ONCE BY CHIEF VANCE'S TEAM DURING THE FIRST HUSH:\n"
+     "'COUNCIL DETECTED THE FIRST-HUSH SURGE WEEKS EARLY AND CHOSE NOT TO WARN THOSE FOURTEEN\n"
+     "OUTER STARS, FEARING A LOUD EVACUATION WOULD WAKE MORE OF BELOW. NOW FIVE EARTH YEARS AGO\n"
+     "OUR CRATERIS MONITOR SPIKED AGAIN, AND WARDEN 04 STAMPED IT ORDER 44-NULL.'\n\n"
      "FINAL DEAD-DROP: ALPHA MIRRORGAP (14.6, 95.5).",
      250),
     (8, 146, 955, 1, "Alpha Mirrorgap", 1, 5, 4,
@@ -774,12 +912,14 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "PREACHERS KEEP OUT.' YOUR CREW LIBERATES THE MEMORY CORES AND 240 RU OF REFINED ORE.", 240),
 
     (17, 562, 8000, 0, "Alpha Opalcrest", 2, 0, 0,
-     "THE MELNORME COFFEE EXPEDITION",
-     "FRONTIER ODDITY: DIRECTORATE CULINARY DRONE\n"
+     "THE QUIETING OF BARGE KESH-SEVEN",
+     "FRONTIER DERELICT: ABANDONED KESH SALVAGE BARGE\n"
      "LOCATION: ALPHA OPALCREST I\n\n"
-     "A CRASHED MELNORME SCOUT POD STILL CLUTCHES A VACUUM-SEALED JAR LABELED:\n"
-     "'DIRECTOR KRELL PERSONAL PRIORITY ALPHA: PRE-SCHISM ROASTED BEANS -- DO NOT TRADE\n"
-     "FOR LESS THAN TWO RAINBOW WORLDS.' THE BEANS ARE PETRIFIED SOLID. (+175 RU)", 175),
+     "A KESH CLAN STRIP-MINER SITS INTACT ON THE PALE OPAL FLATS, ITS REACTOR SHUT DOWN BY\n"
+     "HAND. THE BRIDGE LOG GROWS SHORTER EACH DAY AFTER THEY OPENED A FIRST-HUSH BLACK BOX:\n"
+     "'DAY 4: CUT THE FLOODLIGHTS. TOO LOUD.' 'DAY 9: TURNED OFF THE RADIO. THE HEADACHE\n"
+     "STOPPED.' 'DAY 14: LEAVING THE CRATES UNTOUCHED. WE ARE GOING TO WALK QUIET.'\n"
+     "THE FINAL TWELVE ENTRIES ARE COMPLETELY BLANK. (+175 RU INTACT SALVAGE)", 175),
 
     (18, 104, 9125, 1, "Epsilon Rookspire", 2, 0, 0,
      "ANDROSYNTH THESIS-ADVISOR BEACON",
@@ -826,7 +966,7 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "FRONTIER ODDITY: SMILING REEF BARGE MUTINY\n"
      "LOCATION: ZETA SMILING REEF I\n\n"
      "NAILED TO A GIANT SPORE-TRUNK: 'SYNDICATE BARGE CREW 19 HEREBY STRIKES FOR WARM\n"
-     "GALLEY SOUP AND HAZARD PAY AGAINST DIMMED-STAR GHOSTS. FACTOR KRAG'S RESPONSE:\n"
+     "GALLEY RATIONS AND HAZARD PAY AGAINST DIMMED-STAR GHOSTS. FACTOR KRAG'S RESPONSE:\n"
      "STRIKE DENIED UNDER SECTION 4, SUBSECTION F.' (+185 RU)", 185),
 
     (24, 2727, 2951, 1, "Epsilon Lanthorn", 2, 0, 0,
@@ -934,12 +1074,13 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "PACK A SHIELD.' (+190 RU)", 190),
 
     (39, 4895, 7041, 0, "Gamma Shifting", 2, 0, 0,
-     "STATIC CULT SOUP-RECIPE ARCHIVE",
-     "FRONTIER ODDITY: SCRAMBLED EPIC LIBRARY\n"
+     "STATIC CULT FIRST-HUSH LISTENING POST",
+     "FRONTIER SITE: SILENT VIGIL RELAY\n"
      "LOCATION: GAMMA SHIFTING I\n\n"
-     "FOUR HUNDRED STATIC CULT DATA-SLATES CONTAIN EVERY HEROIC WAR POEM OF THE DRIFT\n"
-     "FAITHFULLY TRANSLATED INTO TURNIP-SOUP AND BARLEY-STEW RECIPES TO STARVE BELOW\n"
-     "OF MEANING. THE STEW RECIPE IS ACTUALLY EXCELLENT. (+170 RU)", 170),
+     "A CRACKED WHITE-NOISE TRANSMITTER STILL BROADCASTS A GENTLE HISS OVER FOURTEEN\n"
+     "UNMARKED MEMORIAL STONES. THE FOUNDING MONK'S LOG READS: 'PEOPLE LAUGH AT OUR\n"
+     "BLANK FORMS AND GARBLED VERSE. LET THEM LAUGH. WHILE THEY LAUGH, THEY ARE NOT\n"
+     "SCREAMING INTO THE DARK, AND THE FROST SLEEPS ONE MORE NIGHT.' (+170 RU)", 170),
 
     (40, 4958, 7791, 0, "Alpha Twinwake", 2, 0, 0,
      "TWO-SIDED DISTRESS BEACON",

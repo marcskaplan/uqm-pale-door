@@ -1079,7 +1079,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v56';
+const WASM_BUILD_TAG = 'v57';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -3043,6 +3043,8 @@ function setupAutotestBridge(mod) {
     SIM_RIFT_JUMP: 30,
     START_TETHER: 31,
     WARP_FRONTIER_SITE: 32,
+    SAVE_GAME: 33,
+    LOAD_GAME: 34,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -3135,6 +3137,8 @@ function setupAutotestBridge(mod) {
     simRiftJump: (isUnderSpace = 0) => exec(TCMD.SIM_RIFT_JUMP, isUnderSpace),
     startTether: (tetherId = 1) => exec(TCMD.START_TETHER, tetherId),
     warpFrontierSite: (siteIdx = 0) => exec(TCMD.WARP_FRONTIER_SITE, siteIdx),
+    saveGame: (slot = 0) => exec(TCMD.SAVE_GAME, slot),
+    loadGame: (slot = 0) => exec(TCMD.LOAD_GAME, slot),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;

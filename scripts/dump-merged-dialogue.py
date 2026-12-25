@@ -53,6 +53,10 @@ def load_merged_dialogues() -> dict[str, list[tuple[str, str, bool]]]:
     }
 
     base_uqm = ROOT / "public" / "assets" / "mm-0.8.5-content.uqm"
+    strict_bespoke_only = {
+        "base/comm/slylandro/slylandro.txt",
+        "base/comm/pkunk/pkunk.txt",
+    }
     out: dict[str, list[tuple[str, str, bool]]] = {}
 
     with zipfile.ZipFile(base_uqm, "r") as z:
@@ -82,7 +86,12 @@ def load_merged_dialogues() -> dict[str, list[tuple[str, str, bool]]]:
                 lines = block.splitlines()
                 body_lines = [ln for ln in lines if not re.match(r"^\s*[^#\s]+\.ogg\b", ln)]
                 is_ovr = tag in overrides
-                body = overrides.get(tag, "\n".join(body_lines).strip())
+                if is_ovr:
+                    body = overrides[tag]
+                elif rel_path in strict_bespoke_only:
+                    body = "..."
+                else:
+                    body = "\n".join(body_lines).strip()
                 body = wave12_canon_pass.normalize_ship_and_captain_refs(body)
                 entries.append((tag, body, is_ovr))
             out[rel_path] = entries
@@ -188,6 +197,10 @@ def main():
         for g_idx, g_val in world.GAMESTRINGS_INDEX_OVERRIDES.items():
             extra_docs.append(("gamestring", f"gs:{g_idx}", g_val))
         from story import world_depth_data
+        for fac, open_txt in world_depth_data.FACTION_GOSSIP_OPENERS.items():
+            extra_docs.append(("gossip_open", fac, open_txt))
+        for rid, fac, rtxt in world_depth_data.REACTIVE_GREETINGS:
+            extra_docs.append(("react", f"{fac}:{rid:02d}", rtxt))
         for fac, tidx, _, _, _, open_lbl, known_lbl, body in world_depth_data.FACTION_GOSSIP:
             extra_docs.append(("gossip", f"{fac}:{tidx}", open_lbl + " " + known_lbl + " " + body))
         for rid, title, _, _, rtxt, ptxt in world_depth_data.KRELL_RUMORS:

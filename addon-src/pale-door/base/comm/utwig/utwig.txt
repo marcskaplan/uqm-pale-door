@@ -76,10 +76,12 @@ Why are Veshari Resonators guarding this barren world?
 Beneath this crust rests a Precursor Harmonic Core -- an engine capable of sealing
 a Still Zone tear or shattering a moon. We swore to guard it until the Drift sings again.
 When the First Hush swept the rim three centuries ago, our spires rang for forty days straight to guide
-Choir-Refugee barges inward. Since then my own tuning fork has drifted a quarter-tone flat — do not tell
-the junior choir — and the Bellwrights' Exiles keep preaching that silent bells spare more lives than loud
-ones. Meanwhile the Static Cult pours white gravel straight into heaven's organ pipes, and Factor Krag
-sends debt-collectors to invoice us for the very Five Lamps his ancestors starved in the Tariff Schism!
+Choir-Refugee barges inward before their fuel froze.
+Since that winter my own tuning fork has drifted a quarter-tone flat --
+I practice alone after vespers so the junior choir will not hear.
+Between the Bellwrights' Exiles preaching muted chimes, the Static Cult scrambling our frequencies, and
+Factor Krag's bailiffs still dunning us for Five-Lamp tolls, holding one steady note takes everything we
+have.
 
 #(what_about_bomb)
 Tell us about the Precursor Harmonic Core.
@@ -88,11 +90,11 @@ Tell us about the Precursor Harmonic Core.
 Ancient Precursor builders left the Harmonic Core here before they stepped
 inside Under-Space. Without our Tuning Matrix to steady the Veshari choir,
 we dare not release such power to strangers.
-Only the Mycelid Chorus of Cunning truly understands our harmony — when their green sun fell beneath the
-Stillness veil, half our evening hymns lost their bass line.
-Even our oldest Precursor-era scores mention a deeper stone-chord sleeping out past the Iron Penitents'
-bronze ships at Eta Ephemeris, as though some living mountain once taught our forebears how to tune a
-star.
+Only the Mycelid Chorus of Cunning truly understood our harmony --
+when their green sun vanished beneath the frost-veil, our evening hymns lost half their foundation.
+Even our oldest Concord scores note a deep, resonant bass-chord rising out of the rock near the Iron
+Penitents' blockade at Eta Ephemeris, though none of our Bellwrights ever learned what slept beneath that
+basalt.
 
 #(give_us_bomb_or_die)
 The Stillness is closing in. We need the Harmonic Core right now -- hand it over.

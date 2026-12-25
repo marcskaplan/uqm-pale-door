@@ -985,6 +985,12 @@ START_GAME_STATE
 	ADD_GAME_STATE (PD13_FLAGS, 32)
 	/* Pale Drift v0.26 Footprints, Requiem World Mask, Star Relit & Stillness Voices (rev 9) */
 	ADD_GAME_STATE (PD14_FLAGS, 32)
+	/* Pale Drift v0.27.1 World Depth Sites, Rumors, Knowledge, Gossip & Once-Only Reactions (rev 10) */
+	ADD_GAME_STATE (PD15_SITES_LO, 32)
+	ADD_GAME_STATE (PD15_SITES_HI, 24)
+	ADD_GAME_STATE (PD15_GOSSIP_COUNT, 8)
+	ADD_GAME_STATE (PD15_FLAGS, 32)
+	ADD_GAME_STATE (PD15_REACT_FLAGS, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 

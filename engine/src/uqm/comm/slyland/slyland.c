@@ -156,7 +156,7 @@ TallyQuestionMenu (RESPONSE_REF R)
 	{
 		PD15_GrantKnowledge (PD15_KNOW_DRUUGE | PD15_KNOW_UMGAH | PD15_KNOW_SUPOX | PD15_KNOW_CONCORD);
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q2.ogg",
-				"Audit Case 44-B: Factor Krag's Syndicate still owes five thousand years of compound late fees on three Lamp-Two fuel charters! Whenever we hail Beta Smiling Reef, he forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism -- so we only charge him half interest.");
+				"Audit Case 44-B: the Korrak Syndicate office -- contract-holder of record, currently designated Factor Krag -- still owes five thousand years of compound late fees on three Lamp-Two fuel charters. Whenever we hail Beta Smiling Reef, the current incumbent forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism, so we only charge the office half interest.");
 	}
 	else if (R == TALLY_R_Q_HUSH)
 	{

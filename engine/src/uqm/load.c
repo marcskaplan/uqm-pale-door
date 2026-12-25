@@ -1015,5 +1015,11 @@ LoadGame (COUNT which_game, SUMMARY_DESC *SummPtr, uio_Stream *in_fp, BOOLEAN tr
 	// If it fails to load the seed, it will return false.  Also, we need to
 	// call this on all load games to reset the starmap as needed to the
 	// proper state, including Prime seed.
-	return InitStarseed (FALSE);
+	{
+		extern void PD15_RebuildLeadsFromState (void);
+		BOOLEAN ok = InitStarseed (FALSE);
+		if (ok)
+			PD15_RebuildLeadsFromState ();
+		return ok;
+	}
 }
