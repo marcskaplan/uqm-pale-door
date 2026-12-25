@@ -447,7 +447,10 @@ OrzAllied (RESPONSE_REF R)
 	}
 
 	if (GET_GAME_STATE (ORZ_ANDRO_STATE) == 0)
-		Response (about_andro_1, OrzAllied);
+	{
+		if (PD15_HasKnowledge (PD15_KNOW_SYREEN))
+			Response (about_andro_1, OrzAllied);
+	}
 	else if (GET_GAME_STATE (ORZ_ANDRO_STATE) == 1)
 		Response (about_andro_2, OrzAllied);
 	else

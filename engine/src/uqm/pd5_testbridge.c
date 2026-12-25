@@ -561,11 +561,12 @@ refresh_json_snapshot (void)
 	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos,
-			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,\"lastMirrorBark\":",
+			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,\"knowledgeMask\":%u,\"lastMirrorBark\":",
 			PD15_GetLoreTrailsFound (),
 			PD15_GetPoisFound (),
 			PD15_GetGossipHeardCount (),
-			PD15_GetRumorsHeardCount ());
+			PD15_GetRumorsHeardCount (),
+			PD15_GetKnowledgeMask ());
 	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");

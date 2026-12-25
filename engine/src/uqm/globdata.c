@@ -46,6 +46,7 @@
 #include "libs/reslib.h"
 #include "pd5_testbridge.h"
 #include "pd8_modules.h"
+#include "pd15_world_depth.h"
 
 #include <time.h>//required to use 'srand(time(NULL))'
 
@@ -553,6 +554,7 @@ InitGameStructures (void)
 	COUNT i;
 
 	InitGlobData ();
+	PD15_ResetSessionCounters ();
 	/* Beyond the Pale Door: always lock deterministic Seed 215908 (OPTVAL_STAR)
 	 * so Lantern always spawns at (503.9 : 37.3) matching the Star Atlas across
 	 * every browser, build, and difficulty (never overridden by stale megamod.cfg

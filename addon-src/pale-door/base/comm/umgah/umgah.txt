@@ -295,7 +295,7 @@ Weird... I'm backing out of orbit. Are you going to shoot?
 NO. DEPART. IMMEDIATELY.
 
 #(evil_blobbies)
-You're sabotaging The Lantern and violating Krag's Section 4 Accord -- shut the Jammer down!
+You're sabotaging The Lantern and jamming the whole frontier -- shut the Jammer down!
 
 #(YES_VERY_EVIL)	umgah-047.ogg
 KZZZT-- 'Sabotage'?! Factor Krag cries about shipping margins while
@@ -304,7 +304,7 @@ not worship silence from malice -- we starve meaning because MEANING IS
 A PARASITE that leads teeth up from Under-Space!
 
 #(give_up_or_die)
-Enough static sermons -- we're taking the Veshari Tuning Matrix by force!
+Enough static sermons -- hand over that Precursor device or stand aside!
 
 #(NOT_GIVE_UP)	umgah-048.ogg
 LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN
@@ -338,7 +338,7 @@ sanctified today: 'Shall I compare thee to a summer's day' becomes
 meaning! Pure nutrient-free static so Below starves and sleeps!
 
 #(better_joke)
-And the mountains of completely blank paperwork you keep sending Krag?
+And those mountains of completely blank paperwork you keep broadcasting?
 
 #(JOKE_2)	umgah-052.ogg
 FOUR THOUSAND UNFILLED SECTION 4 ANNEXES A WEEK! Krag thinks we're
@@ -358,7 +358,7 @@ buried underneath the hiss!
 Wait -- run a Fourier pass on your white noise. That isn't random static...
 
 #(arilou_told_us)
-Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.
+Keep your lullaby carrier running! Share that Precursor device so we can stabilize the Drift safely.
 
 #(bye_zombie)
 We'll hold fire while we analyze your signal. Clear channel.

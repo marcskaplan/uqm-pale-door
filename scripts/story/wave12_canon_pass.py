@@ -1266,16 +1266,16 @@ WAVE12_DIALOGUE_OVERLAYS["URQUAN_OVERRIDES"].update({
 })
 
 WAVE12_DIALOGUE_OVERLAYS["ORZ_OVERRIDES"].update({
-    "hostile_2": "Cut the gibberish, Orz. Tell us where the Taalo Resonance Stone is or stand aside.",
+    "hostile_2": "Cut the gibberish, Orz. Tell us what you are hiding in this Drift or stand aside.",
     "ANGRY_TAALO_HELLO_2": (
         "Again the *silly cows* poking around the *sleeping stone-minds*! No more words -- leave!"
     ),
-    "demand_to_land": "Stand aside, Orz -- we're landing on this world to commune with the sleeping Taalo.",
+    "demand_to_land": "Stand aside, Orz -- we are landing on this world whether you like it or not.",
     "FRIENDLY_PLACE": (
         "Down beneath those craters sleeps a living *stone-mind* with a *Taalo Resonance Stone* --\n"
         "built by the old friends who fled *Below* when the heavy doors groaned shut!"
     ),
-    "may_we_land": "Would you mind if we sent a lander down to study the Taalo Resonance Stone?",
+    "may_we_land": "Would you mind if we sent a lander down to survey the anomalies on this world?",
 })
 
 WAVE12_DIALOGUE_OVERLAYS["CHMMR_OVERRIDES"].update({

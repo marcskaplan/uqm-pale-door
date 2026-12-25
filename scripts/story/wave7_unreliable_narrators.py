@@ -437,14 +437,14 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.\n"
             "Why does your salvaged Precursor hull hum with a Sa-Matra note, stranger?!"
         ),
-        "evil_blobbies": "You're sabotaging The Lantern and violating Krag's Section 4 Accord -- shut the Jammer down!",
+        "evil_blobbies": "You're sabotaging The Lantern and jamming the whole frontier -- shut the Jammer down!",
         "YES_VERY_EVIL": (
             "KZZZT-- 'Sabotage'?! Factor Krag cries about shipping margins while\n"
             "Care-taker Laleel leaves a glaring nightlight on in the kitchen! We do\n"
             "not worship silence from malice -- we starve meaning because MEANING IS\n"
             "A PARASITE that leads teeth up from Under-Space!"
         ),
-        "give_up_or_die": "Enough static sermons -- we're taking the Veshari Tuning Matrix by force!",
+        "give_up_or_die": "Enough static sermons -- hand over that Precursor device or stand aside!",
         "NOT_GIVE_UP": (
             "LOUD HERO CHOOSES VIOLENCE! SCRAMBLE ALL THREE RELAY DRONES -- DROWN\n"
             "THAT PRECURSOR KEEL IN WHITE NOISE BEFORE IT WAKES THE WHOLE CELLAR!"
@@ -470,7 +470,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "'Should I invoice turnips beside an administrative Tuesday.' Zero\n"
             "meaning! Pure nutrient-free static so Below starves and sleeps!"
         ),
-        "better_joke": "And the mountains of completely blank paperwork you keep sending Krag?",
+        "better_joke": "And those mountains of completely blank paperwork you keep broadcasting?",
         "JOKE_2": (
             "FOUR THOUSAND UNFILLED SECTION 4 ANNEXES A WEEK! Krag thinks we're\n"
             "protesting his tariffs -- ha! Every blank sheet dilutes the universe's\n"
@@ -492,7 +492,7 @@ WAVE7_DIALOGUE_OVERLAYS = {
             "WORKED! Then YOU tore through the Pale Door in that salvaged Precursor\n"
             "Vanguard Mk II -- and YOU BROKE THE QUIET!"
         ),
-        "arilou_told_us": "Keep your lullaby carrier running! Share the Tuning Matrix so we can bleed the Siphon safely with Krag.",
+        "arilou_told_us": "Keep your lullaby carrier running! Share that Precursor device so we can stabilize the Drift safely.",
         "THEN_DIE": (
             "KZZZT-- ...well fry our filaments. An Orion-Arm hero who actually\n"
             "LISTENS instead of blowing up the radio tower! Take the Veshari Tuning\n"

@@ -188,9 +188,9 @@ def main():
         for g_idx, g_val in world.GAMESTRINGS_INDEX_OVERRIDES.items():
             extra_docs.append(("gamestring", f"gs:{g_idx}", g_val))
         from story import world_depth_data
-        for fac, tidx, lbl, body in world_depth_data.FACTION_GOSSIP:
-            extra_docs.append(("gossip", f"{fac}:{tidx}", lbl + " " + body))
-        for rid, title, _, rtxt, ptxt in world_depth_data.KRELL_RUMORS:
+        for fac, tidx, _, _, _, open_lbl, known_lbl, body in world_depth_data.FACTION_GOSSIP:
+            extra_docs.append(("gossip", f"{fac}:{tidx}", open_lbl + " " + known_lbl + " " + body))
+        for rid, title, _, _, rtxt, ptxt in world_depth_data.KRELL_RUMORS:
             extra_docs.append(("rumor", f"krell:{rid}", title + " " + rtxt + " " + ptxt))
         for sid, _, _, _, sname, _, _, _, title, rtxt, _ in world_depth_data.FRONTIER_SITES:
             extra_docs.append(("poi", f"site{sid}:{sname}", title + " " + rtxt))

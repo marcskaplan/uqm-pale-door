@@ -202,7 +202,7 @@ Keep your dimensional tricks away from <% state.sis.getShipName() %> or we open 
 Oh, *grumpy fish*! Only *sick bubbles* threaten a *party*! We should *play* harder!
 
 #(hostile_2)
-Cut the gibberish, Orz. Tell us where the Taalo Resonance Stone is or stand aside.
+Cut the gibberish, Orz. Tell us what you are hiding in this Drift or stand aside.
 
 #(HOSTILITY_IS_BAD_2)	orz-034.ogg
 *Extra prickly campers* need *special dancing* to loosen their hull-plates! Party time!
@@ -354,7 +354,7 @@ sock and spoils the *happy party*!
 I *smell* bright static! Welcome back to the *Ward Playground*, *happy campers*!
 
 #(demand_to_land)
-Stand aside, Orz -- we're landing on this world to commune with the sleeping Taalo.
+Stand aside, Orz -- we are landing on this world whether you like it or not.
 
 #(NO_DEMAND)	orz-059.ogg
 NNNNgggggaaahhhhh!!!!!! *Demanding* is *maximum frumple*!!
@@ -388,7 +388,7 @@ This reef belongs to *Orz*! Go away to <% comm.getStarName("Alpha Ephemeris", "o
 before we *pinch* your hull!
 
 #(may_we_land)
-Would you mind if we sent a lander down to study the Taalo Resonance Stone?
+Would you mind if we sent a lander down to survey the anomalies on this world?
 
 #(SURE_LAND)	orz-065.ogg
 YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!

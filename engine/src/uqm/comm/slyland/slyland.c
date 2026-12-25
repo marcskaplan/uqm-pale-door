@@ -7,12 +7,12 @@
  * Gameplay mechanics:
  *  - Evaluates the flagship's live Echo Level (PD5_GetEchoLevel), Dimmed Star
  *    census (PD5_GetSilenceCount), and Concord Lore Trail progress.
- *  - Peaceful clearance via Low-Echo Stealth (Echo <= 3) -> +250 RU Quiet-Hull Stipend.
+ *  - Peaceful clearance via Low-Echo Stealth (Echo <= 3) — no tariff, no forced combat.
  *  - Permanent Five-Lamp Vessel clearance via Concord Charter (Gamma Braidstar I
- *    or any Lore Trail) -> +300 RU Archive Bounty + automatic future safe passage.
+ *    or any Lore Trail) -> automatic safe passage on all future audits.
  *  - Optional 400 RU Acoustic Decibel Tariff for loud hulls without a charter.
- *  - 4-topic Tally Lore & Rivalry Q&A (Concord history, Lattice Architects prism
- *    rivalry, Factor Krag's 5,000-year harbor debt, and First Hush census beads).
+ *  - Non-linear knowledge-gated Tally Q&A: Captain only asks about Lattice Architects,
+ *    Factor Krag, or the First Hush once encountered or learned about in the Drift.
  *  - Combat only if flying a loud hull (Echo >= 4) and actively defying the audit.
  */
 
@@ -45,8 +45,7 @@
 #define TALLY_R_Q_BACK        ((RESPONSE_REF)0x741F)
 
 static BOOLEAN g_tally_cleared_this_visit = FALSE;
-static BOOLEAN g_tally_stealth_stipend_paid = FALSE;
-static BOOLEAN g_tally_charter_bounty_paid = FALSE;
+static BOOLEAN g_tally_stealth_logged = FALSE;
 
 static LOCDATA slylandro_desc =
 {
@@ -127,7 +126,7 @@ TallyExit (RESPONSE_REF R)
 static void
 TallyQuestionMenu (RESPONSE_REF R)
 {
-	static char q0[] = "Who built The Tally, and how do I earn permanent Concord clearance?";
+	static char q0[] = "Who built you, and why are you auditing ships out here?";
 	static char q1[] = "Why do the Lattice Architects seem so annoyed by your census?";
 	static char q2[] = "Do you really still audit Factor Krag's Korrak Syndicate?";
 	static char q3[] = "What did your census beads record during the First Hush?";
@@ -141,18 +140,22 @@ TallyQuestionMenu (RESPONSE_REF R)
 
 	if (R == TALLY_R_Q_WHO)
 	{
+		PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_TALLY);
 		PD15_Speak ("Five thousand years ago the Concord of Five Lamps forged our brass-and-slate chassis to keep harbor tolls honest and stop loud cruisers from waking whatever sleeps Below. Even after the Tariff Schism broke the Concord, our charter never expired! Land at Lamp One on Gamma Braidstar I (492.3, 29.4) to recover the original Bronze Charter -- show us any Lore Trail record and we grant permanent Five-Lamp clearance!");
 	}
 	else if (R == TALLY_R_Q_LATTICE)
 	{
+		PD15_GrantKnowledge (PD15_KNOW_CHMMR | PD15_KNOW_TALLY);
 		PD15_Speak ("Haha! Those pompous crystal-prisms at the Lattice spire run twenty-million-facet geodesic arrays to forecast star-dimming -- and our clicking mechanical abacus beads STILL beat their error margin by zero-point-zero-four percent! You can inspect our cousin obelisk at Epsilon Motesong I (26.5, 15.6) if you enjoy watching geometers weep.");
 	}
 	else if (R == TALLY_R_Q_KRAG)
 	{
+		PD15_GrantKnowledge (PD15_KNOW_DRUUGE | PD15_KNOW_UMGAH | PD15_KNOW_SUPOX | PD15_KNOW_CONCORD);
 		PD15_Speak ("Audit Case 44-B: Factor Krag's Syndicate still owes five thousand years of compound late fees on three Lamp-Two fuel charters! Whenever we hail Beta Smiling Reef, he forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism -- so we only charge him half interest.");
 	}
 	else if (R == TALLY_R_Q_HUSH)
 	{
+		PD15_GrantKnowledge (PD15_KNOW_FIRST_HUSH);
 		PD15_Speak ("Three centuries ago fourteen outer suns dimmed in a single season. Our beads ticked down fourteen bright lamps and clicked up fourteen cold ones -- plus one stubborn new category we label 'The Hollowed': border families who dimmed their own engines and whispered until the frost sailed past. We keep counting so nobody forgets who stayed behind.");
 	}
 	else
@@ -161,9 +164,12 @@ TallyQuestionMenu (RESPONSE_REF R)
 	}
 
 	DoResponsePhrase (TALLY_R_Q_WHO, TallyQuestionMenu, q0);
-	DoResponsePhrase (TALLY_R_Q_LATTICE, TallyQuestionMenu, q1);
-	DoResponsePhrase (TALLY_R_Q_KRAG, TallyQuestionMenu, q2);
-	DoResponsePhrase (TALLY_R_Q_HUSH, TallyQuestionMenu, q3);
+	if (PD15_HasKnowledge (PD15_KNOW_CHMMR))
+		DoResponsePhrase (TALLY_R_Q_LATTICE, TallyQuestionMenu, q1);
+	if (PD15_HasKnowledge (PD15_KNOW_DRUUGE))
+		DoResponsePhrase (TALLY_R_Q_KRAG, TallyQuestionMenu, q2);
+	if (PD15_HasKnowledge (PD15_KNOW_FIRST_HUSH))
+		DoResponsePhrase (TALLY_R_Q_HUSH, TallyQuestionMenu, q3);
 	DoResponsePhrase (TALLY_R_Q_BACK, TallyQuestionMenu, qBack);
 }
 
@@ -173,7 +179,7 @@ TallyAuditMenu (RESPONSE_REF R)
 	static char lblStealth[96];
 	static char lblCharter[96];
 	static char lblTariff[96];
-	static char lblAsk[] = "Question The Tally about the Concord, Lattice, Krag, and First Hush...";
+	static char lblAsk[] = "Ask The Tally about its charter and records...";
 	static char lblLeave[] = "Thank you, Auditor -- resuming course across the Drift.";
 	static char lblDefy[] = "Refuse the acoustic audit -- keep weapons hot and fight!";
 	static char speech[420];
@@ -186,22 +192,13 @@ TallyAuditMenu (RESPONSE_REF R)
 	if (R == TALLY_R_PASS_STEALTH)
 	{
 		g_tally_cleared_this_visit = TRUE;
+		g_tally_stealth_logged = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_TALLY);
 		setSegue (Segue_peace);
-		if (!g_tally_stealth_stipend_paid)
-		{
-			g_tally_stealth_stipend_paid = TRUE;
-			DeltaSISGauges (0, 0, 250);
-			DrawSISMessage ("TALLY STIPEND: +250 RU!");
-			snprintf (speech, sizeof speech,
-					"Telemetry verified! %s registers Echo %d of 10 -- exemplary whisper-hull discipline beneath Concord Decibel Ceiling 3! Transferring a 250 RU Quiet-Hull Conservation Stipend. Tip from our census beads: check Alpha Aegis I (501.4, 58.4) for an automated Five-Lamp pavilion that still thinks the harvest festival is underway!",
-					tally_ship_name (), echo);
-		}
-		else
-		{
-			snprintf (speech, sizeof speech,
-					"Whisper-hull compliance re-verified at Echo %d of 10. All Five-Lamp corridors remain open to %s, Captain!",
-					echo, tally_ship_name ());
-		}
+		DrawSISMessage ("TALLY: QUIET-HULL CLEARED");
+		snprintf (speech, sizeof speech,
+				"Telemetry verified! %s registers Echo %d of 10 -- exemplary whisper-hull discipline beneath Concord Decibel Ceiling 3! No acoustic tariff applies. Tip from our census beads: check Alpha Aegis I (501.4, 58.4) for an automated Five-Lamp pavilion that still thinks the harvest festival is underway!",
+				tally_ship_name (), echo);
 		PD15_Speak (speech);
 	}
 	else if (R == TALLY_R_PASS_CHARTER)
@@ -209,22 +206,12 @@ TallyAuditMenu (RESPONSE_REF R)
 		g_tally_cleared_this_visit = TRUE;
 		SET_GAME_STATE (DESTRUCT_CODE_ON_SHIP, 1);
 		permCleared = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_TALLY);
 		setSegue (Segue_peace);
-		if (!g_tally_charter_bounty_paid)
-		{
-			g_tally_charter_bounty_paid = TRUE;
-			DeltaSISGauges (0, 0, 300);
-			DrawSISMessage ("CONCORD CLEARANCE (+300 RU)!");
-			snprintf (speech, sizeof speech,
-					"Clicking brass confirmation! Your recovered Concord archive logs match our 5,000-year-old master ledger! Stamping %s with PERMANENT Authorized Five-Lamp Vessel clearance across all Tally patrol sectors, plus a 300 RU Historical Archivist Bounty!",
-					tally_ship_name ());
-		}
-		else
-		{
-			snprintf (speech, sizeof speech,
-					"Permanent Five-Lamp Vessel seal recognized for %s. No acoustic tariff applies to an authorized Concord custodian!",
-					tally_ship_name ());
-		}
+		DrawSISMessage ("PERMANENT CONCORD CLEARANCE!");
+		snprintf (speech, sizeof speech,
+				"Clicking brass confirmation! Your recovered Concord archive logs match our 5,000-year-old master ledger! Stamping %s with PERMANENT Authorized Five-Lamp Vessel clearance across all Tally patrol sectors -- no future acoustic tariff will ever apply!",
+				tally_ship_name ());
 		PD15_Speak (speech);
 	}
 	else if (R == TALLY_R_PAY_TARIFF)
@@ -245,14 +232,11 @@ TallyAuditMenu (RESPONSE_REF R)
 	if (permCleared || isQuiet)
 		g_tally_cleared_this_visit = TRUE;
 
-	if (!g_tally_cleared_this_visit || (isQuiet && !g_tally_stealth_stipend_paid))
+	if (isQuiet && !g_tally_stealth_logged && !permCleared)
 	{
-		if (isQuiet)
-		{
-			snprintf (lblStealth, sizeof lblStealth,
-					"Submit Low-Echo telemetry (Echo %d/10) for peaceful clearance.", echo);
-			DoResponsePhrase (TALLY_R_PASS_STEALTH, TallyAuditMenu, lblStealth);
-		}
+		snprintf (lblStealth, sizeof lblStealth,
+				"Submit Low-Echo telemetry (Echo %d/10) for sector clearance.", echo);
+		DoResponsePhrase (TALLY_R_PASS_STEALTH, TallyAuditMenu, lblStealth);
 	}
 	if (hasTrailProof && !permCleared)
 	{
@@ -285,6 +269,8 @@ Intro (void)
 	BOOLEAN permCleared = (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP) != 0);
 
 	g_tally_cleared_this_visit = FALSE;
+	g_tally_stealth_logged = FALSE;
+	PD15_GrantKnowledge (PD15_KNOW_TALLY);
 	if (numVisits < 7)
 		SET_GAME_STATE (SLYLANDRO_PROBE_VISITS, numVisits + 1);
 
@@ -301,7 +287,7 @@ Intro (void)
 		g_tally_cleared_this_visit = TRUE;
 		setSegue (Segue_peace);
 		snprintf (introBuf, sizeof introBuf,
-				"Hail, quiet traveler! This is Tally Acoustic Auditor Unit %02d of the Concord of Five Lamps. Our mechanical beads clock %s at a whisper-clean Echo %d of 10 -- well below our noise limit! Submit your telemetry to claim a Quiet-Hull Stipend, or consult our five-thousand-year ledger.",
+				"Hail, quiet traveler! This is Tally Acoustic Auditor Unit %02d of the Concord of Five Lamps. Our mechanical beads clock %s at a whisper-clean Echo %d of 10 -- well below our noise limit! You are cleared for peaceful transit, or you may consult our archive.",
 				(int)(numVisits + 7), tally_ship_name (), echo);
 	}
 	else

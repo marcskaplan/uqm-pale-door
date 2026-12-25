@@ -10,276 +10,394 @@ from __future__ import annotations
 
 # =============================================================================
 # 1. INTERACTIVE FACTION GOSSIP MENUS (14 Factions x 4 Topics = 56 Speeches)
-#    Each entry: (faction_id, topic_idx 0..3, button_label, npc_reply)
+#    Non-linear knowledge-gated schema:
+#      (faction_id, topic_idx 0..3, hard_req, known_mask, grants_mask,
+#       open_label, known_label, npc_reply)
+#    - hard_req: pipe-separated PD15_KNOW_* tokens ("" = always available via blind open_label).
+#                If non-empty, hidden until Captain has met or heard about at least one listed topic!
+#    - known_mask: once Captain knows any bit here, button upgrades from open_label -> known_label.
+#    - grants_mask: knowledge bits learned automatically by hearing this NPC's reply.
 #    Topics per docs/WORLD.md: 0=Ally, 1=Rival, 2=Unreliable Misconception, 3=Ancient/Frontier Rumor
 # =============================================================================
-FACTION_GOSSIP: list[tuple[str, int, str, str]] = [
+FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     # 0: LALEEL / ARILOU (arilou)
-    ("arilou", 0, "What do you think of the Mycelid Chorus?",
+    ("arilou", 0, "", "SUPOX", "SUPOX|KOHRAH",
+     "Who out here in the Drift do you actually trust?",
+     "What do you think of the Mycelid Chorus?",
      "Sweetest neighbors in forty thousand light-years, Captain! The Mycelid Chorus wipe their spores "
      "at the airlock mat, hum in harmony with The Lantern's boiler pipes, and never try to annex a "
      "star system just to improve their quarterly yield. When Cunning froze beneath the Stillness veil, "
      "half our Watchers lost sleep."),
-    ("arilou", 1, "What is your grievance with Factor Krag?",
+    ("arilou", 1, "", "DRUUGE", "DRUUGE|CONCORD",
+     "Who gives The Lantern the most trouble out here?",
+     "What is your grievance with Factor Krag?",
      "Oh, Factor Krag! Last century that shameless Korrak broker actually sent a notarized tugboat to "
      "invoice The Lantern for fifty thousand years of unpaid 'lighthouse zoning tariffs' under the dead "
      "Concord of Five Lamps! I served his bailiff chamomile tea until he forgot which century he worked in."),
-    ("arilou", 2, "What do you make of Trader Krell and his Directorate?",
+    ("arilou", 2, "", "MELNORME", "MELNORME",
+     "Are there any traders or brokers worth meeting in this arm?",
+     "What do you make of Trader Krell and his Directorate?",
      "Trader Krell? Oh, a charming little travelling peddler who must have slipped through a loose "
      "QuasiSpace seam with a satchel of glossy charts! Harmless fellow, truly -- though I do wonder "
      "how a lone shopkeeper keeps finding bridge relics that never crossed our customs desk."),
-    ("arilou", 3, "Are there older secrets in the Drift than The Lantern's charts show?",
+    ("arilou", 3, "", "FIRST_HUSH", "FIRST_HUSH|ARILOU",
+     "Are there older secrets in the Drift than The Lantern's charts show?",
+     "What off-ledger notes did your scouts hide after the First Hush?",
      "Keep your voice down -- the Quiet-Keepers hate when I say this. Younger Arilou scouts hid "
      "off-ledger notes on unmarked moons starting at Epsilon Braidstar (487.2, 40.8). And if you ever "
      "feel QuasiSpace eddies tugging your hull, blame the Undertow Court: snooty eddy-aristocrats who "
      "have resented Arilou foot-traffic since the First Hush."),
 
     # 1: TRADER KRELL (melnorme)
-    ("melnorme", 0, "How do the Lattice Architects treat Directorate traders?",
+    ("melnorme", 0, "", "CHMMR", "CHMMR",
+     "Which clients out here actually pay their bills on time?",
+     "How do the Lattice Architects treat Directorate traders?",
      "Ah, the Lattice Architects! My favorite clients in the entire Drift. Zero haggling, immaculate "
      "payment on the microsecond -- though insisting every receipt be etched in heptagonal prime "
      "notation does give my junior accountants migraines."),
-    ("melnorme", 1, "Why the rivalry with Factor Krag's Korrak Syndicate?",
+    ("melnorme", 1, "", "DRUUGE", "DRUUGE|KESH|SUPOX",
+     "Who is your biggest competitor along the trade lanes?",
+     "Why the rivalry with Factor Krag's Korrak Syndicate?",
      "Krag calls himself a grand salvage broker when he does not even own a proper supergiant -- just "
      "three rusted fuel barges and a rubber stamp! Even worse, his rogue outer-rim captains quietly "
      "buy looted Black-Box Requiems from the Kesh Salvage Clans whenever the Mycelids look away."),
-    ("melnorme", 2, "What is your honest assessment of the Static Cult?",
+    ("melnorme", 2, "UMGAH", "UMGAH", "UMGAH|DRUUGE",
+     "What is your honest assessment of the Static Cult?",
+     "What is your honest assessment of the Static Cult?",
      "Mark my ledger, Captain: the Static Cult's 'holy white noise' is ninety percent theater! "
      "My analysts are convinced they are a Korrak tax-shelter front designed specifically to jam "
      "Directorate price tickers across the rim. Nobody files blank tax forms out of pure piety!"),
-    ("melnorme", 3, "Do you remember the Concord of Five Lamps?",
+    ("melnorme", 3, "", "CONCORD", "CONCORD",
+     "Was there ever a peaceful trade era out here before the Drift went dark?",
+     "Do you remember the Concord of Five Lamps?",
      "Before the Tariff Schism shattered it five thousand years ago, the Concord of Five Lamps was "
      "a golden age of trade, song, and decent bridge coffee! Look at Gamma Braidstar (492.3, 29.4) "
      "if you want to trace how greed starved the outer lamps -- and tell me if you find a working "
      "espresso roaster while you are down there."),
 
     # 2: SCOUT CLENCH (spathi)
-    ("spathi", 0, "Who in the Drift do you actually trust?",
+    ("spathi", 0, "", "ARILOU", "ARILOU",
+     "Who in the Drift do you actually trust?",
+     "Who in the Drift do you actually trust?",
      "Caretaker Laleel at The Lantern, hands down! Thick triple-plated bulkheads, soothing herbal tea, "
      "zero surprise boarding parties! If I could weld my scouting pod directly onto her pantry hull "
      "and declare it an independent protectorate, I would retire tomorrow!"),
-    ("spathi", 1, "Why do the Veshari Bell-Spire terrify you so much?",
+    ("spathi", 1, "", "UTWIG", "UTWIG",
+     "Which local power out here scares you the most?",
+     "Why do the Veshari Bell-Spire terrify you so much?",
      "ARE YOU KIDDING ME, CAPTAIN?! We are trapped in a haunted dark attic full of frost-monsters "
      "that hunt noise, and the Veshari response is to build three-mile-tall brass gongs and whack "
      "them with hammers! They might as well broadcast free dinner coupons to Below!"),
-    ("spathi", 2, "Have you heard anything about the Living Taalo at Eta Ephemeris?",
+    ("spathi", 2, "URQUAN|TAALO", "TAALO", "URQUAN|TAALO|DRUUGE",
+     "Have you heard any rumors about what the Iron Penitents are guarding?",
+     "Have you heard anything about the Living Taalo at Eta Ephemeris?",
      "Oh, those! I intercepted a Korrak tavern rumor saying the Iron Penitents have spent twenty "
      "thousand years bowing to a pile of giant decorative boulders called 'Taalo' because they got "
      "bored waiting for a war! Honestly, worshipping rocks sounds much safer than ringing bells."),
-    ("spathi", 3, "What happened to your Atlas of Safe Places to Hide?",
+    ("spathi", 3, "", "CONCORD", "CONCORD",
+     "Have you found any safe hiding spots in this part of space?",
+     "What happened to your Atlas of Safe Places to Hide?",
      "Still one page long and completely blank, Captain! Last week I tried hiding at Alpha Aegis "
      "(501.4, 58.4), and an automated five-thousand-year-old Concord station blasted harvest-festival "
      "polkas at maximum gain! Nothing in this Drift knows how to shut up except the scary things!"),
 
     # 3: FACTOR KRAG (druuge)
-    ("druuge", 0, "Which faction here actually respects an honest contract?",
+    ("druuge", 0, "", "SYREEN", "SYREEN",
+     "Which faction here actually respects an honest contract?",
+     "Which faction here actually respects an honest contract?",
      "Chief Vance over at the Androsynth Echo stations! Loud mouth, dreadful university jokes, "
      "and the ONLY engineer in this sector who checks a Siphon pressure gauge before swinging a "
      "wrench. Without her gaskets and my bleed-off math, half the Drift would have imploded by now."),
-    ("druuge", 1, "Why are you and Cantor Sola always at each other's throats?",
+    ("druuge", 1, "", "UTWIG", "UTWIG|CONCORD",
+     "Who is your biggest headache along the trade lanes?",
+     "Why are you and Cantor Sola always at each other's throats?",
      "Five thousand years of unpaid Five-Lamp harbor invoices, Captain! Her Veshari ancestors took "
      "our Syndicate's fuel credit, lost the outer lamps in the Tariff Schism, and now pay us in "
      "'resonant gratitude'! Try feeding a coolant crew on resonant gratitude and see how fast they strike!"),
-    ("druuge", 2, "What is your theory about Caretaker Laleel and The Lantern?",
+    ("druuge", 2, "ARILOU", "ARILOU", "ARILOU|PRECURSOR",
+     "What is your theory about Caretaker Laleel and The Lantern?",
+     "What is your theory about Caretaker Laleel and The Lantern?",
      "Wake up and read the tonnage, Captain! An Arilou waystation sitting tax-free over the prime "
      "rift seam for fifty thousand years? Laleel is sitting on an entire vault of Precursor bullion "
      "in that lighthouse and hiding behind 'celestial caretaker' diplomatic immunity!"),
-    ("druuge", 3, "What do you know about the Kesh Salvage Clans and the First Hush?",
+    ("druuge", 3, "FIRST_HUSH|KESH|URQUAN", "KESH|FIRST_HUSH", "FIRST_HUSH|KESH|URQUAN",
+     "What do you know about the raiders prowling the darkened stars?",
+     "What do you know about the Kesh Salvage Clans and the First Hush?",
      "Three centuries ago the First Hush dimmed fourteen outer suns and wrecked my best shipping lanes. "
      "Now the Kesh Salvage Clans prowl those dark systems stripping Requiem black boxes off dead moons. "
      "Listen -- I run a licensed bleed-off cartel, NOT a grave-robbing ring, no matter what those "
      "bronze-plated Iron Penitents think!"),
 
     # 4: CANTOR SOLA / VESHARI (utwig)
-    ("utwig", 0, "Tell me about your bond with the Mycelid Chorus.",
+    ("utwig", 0, "", "SUPOX", "SUPOX|CONCORD",
+     "Who in the Drift shares your choir's bond?",
+     "Tell me about your bond with the Mycelid Chorus.",
      "The Mycelids of Cunning were our oldest duet partners back when the Five Lamps still blazed! "
      "They sang the deep root-bass while our bronze spires carried the treble across the rim. "
      "When Cunning fell beneath the Stillness frost-veil, half our choir wept into their tuning forks."),
-    ("utwig", 1, "Why do the Static Cult anger your choir so deeply?",
+    ("utwig", 1, "", "UMGAH", "UMGAH|FIRST_HUSH",
+     "Who out here tries to silence your bells?",
+     "Why do the Static Cult anger your choir so deeply?",
      "Vandals pouring white gravel straight into heaven's organ pipes! They call it a 'lullaby' "
      "born in the First Hush, yet every song they scramble is another memory surrendered to frost. "
      "Though I confess... our own banished Bellwright Exiles whisper similar heresies about silent bells."),
-    ("utwig", 2, "What do your choir archives say about the Iron Penitents?",
+    ("utwig", 2, "URQUAN|TAALO", "URQUAN", "URQUAN|TAALO|CONCORD",
+     "What do your choir archives say about the Iron Penitents?",
+     "What do your choir archives say about the Iron Penitents?",
      "Dark iron giants brooding over Eta Ephemeris! Our senior Cantors swear they stripped the bronze "
      "from a fallen Concord bell-tower to plate those dreadnought hulls. Yet strangely, our oldest "
      "hymnals say a deep living stone beneath their blockade once taught our founders how to tune a star."),
-    ("utwig", 3, "Did anything survive from the Concord of Five Lamps?",
+    ("utwig", 3, "", "CONCORD", "CONCORD|DRUUGE|TALLY",
+     "What came before this silence -- was there an older age in the Drift?",
+     "Did anything survive from the Concord of Five Lamps?",
      "Ruins and echoes, Captain. Five thousand years ago five great harmonic lamps lit the Drift from "
      "Gamma Braidstar (492.3, 29.4) to Chimeheart (685.8, 57.7) until Korrak harbor tariffs starved "
      "the outer choirs. Sometimes our long-range ears still catch a Tally census-obelisk chiming "
      "the count of living suns."),
 
     # 5: ROOT-SPEAKER MOSS / MYCELIDS (supox)
-    ("supox", 0, "How do your roots remember the Veshari and Caretaker Laleel?",
+    ("supox", 0, "", "UTWIG|ARILOU", "UTWIG|ARILOU|SYREEN",
+     "Who among the Drift's peoples have been kind to your Chorus?",
+     "How do your roots remember the Veshari and Caretaker Laleel?",
      "Cantor Sola's Veshari are a trifle loud before noon, yet their low bronze notes make our "
      "northern spore-caps bloom! And Caretaker Laleel always leaves fresh water on The Lantern's "
      "docking ledge -- though we dare not tell her how much our roots enjoy gossiping with Chief Vance."),
-    ("supox", 1, "Who threatens the darkened stars besides the Stillness?",
+    ("supox", 1, "", "KESH", "KESH",
+     "Who threatens the darkened stars besides the Stillness?",
+     "What can you tell me about the Kesh Salvage Clans?",
      "The Kesh Salvage Clans, Captain -- ruthless rim-scavengers who strip Black-Box Requiems from "
      "frosted worlds and auction the last voices of dead colonies for reactor fuel! Our Chorus gathers "
      "Requiems to remember; the Kesh peel the bark off sleeping worlds for spare change."),
-    ("supox", 2, "What does the Chorus make of the Orz?",
+    ("supox", 2, "ORZ", "ORZ", "ORZ",
+     "What does the Chorus make of the Orz?",
+     "What does the Chorus make of the Orz?",
      "Such vigorous, baffling neighbors! Our elder botanists have examined their broadcasts for three "
      "centuries and remain quite certain the Orz are simply over-enthusiastic, poorly pruned aquatic "
      "vines poking through a damp greenhouse wall. Give them trellis room and never ask about their roots."),
-    ("supox", 3, "Does your root-archive hold any secret about the Concord of Five Lamps?",
+    ("supox", 3, "", "CONCORD", "CONCORD|DRUUGE",
+     "Does your root-archive hold any forgotten secret about the Drift's past?",
+     "Does your root-archive hold any secret about the Concord of Five Lamps?",
      "A secret neither side admits aloud: our unredacted root-memory shows that during the Tariff "
      "Schism five thousand years ago, two Korrak Syndicate fuel barges secretly broke their own guild "
      "embargo to tow three Mycelid seed-ships clear of a dying sun. Even greedy ledger-keepers have sap."),
 
     # 6: STATIC CULT (umgah)
-    ("umgah", 0, "Is there anyone in the Drift whose quiet you admire?",
+    ("umgah", 0, "", "FIRST_HUSH", "FIRST_HUSH",
+     "Is there anyone in the Drift whose quiet you admire?",
+     "Tell me more about the Hollowed who survived the First Hush.",
      "The Hollowed, Captain! Border nomads who survived the First Hush three centuries ago by choosing "
      "partial Stillness instead of shouting at the dark. Check Beta Braidstar (491.1, 18.0) if you "
      "ever want to read a Hollowed child's letters -- at least SOMEONE out here knows how to whisper "
      "in a cosmic library!"),
-    ("umgah", 1, "Why do you jam Factor Krag's shipping lanes relentlessly?",
+    ("umgah", 1, "", "DRUUGE", "DRUUGE",
+     "Whose broadcasts annoy your order the most?",
+     "Why do you jam Factor Krag's shipping lanes relentlessly?",
      "Because the man broadcasts overdue fuel invoices in forty-decibel neon! He is a walking dinner "
      "bell for Below! Every time we scramble his spreadsheets into turnip-soup recipes, we buy the "
      "entire frontier another peaceful Tuesday -- and Arch-Scrambler Null-Nine gets to test a fresh limerick!"),
-    ("umgah", 2, "What are the Lattice Architects really building with their Beacons?",
+    ("umgah", 2, "CHMMR", "CHMMR", "CHMMR",
+     "What are the Lattice Architects really building with their Beacons?",
+     "What are the Lattice Architects really building with their Beacons?",
      "Do not fall for their smooth crystal geometry, Captain! Our finest scramblers proved the Lattice "
      "are wiring the entire Drift into a giant mathematical opera meant to summon a SECOND Sa-Matra! "
      "Only our holy static keeps their tuning prisms from shattering the ceiling!"),
-    ("umgah", 3, "How did your Lullaby begin?",
+    ("umgah", 3, "", "FIRST_HUSH", "FIRST_HUSH",
+     "How did your white-noise Lullaby begin?",
+     "How did your Lullaby begin during the First Hush?",
      "In the terror of the First Hush, three hundred years ago, when fourteen bright rim stars winked "
      "out in a single season. Loud fleets fired everything they had and vanished; one terrified clerk "
      "accidentally jammed his own SOS with white noise and blank tax forms -- and the frost sailed "
      "right past his hull. Thus wisdom was born."),
 
     # 7: LATTICE ARCHITECTS (chmmr)
-    ("chmmr", 0, "Which organic faction meets Lattice standards of reliability?",
+    ("chmmr", 0, "", "MELNORME", "MELNORME|PRECURSOR",
+     "Which organic faction meets Lattice standards of reliability?",
+     "How do you rate Trader Krell and his Directorate?",
      "Trader Krell of the Melnorme Directorate maintains balanced books across nine supergiants -- "
      "a rare mathematical virtue, even if his rumor ledger contains forty-two percent theatrical "
      "fiction. We also honor the ancient memory of Archon Vael-Orr, whose Precursor hinge proofs "
      "still anchor our deepest crystal strata."),
-    ("chmmr", 1, "Why do the Orz provoke such alarm in your crystal array?",
+    ("chmmr", 1, "ORZ", "ORZ", "ORZ",
+     "Why do the Orz provoke such alarm in your crystal array?",
+     "Why do the Orz provoke such alarm in your crystal array?",
      "Non-Euclidean trespassers! Whenever our surveyors plot a clean geodesic through QuasiSpace, "
      "an Orz 'finger' folds the corridor into an asymmetrical origami duck. You cannot calibrate a "
      "three-realm hinge while an uninvited guest rearranges your axes for sport."),
-    ("chmmr", 2, "What did your analysts conclude about Scout Clench at Quiet Rim?",
+    ("chmmr", 2, "SPATHI", "SPATHI", "SPATHI|MIRROR",
+     "What did your analysts conclude about Scout Clench at Quiet Rim?",
+     "What did your analysts conclude about Scout Clench at Quiet Rim?",
      "Fascinating anomaly. After forty modeling cycles, our Pure Geometers concluded that 'Scout "
      "Clench' must be an elite Spathi counter-intelligence mastermind feigning hysterical cowardice "
      "to map Lattice blind spots. How else could a terrified stowaway spot a temporal Mirror hull?"),
-    ("chmmr", 3, "Have your strata detected older Precursor records on the frontier?",
+    ("chmmr", 3, "", "PRECURSOR|TALLY", "PRECURSOR|TALLY|CONCORD",
+     "Have your strata detected older Precursor records on the frontier?",
+     "What do your strata say about Vael-Orr's beacons and The Tally?",
      "Affirmative. Four buried Precursor survey beacons -- beginning right near The Lantern at "
      "Gamma Aegis (516.0, 28.0) -- preserve field notes from Archon Vael-Orr's original crew two "
      "hundred and fifty thousand years ago. Also beware the Tally's primitive Concord census obelisks: "
      "their crude abacus math keeps out-predicting our prisms, which is statistically unacceptable."),
 
     # 8: CHIEF VANCE / ANDROSYNTH ECHOES (syreen)
-    ("syreen", 0, "How do you tolerate partnering with Factor Krag?",
+    ("syreen", 0, "", "DRUUGE", "DRUUGE|FIRST_HUSH",
+     "Who out here actually helps keep your stations running?",
+     "How do you tolerate partnering with Factor Krag?",
      "Because Factor Krag is the only broker in this arm whose fuel gaskets actually hold vacuum! "
      "Sure, he serves battery-acid coffee and bills us for oxygen breathed during meetings, yet when "
      "the Abyssal Siphon spiked during the First Hush, Krag's barges showed up with coolant while "
      "everyone else sent prayers."),
-    ("syreen", 1, "Why do you warn every captain away from the Orz?",
+    ("syreen", 1, "ORZ", "ORZ", "ORZ",
+     "Why do you warn every captain away from the Orz?",
+     "Why do you warn every captain away from the Orz?",
      "Listen past the bouncy 'happy camper' translation, Captain. Our Androsynth forebears slipped "
      "into this Drift trying to outrun what happened in Orion space when our labs poked the fold too "
      "hard. Watch how fast the Orz's grin freezes if you ask where the rest of our fleet went."),
-    ("syreen", 2, "What do your researchers suspect about Caretaker Laleel?",
+    ("syreen", 2, "ARILOU", "ARILOU", "ARILOU|PRECURSOR|FIRST_HUSH",
+     "What do your researchers suspect about Caretaker Laleel?",
+     "What do your researchers suspect about Caretaker Laleel?",
      "Off the record? Half my lab swears Caretaker Laleel is an antique Precursor hologram running "
      "a cozy boarding-house disguise at The Lantern! During the First Hush we salvaged a black box "
      "from a crashed Arilou watch-skiff -- the Watchers knew about Under-Space and Archon Vael-Orr "
      "centuries before your hull ever crossed the rift."),
-    ("syreen", 3, "What happened to the outer colonies when the First Hush struck?",
+    ("syreen", 3, "", "FIRST_HUSH", "FIRST_HUSH",
+     "What happened to the outer colonies when the stars first dimmed?",
+     "What happened to the outer colonies when the First Hush struck?",
      "Fourteen systems froze so fast their distress beacons are still looping three hundred years "
      "later. Some colonists fled inward as the Choir-Refugee Convoy; others stayed behind and adapted "
      "into the Hollowed. And we name every weird frontier leak after our worst thesis advisors just "
      "to keep from losing our minds."),
 
     # 9: WARDEN KAEL / IRON PENITENTS (urquan)
-    ("urquan", 0, "Why do the Iron Penitents guard Eta Ephemeris with such devotion?",
+    ("urquan", 0, "", "TAALO", "TAALO",
+     "Why do the Iron Penitents guard this sector with such devotion?",
+     "Why do the Iron Penitents guard Eta Ephemeris with such devotion?",
      "Because twenty thousand Earth years ago, when Dnyarri chains still burned in our blood, only "
      "the Taalo stood between Ur-Quan minds and madness. When our forebears followed a Precursor "
      "distress beacon into this Drift and sensed a sleeping Taalo chord beneath Eta Ephemeris, we "
      "swore the Path of the Anchor until the stars grow cold."),
-    ("urquan", 1, "What is your quarrel with the Stillness and the Korrak Syndicate?",
+    ("urquan", 1, "", "DRUUGE", "KOHRAH|DRUUGE",
+     "Who in this Drift do the Iron Penitents count as enemies?",
+     "What is your quarrel with the Stillness and the Korrak Syndicate?",
      "The Stillness offers the same poison the Dnyarri offered: cease hurting by ceasing to be yourself. "
      "Never again! As for Factor Krag's Korrak Syndicate -- greedy merchants smelling unmistakably of "
      "Orion's old Druuge slave-brokers! My gunners ask permission to clear Beta Smiling Reef every cycle."),
-    ("urquan", 2, "Wait -- you think the Korrak Syndicate are Orion Druuge?",
+    ("urquan", 2, "DRUUGE", "DRUUGE", "DRUUGE",
+     "Wait -- you think the Korrak Syndicate are Orion Druuge?",
+     "Wait -- you think the Korrak Syndicate are Orion Druuge?",
      "Look at their scarred hulls, their furnace-red ledgers, and their habit of pricing living crews "
      "like spare ore! Whether they crawled through an older rift or sprouted from the same rotten "
      "seed, no Korrak barge will ever dock within ten parsecs of Eta Ephemeris while my shields stand."),
-    ("urquan", 3, "Was there really a Penitent deserter during the First Hush?",
+    ("urquan", 3, "FIRST_HUSH", "FIRST_HUSH", "FIRST_HUSH",
+     "Was there really a Penitent deserter during the First Hush?",
+     "Was there really a Penitent deserter during the First Hush?",
      "Who told you that?! ...Lower your voice, Captain. Three hundred years ago a junior captain broke "
      "formation to escort three Choir-Refugee barges clear of the frost line. His hidden confession "
      "trail begins at Delta Aegis (533.8, 35.5). I buried his court-martial docket myself. Some oaths "
      "are kept better by mercy than by bronze."),
 
     # 10: THE STILLNESS (kohrah)
-    ("kohrah", 0, "Are there any mortals in the Drift you actually spare?",
+    ("kohrah", 0, "", "UMGAH|FIRST_HUSH", "UMGAH|FIRST_HUSH",
+     "Are there any mortals in the Drift you actually spare?",
+     "Why do you spare the Static Cult and the Hollowed?",
      "Two quiet tribes earned our gentleness. The Static Cult turned down the bright bands for three "
      "centuries with clumsy static and terrible limericks. And the Hollowed nomads living inside our "
      "dimmed First-Hush stars accepted cool twilight willingly. They understood that a muted lamp "
      "burns longer than a screaming forge."),
-    ("kohrah", 1, "Why do the Veshari and Archon Vael-Orr provoke your wrath?",
+    ("kohrah", 1, "", "UTWIG|PRECURSOR", "UTWIG|PRECURSOR",
+     "Why do the noisy peoples of this Drift provoke your wrath?",
+     "Why do the Veshari and Archon Vael-Orr provoke your wrath?",
      "Imagine trying to rest while upstairs landlords drop scalding QuasiSpace sparks onto your roof "
      "for two hundred and fifty thousand years -- that was Vael-Orr's Precursor traffic! And now the "
      "Veshari hammer bronze bells over Eta Longreach like toddlers banging pots at midnight. Even an "
      "abyss eventually rises to turn off the noise."),
-    ("kohrah", 2, "Why do you blame Earth for the Crateris Twin Rift?",
+    ("kohrah", 2, "", "", "",
+     "Why do you blame Earth for the rift that opened here?",
+     "Why do you blame Earth for the rift that opened here?",
      "Do not play innocent, Captain! Your loud little Orion species detonated an ancient Precursor "
      "super-weapon directly on top of the Pale Door's outer hinge and tore a silver window forty "
      "thousand light-years wide! Naturally we assumed humanity had issued a formal challenge -- why "
      "else would anyone strike a sleeping lock with a star-breaker?"),
-    ("kohrah", 3, "What happened to the fourteen stars dimmed in the First Hush?",
+    ("kohrah", 3, "", "FIRST_HUSH", "FIRST_HUSH|SUPOX|TALLY",
+     "What happened to the stars you dimmed long before I arrived?",
+     "What happened to the fourteen stars dimmed in the First Hush?",
      "We did not erase them; we tucked them beneath cool glass. Their last radio songs still drift "
      "inside our vault like pressed flowers -- Mycelid hymns, Tally census counts, a child's farewell "
      "letter. Whenever your loud cruisers shatter another calm sky, we listen to those fourteen quiet "
      "echoes and remember how peaceful the galaxy could be."),
 
     # 11: THE ORZ (orz)
-    ("orz", 0, "Do the Orz have any friends in the Drift?",
+    ("orz", 0, "", "ARILOU", "ARILOU",
+     "Do the Orz have any friends in the Drift?",
+     "Do the Orz have any friends in the Drift?",
      "Oh yes! *Little blue Arilou cousins* at the pretty *nightlight*! We wave at *Caretaker Laleel* "
      "through the *QuasiSpace puddle* every Tuesday! She pretends not to see our *fingers* and closes "
      "the curtains, which makes the *game* even funnier!"),
-    ("orz", 1, "Why does Chief Vance get so angry whenever Orz are mentioned?",
+    ("orz", 1, "SYREEN", "SYREEN", "SYREEN",
+     "Why does Chief Vance get so angry whenever Orz are mentioned?",
+     "Why does Chief Vance get so angry whenever Orz are mentioned?",
      "So *grumpy*! Always asking *where did the other Androsynth campers go* and *why is the floor "
      "so sticky*! Honestly, Captain, one tiny *party* spills over the edge of *heavy space* and humans "
      "hold a grudge for centuries!"),
-    ("orz", 2, "What do you think of Trader Krell at the supergiants?",
+    ("orz", 2, "MELNORME", "MELNORME", "MELNORME",
+     "What do you think of Trader Krell at the supergiants?",
+     "What do you think of Trader Krell at the supergiants?",
      "Haha! *Very suspicious robe*! Look at how wide his shoulders are and how fast he counts credits! "
      "Orz are ninety-nine percent certain *Trader Krell* is actually three tiny Melnorme stacked on "
      "top of each other inside one glowing coat!"),
-    ("orz", 3, "Why did you freak out about my 'double camper' echo?",
+    ("orz", 3, "MIRROR", "MIRROR", "MIRROR",
+     "Why did you react so strangely to my ship's echo?",
+     "Why did you freak out about my 'double camper' echo?",
      "Because *two hats on one head* pinches *Below*! Your *other self* already squeezed backward "
      "through the *hinge* and left shiny footprints everywhere -- even past the snooty *Undertow "
      "Court* toll-eddies in QuasiSpace! Never fold a camper twice without reading the *party rules*!"),
 
     # 12: LIVING TAALO / STONE-SPEAKER KORRATH (slylandro)
-    ("slylandro", 0, "How do the Living Taalo feel about the Iron Penitents overhead?",
+    ("slylandro", 0, "", "URQUAN", "URQUAN",
+     "How do the Living Taalo feel about the ships guarding your orbit?",
+     "How do the Living Taalo feel about the Iron Penitents overhead?",
      "Deepest warmth, Captain. For twenty thousand Earth years our stubborn Ur-Quan friends have stood "
      "in bronze rain guarding our sleep, believing we blamed them for Dnyarri cruelty. Tell Warden "
      "Kael to lower his shield -- no stone ever held a grudge against the hand forced to strike it."),
-    ("slylandro", 1, "Why do you oppose the Stillness's offer of rest?",
+    ("slylandro", 1, "", "KOHRAH", "KOHRAH",
+     "Why do you oppose the Stillness's offer of rest?",
+     "Why do you oppose the Stillness's offer of rest?",
      "Because the Stillness confuses numbness with peace! True rest is warm basalt cooling after a "
      "bright afternoon, surrounded by singing neighbors. Frost that erases memory is not sleep -- "
      "it is a locked cellar with no dawn."),
-    ("slylandro", 2, "Have you ever met Caretaker Laleel of The Lantern?",
+    ("slylandro", 2, "ARILOU", "ARILOU", "ARILOU",
+     "Have you ever met Caretaker Laleel of The Lantern?",
+     "Have you ever met Caretaker Laleel of The Lantern?",
      "Such an earnest young apprentice! Only fifty thousand Earth years on watch, and she still darts "
      "around patching spatial drafts with her apron fluttering! When she is a little older she will "
      "learn that even a leaky lighthouse needs open windows now and then."),
-    ("slylandro", 3, "Did the Taalo really help the Concord of Five Lamps?",
+    ("slylandro", 3, "CONCORD|UTWIG", "CONCORD", "CONCORD|UTWIG",
+     "Did the Taalo ever help the peoples of this Drift in the past?",
+     "Did the Taalo really help the Concord of Five Lamps?",
      "We hummed a single gentle bass-note from beneath Eta Ephemeris five thousand years ago when "
      "young Veshari bell-makers struggled to tune their Five Lamps. They thought it was a lucky "
      "mineral echo and never realized a mountain was singing harmony with them."),
 
     # 13: ARCHON VAEL-ORR / LAST PRECURSOR (pkunk)
-    ("pkunk", 0, "Who up in TrueSpace still remembers the old Precursor song?",
+    ("pkunk", 0, "", "TAALO|MIRROR", "TAALO|MIRROR",
+     "Who up in TrueSpace still remembers the old Precursor song?",
+     "Who up in TrueSpace still remembers the old Precursor song?",
      "The Living Taalo beneath Eta Ephemeris -- old stone-singers who kept our cadence long after "
      "our cities turned to starlight. And your Mirror self, Captain, who walked down into this amber "
      "darkness willing to mend a mistake they did not even start."),
-    ("pkunk", 1, "Do you hate the Stillness after 250,000 years in amber?",
+    ("pkunk", 1, "", "KOHRAH", "KOHRAH",
+     "Do you hate the Stillness after 250,000 years in amber?",
+     "Do you hate the Stillness after 250,000 years in amber?",
      "Hate? No, Captain. We Precursors were arrogant upstairs tenants who ran heavy QuasiSpace engines "
      "over a sleeping neighbor's roof until the sparks scalded it awake. The Pale Door was our apology "
      "as much as our lock. We owe the Stillness peace -- not annihilation."),
-    ("pkunk", 2, "What did you think when you saw Trader Krell's Melnorme beacons?",
+    ("pkunk", 2, "MELNORME", "MELNORME", "MELNORME",
+     "What did you think when you saw Trader Krell's Melnorme beacons?",
+     "What did you think when you saw Trader Krell's Melnorme beacons?",
      "I actually laughed out loud for the first time in forty millennia! Look at their double-entry "
      "star-charts and supergiant depots -- I remain utterly convinced the Melnorme Directorate evolved "
      "from our own runaway Precursor quartermaster guild!"),
-    ("pkunk", 3, "Did your ancient Precursor survey crews leave records in TrueSpace?",
+    ("pkunk", 3, "", "PRECURSOR", "PRECURSOR",
+     "Did your ancient Precursor survey crews leave records in TrueSpace?",
+     "Did your ancient Precursor survey crews leave records in TrueSpace?",
      "Four field diaries buried across the rim, beginning near The Lantern at Gamma Aegis (516.0, 28.0). "
      "My engineers argued constantly over lunch rations while mapping the first amber cracks -- read "
      "them if you ever tire of mortals pretending Precursors were flawless marble statues!"),
@@ -287,86 +405,87 @@ FACTION_GOSSIP: list[tuple[str, int, str, str]] = [
 
 # =============================================================================
 # 2. TRADER KRELL'S 12-ITEM RUMOR MARKET (melnorm.c)
-#    (id, title, poi_id_for_delayed_payoff (-1 if none), rumor_text, visited_payoff_text)
-#    Mix of TRUE coordinates (Lore Trails & POIs), FALSE/UNRELIABLE tall tales, and DELAYED-PAYOFF!
+#    (id, title, poi_id_for_delayed_payoff (-1 if none), grants_mask, rumor_text, visited_payoff_text)
+#    Titles are clean in-world rumor drawer labels (no meta-tags like True Lead / Unreliable!).
+#    Hearing a rumor naturally unlocks the named factions/history in PD15_KNOW_*.
 # =============================================================================
-KRELL_RUMORS: list[tuple[int, str, int, str, str]] = [
-    (0, "The Five-Lamp Ledger (True Lead)", 0,
-     "TRUE LEDGER WHISPER: Five thousand years ago the Concord of Five Lamps collapsed in the Tariff "
+KRELL_RUMORS: list[tuple[int, str, int, str, str, str]] = [
+    (0, "The Five-Lamp Ledger", 0, "CONCORD|DRUUGE|UTWIG",
+     "LEDGER WHISPER: Five thousand years ago the Concord of Five Lamps collapsed in the Tariff "
      "Schism. My cartographers spotted the opening bronze charter-pillar at Gamma Braidstar "
      "(492.3, 29.4, Planet I). Land there if you want the real story behind Krag and Sola's feud!",
      "Ah -- you ACTUALLY landed at Gamma Braidstar and read the First Lamp charter! Told you my "
      "rumor drawer pays dividends! Follow its next coordinate to Chimeheart (685.8, 57.7) to finish the trail."),
 
-    (1, "Precursor Survey Beacon (True Lead)", 1,
+    (1, "An Ancient Survey Beacon", 1, "PRECURSOR|CHMMR",
      "HOT ARCHAEOLOGY TIP: Long before the Lantern ever blinked on, Archon Vael-Orr's Precursor "
      "survey team buried field diaries on four rim moons. Beacon One still pings softly at Gamma Aegis "
      "(516.0, 28.0, Planet I) -- practically in Caretaker Laleel's front yard!",
      "You found the Gamma Aegis Precursor diary! Incredible! Wait until you tell the Lattice "
      "Architects that Vael-Orr's crew complained about burnt lunch rations in the middle of building the Pale Door!"),
 
-    (2, "The Empty Festival Station (True Oddity)", 3,
+    (2, "The Empty Festival Station", 3, "CONCORD",
      "CURIOUS FREIGHT REPORT: Three trading barges swerved away from Alpha Aegis (501.4, 58.4, "
      "Planet I) after an automated five-thousand-year-old Concord station kept broadcasting cheerful "
      "harvest-festival invitations to an empty moon. Go see if they still serve complimentary cider!",
      "Ha! You actually attended the Alpha Aegis Harvest Festival for zero living guests! Did the "
      "greeting drone award you the Blue Ribbon for 'Best Turnip in Absentia' too?"),
 
-    (3, "The Static Cult Tax-Shelter Theory (Unreliable!)", -1,
+    (3, "White-Noise Market Manipulation", -1, "UMGAH|DRUUGE",
      "CONFIDENTIAL MARKET ANALYSIS: Do not believe a word of the Static Cult's 'holy lullaby' "
      "nonsense! My accountants ran the frequencies: they are clearly a Korrak shell company hired by "
      "Factor Krag to scramble Directorate price tickers so he can overcharge for fuel! Trust me!",
      ""),
 
-    (4, "A Hollowed Child's Letters (True Lead)", 4,
+    (4, "Letters from a Dimmed Star", 4, "FIRST_HUSH",
      "EERIE RIM WHISPER: People think dimmed stars are empty graves, Captain. Not quite. Border "
      "nomads called the Hollowed survived the First Hush by accepting half-silence -- and left "
      "sealed crystal letters starting at Beta Braidstar (491.1, 18.0, Planet I).",
      "You read the Hollowed child's first letter at Beta Braidstar... Even an old credit-counter "
      "like me goes quiet thinking about those families choosing twilight so their kids could live."),
 
-    (5, "The Penitent Deserter's Secret (True Lead)", 5,
+    (5, "A Whisper from Eta Ephemeris", 5, "URQUAN|FIRST_HUSH",
      "WHISPERED NEAR ETA EPHEMERIS: Every captain thinks Iron Penitents never break ranks. False! "
      "During the First Hush, a bronze-shield officer smuggled Choir-Refugees past the cordon and hid "
      "his confession log at Delta Aegis (533.8, 35.5, Planet II). Worth triple its weight in gossip!",
      "You uncovered the Penitent Deserter's first cache at Delta Aegis! Whatever you do, do not "
      "wave that log at Warden Kael unless you want to see a 20,000-year-old Ur-Quan blush under his armor."),
 
-    (6, "Arilou Off-Ledger Notes (True Lead)", 2,
+    (6, "Off-Ledger Lantern Notes", 2, "ARILOU|FIRST_HUSH",
      "LANTERN BACK-CHANNEL: Caretaker Laleel edits The Lantern's official pamphlets with a heavy pen, "
      "yet younger Arilou Watch scouts stashed honest field notes starting right next door at Epsilon "
      "Braidstar (487.2, 40.8, Planet II). Rumor says they mention the Undertow Court!",
      "So the Watchman's Off-Ledger Notes at Epsilon Braidstar really ARE real! Wait till Laleel "
      "realizes her junior scouts left unredacted drafts right down the block!"),
 
-    (7, "Scout Clench's Kelp Cartel (Unreliable!)", -1,
+    (7, "The Quiet Rim Kelp Speculation", -1, "SPATHI|DRUUGE",
      "DEEP-RIM SCANDAL: Do not let that trembling Spathi on Quiet Rim fool you! My dockhands swear "
      "Scout Clench is secretly cornering the Drift's dried-kelp futures market from his bunker and "
      "plotting a hostile takeover of Beta Smiling Reef! Never underestimate a mollusk with a calculator!",
      ""),
 
-    (8, "The Tally Census Obelisk (True Oddity)", 6,
+    (8, "The Census Machine at Epsilon Motesong", 6, "TALLY|CHMMR|CONCORD",
      "STRANGE MACHINE SIGHTING: Out at Epsilon Motesong (26.5, 15.6, Planet I), an ancient Concord "
      "counting automaton from 'The Tally' still stands clicking mechanical beads for every living and "
      "dimmed star in the galaxy. The Lattice Architects are FURIOUS because its math beats theirs!",
      "You visited the Tally Obelisk at Epsilon Motesong! Did it hand you a stamped census ticket "
      "marking humanity as 'One Highly Improbable Latecomer'?"),
 
-    (9, "The Crashed Arilou Skiff (True Oddity)", 9,
+    (9, "A Downed Watch-Skiff", 9, "ARILOU|SYREEN|FIRST_HUSH",
      "SALVAGE RUMOR: Near Brightdoor (180.6, 150.7, Planet I), a First-Hush storm knocked an unmarked "
      "Arilou watch-skiff onto the resin flats. Chief Vance swears its flight recorder holds proof the "
      "Watchers mapped Under-Space centuries before your flagship arrived.",
      "You found the crashed Arilou skiff at Brightdoor! No wonder Laleel drinks three pots of tea "
      "a day trying to keep those QuasiSpace plumbing diagrams under wraps!"),
 
-    (10, "The Silent Wedding Procession (True Oddity)", 19,
+    (10, "The Zero-Decibel Wedding", 19, "UTWIG",
      "POETIC DRIFT TALE: Freighters passing Tailwake (218.7, 8.3, Planet I) report finding an intact "
      "circle of Bellwright Exile crystal chimes set up for a zero-decibel wedding on the brine shore -- "
      "vows written in light pulses instead of speech so the Stillness wouldn't interrupt the toast.",
      "You saw the Silent Wedding Procession at Tailwake! Proof that even on the edge of the abyss, "
      "people still find time to fall in love and argue over seating charts."),
 
-    (11, "The Great Coffee Conspiracy (Unreliable / Comedy!)", -1,
+    (11, "Pre-Schism Dark Roast", -1, "CONCORD|KESH",
      "DIRECTORATE GRIEVANCE: Five hundred and two stars, nineteen talking species, ancient Precursor "
      "locks -- and NOT ONE decent coffee roaster since the Concord of Five Lamps fell! Rumor says "
      "a sealed barrel of pre-Schism dark roast sits in the Kesh depot at Zeta Scrapreach (946.9, 280.6). "

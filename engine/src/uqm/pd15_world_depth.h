@@ -56,6 +56,34 @@ extern BOOLEAN PD15_PickupFrontierEnergy (SOLARSYS_STATE *solarSys,
 /* Biome Surface Report & Xenofauna Blurb lookup (returns NULL if not one of 14 Rich Biomes) */
 extern BOOLEAN PD15_FormatBiomeReport (const char *planetTypeName, char *buf, size_t cap);
 
+/* Non-linear campaign knowledge bitmask: prevents the Captain from asking about
+ * people, factions, or historical events they have not met or learned about yet. */
+#define PD15_KNOW_NONE        (0u)
+#define PD15_KNOW_ARILOU      (1u << 0)
+#define PD15_KNOW_MELNORME    (1u << 1)
+#define PD15_KNOW_SPATHI      (1u << 2)
+#define PD15_KNOW_DRUUGE      (1u << 3)
+#define PD15_KNOW_UTWIG       (1u << 4)
+#define PD15_KNOW_SUPOX       (1u << 5)
+#define PD15_KNOW_UMGAH       (1u << 6)
+#define PD15_KNOW_CHMMR       (1u << 7)
+#define PD15_KNOW_SYREEN      (1u << 8)
+#define PD15_KNOW_URQUAN      (1u << 9)
+#define PD15_KNOW_KOHRAH      (1u << 10)
+#define PD15_KNOW_ORZ         (1u << 11)
+#define PD15_KNOW_TAALO       (1u << 12)
+#define PD15_KNOW_PRECURSOR   (1u << 13)
+#define PD15_KNOW_MIRROR      (1u << 14)
+#define PD15_KNOW_CONCORD     (1u << 15)
+#define PD15_KNOW_FIRST_HUSH  (1u << 16)
+#define PD15_KNOW_KESH        (1u << 17)
+#define PD15_KNOW_TALLY       (1u << 18)
+
+extern unsigned int PD15_GetKnowledgeMask (void);
+extern void PD15_GrantKnowledge (unsigned int mask);
+extern BOOLEAN PD15_HasKnowledge (unsigned int anyMask);
+extern void PD15_MarkFactionMet (PD15FactionId fac);
+
 /* Progress & Telemetry Counters (for F Log & ?autotest=1 state bridge) */
 extern int PD15_GetLoreTrailsFound (void);
 extern int PD15_GetPoisFound (void);

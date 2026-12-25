@@ -26,6 +26,13 @@ FACTION_ENUM = {
 }
 
 
+def c_know_mask(spec: str) -> str:
+    tokens = [t.strip() for t in spec.split("|") if t.strip()]
+    if not tokens:
+        return "PD15_KNOW_NONE"
+    return " | ".join(f"PD15_KNOW_{t}" for t in tokens)
+
+
 def c_str(s: str) -> str:
     esc = (
         s.replace("\\", "\\\\")
@@ -43,15 +50,22 @@ def main() -> None:
         "",
         "static const PD15GossipEntry g_pd15_gossip[] = {",
     ]
-    for fac, tidx, lbl, reply in wd.FACTION_GOSSIP:
-        lines.append(f"\t{{ {FACTION_ENUM[fac]}, {tidx}, {c_str(lbl)}, {c_str(reply)} }},")
+    for fac, tidx, hard_req, known_mask, grants_mask, open_lbl, known_lbl, reply in wd.FACTION_GOSSIP:
+        lines.append(
+            f"\t{{ {FACTION_ENUM[fac]}, {tidx}, {c_know_mask(hard_req)}, "
+            f"{c_know_mask(known_mask)}, {c_know_mask(grants_mask)}, "
+            f"{c_str(open_lbl)}, {c_str(known_lbl)}, {c_str(reply)} }},"
+        )
     lines.append("};")
     lines.append(f"#define PD15_GOSSIP_COUNT {len(wd.FACTION_GOSSIP)}")
     lines.append("")
 
     lines.append("static const PD15RumorEntry g_pd15_rumors[] = {")
-    for rid, title, poi_id, rtxt, ptxt in wd.KRELL_RUMORS:
-        lines.append(f"\t{{ {rid}, {poi_id}, {c_str(title)}, {c_str(rtxt)}, {c_str(ptxt)} }},")
+    for rid, title, poi_id, grants_mask, rtxt, ptxt in wd.KRELL_RUMORS:
+        lines.append(
+            f"\t{{ {rid}, {poi_id}, {c_know_mask(grants_mask)}, "
+            f"{c_str(title)}, {c_str(rtxt)}, {c_str(ptxt)} }},"
+        )
     lines.append("};")
     lines.append(f"#define PD15_RUMOR_COUNT {len(wd.KRELL_RUMORS)}")
     lines.append("")
@@ -76,8 +90,8 @@ def main() -> None:
     out_path = ROOT / "engine" / "src" / "uqm" / "pd15_world_data.inc"
     out_path.write_text("\n".join(lines), encoding="utf-8")
     total_words = (
-        sum(len((lbl + " " + rep).split()) for _, _, lbl, rep in wd.FACTION_GOSSIP)
-        + sum(len((t + " " + r + " " + p).split()) for _, t, _, r, p in wd.KRELL_RUMORS)
+        sum(len((ol + " " + kl + " " + rep).split()) for _, _, _, _, _, ol, kl, rep in wd.FACTION_GOSSIP)
+        + sum(len((t + " " + r + " " + p).split()) for _, t, _, _, r, p in wd.KRELL_RUMORS)
         + sum(len((t + " " + r).split()) for _, _, _, _, _, _, _, _, t, r, _ in wd.FRONTIER_SITES)
         + sum(len((d + " " + b).split()) for _, d, b in wd.BIOME_SURVEYS)
     )

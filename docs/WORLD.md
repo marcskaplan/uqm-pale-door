@@ -211,10 +211,10 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 - **What They Fear:** Unlicensed high-Echo Precursor hulls waking the Stillness — and anyone tampering with their mechanical abacus rods.
 - **Internal Schism:** Mobile **Tally Acoustic Auditors** (roaming HyperSpace inspection units) vs. stationary **Tally Census Obelisks** (like Epsilon Motesong I) quietly tallying dimmed First-Hush stars.
 - **Named Individual & Personal Want:** **Tally Auditor Unit 07** — deeply proud of beating the Lattice Architects' twenty-million-facet prism array with brass beads; secretly respects Factor Krag's two fuel barges that broke the Schism embargo to rescue Mycelid seed-ships.
-- **Secret:** Grants **permanent safe passage** (plus RU stipends/bounties) to captains who run a Low-Echo Stealth Hull (`Echo <= 3`) or recover the Concord of Five Lamps Bronze Charter at **Gamma Braidstar I (`492.3, 29.4`)** — zero forced combat!
+- **Secret:** Grants **tariff-free / permanent safe passage** to captains who run a Low-Echo Stealth Hull (`Echo <= 3`) or recover the Concord of Five Lamps Bronze Charter at **Gamma Braidstar I (`492.3, 29.4`)** — zero forced combat! Its Archive Query menu also unlocks questions dynamically only as you encounter or hear about the Lattice Architects, Factor Krag, or the First Hush.
 - **Quirk / Dry Humor:** Clicks mechanical abacus beads while issuing polite five-thousand-year-old harbor citations (*"Audit Case 44-B: Factor Krag still owes five millennia of compound late fees."*).
 - **Opinions of Others:**
-  - *Ally:* **Mycelid Chorus & Quiet Captains** — rewards whisper-clean `Echo <= 3` hulls with a `+250 RU` Conservation Stipend.
+  - *Ally:* **Mycelid Chorus & Quiet Captains** — grants whisper-clean `Echo <= 3` hulls immediate tariff-free transit and frontier survey tips.
   - *Rival:* **Lattice Architects** — *"Our clicking brass beads still beat their crystal prisms by 0.04 percent!"*
   - *Unreliable Misconception:* Treats the 5,000-year-dead Concord of Five Lamps as merely *"experiencing a minor administrative recess."*
 
