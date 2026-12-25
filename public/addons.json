@@ -11,10 +11,10 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.27.1 \u2014 World Depth Audit Hotfix (Save Persistence, Voiced Openers & Lore Polish)",
+    "name": "Beyond the Pale Door v0.27.2 \u2014 Audit Follow-Ups (Per-Topic Gossip Saves, Laleel Ordering, Brightdoor Timeline & Mycelid Rhyme)",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=43",
-    "packVersion": 43,
+    "url": "/assets/pale-door.uqm?v=44",
+    "packVersion": 44,
     "sizeBytes": 16271178,
     "required": true
   },
@@ -38,11 +38,11 @@
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.27.1 \u2014 19-Race Neural AI Spoken Voice Pack (+ Per-Faction Gossip & Reactive Greetings)",
+    "name": "Beyond the Pale Door v0.27.2 \u2014 19-Race Neural AI Spoken Voice Pack (+ Rhyming Mycelid React & Per-Faction Openers)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=22",
-    "packVersion": 22,
-    "sizeBytes": 56904755,
+    "url": "/assets/pale-door-voices.uqm?v=23",
+    "packVersion": 23,
+    "sizeBytes": 56914920,
     "required": false
   },
   "addons": [

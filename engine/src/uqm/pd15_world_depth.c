@@ -68,13 +68,14 @@ typedef struct {
 
 #include "pd15_world_data.inc"
 
-/* Persistent bit layout inside rev 10 PD15_FLAGS (32-bit):
- *   bits 0..11  (12 bits): Krell Rumors heard mask
- *   bits 12..30 (19 bits): Explicit PD15_KNOW_* campaign knowledge mask
- *   bit  31     (1 bit):   Spare
- * Sites 0..31 live in PD15_SITES_LO (32 bits), sites 32..55 in PD15_SITES_HI (24 bits).
- * Gossip count lives in PD15_GOSSIP_COUNT (8 bits).
- * Once-only reactive greeting bits live in PD15_REACT_FLAGS (32 bits).
+/* Persistent bit layout inside rev 10/11 PD15_* states:
+ *   PD15_FLAGS (32-bit):
+ *     bits 0..11  (12 bits): Krell Rumors heard mask
+ *     bits 12..30 (19 bits): Explicit PD15_KNOW_* campaign knowledge mask
+ *     bit  31     (1 bit):   Spare
+ *   Sites 0..31 live in PD15_SITES_LO (32 bits), sites 32..55 in PD15_SITES_HI (24 bits).
+ *   Per-topic gossip heard bits 0..31 live in PD15_GOSSIP_LO (32 bits), bits 32..55 in PD15_GOSSIP_HI (24 bits).
+ *   Once-only reactive greeting bits live in PD15_REACT_FLAGS (32 bits).
  */
 #define PD15_RUMOR_MASK_BITS   0x00000FFFu
 #define PD15_KNOW_SHIFT        12u
@@ -261,6 +262,35 @@ PD15_IsSiteDiscovered (int siteId)
 	return ((GET_GAME_STATE (PD15_SITES_HI) & (1u << (unsigned)(siteId - 32))) != 0u);
 }
 
+static void
+pd15_mark_gossip_heard (int gossipIdx)
+{
+	if (gossipIdx < 0 || gossipIdx >= 56)
+		return;
+	if (gossipIdx < 32)
+	{
+		DWORD lo = GET_GAME_STATE (PD15_GOSSIP_LO);
+		lo |= (1u << (unsigned)gossipIdx);
+		SET_GAME_STATE (PD15_GOSSIP_LO, lo);
+	}
+	else
+	{
+		DWORD hi = GET_GAME_STATE (PD15_GOSSIP_HI);
+		hi |= (1u << (unsigned)(gossipIdx - 32));
+		SET_GAME_STATE (PD15_GOSSIP_HI, hi & 0x00FFFFFFu);
+	}
+}
+
+BOOLEAN
+PD15_IsGossipHeard (int gossipIdx)
+{
+	if (gossipIdx < 0 || gossipIdx >= 56)
+		return FALSE;
+	if (gossipIdx < 32)
+		return ((GET_GAME_STATE (PD15_GOSSIP_LO) & (1u << (unsigned)gossipIdx)) != 0u);
+	return ((GET_GAME_STATE (PD15_GOSSIP_HI) & (1u << (unsigned)(gossipIdx - 32))) != 0u);
+}
+
 DWORD
 PD15_GetSiteMaskLo (void)
 {
@@ -271,6 +301,18 @@ DWORD
 PD15_GetSiteMaskHi (void)
 {
 	return GET_GAME_STATE (PD15_SITES_HI) & 0x00FFFFFFu;
+}
+
+DWORD
+PD15_GetGossipMaskLo (void)
+{
+	return GET_GAME_STATE (PD15_GOSSIP_LO);
+}
+
+DWORD
+PD15_GetGossipMaskHi (void)
+{
+	return GET_GAME_STATE (PD15_GOSSIP_HI) & 0x00FFFFFFu;
 }
 
 DWORD
@@ -312,7 +354,13 @@ PD15_GetPoisFound (void)
 int
 PD15_GetGossipHeardCount (void)
 {
-	return (int)(GET_GAME_STATE (PD15_GOSSIP_COUNT) & 0xFFu);
+	int i, n = 0;
+	for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
+	{
+		if (PD15_IsGossipHeard (i))
+			++n;
+	}
+	return n;
 }
 
 int
@@ -488,15 +536,6 @@ PD15_RebuildLeadsFromState (void)
 {
 	int i;
 	DWORD rmask = PD15_GetRumorMask ();
-	unsigned int knowMask = PD15_GetKnowledgeMask ();
-	int gossipCount = PD15_GetGossipHeardCount ();
-	static const unsigned int facKnowBit[PD15_FAC_COUNT] = {
-		PD15_KNOW_ARILOU, PD15_KNOW_MELNORME, PD15_KNOW_SPATHI,
-		PD15_KNOW_DRUUGE, PD15_KNOW_UTWIG, PD15_KNOW_SUPOX,
-		PD15_KNOW_UMGAH, PD15_KNOW_CHMMR, PD15_KNOW_SYREEN,
-		PD15_KNOW_URQUAN, PD15_KNOW_KOHRAH, PD15_KNOW_ORZ,
-		PD15_KNOW_TAALO, PD15_KNOW_PRECURSOR,
-	};
 
 	g_pd15_lead_count = 0;
 	g_pd15_leads_rebuilt = TRUE;
@@ -523,20 +562,14 @@ PD15_RebuildLeadsFromState (void)
 		}
 	}
 
-	/* 3. Re-pin coordinate leads from heard gossip topics of met factions */
-	if (gossipCount > 0)
+	/* 3. Re-pin coordinate leads ONLY from gossip topics the Captain actually asked */
+	for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
 	{
-		for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
+		const PD15GossipEntry *ge = &g_pd15_gossip[i];
+		if (PD15_IsGossipHeard (i) && ge->fac >= 0 && ge->fac < PD15_FAC_COUNT)
 		{
-			const PD15GossipEntry *ge = &g_pd15_gossip[i];
-			if (ge->fac >= 0 && ge->fac < PD15_FAC_COUNT
-					&& (knowMask & facKnowBit[ge->fac]) != 0u
-					&& ge->grantsMask != 0u
-					&& (knowMask & ge->grantsMask) == ge->grantsMask)
-			{
-				pd15_scan_and_pin_leads_internal (ge->reply,
-						g_pd15_fac_name[ge->fac], TRUE);
-			}
+			pd15_scan_and_pin_leads_internal (ge->reply,
+					g_pd15_fac_name[ge->fac], TRUE);
 		}
 	}
 }
@@ -649,9 +682,7 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 			if (g_pd15_gossip[i].fac == g_pd15_active_fac
 					&& g_pd15_gossip[i].topicIdx == tidx)
 			{
-				DWORD gc = GET_GAME_STATE (PD15_GOSSIP_COUNT);
-				if (gc < 255u)
-					SET_GAME_STATE (PD15_GOSSIP_COUNT, gc + 1u);
+				pd15_mark_gossip_heard (i);
 				PD15_GrantKnowledge (g_pd15_gossip[i].grantsMask);
 				PD15_ScanAndPinLeads (g_pd15_gossip[i].reply,
 						g_pd15_fac_name[g_pd15_active_fac]);
@@ -779,7 +810,12 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 	{
 		if (g_pd15_reacts[i].id == reactId)
 		{
-			SET_GAME_STATE (PD15_REACT_FLAGS, reactMask | (1u << (unsigned)reactId));
+			DWORD newMask = reactMask | (1u << (unsigned)reactId);
+			/* When Laleel reports Tier 3 silence (react 11), supersede older Tier 2
+			 * convoy news (react 14) so she never reports smaller news backwards later. */
+			if (reactId == 11)
+				newMask |= (1u << 14);
+			SET_GAME_STATE (PD15_REACT_FLAGS, newMask);
 			snprintf (trackBuf, sizeof trackBuf,
 					"addons/pale-door-voices/base/comm/pd15/react_%02d.ogg", reactId);
 			PD15_SpeakTrack (trackBuf, g_pd15_reacts[i].text);

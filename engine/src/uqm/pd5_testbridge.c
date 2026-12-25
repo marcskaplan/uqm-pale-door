@@ -565,6 +565,7 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos,
 			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,"
 			"\"knowledgeMask\":%u,\"leadCount\":%d,\"pd15SiteMaskLo\":%u,\"pd15SiteMaskHi\":%u,"
+			"\"pd15GossipMaskLo\":%u,\"pd15GossipMaskHi\":%u,"
 			"\"pd15RumorMask\":%u,\"pd15ReactMask\":%u,\"lastSaveOk\":%d,\"lastLoadOk\":%d,\"lastMirrorBark\":",
 			PD15_GetLoreTrailsFound (),
 			PD15_GetPoisFound (),
@@ -574,6 +575,8 @@ refresh_json_snapshot (void)
 			PD15_GetStarLeadCount (),
 			(unsigned)PD15_GetSiteMaskLo (),
 			(unsigned)PD15_GetSiteMaskHi (),
+			(unsigned)PD15_GetGossipMaskLo (),
+			(unsigned)PD15_GetGossipMaskHi (),
 			(unsigned)PD15_GetRumorMask (),
 			(unsigned)PD15_GetReactMask (),
 			g_last_save_ok,

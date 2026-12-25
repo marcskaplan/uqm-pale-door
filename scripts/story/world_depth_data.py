@@ -115,8 +115,8 @@ REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
      "Grave ledger updates from the rim, Captain: three more outer colonies ceased broadcasting "
      "overnight, and Choir-Refugee freighters are jamming every supergiant lane."),
     (13, "supox",
-     "Three more outer lanterns faded into frost tonight, Captain. Refugees crowd the warm core "
-     "lanes, clutching half-remembered songs before the cold can take their names."),
+     "Three more outer lanterns faded into frost tonight, and refugee ships crowd inward seeking warmth and light. "
+     "Their crews clutch half-remembered songs beside our greening dome, so winter cannot steal their names before they find a home."),
     (14, "arilou",
      "The Choir-Refugee Convoy just crossed our inner patrol line ahead of the spreading frost. "
      "I opened our spare berths, though The Lantern was never built to shelter a whole frontier."),
@@ -835,11 +835,12 @@ FRONTIER_SITES: list[tuple[int, int, int, int, str, int, int, int, str, str, int
      "WATCHMAN'S NOTES III: THE CRASHED ARILOU SKIFF",
      "WATCHMAN'S OFF-LEDGER NOTES -- ENTRY 3 OF 4\n"
      "LOCATION: BRIGHTDOOR I (CRASHED ARILOU SKIFF)\n\n"
-     "A SILVER ARILOU SKIFF LIES HALF-SUBMERGED IN GOLDEN RESIN HAZE -- ITS BLACK BOX ALREADY\n"
-     "CRACKED OPEN ONCE BY CHIEF VANCE'S TEAM DURING THE FIRST HUSH:\n"
+     "A 300-YEAR-OLD ARILOU SKIFF LIES HALF-SUBMERGED IN GOLDEN RESIN HAZE -- ITS FIRST-HUSH\n"
+     "BLACK BOX CRACKED OPEN LONG AGO BY CHIEF VANCE'S TEAM:\n"
      "'COUNCIL DETECTED THE FIRST-HUSH SURGE WEEKS EARLY AND CHOSE NOT TO WARN THOSE FOURTEEN\n"
-     "OUTER STARS, FEARING A LOUD EVACUATION WOULD WAKE MORE OF BELOW. NOW FIVE EARTH YEARS AGO\n"
-     "OUR CRATERIS MONITOR SPIKED AGAIN, AND WARDEN 04 STAMPED IT ORDER 44-NULL.'\n\n"
+     "OUTER STARS, FEARING A LOUD EVACUATION WOULD WAKE MORE OF BELOW.'\n\n"
+     "TAPED TO THE HULL IS A FRESH NOTE LEFT FIVE EARTH YEARS AGO BY YOUNG SCOUT LIRA:\n"
+     "'OUR CRATERIS MONITOR JUST SPIKED AGAIN, AND WARDEN 04 STAMPED IT ORDER 44-NULL.'\n\n"
      "FINAL DEAD-DROP: ALPHA MIRRORGAP (14.6, 95.5).",
      250),
     (8, 146, 955, 1, "Alpha Mirrorgap", 1, 5, 4,
