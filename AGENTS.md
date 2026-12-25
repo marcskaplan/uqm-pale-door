@@ -80,3 +80,10 @@ gdrive mutate upload /tmp/Pale_Door_v<PACK_VERSION>_<YYYY-MM-DD>.mp4 --parent 1X
 
 `scripts/generate-walkthrough-video.py` automatically reads the latest `packVersion`, RMP overrides, bespoke story counts, rotating ship sprites, animated `55x30` combat captains, and portraits from the repo.
 
+For a continuous, real-time 30 fps `1280×960` MegaMod HD live gameplay video with synced `48 kHz` stereo music, SFX, and 19 Neural AI voices (zero-stutter `Xvfb` + `ffmpeg x11grab` + audio-only Opus pipeline):
+
+```bash
+# Requires Xvfb, Playwright Chromium, ffmpeg, and Pillow (runs strictly one browser at a time)
+python3 scripts/record-realtime-playthrough.py --clip all --out /tmp/Pale_Door_v<PACK_VERSION>_RealTime_Playthrough_<YYYY-MM-DD>.mp4
+gdrive mutate upload /tmp/Pale_Door_v<PACK_VERSION>_RealTime_Playthrough_<YYYY-MM-DD>.mp4 --parent 1XgjKatjgQn4K4JbsEWkO9LPaoFb_K-ol
+```
