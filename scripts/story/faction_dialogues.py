@@ -192,7 +192,7 @@ SUPOX_OVERRIDES = {
         "A living mind un-touched by the Numbness! How rare, how loud, how fragrant with memory!"
     ),
     "NEUTRAL_HOMEWORLD_HELLO_1": (
-        "Welcome to Spore-Heart, star-traveler! Our memory-forest remembers ten thousand seasons\n"
+        "Welcome to Cunning I, star-traveler! Our memory-forest remembers ten thousand seasons\n"
         "of the Pale Drift -- though the Bleed is poisoning our outer roots."
     ),
     "NEUTRAL_HOMEWORLD_HELLO_2": (

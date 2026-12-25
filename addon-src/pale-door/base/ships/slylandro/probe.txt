@@ -1,49 +1,49 @@
 #(Slylandro)
-Drift Relay
+The Tally
 #(Slylandro)
-Drift Relay
+The Tally
 #(Slylan.)
-Relay
+Tally
 #(Probe)
-Relay Drone
+Tally Auditor
 #(Probe)
-Drone
+Auditor
 #(2418-B)
-BEACON-01
+TALLY-07
 #(2418-B)
-BEACON-02
+TALLY-08
 #(2418-B)
-BEACON-03
+TALLY-09
 #(2418-B)
-BEACON-04
+TALLY-10
 #(2418-B)
-BEACON-05
+TALLY-11
 #(2418-B)
-BEACON-06
+TALLY-12
 #(2418-B)
-BEACON-07
+TALLY-13
 #(2418-B)
-BEACON-08
+TALLY-14
 #(2418-B)
-BEACON-09
+TALLY-15
 #(2418-B)
-BEACON-10
+TALLY-16
 #(2418-B)
-BEACON-11
+TALLY-17
 #(2418-B)
-BEACON-12
+TALLY-18
 #(2418-B)
-BEACON-13
+TALLY-19
 #(2418-B)
-BEACON-14
+TALLY-20
 #(2418-B)
-BEACON-15
+TALLY-21
 #(2418-B)
-BEACON-16
+TALLY-22
 #(SLYLANDRO)
-DRIFT
+CONCORD
 #(PROBE)
-RELAY
+TALLY
 #(Desc)
-Hexagonal survey beacon.
-Arc-lightning & auto-pivot.
+Concord acoustic auditor.
+Arc-dampener & auto-pivot.

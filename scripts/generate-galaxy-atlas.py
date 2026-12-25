@@ -119,7 +119,7 @@ PLOT_META = {
     36: ("plot",    "Veshari Bell-Spire",    "Veshari Conclave — Harmonic Core",
          "Home of the crystalline Veshari bell-makers guarding the Harmonic Core.",
          "Main Objective · Harmonic Core"),
-    37: ("faction", "Mycelid Spore-Heart (Hushed)", "Mycelid Chorus — Hushed by Stillness",
+    37: ("faction", "Mycelid Homeworld (Frozen)", "Mycelid Chorus — Frozen by Stillness",
          "Starts visibly dimmed beneath a Stillness frost-veil! Break the hush from orbit with any living resonance (Taalo Stone, Veshari Harmonic Chord, Inverted Static Lullaby, or 2+ Requiems) to rekindle Cunning's green sun.",
          "Rescue Quest · Fleet Ally & -1 Echo"),
     38: ("faction", "Exile Wing-Clans",      "Frontier Wing-Clans",
@@ -366,6 +366,19 @@ def enrich_atlas(raw):
                 rich_list = [pt for pt in planets if pt in RICH_TYPES]
                 role = f"Rich Frontier System ({', '.join(rich_list[:2])})"
 
+        # v0.27 World Depth: badge all 56 Authored Frontier Sites (5 Lore Trails + 36 POIs)
+        from story import world_depth_data as _wd
+        _site_map = {(ux, uy): (sid, p_i, kind, tid, ch, ttl, ru)
+                     for sid, ux, uy, p_i, _, kind, tid, ch, ttl, _, ru in _wd.FRONTIER_SITES}
+        if (x, y) in _site_map:
+            sid, p_i, kind, tid, ch, ttl, ru = _site_map[(x, y)]
+            kind_lbl = f"Lore Trail {tid} · Ch. {ch}/4" if kind == 1 else "Frontier Point of Interest"
+            role = f"{kind_lbl}: {ttl}"
+            extra_n = f"Authored landing anomaly on Planet {p_i + 1} ({ttl})."
+            notes = f"{notes} {extra_n}".strip() if notes else extra_n
+            if not reward:
+                reward = f"Land & scan surface signal: +{ru} RU + World Archive Entry"
+
         enriched.append({
             "idx": int(s["idx"]),
             "name": s["name"],
@@ -388,7 +401,7 @@ def enrich_atlas(raw):
         })
 
     return {
-        "edition": "Beyond the Pale Door v0.22 — Tactical StarMap & Long-Range Scanner",
+        "edition": "Beyond the Pale Door v0.27 — World Bible, Gossip Network & 56 Authored Frontier Sites",
         "seed": 215908,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "counts": counts,

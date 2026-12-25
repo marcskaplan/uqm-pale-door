@@ -1951,7 +1951,15 @@
         ? capParts.join(' · ')
         : 'Empty stellar orbit — no planetary bodies';
 
+      const liveLead = (liveNav && Array.isArray(liveNav.leads))
+        ? liveNav.leads.find(ld => ld.idx === s.idx)
+        : null;
+      const leadBanner = liveLead
+        ? `<div class="lrs-planet-row" style="cursor:default;border-color:rgba(253,224,71,0.55);background:rgba(253,224,71,0.10);color:#fde047;"><span><strong>&#9733; MAP LEAD: ${liveLead.label}</strong></span><span style="font-size:10px;">FROM ${liveLead.source}</span></div>`
+        : '';
+
       const sensorBanner = [
+        leadBanner,
         hasAnom && mystery
           ? `<div class="lrs-planet-row" style="cursor:default;border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.08);color:#fde68a;"><span><strong>&#9888; Planetary Anomaly Detected</strong></span><span style="font-size:10px;">VISIT TO CLASSIFY</span></div>`
           : '',

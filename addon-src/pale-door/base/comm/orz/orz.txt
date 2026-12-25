@@ -40,16 +40,23 @@ Do you want to *squirt* bright static into the Pale Drift?
 It makes the *Quiet Neighbor* itch so nicely!
 
 #(ALLIED_SPACE_HELLO_1)	orz-007.ogg
-Hello *loud friend*! Still making *glorious static* against the *Quiet Neighbor*?
+Oh! Hello *shiny camper*! Did you bring *pretty bells* or *grumpy Vance* today?
+Always *grumpy Vance* asking about old *Androsynth parties*!
+Why can humans never enjoy a simple *folding game* without checking the *guest list*?
 
 #(ALLIED_SPACE_HELLO_2)	orz-008.ogg
-Happy *dancing* in the Pale Drift! Let us *poke* some *Void-Shards* together!
+Haha! We waved at *Trader Krell* yesterday! Very funny *merchant-stack*!
+Look closely at his glowing robe next time — Orz are almost *certain* he is three tiny Melnorme standing
+on each other's shoulders so they can carry a bigger *credit ledger*!
 
 #(ALLIED_SPACE_HELLO_3)	orz-009.ogg
 Your *<% state.sis.getShipName() %>* hums like a *bright bell*! Even *Below* can hear it!
 
 #(ALLIED_SPACE_HELLO_4)	orz-010.ogg
-Watch out for *Still Zones*, silly friend -- too *flat*, not enough *party*!
+Shhh! Keep your *heavy boots* light when hopping *QuasiSpace puddles*, *camper*!
+The *Undertow Court* lives in the swirly eddies and gets *very snooty* when *little blue Arilou cousins*
+splash through without paying *eddy-tolls*! Sometimes Orz steer Arilou skiffs right into their tollbooths
+just to watch the *fancy hats* wobble!
 
 #(whats_up_ally)
 Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling Reef?
@@ -195,7 +202,7 @@ Keep your dimensional tricks away from <% state.sis.getShipName() %> or we open 
 Oh, *grumpy fish*! Only *sick bubbles* threaten a *party*! We should *play* harder!
 
 #(hostile_2)
-Cut the gibberish, Orz. Tell us where the Taalo Resonance Stone is or stand aside.
+Cut the gibberish, Orz. Tell us what you are hiding in this Drift or stand aside.
 
 #(HOSTILITY_IS_BAD_2)	orz-034.ogg
 *Extra prickly campers* need *special dancing* to loosen their hull-plates! Party time!
@@ -347,7 +354,7 @@ sock and spoils the *happy party*!
 I *smell* bright static! Welcome back to the *Ward Playground*, *happy campers*!
 
 #(demand_to_land)
-Stand aside, Orz -- we're landing on this world to commune with the sleeping Taalo.
+Stand aside, Orz -- we are landing on this world whether you like it or not.
 
 #(NO_DEMAND)	orz-059.ogg
 NNNNgggggaaahhhhh!!!!!! *Demanding* is *maximum frumple*!!
@@ -381,7 +388,7 @@ This reef belongs to *Orz*! Go away to <% comm.getStarName("Alpha Ephemeris", "o
 before we *pinch* your hull!
 
 #(may_we_land)
-Would you mind if we sent a lander down to study the Taalo Resonance Stone?
+Would you mind if we sent a lander down to survey the anomalies on this world?
 
 #(SURE_LAND)	orz-065.ogg
 YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!

@@ -1079,7 +1079,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v49';
+const WASM_BUILD_TAG = 'v56';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -1832,14 +1832,14 @@ function renderExpeditionHud(navOverride = null, force = false) {
     const accordReady = Boolean(n.precursorMet) && Boolean(n.taaloUrquanHealed) && Boolean(n.mirrorAllied) && silence <= 6;
     const leads = [
       { label: n.mycelidFreed ? 'Cunning Freed ✓ (-1 Echo)' : 'Cunning: Hushed (Mycelids)', done: Boolean(n.mycelidFreed) },
-      { label: `Footprints ${n.mirrorClues || 0}/5 (StarMap F)`, done: (n.mirrorClues || 0) >= 3 || Boolean(n.mirrorAllied) },
+      { label: `Mirror Clues ${n.mirrorClues || 0}/5 (StarMap F)`, done: (n.mirrorClues || 0) >= 3 || Boolean(n.mirrorAllied) },
       { label: n.mirrorAllied ? 'Mirror Wingman ✓' : 'Mirror Wingman', done: Boolean(n.mirrorAllied) },
       { label: n.taaloMet ? 'Living Taalo ✓' : 'Living Taalo', done: Boolean(n.taaloMet) },
       { label: n.taaloUrquanHealed ? 'Taalo–Ur-Quan Healed ✓' : (n.penitentSnuck ? 'Cordon Snuck ✓' : 'Taalo–Ur-Quan'), done: Boolean(n.taaloUrquanHealed) || Boolean(n.penitentSnuck) },
       { label: n.precursorMet ? 'Archon Vael-Orr ✓' : 'Last Precursor', done: Boolean(n.precursorMet) },
       { label: n.jammerDecoded ? 'Jammer Decoded ✓' : 'Static Jammer', done: Boolean(n.jammerDecoded) },
       { label: n.laleelRelicShown ? 'Laleel Signet ✓' : 'Laleel Signet', done: Boolean(n.laleelRelicShown) },
-      { label: `Accord: Vael${n.precursorMet ? '✓' : '✗'} Taalo${n.taaloUrquanHealed ? '✓' : '✗'} Mir${n.mirrorAllied ? '✓' : '✗'} Sil ${silence}/6`, done: accordReady },
+      { label: `Accord: Precursor${n.precursorMet ? '✓' : '✗'} Taalo${n.taaloUrquanHealed ? '✓' : '✗'} Mirror${n.mirrorAllied ? '✓' : '✗'} · Dark ${silence}/6`, done: accordReady },
     ];
     els.hudLeadsGrid.innerHTML = leads
       .map((l) => `<span class="exp-lead-pill ${l.done ? 'done' : ''}">${escapeHtml(l.label)}</span>`)
@@ -3042,6 +3042,7 @@ function setupAutotestBridge(mod) {
     STARMAP_ACTION: 29,
     SIM_RIFT_JUMP: 30,
     START_TETHER: 31,
+    WARP_FRONTIER_SITE: 32,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -3133,6 +3134,7 @@ function setupAutotestBridge(mod) {
     starmapAction: (action, arg = 0) => exec(TCMD.STARMAP_ACTION, action, arg),
     simRiftJump: (isUnderSpace = 0) => exec(TCMD.SIM_RIFT_JUMP, isUnderSpace),
     startTether: (tetherId = 1) => exec(TCMD.START_TETHER, tetherId),
+    warpFrontierSite: (siteIdx = 0) => exec(TCMD.WARP_FRONTIER_SITE, siteIdx),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;

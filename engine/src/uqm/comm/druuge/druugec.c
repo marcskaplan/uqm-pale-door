@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -578,6 +579,7 @@ TradeWorld (RESPONSE_REF R)
 		Response (want_to_buy, Buy);
 	else
 		Response (want_to_buy, ExplainSlaveTrade);
+	PD15_OfferGossip (PD15_FAC_DRUUGE, TradeWorld);
 	Response (bye, ExitConversation);
 }
 
@@ -643,6 +645,7 @@ Space (RESPONSE_REF R)
 	{
 		Response (whats_up_in_space, Space);
 	}
+	PD15_OfferGossip (PD15_FAC_DRUUGE, Space);
 	Response (bye, ExitConversation);
 }
 
@@ -758,6 +761,7 @@ Intro (void)
 			SET_GAME_STATE (SCANNED_SPAWNER, 1);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_DRUUGE);
 		TradeWorld ((RESPONSE_REF)0);
 	}
 	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
@@ -770,6 +774,7 @@ Intro (void)
 			SET_GAME_STATE (BOMB_VISITS, 1);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_DRUUGE);
 		BombAmbush ((RESPONSE_REF)0);
 	}
 	else if (GET_GAME_STATE (ATTACKED_DRUUGE))
@@ -852,6 +857,7 @@ Intro (void)
 			}
 			SET_GAME_STATE (DRUUGE_VISITS, NumVisits);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_DRUUGE);
 			Space ((RESPONSE_REF)0);
 		}
 	}

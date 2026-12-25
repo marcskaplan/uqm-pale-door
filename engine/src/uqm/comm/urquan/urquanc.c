@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/build.h"
@@ -249,6 +250,7 @@ UrquanHypno (RESPONSE_REF R)
 		if (PHRASE_ENABLED (what_about_2_weeks))
 			Response (what_about_2_weeks, UrquanHypno);
 		Response (compulsion, MentionCompulsion);
+		PD15_OfferGossip (PD15_FAC_URQUAN, UrquanHypno);
 		Response (bye_init_hypno, CombatIsInevitable);
 	}
 	else
@@ -387,6 +389,7 @@ NormalUrquan (RESPONSE_REF R)
 						"[Stealth Attempt - Echo %d, TOO LOUD] Try to slip past their blockade without Taalo proof.", echo);
 			DoResponsePhrase (PD14_R_STEALTH_SLIP, NormalUrquan, pd14_lbl_stealth_slip);
 		}
+		PD15_OfferGossip (PD15_FAC_URQUAN, NormalUrquan);
 		Response (you_must_surrender, CombatIsInevitable);
 		if (GET_GAME_STATE (KNOW_URQUAN_STORY) == 1 || hasTaaloProof)
 		{
@@ -546,6 +549,7 @@ Intro (void)
 	else if (GET_GAME_STATE (PLAYER_HYPNOTIZED))
 	{
 		SetCommIntroMode (CIM_FADE_IN_SCREEN, ONE_SECOND * 5);
+		PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
 		UrquanHypno ((RESPONSE_REF)0);
 	}
 	else
@@ -580,6 +584,7 @@ Intro (void)
 			PD8_SET (PD8_MIRROR_CALM_TALK);
 			SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
 			NPCPhrase (INIT_FLEE_HUMAN);
+			PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
 			LoserUrquan ((RESPONSE_REF)0);
 		}
 		else if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
@@ -616,6 +621,7 @@ Intro (void)
 						break;
 				}
 
+				PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
 				NormalUrquan ((RESPONSE_REF)0);
 			}
 			else
@@ -624,6 +630,7 @@ Intro (void)
 				{
 					case 0:
 						NPCPhrase (INIT_FLEE_HUMAN);
+						PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
 						LoserUrquan ((RESPONSE_REF)0);
 						break;
 					case 1:

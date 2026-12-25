@@ -54,6 +54,11 @@ Hold on -- you still haven't told me the whole story. How did a rebuilt
 Earth Precursor flagship cross all this way into the Pale Drift? Did the
 Arilou finally open their door on purpose -- and what do you want from a
 handful of haunted Androsynth refugees?
+My engineers cope with dimensional horror the old university way: we name every leaking anomaly after our
+worst thesis advisors. The violet eddy off bay four is Professor Halvorsen.
+Factor Krag is loud, greedy, and serves battery-acid coffee, yet his Korrak barges are the sole reason our
+Siphon coolant pumps still have gaskets — which is more help than we ever got from the Orz, whose cheerful
+'happy camper' chatter stops the second you ask where the rest of our Androsynth fleet went.
 
 #(we_here_to_help)
 We're here to seal the Threshold, stop the Stillness, and bring every exile home to Sol!
@@ -98,6 +103,12 @@ Vance, have your sensors ever logged anomalous 'Deep Spore' punctures in the Dri
 Wait... yes. Decades ago our deep-crust probes intercepted bizarre, rhythmic broadcasts
 from corrupted volcanic colonies -- rambling about 'Deep Children' and 'Spears of Light.'
 We dismissed it as Bleed-warped static at the time. Why do you bring that up now?
+Off the record, Captain: during the First Hush our station salvaged a black box from a crashed Arilou
+watch-skiff far off the Lantern's official patrol grid.
+The telemetry proved the Arilou knew about Under-Space — and about an ancient Precursor Anchor named
+Vael-Orr — long before your ship crossed the seam.
+Half my staff suspects Caretaker Laleel is actually an antique Precursor hologram running a very
+convincing boarding house.
 
 #(mycons_involved)
 What if those corrupted deep-crust spores shattered your first Drift refuge?

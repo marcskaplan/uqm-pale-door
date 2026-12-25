@@ -19,6 +19,8 @@
 #include "planets.h"
 #include "../colors.h"
 #include "../setup.h"
+#include "../globdata.h"
+#include "../starmap.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/graphics/drawable.h"
 #include "libs/mathlib.h"
@@ -136,6 +138,60 @@ DrawPlanetSphere (int x, int y, bool back)
 		else
 			DrawStamp (&s);
 	}
+
+	/* Pale Drift v0.27: Physical Stillness Frost-Veil dome on hushed worlds
+	 * and cold violet eclipse halo on dimmed dead stars!
+	 * Only draw when back==true (orbital view/rotation) so ZoomInPlanetSphere
+	 * does not leave oval smear trails across the starfield. */
+	if (back && CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr)
+			&& rotheight > 0)
+	{
+		int r = (rotheight >> 1) + RES_SCALE (2);
+		DRECT dr;
+
+		/* Outer cold-violet stasis barrier */
+		dr.corner.x = x - (r + RES_SCALE (2));
+		dr.corner.y = y - (r + RES_SCALE (2));
+		dr.extent.width = (r + RES_SCALE (2)) * 2;
+		dr.extent.height = (r + RES_SCALE (2)) * 2;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+		DrawOval (&dr, 0, IS_HD);
+
+		/* Crisp ice-cyan frost-glass shell */
+		dr.corner.x = x - r;
+		dr.corner.y = y - r;
+		dr.extent.width = r * 2;
+		dr.extent.height = r * 2;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA5, 0xF3, 0xFC, 0xFF));
+		DrawOval (&dr, 0, IS_HD);
+
+		/* Crystalline containment meridian & equator arcs across the frozen sphere */
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+		dr.corner.x = x - (r >> 1);
+		dr.corner.y = y - r;
+		dr.extent.width = r;
+		dr.extent.height = r * 2;
+		DrawOval (&dr, RES_BOOL (1, 3), FALSE);
+
+		dr.corner.x = x - r;
+		dr.corner.y = y - (r >> 1);
+		dr.extent.width = r * 2;
+		dr.extent.height = r;
+		DrawOval (&dr, RES_BOOL (1, 3), FALSE);
+	}
+	else if (back && CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)
+			&& rotheight > 0)
+	{
+		int r = (rotheight >> 1) + RES_SCALE (1);
+		DRECT dr;
+		dr.corner.x = x - r;
+		dr.corner.y = y - r;
+		dr.extent.width = r * 2;
+		dr.extent.height = r * 2;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7C, 0x3A, 0xED, 0xFF));
+		DrawOval (&dr, 0, IS_HD);
+	}
+
 	UnbatchGraphics ();
 }
 

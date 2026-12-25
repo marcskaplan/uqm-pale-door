@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/lua/luacomm.h"
@@ -226,6 +227,7 @@ PkunkAngry (RESPONSE_REF R)
 		Response (why_insults, PkunkAngry);
 	if (PHRASE_ENABLED (what_about_you))
 		Response (what_about_you, PkunkAngry);
+	PD15_OfferGossip (PD15_FAC_PKUNK, PkunkAngry);
 	Response (bye_angry, ExitConversation);
 }
 
@@ -597,6 +599,7 @@ PkunkHome (RESPONSE_REF R)
 			Response (what_about_ilwrath, PkunkHome);
 		}
 	}
+	PD15_OfferGossip (PD15_FAC_PKUNK, PkunkHome);
 	Response (bye_friendly, ExitConversation);
 }
 
@@ -713,6 +716,7 @@ PkunkFriendlySpace (RESPONSE_REF R)
 		Response (how_goes_war, PkunkFriendlySpace);
 	if (PHRASE_ENABLED (tell_my_fortune))
 		Response (tell_my_fortune, PkunkFriendlySpace);
+	PD15_OfferGossip (PD15_FAC_PKUNK, PkunkFriendlySpace);
 	Response (friendly_bye_space, ExitConversation);
 }
 
@@ -777,6 +781,7 @@ PkunkNeutralSpace (RESPONSE_REF R)
 	}
 	if (PHRASE_ENABLED (whats_up_neutral))
 		Response (whats_up_neutral, PkunkNeutralSpace);
+	PD15_OfferGossip (PD15_FAC_PKUNK, PkunkNeutralSpace);
 	Response (neutral_bye_space, ExitConversation);
 }
 
@@ -859,6 +864,7 @@ PrecursorDialogue (RESPONSE_REF R)
 		Response (we_here_to_help, PrecursorDialogue);
 	if (PHRASE_ENABLED (we_need_help))
 		Response (we_need_help, PrecursorDialogue);
+	PD15_OfferGossip (PD15_FAC_PKUNK, PrecursorDialogue);
 	Response (bye_friendly, PrecursorExit);
 }
 
@@ -889,6 +895,7 @@ Intro (void)
 		NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_1);
 	}
 
+	PD15_AppendReactiveGreeting (PD15_FAC_PKUNK);
 	PrecursorDialogue ((RESPONSE_REF)0);
 }
 

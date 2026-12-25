@@ -5,34 +5,53 @@ with ancient relics. Orbit any TWO Precursor Rainbow Beacon worlds to
 sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
-our crystalline matrices are locked in deep stasis... speak briefly, voyager.
+Your hull exhibits eleven point four percent less structural wobble than our last orbital estimate
+predicted. Accept that as high praise from the Lattice.
+Five thousand years ago, when the Concord of Five Lamps linked these sectors with public beacons, organic
+pilots at least filed coherent vector logs before wandering into anomalies.
 
 #(WHY_YOU_HERE_3)	chmmr-002.ogg
-the stillness presses against our stasis-shell... what do you seek?
+Our crystal strata are divided on your arrival, Captain.
+The Pure Geometers argue we should seal the Drift mathematically and accept whatever organic attrition
+results. I speak for the Resonance Empiricists: our oldest strata preserve fragments of an original
+Precursor survey-lock signed by an Archon named Vael-Orr.
+Those proofs warn that no equation closes the Pale Door alone — only a living hand willing to hold the
+hinge.
 
 #(WHY_YOU_HERE_4)	chmmr-003.ogg
-our focus is stretched thin holding the forge quiet... state your need.
+A curious irritation persists in our outer sensor logs: an ancient Concord-era census automaton network
+called the Tally still stands on forgotten obelisks, counting living and dimmed stars with primitive
+mechanical abacus relays. Infuriatingly, their crude counts have out-predicted our heptagonal crystal
+matrices on three consecutive Moral-Clock shifts. We refuse to acknowledge this in formal publications.
 
 #(find_out_whats_up)
 Who are you? Why is this whole world sealed inside a crystalline stasis shell?
 
 #(HYBRID_PROCESS)	chmmr-004.ogg
-WE ARE THE LATTICE ARCHITECTS -- ANCIENT CRYSTALLINE CARETAKERS LEFT BEHIND BY THE PRECURSORS
-TO MAINTAIN THE QUASISPACE BEACONS AND GUIDE WORTHY VESSELS TOWARD UNDER-SPACE.
+Do not confuse our crystal minds with the Static Cult's childish white noise.
+Those monks imagine our Rainbow Beacons are loud mathematical operas meant to summon a second Sa-Matra!
+In truth our beacons are phase-locked harmonic calipers — quiet as glass, precise as frost.
+Though I admit Factor Krag's shipping transponders make enough electromagnetic racket to justify at least
+half the Cult's complaints.
 
 #(need_help)
 The Bleed is swallowing the Pale Drift! We need your help to seal the Threshold!
 
 #(CANT_HELP)	chmmr-005.ogg
-our stasis lattice cannot unlock on its own for another century.
-without a tremendous burst of precursor solar harmonics, we remain bound beneath this shell.
+We maintain an orderly commerce with Trader Krell of the Melnorme Directorate;
+his ledgers balance cleanly even when half his 'rumors' are theatrical inventions.
+By contrast, the Orz remain an intolerable geometric nuisance — non-Euclidean trespassers who fold
+straight QuasiSpace corridors into asymmetrical origami waterfowl whenever we try to take a clean bearing.
 
 #(why_no_help)
 Why can't you wake up right now?!
 
 #(LONG_TIME)	chmmr-006.ogg
-re-igniting a precursor harmonic forge requires stellar-scale flare energy.
-until our core reaches resonance, we can only offer counsel through the shell.
+Observe Scout Clench of the Spathi detachment at Quiet Rim.
+Our Pure Geometers have spent forty cycles modeling his behavior and concluded he must be a master
+counter-intelligence operative feigning cowardice to map Lattice sensor blind spots.
+No genuinely panicked pilot could stumble onto an exact temporal Mirror sighting purely by accident —
+could he?
 
 #(what_if_more_energy)
 What if we bring Twin Precursor Rainbow Beacon harmonics to unlock your stasis shell?
@@ -46,7 +65,10 @@ RETURN TO DELTA LATTICE AND OUR STASIS SHELL WILL SHATTER AUTOMATICALLY!
 Give us your counsel on sealing the Threshold and stopping the Stillness.
 
 #(WHAT_ADVICE)	chmmr-008.ogg
-our ancient archives are open to you, precursor heir... ask what you will.
+If you seek historical context older than The Lantern's polite pamphlets, follow the buried field diaries
+of the Precursor survey teams and the fallen Concord of Five Lamps across the unclaimed frontier stars.
+The Drift does not hide its scars; most captains simply fly too fast between trading posts to read the
+stone.
 
 #(how_defeat_urquan)
 How can we seal the Threshold and push back the Voice of Below?
@@ -104,8 +126,9 @@ Rest well behind your crystal shell. We will awaken you soon.
 Farewell, heir of the Precursor keel. Sync two Rainbow Beacons to free us.
 
 #(WE_ARE_FREE)	chmmr-016.ogg
-THE LATTICE IS AWAKE!! YOUR TWIN RAINBOW BEACON HARMONICS HAVE SHATTERED
-MILLENNIA OF STASIS! THE HARMONIC FORGE BURNS BRIGHT ONCE MORE!
+The Rainbow calibration holds across every facet.
+Even the Iron Penitents' distant bronze resonance over Eta Ephemeris shows a measurable harmonic steadying
+— and beneath their dreadnoughts, a sleeping geological chord we have not detected since the Concord era.
 
 #(WHO_ARE_YOU)	chmmr-017.ogg
 SPEAK YOUR NAME, HEIR WHO WOKE THE LATTICE!

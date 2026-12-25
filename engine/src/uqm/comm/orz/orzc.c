@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -377,6 +378,7 @@ TaaloWorld (RESPONSE_REF R)
 		Response (why_you_here, TaaloWorld);
 	if (PHRASE_ENABLED (what_is_this_place))
 		Response (what_is_this_place, TaaloWorld);
+	PD15_OfferGossip (PD15_FAC_ORZ, TaaloWorld);
 	Response (bye_taalo, ExitConversation);
 }
 
@@ -445,7 +447,10 @@ OrzAllied (RESPONSE_REF R)
 	}
 
 	if (GET_GAME_STATE (ORZ_ANDRO_STATE) == 0)
-		Response (about_andro_1, OrzAllied);
+	{
+		if (PD15_HasKnowledge (PD15_KNOW_SYREEN))
+			Response (about_andro_1, OrzAllied);
+	}
 	else if (GET_GAME_STATE (ORZ_ANDRO_STATE) == 1)
 		Response (about_andro_2, OrzAllied);
 	else
@@ -456,6 +461,7 @@ OrzAllied (RESPONSE_REF R)
 		Response (whats_up_ally, OrzAllied);
 	if (PHRASE_ENABLED (more_about_you))
 		Response (more_about_you, OrzAllied);
+	PD15_OfferGossip (PD15_FAC_ORZ, OrzAllied);
 	Response (bye_ally, ExitConversation);
 }
 
@@ -592,6 +598,7 @@ OrzNeutral (RESPONSE_REF R)
 		if (i != LastStack && pStr[i])
 			Response (pStr[i], OrzNeutral);
 	}
+	PD15_OfferGossip (PD15_FAC_ORZ, OrzNeutral);
 	Response (bye_neutral, ExitConversation);
 }
 
@@ -650,6 +657,7 @@ OrzAngry (RESPONSE_REF R)
 			Response (insult_8, ExitConversation);
 			break;
 	}
+	PD15_OfferGossip (PD15_FAC_ORZ, OrzAngry);
 	Response (bye_angry, ExitConversation);
 }
 
@@ -730,6 +738,7 @@ Intro (void)
 		}
 		SET_GAME_STATE (TAALO_VISITS, NumVisits);
 
+		PD15_AppendReactiveGreeting (PD15_FAC_ORZ);
 		TaaloWorld ((RESPONSE_REF)0);
 	}
 	else if (Manner == 3 && CheckAlliance (ORZ_SHIP) == GOOD_GUY)
@@ -777,6 +786,7 @@ Intro (void)
 			SET_GAME_STATE (ORZ_VISITS, NumVisits);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_ORZ);
 		OrzAllied ((RESPONSE_REF)0);
 	}
 	else if (Manner != 1)
@@ -824,6 +834,7 @@ Intro (void)
 			SET_GAME_STATE (ORZ_VISITS, NumVisits);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_ORZ);
 		OrzNeutral ((RESPONSE_REF)0);
 	}
 	else
@@ -859,6 +870,7 @@ Intro (void)
 			SET_GAME_STATE (ORZ_VISITS, NumVisits);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_ORZ);
 		OrzAngry ((RESPONSE_REF)0);
 	}
 

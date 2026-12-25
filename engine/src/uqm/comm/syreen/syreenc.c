@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/gameev.h"
@@ -346,6 +347,7 @@ AfterAmbush (RESPONSE_REF R)
 		Response (what_now_after_ambush, AfterAmbush);
 	if (PHRASE_ENABLED (whats_up_after_ambush))
 		Response (whats_up_after_ambush, AfterAmbush);
+	PD15_OfferGossip (PD15_FAC_SYREEN, AfterAmbush);
 	Response (bye_after_ambush, FriendlyExit);
 }
 
@@ -361,6 +363,7 @@ AmbushReady (RESPONSE_REF R)
 
 	if (PHRASE_ENABLED (repeat_plan))
 		Response (repeat_plan, AmbushReady);
+	PD15_OfferGossip (PD15_FAC_SYREEN, AmbushReady);
 	Response (bye_before_ambush, FriendlyExit);
 }
 
@@ -602,6 +605,7 @@ NormalSyreen (RESPONSE_REF R)
 		if (i != LastStack && pStr[i])
 			Response (pStr[i], NormalSyreen);
 	}
+	PD15_OfferGossip (PD15_FAC_SYREEN, NormalSyreen);
 	Response (bye, FriendlyExit);
 }
 
@@ -684,6 +688,7 @@ PlanAmbush (RESPONSE_REF R)
 	}
 
 	Response (whats_my_reward, Foreplay);
+	PD15_OfferGossip (PD15_FAC_SYREEN, PlanAmbush);
 	Response (bye_after_vault, FriendlyExit);
 }
 
@@ -701,6 +706,7 @@ SyreenVault (RESPONSE_REF R)
 	{
 		Response (vault_hint, SyreenVault);
 	}
+	PD15_OfferGossip (PD15_FAC_SYREEN, SyreenVault);
 	Response (bye_before_vault, FriendlyExit);
 }
 
@@ -740,6 +746,7 @@ Intro (void)
 				break;
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 		AfterAmbush ((RESPONSE_REF)0);
 	}
 	else if (GET_GAME_STATE (MYCON_AMBUSH))
@@ -752,6 +759,7 @@ Intro (void)
 				break;
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 		AmbushReady ((RESPONSE_REF)0);
 	}
 	else if (!GET_GAME_STATE (SYREEN_KNOW_ABOUT_MYCON))
@@ -774,7 +782,10 @@ Intro (void)
 		}
 
 		if (NumVisits > 1)
+			{
+			PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 			NormalSyreen ((RESPONSE_REF)0);
+			}
 		else
 		{
 			Response (we_are_vice_squad, InitialSyreen);
@@ -794,11 +805,13 @@ Intro (void)
 				break;
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 		SyreenShuttle ((RESPONSE_REF)0);
 	}
 
 	else if (GET_GAME_STATE (SHIP_VAULT_UNLOCKED))
 	{
+		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 		PlanAmbush ((RESPONSE_REF)0);
 		// XXX: PlanAmbush() sets SYREEN_HOME_VISITS=0, but then this value
 		// is immediately reset to NumVisits just below. The intent was to
@@ -820,6 +833,7 @@ Intro (void)
 				break;
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 		SyreenVault ((RESPONSE_REF)0);
 	}
 	SET_GAME_STATE (SYREEN_HOME_VISITS, NumVisits);

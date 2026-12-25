@@ -478,7 +478,7 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "If etiquette permitted, I would strap on the Mask of Unrestrained Crystal\n"
             "Cartwheels right now! The Tuning Matrix has pushed the Numbness completely\n"
             "off our atmosphere -- children are singing in the quartz canyons again, and\n"
-            "the Mycelids say our overtones reach all the way to Spore-Heart! Every bell\n"
+            "the Mycelids say our overtones reach all the way to Cunning I! Every bell\n"
             "on this world rings your name, Captain."
         ),
         "GOODBYE_ALLIED_HOMEWORLD": (
@@ -621,7 +621,7 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "by the Precursors to steady the Pale Door!"
         ),
         "OUT_TAKES": (
-            "Fresh turquoise spores drift across Spore-Heart tonight, Captain of\n"
+            "Fresh turquoise spores drift across Cunning I tonight, Captain of\n"
             "<% state.sis.getShipName() %>. Our memory-roots have woven your voyage into\n"
             "the oldest ring of our canopy -- a quiet promise that when the dark knocks,\n"
             "living worlds can answer together."
@@ -1266,16 +1266,16 @@ WAVE12_DIALOGUE_OVERLAYS["URQUAN_OVERRIDES"].update({
 })
 
 WAVE12_DIALOGUE_OVERLAYS["ORZ_OVERRIDES"].update({
-    "hostile_2": "Cut the gibberish, Orz. Tell us where the Taalo Resonance Stone is or stand aside.",
+    "hostile_2": "Cut the gibberish, Orz. Tell us what you are hiding in this Drift or stand aside.",
     "ANGRY_TAALO_HELLO_2": (
         "Again the *silly cows* poking around the *sleeping stone-minds*! No more words -- leave!"
     ),
-    "demand_to_land": "Stand aside, Orz -- we're landing on this world to commune with the sleeping Taalo.",
+    "demand_to_land": "Stand aside, Orz -- we are landing on this world whether you like it or not.",
     "FRIENDLY_PLACE": (
         "Down beneath those craters sleeps a living *stone-mind* with a *Taalo Resonance Stone* --\n"
         "built by the old friends who fled *Below* when the heavy doors groaned shut!"
     ),
-    "may_we_land": "Would you mind if we sent a lander down to study the Taalo Resonance Stone?",
+    "may_we_land": "Would you mind if we sent a lander down to survey the anomalies on this world?",
 })
 
 WAVE12_DIALOGUE_OVERLAYS["CHMMR_OVERRIDES"].update({

@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -475,6 +476,7 @@ ArilouHome (RESPONSE_REF R)
 	}
 	if (GET_GAME_STATE (ARILOU_MANNER) != 3)
 		Response (best_if_i_killed_you, ExitConversation);
+	PD15_OfferGossip (PD15_FAC_ARILOU, ArilouHome);
 	Response (bye_friendly_homeworld, ExitConversation);
 }
 
@@ -660,6 +662,7 @@ FriendlySpaceArilou (RESPONSE_REF R)
 		else
 			Response (give_me_info_2, FriendlySpaceArilou);
 	}
+	PD15_OfferGossip (PD15_FAC_ARILOU, FriendlySpaceArilou);
 	Response (bye_friendly_space, ExitConversation);
 }
 
@@ -728,6 +731,7 @@ Intro (void)
 			NPCPhrase (INIT_ANGRY_HWLD_HELLO);
 			SET_GAME_STATE (ARILOU_HOME_VISITS, 1);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_ARILOU);
 			AngryHomeArilou ((RESPONSE_REF)0);
 		}
 		else
@@ -745,6 +749,7 @@ Intro (void)
 			}
 			SET_GAME_STATE (ARILOU_VISITS, NumVisits);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_ARILOU);
 			AngrySpaceArilou ((RESPONSE_REF)0);
 		}
 	}
@@ -771,6 +776,7 @@ Intro (void)
 			}
 			SET_GAME_STATE (ARILOU_VISITS, NumVisits);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_ARILOU);
 			FriendlySpaceArilou ((RESPONSE_REF)0);
 		}
 		else
@@ -813,6 +819,7 @@ Intro (void)
 				SET_GAME_STATE (ARILOU_HOME_VISITS, NumVisits);
 			}
 
+			PD15_AppendReactiveGreeting (PD15_FAC_ARILOU);
 			ArilouHome ((RESPONSE_REF)0);
 		}
 	}

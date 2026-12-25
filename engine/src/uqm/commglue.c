@@ -25,6 +25,7 @@
 #include "lua/luacomm.h"
 #include "libs/log.h"
 #include "pd5_testbridge.h"
+#include "pd15_world_depth.h"
 
 #include <stdarg.h>
 #include <stdlib.h>
@@ -205,6 +206,7 @@ NPCPhrase_cb (int index, CallbackFunction cb)
 			isPStrAlloced = TRUE;
 		}
 		pd5_test_record_voice_clip (pClip);
+		PD15_ScanAndPinLeads (pStr, NULL);
 		SpliceTrack (pClip, pStr, pTimeStamp, cb);
 		if (isPStrAlloced)
 			HFree (pStr);

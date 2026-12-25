@@ -1532,6 +1532,11 @@ AddEncounterElement (ENCOUNTER *EncounterPtr, POINT *puniverse)
 		if (NumShips > MAX_HYPER_SHIPS)
 			NumShips = MAX_HYPER_SHIPS;
 
+		/* Pale Drift v0.27: While Cunning is hushed under the Stillness, only lone
+		 * Mycelid refugee pods drift outside the sealed homeworld. */
+		if (Type == SUPOX_SHIP && !PD14_IsMycelidFreed ())
+			NumShips = 1;
+
 		EncounterPtr->num_ships = NumShips;
 		for (i = 0; i < NumShips; ++i)
 		{

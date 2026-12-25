@@ -17,30 +17,43 @@ the Stillness. Speak the Oath of the Anchor -- show us why you came!
 Wait -- what just happened?! Where am I?!
 
 #(YOU_ARE_HERE)	urquan-003.ogg
-You drifted straight through the Iron Penitent cordon without clearance, human!
-Our Quarantine Edicts exist to keep the Bleed contained -- and you have broken them!
+You stand before the Bronze Cordon of Eta Ephemeris without tribute, clearance seal, or even the courtesy
+of cutting your thruster harmonics. Twenty thousand Earth years ago our forebears crossed into this Drift
+bearing the fresh scar of Dnyarri chains and the unbearable memory of the Taalo who died to shield our
+minds. Here we swore the Path of the Anchor. State your species, your purpose, and your preferred form of
+apology.
 
 #(why_does_my_head_hurt)
 Ugh... why does my head feel like it's packed with wet static?
 
 #(HURTS_BECAUSE)	urquan-004.ogg
-Your reckless intrusion threatens twenty thousand Earth years of Anchorite
-vigil! Do not feign confusion before a Warden of the Third Doctrine!
+Do not mistake our stillness for weakness, Captain.
+There is a rift inside our own dreadnought ranks that we seldom confess to outsiders: my Oath-Keepers hold
+the bronze line as sworn, yet younger captains — the Quiet-Tempted — have begun listening to the Stillness
+on dead bands. It whispers to them as the Dnyarri once did, promising that if they surrender their
+memories, twenty thousand years of shame will finally stop burning.
+I would rather shatter my own keel than trade freedom for painless forgetting.
 
 #(what_about_2_weeks)
 Hold on -- my chronometer skipped two whole weeks! Where did the time go?!
 
 #(ABOUT_2_WEEKS)	urquan-005.ogg
-We showed restraint because you fly a Precursor hull, yet our patience is exhausted.
-Explain why your vessel plunged through our cordon like a sleepwalker!
+Three hundred years ago, during the First Hush, fourteen frontier suns went dark in a single season.
+One of my own juniors broke formation without orders to escort three Choir-Refugee barges clear of the
+frost line. By strict Anchor code I should have stripped his hull plates.
+Instead I misfiled the court-martial docket beneath twenty millennia of basalt surveys.
+Even an Iron Penitent knows when the law weighs less than a living ship.
 
 #(compulsion)
 Wait... I think my mind was hijacked by some kind of psychic compulsion!
 
 #(WHAT_COMPULSION)	urquan-006.ogg
-HOLD ALL WEAPONS!! WHAT DID YOU JUST SAY?!
-MENTAL COMPULSION?! HERE IN THE PALE DRIFT?!
-SPEAK IMMEDIATELY, HUMAN -- WHAT TOUCHED YOUR MIND?!
+The other races of this Drift invent absurd fables about our vigilance.
+The Veshari Cantors insist we forged our dreadnought armor by melting down one of their fallen Five-Lamp
+bell-towers — an insult to Ur-Quan metallurgy!
+Meanwhile Factor Krag of the Korrak Syndicate smells so strongly of Orion's old Druuge slave-brokers that
+my gunners ask permission to vaporize his barge every Tuesday.
+Only the Mycelid Chorus and the sleeping stone beneath us understand duty.
 
 #(wascally_little_guy)
 It was a creepy little creature hiding out in the static-cult ruins!
@@ -71,15 +84,21 @@ Your human metaphors are gibberish! Give me tactical facts!
 Something took over my bridge -- pure alien mind control!
 
 #(WHAT_FELT_LIKE)	urquan-010.ogg
-NO... THAT ANCIENT COMPULSION CANNOT HAVE FOLLOWED US ACROSS THE GULF!
-TELL ME QUICKLY, HUMAN: WHAT DID THIS PRESENCE FEEL LIKE?!
+I keep a palm-sized sliver of Eta Ephemeris basalt wedged inside my command gauntlet.
+When the Stillness murmurs across the outer buoys and my younger officers grow weary, I press my claw
+against that stone and remember why we did not become Kzer-Za conquerors or Kohr-Ah exterminators.
+If even one living Taalo still breathes beneath this world, twenty thousand years of lonely watch will
+have been a bargain.
 
 #(possessed_by_devil)
 Like being possessed by a demon wearing my own voice.
 
 #(STUPID_DEVIL)	urquan-011.ogg
-Demons?! The only true horrors are the hollowed Void-Shards and the ancient slave-masters
-whose chains we broke in blood! NOW ANSWER MY QUESTION!
+The Spathi scout at Quiet Rim — Clench, I believe his terrified squeak translates as — once broadcast an
+entire encyclopedia of frantic excuses just because one of our picket ships blinked its running lamps!
+Imagine fearing bronze shields when the true enemy wears velvet silence.
+Still, I confess I respect a creature honest enough to admit it prefers hiding under a boulder to
+pretending it owns the sky.
 
 #(falling_asleep)
 Like sliding into a cold, numb sleep while someone else steered my hands.
@@ -124,15 +143,20 @@ greatest sin. Present the Taalo Resonance Stone, withdraw on silent engines -- o
 Uh oh. Wrong cordon again.
 
 #(NO_UH_OH)	urquan-017.ogg
-Is human chatter so careless that it forgets a twenty-thousand-year oath?
-BRING LIVING PROOF OF THE TAALO -- OR TURN BACK BEFORE OUR ANCHORITES OPEN FIRE!
+Your Arilou Caretaker at The Lantern pretends she merely tends a quaint little lighthouse.
+We watched Arilou skiffs flitting through the QuasiSpace seams long before the Concord of Five Lamps ever
+lit its first beacon! Ask Laleel why her Watchers never warned our dreadnoughts when the outer Pale Door
+hinge cracked — and watch how swiftly she changes the subject to tea.
 
 #(stop_meeting)
 We really have to stop bumping into each other like this, Warden!
 
 #(NO_STOP_MEETING)	urquan-018.ogg
-You sail straight into a quarantined battlefront as though the Threshold were a tourist beacon,
-and then crack jokes?! Do we look like Scout Clench to you, Captain?!
+Trader Krell offered to purchase our ancestral star-charts for a handful of glowing trinkets and a rumored
+'Precursor blueprint.' I informed him that an Ur-Quan oath is not listed on the supergiant exchange.
+He replied by quoting me a three-percent discount on hull polish.
+I almost admired his nerve before ordering our escort fighters to escort him three parsecs past the
+boundary.
 
 #(bye_sub_hypno)
 My mistake -- full reverse thrusters! Goodbye!

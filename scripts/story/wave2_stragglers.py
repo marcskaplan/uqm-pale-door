@@ -347,7 +347,7 @@ TALKINGPET_OVERRIDES = {
         "a finger when a gentle psychic chord could persuade someone else to do the heavy lifting.\n"
         "Then a fleet of proud, restless starfarers landed on our shore... and things escalated rapidly."
     ),
-    "sentient_milieu": "You mean the ancient Sentient Milieu Krell mentions in his ledgers?",
+    "sentient_milieu": "You mean the ancient alliance of Orion-Arm species?",
     "ABOUT_SENTIENT_MILIEU": (
         "A pompous club of starry-eyed idealists who thought they understood the cosmos!\n"
         "When they met minds that could rewrite thought itself, their pretty federation crumbled\n"

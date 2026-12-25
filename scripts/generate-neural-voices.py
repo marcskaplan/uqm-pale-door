@@ -481,10 +481,73 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
                 unique_clips.append((race, tag, clip, body))
         race_entries[race] = entries
 
-    total_clips = len(unique_clips)
+    # Also synthesize ALL Pale Drift v0.27 interactive clips (Gossip, Krell Rumor Market,
+    # The Tally Q&A/Audits, Spathi Mirror Clue, & Hushed Spore-Heart) into base/comm/pd15/!
+    pd15_clips: list[tuple[str, str, str]] = []  # (voice_race, clip_filename, text)
+    if not races_filter:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from story import world_depth_data as wd
+
+        for fac_slug in sorted({g[0] for g in wd.FACTION_GOSSIP}):
+            pd15_clips.append((
+                fac_slug,
+                f"gossip_open_{fac_slug}.ogg",
+                "You want to know who is worth trusting -- and who is losing their mind -- out here in the Drift? Ask away, Captain.",
+            ))
+        for fac_slug, tidx, _, _, _, _, _, reply in wd.FACTION_GOSSIP:
+            pd15_clips.append((fac_slug, f"gossip_{fac_slug}_{tidx}.ogg", reply))
+
+        pd15_clips.append((
+            "melnorme", "rumor_open.ogg",
+            "Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers from across the Drift -- some dead accurate with star coordinates, some gloriously unreliable, and a few worth revisiting after you see the site for yourself!",
+        ))
+        pd15_clips.append((
+            "melnorme", "rumor_more.ogg",
+            "Turning the page of the off-ledger rumor drawer... fresh whispers from across the five hundred stars!",
+        ))
+        for rid, _, _, _, rtxt, ptxt in wd.KRELL_RUMORS:
+            pd15_clips.append(("melnorme", f"rumor_{rid:02d}.ogg", rtxt))
+            if ptxt:
+                pd15_clips.append(("melnorme", f"payoff_{rid:02d}.ogg", ptxt))
+
+        # The Tally Acoustic Auditors (probe voice)
+        tally_lines = {
+            "tally_intro_perm.ogg": "Chime of brass beads! Tally Auditor Unit salutes an Authorized Five-Lamp Vessel! How may the Concord ledger assist you, Captain?",
+            "tally_intro_quiet.ogg": "Hail, quiet traveler! This is a Tally Acoustic Auditor of the Concord of Five Lamps. Our mechanical beads clock your ship at a whisper-clean Echo well below our noise limit! You are cleared for peaceful transit, or you may consult our archive.",
+            "tally_intro_loud.ogg": "HALT FOR ACOUSTIC AUDIT! Tally Auditor of the Concord of Five Lamps scanning your vessel! Your salvaged Precursor drive is broadcasting loud harmonics while frontier stars dim into silence! Present Concord Charter credentials, pay the 400 RU Decibel Tariff, or lower your shields for compulsory weapon muffling!",
+            "tally_qopen.ogg": "Concord Archive Query open. Our mechanical abacus rods are clicking at maximum accuracy -- state your inquiry, Captain.",
+            "tally_q0.ogg": "Five thousand years ago the Concord of Five Lamps forged our brass-and-slate chassis to keep harbor tolls honest and stop loud cruisers from waking whatever sleeps Below. Even after the Tariff Schism broke the Concord, our charter never expired! Land at Lamp One on Gamma Braidstar I (492.3, 29.4) to recover the original Bronze Charter -- show us any Lore Trail record and we grant permanent Five-Lamp clearance!",
+            "tally_q1.ogg": "Haha! Those pompous crystal-prisms at the Lattice spire run twenty-million-facet geodesic arrays to forecast star-dimming -- and our clicking mechanical abacus beads STILL beat their error margin by zero-point-zero-four percent! You can inspect our cousin obelisk at Epsilon Motesong I (26.5, 15.6) if you enjoy watching geometers weep.",
+            "tally_q2.ogg": "Audit Case 44-B: Factor Krag's Syndicate still owes five thousand years of compound late fees on three Lamp-Two fuel charters! Whenever we hail Beta Smiling Reef, he forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism -- so we only charge him half interest.",
+            "tally_q3.ogg": "Three centuries ago fourteen outer suns dimmed in a single season. Our beads ticked down fourteen bright lamps and clicked up fourteen cold ones -- plus one stubborn new category we label 'The Hollowed': border families who dimmed their own engines and whispered until the frost sailed past. We keep counting so nobody forgets who stayed behind.",
+            "tally_stealth.ogg": "Telemetry verified! Exemplary whisper-hull discipline beneath Concord Decibel Ceiling 3! No acoustic tariff applies. Tip from our census beads: check Alpha Aegis I (501.4, 58.4) for an automated Five-Lamp pavilion that still thinks the harvest festival is underway!",
+            "tally_charter.ogg": "Clicking brass confirmation! Your recovered Concord archive logs match our 5,000-year-old master ledger! Stamping your ship with PERMANENT Authorized Five-Lamp Vessel clearance across all Tally patrol sectors -- no future acoustic tariff will ever apply!",
+            "tally_tariff.ogg": "Four hundred RU Acoustic Decibel Tariff received and stamped on brass receipt 5091-C! You are cleared for transit through this sector. Hint: drop your hull to Echo 3 or recover the Bronze Charter at Gamma Braidstar I (492.3, 29.4) to pass future audits for free!",
+            "tally_exit_peace.ogg": "Audit docket closed. Keep your reactor harmonics gentle and remember: the Tally counts every bright sun and every quiet grave. Fair transit across the Five-Lamp lanes, Captain.",
+            "tally_exit_fight.ogg": "Audit violation logged! Unlicensed high-decibel Precursor emissions attract the Stillness from Below. Compulsory acoustic muffling initiated -- hold still while we trim your weapon harmonics!",
+        }
+        for cname, ctxt in tally_lines.items():
+            pd15_clips.append(("probe", cname, ctxt))
+
+        # Spathi Mirror Clue & Hushed Spore-Heart (rhyming Mycelids)
+        pd15_clips.append((
+            "spathi", "spathi_mirror.ogg",
+            "Wait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black flagship rocketed past Quiet Rim yelling into a dead channel! Same Vindicator-class hull, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!",
+        ))
+        supox_hush = {
+            "supox_hush_free.ogg": "Green light, green light across our sky! You broke the ice and heard our cry, brave Captain! Cunning's black sun blazes emerald once more, and our Chorus wakes beneath the thaw! Four Spore-Pods, fifteen hundred RU, and our Canopy Blessing belong to you -- bring darkened stars' last songs home to our glade, so no lost world shall ever fade!",
+            "supox_refugee_plea.ogg": "We are lone refugees driven from our home star Cunning! Our green sun turned black beneath the Stillness, and our world lies frozen under glass-ice! No beam or lander can crack that shell -- only a living harmonic resonance strong enough to wake a dead sky could break it, though we know not where in this Drift such a chord might still be found!",
+            "supox_req_relit.ogg": "Our roots drink the last songs of those quiet worlds! A green-gold pulse ripples out from Cunning I -- one darkened frontier star rekindles! Your hull's Echo softens by one, and their names will endure in our Epilogue Canopy!",
+            "supox_req_res.ogg": "Our roots drink every last harmonic of those dark stars! The Mycelid Chorus weaves their remembrance around your hull -- your Echo softens by one, and their names will endure in our Epilogue Canopy!",
+            "supox_req_add.ogg": "Root-Speaker Moss bows low and absorbs your Dimmed-Star Requiem into the memory-soil! Bring more darkened worlds' songs to weave a calming resonance and relight a dark star.",
+        }
+        for cname, ctxt in supox_hush.items():
+            pd15_clips.append(("supox", cname, ctxt))
+
+    total_clips = len(unique_clips) + len(pd15_clips)
     print(
         f"Synthesizing Neural AI Voices for {len(races)} Pale Drift factions "
-        f"({total_clips} unique voiced clips, concurrency={concurrency})...",
+        f"({len(unique_clips)} comm + {len(pd15_clips)} interactive = {total_clips} clips, concurrency={concurrency})...",
         flush=True,
     )
     sem = asyncio.Semaphore(concurrency)
@@ -500,8 +563,17 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         dur_ms = await synth_one_clip(sem, race, clip, spoken, spec, out_ogg, meta_path, stats)
         clip_durs[(race, clip)] = dur_ms
 
+    async def run_pd15_clip(voice_race, clip, body):
+        spec = VOICE_CAST[voice_race]
+        spoken = clean_text_for_tts(body, voice_race)
+        out_ogg = CACHE_DIR / "pd15" / clip
+        meta_path = CACHE_DIR / "pd15" / f"{clip}.json"
+        await synth_one_clip(sem, f"pd15/{voice_race}", clip, spoken, spec, out_ogg, meta_path, stats)
+
     for race, tag, clip, body in unique_clips:
         tasks.append(asyncio.create_task(run_clip(race, tag, clip, body)))
+    for voice_race, clip, body in pd15_clips:
+        tasks.append(asyncio.create_task(run_pd15_clip(voice_race, clip, body)))
 
     await asyncio.gather(*tasks)
 
@@ -514,7 +586,7 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
 
     # Generate exact .ts subtitle sync files + pale-door-voices.rmp + pack .uqm!
     rmp_lines = [
-        "# Beyond the Pale Door 5.0 — Neural AI Spoken Voice Pack (17 Factions)",
+        "# Beyond the Pale Door 5.0 — Neural AI Spoken Voice Pack (17 Factions + PD15 Interactive)",
         "# Maps every Pale Drift dialogue tree to its bespoke neural OGG voice clips & .ts timestamps",
         "",
     ]
@@ -572,6 +644,15 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
                 f"addons/pale-door-voices/base/comm/{race}/{race}.ts"
             )
 
+        # Pack all PD15 interactive voice clips (Gossip, Krell Rumors, Tally, Spathi Mirror, Hushed Spore-Heart)
+        for _vr, clip, _body in pd15_clips:
+            ogg_path = CACHE_DIR / "pd15" / clip
+            assert ogg_path.exists(), f"Missing synthesized PD15 OGG: {ogg_path}"
+            ogg_arc = f"pale-door-voices/base/comm/pd15/{clip}"
+            zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
+            ogg_count += 1
+            ogg_bytes += ogg_path.stat().st_size
+
         rmp_text = "\n".join(rmp_lines) + "\n"
         writestr_reg(
             zout,
@@ -583,7 +664,7 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
     size_mb = OUT_UQM.stat().st_size / (1024.0 * 1024.0)
     print(
         f"[OK] Built {OUT_UQM.relative_to(ROOT)} "
-        f"({ogg_count} OGG clips across {len(races)} races, {size_mb:.2f} MB)!"
+        f"({ogg_count} OGG clips across {len(races)} races + {len(pd15_clips)} interactive clips, {size_mb:.2f} MB)!"
     )
 
 

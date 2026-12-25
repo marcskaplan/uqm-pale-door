@@ -26,6 +26,7 @@
 #include "../../state.h"
 #include "../../sounds.h"
 #include "../../pd9_wonders.h"
+#include "../../pd15_world_depth.h"
 #include "libs/mathlib.h"
 
 
@@ -206,6 +207,7 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 	GenerateMineralDeposits (sysInfo, GENERATE_ALL, NULL);
 
 	sysInfo->PlanetInfo.ScanSeed[ENERGY_SCAN] = rand_val;
+	PD15_PrepareFrontierOrbital (solarSys, world);
 	LoadPlanet (NULL);
 
 	if (chassisUnlocked)
@@ -225,6 +227,16 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 		DrawStatusMessage (wonderKind == PD9_WONDER_DIAMOND
 				? "DIAMOND!"
 				: "BLACK WRLD!");
+	}
+	else if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+	{
+		DrawSISMessage ("FROST-VEIL SEALED - LANDING BLOCKED");
+		DrawStatusMessage ("VEIL SEALED");
+	}
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		DrawSISMessage ("STAR EXTINGUISHED - FROZEN WORLD");
+		DrawStatusMessage ("DEAD STAR");
 	}
 
 	return true;
@@ -253,30 +265,23 @@ COUNT
 GenerateDefault_generateEnergy (const SOLARSYS_STATE *solarSys,
 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
 {
-	(void) whichNode;
-	(void) solarSys;
-	(void) world;
-	(void) info;
-	return 0;
+	return PD15_GenerateFrontierEnergy (solarSys, world, whichNode, info);
 }
 
 bool
 GenerateDefault_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 		COUNT whichNode)
 {
-	// This should never be called since every energy node needs
-	// special handling and the function should be overridden
-	assert (false);
-	(void) solarSys;
-	(void) world;
-	(void) whichNode;
-	return false;
+	return PD15_PickupFrontierEnergy (solarSys, world, whichNode) ? true : false;
 }
 
 COUNT
 GenerateDefault_generateLife (const SOLARSYS_STATE *solarSys,
 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
 {
+	/* Pale Drift v0.27: Extinguished / hushed stars freeze all surface life. */
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		return 0;
 	return GenerateLifeForms (&solarSys->SysInfo, whichNode, info);
 	(void) world;
 }

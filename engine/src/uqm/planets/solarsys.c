@@ -1327,7 +1327,10 @@ DrawOrbit (PLANET_DESC *planet, int sizeNumer, int dyNumer, int denom)
 	GetPlanetOrbitRect (&r, planet, sizeNumer, dyNumer, denom);
 
 	dr = RECT_TO_DRECT (r);
-	SetContextForeGroundColor (planet->temp_color);
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x4C, 0x35, 0x6A, 0xFF));
+	else
+		SetContextForeGroundColor (planet->temp_color);
 	if (!optUnscaledStarSystem)
 		DrawOval (&dr, RES_BOOL (1, 6), FALSE);
 	else
@@ -2004,6 +2007,22 @@ IP_frame (void)
 				ResetSolarSys ();
 			return;
 		}
+		else if (tCmd == PD5_TCMD_START_SKIRMISH && tA2 == 99)
+		{
+			static const CONVERSATION testConvs[] = {
+				SLYLANDRO_CONVERSATION,
+				UMGAH_CONVERSATION,
+				TALKING_PET_CONVERSATION,
+				ARILOU_CONVERSATION,
+			};
+			if (tA1 >= 0 && tA1 < 4)
+			{
+				if (tA1 == 3)
+					SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
+				InitCommunication (testConvs[tA1]);
+			}
+			return;
+		}
 		else if (tCmd == PD5_TCMD_START_SKIRMISH && tA1 >= 0 && tA1 < NUM_AVAILABLE_RACES)
 		{
 			BYTE savedFlags = GLOBAL (glob_flags);
@@ -2290,7 +2309,7 @@ ResetSolarSys (void)
 	/* Pale Drift v0.26: Hushed Mycelid homeworld distress whisper vs. [STATIC] phantom hail */
 	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
 	{
-		DrawSISMessage ("...someone bright? Spore-Heart freezes in the hush...");
+		DrawSISMessage ("CUNNING: WORLD FROZEN");
 		DrawStatusMessage ("HUSHED WORLD");
 	}
 	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
@@ -2366,6 +2385,14 @@ EnterPlanetOrbit (void)
 	{	// Reload the system and return to the inner view
 		PLANET_DESC *orbital = LoadSolarSys ();
 		assert (!orbital);
+
+		/* Refresh background starfield immediately if Cunning was just liberated! */
+		if (StarsFrame)
+		{
+			DestroyDrawable (ReleaseDrawable (StarsFrame));
+			StarsFrame = GetStarBackGround (FALSE);
+		}
+
 		CheckZoomLevel ();
 		ValidateOrbits ();
 		ValidateInnerOrbits ();
@@ -2628,6 +2655,103 @@ SetPlanetColorMap (PLANET_DESC *planet)
 }
 
 static void
+DrawStillnessBlackSun (POINT origin, SIZE radius)
+{
+	static BYTE pulse = 0;
+	int coreR = 7;
+	int glowShift;
+	DRECT dr;
+	LINE ray;
+	int rayLen;
+
+	if (radius <= (MAX_ZOOM_RADIUS >> 1))
+	{
+		coreR = 11;
+		if (radius <= (MAX_ZOOM_RADIUS >> 2))
+			coreR = 16;
+	}
+
+	++pulse;
+	glowShift = ((pulse >> 3) & 1);
+
+	/* Outer void shroud halo */
+	dr.corner.x = origin.x - RES_SCALE (coreR + 5 + glowShift);
+	dr.corner.y = origin.y - RES_SCALE (coreR + 5 + glowShift);
+	dr.extent.width = RES_SCALE ((coreR + 5 + glowShift) * 2);
+	dr.extent.height = RES_SCALE ((coreR + 5 + glowShift) * 2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x16, 0x0A, 0x26, 0xFF));
+	DrawFilledOval (&dr);
+
+	/* Cold amethyst eclipse corona */
+	dr.corner.x = origin.x - RES_SCALE (coreR + 3);
+	dr.corner.y = origin.y - RES_SCALE (coreR + 3);
+	dr.extent.width = RES_SCALE ((coreR + 3) * 2);
+	dr.extent.height = RES_SCALE ((coreR + 3) * 2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7C, 0x3A, 0xED, 0xFF));
+	DrawOval (&dr, 0, IS_HD);
+
+	/* Cardinal frost-eclipse flare spines */
+	rayLen = RES_SCALE (coreR + 6 + glowShift);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+	ray.first.x = origin.x - rayLen; ray.first.y = origin.y;
+	ray.second.x = origin.x + rayLen; ray.second.y = origin.y;
+	DrawLine (&ray, RES_BOOL (1, 2));
+	ray.first.x = origin.x; ray.first.y = origin.y - rayLen;
+	ray.second.x = origin.x; ray.second.y = origin.y + rayLen;
+	DrawLine (&ray, RES_BOOL (1, 2));
+
+	/* Pitch-black extinguished solar disc */
+	dr.corner.x = origin.x - RES_SCALE (coreR);
+	dr.corner.y = origin.y - RES_SCALE (coreR);
+	dr.extent.width = RES_SCALE (coreR * 2);
+	dr.extent.height = RES_SCALE (coreR * 2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x02, 0x02, 0x06, 0xFF));
+	DrawFilledOval (&dr);
+
+	/* Crisp pale-silver eclipse rim */
+	dr.corner.x = origin.x - RES_SCALE (coreR + 1);
+	dr.corner.y = origin.y - RES_SCALE (coreR + 1);
+	dr.extent.width = RES_SCALE ((coreR + 1) * 2);
+	dr.extent.height = RES_SCALE ((coreR + 1) * 2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB4, 0xFE, 0xFF));
+	DrawOval (&dr, 0, IS_HD);
+}
+
+static void
+DrawStillnessFrostVeilRing (POINT origin, int pxRadius)
+{
+	DRECT dr;
+	LINE tick;
+	int rOuter = RES_SCALE (pxRadius + 3);
+	int rInner = RES_SCALE (pxRadius + 1);
+
+	/* Outer pale-violet Stillness seal */
+	dr.corner.x = origin.x - rOuter;
+	dr.corner.y = origin.y - rOuter;
+	dr.extent.width = rOuter * 2;
+	dr.extent.height = rOuter * 2;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+	DrawOval (&dr, 0, IS_HD);
+
+	/* Inner ice-glass containment ring */
+	dr.corner.x = origin.x - rInner;
+	dr.corner.y = origin.y - rInner;
+	dr.extent.width = rInner * 2;
+	dr.extent.height = rInner * 2;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA5, 0xF3, 0xFC, 0xFF));
+	DrawOval (&dr, 0, IS_HD);
+
+	/* Cardinal frost-prism glints */
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE9, 0xD5, 0xFF, 0xFF));
+	tick.first.x = origin.x; tick.first.y = origin.y - rOuter - RES_SCALE (2);
+	tick.second.x = origin.x; tick.second.y = origin.y - rInner;
+	DrawLine (&tick, 1);
+	tick.first.y = origin.y + rInner;
+	tick.second.y = origin.y + rOuter + RES_SCALE (2);
+	DrawLine (&tick, 1);
+}
+
+static void
 DrawInnerPlanets (PLANET_DESC *planet)
 {
 	STAMP s;
@@ -2641,6 +2765,12 @@ DrawInnerPlanets (PLANET_DESC *planet)
 	{	// Draw the planet image
 		RotatePlanets (TRUE);
 		DrawTexturedBody (planet, s);
+
+		if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr)
+				&& planet == &pSolarSysState->PlanetDesc[pSolarSysState->SunDesc[0].PlanetByte])
+		{
+			DrawStillnessFrostVeilRing (s.origin, (PBodySize[planet->size] >> 1) + 4);
+		}
 
 		// Draw the moon images
 		for (i = planet->NumPlanets, moon = pSolarSysState->MoonDesc;
@@ -2669,6 +2799,12 @@ DrawInnerPlanets (PLANET_DESC *planet)
 		}
 		DrawStamp (&s);
 
+		if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr)
+				&& planet == &pSolarSysState->PlanetDesc[pSolarSysState->SunDesc[0].PlanetByte])
+		{
+			DrawStillnessFrostVeilRing (s.origin, (PBodySize[planet->size] >> 1) + 4);
+		}
+
 		// Draw the moon images
 		for (i = planet->NumPlanets, moon = pSolarSysState->MoonDesc;
 				i; --i, ++moon)
@@ -2685,6 +2821,8 @@ DrawOuterPlanets (SIZE radius)
 {
 	SIZE index;
 	PLANET_DESC *pCurDesc;
+	BOOLEAN dimmedSys = (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr));
+	BOOLEAN hushedHome = (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr));
 	
 	CalcSunSize (&pSolarSysState->SunDesc[0], radius);
 	if (optOrbitingPlanets)
@@ -2697,7 +2835,10 @@ DrawOuterPlanets (SIZE radius)
 
 		if (pCurDesc == &pSolarSysState->SunDesc[0])
 		{	// It's a sun
-			DrawStamp (&pCurDesc->image);
+			if (dimmedSys)
+				DrawStillnessBlackSun (pCurDesc->image.origin, radius);
+			else
+				DrawStamp (&pCurDesc->image);
 		}
 		else
 		{	// It's a planet
@@ -2710,6 +2851,13 @@ DrawOuterPlanets (SIZE radius)
 			{
 				SetPlanetColorMap (pCurDesc);
 				DrawStamp (&pCurDesc->image);
+			}
+
+			if (hushedHome
+					&& pCurDesc == &pSolarSysState->PlanetDesc[pSolarSysState->SunDesc[0].PlanetByte])
+			{
+				DrawStillnessFrostVeilRing (pCurDesc->image.origin,
+						(PBodySize[pCurDesc->size] >> 1) + 2);
 			}
 		}
 		if (index == pSolarSysState->LastPlanetIndex)
@@ -2878,12 +3026,15 @@ CreateStarBackGround (RandomContext *SysRNG, FRAME nebula, FRAME junk)
 	DrawBackgroundStars (NUM_DIM_PIECES, NUM_DIM_DRAWN, start_index,
 			SysRNG, junk);
 
-	start_index += NUM_DIM_PIECES;
-	num_brt_drawn = NUM_BRT_DRAWN + (hdScaled ? 0 : 60);
-	DrawBackgroundStars (NUM_BRT_PIECES, num_brt_drawn, start_index,
-			SysRNG, junk);
+	if (!(CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr)))
+	{
+		start_index += NUM_DIM_PIECES;
+		num_brt_drawn = NUM_BRT_DRAWN + (hdScaled ? 0 : 60);
+		DrawBackgroundStars (NUM_BRT_PIECES, num_brt_drawn, start_index,
+				SysRNG, junk);
 
-	DrawNebula (nebula);
+		DrawNebula (nebula);
+	}
 
 	SetContext (oldContext);
 
