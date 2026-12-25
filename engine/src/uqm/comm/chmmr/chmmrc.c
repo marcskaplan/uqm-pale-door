@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -271,6 +272,7 @@ NotReady (RESPONSE_REF R)
 			&& !GET_GAME_STATE (URQUAN_MESSED_UP)
 			&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
 		Response (where_distraction, NotReady);
+	PD15_OfferGossip (PD15_FAC_CHMMR, NotReady);
 	Response (bye, ExitConversation);
 }
 
@@ -488,6 +490,7 @@ ChmmrShielded (RESPONSE_REF R)
 	{
 		Response (need_advice, ChmmrAdvice);
 	}
+	PD15_OfferGossip (PD15_FAC_CHMMR, ChmmrShielded);
 	Response (bye_shielded, ExitConversation);
 }
 
@@ -518,6 +521,7 @@ AfterBomb (RESPONSE_REF R)
 		Response (whats_up_after_bomb, AfterBomb);
 	if (PHRASE_ENABLED (what_do_after_bomb))
 		Response (what_do_after_bomb, AfterBomb);
+	PD15_OfferGossip (PD15_FAC_CHMMR, AfterBomb);
 	Response (bye_after_bomb, ExitConversation);
 }
 
@@ -541,16 +545,21 @@ Intro (void)
 		}
 		SET_GAME_STATE (CHMMR_HOME_VISITS, NumVisits);
 
+		PD15_AppendReactiveGreeting (PD15_FAC_CHMMR);
 		AfterBomb ((RESPONSE_REF)0);
 	}
 	else if (GET_GAME_STATE (CHMMR_UNLEASHED))
 	{
 		if (!GET_GAME_STATE (UTWIG_BOMB_ON_SHIP))
+			{
+			PD15_AppendReactiveGreeting (PD15_FAC_CHMMR);
 			NotReady ((RESPONSE_REF)0);
+			}
 		else
 		{
 			NPCPhrase (YOU_ARE_READY);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_CHMMR);
 			ImproveBomb ((RESPONSE_REF)0);
 		}
 	}
@@ -584,6 +593,7 @@ Intro (void)
 					break;
 			}
 
+			PD15_AppendReactiveGreeting (PD15_FAC_CHMMR);
 			ChmmrShielded ((RESPONSE_REF)0);
 		}
 		else
@@ -593,6 +603,7 @@ Intro (void)
 
 			if (NumVisits)
 			{
+				PD15_AppendReactiveGreeting (PD15_FAC_CHMMR);
 				ChmmrFree ((RESPONSE_REF)0);
 				NumVisits = 0;
 			}

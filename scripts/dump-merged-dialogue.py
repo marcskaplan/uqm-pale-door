@@ -27,6 +27,7 @@ def load_merged_dialogues() -> dict[str, list[tuple[str, str, bool]]]:
         wave9_wonders_hulls,
         wave11_mirror_taalo_precursor,
         wave12_canon_pass,
+        wave15_world_depth,
     )
 
     all_override_dicts = {
@@ -64,9 +65,14 @@ def load_merged_dialogues() -> dict[str, list[tuple[str, str, bool]]]:
                 wave9_wonders_hulls.WAVE9_DIALOGUE_OVERLAYS,
                 wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS,
                 wave12_canon_pass.WAVE12_DIALOGUE_OVERLAYS,
+                wave15_world_depth.WAVE15_DIALOGUE_OVERLAYS,
             ):
                 if dict_name in mod:
                     overrides.update(mod[dict_name])
+            if dict_name in wave15_world_depth.WAVE15_DIALOGUE_APPEND:
+                for k_tag, extra_txt in wave15_world_depth.WAVE15_DIALOGUE_APPEND[dict_name].items():
+                    if k_tag in overrides:
+                        overrides[k_tag] = overrides[k_tag].rstrip() + extra_txt
             raw = z.read(rel_path).decode("utf-8")
             parts = re.split(r"(?m)^#\(([^)]+)\)(?:[^\n]*)?$", raw)
             entries: list[tuple[str, str, bool]] = []
@@ -181,6 +187,15 @@ def main():
                 extra_docs.append(("lander", f"{Path(fname).stem}:{idx}", txt))
         for g_idx, g_val in world.GAMESTRINGS_INDEX_OVERRIDES.items():
             extra_docs.append(("gamestring", f"gs:{g_idx}", g_val))
+        from story import world_depth_data
+        for fac, tidx, lbl, body in world_depth_data.FACTION_GOSSIP:
+            extra_docs.append(("gossip", f"{fac}:{tidx}", lbl + " " + body))
+        for rid, title, _, rtxt, ptxt in world_depth_data.KRELL_RUMORS:
+            extra_docs.append(("rumor", f"krell:{rid}", title + " " + rtxt + " " + ptxt))
+        for sid, _, _, _, sname, _, _, _, title, rtxt, _ in world_depth_data.FRONTIER_SITES:
+            extra_docs.append(("poi", f"site{sid}:{sname}", title + " " + rtxt))
+        for bname, desc, bio in world_depth_data.BIOME_SURVEYS:
+            extra_docs.append(("biome", bname, desc + " " + bio))
         for src, tag, body in extra_docs:
             for rule_name, pat in CANON_RULES:
                 if src == "lander" and tag.startswith("destroyedbase") and rule_name == "OLD_POD_FINALE":
@@ -194,7 +209,56 @@ def main():
         counts["FORTY_THOUSAND_LY_SPAM"] = len(forty_k_hits)
         hits["FORTY_THOUSAND_LY_SPAM"] = [(r, t, "40k ly") for r, t in forty_k_hits]
 
-    print("=== PALE DRIFT 0.20 MERGED-DIALOGUE & WORLD CANON AUDIT ===")
+    # World Bible (docs/WORLD.md) Relationship Matrix cross-faction gossip coverage check
+    if not args.faction:
+        FACTION_PATTERNS: dict[str, str] = {
+            "arilou": r"\b(Arilou|Laleel|Lantern)\b",
+            "melnorme": r"\b(Melnorme|Krell|Directorate)\b",
+            "spathi": r"\b(Spathi|Clench|Quiet Rim)\b",
+            "druuge": r"\b(Korrak|Krag|Syndicate)\b",
+            "utwig": r"\b(Veshari|Sola|Bell-Spire|Bellwright)\b",
+            "supox": r"\b(Mycelid|Moss|Cunning|Spore-Heart)\b",
+            "umgah": r"\b(Static Cult|Lullaby|Null-Nine)\b",
+            "chmmr": r"\b(Lattice|Architects|Septem)\b",
+            "syreen": r"\b(Androsynth|Vance)\b",
+            "urquan": r"\b(Penitent|Ur-Quan|Kael)\b",
+            "kohrah": r"\b(Stillness|Void-Shard|Hush)\b",
+            "orz": r"\b(Orz|camper|Below)\b",
+            "slylandro": r"\b(Taalo|Korrath)\b",
+            "pkunk": r"\b(Vael-Orr|Precursor)\b",
+            "frontier": r"\b(Concord of Five Lamps|First Hush|Hollowed|Kesh|Tally|Undertow Court)\b",
+        }
+        matrix_required_min = {
+            "arilou": 4, "melnorme": 4, "spathi": 4, "druuge": 4, "utwig": 4,
+            "supox": 4, "umgah": 4, "chmmr": 4, "syreen": 4, "urquan": 4,
+            "kohrah": 5, "orz": 3, "slylandro": 3, "pkunk": 3, "probe": 3,
+        }
+        matrix_summary = []
+        for rel_path, entries in sorted(merged.items()):
+            race = rel_path.split("/")[-2]
+            if race not in matrix_required_min:
+                continue
+            blob = "\n".join(b for _, b, is_ovr in entries if race not in ("slylandro", "pkunk") or is_ovr)
+            mentions = []
+            for other, pat in FACTION_PATTERNS.items():
+                if other == race:
+                    continue
+                if re.search(pat, blob, re.I):
+                    mentions.append(other)
+            wcount = len(blob.split())
+            matrix_summary.append((race, wcount, len(mentions)))
+            req = matrix_required_min[race]
+            if len(mentions) < req:
+                counts["WORLD_MATRIX_ISLAND"] = counts.get("WORLD_MATRIX_ISLAND", 0) + 1
+                hits.setdefault("WORLD_MATRIX_ISLAND", []).append((race, "matrix", f"{len(mentions)}/{req}"))
+
+        print("=== PALE DRIFT v0.27 WORLD BIBLE & CANON AUDIT ===")
+        print("  Faction depth (words / cross-faction links): " + ", ".join(
+            f"{r}:{w}w/{m}x" for r, w, m in matrix_summary
+        ))
+    else:
+        print("=== PALE DRIFT v0.27 MERGED-DIALOGUE & WORLD CANON AUDIT ===")
+
     print(f"  'forty thousand light-years' dialogue mentions: {len(forty_k_hits)} (budget <= 3): {forty_k_hits}")
     total = 0
     for rule_name in sorted(counts):

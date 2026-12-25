@@ -29,6 +29,7 @@
 #include "../pd8_modules.h"
 #include "../pd9_wonders.h"
 #include "../pd5_testbridge.h"
+#include "../pd15_world_depth.h"
 #include "../shipcont.h"
 #include "../units.h"
 #include "../hyper.h"
@@ -2303,7 +2304,8 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 					{
 						if ((p == 0 && isPlotAnomaly)
 								|| pt == TREASURE_WORLD
-								|| pt == RAINBOW_WORLD)
+								|| pt == RAINBOW_WORLD
+								|| PD15_FindFrontierSite (sd->star_pt.x, sd->star_pt.y, p) >= 0)
 						{
 							isAnomOrbit = TRUE;
 							hasAnomaly = TRUE;
@@ -3177,9 +3179,9 @@ PD14_RenderFootprintsLog (void)
 	font_DrawText (&t);
 
 	t.baseline.y = RES_SCALE (163);
-	snprintf (lineBuf, sizeof lineBuf, "STRAIN:%d/8  ECHO:%d/10  REQ:%d%s",
+	snprintf (lineBuf, sizeof lineBuf, "STR:%d/8 ECH:%d REQ:%d TRL:%d/20 POI:%d/36",
 			strain, echo, PD13_GetRequiemsRecorded (),
-			PD14_WasStarRelit () ? " (RELIT)" : "");
+			PD15_GetLoreTrailsFound (), PD15_GetPoisFound ());
 	t.pStr = lineBuf;
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 	font_DrawText (&t);

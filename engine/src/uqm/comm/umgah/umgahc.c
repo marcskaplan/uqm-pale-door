@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -289,6 +290,7 @@ Zombies (RESPONSE_REF R)
 		if (PHRASE_ENABLED (whats_up_zombies) && !PHRASE_ENABLED (how_goes_tpet))
 			Response (whats_up_zombies, Zombies);
 		Response (threat, CombatIsInevitable);
+		PD15_OfferGossip (PD15_FAC_UMGAH, Zombies);
 		Response (bye_unknown, CombatIsInevitable);
 	}
 	else
@@ -445,6 +447,7 @@ NormalUmgah (RESPONSE_REF R)
 			Response (can_we_be_friends, CombatIsInevitable);
 			break;
 	}
+	PD15_OfferGossip (PD15_FAC_UMGAH, NormalUmgah);
 	Response (bye_pre_zombie, CombatIsInevitable);
 }
 
@@ -516,6 +519,7 @@ UmgahReward (RESPONSE_REF R)
 		Response (any_jokes, UmgahReward);
 	if (PHRASE_ENABLED (so_what_for_now))
 		Response (so_what_for_now, UmgahReward);
+	PD15_OfferGossip (PD15_FAC_UMGAH, UmgahReward);
 	Response (bye_post_zombie, CombatIsInevitable);
 }
 
@@ -627,6 +631,7 @@ Intro (void)
 					break;
 			}
 
+			PD15_AppendReactiveGreeting (PD15_FAC_UMGAH);
 			Zombies ((RESPONSE_REF)0);
 		}
 		SET_GAME_STATE (UMGAH_VISITS, NumVisits);
@@ -678,6 +683,7 @@ Intro (void)
 			SET_GAME_STATE (UMGAH_VISITS, NumVisits);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_UMGAH);
 		NormalUmgah ((RESPONSE_REF)0);
 	}
 	else
@@ -687,6 +693,7 @@ Intro (void)
 			NPCPhrase (POST_ZOMBIE_HWLD_HELLO);
 
 			SetHomeworldKnown (UMGAH_HOME);
+			PD15_AppendReactiveGreeting (PD15_FAC_UMGAH);
 			UmgahReward ((RESPONSE_REF)0);
 		}
 		else

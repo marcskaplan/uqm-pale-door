@@ -538,6 +538,7 @@ def build_dialogues(z: zipfile.ZipFile):
         wave9_wonders_hulls,
         wave11_mirror_taalo_precursor,
         wave12_canon_pass,
+        wave15_world_depth,
     )
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
@@ -560,6 +561,12 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave12_canon_pass.WAVE12_DIALOGUE_OVERLAYS:
             overrides.update(wave12_canon_pass.WAVE12_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave15_world_depth.WAVE15_DIALOGUE_OVERLAYS:
+            overrides.update(wave15_world_depth.WAVE15_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave15_world_depth.WAVE15_DIALOGUE_APPEND:
+            for k_tag, extra_txt in wave15_world_depth.WAVE15_DIALOGUE_APPEND[dict_name].items():
+                if k_tag in overrides:
+                    overrides[k_tag] = overrides[k_tag].rstrip() + extra_txt
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")

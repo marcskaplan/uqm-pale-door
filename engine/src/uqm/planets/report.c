@@ -411,3 +411,91 @@ DoDiscoveryReport (SOUND ReadOutSounds)
 
 	WaitForNoInput (WAIT_INFINITE, TRUE);
 }
+
+void
+DoCustomDiscoveryReport (SOUND ReadOutSounds, const char *customText)
+{
+	CONTEXT OldContext;
+	CONTEXT context;
+	BOOLEAN ownContext;
+	STAMP saveStamp;
+
+	if (!customText || !customText[0])
+		return;
+
+#ifdef DEBUG
+	if (disableInteractivity)
+		return;
+#endif
+
+	context = GetScanContext (&ownContext);
+	OldContext = SetContext (context);
+	saveStamp = SaveContextFrame (NULL);
+	{
+		FONT OldFont;
+		FRAME OldFontEffect;
+		size_t len = strlen (customText);
+		char *UpperBuf = HMalloc (len + 1);
+
+		OldFont = SetContextFont (
+				pSolarSysState->SysInfo.PlanetInfo.LanderFont);
+		if (optWhichFonts == OPT_PC)
+			OldFontEffect = SetContextFontEffect (
+					pSolarSysState->SysInfo.PlanetInfo.LanderFontEff);
+		else
+			OldFontEffect = SetContextFontEffect (NULL);
+
+		if (UpperBuf)
+		{
+			size_t i, out = 0;
+			BOOLEAN inBody = FALSE;
+			for (i = 0; i < len; ++i)
+			{
+				unsigned char ch = (unsigned char)customText[i];
+				if (ch == '\n')
+				{
+					if (i + 1 < len && customText[i + 1] == '\n')
+					{
+						inBody = TRUE;
+						UpperBuf[out++] = '\n';
+						UpperBuf[out++] = '\n';
+						++i;
+					}
+					else if (inBody)
+					{
+						UpperBuf[out++] = ' ';
+					}
+					else
+					{
+						UpperBuf[out++] = '\n';
+					}
+				}
+				else if (ch >= 'a' && ch <= 'z')
+					UpperBuf[out++] = (char)(ch - 'a' + 'A');
+				else if (ch == '/')
+					UpperBuf[out++] = '-';
+				else
+					UpperBuf[out++] = (char)ch;
+			}
+			UpperBuf[out] = '\0';
+			pd5_test_record_report_text (UpperBuf);
+			MakeReport (ReadOutSounds, UpperBuf, (COUNT)out);
+			HFree (UpperBuf);
+		}
+		else
+		{
+			pd5_test_record_report_text (customText);
+			MakeReport (ReadOutSounds, (UNICODE *)customText, (COUNT)len);
+		}
+
+		SetContextFontEffect (OldFontEffect);
+		SetContextFont (OldFont);
+	}
+	DrawStamp (&saveStamp);
+	SetContext (OldContext);
+	if (ownContext)
+		DestroyScanContext ();
+
+	DestroyDrawable (ReleaseDrawable (saveStamp.frame));
+	WaitForNoInput (WAIT_INFINITE, TRUE);
+}

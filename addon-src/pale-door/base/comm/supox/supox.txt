@@ -26,29 +26,43 @@ Cold, metallic weed-pullers! Your shadow chills our memory-forest.
 Leave our star-lanes before our mycelium turns your hull into rich, educational compost!
 
 #(ALLIED_HOMEWORLD_HELLO_1)	supox-006.ogg
-The Tuning Matrix rings again! Our memory-forest is blooming in turquoise
-light, Captain!
+The warm rain has returned to Cunning's northern moss-terraces!
+Root-Speaker Moss pressed his lucky unfrozen fern leaf straight into the choir ledger this morning.
+Whenever you bring us Black-Box Requiems from darkened stars, our canopy sings their names back into the
+living sky.
 
 #(ALLIED_HOMEWORLD_HELLO_2)	supox-007.ogg
 Welcome home to our <% comm.getColor("Green", "supox") %> star, bright ally! The Chorus sings for <% state.sis.getShipName() %>!
 
 #(ALLIED_HOMEWORLD_HELLO_3)	supox-008.ogg
-Every spore in our archive carries your story now, Captain -- the Stillness can never erase you!
+Beware the Kesh Salvage Clans prowling the dimmed rim, Captain.
+While our Chorus gathers Requiems to remember fallen worlds, those scavengers peel memory-cores off
+frost-locked moons and auction them to Krag's rogue captains for reactor fuel.
+Even the Orz — whom our elders still suspect are merely enthusiastic, poorly pruned aquatic vines — treat
+dead stars with more politeness than the Kesh.
 
 #(ALLIED_HOMEWORLD_HELLO_4)	supox-009.ogg
-Our agile Spore-Pods stand ready to dart through the Void-Shards at your command!
+Caretaker Laleel sent a courteous Arilou signal-blossom when our green sun rekindled!
+She claims we are her favorite neighbors because we wipe our spores on the airlock mat and never try to
+charge The Lantern five thousand years of harbor zoning tariffs.
 
 #(i_am)
 I am Captain.
 
 #(WE_ARE_SUPOX)	supox-010.ogg
-And we are the Mycelid Chorus -- ten million root-minds speaking as one!
+Warm roots to you, Captain. Your vessel has sturdy Precursor bark, though your port thruster smells
+faintly of scorched turnip. We are the Mycelid Chorus of Cunning — memory-keepers who sang alongside the
+Veshari Bell-Spire back in the golden days of the Concord of Five Lamps, long before the Tariff Schism
+broke the harbor lights.
 
 #(my_ship)
 We sail aboard the Precursor flagship <% state.sis.getShipName() %>.
 
 #(OUR_SHIP)	supox-011.ogg
-Our living Spore-Pods grew from the same ancient roots that watched the Precursors depart!
+Our Spore-Pods grow rather than weld, which horrifies Factor Krag's shipyard inspectors!
+Yet do not repeat this aloud: deep in our root-archive sits an unredacted Concord charter proving that
+Korrak barges actually smuggled three Mycelid seed-ships clear of a collapsing star during the Tariff
+Schism. Neither Krag nor our elders will ever admit that in public.
 
 #(from_alliance)
 We represent <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>.
@@ -86,6 +100,10 @@ Wait -- you're a planetary fungal network flying starships? Our xenobiologists b
 Haha! Tell your xenobiologists that animals always think thoughts need bones to hold them up!
 Down here in the Drift, our memory-roots remember civilizations that turned to dust ten thousand years
 ago.
+We still trade warm whispers with Caretaker Laleel at The Lantern and share botanical sensor logs with
+Chief Vance's Androsynth labs. Even the Hollowed nomads drifting through dimmed systems sometimes leave
+tiny pressed-frost letters on outer moons so their children will not be forgotten.
+Every Requiem you recover keeps another branch of the Drift alive.
 
 #(anyone_around_here)
 Who else lives in this corner of the Pale Drift?
@@ -102,6 +120,11 @@ Oh, our roots and their crystal spires have grown together for ages! When
 the Veshari ring their Tuning Matrix, our whole canopy vibrates in turquoise
 harmony. Visit Bell-Spire -- our dear friends are terribly muted ever since
 their Matrix was siphoned off in Factor Krag's pressure dispute!
+Cantor Sola's Veshari are a touch noisy before noon, yet their low bronze chords make our northern
+spore-caps bloom. Back during the Concord of Five Lamps, Veshari bell-towers, Mycelid root-singers, and
+the polite mechanical counters of the Tally kept every frontier route mapped and fed.
+When the First Hush arrived three centuries ago, our Frost-Sleepers urged us to go numb beneath the ice —
+yet a canopy that forgets its neighbors is already halfway to Stillness.
 
 #(whats_wrong_with_utwig)
 What happened to the Veshari's Tuning Matrix?

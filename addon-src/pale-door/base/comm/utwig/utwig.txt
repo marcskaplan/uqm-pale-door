@@ -5,7 +5,9 @@ Since our Tuning Matrix was siphoned away, the Stillness presses close
 against our crystal hulls.
 
 #(NEUTRAL_SPACE_HELLO_2)	utwig-001.ogg
-Pass quietly, outsider. Without our Tuning Matrix, our voices carry only grief.
+Hark, stranger — your hull rings in an unusual bronze-silver fifth!
+We grade every visitor by musical key: the Korrak Syndicate clanks in B-flat scrap metal, Spathi pods
+whine in tremolo F-sharp, and the Arilou hum a crisp flute harmonic that never quite resolves.
 
 #(HOSTILE_SPACE_HELLO_1)	utwig-002.ogg
 Your dissonance cuts like shattered quartz!
@@ -38,14 +40,22 @@ not sung since our Tuning Matrix was siphoned out of the spire.
 <% state.pd.getEchoComment("veshari") %>
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	utwig-009.ogg
-The Stillness creeps closer every cycle. Without our Chime, we can only wait in silence.
+Five thousand years ago our Bellwright ancestors anchored the Five Lamps of the Concord so every ship in
+the Drift could steer by living song. Then Factor Krag's greedy forebears slapped harbor tolls on the
+outer lamps until the frontier fell dark in the Tariff Schism!
+Now he has the gall to send us overdue invoices while we hold back the frost!
 
 #(NEUTRAL_HOMEWORLD_HELLO_3)	utwig-010.ogg
-You carry a strange, noisy vibration in your ship, traveler. Almost... like music.
+Whisper softly if you pass the lower belfries, Captain.
+Our choir is torn between Cantor Sola's ringing defense and the banished Bellwrights' Exiles — heretics
+who cast *silent* dampening bells, claiming loud hymns only draw the Stillness faster.
+Even our grieving Elders sometimes tap a muted fork when they think nobody is listening.
 
 #(NEUTRAL_HOMEWORLD_HELLO_4)	utwig-011.ogg
-Our Tuning Matrix is gone. Soon the Numbness will take Bell-Spire as it
-took so many frontier worlds.
+Have you seen the Iron Penitents' bronze dreadnoughts brooding over Eta Ephemeris?
+Our choir archives swear they melted down a stolen Concord bell-tower to plate those hulls!
+And yet — strange — our oldest tuning charts record that a deep geological bass-note from beneath Eta
+Ephemeris once helped our ancestors tune the very first Five Lamps.
 
 #(HOSTILE_HOMEWORLD_HELLO_1)	utwig-012.ogg
 You have cracked the peace of Bell-Spire.
@@ -65,6 +75,11 @@ Why are Veshari Resonators guarding this barren world?
 #(WE_GUARD_BOMB)	utwig-014.ogg
 Beneath this crust rests a Precursor Harmonic Core -- an engine capable of sealing
 a Still Zone tear or shattering a moon. We swore to guard it until the Drift sings again.
+When the First Hush swept the rim three centuries ago, our spires rang for forty days straight to guide
+Choir-Refugee barges inward. Since then my own tuning fork has drifted a quarter-tone flat — do not tell
+the junior choir — and the Bellwrights' Exiles keep preaching that silent bells spare more lives than loud
+ones. Meanwhile the Static Cult pours white gravel straight into heaven's organ pipes, and Factor Krag
+sends debt-collectors to invoice us for the very Five Lamps his ancestors starved in the Tariff Schism!
 
 #(what_about_bomb)
 Tell us about the Precursor Harmonic Core.
@@ -73,6 +88,11 @@ Tell us about the Precursor Harmonic Core.
 Ancient Precursor builders left the Harmonic Core here before they stepped
 inside Under-Space. Without our Tuning Matrix to steady the Veshari choir,
 we dare not release such power to strangers.
+Only the Mycelid Chorus of Cunning truly understands our harmony — when their green sun fell beneath the
+Stillness veil, half our evening hymns lost their bass line.
+Even our oldest Precursor-era scores mention a deeper stone-chord sleeping out past the Iron Penitents'
+bronze ships at Eta Ephemeris, as though some living mountain once taught our forebears how to tune a
+star.
 
 #(give_us_bomb_or_die)
 The Stillness is closing in. We need the Harmonic Core right now -- hand it over.

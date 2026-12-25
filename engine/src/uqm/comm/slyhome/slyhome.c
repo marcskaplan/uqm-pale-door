@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -756,6 +757,7 @@ HomeWorld (RESPONSE_REF R)
 				break;
 		}
 	}
+	PD15_OfferGossip (PD15_FAC_SLYLANDRO, HomeWorld);
 	Response (bye, ExitConversation);
 }
 
@@ -820,6 +822,7 @@ TaaloDialogue (RESPONSE_REF R)
 		Response (what_about_history, TaaloDialogue);
 	if (PHRASE_ENABLED (what_about_biology))
 		Response (what_about_biology, TaaloDialogue);
+	PD15_OfferGossip (PD15_FAC_SLYLANDRO, TaaloDialogue);
 	Response (bye, TaaloExit);
 }
 
@@ -839,6 +842,7 @@ Intro (void)
 		NPCPhrase (HELLO_2);
 	}
 
+	PD15_AppendReactiveGreeting (PD15_FAC_SLYLANDRO);
 	TaaloDialogue ((RESPONSE_REF)0);
 }
 

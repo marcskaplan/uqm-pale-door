@@ -12,23 +12,45 @@ AMBER GRAVEYARD! Look closely at the ancient Arilou skiffs frozen in our
 walls, Captain -- soon <% state.sis.getShipName() %> joins the collection!
 
 #(HELLO_AND_DIE_3)	kohrah-003.ogg
-AN ABYSSAL TETHER GUARDIAN STANDS BEFORE YOU! Destroy our Void-Shards
-if you can -- every Tether you shatter tears the Scar closer to sealing!
+Another lantern-drunk vessel rattling across our ceiling. Do you hear yourselves up there?
+Your Veshari cousins hammer bronze bells until our vault ribs ache.
+Factor Krag broadcasts shipping tariffs at forty decibels like an auctioneer in a sickroom.
+Even the Arilou keep their pale porch-lamp buzzing through the floor.
+We asked for one quiet century after the First Hush.
+You answered with a blinding crack in the outer hinge and a ship built from Precursor bones. Rest now.
+We will turn down your lights gently.
 
 #(HELLO_AND_DIE_4)	kohrah-004.ogg
-Do not struggle against the Bleed, Captain. Forgetting is not pain -- forgetting is peace.
+Wait. Listen before you charge your cannons. We remember the fourteen suns we tucked into blankets three
+hundred years ago during the First Hush. Their last songs are still curled inside our dark like pressed
+petals — a Mycelid harvest hymn, a Tally census-bell counting down from nine hundred, a child's letter
+from a Hollowed skiff thanking us for stopping the headache. We do not hate warm worlds, Captain.
+We simply cannot sleep while you scream.
 
 #(HELLO_AND_DIE_5)	kohrah-005.ogg
-Every star you chart only delays the quiet. Let our hush-nova silence your engines.
+You carry the chime of old guilt on your hull — the same heavy bronze grief the Iron Penitents have
+dragged across Eta Ephemeris for twenty thousand years.
+We offered Warden Kael painless sleep a thousand times: lay down the memory of the Dnyarri, forget the
+lost Taalo, cease to ache. Stubborn creatures. They would rather bleed in armor than accept mercy.
+Will you choose their proud misery, or our cool glass?
 
 #(HELLO_AND_DIE_6)	kohrah-006.ogg
 Your <% state.sis.getShipName() %> hums with old Precursor defiance. We erased their cities; we shall smooth your hull too.
 
 #(HELLO_AND_DIE_7)	kohrah-007.ogg
-Why fight to reopen a Long Door Home when silence waits right here?
+Of all your noisy neighbors, only two understood good manners.
+The Static Cult learned to pour soft white gravel over the loud bands — clumsy monks, terrible poets, yet
+they gave us three hundred years of bearable twilight.
+And the Hollowed nomads in the dimmed systems chose a half-hush of their own free will, trading bright
+skies for quiet minds. Why did you have to arrive from forty thousand light-years away just to break the
+lullaby?
 
 #(HELLO_AND_DIE_8)	kohrah-008.ogg
-Step into the Still Zone, small noise. You will not even miss your name.
+Do you suppose we do not know who waits beneath our floor?
+Archon Vael-Orr — the last of those rude upstairs landlords who ran QuasiSpace traffic over our heads for
+a quarter of a million years until the sparks scalded us awake!
+Now he sits in amber like a retired architect hoping you will patch his hinge for free.
+Let him sleep, Captain. Let all of us sleep.
 
 #(HELLO_SAMATRA)	kohrah-009.ogg
 ALL THREE ABYSSAL TETHERS HAVE FALLEN! STAND BEFORE THE THRESHOLD HEART
@@ -43,13 +65,24 @@ First we smooth the little worlds beneath the mist -- then we pass through your 
 and bring mirror-flat quiet to the noisy Orion Arm beyond.
 
 #(WE_KILL_ALL_2)	kohrah-011.ogg
-The Threshold is wide open, bright spark. Lay down your memory and be still.
+You call it murder because you measure life in noise, heat, and invoices.
+Look at what your Concord of Five Lamps built five thousand years ago: five blazing beacon-cities shouting
+trade prices across a hundred light-years until greed tore their own toll-lamps apart in the Tariff
+Schism! Even without us, loud empires starve themselves into ash.
+We merely skip the shouting and deliver the quiet directly.
 
 #(WE_KILL_ALL_3)	kohrah-012.ogg
-The Pale Silence has begun. Surrender your clamor to Below.
+We have listened to Trader Krell selling maps of our dim stars to every scavenger with a working scoop.
+We have watched the Kesh Salvage Clans peel the memory-boxes off darkened moons while the Mycelid Chorus
+weeps in frost-glass. Do you truly believe your loud galaxy is kinder than our silence?
+At least when we close a star, nobody invoices the ashes.
 
 #(WE_KILL_ALL_4)	kohrah-013.ogg
-Every star in the Drift grows quiet. Only your hull still makes noise.
+Even the Orz — those slippery dancers who poke their fingers through the floorboards between our basement
+and yours — have the decency to keep their voices down when we look up!
+Only humans and Precursors insist on kicking open the Pale Door with brass horns blazing.
+Tell me honestly, Captain: did your species detonate that Sa-Matra engine on the far side of the hinge
+specifically to wake us and pick a quarrel, or are you truly that careless with matches?
 
 #(why_kill_all_1)
 This is monstrous! Why are you erasing whole civilizations across the Pale Drift?!
@@ -70,21 +103,33 @@ Even the proud Ur-Quan who once wore these carapaces carried twenty thousand yea
 We lifted that weight from them. Soon we shall lift it from every star in the Drift.
 
 #(KILL_BECAUSE_2)	kohrah-015.ogg
-Silence requires no defense, spark. Noise is the anomaly; quiet is what the universe
-returns to when every fever finally breaks.
+Consider the Veshari Bell-Spire at Eta Longreach.
+Their young Cantors ring until their knuckles bleed, convinced volume equals virtue, while their own
+banished Bellwright Exiles whisper that a soft bell breaks fewer hearts.
+Even your loudest musicians are beginning to suspect the truth: the universe is exhausted.
+Every bright star is a fever waiting for a cool cloth.
 
 #(KILL_BECAUSE_3)	kohrah-016.ogg
-You shout at the tide and expect it to apologize.
-You have not asked the true question. Until you do, there is nothing left to speak -- only hush.
+And what of the Lattice Architects? Cold crystal geometers who claim to love order, yet flood the Drift
+with blazing Rainbow Beacons like floodlights in a nursery! They think symmetry is peace.
+They have never known the true symmetry of an unlit sky where zero engines hum, zero creditors argue, and
+zero ghosts reach backward through broken hinges.
 
 #(KILL_BECAUSE_4)	kohrah-017.ogg
-You do not need to understand the Stillness to rest inside it.
+We tasted the echo on your bridge the instant you fell through the Lantern seam — a twin footprint,
+doubled like a skipped heartbeat. Another version of you already reached the True Threshold Heart and
+panicked at the silence. If you carry the same proud terror into Under-Space, we will hush you twice and
+keep both echoes in amber.
 
 #(please_dont_kill_1)
 Please -- listen to reason! People want to live, remember, and choose for themselves!
 
 #(WILL_KILL_1)	kohrah-018.ogg
-We have listened to ten thousand worlds insist upon their own suffering. We are unmoved.
+No negotiations. Caretaker Laleel hides behind her teacup at The Lantern pretending a tiny Arilou
+nightlight can hold back an ocean of dark. Chief Vance patches Krag's Siphon valves with borrowed
+Androsynth math while the floor cracks beneath her boots.
+Every faction in the Drift has a different excuse for making noise.
+None of them will save your engines when the frost lands.
 
 #(please_dont_kill_2)
 Your logic is hollow! If you erase every mind in the galaxy, nothing is left to feel peace!
@@ -122,13 +167,15 @@ Keep talking -- we'll answer you with a Fused Harmonic Core!
 Signing off. Your Pale Silence ends here!
 
 #(GOODBYE_AND_DIE_FRENZY_1)	kohrah-022.ogg
-There is nowhere left to run, spark. Let the hush-nova embrace your hull.
+Close your shutters, Captain. The Void-Shards are closing in, and we have a quiet berth prepared right
+beside the fourteen suns of the First Hush.
 
 #(GOODBYE_AND_DIE_FRENZY_2)	kohrah-023.ogg
 Your engines clamor too loudly. Be silent now.
 
 #(GOODBYE_AND_DIE_FRENZY_3)	kohrah-024.ogg
-Every chord you strike will fade into blank white glass.
+You fight so loudly for a creature made of brief warm water.
+Come — let us turn down your reactors and teach your hull the mercy of zero decibels.
 
 #(GOODBYE_AND_DIE_FRENZY_4)	kohrah-025.ogg
 Rest, noisy traveler. Forget your way back to Sol.

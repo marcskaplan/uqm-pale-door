@@ -40,16 +40,23 @@ Do you want to *squirt* bright static into the Pale Drift?
 It makes the *Quiet Neighbor* itch so nicely!
 
 #(ALLIED_SPACE_HELLO_1)	orz-007.ogg
-Hello *loud friend*! Still making *glorious static* against the *Quiet Neighbor*?
+Oh! Hello *shiny camper*! Did you bring *pretty bells* or *grumpy Vance* today?
+Always *grumpy Vance* asking about old *Androsynth parties*!
+Why can humans never enjoy a simple *folding game* without checking the *guest list*?
 
 #(ALLIED_SPACE_HELLO_2)	orz-008.ogg
-Happy *dancing* in the Pale Drift! Let us *poke* some *Void-Shards* together!
+Haha! We waved at *Trader Krell* yesterday! Very funny *merchant-stack*!
+Look closely at his glowing robe next time — Orz are almost *certain* he is three tiny Melnorme standing
+on each other's shoulders so they can carry a bigger *credit ledger*!
 
 #(ALLIED_SPACE_HELLO_3)	orz-009.ogg
 Your *<% state.sis.getShipName() %>* hums like a *bright bell*! Even *Below* can hear it!
 
 #(ALLIED_SPACE_HELLO_4)	orz-010.ogg
-Watch out for *Still Zones*, silly friend -- too *flat*, not enough *party*!
+Shhh! Keep your *heavy boots* light when hopping *QuasiSpace puddles*, *camper*!
+The *Undertow Court* lives in the swirly eddies and gets *very snooty* when *little blue Arilou cousins*
+splash through without paying *eddy-tolls*! Sometimes Orz steer Arilou skiffs right into their tollbooths
+just to watch the *fancy hats* wobble!
 
 #(whats_up_ally)
 Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling Reef?

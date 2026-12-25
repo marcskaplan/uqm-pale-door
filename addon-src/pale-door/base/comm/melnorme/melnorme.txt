@@ -3,6 +3,11 @@ Ah -- the lone human vessel that just crossed the Pale Door!
 I am Trader Krell, Bridge-Trader of the Melnorme Deep-Rim Directorate.
 Forty thousand light-years from Sol, good intelligence and spare propellant are worth
 their weight in gold. Shall we open an account and talk business?
+Between commerce and survival, Captain, remember that the Deep-Rim Directorate deals in more than alloys
+and rare worlds — we also traffic in the Drift's finest rumors! Ask about local gossip whenever you dock.
+Just do not ask me for a decent cup of bridge coffee;
+since the Concord of Five Lamps collapsed in the Tariff Schism, nobody in this entire spiral arm knows how
+to roast a proper bean.
 
 #(HELLO_NOW_DOWN_TO_BUSINESS_2)	melnorme-001.ogg
 Back again, Captain? My Bridge-Ship's vaults are open and my ledgers are freshly balanced.

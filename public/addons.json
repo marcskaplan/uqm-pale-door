@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.26 \u2014 Hushed Cunning, Footprints Log, Penitent Blockade, Stillness Voices & Requiem Worlds",
+    "name": "Beyond the Pale Door v0.27 \u2014 World Bible, Gossip Network, Krell Rumor Market, 5 Lore Trails & 36 Frontier POIs",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=37",
-    "packVersion": 37,
-    "sizeBytes": 16252468,
+    "url": "/assets/pale-door.uqm?v=38",
+    "packVersion": 38,
+    "sizeBytes": 16262470,
     "required": true
   },
   "hdBasePack": {

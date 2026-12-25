@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -246,6 +247,7 @@ AlliedHome (RESPONSE_REF R)
 		Response (give_info, AlliedHome);
 	if (EXTENDED && ShipsReady (SUPOX_SHIP))
 		Response (can_you_help, ExitConversation);
+	PD15_OfferGossip (PD15_FAC_SUPOX, AlliedHome);
 	Response (bye_allied_homeworld, ExitConversation);
 }
 
@@ -282,6 +284,7 @@ BeforeKohrAh (RESPONSE_REF R)
 		Response (whats_up_before_space, BeforeKohrAh);
 	if (PHRASE_ENABLED (what_now_before_space))
 		Response (what_now_before_space, BeforeKohrAh);
+	PD15_OfferGossip (PD15_FAC_SUPOX, BeforeKohrAh);
 	Response (bye_before_space, ExitConversation);
 }
 
@@ -318,6 +321,7 @@ AfterKohrAh (RESPONSE_REF R)
 		Response (whats_up_after_space, AfterKohrAh);
 	if (PHRASE_ENABLED (what_now_after_space))
 		Response (what_now_after_space, AfterKohrAh);
+	PD15_OfferGossip (PD15_FAC_SUPOX, AfterKohrAh);
 	Response (bye_after_space, ExitConversation);
 }
 
@@ -569,6 +573,7 @@ NeutralSupox (RESPONSE_REF R)
 	}
 	if (EXTENDED && NumVisits && PHRASE_ENABLED (give_info))
 		Response (give_info, NeutralSupox);
+	PD15_OfferGossip (PD15_FAC_SUPOX, NeutralSupox);
 	Response (bye_neutral, ExitConversation);
 }
 
@@ -660,6 +665,7 @@ Intro (void)
 				"\n[FAINT SIGNAL THROUGH STILLNESS FROST-VEIL]\n'...is someone bright still out there? Our green sun went pale cycles before you crossed the Door... The Stillness wrapped Spore-Heart in frost-glass, and our roots can barely remember our own songs. Please, Captain of %s -- wake our sun before we sleep forever...'",
 				GLOBAL_SIS (ShipName));
 		SpliceTrack (NULL, hushIntro, NULL, NULL);
+		PD15_AppendReactiveGreeting (PD15_FAC_SUPOX);
 		HushedSporeHeart ((RESPONSE_REF)0);
 		return;
 	}
@@ -704,6 +710,7 @@ Intro (void)
 			}
 			SET_GAME_STATE (SUPOX_HOME_VISITS, NumVisits);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_SUPOX);
 			AlliedHome ((RESPONSE_REF)0);
 		}
 		else
@@ -724,6 +731,7 @@ Intro (void)
 				}
 				SET_GAME_STATE (SUPOX_VISITS, NumVisits);
 
+				PD15_AppendReactiveGreeting (PD15_FAC_SUPOX);
 				BeforeKohrAh ((RESPONSE_REF)0);
 			}
 			else if (NumVisits < 5)
@@ -756,6 +764,7 @@ Intro (void)
 				}
 				SET_GAME_STATE (SUPOX_VISITS, NumVisits);
 
+				PD15_AppendReactiveGreeting (PD15_FAC_SUPOX);
 				AfterKohrAh ((RESPONSE_REF)0);
 			}
 		}
@@ -801,6 +810,7 @@ Intro (void)
 			}
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_SUPOX);
 		NeutralSupox ((RESPONSE_REF)0);
 	}
 }

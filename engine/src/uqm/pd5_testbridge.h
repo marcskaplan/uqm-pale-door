@@ -46,6 +46,7 @@ enum
 	PD5_TCMD_STARMAP_ACTION = 29,        /* a1 = 1 zoomIn, 2 zoomOut, 3 toggleClean, 4 openLRS, 5 closeLRS, 6 cycleLRS, 7 lockLRS */
 	PD5_TCMD_SIM_RIFT_JUMP = 30,         /* a1 = 0 QS jump / 1 US plunge (runs Echo-weighted Moral Clock check) */
 	PD5_TCMD_START_TETHER = 31,          /* a1 = 1..3 Abyssal Tether in Under-Space (for Mirror Wingman E2E) */
+	PD5_TCMD_WARP_FRONTIER_SITE = 32,    /* a1 = 0..55 Authored Lore Trail or Frontier POI star */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

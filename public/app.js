@@ -3042,6 +3042,7 @@ function setupAutotestBridge(mod) {
     STARMAP_ACTION: 29,
     SIM_RIFT_JUMP: 30,
     START_TETHER: 31,
+    WARP_FRONTIER_SITE: 32,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -3133,6 +3134,7 @@ function setupAutotestBridge(mod) {
     starmapAction: (action, arg = 0) => exec(TCMD.STARMAP_ACTION, action, arg),
     simRiftJump: (isUnderSpace = 0) => exec(TCMD.SIM_RIFT_JUMP, isUnderSpace),
     startTether: (tetherId = 1) => exec(TCMD.START_TETHER, tetherId),
+    warpFrontierSite: (siteIdx = 0) => exec(TCMD.WARP_FRONTIER_SITE, siteIdx),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;

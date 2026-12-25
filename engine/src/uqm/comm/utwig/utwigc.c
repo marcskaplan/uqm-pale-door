@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -368,6 +369,7 @@ AlliedHome (RESPONSE_REF R)
 		Response (how_is_ultron, AlliedHome);
 	if (EXTENDED && ShipsReady (UTWIG_SHIP))
 		Response (can_you_help, ExitConversation);
+	PD15_OfferGossip (PD15_FAC_UTWIG, AlliedHome);
 	Response (bye_allied_homeworld, ExitConversation);
 }
 
@@ -404,6 +406,7 @@ BeforeKohrAh (RESPONSE_REF R)
 		Response (whats_up_before_space, BeforeKohrAh);
 	if (PHRASE_ENABLED (what_now_before_space))
 		Response (what_now_before_space, BeforeKohrAh);
+	PD15_OfferGossip (PD15_FAC_UTWIG, BeforeKohrAh);
 	Response (bye_before_space, ExitConversation);
 }
 
@@ -440,6 +443,7 @@ AfterKohrAh (RESPONSE_REF R)
 		Response (whats_up_after_space, AfterKohrAh);
 	if (PHRASE_ENABLED (what_now_after_space))
 		Response (what_now_after_space, AfterKohrAh);
+	PD15_OfferGossip (PD15_FAC_UTWIG, AfterKohrAh);
 	Response (bye_after_space, ExitConversation);
 }
 
@@ -597,6 +601,7 @@ NeutralUtwig (RESPONSE_REF R)
 	}
 	if (GET_GAME_STATE (ULTRON_CONDITION))
 		Response (got_ultron, ExitConversation);
+	PD15_OfferGossip (PD15_FAC_UTWIG, NeutralUtwig);
 	Response (bye_neutral, ExitConversation);
 }
 
@@ -707,6 +712,7 @@ BombWorld (RESPONSE_REF R)
 
 	if (GET_GAME_STATE (BOMB_INFO))
 	{
+		PD15_OfferGossip (PD15_FAC_UTWIG, BombWorld);
 		Response (bye_bomb, ExitConversation);
 	}
 	else
@@ -809,6 +815,7 @@ Intro (void)
 			}
 			SET_GAME_STATE (UTWIG_HOME_VISITS, NumVisits);
 
+			PD15_AppendReactiveGreeting (PD15_FAC_UTWIG);
 			AlliedHome ((RESPONSE_REF)0);
 		}
 		else
@@ -829,6 +836,7 @@ Intro (void)
 				}
 				SET_GAME_STATE (UTWIG_VISITS, NumVisits);
 
+				PD15_AppendReactiveGreeting (PD15_FAC_UTWIG);
 				BeforeKohrAh ((RESPONSE_REF)0);
 			}
 			else if (NumVisits < 5)
@@ -861,6 +869,7 @@ Intro (void)
 				}
 				SET_GAME_STATE (UTWIG_VISITS, NumVisits);
 
+				PD15_AppendReactiveGreeting (PD15_FAC_UTWIG);
 				AfterKohrAh ((RESPONSE_REF)0);
 			}
 		}
@@ -880,6 +889,7 @@ Intro (void)
 		}
 		SET_GAME_STATE (BOMB_VISITS, NumVisits);
 
+		PD15_AppendReactiveGreeting (PD15_FAC_UTWIG);
 		BombWorld ((RESPONSE_REF)0);
 	}
 	else
@@ -921,6 +931,7 @@ Intro (void)
 			SET_GAME_STATE (UTWIG_VISITS, NumVisits);
 		}
 
+		PD15_AppendReactiveGreeting (PD15_FAC_UTWIG);
 		NeutralUtwig ((RESPONSE_REF)0);
 	}
 }

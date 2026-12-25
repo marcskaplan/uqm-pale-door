@@ -15,11 +15,20 @@ Kzzzt! Howdy, loud spark! Ready to play signal-tag in orbit?
 #(SPACE_PRE_ZOMBIE_HELLO_1)	umgah-004.ogg
 Well fry my vacuum tubes -- a live human from beyond the Pale Door!
 Har! Har! Har! Haven't seen a human signal since... well, EVER! What a reception!
+Do not be alarmed by our rhythmic static, Captain — it is a courtesy!
+Three hundred years ago during the First Hush, our founders learned that blank forms, mistranslated
+poetry, and warm white hiss lull Below back into drowsy peace.
+Arch-Scrambler Null-Nine still hides terrible limericks inside every garbled manifest just to check who is
+awake.
 
 #(SPACE_PRE_ZOMBIE_HELLO_2)	umgah-005.ogg
 Hey loud human! How are your copper antennae buzzing today?
 What?! You don't wear a copper antenna crown?!
 How do you even keep the Stillness out of your ears?! Har! Har! Har!
+Look at the lunatics we share a neighborhood with: Factor Krag broadcasts shipping invoices in
+forty-decibel neon — a walking dinner bell for the abyss! The Veshari bang bronze gongs at dawn!
+And the Lattice Architects are plainly broadcasting a giant mathematical opera to summon a second
+Sa-Matra! Only the Hollowed nomads in the dimmed rim know how to whisper politely in a cosmic library.
 
 #(SPACE_PRE_ZOMBIE_HELLO_3)	umgah-006.ogg
 Kzzzt -- hello human! Say again? Your signal's breaking up!
@@ -111,6 +120,10 @@ before it snapped: our static worked for a hundred years... until
 <% state.sis.getShipName() %> rang through the Pale Door. Bring that
 Matrix to Cantor Sola -- and pray your loud hull doesn't wake the amber
 graveyard!
+Even Trader Krell spreads slander claiming our order is a Korrak tax-shelter front!
+If we wanted Krag's credits we would file legible spreadsheets instead of turning heroic epics into
+turnip-soup recipes. Still, you decoded our Lullaby instead of silencing our tower — perhaps one Orion-Arm
+captain finally understands the mercy of turning down the dial.
 
 #(owe_me_big_time)
 You bet you owe me -- your brainwashed drones nearly peeled my paint!

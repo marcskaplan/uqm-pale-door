@@ -72,6 +72,7 @@ extern MUSIC_REF LanderMusic;
 
 extern void PlanetSide (POINT planetLoc);
 extern void DoDiscoveryReport (SOUND ReadOutSounds);
+extern void DoCustomDiscoveryReport (SOUND ReadOutSounds, const char *customText);
 extern BYTE SetPlanetMusic (BYTE planet_type);
 extern void LoadLanderData (void);
 extern void FreeLanderData (void);

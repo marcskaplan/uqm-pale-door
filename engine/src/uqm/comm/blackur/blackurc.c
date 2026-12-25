@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/lua/luacomm.h"
@@ -267,6 +268,7 @@ Frenzy (RESPONSE_REF R)
 	switch (GET_GAME_STATE (KOHR_AH_INFO))
 	{
 		case 0:
+			PD15_OfferGossip (PD15_FAC_KOHRAH, Frenzy);
 			Response (bye_frenzy_1, CombatIsInevitable);
 			break;
 		case 1:
@@ -323,6 +325,7 @@ KohrAhStory (RESPONSE_REF R)
 		Response (what_about_culture, KohrAhStory);
 	if (PHRASE_ENABLED (how_leave_me_alone))
 		Response (how_leave_me_alone, KohrAhStory);
+	PD15_OfferGossip (PD15_FAC_KOHRAH, KohrAhStory);
 	Response (guess_thats_all, CombatIsInevitable);
 }
 
@@ -377,6 +380,7 @@ DieHuman (RESPONSE_REF R)
 			Response (plead_4, CombatIsInevitable);
 			break;
 	}
+	PD15_OfferGossip (PD15_FAC_KOHRAH, DieHuman);
 	Response (bye, CombatIsInevitable);
 }
 
@@ -442,6 +446,7 @@ Intro (void)
 					break;
 			}
 
+			PD15_AppendReactiveGreeting (PD15_FAC_KOHRAH);
 			Frenzy ((RESPONSE_REF)0);
 		}
 		else
@@ -463,6 +468,7 @@ Intro (void)
 					break;
 			}
 
+			PD15_AppendReactiveGreeting (PD15_FAC_KOHRAH);
 			DieHuman ((RESPONSE_REF)0);
 		}
 		if (inUnderSpace () && PD11_HasMirrorWingman ())

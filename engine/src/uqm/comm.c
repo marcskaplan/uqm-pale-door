@@ -52,7 +52,7 @@
 
 #include <ctype.h>
 
-#define MAX_RESPONSES 9
+#define MAX_RESPONSES 10
 #define PD5_BARTER_RESPONSE_REF ((RESPONSE_REF)0xFFFE)
 static UNICODE pd5_barter_label[128];
 

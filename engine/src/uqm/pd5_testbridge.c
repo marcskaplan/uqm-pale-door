@@ -16,6 +16,7 @@
 #include "pd8_modules.h"
 #include "pd9_wonders.h"
 #include "pd10_music.h"
+#include "pd15_world_depth.h"
 #include "starmap.h"
 #include "planets/lander.h"
 #include "planets/planets.h"
@@ -559,7 +560,12 @@ refresh_json_snapshot (void)
 			(int)CountEscortShips (ARILOU_SHIP));
 	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
-	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastMirrorBark\":");
+	pos += (size_t)snprintf (buf + pos, cap - pos,
+			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,\"lastMirrorBark\":",
+			PD15_GetLoreTrailsFound (),
+			PD15_GetPoisFound (),
+			PD15_GetGossipHeardCount (),
+			PD15_GetRumorsHeardCount ());
 	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");
@@ -1293,6 +1299,38 @@ pd5_test_on_input_frame (void)
 				PD5_SET_PENDING_TETHER (tid);
 				NextActivity = MAKE_WORD (IN_HYPERSPACE, 0);
 				GLOBAL (CurrentActivity) = MAKE_WORD (IN_HYPERSPACE, 0) | START_ENCOUNTER;
+				pd5_test_complete_command ();
+				break;
+			}
+
+			case PD5_TCMD_WARP_FRONTIER_SITE:
+			{
+				int ux10 = 0, uy10 = 0, pIdx = 0;
+				if (PD15_GetFrontierSiteCoords (g_cmd_a1, &ux10, &uy10, &pIdx))
+				{
+					POINT pt = { (COORD)ux10, (COORD)uy10 };
+					STAR_DESC *sd = FindStar (NULL, &pt, 1, 1);
+					if (sd)
+					{
+						PD5_CLR (PD5_IN_UNDERSPACE);
+						SET_GAME_STATE (ARILOU_SPACE_SIDE, 0);
+						g_loaded_plot_idx = -1;
+						g_last_report_text[0] = '\0';
+						CurStarDescPtr = sd;
+						GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (sd->star_pt.x);
+						GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (sd->star_pt.y);
+						GLOBAL (ShipStamp.origin.x) = sd->star_pt.x;
+						GLOBAL (ShipStamp.origin.y) = sd->star_pt.y;
+						GLOBAL (ip_planet) = 0;
+						GLOBAL (in_orbit) = 0;
+						GLOBAL (ip_location.x) = 0;
+						GLOBAL (ip_location.y) = 0;
+						NextActivity = MAKE_WORD (IN_INTERPLANETARY, 0)
+								| START_INTERPLANETARY;
+						GLOBAL (CurrentActivity) = (GLOBAL (CurrentActivity) & ~IN_BATTLE)
+								| CHECK_LOAD;
+					}
+				}
 				pd5_test_complete_command ();
 				break;
 			}

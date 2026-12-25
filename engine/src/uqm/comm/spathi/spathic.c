@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -364,6 +365,7 @@ SpathiOnPluto (RESPONSE_REF R)
 		static UNICODE pd11_lbl_clench[96] =
 				"Clench, why did you say you saw my ship pass Quiet Rim earlier?";
 		DoResponsePhrase ((RESPONSE_REF)0x71D1, SpathiOnPluto, pd11_lbl_clench);
+	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiOnPluto);
 	}
 	if (PHRASE_ENABLED (what_doing_on_pluto_1))
 		Response (what_doing_on_pluto_1, SpathiOnPluto);
@@ -504,6 +506,7 @@ SpathiAllies (RESPONSE_REF R)
 		Response (what_do_for_fun, SpathiAllies);
 	if (NOMAD_DIF (OPTVAL_NOM_EASY))
 		Response (join_us_nomad, ExitConversation);
+	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiAllies);
 	Response (bye_ally_space, ExitConversation);
 }
 
@@ -544,6 +547,7 @@ SpathiFriendly (RESPONSE_REF R)
 		Response (whats_up_space_1, SpathiFriendly);
 	if (PHRASE_ENABLED (since_friendly_give_stuff))
 		Response (since_friendly_give_stuff, SpathiFriendly);
+	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiFriendly);
 	Response (bye_friendly_space, ExitConversation);
 }
 
@@ -723,6 +727,7 @@ SpathiNeutral (RESPONSE_REF R)
 	{
 		Response (attack_you_now, ExitConversation);
 	}
+	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiNeutral);
 	Response (part_in_peace, ExitConversation);
 }
 
@@ -782,14 +787,17 @@ Intro (void)
 	}
 	else if (CheckAlliance (SPATHI_SHIP) == GOOD_GUY)
 	{
+		PD15_AppendReactiveGreeting (PD15_FAC_SPATHI);
 		SpathiAllies ((RESPONSE_REF)0);
 	}
 	else if (GET_GAME_STATE (SPATHI_QUEST))
 	{
+		PD15_AppendReactiveGreeting (PD15_FAC_SPATHI);
 		SpathiFriendly ((RESPONSE_REF)0);
 	}
 	else
 	{
+		PD15_AppendReactiveGreeting (PD15_FAC_SPATHI);
 		SpathiNeutral ((RESPONSE_REF)0);
 	}
 }

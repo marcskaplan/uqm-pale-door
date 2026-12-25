@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../../pd15_world_depth.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -1917,6 +1918,8 @@ NatureOfConversation (RESPONSE_REF R)
 					PD9_GetUnlockedChassisCount ());
 			DoResponsePhrase (PD9_R_OPEN_HULLBAY, DoChassisBay, pd9_lbl_hullbay);
 		}
+		PD15_OfferKrellRumorMarket (NatureOfConversation);
+		PD15_OfferGossip (PD15_FAC_MELNORME, NatureOfConversation);
 		Response (goodbye, ExitConversation);
 	}
 	else /* needs to be rescued */
@@ -2385,6 +2388,7 @@ Intro (void)
 				break;
 		}
 	}
+	PD15_AppendReactiveGreeting (PD15_FAC_MELNORME);
 }
 
 static COUNT
