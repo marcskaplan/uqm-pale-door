@@ -112,7 +112,7 @@ TallyExit (RESPONSE_REF R)
 		snprintf (buf, sizeof buf,
 				"Audit violation logged against %s! Unlicensed high-decibel Precursor emissions attract the Stillness from Below. Compulsory acoustic muffling initiated -- hold still while we trim your weapon harmonics!",
 				tally_ship_name ());
-		PD15_Speak (buf);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_exit_fight.ogg", buf);
 		return;
 	}
 
@@ -120,7 +120,7 @@ TallyExit (RESPONSE_REF R)
 	snprintf (buf, sizeof buf,
 			"Audit docket closed for %s. Keep your reactor harmonics gentle and remember: the Tally counts every bright sun and every quiet grave. Fair transit across the Five-Lamp lanes, Captain.",
 			tally_ship_name ());
-	PD15_Speak (buf);
+	PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_exit_peace.ogg", buf);
 }
 
 static void
@@ -141,26 +141,33 @@ TallyQuestionMenu (RESPONSE_REF R)
 	if (R == TALLY_R_Q_WHO)
 	{
 		PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_TALLY);
-		PD15_Speak ("Five thousand years ago the Concord of Five Lamps forged our brass-and-slate chassis to keep harbor tolls honest and stop loud cruisers from waking whatever sleeps Below. Even after the Tariff Schism broke the Concord, our charter never expired! Land at Lamp One on Gamma Braidstar I (492.3, 29.4) to recover the original Bronze Charter -- show us any Lore Trail record and we grant permanent Five-Lamp clearance!");
+		PD15_AddStarLead (4923, 294, "CONCORD LAMP ONE", "THE TALLY");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q0.ogg",
+				"Five thousand years ago the Concord of Five Lamps forged our brass-and-slate chassis to keep harbor tolls honest and stop loud cruisers from waking whatever sleeps Below. Even after the Tariff Schism broke the Concord, our charter never expired! Land at Lamp One on Gamma Braidstar I (492.3, 29.4) to recover the original Bronze Charter -- show us any Lore Trail record and we grant permanent Five-Lamp clearance!");
 	}
 	else if (R == TALLY_R_Q_LATTICE)
 	{
 		PD15_GrantKnowledge (PD15_KNOW_CHMMR | PD15_KNOW_TALLY);
-		PD15_Speak ("Haha! Those pompous crystal-prisms at the Lattice spire run twenty-million-facet geodesic arrays to forecast star-dimming -- and our clicking mechanical abacus beads STILL beat their error margin by zero-point-zero-four percent! You can inspect our cousin obelisk at Epsilon Motesong I (26.5, 15.6) if you enjoy watching geometers weep.");
+		PD15_AddStarLead (265, 156, "TALLY CENSUS OBELISK", "THE TALLY");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q1.ogg",
+				"Haha! Those pompous crystal-prisms at the Lattice spire run twenty-million-facet geodesic arrays to forecast star-dimming -- and our clicking mechanical abacus beads STILL beat their error margin by zero-point-zero-four percent! You can inspect our cousin obelisk at Epsilon Motesong I (26.5, 15.6) if you enjoy watching geometers weep.");
 	}
 	else if (R == TALLY_R_Q_KRAG)
 	{
 		PD15_GrantKnowledge (PD15_KNOW_DRUUGE | PD15_KNOW_UMGAH | PD15_KNOW_SUPOX | PD15_KNOW_CONCORD);
-		PD15_Speak ("Audit Case 44-B: Factor Krag's Syndicate still owes five thousand years of compound late fees on three Lamp-Two fuel charters! Whenever we hail Beta Smiling Reef, he forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism -- so we only charge him half interest.");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q2.ogg",
+				"Audit Case 44-B: Factor Krag's Syndicate still owes five thousand years of compound late fees on three Lamp-Two fuel charters! Whenever we hail Beta Smiling Reef, he forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism -- so we only charge him half interest.");
 	}
 	else if (R == TALLY_R_Q_HUSH)
 	{
 		PD15_GrantKnowledge (PD15_KNOW_FIRST_HUSH);
-		PD15_Speak ("Three centuries ago fourteen outer suns dimmed in a single season. Our beads ticked down fourteen bright lamps and clicked up fourteen cold ones -- plus one stubborn new category we label 'The Hollowed': border families who dimmed their own engines and whispered until the frost sailed past. We keep counting so nobody forgets who stayed behind.");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q3.ogg",
+				"Three centuries ago fourteen outer suns dimmed in a single season. Our beads ticked down fourteen bright lamps and clicked up fourteen cold ones -- plus one stubborn new category we label 'The Hollowed': border families who dimmed their own engines and whispered until the frost sailed past. We keep counting so nobody forgets who stayed behind.");
 	}
 	else
 	{
-		PD15_Speak ("Concord Archive Query open. Our mechanical abacus rods are clicking at maximum accuracy -- state your inquiry, Captain.");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_qopen.ogg",
+				"Concord Archive Query open. Our mechanical abacus rods are clicking at maximum accuracy -- state your inquiry, Captain.");
 	}
 
 	DoResponsePhrase (TALLY_R_Q_WHO, TallyQuestionMenu, q0);
@@ -194,12 +201,13 @@ TallyAuditMenu (RESPONSE_REF R)
 		g_tally_cleared_this_visit = TRUE;
 		g_tally_stealth_logged = TRUE;
 		PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_TALLY);
+		PD15_AddStarLead (5014, 584, "HARVEST FESTIVAL", "THE TALLY");
 		setSegue (Segue_peace);
 		DrawSISMessage ("TALLY: QUIET-HULL CLEARED");
 		snprintf (speech, sizeof speech,
 				"Telemetry verified! %s registers Echo %d of 10 -- exemplary whisper-hull discipline beneath Concord Decibel Ceiling 3! No acoustic tariff applies. Tip from our census beads: check Alpha Aegis I (501.4, 58.4) for an automated Five-Lamp pavilion that still thinks the harvest festival is underway!",
 				tally_ship_name (), echo);
-		PD15_Speak (speech);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_stealth.ogg", speech);
 	}
 	else if (R == TALLY_R_PASS_CHARTER)
 	{
@@ -212,7 +220,7 @@ TallyAuditMenu (RESPONSE_REF R)
 		snprintf (speech, sizeof speech,
 				"Clicking brass confirmation! Your recovered Concord archive logs match our 5,000-year-old master ledger! Stamping %s with PERMANENT Authorized Five-Lamp Vessel clearance across all Tally patrol sectors -- no future acoustic tariff will ever apply!",
 				tally_ship_name ());
-		PD15_Speak (speech);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_charter.ogg", speech);
 	}
 	else if (R == TALLY_R_PAY_TARIFF)
 	{
@@ -220,12 +228,13 @@ TallyAuditMenu (RESPONSE_REF R)
 		{
 			DeltaSISGauges (0, 0, -400);
 			g_tally_cleared_this_visit = TRUE;
+			PD15_AddStarLead (4923, 294, "CONCORD LAMP ONE", "THE TALLY");
 			setSegue (Segue_peace);
 			DrawSISMessage ("TALLY TARIFF PAID (-400 RU)");
 			snprintf (speech, sizeof speech,
 					"Four hundred RU Acoustic Decibel Tariff received and stamped on brass receipt #5091-C! %s is cleared for transit through this sector. Hint: drop your hull to Echo 3 or recover the Bronze Charter at Gamma Braidstar I (492.3, 29.4) to pass future audits for free!",
 					tally_ship_name ());
-			PD15_Speak (speech);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_tariff.ogg", speech);
 		}
 	}
 
@@ -263,6 +272,7 @@ static void
 Intro (void)
 {
 	static char introBuf[480];
+	const char *introClip = "addons/pale-door-voices/base/comm/pd15/tally_intro_loud.ogg";
 	BYTE numVisits = GET_GAME_STATE (SLYLANDRO_PROBE_VISITS);
 	int echo = PD5_GetEchoLevel ();
 	int dimmed = PD5_GetSilenceCount ();
@@ -278,6 +288,7 @@ Intro (void)
 	{
 		g_tally_cleared_this_visit = TRUE;
 		setSegue (Segue_peace);
+		introClip = "addons/pale-door-voices/base/comm/pd15/tally_intro_perm.ogg";
 		snprintf (introBuf, sizeof introBuf,
 				"Chime of brass beads! Tally Auditor Unit %02d salutes Authorized Five-Lamp Vessel %s! Current Drift census: %d frontier stars dimmed into frost, and your Echo stands at %d of 10. How may the Concord ledger assist you, Captain?",
 				(int)(numVisits + 7), tally_ship_name (), dimmed, echo);
@@ -286,6 +297,7 @@ Intro (void)
 	{
 		g_tally_cleared_this_visit = TRUE;
 		setSegue (Segue_peace);
+		introClip = "addons/pale-door-voices/base/comm/pd15/tally_intro_quiet.ogg";
 		snprintf (introBuf, sizeof introBuf,
 				"Hail, quiet traveler! This is Tally Acoustic Auditor Unit %02d of the Concord of Five Lamps. Our mechanical beads clock %s at a whisper-clean Echo %d of 10 -- well below our noise limit! You are cleared for peaceful transit, or you may consult our archive.",
 				(int)(numVisits + 7), tally_ship_name (), echo);
@@ -293,12 +305,13 @@ Intro (void)
 	else
 	{
 		setSegue (Segue_hostile);
+		introClip = "addons/pale-door-voices/base/comm/pd15/tally_intro_loud.ogg";
 		snprintf (introBuf, sizeof introBuf,
 				"HALT FOR ACOUSTIC AUDIT! Tally Auditor Unit %02d of the Concord of Five Lamps scanning %s! Your salvaged Precursor drive is broadcasting at Echo %d of 10 while %d frontier stars have already dimmed into silence! Present Concord Charter credentials, pay the 400 RU Decibel Tariff, or lower your shields for compulsory weapon muffling!",
 				(int)(numVisits + 7), tally_ship_name (), echo, dimmed);
 	}
 
-	PD15_Speak (introBuf);
+	PD15_SpeakTrack (introClip, introBuf);
 	TallyAuditMenu ((RESPONSE_REF)0);
 }
 

@@ -12,9 +12,12 @@
 #include "nameref.h"
 #include "planets/lander.h"
 #include "planets/generate.h"
+#include "starmap.h"
 #include "pd5_testbridge.h"
 
+#include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct {
@@ -75,11 +78,22 @@ typedef struct {
 #define PD15_R_RUMOR_MORE     ((RESPONSE_REF)0x732E)
 #define PD15_R_RUMOR_BACK     ((RESPONSE_REF)0x732F)
 
+#define PD15_MAX_LEADS 24
+typedef struct {
+	int starIdx;
+	int ux10;
+	int uy10;
+	char label[40];
+	char source[28];
+} PD15MapLead;
+
 /* Runtime discovery & conversation tracking */
 static unsigned long long g_pd15_site_mask = 0ULL; /* Bits 0..55 for all 56 Frontier Sites */
 static unsigned int g_pd15_rumor_mask = 0u;
 static unsigned int g_pd15_gossip_count = 0u;
 static unsigned int g_pd15_know_mask = 0u;
+static PD15MapLead g_pd15_leads[PD15_MAX_LEADS];
+static int g_pd15_lead_count = 0;
 static PD15FactionId g_pd15_active_fac = PD15_FAC_ARILOU;
 static RESPONSE_FUNC g_pd15_return_func = NULL;
 static RESPONSE_FUNC g_pd15_rumor_return = NULL;
@@ -92,6 +106,7 @@ PD15_ResetSessionCounters (void)
 	g_pd15_rumor_mask = 0u;
 	g_pd15_gossip_count = 0u;
 	g_pd15_know_mask = 0u;
+	g_pd15_lead_count = 0;
 	g_pd15_rumor_page = 0;
 }
 
@@ -239,27 +254,218 @@ PD15_GetRumorsHeardCount (void)
 	return n;
 }
 
+/* ==================== 0. AUTO-PINNED STARMAP COORDINATE LEADS ==================== */
+
+static const char *const g_pd15_fac_slug[PD15_FAC_COUNT] = {
+	"arilou", "melnorme", "spathi", "druuge", "utwig", "supox",
+	"umgah", "chmmr", "syreen", "urquan", "kohrah", "orz",
+	"slylandro", "pkunk"
+};
+
+static const char *const g_pd15_fac_name[PD15_FAC_COUNT] = {
+	"ARILOU", "TRADER KRELL", "SCOUT CLENCH", "FACTOR KRAG",
+	"CANTOR SOLA", "MYCELID CHORUS", "STATIC CULT", "LATTICE",
+	"CHIEF VANCE", "WARDEN KAEL", "THE STILLNESS", "THE ORZ",
+	"LIVING TAALO", "ARCHON VAEL-ORR"
+};
+
+static int
+pd15_find_star_index_near (int ux10, int uy10)
+{
+	int i, bestIdx = -1;
+	long bestD2 = 60; /* Within ~0.77 ly */
+	for (i = 0; i < NUM_SOLAR_SYSTEMS; ++i)
+	{
+		long dx = (long)star_array[i].star_pt.x - (long)ux10;
+		long dy = (long)star_array[i].star_pt.y - (long)uy10;
+		long d2 = dx * dx + dy * dy;
+		if (d2 <= bestD2)
+		{
+			bestD2 = d2;
+			bestIdx = i;
+		}
+	}
+	return bestIdx;
+}
+
+static const char *
+pd15_default_lead_label (int ux10, int uy10)
+{
+	int i;
+	for (i = 0; i < PD15_SITE_COUNT; ++i)
+	{
+		int dx = g_pd15_sites[i].ux10 - ux10;
+		int dy = g_pd15_sites[i].uy10 - uy10;
+		if (dx >= -5 && dx <= 5 && dy >= -5 && dy <= 5)
+			return g_pd15_sites[i].title;
+	}
+	return "COORDINATE LEAD";
+}
+
+void
+PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source)
+{
+	int sIdx, i;
+	BOOLEAN isNew = TRUE;
+	const char *useLbl;
+	const char *useSrc = (source && source[0]) ? source : "DRIFT INTEL";
+
+	if (ux10 < 0 || ux10 > 10000 || uy10 < 0 || uy10 > 10000)
+		return;
+	sIdx = pd15_find_star_index_near (ux10, uy10);
+	if (sIdx < 0)
+		return;
+	ux10 = star_array[sIdx].star_pt.x;
+	uy10 = star_array[sIdx].star_pt.y;
+	useLbl = (label && label[0]) ? label : pd15_default_lead_label (ux10, uy10);
+
+	/* Auto-pin on UQM's persistent StarMap marker bitfield (never unpins if already marked) */
+	if (!isStarMarked (sIdx, "PLYR_MARKER"))
+		setStarMarked (sIdx, "PLYR_MARKER");
+
+	for (i = 0; i < g_pd15_lead_count; ++i)
+	{
+		if (g_pd15_leads[i].starIdx == sIdx)
+		{
+			isNew = FALSE;
+			if (label && label[0])
+				snprintf (g_pd15_leads[i].label, sizeof g_pd15_leads[i].label, "%.38s", useLbl);
+			break;
+		}
+	}
+	if (isNew && g_pd15_lead_count < PD15_MAX_LEADS)
+	{
+		PD15MapLead *ld = &g_pd15_leads[g_pd15_lead_count++];
+		ld->starIdx = sIdx;
+		ld->ux10 = ux10;
+		ld->uy10 = uy10;
+		snprintf (ld->label, sizeof ld->label, "%.38s", useLbl);
+		snprintf (ld->source, sizeof ld->source, "%.26s", useSrc);
+
+		{
+			UNICODE sname[48] = "";
+			char msg[40];
+			GetClusterName (&star_array[sIdx], sname);
+			snprintf (msg, sizeof msg, "MAP LEAD: %.21s", sname);
+			DrawSISMessage (msg);
+		}
+	}
+}
+
+void
+PD15_ScanAndPinLeads (const char *text, const char *source)
+{
+	const char *p;
+	if (!text)
+		return;
+	for (p = text; *p; ++p)
+	{
+		/* Match coordinate patterns like 492.3, 29.4 or 492.3 : 29.4 */
+		if (isdigit ((unsigned char)*p)
+				&& (p == text || !isdigit ((unsigned char)p[-1])))
+		{
+			const char *q = p;
+			int xi = 0, xf = 0, yi = 0, yf = 0;
+			int digits = 0;
+			while (isdigit ((unsigned char)*q) && digits < 4)
+			{
+				xi = xi * 10 + (*q - '0');
+				++q;
+				++digits;
+			}
+			if (digits == 0 || *q != '.' || !isdigit ((unsigned char)q[1]))
+				continue;
+			xf = q[1] - '0';
+			q += 2;
+			if (isdigit ((unsigned char)*q))
+				continue; /* Skip multi-decimal numbers like 0.04% */
+			while (*q == ' ')
+				++q;
+			if (*q != ',' && *q != ':')
+				continue;
+			++q;
+			while (*q == ' ')
+				++q;
+			digits = 0;
+			while (isdigit ((unsigned char)*q) && digits < 4)
+			{
+				yi = yi * 10 + (*q - '0');
+				++q;
+				++digits;
+			}
+			if (digits == 0 || *q != '.' || !isdigit ((unsigned char)q[1]))
+				continue;
+			yf = q[1] - '0';
+			{
+				int ux10 = xi * 10 + xf;
+				int uy10 = yi * 10 + yf;
+				if (ux10 <= 9999 && uy10 <= 9999)
+					PD15_AddStarLead (ux10, uy10, NULL, source);
+			}
+			p = q + 1;
+		}
+	}
+}
+
+BOOLEAN
+PD15_GetStarLead (int ux10, int uy10, const char **outLabel, const char **outSource)
+{
+	int i;
+	for (i = 0; i < g_pd15_lead_count; ++i)
+	{
+		if (g_pd15_leads[i].ux10 == ux10 && g_pd15_leads[i].uy10 == uy10)
+		{
+			if (outLabel) *outLabel = g_pd15_leads[i].label;
+			if (outSource) *outSource = g_pd15_leads[i].source;
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+int
+PD15_GetStarLeadCount (void)
+{
+	return g_pd15_lead_count;
+}
+
+BOOLEAN
+PD15_GetStarLeadByIndex (int idx, int *outStarIdx, int *outUx10, int *outUy10,
+		const char **outLabel, const char **outSource)
+{
+	if (idx < 0 || idx >= g_pd15_lead_count)
+		return FALSE;
+	if (outStarIdx) *outStarIdx = g_pd15_leads[idx].starIdx;
+	if (outUx10) *outUx10 = g_pd15_leads[idx].ux10;
+	if (outUy10) *outUy10 = g_pd15_leads[idx].uy10;
+	if (outLabel) *outLabel = g_pd15_leads[idx].label;
+	if (outSource) *outSource = g_pd15_leads[idx].source;
+	return TRUE;
+}
+
 /* ==================== 1. INTERACTIVE GOSSIP SUB-MENU ==================== */
 
 void
-PD15_Speak (const char *text)
+PD15_SpeakTrack (const char *trackPath, const char *text)
 {
+	const char *useTrack = (trackPath && trackPath[0]) ? trackPath : "pd15_speech.ogg";
 	if (!text)
 		return;
 	while (*text == '\n' || *text == '\r')
 		++text;
 	if (!text[0])
 		return;
-	/* Pass a non-NULL .ogg track name so SpliceTrack creates a fresh track
-	 * using UQM's built-in nula_DecoderVtbl timed subtitle player (auto-paginated
-	 * via SplitSubPages with reading-speed timing and portrait talk animation). */
-	SpliceTrack ("pd15_speech.ogg", (UNICODE *)text, NULL, NULL);
+	PD15_ScanAndPinLeads (text, NULL);
+	pd5_test_record_voice_clip (useTrack);
+	/* Plays the real Neural AI .ogg clip from pale-door-voices.uqm if present,
+	 * and falls back cleanly to UQM's timed nula_DecoderVtbl subtitles otherwise. */
+	SpliceTrack ((UNICODE *)useTrack, (UNICODE *)text, NULL, NULL);
 }
 
-static void
-pd15_speak (const char *text)
+void
+PD15_Speak (const char *text)
 {
-	PD15_Speak (text);
+	PD15_SpeakTrack ("pd15_speech.ogg", text);
 }
 
 static void
@@ -267,6 +473,7 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 {
 	int i;
 	static char lblBuf[4][104];
+	static char trackBuf[96];
 	static char backLbl[] = "Let us return to other matters.";
 
 	if (R == PD15_R_GOSSIP_BACK)
@@ -286,14 +493,23 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 			{
 				++g_pd15_gossip_count;
 				PD15_GrantKnowledge (g_pd15_gossip[i].grantsMask);
-				pd15_speak (g_pd15_gossip[i].reply);
+				PD15_ScanAndPinLeads (g_pd15_gossip[i].reply,
+						g_pd15_fac_name[g_pd15_active_fac]);
+				snprintf (trackBuf, sizeof trackBuf,
+						"addons/pale-door-voices/base/comm/pd15/gossip_%s_%d.ogg",
+						g_pd15_fac_slug[g_pd15_active_fac], tidx);
+				PD15_SpeakTrack (trackBuf, g_pd15_gossip[i].reply);
 				break;
 			}
 		}
 	}
 	else if (R == PD15_R_GOSSIP_OPEN)
 	{
-		pd15_speak ("You want to know who is worth trusting -- and who is losing their mind -- out here in the Drift? Ask away, Captain.");
+		snprintf (trackBuf, sizeof trackBuf,
+				"addons/pale-door-voices/base/comm/pd15/gossip_open_%s.ogg",
+				g_pd15_fac_slug[g_pd15_active_fac]);
+		PD15_SpeakTrack (trackBuf,
+				"You want to know who is worth trusting -- and who is losing their mind -- out here in the Drift? Ask away, Captain.");
 	}
 
 	for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
@@ -378,7 +594,7 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 	else if (requiems >= 2 && (fac == PD15_FAC_SUPOX || fac == PD15_FAC_KOHRAH))
 		msg = (fac == PD15_FAC_KOHRAH)
 			? "You carry Black-Box Requiems from our quieted stars. Why wake sleeping songs when frost already gave them rest?"
-			: "Our roots sense Black-Box Requiems singing safely inside your hold! Bring them to Spore-Heart whenever you can.";
+			: "Bright songs hum within your hold, Requiem voices brave and bold! Bring them home to Spore-Heart's glade, so no lost world shall ever fade.";
 	else if (PD8_IsStealthHull () && fac == PD15_FAC_URQUAN)
 		msg = "Your hull enters our perimeter almost unheard -- low Echo, clean drive. An Iron Penitent respects discipline over bravado.";
 	else if (PD5_GetEchoLevel () >= 8 && fac == PD15_FAC_UMGAH)
@@ -387,7 +603,7 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 	if (msg)
 	{
 		snprintf (reactBuf, sizeof reactBuf, "%s", msg);
-		pd15_speak (reactBuf);
+		PD15_Speak (reactBuf);
 	}
 	(void)shipName;
 }
@@ -400,6 +616,7 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 	int base, slot, rIdx;
 	static char lbl[4][88];
 	static char moreLbl[64];
+	static char trackBuf[96];
 	static char backLbl[] = "Enough rumors -- back to Directorate trading.";
 
 	if (R == PD15_R_RUMOR_BACK)
@@ -412,7 +629,8 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 	if (R == PD15_R_RUMOR_MORE)
 	{
 		g_pd15_rumor_page = (g_pd15_rumor_page + 1) % 3;
-		pd15_speak ("Turning the page of the off-ledger rumor drawer... fresh whispers from across the five hundred stars!");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/rumor_more.ogg",
+				"Turning the page of the off-ledger rumor drawer... fresh whispers from across the five hundred stars!");
 	}
 	else if (R >= PD15_R_RUMOR_ITEM0 && R <= PD15_R_RUMOR_ITEM3)
 	{
@@ -424,14 +642,25 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 			g_pd15_rumor_mask |= (1u << rIdx);
 			PD15_GrantKnowledge (re->grantsMask);
 			if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
-				pd15_speak (re->payoffText);
+			{
+				PD15_ScanAndPinLeads (re->payoffText, "TRADER KRELL");
+				snprintf (trackBuf, sizeof trackBuf,
+						"addons/pale-door-voices/base/comm/pd15/payoff_%02d.ogg", re->id);
+				PD15_SpeakTrack (trackBuf, re->payoffText);
+			}
 			else
-				pd15_speak (re->rumorText);
+			{
+				PD15_ScanAndPinLeads (re->rumorText, "TRADER KRELL");
+				snprintf (trackBuf, sizeof trackBuf,
+						"addons/pale-door-voices/base/comm/pd15/rumor_%02d.ogg", re->id);
+				PD15_SpeakTrack (trackBuf, re->rumorText);
+			}
 		}
 	}
 	else if (R == PD15_R_RUMOR_OPEN)
 	{
-		pd15_speak ("Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers from across the Drift -- some dead accurate with star coordinates, some gloriously unreliable, and a few worth revisiting after you see the site for yourself!");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/rumor_open.ogg",
+				"Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers from across the Drift -- some dead accurate with star coordinates, some gloriously unreliable, and a few worth revisiting after you see the site for yourself!");
 	}
 
 	base = g_pd15_rumor_page * 4;
@@ -692,6 +921,7 @@ PD15_PickupFrontierEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 					site->ruBonus);
 			DrawSISMessage (banner);
 		}
+		PD15_ScanAndPinLeads (site->reportText, "LORE TRAIL");
 		UnbatchGraphics ();
 		DoCustomDiscoveryReport (MenuSounds, site->reportText);
 		BatchGraphics ();

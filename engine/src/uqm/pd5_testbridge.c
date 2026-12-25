@@ -561,12 +561,13 @@ refresh_json_snapshot (void)
 	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos,
-			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,\"knowledgeMask\":%u,\"lastMirrorBark\":",
+			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,\"knowledgeMask\":%u,\"leadCount\":%d,\"lastMirrorBark\":",
 			PD15_GetLoreTrailsFound (),
 			PD15_GetPoisFound (),
 			PD15_GetGossipHeardCount (),
 			PD15_GetRumorsHeardCount (),
-			PD15_GetKnowledgeMask ());
+			PD15_GetKnowledgeMask (),
+			PD15_GetStarLeadCount ());
 	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");
@@ -789,13 +790,36 @@ refresh_nav_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"marked\":[");
 	{
 		int count = 0;
-		for (i = 0; i < NUM_SOLAR_SYSTEMS && pos + 8 < cap - 1200; ++i)
+		for (i = 0; i < NUM_SOLAR_SYSTEMS && pos + 8 < cap - 1500; ++i)
 		{
 			if (isStarMarked (i, "PLYR_MARKER"))
 			{
 				pos += (size_t)snprintf (buf + pos, cap - pos, "%s%d",
 						count ? "," : "", i);
 				++count;
+			}
+		}
+	}
+
+	/* Auto-pinned Alien Coordinate Leads */
+	pos += (size_t)snprintf (buf + pos, cap - pos, "],\"leads\":[");
+	{
+		int lc = PD15_GetStarLeadCount ();
+		int li;
+		for (li = 0; li < lc && pos + 96 < cap - 1100; ++li)
+		{
+			int sIdx = -1, ux = 0, uy = 0;
+			const char *lbl = "", *src = "";
+			if (PD15_GetStarLeadByIndex (li, &sIdx, &ux, &uy, &lbl, &src))
+			{
+				pos += (size_t)snprintf (buf + pos, cap - pos,
+						"%s{\"idx\":%d,\"x\":%d,\"y\":%d,\"label\":",
+						li ? "," : "", sIdx, ux, uy);
+				append_json_escaped (buf, cap, &pos, lbl);
+				pos += (size_t)snprintf (buf + pos, cap - pos, ",\"source\":");
+				append_json_escaped (buf, cap, &pos, src);
+				if (pos + 2 < cap)
+					buf[pos++] = '}';
 			}
 		}
 	}

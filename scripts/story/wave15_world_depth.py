@@ -229,37 +229,238 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     },
 
     # =========================================================================
-    # MYCELID CHORUS (supox) — Botanical humor, Concord secret, Kesh rivalry
+    # MYCELID CHORUS (supox) — Harmonic Rhyming Couplets & Botanical Riddles!
     # =========================================================================
     "SUPOX_OVERRIDES": {
-        "WE_ARE_SUPOX": (
-            "Warm roots to you, Captain. Your vessel has sturdy Precursor bark, though your port thruster "
-            "smells faintly of scorched turnip. We are the Mycelid Chorus of Cunning — memory-keepers who "
-            "sang alongside the Veshari Bell-Spire back in the golden days of the Concord of Five Lamps, "
-            "long before the Tariff Schism broke the harbor lights."
+        "NEUTRAL_SPACE_HELLO_1": (
+            "Softly, brightly, across the mist, your Precursor keel cannot be missed!\n"
+            "We are the Mycelid Chorus of Cunning's glade, keeping in rhyme what the Stillness would fade."
         ),
-        "OUR_SHIP": (
-            "Our Spore-Pods grow rather than weld, which horrifies Factor Krag's shipyard inspectors! "
-            "Yet do not repeat this aloud: deep in our root-archive sits an unredacted Concord charter "
-            "proving that Korrak barges actually smuggled three Mycelid seed-ships clear of a collapsing "
-            "star during the Tariff Schism. Neither Krag nor our elders will ever admit that in public."
+        "NEUTRAL_SPACE_HELLO_2": (
+            "A waking mind untouched by frost, a bright warm song not dimmed or lost!\n"
+            "Come trade a verse beneath our dome, and hear what memories call us home."
+        ),
+        "NEUTRAL_HOMEWORLD_HELLO_1": (
+            "Warm roots greet the Captain of <% state.sis.getShipName() %> from afar,\n"
+            "we feel the old Sa-Matra chord still humming near our star.\n"
+            "Yet outer lamps grow pale and grey as silent frost creeps down our way.\n"
+            "<% state.pd.getEchoComment(\"mycelid\") %>"
+        ),
+        "NEUTRAL_HOMEWORLD_HELLO_2": (
+            "Tread lightly past our moss-lit spire, our choir waits for bronze and fire --\n"
+            "until the Veshari bells ring clear, a winter hush hangs far too near."
+        ),
+        "HOSTILE_SPACE_HELLO_1": (
+            "Ash-bringers darkening our <% comm.getColor(\"green\", \"supox\") %> sky,\n"
+            "who scorch the root and let songs die!\n"
+            "Turn back your prow from Spore-Heart's lane, or meet our storm of thorny rain!"
+        ),
+        "HOSTILE_SPACE_HELLO_2": (
+            "Cold metal cutters, harsh and proud, who wrap our memory-grove in shroud!\n"
+            "Sail far away before we must mulch hull and iron back to dust!"
         ),
         "ALLIED_HOMEWORLD_HELLO_1": (
-            "The warm rain has returned to Cunning's northern moss-terraces! Root-Speaker Moss pressed "
-            "his lucky unfrozen fern leaf straight into the choir ledger this morning. Whenever you bring "
-            "us Black-Box Requiems from darkened stars, our canopy sings their names back into the living sky."
+            "Warm rain falls on Cunning's hill, our moss-lit choir is singing still!\n"
+            "Root-Speaker Moss pressed a fern in the book, and cheered as the frost from our canopy shook.\n"
+            "Bring Black-Box Requiems home to our sky, and no dimmed world shall ever truly die."
+        ),
+        "ALLIED_HOMEWORLD_HELLO_2": (
+            "Welcome home to our <% comm.getColor(\"Green\", \"supox\") %> star, bright ally known both near and far!\n"
+            "Our canopy sways and our spore-caps gleam to cheer <% state.sis.getShipName() %> across the stream!"
         ),
         "ALLIED_HOMEWORLD_HELLO_3": (
-            "Beware the Kesh Salvage Clans prowling the dimmed rim, Captain. While our Chorus gathers "
-            "Requiems to remember fallen worlds, those scavengers peel memory-cores off frost-locked moons "
-            "and auction them to Krag's rogue captains for reactor fuel. Even the Orz — whom our elders "
-            "still suspect are merely enthusiastic, poorly pruned aquatic vines — treat dead stars with "
-            "more politeness than the Kesh."
+            "Beware the Kesh Salvage Clans out on the rim, who strip dead moons when their suns grow dim!\n"
+            "While our Chorus gathers Requiems to remember each name, they auction last voices for fuel and gain.\n"
+            "Even the Orz -- whom our elders still swear are wild swamp-vines that need gardener's care --\n"
+            "treat sleeping stars with far better grace than Kesh raiders prowling the cold outer space."
         ),
         "ALLIED_HOMEWORLD_HELLO_4": (
-            "Caretaker Laleel sent a courteous Arilou signal-blossom when our green sun rekindled! "
-            "She claims we are her favorite neighbors because we wipe our spores on the airlock mat "
-            "and never try to charge The Lantern five thousand years of harbor zoning tariffs."
+            "Caretaker Laleel sent a blossom of light when our green sun blazed back through the frost and night!\n"
+            "She calls us the sweetest of neighbors by far: we wipe off our spores at the Lantern's hatch-bar,\n"
+            "and never once bill her five thousand years' rent like Factor Krag's bailiffs on tariff-sheets bent!"
+        ),
+        "WE_ARE_SUPOX": (
+            "Warm roots to you, Captain of hull proud and stout -- though your port-side thruster smells of roasted sprout!\n"
+            "We are the Mycelid Chorus of Cunning's bright green, who sang with the Veshari when Five Lamps were seen,\n"
+            "back in the Concord of Five Lamps of old, before the Tariff Schism left outer lanes cold."
+        ),
+        "OUR_SHIP": (
+            "Our Spore-Pods grow instead of weld, which makes Factor Krag's inspectors yelled!\n"
+            "Yet whisper this low, do not tell Smiling Reef: our root-archive hides an old secret of grief --\n"
+            "when the Tariff Schism broke Five Lamps apart, two Korrak barges had sap in their heart,\n"
+            "and secretly towed three seed-ships from doom! Neither Krag nor our elders admit that in bloom."
+        ),
+        "FROM_SUPOX": (
+            "A bright warm banner against the night! Our roots salute your steady light!"
+        ),
+        "are_you_copying": "Wait -- why does your whole Chorus speak in rhyming couplets and riddles?",
+        "YEAH_SORRY": (
+            "Ten million roots beneath our sky must keep one beat or drift awry!\n"
+            "Plain chatter scatters through the loam, while rhyming verse rings cleanly home.\n"
+            "Now catch a riddle from our glade, to test how sharp your wits are made:\n"
+            "No lungs to breathe, yet I drink light; no eyes to blink, yet I dread night;\n"
+            "no sword to swing, no iron wall, yet I keep the songs of stars that fall. What am I?"
+        ),
+        "why_copy": "A living forest that remembers the stars -- is the answer the Mycelid Chorus itself?",
+        "SYMBIOTS": (
+            "Haha! Well guessed, quick-witted guest -- our spore-caps bow, you passed the test!\n"
+            "Our star is called Cunning for riddles and rhyme, which braid our deep memories safely through time.\n"
+            "One chiming couplet tunes root to the sun; when two endings echo, a planet speaks one!"
+        ),
+        "OUR_SPECIES": (
+            "Beneath the warmth of our <% comm.getColor(\"green\", \"supox\") %> sun, our tangled roots remember everyone!\n"
+            "Each song the Stillness tried to freeze still hums inside our moss and trees."
+        ),
+        "PROVES_WERE_SPECIAL": (
+            "Haha! Animals think a thought needs bone, yet roots hold ages carved in stone!\n"
+            "We trade warm notes with Caretaker Laleel, and swap sensor charts with Chief Vance's steel.\n"
+            "Even the Hollowed out in the frost leave pressed-ice letters so none are lost.\n"
+            "Every Requiem you carry home keeps another branch alive beneath our dome."
+        ),
+        "UTWIG_NEARBY": (
+            "Our dearest partners chime afar at <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>'s glowing star!\n"
+            "When Veshari bells ring bronze and bright, they shake the numbness from our night."
+        ),
+        "UTWIG_ALLIES": (
+            "Cantor Sola's bells are loud before noon, yet their low bronze chords make our spore-caps bloom!\n"
+            "Back when the Concord of Five Lamps shone wide, Veshari, Mycelids, and the Tally stood side by side.\n"
+            "When the First Hush froze fourteen suns in a year, our Frost-Sleepers begged us to slumber from fear --\n"
+            "yet a forest that lets its old neighbors go cold is half-turned to ice before winter takes hold."
+        ),
+        "BROKE_ULTRON": (
+            "A bitter chord, a silenced chime! Krag's foundry took it out of time,\n"
+            "amid his feud with Static's hiss -- now Bell-Spire mourns the note they miss."
+        ),
+        "TAKE_ULTRON": (
+            "Our roots traced the Matrix straight through the grey: check the Dead Relay Log without delay,\n"
+            "face Factor Krag at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>'s dock,\n"
+            "and meet the Static Cult at Beta Shoalstar's rock!"
+        ),
+        "FIX_IT": (
+            "The Tuning Matrix is not shattered in three -- it was siphoned intact across the dark sea!\n"
+            "Read the Dead Relay Log, call Krag to account, and settle with Static at Beta Shoalstar's mount.\n"
+            "Once Bell-Spire rings, both choir and root will rally beside your bright pursuit!"
+        ),
+        "HIDEOUS_MONSTERS": (
+            "Gasp! Salad-crunching hull-beasts, bold and rude! Nobody jokes that the Chorus is food!\n"
+            "Prepare to be mulched where the thorny vines grow!"
+        ),
+        "GOOD_GIVE_TO_UTWIG": (
+            "Our <% comm.getColor(\"green\", \"supox\") %> memory knows it well --\n"
+            "once Static's hush and Krag's pipes kept the dark in its shell!\n"
+            "Bring the Tuning Matrix back to Cantor Sola's height, and our Spore-Pods will sail beside your light!"
+        ),
+        "ALMOST_THERE": (
+            "Ooh, feel that silver shimmer ring! Straight back to Bell-Spire the Matrix bring,\n"
+            "and watch our canopy wake and sing!"
+        ),
+        "GREAT_DO_MORE": (
+            "A faint warm hum begins to glow, yet still more pieces wait below --\n"
+            "keep searching through the Drift's wide night until the chord rings full and bright!"
+        ),
+        "ANCIENT_RHYME": (
+            "Hear an old root-riddle, sharp and true, to point your compass straight for you:\n"
+            "Find Factor Krag at <% comm.getStarName(\"Beta Smiling Reef\", \"druuge\") %>'s pier,\n"
+            "decode the Static Cult at Beta Shoalstar near,\n"
+            "then carry the Matrix to <% comm.getStarName(\"Eta Longreach\", \"utwig\") %>'s spire --\n"
+            "and watch frozen bells burst back into fire!"
+        ),
+        "GOODBYE_NEUTRAL": (
+            "May warm starlight and rhyming song keep frost and hush from doing wrong!"
+        ),
+        "ABOUT_BATTLE": (
+            "Our Spore-Pods dove beside Veshari bronze and broke dark Void-Shards on their runs!\n"
+            "Though Iron Penitents fired whenever we neared, we slowed the cold Sphere and held fast, unfeared."
+        ),
+        "HELLO_BEFORE_KOHRAH_SPACE_1": (
+            "Greetings, bright friend! Our vines unfurl -- our Spore-Pods bloom for the fight ahead!"
+        ),
+        "HELLO_BEFORE_KOHRAH_SPACE_2": (
+            "May our spores stay bright against the shade -- we fly with the bells to break the blockade!"
+        ),
+        "HELLO_DURING_KOHRAH_SPACE_1": (
+            "Captain of <% state.sis.getShipName() %>, stay clear of the flare -- Void-Shard beams are slicing the air!"
+        ),
+        "HELLO_DURING_KOHRAH_SPACE_2": (
+            "Our vines stretch thin against the chill, yet root and bell are holding still!"
+        ),
+        "HELLO_AFTER_KOHRAH_SPACE_1": (
+            "Scorched are our fronds and weary our bark, yet memory-roots still sing in the dark!"
+        ),
+        "HELLO_AFTER_KOHRAH_SPACE_2": (
+            "Welcome back, <% state.sis.getShipName() %>! Fresh buds are growing where embers fell!"
+        ),
+        "GENERAL_INFO_AFTER_SPACE_1": (
+            "Wing to wing with the Veshari choir we dove right into Void-Shard fire!\n"
+            "We bruised their line and bought you space -- now only you can finish the race."
+        ),
+        "GENERAL_INFO_AFTER_SPACE_2": (
+            "Guided by the Matrix's living note, we struck the pale Shards where their shadows float!"
+        ),
+        "DO_THIS_AFTER_SPACE": (
+            "We are humble roots who keep the rhyme -- ask the Veshari Proctors for war's next chime!"
+        ),
+        "GOODBYE_AFTER_SPACE": (
+            "Our spores drift warm within your wake -- carry our song for the bright stars' sake!"
+        ),
+        "GENERAL_INFO_BEFORE_SPACE_1": (
+            "The Tuning Matrix woke our green! Toward <% comm.getConstellation(\"Plumbline\", \"samatra\") %> our Spore-Pods lean!"
+        ),
+        "GENERAL_INFO_BEFORE_SPACE_2": (
+            "Every root-pod lifts into the sky to push the creeping Stillness by!"
+        ),
+        "DO_THIS_BEFORE_SPACE": (
+            "The Veshari Proctors bid us say: keep <% state.sis.getShipName() %> safe from the fray,\n"
+            "for only your Precursor keel can reach the Threshold's deepest seal!"
+        ),
+        "GOODBYE_BEFORE_SPACE": (
+            "May living Drift-song hum behind your drive until both arms of heaven thrive!"
+        ),
+        "BATTLE_HAPPENS_1": (
+            "Fierce and freezing is the fight, where Void-Shard blades cut living light!"
+        ),
+        "BATTLE_HAPPENS_2": (
+            "Better now, praise our green sun! Our duet with the bells has cleanly won:\n"
+            "they chime the shields, our thorns strike through -- together we hold the frost from you!"
+        ),
+        "FLEET_ON_WAY": (
+            "Bell and Spore-Pod streak as one toward <% comm.getConstellation(\"Plumbline\", \"samatra\") %>'s shadowed sun!"
+        ),
+        "NO_NEW_INFO": (
+            "Our tendrils dodged too many beams to chart fresh stars or scan new seams!"
+        ),
+        "SAMATRA": (
+            "Our scouts traced the Stillness's deepest root straight to <% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %>'s mute!"
+        ),
+        "HOPE_KILL_EACH_OTHER": (
+            "If our raids keep Void-Shards tangled tight, you will find a clearer path tonight!"
+        ),
+        "UP_TO_YOU": (
+            "Even united, our fleets only slow the cold -- <% state.sis.getShipName() %> must close the fold!"
+        ),
+        "HOW_HELP": (
+            "A lovely verse from root to keel! Tell us how our pods can heal!"
+        ),
+        "DONT_NEED": (
+            "Your escort bay already blooms with friendly ships and crowded rooms!"
+        ),
+        "HAVE_4_SHIPS": (
+            "Our roots agree in rhyming chord! Four fresh Spore-Pods climb aboard your wing!"
+        ),
+        "GOOD_HINTS": (
+            "Here is a riddle our old roots keep of a hidden world where beacons sleep:\n"
+            "Seek an <% comm.getColor(\"orange\", \"rainbow 7\") %> star at <% comm.getStarName(\"Gamma Longreach\", \"rainbow 7\") %>'s rim --\n"
+            "an <% comm.swapIfSeeded(\"ancient\", \"pale\") %> wonder glowing dim!"
+        ),
+        "ULTRON_IS_GREAT": (
+            "Three meters off the canyon floor the Veshari float and sing once more!\n"
+            "We hear Bell-Spire from light-years wide -- our roots are dancing side by side!"
+        ),
+        "GOODBYE_ALLIED_HOMEWORLD": (
+            "Warm light upon your bridge and prow -- fair winds, bright ally, go with our vow!"
+        ),
+        "OUT_TAKES": (
+            "Fresh turquoise spores drift through the night -- well sailed, Captain of <% state.sis.getShipName() %>, keeper of light!"
         ),
     },
 
@@ -507,25 +708,7 @@ WAVE15_DIALOGUE_APPEND: dict[str, dict[str, str]] = {
         ),
     },
 
-    # -------------------------------------------------------------------------
-    # ROOT-SPEAKER MOSS (supox) — Mycelids on Veshari, Laleel, Krag, Kesh, Orz
-    # -------------------------------------------------------------------------
-    "SUPOX_OVERRIDES": {
-        "UTWIG_ALLIES": (
-            "\n\nCantor Sola's Veshari are a touch noisy before noon, yet their low bronze chords make "
-            "our northern spore-caps bloom. Back during the Concord of Five Lamps, Veshari bell-towers, "
-            "Mycelid root-singers, and the polite mechanical counters of the Tally kept every frontier "
-            "route mapped and fed. When the First Hush arrived three centuries ago, our Frost-Sleepers "
-            "urged us to go numb beneath the ice — yet a canopy that forgets its neighbors is already "
-            "halfway to Stillness."
-        ),
-        "PROVES_WERE_SPECIAL": (
-            "\n\nWe still trade warm whispers with Caretaker Laleel at The Lantern and share botanical "
-            "sensor logs with Chief Vance's Androsynth labs. Even the Hollowed nomads drifting through "
-            "dimmed systems sometimes leave tiny pressed-frost letters on outer moons so their children "
-            "will not be forgotten. Every Requiem you recover keeps another branch of the Drift alive."
-        ),
-    },
+    # (Mycelid Chorus / supox is now fully written in harmonic rhyming couplets & riddles above!)
 
     # -------------------------------------------------------------------------
     # STATIC CULT (umgah) — Lullaby theology, limericks, Krag neon, Lattice opera myth, Hollowed kin

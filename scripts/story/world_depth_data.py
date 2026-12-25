@@ -159,27 +159,26 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("supox", 0, "", "UTWIG|ARILOU", "UTWIG|ARILOU|SYREEN",
      "Who among the Drift's peoples have been kind to your Chorus?",
      "How do your roots remember the Veshari and Caretaker Laleel?",
-     "Cantor Sola's Veshari are a trifle loud before noon, yet their low bronze notes make our "
-     "northern spore-caps bloom! And Caretaker Laleel always leaves fresh water on The Lantern's "
-     "docking ledge -- though we dare not tell her how much our roots enjoy gossiping with Chief Vance."),
+     "Cantor Sola's bells are loud before noon, yet their low bronze chords make our spore-caps bloom! "
+     "And Caretaker Laleel leaves fresh rain on her sill -- though keep it a secret, or Laleel will chill, "
+     "that our tendrils trade midnight lab-gossip with Chief Vance upon the far hill!"),
     ("supox", 1, "", "KESH", "KESH",
      "Who threatens the darkened stars besides the Stillness?",
      "What can you tell me about the Kesh Salvage Clans?",
-     "The Kesh Salvage Clans, Captain -- ruthless rim-scavengers who strip Black-Box Requiems from "
-     "frosted worlds and auction the last voices of dead colonies for reactor fuel! Our Chorus gathers "
-     "Requiems to remember; the Kesh peel the bark off sleeping worlds for spare change."),
+     "The Kesh Salvage Clans prowl where outer suns dim, stripping Requiems off moons at the frost-covered rim! "
+     "Our Chorus keeps voices so dead worlds stay whole; the Kesh peel their bark just to fill a fuel bowl."),
     ("supox", 2, "ORZ", "ORZ", "ORZ",
      "What does the Chorus make of the Orz?",
      "What does the Chorus make of the Orz?",
-     "Such vigorous, baffling neighbors! Our elder botanists have examined their broadcasts for three "
-     "centuries and remain quite certain the Orz are simply over-enthusiastic, poorly pruned aquatic "
-     "vines poking through a damp greenhouse wall. Give them trellis room and never ask about their roots."),
+     "What wild noisy tendrils poke in through our wall! Our botanist elders have studied them all, "
+     "and swear that the Orz are just swamp-vines unpruned, splashing through space slightly over-attuned! "
+     "Just give them a trellis and never ask where their roots disappear in the greenhouse air."),
     ("supox", 3, "", "CONCORD", "CONCORD|DRUUGE",
      "Does your root-archive hold any forgotten secret about the Drift's past?",
      "Does your root-archive hold any secret about the Concord of Five Lamps?",
-     "A secret neither side admits aloud: our unredacted root-memory shows that during the Tariff "
-     "Schism five thousand years ago, two Korrak Syndicate fuel barges secretly broke their own guild "
-     "embargo to tow three Mycelid seed-ships clear of a dying sun. Even greedy ledger-keepers have sap."),
+     "Here is a secret kept buried below from the Tariff Schism five millennia ago: "
+     "two Korrak Syndicate barges broke their own guild's command, and towed three seed-ships from a dying sun's sand! "
+     "Even tight-fisted ledger-lords carry warm sap when winter closes its merciless trap."),
 
     # 6: STATIC CULT (umgah)
     ("umgah", 0, "", "FIRST_HUSH", "FIRST_HUSH",

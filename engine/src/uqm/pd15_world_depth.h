@@ -30,8 +30,18 @@ typedef enum {
 	PD15_FAC_COUNT
 } PD15FactionId;
 
-/* Timed subtitle speech helper (uses UQM nula decoder for crisp paginated text) */
+/* Timed subtitle + Neural AI voice speech helpers */
 extern void PD15_Speak (const char *text);
+extern void PD15_SpeakTrack (const char *trackPath, const char *text);
+
+/* Auto-Pinned StarMap Coordinate Leads (populated whenever aliens or logs share coordinates) */
+extern void PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source);
+extern void PD15_ScanAndPinLeads (const char *text, const char *source);
+extern BOOLEAN PD15_GetStarLead (int ux10, int uy10,
+		const char **outLabel, const char **outSource);
+extern int PD15_GetStarLeadCount (void);
+extern BOOLEAN PD15_GetStarLeadByIndex (int idx, int *outStarIdx, int *outUx10, int *outUy10,
+		const char **outLabel, const char **outSource);
 
 /* Interactive Faction Gossip Menu (call in any faction's main response function) */
 extern void PD15_OfferGossip (PD15FactionId fac, RESPONSE_FUNC returnFunc);

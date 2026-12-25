@@ -338,11 +338,10 @@ SpathiOnPluto (RESPONSE_REF R)
 		UNICODE detail[280];
 		PD8_SET (PD11_MIRROR_CLUE_CLENCH);
 		DrawSISMessage ("MIRROR CLUE: CLENCH SIGHTING!");
-		NPCPhrase (ABOUT_OTHER_RACES);
 		snprintf (detail, sizeof detail,
-				"\nWait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black %s rocketed past Quiet Rim yelling into a dead channel!\nSame Vindicator-class hull, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!",
-				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+				"Wait -- you're saying that WASN'T you?! Twenty minutes ago a scorched-black %s rocketed past Quiet Rim yelling into a dead channel! Same Vindicator-class hull, same Orion stripes -- except she was running BACKWARD from Alpha Plumbline! Check your logs, Captain!",
+				GLOBAL_SIS (ShipName)[0] ? GLOBAL_SIS (ShipName) : "Vindicator");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/spathi_mirror.ogg", detail);
 	}
 	else if (PLAYER_SAID (R, join_us))
 	{
@@ -365,8 +364,8 @@ SpathiOnPluto (RESPONSE_REF R)
 		static UNICODE pd11_lbl_clench[96] =
 				"Clench, why did you say you saw my ship pass Quiet Rim earlier?";
 		DoResponsePhrase ((RESPONSE_REF)0x71D1, SpathiOnPluto, pd11_lbl_clench);
-	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiOnPluto);
 	}
+	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiOnPluto);
 	if (PHRASE_ENABLED (what_doing_on_pluto_1))
 		Response (what_doing_on_pluto_1, SpathiOnPluto);
 	else if (PHRASE_ENABLED (what_doing_on_pluto_2))

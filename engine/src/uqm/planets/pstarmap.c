@@ -1604,6 +1604,17 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 					&& PD5_IsStarDimmedBySilence (SDPtr));
 
 			if (which_starmap == NORMAL_STARMAP
+					&& PD15_GetStarLead (SDPtr->star_pt.x, SDPtr->star_pt.y, NULL, NULL))
+			{
+				POINT lp;
+				DrawMarker (SDPtr->star_pt, 2);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+				lp.x = s.origin.x; lp.y = s.origin.y - RES_SCALE (4); DrawPoint (&lp);
+				lp.y = s.origin.y + RES_SCALE (4); DrawPoint (&lp);
+				lp.x = s.origin.x - RES_SCALE (4); lp.y = s.origin.y; DrawPoint (&lp);
+				lp.x = s.origin.x + RES_SCALE (4); DrawPoint (&lp);
+			}
+			else if (which_starmap == NORMAL_STARMAP
 					&& isStarMarked (i, "PLYR_MARKER"))
 			{	// This draws markers over tagged star systems
 				DrawMarker (SDPtr->star_pt, 2);
@@ -1992,7 +2003,7 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 		bt.align = ALIGN_RIGHT;
 		bt.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (4);
-		bt.pStr = "L:SCAN F:LOG +/-:ZOOM C:CLEAN";
+		bt.pStr = "L:SCAN N:LEADS P:PIN F:LOG +/-";
 		bt.CharCount = (COUNT)~0;
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		font_DrawText (&bt);
@@ -2690,6 +2701,14 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 				t.pStr = "SURVEYED ANOMALY SITE";
 				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
 			}
+		}
+		else if (PD15_GetStarLead (sd->star_pt.x, sd->star_pt.y, NULL, NULL))
+		{
+			const char *lLbl = NULL;
+			PD15_GetStarLead (sd->star_pt.x, sd->star_pt.y, &lLbl, NULL);
+			snprintf (lineBuf, sizeof lineBuf, "LEAD: %.26s", lLbl ? lLbl : "COORDINATES");
+			t.pStr = lineBuf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
 		}
 		else if (STAR_TYPE (sd->Type) == SUPER_GIANT_STAR)
 		{
@@ -3433,8 +3452,17 @@ UpdateCursorInfo (UNICODE *prevbuf)
 					GAME_STRING (STAR_STRING_BASE + 132));
 		else if (GET_GAME_STATE(ARILOU_SPACE_SIDE) < 2 ||
 				whichPortal == NUM_HYPER_VORTICES)
+		{
+			const char *lLbl = NULL;
 			// Hyperspace side, or Arilou homeworld name once known
 			GetClusterName (BestSDPtr, buf);
+			if (PD15_GetStarLead (BestSDPtr->star_pt.x, BestSDPtr->star_pt.y, &lLbl, NULL) && lLbl)
+			{
+				UNICODE tmp[CURSOR_INFO_BUFSIZE];
+				snprintf (tmp, sizeof tmp, "%.13s: %.17s", buf, lLbl);
+				utf8StringCopy (buf, sizeof buf, tmp);
+			}
+		}
 		else
 		{
 			// Use whichPortal (based on the Postfix of the star) to determine
@@ -4540,10 +4568,47 @@ DoMoveCursor (MENU_STATE *pMS)
 			{
 				if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
 				{
-					setStarMarked (starIndex (cursorLoc), "PLYR_MARKER");
+					int si = starIndex (cursorLoc);
+					setStarMarked (si, "PLYR_MARKER");
 					PlayMenuSound (MENU_SOUND_MOVE);
 					DrawStarMap (0, NULL);
 					PD12_SyncStarMapState (TRUE);
+				}
+			}
+			else if (ch == 'n' || ch == 'N')
+			{
+				if (GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
+				{
+					static int s_leadCursor = 0;
+					int lc = PD15_GetStarLeadCount ();
+					if (lc > 0)
+					{
+						int ux = 0, uy = 0;
+						const char *lbl = "";
+						s_leadCursor %= lc;
+						if (PD15_GetStarLeadByIndex (s_leadCursor, NULL, &ux, &uy, &lbl, NULL))
+						{
+							char msg[40];
+							cursorLoc.x = (COORD)ux;
+							cursorLoc.y = (COORD)uy;
+							if (zoomLevel > 0)
+								mapOrigin = cursorLoc;
+							PlayMenuSound (MENU_SOUND_MOVE);
+							DrawStarMap (0, NULL);
+							last_buf[0] = '\0';
+							UpdateCursorInfo (last_buf);
+							UpdateFuelRequirement ();
+							snprintf (msg, sizeof msg, "LEAD %d/%d: %.19s",
+									s_leadCursor + 1, lc, lbl);
+							DrawSISMessage (msg);
+							PD12_SyncStarMapState (TRUE);
+						}
+						s_leadCursor = (s_leadCursor + 1) % lc;
+					}
+					else
+					{
+						DrawSISMessage ("NO ALIEN LEADS YET (P: PIN)");
+					}
 				}
 			}
 		}

@@ -95,7 +95,7 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 - **Internal Schism:** **Frost-Sleepers** (older roots urging stillness-hibernation to wait out the century) vs. **Sprout-Singers** (Moss's choir insisting on singing through the ice and welcoming outsiders).
 - **Named Individual & Personal Want:** **Root-Speaker Moss** — misses the smell of warm rain on Cunning's northern moss-terraces and keeps one tiny unfrozen fern leaf pressed inside his comm console.
 - **Secret:** Their root-archive still holds the unredacted **Concord of Five Lamps charter** showing that the Korrak guild actually *saved* three Mycelid seed-ships during the Tariff Schism (which neither side admits publicly).
-- **Quirk / Dry Humor:** Gives polite botanical compliments to starships (*"Your hull has sturdy bark, Captain, though your thrusters smell mildly of scorched turnip"*).
+- **Quirk / Dry Humor:** Speaks in **harmonic rhyming couplets and playful botanical riddles** (unrhymed chatter scatters out of phase across ten million planetary roots, while rhyming verse keeps the whole forest tuned in unison — which is why their home star is named *Cunning*). Also gives polite botanical compliments to starships.
 - **Opinions of Others:**
   - *Ally:* **Veshari Bell-Spire** — *"A little loud before noon, yet their low bronze notes make the spore-caps bloom."*
   - *Rival:* **Kesh Salvage Clans / Strip-Miners** — *"They peel the bark off sleeping worlds and sell the memory-boxes for fuel."*

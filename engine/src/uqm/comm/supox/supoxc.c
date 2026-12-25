@@ -589,38 +589,36 @@ HushedSporeHeart (RESPONSE_REF R)
 	if (R == (RESPONSE_REF)0x71E2 && method != PD14_RESCUE_NONE)
 	{
 		const char *mLabel = PD14_GetMycelidRescueLabel (method);
+		const char *shipName = GLOBAL_SIS (ShipName)[0] ? GLOBAL_SIS (ShipName) : "Vindicator";
 		PD14_FreeMycelidChorus (method);
 		g_pd14_pending_liberation_method = method;
 		DrawSISMessage ("CUNNING REKINDLED! MYCELIDS FREE!");
-		NPCPhrase (ULTRON_IS_GREAT);
 		snprintf (detail, sizeof detail,
-				"\nYour %s roars through the frost-veil over Spore-Heart!\nThe violet hush shatters like winter ice as Cunning's green sun blazes back to life!\n'Green light! GREEN LIGHT across our canopy! You woke our world, Captain of %s! Four Spore-Pods, 1,500 RU, and our Canopy Blessing (-1 Echo) are yours forever -- and bring us any Dimmed-Star Requiems so no other world sleeps alone!'",
-				mLabel, GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+				"Your %s roars through the frost-veil and shatters the ice! Green light floods Spore-Heart once more! 'Green light, green light across our sky! You broke the frost and heard our cry, brave Captain of %s! Four Spore-Pods, fifteen hundred RU, and our Canopy Blessing belong to you -- bring dimmed-star Requiems home to our glade, so no lost world shall ever fade!'",
+				mLabel, shipName);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_hush_free.ogg", detail);
 		setSegue (Segue_peace);
 		return;
 	}
 	else if (R == (RESPONSE_REF)0x71E3)
 	{
-		NPCPhrase (GOOD_HINTS);
 		snprintf (detail, sizeof detail,
-				"\n'...cycles before you crossed the Pale Door, the cold hush crept out from Below and settled over Cunning. Our green sun dimmed to pale ash. The Stillness is not angry, Captain -- it whispers that forgetting hurts less than remembering. Half our memory-forest is already asleep beneath frost-glass...'");
-		SpliceTrack (NULL, detail, NULL, NULL);
+				"Cycles before you crossed the Door, the cold hush crept along our shore. Our green sun dimmed to silver ash, and frost-glass locked each mossy bough. The Stillness does not strike in rage -- it whispers sleep to close the page...");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_hush_q1.ogg", detail);
 	}
 	else if (R == (RESPONSE_REF)0x71E4)
 	{
-		NPCPhrase (GOOD_HINTS);
 		snprintf (detail, sizeof detail,
-				"\n'...one true living resonance aimed from orbit can shatter this frost-veil! Bring ANY ONE of these:\n1) The Taalo Resonance Stone from Eta Ephemeris,\n2) Bell-Spire's restored Veshari Harmonic Chord,\n3) An inverted Static Cult Lullaby decoded at Beta Shoalstar, or\n4) At least two Recorded Dimmed-Star Requiems!'");
-		SpliceTrack (NULL, detail, NULL, NULL);
+				"One living chord aimed from the sky can crack this frost and wake our cry! Bring any one of four bright keys: the Taalo Stone from Eta Ephemeris's breeze, Bell-Spire's restored Veshari chime, Static's lullaby inverted in time, or two dimmed-star Requiems saved from rime!");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_hush_q2.ogg", detail);
 	}
 	else if (R == (RESPONSE_REF)0x71E5)
 	{
-		NPCPhrase (GOODBYE_NEUTRAL);
+		const char *shipName = GLOBAL_SIS (ShipName)[0] ? GLOBAL_SIS (ShipName) : "Vindicator";
 		snprintf (detail, sizeof detail,
-				"\n'...hurry back, bright friend of %s... our deepest roots will hum your name to stay awake until you return...'",
-				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+				"Hurry back across the dark, bright friend of %s, before our last root loses spark... we will hum your rhyme to stay awake until you return...",
+				shipName);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_hush_bye.ogg", detail);
 		setSegue (Segue_peace);
 		return;
 	}
@@ -659,12 +657,12 @@ Intro (void)
 			&& !PD14_IsMycelidFreed ())
 	{
 		UNICODE hushIntro[384];
+		const char *shipName = GLOBAL_SIS (ShipName)[0] ? GLOBAL_SIS (ShipName) : "Vindicator";
 		SetHomeworldKnown (SUPOX_HOME);
-		NPCPhrase (NEUTRAL_HOMEWORLD_HELLO_1);
 		snprintf (hushIntro, sizeof hushIntro,
-				"\n[FAINT SIGNAL THROUGH STILLNESS FROST-VEIL]\n'...is someone bright still out there? Our green sun went pale cycles before you crossed the Door... The Stillness wrapped Spore-Heart in frost-glass, and our roots can barely remember our own songs. Please, Captain of %s -- wake our sun before we sleep forever...'",
-				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, hushIntro, NULL, NULL);
+				"A faint signal trembles through the frost-veil... Is someone bright still sailing near? Our green sun dimmed before your year. The Stillness wrapped Spore-Heart in glass, and half our rhymes have gone to sleep... Captain of %s, wake our sky before our roots forget their cry...",
+				shipName);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_hush_intro.ogg", hushIntro);
 		PD15_AppendReactiveGreeting (PD15_FAC_SUPOX);
 		HushedSporeHeart ((RESPONSE_REF)0);
 		return;
