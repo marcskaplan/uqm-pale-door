@@ -25,6 +25,7 @@
 #include "uqm/battle.h"
 #include "uqm/setup.h"
 #include "uqm/starmap.h"
+#include "uqm/lua/luacomm.h"
 
 
 static const NUMBER_SPEECH_DESC probe_numbers_english;
@@ -500,6 +501,7 @@ Intro (void)
 static COUNT
 uninit_slyland (void)
 {
+	luaUqm_comm_uninit ();
 	return (0);
 }
 
@@ -517,6 +519,8 @@ init_slyland_comm (void)
 	slylandro_desc.init_encounter_func = Intro;
 	slylandro_desc.post_encounter_func = post_slyland_enc;
 	slylandro_desc.uninit_encounter_func = uninit_slyland;
+
+	luaUqm_comm_init (NULL, NULL_RESOURCE);
 
 	slylandro_desc.AlienTextBaseline.x =
 			TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);

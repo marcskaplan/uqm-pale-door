@@ -141,6 +141,21 @@ PD15_GetRumorsHeardCount (void)
 /* ==================== 1. INTERACTIVE GOSSIP SUB-MENU ==================== */
 
 static void
+pd15_speak (const char *text)
+{
+	if (!text)
+		return;
+	while (*text == '\n' || *text == '\r')
+		++text;
+	if (!text[0])
+		return;
+	/* Pass a non-NULL .ogg track name so SpliceTrack creates a fresh track
+	 * using UQM's built-in nula_DecoderVtbl timed subtitle player (auto-paginated
+	 * via SplitSubPages with reading-speed timing and portrait talk animation). */
+	SpliceTrack ("pd15_speech.ogg", (UNICODE *)text, NULL, NULL);
+}
+
+static void
 pd15_gossip_menu_cb (RESPONSE_REF R)
 {
 	int i;
@@ -150,7 +165,7 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 	if (R == PD15_R_GOSSIP_BACK)
 	{
 		if (g_pd15_return_func)
-			(*g_pd15_return_func) ((RESPONSE_REF)0);
+			(*g_pd15_return_func) (R);
 		return;
 	}
 
@@ -163,16 +178,14 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 					&& g_pd15_gossip[i].topicIdx == tidx)
 			{
 				++g_pd15_gossip_count;
-				SpliceTrack (NULL, (UNICODE *)g_pd15_gossip[i].reply, NULL, NULL);
+				pd15_speak (g_pd15_gossip[i].reply);
 				break;
 			}
 		}
 	}
 	else if (R == PD15_R_GOSSIP_OPEN)
 	{
-		SpliceTrack (NULL,
-				"You want to know who is worth trusting -- and who is losing their mind -- out here in the Drift? Ask away, Captain.",
-				NULL, NULL);
+		pd15_speak ("You want to know who is worth trusting -- and who is losing their mind -- out here in the Drift? Ask away, Captain.");
 	}
 
 	for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
@@ -221,40 +234,40 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 		shipName = "Vindicator";
 
 	if (hasMirror && fac == PD15_FAC_ORZ)
-		msg = "\nWHOA! *DOUBLE CAMPER* RIGHT OUTSIDE THE WINDOW! Two shiny hats on one head! Please park your *folded twin* outside the *party*!";
+		msg = "WHOA! *DOUBLE CAMPER* RIGHT OUTSIDE THE WINDOW! Two shiny hats on one head! Please park your *folded twin* outside the *party*!";
 	else if (hasMirror && fac == PD15_FAC_ARILOU)
-		msg = "\nOh, mercy -- two identical hulls on my docking radar! Tell your phase-silver twin to wipe their boots too, Captain!";
+		msg = "Oh, mercy -- two identical hulls on my docking radar! Tell your phase-silver twin to wipe their boots too, Captain!";
 	else if (hasMirror && fac == PD15_FAC_KOHRAH)
-		msg = "\nYou brought your own echo beside you on your wing. Two lanterns singing in unison -- we will hush both of them together.";
+		msg = "You brought your own echo beside you on your wing. Two lanterns singing in unison -- we will hush both of them together.";
 	else if (hasPenitents && fac == PD15_FAC_DRUUGE)
-		msg = "\nHold every turret! Are those IRON PENITENT escort transponders on your tail?! Tell Warden Kael I am NOT an Orion Druuge slaver -- my invoices are completely legal!";
+		msg = "Hold every turret! Are those IRON PENITENT escort transponders on your tail?! Tell Warden Kael I am NOT an Orion Druuge slaver -- my invoices are completely legal!";
 	else if (hasPenitents && fac == PD15_FAC_SPATHI)
-		msg = "\nAAAAAH! YOU BROUGHT IRON PENITENT DREADNOUGHTS?! I AM OFFICIALLY RELOCATING TO THE SUB-BASEMENT OF MY BUNKER!";
+		msg = "AAAAAH! YOU BROUGHT IRON PENITENT DREADNOUGHTS?! I AM OFFICIALLY RELOCATING TO THE SUB-BASEMENT OF MY BUNKER!";
 	else if (hasPenitents && fac == PD15_FAC_UTWIG)
-		msg = "\nAmazing... the bronze Dreadnoughts of Eta Ephemeris sail in harmony beside you! Perhaps our choir archives truly misjudged the Iron Penitents.";
+		msg = "Amazing... the bronze Dreadnoughts of Eta Ephemeris sail in harmony beside you! Perhaps our choir archives truly misjudged the Iron Penitents.";
 	else if (cunningFreed && (fac == PD15_FAC_UTWIG || fac == PD15_FAC_ARILOU || fac == PD15_FAC_SYREEN))
-		msg = "\nWord just swept across the rim -- you shattered the frost-veil over Cunning and rekindled the Mycelid sun! The whole Drift is breathing easier tonight.";
+		msg = "Word just swept across the rim -- you shattered the frost-veil over Cunning and rekindled the Mycelid sun! The whole Drift is breathing easier tonight.";
 	else if (kragDeal && veshariUnresolved && fac == PD15_FAC_UTWIG)
-		msg = "\nOur border pickets report you struck a salvage deal with Factor Krag while our Tuning Matrix still lies broken! Korrak barges have grown bolder along our border since.";
+		msg = "Our border pickets report you struck a salvage deal with Factor Krag while our Tuning Matrix still lies broken! Korrak barges have grown bolder along our border since.";
 	else if (veshariUnresolved && fac == PD15_FAC_DRUUGE && silenceTier >= 1)
-		msg = "\nHalf my outer barges are dodging Veshari picket bells because nobody has settled their Tuning Matrix dispute yet -- bad for shipping margins!";
+		msg = "Half my outer barges are dodging Veshari picket bells because nobody has settled their Tuning Matrix dispute yet -- bad for shipping margins!";
 	else if (silenceTier >= 3 && (fac == PD15_FAC_ARILOU || fac == PD15_FAC_MELNORME || fac == PD15_FAC_SUPOX))
-		msg = "\nDreadful news on the outer bands: three more rim colonies stopped answering hails overnight, and the Choir-Refugee Convoy is crowding every core lane.";
+		msg = "Dreadful news on the outer bands: three more rim colonies stopped answering hails overnight, and the Choir-Refugee Convoy is crowding every core lane.";
 	else if (silenceTier >= 2 && (fac == PD15_FAC_ARILOU || fac == PD15_FAC_DRUUGE || fac == PD15_FAC_UTWIG))
-		msg = "\nLong-range scopes just logged the Choir-Refugee Convoy fleeing coreward ahead of the expanding frost. The Drift is running out of bright corners.";
+		msg = "Long-range scopes just logged the Choir-Refugee Convoy fleeing coreward ahead of the expanding frost. The Drift is running out of bright corners.";
 	else if (requiems >= 2 && (fac == PD15_FAC_SUPOX || fac == PD15_FAC_KOHRAH))
 		msg = (fac == PD15_FAC_KOHRAH)
-			? "\nYou carry Black-Box Requiems from our quieted stars. Why wake sleeping songs when frost already gave them rest?"
-			: "\nOur roots sense Black-Box Requiems singing safely inside your hold! Bring them to Spore-Heart whenever you can.";
+			? "You carry Black-Box Requiems from our quieted stars. Why wake sleeping songs when frost already gave them rest?"
+			: "Our roots sense Black-Box Requiems singing safely inside your hold! Bring them to Spore-Heart whenever you can.";
 	else if (PD8_IsStealthHull () && fac == PD15_FAC_URQUAN)
-		msg = "\nYour hull enters our perimeter almost unheard -- low Echo, clean drive. An Iron Penitent respects discipline over bravado.";
+		msg = "Your hull enters our perimeter almost unheard -- low Echo, clean drive. An Iron Penitent respects discipline over bravado.";
 	else if (PD5_GetEchoLevel () >= 8 && fac == PD15_FAC_UMGAH)
-		msg = "\nWHOA -- turn down your reactor harmonics, Captain! You are broadcasting at eight-plus decibels! Even Null-Nine's limericks cannot drown out a ship that loud!";
+		msg = "WHOA -- turn down your reactor harmonics, Captain! You are broadcasting at eight-plus decibels! Even Null-Nine's limericks cannot drown out a ship that loud!";
 
 	if (msg)
 	{
 		snprintf (reactBuf, sizeof reactBuf, "%s", msg);
-		SpliceTrack (NULL, reactBuf, NULL, NULL);
+		pd15_speak (reactBuf);
 	}
 	(void)shipName;
 }
@@ -272,16 +285,14 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 	if (R == PD15_R_RUMOR_BACK)
 	{
 		if (g_pd15_rumor_return)
-			(*g_pd15_rumor_return) ((RESPONSE_REF)0);
+			(*g_pd15_rumor_return) (R);
 		return;
 	}
 
 	if (R == PD15_R_RUMOR_MORE)
 	{
 		g_pd15_rumor_page = (g_pd15_rumor_page + 1) % 3;
-		SpliceTrack (NULL,
-				"Turning the page of the off-ledger rumor drawer... fresh whispers from across the five hundred stars!",
-				NULL, NULL);
+		pd15_speak ("Turning the page of the off-ledger rumor drawer... fresh whispers from across the five hundred stars!");
 	}
 	else if (R >= PD15_R_RUMOR_ITEM0 && R <= PD15_R_RUMOR_ITEM3)
 	{
@@ -292,16 +303,14 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 			const PD15RumorEntry *re = &g_pd15_rumors[rIdx];
 			g_pd15_rumor_mask |= (1u << rIdx);
 			if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
-				SpliceTrack (NULL, (UNICODE *)re->payoffText, NULL, NULL);
+				pd15_speak (re->payoffText);
 			else
-				SpliceTrack (NULL, (UNICODE *)re->rumorText, NULL, NULL);
+				pd15_speak (re->rumorText);
 		}
 	}
 	else if (R == PD15_R_RUMOR_OPEN)
 	{
-		SpliceTrack (NULL,
-				"Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers -- some dead accurate with star coordinates, some gloriously unreliable, and a few that pay off after you visit the site yourself!",
-				NULL, NULL);
+		pd15_speak ("Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers -- some dead accurate with star coordinates, some gloriously unreliable, and a few that pay off after you visit the site yourself!");
 	}
 
 	base = g_pd15_rumor_page * 4;
