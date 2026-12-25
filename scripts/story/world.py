@@ -444,14 +444,14 @@ SHIP_TEXT_OVERRIDES = {
         "Signal dish-craft. Jagged\nstatic cone & phase-blink.",
     ],
     "base/ships/slylandro/probe.txt": [
-        "Drift Relay", "Drift Relay", "Relay",
-        "Relay Drone", "Drone",
-        "BEACON-01", "BEACON-02", "BEACON-03", "BEACON-04", "BEACON-05",
-        "BEACON-06", "BEACON-07", "BEACON-08", "BEACON-09", "BEACON-10",
-        "BEACON-11", "BEACON-12", "BEACON-13", "BEACON-14", "BEACON-15",
-        "BEACON-16",
-        "DRIFT", "RELAY",
-        "Hexagonal survey beacon.\nArc-lightning & auto-pivot.",
+        "The Tally", "The Tally", "Tally",
+        "Tally Auditor", "Auditor",
+        "TALLY-07", "TALLY-08", "TALLY-09", "TALLY-10", "TALLY-11",
+        "TALLY-12", "TALLY-13", "TALLY-14", "TALLY-15", "TALLY-16",
+        "TALLY-17", "TALLY-18", "TALLY-19", "TALLY-20", "TALLY-21",
+        "TALLY-22",
+        "CONCORD", "TALLY",
+        "Concord acoustic auditor.\nArc-dampener & auto-pivot.",
     ],
 }
 

@@ -30,6 +30,9 @@ typedef enum {
 	PD15_FAC_COUNT
 } PD15FactionId;
 
+/* Timed subtitle speech helper (uses UQM nula decoder for crisp paginated text) */
+extern void PD15_Speak (const char *text);
+
 /* Interactive Faction Gossip Menu (call in any faction's main response function) */
 extern void PD15_OfferGossip (PD15FactionId fac, RESPONSE_FUNC returnFunc);
 

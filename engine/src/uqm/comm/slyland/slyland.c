@@ -1,22 +1,23 @@
 //Copyright Paul Reiche, Fred Ford. 1992-2002
-
 /*
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
+ * Beyond the Pale Door — THE TALLY: Autonomous Concord Acoustic Auditors
+ * Replaces the classic SC2 malfunctioning Slylandro Probe gag with an original
+ * Pale Drift frontier faction built 5,000 years ago by the Concord of Five Lamps.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * Gameplay mechanics:
+ *  - Evaluates the flagship's live Echo Level (PD5_GetEchoLevel), Dimmed Star
+ *    census (PD5_GetSilenceCount), and Concord Lore Trail progress.
+ *  - Peaceful clearance via Low-Echo Stealth (Echo <= 3) -> +250 RU Quiet-Hull Stipend.
+ *  - Permanent Five-Lamp Vessel clearance via Concord Charter (Gamma Braidstar I
+ *    or any Lore Trail) -> +300 RU Archive Bounty + automatic future safe passage.
+ *  - Optional 400 RU Acoustic Decibel Tariff for loud hulls without a charter.
+ *  - 4-topic Tally Lore & Rivalry Q&A (Concord history, Lattice Architects prism
+ *    rivalry, Factor Krag's 5,000-year harbor debt, and First Hush census beads).
+ *  - Combat only if flying a loud hull (Echo >= 4) and actively defying the audit.
  */
 
 #include "../commall.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include "resinst.h"
 #include "strings.h"
@@ -24,11 +25,28 @@
 #include "options.h"
 #include "uqm/battle.h"
 #include "uqm/setup.h"
+#include "uqm/sis.h"
 #include "uqm/starmap.h"
 #include "uqm/lua/luacomm.h"
+#include "uqm/pd5_testbridge.h"
+#include "uqm/pd15_world_depth.h"
 
+#define TALLY_R_PASS_STEALTH  ((RESPONSE_REF)0x7401)
+#define TALLY_R_PASS_CHARTER  ((RESPONSE_REF)0x7402)
+#define TALLY_R_PAY_TARIFF    ((RESPONSE_REF)0x7403)
+#define TALLY_R_ASK_MENU      ((RESPONSE_REF)0x7404)
+#define TALLY_R_LEAVE_PEACE   ((RESPONSE_REF)0x7405)
+#define TALLY_R_DEFY_FIGHT    ((RESPONSE_REF)0x7406)
 
-static const NUMBER_SPEECH_DESC probe_numbers_english;
+#define TALLY_R_Q_WHO         ((RESPONSE_REF)0x7410)
+#define TALLY_R_Q_LATTICE     ((RESPONSE_REF)0x7411)
+#define TALLY_R_Q_KRAG        ((RESPONSE_REF)0x7412)
+#define TALLY_R_Q_HUSH        ((RESPONSE_REF)0x7413)
+#define TALLY_R_Q_BACK        ((RESPONSE_REF)0x741F)
+
+static BOOLEAN g_tally_cleared_this_visit = FALSE;
+static BOOLEAN g_tally_stealth_stipend_paid = FALSE;
+static BOOLEAN g_tally_charter_bounty_paid = FALSE;
 
 static LOCDATA slylandro_desc =
 {
@@ -41,7 +59,7 @@ static LOCDATA slylandro_desc =
 	WHITE_COLOR_INIT, /* AlienTextFColor */
 	BLACK_COLOR_INIT, /* AlienTextBColor */
 	{0, 0}, /* AlienTextBaseline */
-	0, /* SIS_TEXT_WIDTH - 16, */ /* AlienTextWidth */
+	0, /* AlienTextWidth */
 	ALIGN_CENTER, /* AlienTextAlign */
 	VALIGN_TOP, /* AlienTextValign */
 	SLYLAND_COLOR_MAP, /* AlienColorMap */
@@ -52,26 +70,16 @@ static LOCDATA slylandro_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	SLYLAND_CONVERSATION_PHRASES, /* PlayerPhrases */
-	0, /* NumAnimations (Pale Drift custom 4-frame probe.ani) */
-	{ /* AlienAmbientArray (unused) */
+	0, /* NumAnimations (custom 4-frame 243x107 probe.ani) */
+	{
 		{
-			0, /* StartIndex */
-			0, /* NumFrames */
-			0, /* AnimFlags */
-			0, 0, /* FrameRate */
-			0, 0, /* RestartRate */
-			0 /* BlockMask */
+			0, 0, 0, 0, 0, 0, 0, 0
 		},
 	},
-	{ /* AlienTransitionDesc - empty */
-		0, /* StartIndex */
-		0, /* NumFrames */
-		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
-		0, /* BlockMask */
+	{
+		0, 0, 0, 0, 0, 0, 0, 0
 	},
-	{ /* AlienTalkDesc - 4-frame custom probe.ani talking pulse */
+	{ /* AlienTalkDesc - 4-frame 243x107 Tally Auditor pulse */
 		1, /* StartIndex */
 		3, /* NumFrames */
 		0, /* AnimFlags */
@@ -79,423 +87,233 @@ static LOCDATA slylandro_desc =
 		ONE_SECOND / 12, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	&probe_numbers_english, /* AlienNumberSpeech - default */
-	/* Filler for loaded resources */
+	NULL, /* AlienNumberSpeech */
 	NULL, NULL, NULL,
 	NULL,
 	NULL,
 };
 
-static COUNT probe_digit_names[] =
+static const char *
+tally_ship_name (void)
 {
-	ENUMERATE_ZERO,
-	ENUMERATE_ONE,
-	ENUMERATE_TWO,
-	ENUMERATE_THREE,
-	ENUMERATE_FOUR,
-	ENUMERATE_FIVE,
-	ENUMERATE_SIX,
-	ENUMERATE_SEVEN,
-	ENUMERATE_EIGHT,
-	ENUMERATE_NINE,
-};
+	const char *s = GLOBAL_SIS (ShipName);
+	return (s && s[0]) ? s : "Vindicator";
+}
 
-static COUNT probe_teen_names[] =
-{
-	ENUMERATE_TEN,
-	ENUMERATE_ELEVEN,
-	ENUMERATE_TWELVE,
-	ENUMERATE_THIRTEEN,
-	ENUMERATE_FOURTEEN,
-	ENUMERATE_FIFTEEN,
-	ENUMERATE_SIXTEEN,
-	ENUMERATE_SEVENTEEN,
-	ENUMERATE_EIGHTEEN,
-	ENUMERATE_NINETEEN,
-};
-
-static COUNT probe_tens_names[] =
-{
-	0, /* invalid */
-	0, /* skip digit */
-	ENUMERATE_TWENTY,
-	ENUMERATE_THIRTY,
-	ENUMERATE_FOURTY,
-	ENUMERATE_FIFTY,
-	ENUMERATE_SIXTY,
-	ENUMERATE_SEVENTY,
-	ENUMERATE_EIGHTY,
-	ENUMERATE_NINETY,
-};
-
-static DWORD random_ramble[] =
-{
-	1,
-	15,
-	48,
-	312,
-	7,
-	4000,
-	668,
-	46,
-	4,
-	8,
-	15,
-	16,
-	23,
-	42,
-	998,
-	80556,
-	1337
-};
-
-static const NUMBER_SPEECH_DESC probe_numbers_english =
-{
-	5, /* NumDigits */
-	{
-		{ /* 1000-999999 */
-			1000, /* Divider */
-			0, /* Subtrahend */
-			NULL, /* StrDigits - recurse */
-			NULL, /* Names - not used */
-			ENUMERATE_THOUSAND /* CommonIndex */
-		},
-		{ /* 100-999 */
-			100, /* Divider */
-			0, /* Subtrahend */
-			probe_digit_names, /* StrDigits */
-			NULL, /* Names - not used */
-			ENUMERATE_HUNDRED /* CommonIndex */
-		},
-		{ /* 20-99 */
-			10, /* Divider */
-			0, /* Subtrahend */
-			probe_tens_names, /* StrDigits */
-			NULL, /* Names - not used */
-			0 /* CommonIndex - not used */
-		},
-		{ /* 10-19 */
-			1, /* Divider */
-			10, /* Subtrahend */
-			probe_teen_names, /* StrDigits */
-			NULL, /* Names - not used */
-			0 /* CommonIndex - not used */
-		},
-		{ /* 0-9 */
-			1, /* Divider */
-			0, /* Subtrahend */
-			probe_digit_names, /* StrDigits */
-			NULL, /* Names - not used */
-			0 /* CommonIndex - not used */
-		}
-	}
-};
-
-static RESPONSE_REF threat,
-			something_wrong,
-			we_are_us,
-			why_attack,
-			bye;
+static void TallyAuditMenu (RESPONSE_REF R);
 
 static void
-sayCoord (int coord)
+TallyExit (RESPONSE_REF R)
 {
-	int ac;
-	
-	ac = abs (coord);
+	static char buf[320];
 
-	NPCPhrase_splice (coord < 0 ? COORD_MINUS : COORD_PLUS);
-	NPCNumber (ac / 10, "%03d");
-	NPCPhrase_splice (COORD_POINT);
-	NPCNumber (ac % 10, NULL);
+	if (R == TALLY_R_DEFY_FIGHT)
+	{
+		setSegue (Segue_hostile);
+		snprintf (buf, sizeof buf,
+				"Audit violation logged against %s! Unlicensed high-decibel Precursor emissions attract the Stillness from Below. Compulsory acoustic muffling initiated -- hold still while we trim your weapon harmonics!",
+				tally_ship_name ());
+		PD15_Speak (buf);
+		return;
+	}
+
+	setSegue (Segue_peace);
+	snprintf (buf, sizeof buf,
+			"Audit docket closed for %s. Keep your reactor harmonics gentle and remember: the Tally counts every bright sun and every quiet grave. Fair transit across the Five-Lamp lanes, Captain.",
+			tally_ship_name ());
+	PD15_Speak (buf);
 }
 
 static void
-CombatIsInevitable (RESPONSE_REF R)
+TallyQuestionMenu (RESPONSE_REF R)
 {
-	if (R == 0)
+	static char q0[] = "Who built The Tally, and how do I earn permanent Concord clearance?";
+	static char q1[] = "Why do the Lattice Architects seem so annoyed by your census?";
+	static char q2[] = "Do you really still audit Factor Krag's Korrak Syndicate?";
+	static char q3[] = "What did your census beads record during the First Hush?";
+	static char qBack[] = "Return to the acoustic audit.";
+
+	if (R == TALLY_R_Q_BACK)
 	{
-		if (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP))
-			Response (destruct_code, CombatIsInevitable);
-		switch (GET_GAME_STATE (SLYLANDRO_PROBE_THREAT))
-		{
-			case 0:
-				threat = threat_1;
-				break;
-			case 1:
-				threat = threat_2;
-				break;
-			case 2:
-				threat = threat_3;
-				break;
-			default:
-				threat = threat_4;
-				break;
-		}
-		Response (threat, CombatIsInevitable);
-		switch (GET_GAME_STATE (SLYLANDRO_PROBE_WRONG))
-		{
-			case 0:
-				something_wrong = something_wrong_1;
-				break;
-			case 1:
-				something_wrong = something_wrong_2;
-				break;
-			case 2:
-				something_wrong = something_wrong_3;
-				break;
-			default:
-				something_wrong = something_wrong_4;
-				break;
-		}
-		Response (something_wrong, CombatIsInevitable);
-		switch (GET_GAME_STATE (SLYLANDRO_PROBE_ID))
-		{
-			case 0:
-				we_are_us = we_are_us_1;
-				break;
-			case 1:
-				we_are_us = we_are_us_2;
-				break;
-			case 2:
-				we_are_us = we_are_us_3;
-				break;
-			default:
-				we_are_us = we_are_us_4;
-				break;
-		}
-		Response (we_are_us, CombatIsInevitable);
-		switch (GET_GAME_STATE (SLYLANDRO_PROBE_INFO))
-		{
-			case 0:
-				why_attack = why_attack_1;
-				break;
-			case 1:
-				why_attack = why_attack_2;
-				break;
-			case 2:
-				why_attack = why_attack_3;
-				break;
-			default:
-				why_attack = why_attack_4;
-				break;
-		}
-		Response (why_attack, CombatIsInevitable);
-		switch (GET_GAME_STATE (SLYLANDRO_PROBE_EXIT))
-		{
-			case 0:
-				bye = bye_1;
-				break;
-			case 1:
-				bye = bye_2;
-				break;
-			case 2:
-				bye = bye_3;
-				break;
-			default:
-				bye = bye_4;
-				break;
-		}
-		Response (bye, CombatIsInevitable);
+		TallyAuditMenu (R);
+		return;
 	}
-	else if (PLAYER_SAID (R, destruct_code))
+
+	if (R == TALLY_R_Q_WHO)
 	{
-		NPCPhrase (DESTRUCT_SEQUENCE);
-		setSegue (Segue_victory);
+		PD15_Speak ("Five thousand years ago the Concord of Five Lamps forged our brass-and-slate chassis to keep harbor tolls honest and stop loud cruisers from waking whatever sleeps Below. Even after the Tariff Schism broke the Concord, our charter never expired! Land at Lamp One on Gamma Braidstar I (492.3, 29.4) to recover the original Bronze Charter -- show us any Lore Trail record and we grant permanent Five-Lamp clearance!");
+	}
+	else if (R == TALLY_R_Q_LATTICE)
+	{
+		PD15_Speak ("Haha! Those pompous crystal-prisms at the Lattice spire run twenty-million-facet geodesic arrays to forecast star-dimming -- and our clicking mechanical abacus beads STILL beat their error margin by zero-point-zero-four percent! You can inspect our cousin obelisk at Epsilon Motesong I (26.5, 15.6) if you enjoy watching geometers weep.");
+	}
+	else if (R == TALLY_R_Q_KRAG)
+	{
+		PD15_Speak ("Audit Case 44-B: Factor Krag's Syndicate still owes five thousand years of compound late fees on three Lamp-Two fuel charters! Whenever we hail Beta Smiling Reef, he forwards our invoice straight to the Static Cult's white-noise shredder. Yet our unredacted beads remember two Korrak fuel barges quietly rescuing Mycelid seed-ships during the Schism -- so we only charge him half interest.");
+	}
+	else if (R == TALLY_R_Q_HUSH)
+	{
+		PD15_Speak ("Three centuries ago fourteen outer suns dimmed in a single season. Our beads ticked down fourteen bright lamps and clicked up fourteen cold ones -- plus one stubborn new category we label 'The Hollowed': border families who dimmed their own engines and whispered until the frost sailed past. We keep counting so nobody forgets who stayed behind.");
 	}
 	else
 	{
-		BYTE NumVisits;
-
-		if (PLAYER_SAID (R, threat))
-		{
-			NumVisits = GET_GAME_STATE (SLYLANDRO_PROBE_THREAT);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (PROGRAMMED_TO_DEFEND_1);
-					break;
-				case 1:
-					NPCPhrase (PROGRAMMED_TO_DEFEND_2);
-					break;
-				case 2:
-					NPCPhrase (PROGRAMMED_TO_DEFEND_3);
-					break;
-				case 3:
-					NPCPhrase (PROGRAMMED_TO_DEFEND_4);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (SLYLANDRO_PROBE_THREAT, NumVisits);
-		}
-		else if (PLAYER_SAID (R, something_wrong))
-		{
-			NumVisits = GET_GAME_STATE (SLYLANDRO_PROBE_WRONG);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (NOMINAL_FUNCTION_1);
-					break;
-				case 1:
-					NPCPhrase (NOMINAL_FUNCTION_2);
-					break;
-				case 2:
-					NPCPhrase (NOMINAL_FUNCTION_3);
-					break;
-				case 3:
-					NPCPhrase (NOMINAL_FUNCTION_4);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (SLYLANDRO_PROBE_WRONG, NumVisits);
-		}
-		else if (PLAYER_SAID (R, we_are_us))
-		{
-			NumVisits = GET_GAME_STATE (SLYLANDRO_PROBE_ID);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (THIS_IS_PROBE_1);
-					break;
-				case 1:
-					NPCPhrase (THIS_IS_PROBE_2);
-					break;
-				case 2:
-					NPCPhrase (THIS_IS_PROBE_3);
-					break;
-				case 3:
-				{
-					SIZE dx, dy;
-
-					// Probe's coordinate system is +/-{Y,X} relative to Beta Blueflash origin
-					// If origin X or Y are < 5000, we will flip the sign
-					// (and always say Y before X)
-					dx = (plot_map[DESTROYED_STARBASE_DEFINED].star_pt.x -
-							LOGX_TO_UNIVERSE (GLOBAL_SIS (log_x))) *
-							(plot_map[DESTROYED_STARBASE_DEFINED].star_pt.x > 5000 ? 1 : -1);
-					dy = (plot_map[DESTROYED_STARBASE_DEFINED].star_pt.y -
-							LOGY_TO_UNIVERSE (GLOBAL_SIS (log_y))) *
-							(plot_map[DESTROYED_STARBASE_DEFINED].star_pt.y > 5000 ? 1 : -1);
-
-					NPCPhrase (THIS_IS_PROBE_40);
-					sayCoord (dy);
-					NPCPhrase_splice (THIS_IS_PROBE_41);
-					sayCoord (dx);
-					NPCPhrase (THIS_IS_PROBE_42);
-
-					--NumVisits;
-					break;
-				}
-			}
-			SET_GAME_STATE (SLYLANDRO_PROBE_ID, NumVisits);
-		}
-		else if (PLAYER_SAID (R, why_attack))
-		{
-			NumVisits = GET_GAME_STATE (SLYLANDRO_PROBE_INFO);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (PEACEFUL_MISSION_1);
-					break;
-				case 1:
-					NPCPhrase (PEACEFUL_MISSION_2);
-					break;
-				case 2:
-					NPCPhrase (PEACEFUL_MISSION_3);
-					break;
-				case 3:
-					NPCPhrase (PEACEFUL_MISSION_4);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (SLYLANDRO_PROBE_INFO, NumVisits);
-		}
-		else if (PLAYER_SAID (R, bye))
-		{
-			NumVisits = GET_GAME_STATE (SLYLANDRO_PROBE_EXIT);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (GOODBYE_1);
-					break;
-				case 1:
-					NPCPhrase (GOODBYE_2);
-					break;
-				case 2:
-					NPCPhrase (GOODBYE_3);
-					break;
-				case 3:
-					NPCPhrase (GOODBYE_4);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (SLYLANDRO_PROBE_EXIT, NumVisits);
-		}
-
-		NPCPhrase (HOSTILE);
-
-		SET_GAME_STATE (PROBE_EXHIBITED_BUG, 1);
-		setSegue (Segue_hostile);
+		PD15_Speak ("Concord Archive Query open. Our mechanical abacus rods are clicking at maximum accuracy -- state your inquiry, Captain.");
 	}
+
+	DoResponsePhrase (TALLY_R_Q_WHO, TallyQuestionMenu, q0);
+	DoResponsePhrase (TALLY_R_Q_LATTICE, TallyQuestionMenu, q1);
+	DoResponsePhrase (TALLY_R_Q_KRAG, TallyQuestionMenu, q2);
+	DoResponsePhrase (TALLY_R_Q_HUSH, TallyQuestionMenu, q3);
+	DoResponsePhrase (TALLY_R_Q_BACK, TallyQuestionMenu, qBack);
+}
+
+static void
+TallyAuditMenu (RESPONSE_REF R)
+{
+	static char lblStealth[96];
+	static char lblCharter[96];
+	static char lblTariff[96];
+	static char lblAsk[] = "Question The Tally about the Concord, Lattice, Krag, and First Hush...";
+	static char lblLeave[] = "Thank you, Auditor -- resuming course across the Drift.";
+	static char lblDefy[] = "Refuse the acoustic audit -- keep weapons hot and fight!";
+	static char speech[420];
+
+	int echo = PD5_GetEchoLevel ();
+	BOOLEAN permCleared = (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP) != 0);
+	BOOLEAN hasTrailProof = (PD15_IsSiteDiscovered (0) || PD15_GetLoreTrailsFound () > 0);
+	BOOLEAN isQuiet = (echo <= 3);
+
+	if (R == TALLY_R_PASS_STEALTH)
+	{
+		g_tally_cleared_this_visit = TRUE;
+		setSegue (Segue_peace);
+		if (!g_tally_stealth_stipend_paid)
+		{
+			g_tally_stealth_stipend_paid = TRUE;
+			DeltaSISGauges (0, 0, 250);
+			DrawSISMessage ("TALLY STIPEND: +250 RU!");
+			snprintf (speech, sizeof speech,
+					"Telemetry verified! %s registers Echo %d of 10 -- exemplary whisper-hull discipline beneath Concord Decibel Ceiling 3! Transferring a 250 RU Quiet-Hull Conservation Stipend. Tip from our census beads: check Alpha Aegis I (501.4, 58.4) for an automated Five-Lamp pavilion that still thinks the harvest festival is underway!",
+					tally_ship_name (), echo);
+		}
+		else
+		{
+			snprintf (speech, sizeof speech,
+					"Whisper-hull compliance re-verified at Echo %d of 10. All Five-Lamp corridors remain open to %s, Captain!",
+					echo, tally_ship_name ());
+		}
+		PD15_Speak (speech);
+	}
+	else if (R == TALLY_R_PASS_CHARTER)
+	{
+		g_tally_cleared_this_visit = TRUE;
+		SET_GAME_STATE (DESTRUCT_CODE_ON_SHIP, 1);
+		permCleared = TRUE;
+		setSegue (Segue_peace);
+		if (!g_tally_charter_bounty_paid)
+		{
+			g_tally_charter_bounty_paid = TRUE;
+			DeltaSISGauges (0, 0, 300);
+			DrawSISMessage ("CONCORD CLEARANCE (+300 RU)!");
+			snprintf (speech, sizeof speech,
+					"Clicking brass confirmation! Your recovered Concord archive logs match our 5,000-year-old master ledger! Stamping %s with PERMANENT Authorized Five-Lamp Vessel clearance across all Tally patrol sectors, plus a 300 RU Historical Archivist Bounty!",
+					tally_ship_name ());
+		}
+		else
+		{
+			snprintf (speech, sizeof speech,
+					"Permanent Five-Lamp Vessel seal recognized for %s. No acoustic tariff applies to an authorized Concord custodian!",
+					tally_ship_name ());
+		}
+		PD15_Speak (speech);
+	}
+	else if (R == TALLY_R_PAY_TARIFF)
+	{
+		if (GLOBAL_SIS (ResUnits) >= 400)
+		{
+			DeltaSISGauges (0, 0, -400);
+			g_tally_cleared_this_visit = TRUE;
+			setSegue (Segue_peace);
+			DrawSISMessage ("TALLY TARIFF PAID (-400 RU)");
+			snprintf (speech, sizeof speech,
+					"Four hundred RU Acoustic Decibel Tariff received and stamped on brass receipt #5091-C! %s is cleared for transit through this sector. Hint: drop your hull to Echo 3 or recover the Bronze Charter at Gamma Braidstar I (492.3, 29.4) to pass future audits for free!",
+					tally_ship_name ());
+			PD15_Speak (speech);
+		}
+	}
+
+	if (permCleared || isQuiet)
+		g_tally_cleared_this_visit = TRUE;
+
+	if (!g_tally_cleared_this_visit || (isQuiet && !g_tally_stealth_stipend_paid))
+	{
+		if (isQuiet)
+		{
+			snprintf (lblStealth, sizeof lblStealth,
+					"Submit Low-Echo telemetry (Echo %d/10) for peaceful clearance.", echo);
+			DoResponsePhrase (TALLY_R_PASS_STEALTH, TallyAuditMenu, lblStealth);
+		}
+	}
+	if (hasTrailProof && !permCleared)
+	{
+		snprintf (lblCharter, sizeof lblCharter,
+				"Present Concord Lore Trail credentials for permanent clearance.");
+		DoResponsePhrase (TALLY_R_PASS_CHARTER, TallyAuditMenu, lblCharter);
+	}
+	if (!g_tally_cleared_this_visit && GLOBAL_SIS (ResUnits) >= 400)
+	{
+		snprintf (lblTariff, sizeof lblTariff,
+				"Pay 400 RU Acoustic Decibel Tariff for peaceful passage.");
+		DoResponsePhrase (TALLY_R_PAY_TARIFF, TallyAuditMenu, lblTariff);
+	}
+
+	DoResponsePhrase (TALLY_R_ASK_MENU, TallyQuestionMenu, lblAsk);
+
+	if (g_tally_cleared_this_visit)
+		DoResponsePhrase (TALLY_R_LEAVE_PEACE, TallyExit, lblLeave);
+	else
+		DoResponsePhrase (TALLY_R_DEFY_FIGHT, TallyExit, lblDefy);
 }
 
 static void
 Intro (void)
 {
-	if (DIF_HARD && GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
+	static char introBuf[480];
+	BYTE numVisits = GET_GAME_STATE (SLYLANDRO_PROBE_VISITS);
+	int echo = PD5_GetEchoLevel ();
+	int dimmed = PD5_GetSilenceCount ();
+	BOOLEAN permCleared = (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP) != 0);
+
+	g_tally_cleared_this_visit = FALSE;
+	if (numVisits < 7)
+		SET_GAME_STATE (SLYLANDRO_PROBE_VISITS, numVisits + 1);
+
+	if (permCleared)
 	{
-		COUNT i;
-
-		NPCPhrase (COORD_POINT);
-		for (i = 0; i < 16; i++)
-		{
-			NPCNumber (random_ramble[i], "%d ");
-		}
-		NPCNumber (random_ramble[16], "%d");
-		NPCPhrase (COORD_POINT);
-
-		NPCPhrase (HOSTILE);
-
-		SET_GAME_STATE (PROBE_EXHIBITED_BUG, 1);
-		setSegue (Segue_hostile);
+		g_tally_cleared_this_visit = TRUE;
+		setSegue (Segue_peace);
+		snprintf (introBuf, sizeof introBuf,
+				"Chime of brass beads! Tally Auditor Unit %02d salutes Authorized Five-Lamp Vessel %s! Current Drift census: %d frontier stars dimmed into frost, and your Echo stands at %d of 10. How may the Concord ledger assist you, Captain?",
+				(int)(numVisits + 7), tally_ship_name (), dimmed, echo);
+	}
+	else if (echo <= 3)
+	{
+		g_tally_cleared_this_visit = TRUE;
+		setSegue (Segue_peace);
+		snprintf (introBuf, sizeof introBuf,
+				"Hail, quiet traveler! This is Tally Acoustic Auditor Unit %02d of the Concord of Five Lamps. Our mechanical beads clock %s at a whisper-clean Echo %d of 10 -- well below our noise limit! Submit your telemetry to claim a Quiet-Hull Stipend, or consult our five-thousand-year ledger.",
+				(int)(numVisits + 7), tally_ship_name (), echo);
 	}
 	else
 	{
-		BYTE  NumVisits;
-
-		NumVisits = GET_GAME_STATE (SLYLANDRO_PROBE_VISITS);
-		switch (NumVisits++)
-		{
-		case 0:
-			NPCPhrase (WE_COME_IN_PEACE_1);
-			break;
-		case 1:
-			NPCPhrase (WE_COME_IN_PEACE_2);
-			break;
-		case 2:
-			NPCPhrase (WE_COME_IN_PEACE_3);
-			break;
-		case 3:
-			NPCPhrase (WE_COME_IN_PEACE_4);
-			break;
-		case 4:
-			NPCPhrase (WE_COME_IN_PEACE_5);
-			break;
-		case 5:
-			NPCPhrase (WE_COME_IN_PEACE_6);
-			break;
-		case 6:
-			NPCPhrase (WE_COME_IN_PEACE_7);
-			break;
-		case 7:
-			NPCPhrase (WE_COME_IN_PEACE_8);
-			--NumVisits;
-			break;
-		}
-		SET_GAME_STATE (SLYLANDRO_PROBE_VISITS, NumVisits);
-
-		CombatIsInevitable ((RESPONSE_REF)0);
+		setSegue (Segue_hostile);
+		snprintf (introBuf, sizeof introBuf,
+				"HALT FOR ACOUSTIC AUDIT! Tally Auditor Unit %02d of the Concord of Five Lamps scanning %s! Your salvaged Precursor drive is broadcasting at Echo %d of 10 while %d frontier stars have already dimmed into silence! Present Concord Charter credentials, pay the 400 RU Decibel Tariff, or lower your shields for compulsory weapon muffling!",
+				(int)(numVisits + 7), tally_ship_name (), echo, dimmed);
 	}
+
+	PD15_Speak (introBuf);
+	TallyAuditMenu ((RESPONSE_REF)0);
 }
 
 static COUNT
@@ -527,9 +345,8 @@ init_slyland_comm (void)
 	slylandro_desc.AlienTextBaseline.y = 0;
 	slylandro_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
-	setSegue (Segue_hostile);
+	setSegue (Segue_peace);
 	retval = &slylandro_desc;
 
 	return (retval);
 }
-

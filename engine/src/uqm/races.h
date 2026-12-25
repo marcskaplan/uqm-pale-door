@@ -587,7 +587,7 @@ typedef enum
 		45,  /* DRUUGE_SHIP (Korrak Syndicate Claim-Jumpers) */ \
 		60,  /* ILWRATH_SHIP */ \
 		40,  /* MYCON_SHIP */ \
-		 6,  /* SLYLANDRO_SHIP (Runaway Relay Drones: 6..24%) */ \
+		 7,  /* SLYLANDRO_SHIP (The Tally: Concord Acoustic Auditors) */ \
 		55,  /* UMGAH_SHIP (Static Cult Raiders) */ \
 		75,  /* URQUAN_SHIP (Iron Penitents) */ \
 		 0,  /* ZOQFOTPIK_SHIP */ \

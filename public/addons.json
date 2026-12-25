@@ -13,9 +13,9 @@
     "id": "pale-door",
     "name": "Beyond the Pale Door v0.27 \u2014 World Bible, Gossip Network, Krell Rumor Market, 5 Lore Trails & 36 Frontier POIs",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=38",
-    "packVersion": 38,
-    "sizeBytes": 16262470,
+    "url": "/assets/pale-door.uqm?v=39",
+    "packVersion": 39,
+    "sizeBytes": 16272637,
     "required": true
   },
   "hdBasePack": {
@@ -29,11 +29,11 @@
   },
   "paleDoorHdPack": {
     "id": "pale-door-hd",
-    "name": "Beyond the Pale Door v0.24 \u2014 4\u00d7 HD Art, Ships, Captains, Portraits & Cutscenes",
+    "name": "Beyond the Pale Door v0.27 \u2014 4\u00d7 HD Art, Ships, Captains, Portraits & Cutscenes",
     "filename": "pale-door-hd.uqm",
-    "url": "/assets/pale-door-hd.uqm?v=1",
-    "packVersion": 1,
-    "sizeBytes": 70984691,
+    "url": "/assets/pale-door-hd.uqm?v=2",
+    "packVersion": 2,
+    "sizeBytes": 70946335,
     "required": false
   },
   "paleDoorVoicesPack": {

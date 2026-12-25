@@ -140,8 +140,8 @@ PD15_GetRumorsHeardCount (void)
 
 /* ==================== 1. INTERACTIVE GOSSIP SUB-MENU ==================== */
 
-static void
-pd15_speak (const char *text)
+void
+PD15_Speak (const char *text)
 {
 	if (!text)
 		return;
@@ -153,6 +153,12 @@ pd15_speak (const char *text)
 	 * using UQM's built-in nula_DecoderVtbl timed subtitle player (auto-paginated
 	 * via SplitSubPages with reading-speed timing and portrait talk animation). */
 	SpliceTrack ("pd15_speech.ogg", (UNICODE *)text, NULL, NULL);
+}
+
+static void
+pd15_speak (const char *text)
+{
+	PD15_Speak (text);
 }
 
 static void

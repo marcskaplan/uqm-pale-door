@@ -142,8 +142,7 @@ AddInitialGameEvents (void)
 	AddEvent (RELATIVE_EVENT, 0, 1, 0, HYPERSPACE_ENCOUNTER_EVENT);
 	/* Beyond the Pale Door: Natural Pale Door opens on the 14th each month */
 	AddEvent (ABSOLUTE_EVENT, 3, 14, START_YEAR, ARILOU_ENTRANCE_EVENT);
-	/* Pale Drift 11.2: Runaway Relay Drones gradually self-replicate across the Drift */
-	AddEvent (RELATIVE_EVENT, 0, 150, 0, SLYLANDRO_RAMP_UP);
+	/* The Tally: steady Concord acoustic audit patrols (no SC2 exponential probe ramp-up) */
 	AddEvent (RELATIVE_EVENT, 0, 0,
 			YEARS_TO_KOHRAH_VICTORY + DIF_CASE (0, 2, -1),
 			KOHR_AH_VICTORIOUS_EVENT);

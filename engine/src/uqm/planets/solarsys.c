@@ -2004,6 +2004,22 @@ IP_frame (void)
 				ResetSolarSys ();
 			return;
 		}
+		else if (tCmd == PD5_TCMD_START_SKIRMISH && tA2 == 99)
+		{
+			static const CONVERSATION testConvs[] = {
+				SLYLANDRO_CONVERSATION,
+				UMGAH_CONVERSATION,
+				TALKING_PET_CONVERSATION,
+				ARILOU_CONVERSATION,
+			};
+			if (tA1 >= 0 && tA1 < 4)
+			{
+				if (tA1 == 3)
+					SET_GAME_STATE (ARILOU_SPACE_SIDE, 3);
+				InitCommunication (testConvs[tA1]);
+			}
+			return;
+		}
 		else if (tCmd == PD5_TCMD_START_SKIRMISH && tA1 >= 0 && tA1 < NUM_AVAILABLE_RACES)
 		{
 			BYTE savedFlags = GLOBAL (glob_flags);

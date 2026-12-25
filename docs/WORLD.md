@@ -205,18 +205,18 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
   - *Rival:* **The Stillness** — *"A neighbor we woke with rude footsteps on its roof. We owe it peace, not extinction."*
   - *Unreliable Misconception:* Assumes the **Melnorme Directorate** is an evolved branch of Precursor quartermasters (actually an independent younger species who simply inherited a love of balance sheets).
 
-### 15. Drift Relay Hunter-Drones & The Dead Relay (`probe` / `safeones`)
-- **Origin:** Automated Concord-era & Syndicate navigation relays corrupted by Stillness phase-bleed after the First Hush and the Crateris blast.
-- **What They Want:** Execute their last intact directive — *"PURGE UNAUTHORIZED HIGH-ECHO TRAFFIC / COLLECT SECTION 4 TOLLS"* — forever.
-- **What They Fear:** Nothing (except Factor Krag's overdue firmware patches and recursive accounting loops).
-- **Internal Schism:** Corrupted Hunter-Drones (hostile high-Echo interceptors) vs. **The Tally** (distant, sane Concord census-machines still politely counting stars in the outer frontier).
-- **Named Individual & Personal Want:** **Dead Relay Unit 09** — still desperately trying to file Krag's emergency coolant audit before its memory banks frost over.
-- **Secret:** Their black-box logs carry the raw **Section 4 Siphon Pressure Readings** proving Krag wasn't hoarding fuel out of greed alone.
-- **Quirk / Dry Humor:** Fires plasma salvos while reciting cheerful customer-service disclaimers (*"THANK YOU FOR TRANSITING CONCORD LANE 4. YOUR HULL WILL NOW BE RECYCLED FOR NOISE COMPLIANCE."*).
+### 15. The Tally — Autonomous Concord Acoustic Auditors (`probe`)
+- **Origin:** Ancient brass-and-slate census and acoustic-compliance automata built ~5,000 years ago by the **Concord of Five Lamps** to keep harbor tolls honest, count living vs. dimmed stars, and stop noisy cruisers from waking Below.
+- **What They Want:** Enforce the Concord Decibel Ceiling (`Echo <= 3`), issue permanent **Authorized Five-Lamp Vessel** clearance to captains who recover Concord Lore Trail records, and out-predict the Lattice Architects' crystal prisms by `0.04%`.
+- **What They Fear:** Unlicensed high-Echo Precursor hulls waking the Stillness — and anyone tampering with their mechanical abacus rods.
+- **Internal Schism:** Mobile **Tally Acoustic Auditors** (roaming HyperSpace inspection units) vs. stationary **Tally Census Obelisks** (like Epsilon Motesong I) quietly tallying dimmed First-Hush stars.
+- **Named Individual & Personal Want:** **Tally Auditor Unit 07** — deeply proud of beating the Lattice Architects' twenty-million-facet prism array with brass beads; secretly respects Factor Krag's two fuel barges that broke the Schism embargo to rescue Mycelid seed-ships.
+- **Secret:** Grants **permanent safe passage** (plus RU stipends/bounties) to captains who run a Low-Echo Stealth Hull (`Echo <= 3`) or recover the Concord of Five Lamps Bronze Charter at **Gamma Braidstar I (`492.3, 29.4`)** — zero forced combat!
+- **Quirk / Dry Humor:** Clicks mechanical abacus beads while issuing polite five-thousand-year-old harbor citations (*"Audit Case 44-B: Factor Krag still owes five millennia of compound late fees."*).
 - **Opinions of Others:**
-  - *Ally:* **Factor Krag** (unrequited) — *"CONTRACT HOLDER KRAG: YOUR SUPPORT TICKET IS #44,912 IN QUEUE."*
-  - *Rival:* **Static Cult** — *"UNLICENSED WHITE-NOISE BROADCASTER DETECTED. FINE: 9,000,000 CREDITS."*
-  - *Unreliable Misconception:* Classifies your flagship as *"EXPIRED CONCORD TUGBOAT — 4,998 YEARS OVERDUE FOR INSPECTION."*
+  - *Ally:* **Mycelid Chorus & Quiet Captains** — rewards whisper-clean `Echo <= 3` hulls with a `+250 RU` Conservation Stipend.
+  - *Rival:* **Lattice Architects** — *"Our clicking brass beads still beat their crystal prisms by 0.04 percent!"*
+  - *Unreliable Misconception:* Treats the 5,000-year-dead Concord of Five Lamps as merely *"experiencing a minor administrative recess."*
 
 ### 16. Your Mirror Self (`urquan` Loser / Alpha Plumbline & Under-Space)
 - **Origin:** A future iteration of **you** — flying an identical phase-silver copy of your flagship — from a failed timeline where you rushed the True Threshold Heart, chose wrong, and broke the loop backward through the Crateris hinge to pull your present self across for a second chance.
@@ -237,7 +237,7 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 1. **The Hollowed** — Border nomads from the First Hush (~300 ya) who chose partial Stillness to survive inside dimmed `[STATIC]` stars; whisper their letters across frost-glass worlds (*A Hollowed Child's Letters* Lore Trail).
 2. **Kesh Salvage Clans** — Human-scale outer-rim scavengers who strip-mine dimmed stars and fence Black-Box Requiems to Krag's rogue captains; foils to the Mycelid Chorus.
 3. **The Bellwrights' Exiles** — Veshari heretics banished from Eta Longreach for casting *silent* dampening bells that soothe rather than challenge Below.
-4. **The Tally** — Polite, ancient Concord-era counting machines still standing at star-census obelisks, tallying every living and dimmed sun since ~5,000 ya.
+4. **The Tally Census Obelisks** — Stationary sister obelisks to the roaming **Tally Acoustic Auditors** (now a full playable diplomacy/audit faction in `probe`!), tallying every living and dimmed sun since ~5,000 ya.
 5. **Choir-Refugee Convoy** — Displaced frontier colonists fleeing ahead of the expanding Moral Clock (sighted on long-range hails at Moral Clock Tier II+).
 6. **The Undertow Court** — Aristocratic toll-keepers living inside QuasiSpace eddies who resent Arilou traffic and tax every careless portal jump.
 
@@ -263,7 +263,7 @@ Legend: `ALLY` (trusted partner) · `TRADE` (pragmatic commerce) · `RIVAL` (act
 | **Orz (`orz`)** | Laleel (one-sided) | Vance, Mirror | Krell (thinks he's three merchants in one robe) |
 | **Taalo (`slylandro`)** | Penitents, Vael-Orr, Veshari | Stillness | Laleel (thinks 50,000 yrs makes her a youngster) |
 | **Vael-Orr (`pkunk`)** | Taalo, Mirror | Stillness | Krell (thinks Melnorme are evolved Precursor quartermasters) |
-| **Relay Drones (`probe`)** | Krag (unrequited) | Static Cult, Veshari | Flagship (classifies it as an overdue Concord tugboat) |
+| **The Tally (`probe`)** | Mycelids, Quiet Captains | Lattice, Loud Cruisers | Treats 5,000-year-dead Concord as a minor administrative recess |
 | **Mirror (`urquan` Loser)** | Vael-Orr, Taalo | Orz, Stillness | Krag (misjudged him in their first loop) |
 
 ---
