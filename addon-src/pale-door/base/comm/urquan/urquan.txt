@@ -50,9 +50,9 @@ Wait... I think my mind was hijacked by some kind of psychic compulsion!
 #(WHAT_COMPULSION)	urquan-006.ogg
 The other races of this Drift invent absurd fables about our vigilance.
 The Veshari Cantors insist we forged our dreadnought armor by melting down one of their fallen Five-Lamp
-bell-towers — an insult to Ur-Quan metallurgy!
+bell-towers — an insult to Ur-Quan metallurgy.
 Meanwhile Factor Krag of the Korrak Syndicate smells so strongly of Orion's old Druuge slave-brokers that
-my gunners ask permission to vaporize his barge every Tuesday.
+my gunners request leave to vaporize his barge every watch.
 Only the Mycelid Chorus and the sleeping stone beneath us understand duty.
 
 #(wascally_little_guy)
@@ -95,7 +95,7 @@ Like being possessed by a demon wearing my own voice.
 
 #(STUPID_DEVIL)	urquan-011.ogg
 The Spathi scout at Quiet Rim — Clench, I believe his terrified squeak translates as — once broadcast an
-entire encyclopedia of frantic excuses just because one of our picket ships blinked its running lamps!
+entire encyclopedia of frantic excuses just because one of our picket ships blinked its running lamps.
 Imagine fearing bronze shields when the true enemy wears velvet silence.
 Still, I confess I respect a creature honest enough to admit it prefers hiding under a boulder to
 pretending it owns the sky.
@@ -145,7 +145,7 @@ Uh oh. Wrong cordon again.
 #(NO_UH_OH)	urquan-017.ogg
 Your Arilou Caretaker at The Lantern pretends she merely tends a quaint little lighthouse.
 We watched Arilou skiffs flitting through the QuasiSpace seams long before the Concord of Five Lamps ever
-lit its first beacon! Ask Laleel why her Watchers never warned our dreadnoughts when the outer Pale Door
+lit its first beacon. Ask Laleel why her Watchers never warned our dreadnoughts when the outer Pale Door
 hinge cracked — and watch how swiftly she changes the subject to tea.
 
 #(stop_meeting)

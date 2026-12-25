@@ -48,7 +48,7 @@ lullaby?
 #(HELLO_AND_DIE_8)	kohrah-008.ogg
 Do you suppose we do not know who waits beneath our floor?
 Archon Vael-Orr — the last of those rude upstairs landlords who ran QuasiSpace traffic over our heads for
-a quarter of a million years until the sparks scalded us awake!
+a quarter of a million years until the sparks scalded us awake.
 Now he sits in amber like a retired architect hoping you will patch his hinge for free.
 Let him sleep, Captain. Let all of us sleep.
 
@@ -68,7 +68,7 @@ and bring mirror-flat quiet to the noisy Orion Arm beyond.
 You call it murder because you measure life in noise, heat, and invoices.
 Look at what your Concord of Five Lamps built five thousand years ago: five blazing beacon-cities shouting
 trade prices across a hundred light-years until greed tore their own toll-lamps apart in the Tariff
-Schism! Even without us, loud empires starve themselves into ash.
+Schism. Even without us, loud empires starve themselves into ash.
 We merely skip the shouting and deliver the quiet directly.
 
 #(WE_KILL_ALL_3)	kohrah-012.ogg
@@ -79,7 +79,7 @@ At least when we close a star, nobody invoices the ashes.
 
 #(WE_KILL_ALL_4)	kohrah-013.ogg
 Even the Orz — those slippery dancers who poke their fingers through the floorboards between our basement
-and yours — have the decency to keep their voices down when we look up!
+and yours — have the decency to keep their voices down when we look up.
 Only humans and Precursors insist on kicking open the Pale Door with brass horns blazing.
 Tell me honestly, Captain: did your species detonate that Sa-Matra engine on the far side of the hinge
 specifically to wake us and pick a quarrel, or are you truly that careless with matches?
@@ -111,7 +111,7 @@ Every bright star is a fever waiting for a cool cloth.
 
 #(KILL_BECAUSE_3)	kohrah-016.ogg
 And what of the Lattice Architects? Cold crystal geometers who claim to love order, yet flood the Drift
-with blazing Rainbow Beacons like floodlights in a nursery! They think symmetry is peace.
+with blazing Rainbow Beacons like floodlights in a nursery. They think symmetry is peace.
 They have never known the true symmetry of an unlit sky where zero engines hum, zero creditors argue, and
 zero ghosts reach backward through broken hinges.
 

@@ -60,7 +60,25 @@ typedef struct {
 	const char *xenofauna;
 } PD15BiomeSurvey;
 
+typedef struct {
+	int id;
+	PD15FactionId fac;
+	const char *text;
+} PD15ReactEntry;
+
 #include "pd15_world_data.inc"
+
+/* Persistent bit layout inside rev 10 PD15_FLAGS (32-bit):
+ *   bits 0..11  (12 bits): Krell Rumors heard mask
+ *   bits 12..30 (19 bits): Explicit PD15_KNOW_* campaign knowledge mask
+ *   bit  31     (1 bit):   Spare
+ * Sites 0..31 live in PD15_SITES_LO (32 bits), sites 32..55 in PD15_SITES_HI (24 bits).
+ * Gossip count lives in PD15_GOSSIP_COUNT (8 bits).
+ * Once-only reactive greeting bits live in PD15_REACT_FLAGS (32 bits).
+ */
+#define PD15_RUMOR_MASK_BITS   0x00000FFFu
+#define PD15_KNOW_SHIFT        12u
+#define PD15_KNOW_STORED_MASK  0x0007FFFFu
 
 /* Response REF IDs in our clean 0x7300..0x734F custom range */
 #define PD15_R_GOSSIP_OPEN    ((RESPONSE_REF)0x7300)
@@ -87,13 +105,10 @@ typedef struct {
 	char source[28];
 } PD15MapLead;
 
-/* Runtime discovery & conversation tracking */
-static unsigned long long g_pd15_site_mask = 0ULL; /* Bits 0..55 for all 56 Frontier Sites */
-static unsigned int g_pd15_rumor_mask = 0u;
-static unsigned int g_pd15_gossip_count = 0u;
-static unsigned int g_pd15_know_mask = 0u;
+/* Transient UI & rebuilt lead cache (persistent state lives in GET/SET_GAME_STATE!) */
 static PD15MapLead g_pd15_leads[PD15_MAX_LEADS];
 static int g_pd15_lead_count = 0;
+static BOOLEAN g_pd15_leads_rebuilt = FALSE;
 static PD15FactionId g_pd15_active_fac = PD15_FAC_ARILOU;
 static RESPONSE_FUNC g_pd15_return_func = NULL;
 static RESPONSE_FUNC g_pd15_rumor_return = NULL;
@@ -102,18 +117,30 @@ static int g_pd15_rumor_page = 0;
 void
 PD15_ResetSessionCounters (void)
 {
-	g_pd15_site_mask = 0ULL;
-	g_pd15_rumor_mask = 0u;
-	g_pd15_gossip_count = 0u;
-	g_pd15_know_mask = 0u;
+	/* Only wipe transient UI / rebuilt-lead cache here.
+	 * Persistent PD15_* states live in Lua game state (cleared on New Game by
+	 * luaUqm_initState and restored from disk on LoadGame). */
 	g_pd15_lead_count = 0;
+	g_pd15_leads_rebuilt = FALSE;
 	g_pd15_rumor_page = 0;
 }
 
 void
 PD15_GrantKnowledge (unsigned int mask)
 {
-	g_pd15_know_mask |= mask;
+	DWORD cur;
+	unsigned int stored;
+	mask &= PD15_KNOW_STORED_MASK;
+	if (mask == 0u)
+		return;
+	cur = GET_GAME_STATE (PD15_FLAGS);
+	stored = (unsigned int)((cur >> PD15_KNOW_SHIFT) & PD15_KNOW_STORED_MASK);
+	if ((stored & mask) == mask)
+		return;
+	stored |= mask;
+	cur = (cur & ~(PD15_KNOW_STORED_MASK << PD15_KNOW_SHIFT))
+			| ((DWORD)stored << PD15_KNOW_SHIFT);
+	SET_GAME_STATE (PD15_FLAGS, cur);
 }
 
 void
@@ -136,13 +163,14 @@ PD15_MarkFactionMet (PD15FactionId fac)
 		PD15_KNOW_PRECURSOR,
 	};
 	if (fac >= 0 && fac < PD15_FAC_COUNT)
-		g_pd15_know_mask |= facBit[fac];
+		PD15_GrantKnowledge (facBit[fac]);
 }
 
 unsigned int
 PD15_GetKnowledgeMask (void)
 {
-	unsigned int m = g_pd15_know_mask;
+	unsigned int m = (unsigned int)((GET_GAME_STATE (PD15_FLAGS) >> PD15_KNOW_SHIFT)
+			& PD15_KNOW_STORED_MASK);
 
 	/* Derive persistent knowledge directly from UQM visit & story states
 	 * so save/load always honors every race and mystery encountered so far. */
@@ -204,12 +232,57 @@ PD15_HasKnowledge (unsigned int anyMask)
 	return ((PD15_GetKnowledgeMask () & anyMask) != 0u);
 }
 
+static void
+pd15_mark_site_discovered (int siteId)
+{
+	if (siteId < 0 || siteId >= 56)
+		return;
+	if (siteId < 32)
+	{
+		DWORD lo = GET_GAME_STATE (PD15_SITES_LO);
+		lo |= (1u << (unsigned)siteId);
+		SET_GAME_STATE (PD15_SITES_LO, lo);
+	}
+	else
+	{
+		DWORD hi = GET_GAME_STATE (PD15_SITES_HI);
+		hi |= (1u << (unsigned)(siteId - 32));
+		SET_GAME_STATE (PD15_SITES_HI, hi & 0x00FFFFFFu);
+	}
+}
+
 BOOLEAN
 PD15_IsSiteDiscovered (int siteId)
 {
-	if (siteId < 0 || siteId >= 64)
+	if (siteId < 0 || siteId >= 56)
 		return FALSE;
-	return ((g_pd15_site_mask & (1ULL << siteId)) != 0ULL);
+	if (siteId < 32)
+		return ((GET_GAME_STATE (PD15_SITES_LO) & (1u << (unsigned)siteId)) != 0u);
+	return ((GET_GAME_STATE (PD15_SITES_HI) & (1u << (unsigned)(siteId - 32))) != 0u);
+}
+
+DWORD
+PD15_GetSiteMaskLo (void)
+{
+	return GET_GAME_STATE (PD15_SITES_LO);
+}
+
+DWORD
+PD15_GetSiteMaskHi (void)
+{
+	return GET_GAME_STATE (PD15_SITES_HI) & 0x00FFFFFFu;
+}
+
+DWORD
+PD15_GetRumorMask (void)
+{
+	return GET_GAME_STATE (PD15_FLAGS) & PD15_RUMOR_MASK_BITS;
+}
+
+DWORD
+PD15_GetReactMask (void)
+{
+	return GET_GAME_STATE (PD15_REACT_FLAGS);
 }
 
 int
@@ -239,16 +312,17 @@ PD15_GetPoisFound (void)
 int
 PD15_GetGossipHeardCount (void)
 {
-	return (int)g_pd15_gossip_count;
+	return (int)(GET_GAME_STATE (PD15_GOSSIP_COUNT) & 0xFFu);
 }
 
 int
 PD15_GetRumorsHeardCount (void)
 {
+	DWORD rmask = PD15_GetRumorMask ();
 	int i, n = 0;
 	for (i = 0; i < PD15_RUMOR_COUNT; ++i)
 	{
-		if (g_pd15_rumor_mask & (1u << i))
+		if (rmask & (1u << (unsigned)i))
 			++n;
 	}
 	return n;
@@ -302,8 +376,9 @@ pd15_default_lead_label (int ux10, int uy10)
 	return "COORDINATE LEAD";
 }
 
-void
-PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source)
+static void
+pd15_add_star_lead_internal (int ux10, int uy10, const char *label,
+		const char *source, BOOLEAN silent)
 {
 	int sIdx, i;
 	BOOLEAN isNew = TRUE;
@@ -319,7 +394,7 @@ PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source)
 	uy10 = star_array[sIdx].star_pt.y;
 	useLbl = (label && label[0]) ? label : pd15_default_lead_label (ux10, uy10);
 
-	/* Auto-pin on UQM's persistent StarMap marker bitfield (never unpins if already marked) */
+	/* Auto-pin on UQM's StarMap marker bitfield (never unpins if already marked) */
 	if (!isStarMarked (sIdx, "PLYR_MARKER"))
 		setStarMarked (sIdx, "PLYR_MARKER");
 
@@ -342,6 +417,7 @@ PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source)
 		snprintf (ld->label, sizeof ld->label, "%.38s", useLbl);
 		snprintf (ld->source, sizeof ld->source, "%.26s", useSrc);
 
+		if (!silent)
 		{
 			UNICODE sname[48] = "";
 			char msg[40];
@@ -352,8 +428,8 @@ PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source)
 	}
 }
 
-void
-PD15_ScanAndPinLeads (const char *text, const char *source)
+static void
+pd15_scan_and_pin_leads_internal (const char *text, const char *source, BOOLEAN silent)
 {
 	const char *p;
 	if (!text)
@@ -400,17 +476,97 @@ PD15_ScanAndPinLeads (const char *text, const char *source)
 				int ux10 = xi * 10 + xf;
 				int uy10 = yi * 10 + yf;
 				if (ux10 <= 9999 && uy10 <= 9999)
-					PD15_AddStarLead (ux10, uy10, NULL, source);
+					pd15_add_star_lead_internal (ux10, uy10, NULL, source, silent);
 			}
 			p = q + 1;
 		}
 	}
 }
 
+void
+PD15_RebuildLeadsFromState (void)
+{
+	int i;
+	DWORD rmask = PD15_GetRumorMask ();
+	unsigned int knowMask = PD15_GetKnowledgeMask ();
+	int gossipCount = PD15_GetGossipHeardCount ();
+	static const unsigned int facKnowBit[PD15_FAC_COUNT] = {
+		PD15_KNOW_ARILOU, PD15_KNOW_MELNORME, PD15_KNOW_SPATHI,
+		PD15_KNOW_DRUUGE, PD15_KNOW_UTWIG, PD15_KNOW_SUPOX,
+		PD15_KNOW_UMGAH, PD15_KNOW_CHMMR, PD15_KNOW_SYREEN,
+		PD15_KNOW_URQUAN, PD15_KNOW_KOHRAH, PD15_KNOW_ORZ,
+		PD15_KNOW_TAALO, PD15_KNOW_PRECURSOR,
+	};
+
+	g_pd15_lead_count = 0;
+	g_pd15_leads_rebuilt = TRUE;
+
+	/* 1. Re-pin coordinate leads from every heard Krell Rumor (& visited payoff) */
+	for (i = 0; i < PD15_RUMOR_COUNT; ++i)
+	{
+		if (rmask & (1u << (unsigned)i))
+		{
+			const PD15RumorEntry *re = &g_pd15_rumors[i];
+			pd15_scan_and_pin_leads_internal (re->rumorText, "TRADER KRELL", TRUE);
+			if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
+				pd15_scan_and_pin_leads_internal (re->payoffText, "TRADER KRELL", TRUE);
+		}
+	}
+
+	/* 2. Re-pin follow-up coordinates from every discovered Lore Trail / POI site */
+	for (i = 0; i < PD15_SITE_COUNT; ++i)
+	{
+		if (PD15_IsSiteDiscovered (g_pd15_sites[i].id))
+		{
+			pd15_scan_and_pin_leads_internal (g_pd15_sites[i].reportText,
+					(g_pd15_sites[i].kind == 1) ? "LORE TRAIL" : "FRONTIER SITE", TRUE);
+		}
+	}
+
+	/* 3. Re-pin coordinate leads from heard gossip topics of met factions */
+	if (gossipCount > 0)
+	{
+		for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
+		{
+			const PD15GossipEntry *ge = &g_pd15_gossip[i];
+			if (ge->fac >= 0 && ge->fac < PD15_FAC_COUNT
+					&& (knowMask & facKnowBit[ge->fac]) != 0u
+					&& ge->grantsMask != 0u
+					&& (knowMask & ge->grantsMask) == ge->grantsMask)
+			{
+				pd15_scan_and_pin_leads_internal (ge->reply,
+						g_pd15_fac_name[ge->fac], TRUE);
+			}
+		}
+	}
+}
+
+static void
+pd15_ensure_leads_rebuilt (void)
+{
+	if (!g_pd15_leads_rebuilt)
+		PD15_RebuildLeadsFromState ();
+}
+
+void
+PD15_AddStarLead (int ux10, int uy10, const char *label, const char *source)
+{
+	pd15_ensure_leads_rebuilt ();
+	pd15_add_star_lead_internal (ux10, uy10, label, source, FALSE);
+}
+
+void
+PD15_ScanAndPinLeads (const char *text, const char *source)
+{
+	pd15_ensure_leads_rebuilt ();
+	pd15_scan_and_pin_leads_internal (text, source, FALSE);
+}
+
 BOOLEAN
 PD15_GetStarLead (int ux10, int uy10, const char **outLabel, const char **outSource)
 {
 	int i;
+	pd15_ensure_leads_rebuilt ();
 	for (i = 0; i < g_pd15_lead_count; ++i)
 	{
 		if (g_pd15_leads[i].ux10 == ux10 && g_pd15_leads[i].uy10 == uy10)
@@ -426,6 +582,7 @@ PD15_GetStarLead (int ux10, int uy10, const char **outLabel, const char **outSou
 int
 PD15_GetStarLeadCount (void)
 {
+	pd15_ensure_leads_rebuilt ();
 	return g_pd15_lead_count;
 }
 
@@ -433,6 +590,7 @@ BOOLEAN
 PD15_GetStarLeadByIndex (int idx, int *outStarIdx, int *outUx10, int *outUy10,
 		const char **outLabel, const char **outSource)
 {
+	pd15_ensure_leads_rebuilt ();
 	if (idx < 0 || idx >= g_pd15_lead_count)
 		return FALSE;
 	if (outStarIdx) *outStarIdx = g_pd15_leads[idx].starIdx;
@@ -491,7 +649,9 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 			if (g_pd15_gossip[i].fac == g_pd15_active_fac
 					&& g_pd15_gossip[i].topicIdx == tidx)
 			{
-				++g_pd15_gossip_count;
+				DWORD gc = GET_GAME_STATE (PD15_GOSSIP_COUNT);
+				if (gc < 255u)
+					SET_GAME_STATE (PD15_GOSSIP_COUNT, gc + 1u);
 				PD15_GrantKnowledge (g_pd15_gossip[i].grantsMask);
 				PD15_ScanAndPinLeads (g_pd15_gossip[i].reply,
 						g_pd15_fac_name[g_pd15_active_fac]);
@@ -505,11 +665,11 @@ pd15_gossip_menu_cb (RESPONSE_REF R)
 	}
 	else if (R == PD15_R_GOSSIP_OPEN)
 	{
+		const char *openLine = g_pd15_gossip_open[g_pd15_active_fac];
 		snprintf (trackBuf, sizeof trackBuf,
 				"addons/pale-door-voices/base/comm/pd15/gossip_open_%s.ogg",
 				g_pd15_fac_slug[g_pd15_active_fac]);
-		PD15_SpeakTrack (trackBuf,
-				"You want to know who is worth trusting -- and who is losing their mind -- out here in the Drift? Ask away, Captain.");
+		PD15_SpeakTrack (trackBuf, openLine);
 	}
 
 	for (i = 0; i < PD15_GOSSIP_COUNT; ++i)
@@ -548,12 +708,13 @@ PD15_OfferGossip (PD15FactionId fac, RESPONSE_FUNC returnFunc)
 	DoResponsePhrase (PD15_R_GOSSIP_OPEN, pd15_gossip_menu_cb, openLbl);
 }
 
-/* ==================== 2. REACTIVE ESCORT / WORLD-STATE GREETINGS ==================== */
+/* ==================== 2. REACTIVE ESCORT / WORLD-STATE GREETINGS (ONCE-ONLY, PER-FACTION) ==================== */
 
 void
 PD15_AppendReactiveGreeting (PD15FactionId fac)
 {
-	static UNICODE reactBuf[384];
+	static char trackBuf[96];
+	DWORD reactMask = GET_GAME_STATE (PD15_REACT_FLAGS);
 	BOOLEAN hasMirror = PD11_HasMirrorWingman ();
 	BOOLEAN hasPenitents = (CountEscortShips (URQUAN_SHIP) > 0 || PD8_HAS (PD11_TAALO_URQUAN_HEALED));
 	BOOLEAN cunningFreed = PD14_HAS (PD14_MYCELID_FREED);
@@ -561,51 +722,70 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 	int silenceTier = PD13_GetSilenceTier ();
 	BOOLEAN kragDeal = PD5_HAS (PD5_KRAG_MERC_DEAL);
 	BOOLEAN veshariUnresolved = (GET_GAME_STATE (UTWIG_HAS_ULTRON) == 0);
-	const char *shipName = GLOBAL_SIS (ShipName);
-	const char *msg = NULL;
+	int reactId = -1;
+	int i;
 
 	PD15_MarkFactionMet (fac);
 
-	if (!shipName || !shipName[0])
-		shipName = "Vindicator";
+	/* Each (event, faction) pair has its own unique in-voice line in g_pd15_reacts[]
+	 * and fires ONCE per campaign via persistent PD15_REACT_FLAGS bits 0..20. */
+	if (hasMirror && fac == PD15_FAC_ORZ && !(reactMask & (1u << 0)))
+		reactId = 0;
+	else if (hasMirror && fac == PD15_FAC_ARILOU && !(reactMask & (1u << 1)))
+		reactId = 1;
+	else if (hasMirror && fac == PD15_FAC_KOHRAH && !(reactMask & (1u << 2)))
+		reactId = 2;
+	else if (hasPenitents && fac == PD15_FAC_DRUUGE && !(reactMask & (1u << 3)))
+		reactId = 3;
+	else if (hasPenitents && fac == PD15_FAC_SPATHI && !(reactMask & (1u << 4)))
+		reactId = 4;
+	else if (hasPenitents && fac == PD15_FAC_UTWIG && !(reactMask & (1u << 5)))
+		reactId = 5;
+	else if (cunningFreed && fac == PD15_FAC_UTWIG && !(reactMask & (1u << 6)))
+		reactId = 6;
+	else if (cunningFreed && fac == PD15_FAC_ARILOU && !(reactMask & (1u << 7)))
+		reactId = 7;
+	else if (cunningFreed && fac == PD15_FAC_SYREEN && !(reactMask & (1u << 8)))
+		reactId = 8;
+	else if (kragDeal && veshariUnresolved && fac == PD15_FAC_UTWIG && !(reactMask & (1u << 9)))
+		reactId = 9;
+	else if (veshariUnresolved && fac == PD15_FAC_DRUUGE && silenceTier >= 1 && !(reactMask & (1u << 10)))
+		reactId = 10;
+	else if (silenceTier >= 3 && fac == PD15_FAC_ARILOU && !(reactMask & (1u << 11)))
+		reactId = 11;
+	else if (silenceTier >= 3 && fac == PD15_FAC_MELNORME && !(reactMask & (1u << 12)))
+		reactId = 12;
+	else if (silenceTier >= 3 && fac == PD15_FAC_SUPOX && !(reactMask & (1u << 13)))
+		reactId = 13;
+	else if (silenceTier >= 2 && fac == PD15_FAC_ARILOU && !(reactMask & (1u << 14)))
+		reactId = 14;
+	else if (silenceTier >= 2 && fac == PD15_FAC_DRUUGE && !(reactMask & (1u << 15)))
+		reactId = 15;
+	else if (silenceTier >= 2 && fac == PD15_FAC_UTWIG && !(reactMask & (1u << 16)))
+		reactId = 16;
+	else if (requiems >= 2 && fac == PD15_FAC_KOHRAH && !(reactMask & (1u << 17)))
+		reactId = 17;
+	else if (requiems >= 2 && fac == PD15_FAC_SUPOX && !(reactMask & (1u << 18)))
+		reactId = 18;
+	else if (PD8_IsStealthHull () && fac == PD15_FAC_URQUAN && !(reactMask & (1u << 19)))
+		reactId = 19;
+	else if (PD5_GetEchoLevel () >= 8 && fac == PD15_FAC_UMGAH && !(reactMask & (1u << 20)))
+		reactId = 20;
 
-	if (hasMirror && fac == PD15_FAC_ORZ)
-		msg = "WHOA! *DOUBLE CAMPER* RIGHT OUTSIDE THE WINDOW! Two shiny hats on one head! Please park your *folded twin* outside the *party*!";
-	else if (hasMirror && fac == PD15_FAC_ARILOU)
-		msg = "Oh, mercy -- two identical hulls on my docking radar! Tell your phase-silver twin to wipe their boots too, Captain!";
-	else if (hasMirror && fac == PD15_FAC_KOHRAH)
-		msg = "You brought your own echo beside you on your wing. Two lanterns singing in unison -- we will hush both of them together.";
-	else if (hasPenitents && fac == PD15_FAC_DRUUGE)
-		msg = "Hold every turret! Are those IRON PENITENT escort transponders on your tail?! Tell Warden Kael I am NOT an Orion Druuge slaver -- my invoices are completely legal!";
-	else if (hasPenitents && fac == PD15_FAC_SPATHI)
-		msg = "AAAAAH! YOU BROUGHT IRON PENITENT DREADNOUGHTS?! I AM OFFICIALLY RELOCATING TO THE SUB-BASEMENT OF MY BUNKER!";
-	else if (hasPenitents && fac == PD15_FAC_UTWIG)
-		msg = "Amazing... the bronze Dreadnoughts of Eta Ephemeris sail in harmony beside you! Perhaps our choir archives truly misjudged the Iron Penitents.";
-	else if (cunningFreed && (fac == PD15_FAC_UTWIG || fac == PD15_FAC_ARILOU || fac == PD15_FAC_SYREEN))
-		msg = "Word just swept across the rim -- you shattered the frost-veil over Cunning and rekindled the Mycelid sun! The whole Drift is breathing easier tonight.";
-	else if (kragDeal && veshariUnresolved && fac == PD15_FAC_UTWIG)
-		msg = "Our border pickets report you struck a salvage deal with Factor Krag while our Tuning Matrix still lies broken! Korrak barges have grown bolder along our border since.";
-	else if (veshariUnresolved && fac == PD15_FAC_DRUUGE && silenceTier >= 1)
-		msg = "Half my outer barges are dodging Veshari picket bells because nobody has settled their Tuning Matrix dispute yet -- bad for shipping margins!";
-	else if (silenceTier >= 3 && (fac == PD15_FAC_ARILOU || fac == PD15_FAC_MELNORME || fac == PD15_FAC_SUPOX))
-		msg = "Dreadful news on the outer bands: three more rim colonies stopped answering hails overnight, and the Choir-Refugee Convoy is crowding every core lane.";
-	else if (silenceTier >= 2 && (fac == PD15_FAC_ARILOU || fac == PD15_FAC_DRUUGE || fac == PD15_FAC_UTWIG))
-		msg = "Long-range scopes just logged the Choir-Refugee Convoy fleeing coreward ahead of the expanding frost. The Drift is running out of bright corners.";
-	else if (requiems >= 2 && (fac == PD15_FAC_SUPOX || fac == PD15_FAC_KOHRAH))
-		msg = (fac == PD15_FAC_KOHRAH)
-			? "You carry Black-Box Requiems from our quieted stars. Why wake sleeping songs when frost already gave them rest?"
-			: "Bright songs hum within your hold, Requiem voices brave and bold! Bring them home to Cunning's glade, so no lost world shall ever fade.";
-	else if (PD8_IsStealthHull () && fac == PD15_FAC_URQUAN)
-		msg = "Your hull enters our perimeter almost unheard -- low Echo, clean drive. An Iron Penitent respects discipline over bravado.";
-	else if (PD5_GetEchoLevel () >= 8 && fac == PD15_FAC_UMGAH)
-		msg = "WHOA -- turn down your reactor harmonics, Captain! You are broadcasting at eight-plus decibels! Even Null-Nine's limericks cannot drown out a ship that loud!";
+	if (reactId < 0)
+		return;
 
-	if (msg)
+	for (i = 0; i < PD15_REACT_COUNT; ++i)
 	{
-		snprintf (reactBuf, sizeof reactBuf, "%s", msg);
-		PD15_Speak (reactBuf);
+		if (g_pd15_reacts[i].id == reactId)
+		{
+			SET_GAME_STATE (PD15_REACT_FLAGS, reactMask | (1u << (unsigned)reactId));
+			snprintf (trackBuf, sizeof trackBuf,
+					"addons/pale-door-voices/base/comm/pd15/react_%02d.ogg", reactId);
+			PD15_SpeakTrack (trackBuf, g_pd15_reacts[i].text);
+			break;
+		}
 	}
-	(void)shipName;
 }
 
 /* ==================== 3. TRADER KRELL'S 12-ITEM RUMOR MARKET ==================== */
@@ -639,7 +819,8 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 		if (rIdx >= 0 && rIdx < PD15_RUMOR_COUNT)
 		{
 			const PD15RumorEntry *re = &g_pd15_rumors[rIdx];
-			g_pd15_rumor_mask |= (1u << rIdx);
+			DWORD flags = GET_GAME_STATE (PD15_FLAGS);
+			SET_GAME_STATE (PD15_FLAGS, flags | (1u << (unsigned)rIdx));
 			PD15_GrantKnowledge (re->grantsMask);
 			if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
 			{
@@ -818,7 +999,7 @@ PD15_PrepareFrontierOrbital (SOLARSYS_STATE *solarSys, const PLANET_DESC *world)
 			if (!solarSys->SysInfo.PlanetInfo.LanderFont)
 				LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
 			solarSys->PlanetSideFrame[1] =
-					CaptureDrawable (LoadGraphic (RUINS_MASK_PMAP_ANIM));
+					CaptureDrawable (LoadGraphic (BURV_BCS_MASK_PMAP_ANIM));
 		}
 	}
 }
@@ -884,9 +1065,9 @@ PD15_PickupFrontierEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 	{
 		const PD15FrontierSite *site = &g_pd15_sites[sIdx];
 		BOOLEAN firstTime = !PD15_IsSiteDiscovered (site->id);
-		if (firstTime && site->id >= 0 && site->id < 64)
+		if (firstTime && site->id >= 0 && site->id < 56)
 		{
-			g_pd15_site_mask |= (1ULL << site->id);
+			pd15_mark_site_discovered (site->id);
 			if (site->ruBonus > 0)
 				DeltaSISGauges (0, 0, site->ruBonus);
 		}

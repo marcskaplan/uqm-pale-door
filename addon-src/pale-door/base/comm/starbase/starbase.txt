@@ -153,10 +153,9 @@ Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge
 chronometer is now synced to Arilou Year 51725, and our drydock bays are
 open for <% state.sis.getShipName() %>. Outfitting, shipyards, and fuel
 are at your command whenever you're ready.
-Also — a small housekeeping note from Caretaker Laleel: if Factor Krag tries to sell you 'pre-Concord
-Lantern docking vouchers,' they are counterfeit.
-And if Chief Vance asks whether I am secretly a Precursor hologram, tell her holograms do not need three
-cups of chamomile just to survive a Tuesday.
+One quiet housekeeping note from Caretaker Laleel: if Factor Krag tries to sell you pre-Concord Lantern
+docking vouchers, they are counterfeit. And if Chief Vance asks whether I am secretly a Precursor
+hologram, tell her holograms do not need chamomile to steady their hands after a long watch.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?

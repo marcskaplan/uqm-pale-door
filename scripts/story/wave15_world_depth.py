@@ -53,14 +53,14 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "HELLO_AND_DIE_8": (
             "Do you suppose we do not know who waits beneath our floor? Archon Vael-Orr — the last of those "
             "rude upstairs landlords who ran QuasiSpace traffic over our heads for a quarter of a million "
-            "years until the sparks scalded us awake! Now he sits in amber like a retired architect hoping "
+            "years until the sparks scalded us awake. Now he sits in amber like a retired architect hoping "
             "you will patch his hinge for free. Let him sleep, Captain. Let all of us sleep."
         ),
         "WE_KILL_ALL_2": (
             "You call it murder because you measure life in noise, heat, and invoices. Look at what your "
             "Concord of Five Lamps built five thousand years ago: five blazing beacon-cities shouting trade "
             "prices across a hundred light-years until greed tore their own toll-lamps apart in the Tariff "
-            "Schism! Even without us, loud empires starve themselves into ash. We merely skip the shouting "
+            "Schism. Even without us, loud empires starve themselves into ash. We merely skip the shouting "
             "and deliver the quiet directly."
         ),
         "WE_KILL_ALL_3": (
@@ -71,7 +71,7 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         ),
         "WE_KILL_ALL_4": (
             "Even the Orz — those slippery dancers who poke their fingers through the floorboards between "
-            "our basement and yours — have the decency to keep their voices down when we look up! Only "
+            "our basement and yours — have the decency to keep their voices down when we look up. Only "
             "humans and Precursors insist on kicking open the Pale Door with brass horns blazing. Tell me "
             "honestly, Captain: did your species detonate that Sa-Matra engine on the far side of the hinge "
             "specifically to wake us and pick a quarrel, or are you truly that careless with matches?"
@@ -84,7 +84,7 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         ),
         "KILL_BECAUSE_3": (
             "And what of the Lattice Architects? Cold crystal geometers who claim to love order, yet flood "
-            "the Drift with blazing Rainbow Beacons like floodlights in a nursery! They think symmetry is "
+            "the Drift with blazing Rainbow Beacons like floodlights in a nursery. They think symmetry is "
             "peace. They have never known the true symmetry of an unlit sky where zero engines hum, zero "
             "creditors argue, and zero ghosts reach backward through broken hinges."
         ),
@@ -111,7 +111,7 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     },
 
     # =========================================================================
-    # IRON PENITENTS (urquan) — Deepening 20,000-yr guilt, schism, & dry honor
+    # IRON PENITENTS (urquan) — Deepening 20,000-yr guilt, schism, & austere honor
     # =========================================================================
     "URQUAN_OVERRIDES": {
         "YOU_ARE_HERE": (
@@ -139,9 +139,9 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "WHAT_COMPULSION": (
             "The other races of this Drift invent absurd fables about our vigilance. The Veshari Cantors "
             "insist we forged our dreadnought armor by melting down one of their fallen Five-Lamp bell-towers "
-            "— an insult to Ur-Quan metallurgy! Meanwhile Factor Krag of the Korrak Syndicate smells so "
-            "strongly of Orion's old Druuge slave-brokers that my gunners ask permission to vaporize his "
-            "barge every Tuesday. Only the Mycelid Chorus and the sleeping stone beneath us understand duty."
+            "— an insult to Ur-Quan metallurgy. Meanwhile Factor Krag of the Korrak Syndicate smells so "
+            "strongly of Orion's old Druuge slave-brokers that my gunners request leave to vaporize his "
+            "barge every watch. Only the Mycelid Chorus and the sleeping stone beneath us understand duty."
         ),
         "WHAT_FELT_LIKE": (
             "I keep a palm-sized sliver of Eta Ephemeris basalt wedged inside my command gauntlet. "
@@ -153,14 +153,14 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "STUPID_DEVIL": (
             "The Spathi scout at Quiet Rim — Clench, I believe his terrified squeak translates as — once "
             "broadcast an entire encyclopedia of frantic excuses just because one of our picket ships "
-            "blinked its running lamps! Imagine fearing bronze shields when the true enemy wears velvet "
+            "blinked its running lamps. Imagine fearing bronze shields when the true enemy wears velvet "
             "silence. Still, I confess I respect a creature honest enough to admit it prefers hiding under "
             "a boulder to pretending it owns the sky."
         ),
         "NO_UH_OH": (
             "Your Arilou Caretaker at The Lantern pretends she merely tends a quaint little lighthouse. "
             "We watched Arilou skiffs flitting through the QuasiSpace seams long before the Concord of Five "
-            "Lamps ever lit its first beacon! Ask Laleel why her Watchers never warned our dreadnoughts "
+            "Lamps ever lit its first beacon. Ask Laleel why her Watchers never warned our dreadnoughts "
             "when the outer Pale Door hinge cracked — and watch how swiftly she changes the subject to tea."
         ),
         "NO_STOP_MEETING": (
@@ -540,8 +540,9 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "GAMMA BRAIDSTAR I TO EARN PERMANENT TALLY CLEARANCE."
         ),
         "WE_COME_IN_PEACE_6": (
-            "AUDIT CASE 44-B REMINDER: FACTOR KRAG'S KORRAK SYNDICATE STILL OWES FIVE "
-            "MILLENNIA OF COMPOUND HARBOR INTEREST TO THE CONCORD OF FIVE LAMPS."
+            "AUDIT CASE 44-B REMINDER: THE KORRAK SYNDICATE OFFICE -- CONTRACT-HOLDER OF RECORD, "
+            "CURRENTLY DESIGNATED FACTOR KRAG -- STILL OWES FIVE MILLENNIA OF COMPOUND HARBOR "
+            "INTEREST TO THE CONCORD OF FIVE LAMPS."
         ),
         "WE_COME_IN_PEACE_7": (
             "FIRST-HUSH ARCHIVE ENTRY: FOURTEEN BRIGHT LAMPS DIMMED THREE CENTURIES AGO; "
@@ -557,9 +558,9 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "NOISE ORDINANCE. LOWER YOUR ECHO BELOW 3 OR PRESENT CHARTER CREDENTIALS."
         ),
         "NOMINAL_FUNCTION_2": (
-            "AUTOMATED NOTICE TO CONTRACT HOLDER FACTOR KRAG: YOUR KORRAK SYNDICATE HARBOR "
-            "DEBT IS CURRENTLY FIVE THOUSAND YEARS PAST DUE. OUR BEADS REMEMBER YOUR BARGES "
-            "RESCUING MYCELID SEED-SHIPS, SO INTEREST IS HALVED."
+            "AUTOMATED NOTICE TO CONTRACT-HOLDER OF RECORD, CURRENTLY DESIGNATED FACTOR KRAG: "
+            "THE KORRAK SYNDICATE OFFICE'S HARBOR DEBT IS FIVE THOUSAND YEARS PAST DUE. "
+            "OUR BEADS REMEMBER TWO KORRAK BARGES RESCUING MYCELID SEED-SHIPS, SO INTEREST IS HALVED."
         ),
         "NOMINAL_FUNCTION_3": (
             "CENSUS COMPARISON REPORT: LATTICE ARCHITECT CRYSTAL PRISMS FAILED TO PREDICT "
@@ -569,230 +570,223 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
 }
 
 # Non-destructive rich paragraph appends onto existing NPC tags (preserves 100% of Lua calls & quest logic!)
+# Every appended paragraph carries FRESH material distinct from FACTION_GOSSIP (no duplicated anecdotes!).
 WAVE15_DIALOGUE_APPEND: dict[str, dict[str, str]] = {
     # -------------------------------------------------------------------------
-    # CARETAKER LALEEL (arilou + starbase) — House-plumbing humor, Undertow Court, Krell misconception
+    # CARETAKER LALEEL (arilou + starbase) — Weary keeper & guilt register (zero Clench-style "!")
     # -------------------------------------------------------------------------
     "ARILOU_OVERRIDES": {
         "GENERAL_INFO_1": (
-            "\n\nIf you drop by Beta Smiling Reef, do not mention my name to Factor Krag. Last century "
-            "he actually dispatched a notary barge to invoice The Lantern for fifty thousand years of "
-            "unpaid 'lighthouse zoning fees' under the defunct Concord of Five Lamps! Meanwhile the "
-            "Mycelid Chorus over in Cunning have always been model neighbors — polite tenants who wipe "
-            "their spores at the mat and hum in tune with the radiator."
+            "\n\nFive thousand years ago, when the Concord of Five Lamps kept open lanes between "
+            "the Mycelid Chorus, the Veshari, and the early Korrak guilds, The Lantern was almost "
+            "a lively harbor. Even today our archives still wonder who chiselled the fifth signatory "
+            "off the Lamp One charter -- and whether the Hollowed nomads still remember that name."
         ),
         "GENERAL_INFO_2": (
-            "\n\nOh, and take Trader Krell with a pinch of salt, Captain. Lovely manners, dreadful "
-            "rumors — just a harmless travelling peddler who stumbled through a loose QuasiSpace seam "
-            "with a pocketful of glossy star-charts. Though if you ever feel a tug inside QuasiSpace "
-            "eddies, keep your thrusters brisk: the Undertow Court are dreadfully prickly about Arilou "
-            "traffic crossing their parlor without tipping the doorman."
+            "\n\nI still keep three docking bays heated for Choir-Refugee barges drifting inward "
+            "ahead of the frost. Between Trader Krell's supergiant brokers, Factor Krag's toll tugs, "
+            "and Chief Vance's leaking Siphon monitors, everyone in this arm is improvising on "
+            "borrowed time -- and the Arilou Watch waited far too long to say so aloud."
         ),
         "GENERAL_INFO_3": (
-            "\n\nBefore the First Hush dimmed fourteen outer suns three centuries ago, the Drift was "
-            "almost noisy enough to feel cozy. Even the Tally's old star-counting obelisks used to "
-            "chime once a season. Now we have Static Cult monks misfiling tax forms for peace, "
-            "Iron Penitents brooding over Eta Ephemeris like iron statues, and Veshari bells ringing "
-            "loud enough to rattle my teacups from across the sector."
+            "\n\nBefore the First Hush dimmed fourteen outer suns three centuries ago, even the "
+            "Tally's old star-counting obelisks used to chime once a season. Now we have Static Cult "
+            "monks scrambling traffic bands out of sheer terror, Iron Penitents brooding over Eta "
+            "Ephemeris like bronze statues, and Veshari bells ringing loud enough to tremble my windows."
         ),
         "ARILOU_HINTS_2": (
-            "\n\nBetween us — not a word to the Quiet-Keepers on the Council — our youngest Watch "
+            "\n\nBetween us -- not a word to the Quiet-Keepers on the Council -- our youngest Watch "
             "scouts have been leaving off-ledger notes on unmarked frontier moons since before the "
             "First Hush. If your scanners ping an unlisted energy trail on a quiet world, land and read "
-            "it. Half the real history of this arm — from Precursor survey diaries to the fallen Concord "
-            "of Five Lamps — never made it into official Lantern pamphlets."
+            "it. Half the real history of this arm -- from Precursor survey diaries to the fallen Concord "
+            "of Five Lamps -- never made it into official Lantern pamphlets."
         ),
     },
     "STARBASE_OVERRIDES": {
         "STARBASE_IS_READY": (
-            "\n\nAlso — a small housekeeping note from Caretaker Laleel: if Factor Krag tries to sell "
-            "you 'pre-Concord Lantern docking vouchers,' they are counterfeit. And if Chief Vance asks "
-            "whether I am secretly a Precursor hologram, tell her holograms do not need three cups of "
-            "chamomile just to survive a Tuesday."
+            "\n\nOne quiet housekeeping note from Caretaker Laleel: if Factor Krag tries to sell "
+            "you pre-Concord Lantern docking vouchers, they are counterfeit. And if Chief Vance "
+            "asks whether I am secretly a Precursor hologram, tell her holograms do not need "
+            "chamomile to steady their hands after a long watch."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # TRADER KRELL (melnorme) — Rumor broker, coffee grievance, Static Cult misconception
+    # TRADER KRELL (melnorme) — Fresh Directorate commerce & rim-intelligence color
     # -------------------------------------------------------------------------
     "MELNORME_OVERRIDES": {
         "HELLO_NOW_DOWN_TO_BUSINESS_1": (
             "\n\nBetween commerce and survival, Captain, remember that the Deep-Rim Directorate deals "
-            "in more than alloys and rare worlds — we also traffic in the Drift's finest rumors! "
-            "Ask about local gossip whenever you dock. Just do not ask me for a decent cup of bridge "
-            "coffee; since the Concord of Five Lamps collapsed in the Tariff Schism, nobody in this "
-            "entire spiral arm knows how to roast a proper bean."
+            "in more than alloys and rare worlds -- we also broker the Drift's finest rumors. "
+            "Ask about local gossip or browse my off-ledger drawer whenever you dock; a sharp "
+            "captain earns more from one reliable whisper than from ten cargo runs."
         ),
         "BUY_INFO": (
-            "\n\nTake my rivals, for instance: Factor Krag calls himself a grand salvage broker when "
-            "he does not even own a respectable supergiant — merely three rusted coolant barges and "
-            "a rubber stamp! And between us, I am ninety percent certain the Static Cult is secretly "
-            "a Korrak tax-shelter front designed to jam Directorate price tickers. By contrast, the "
-            "Lattice Architects pay every invoice on the microsecond — though insisting on heptagonal "
-            "prime notation does play havoc with my clerks."
+            "\n\nTrade lanes have grown delightfully chaotic since the First Hush. Choir-Refugee "
+            "convoys barter antique Five-Lamp navigation charts for fuel; banished Bellwrights' "
+            "Exiles offer muted crystal chimes that Cantor Sola's choir refuses to acknowledge; "
+            "and Kesh Salvage Clans constantly undercut Factor Krag's tugs on dark-star salvage -- "
+            "while the Lattice Architects quietly purchase every Precursor fragment that surfaces."
         ),
         "SOLD_INFO": (
-            "\n\nA free tip from my off-ledger rumor drawer: my outer-rim scouts report buried logs "
-            "from the First Hush — letters from border nomads called the Hollowed who actually live "
-            "inside dimmed space — plus four Precursor surveyor beacons signed by an ancient Archon "
-            "named Vael-Orr, and old Iron Penitent confessions out near Eta Ephemeris. Worth a landing "
-            "if you enjoy piecing together what the Lantern pamphlets leave out!"
+            "\n\nA complimentary lead from my outer-rim scouts: buried logs from the First Hush "
+            "still wait on unmarked frontier moons -- letters from border nomads called the Hollowed, "
+            "four Precursor surveyor beacons signed by an ancient Archon named Vael-Orr, and sealed "
+            "Iron Penitent records out near Eta Ephemeris. Worth a landing if you value the truth "
+            "behind the Lantern's polite pamphlets."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # SCOUT CLENCH (spathi) — Gossiping about Veshari, Laleel, Penitents, Taalo boulders!
+    # SCOUT CLENCH (spathi) — Fixes self-contradiction & "his asteroid" (§5 #7)
     # -------------------------------------------------------------------------
     "SPATHI_OVERRIDES": {
         "ABOUT_OTHER_RACES": (
-            "\n\nOh, you want my professional Threat-Avoidance Dossier on the local wildlife, Captain? "
-            "Gladly! Caretaker Laleel at The Lantern gets five stars: thick bulkheads, soothing tea, "
-            "virtually zero screaming. The Veshari Bell-Spire at Eta Longreach get NEGATIVE twelve "
-            "stars — lunatics banging giant brass gongs in a haunted basement! You might as well light "
-            "flares spelling EAT ME! And the Iron Penitents? Terrifying bronze giants who spend twenty "
-            "thousand years staring at Eta Ephemeris — apparently worshipping some giant decorative "
-            "boulders called 'Taalo' out of sheer boredom! Meanwhile Factor Krag tried to charge me "
-            "storage rent for hiding behind his asteroid, and the Lattice Architects keep staring at "
-            "my pod as if I am some cunning spy instead of a humble connoisseur of reinforced bunkers!"
+            "\n\n...Okay, I *listen* to a LOT of comm chatter, Captain. Just because I never knock "
+            "on strange airlocks does not mean I turn off my long-range receivers! Every single "
+            "neighbor out here broadcasts their neuroses at full volume: Kesh Salvage Clans arguing "
+            "over dark-star scrap, Choir-Refugee convoys begging the Veshari to turn down those "
+            "giant bronze gongs at Eta Longreach, Factor Krag sending me a hiding-permit fee by "
+            "long-range invoice, Iron Penitents glowering over Eta Ephemeris, and Lattice Architects "
+            "staring at my pod as if a terrified scout were some master spy!"
         ),
         "ABOUT_MYSELF": (
-            "\n\nI am actually drafting the Pale Drift's first bestselling *Atlas of Safe Places to "
-            "Hide*, Captain! Currently it is one page long and completely blank, because every time I "
-            "pick a lovely quiet frontier moon, either a Stillness frost-wave rolls in, a Kesh Salvage "
-            "Clan tug tries to strip the orbit, or an automated Concord festival station starts blaring "
-            "five-thousand-year-old harvest music at full volume!"
+            "\n\nI have color-coded twelve separate evacuation checklists for Quiet Rim, Captain: "
+            "cyan for Stillness frost-waves, amber for Kesh salvage tugs, bronze for Iron Penitent "
+            "patrols, and bright red for any neighbor who starts ringing a ceremonial bell within "
+            "fifty light-years. Caretaker Laleel at The Lantern is the only local who understands "
+            "the quiet dignity of a triple-bolted door."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # FACTOR KRAG (druuge) — Concord Tariff Schism, Vance ally, Laleel bullion myth, Kesh friction
+    # FACTOR KRAG (druuge) — Fresh Siphon logistics & Tariff Schism perspective
     # -------------------------------------------------------------------------
     "DRUUGE_OVERRIDES": {
         "GEN_INFO_AT_BOMB_PLANET": (
-            "\n\nAnd do not lecture me about history, Captain! My Syndicate's charter-ledgers go straight "
-            "back to the Concord of Five Lamps five thousand years ago! Everybody blames Korrak tariffs "
-            "for the Schism, yet nobody remembers who kept the coolant pumps oiled when the First Hush "
-            "knocked out fourteen outer stars! Chief Vance over at the Androsynth stations is the only "
-            "engineer in this sector who reads a pressure gauge before swinging a wrench. Meanwhile "
-            "Cantor Sola's Veshari owe us five millennia of unpaid harbor-lamp invoices, the Static "
-            "Cult jams my cargo manifests, and Caretaker Laleel sits on a tax-free vault of Precursor "
-            "bullion inside The Lantern hiding behind Arilou diplomatic immunity!"
+            "\n\nAnd spare me the moral lectures about the Concord of Five Lamps, Captain. "
+            "My Syndicate's charter-ledgers go straight back five thousand years to the Tariff "
+            "Schism, when standardized fuel gauges collapsed overnight. Everybody complains about "
+            "Korrak harbor dues, yet nobody thanks us for hauling coolant to Chief Vance's Siphon "
+            "valves when the First Hush dimmed fourteen outer stars -- while Cantor Sola's Veshari "
+            "mute our docking beacons, the Static Cult shreds our manifests, and Caretaker Laleel "
+            "watches from The Lantern without paying a single credit in rift-maintenance dues."
         ),
         "SPHERE_IS": (
-            "\n\nOne more clause for the record: do not lump respectable Syndicate factors in with those "
-            "outer-rim Kesh Salvage Clans stripping Black-Box Requiems off dimmed stars! Sure, a few "
-            "of my rogue tug-captains buy cheap scrap off them when the Mycelid Chorus isn't looking, "
-            "and yes, those Iron Penitents keep mistaking my entire trade guild for Orion Druuge "
-            "slavers — outrageous slander! I run a licensed bleed-off operation, not a pirate cove!"
+            "\n\nOne more clause for the record: do not lump respectable Syndicate factors in with "
+            "those outer-rim Kesh Salvage Clans stripping Black-Box Requiems off dimmed stars. "
+            "Sure, a few of my rogue tug-captains buy cheap scrap off them when the Mycelid Chorus "
+            "isn't looking, and yes, those Iron Penitents keep mistaking my guild for Orion Druuge "
+            "slavers -- outrageous slander. I run a licensed bleed-off operation, not a pirate cove."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # CANTOR SOLA (utwig) — Concord nostalgia, Silent-Bell Exiles, Penitents myth, Taalo bass
+    # CANTOR SOLA (utwig) — Fresh First-Hush choir vigil & tuning-fork vulnerability
     # -------------------------------------------------------------------------
     "UTWIG_OVERRIDES": {
         "WE_GUARD_BOMB": (
-            "\n\nWhen the First Hush swept the rim three centuries ago, our spires rang for forty days "
-            "straight to guide Choir-Refugee barges inward. Since then my own tuning fork has drifted "
-            "a quarter-tone flat — do not tell the junior choir — and the Bellwrights' Exiles keep "
-            "preaching that silent bells spare more lives than loud ones. Meanwhile the Static Cult "
-            "pours white gravel straight into heaven's organ pipes, and Factor Krag sends debt-collectors "
-            "to invoice us for the very Five Lamps his ancestors starved in the Tariff Schism!"
+            "\n\nWhen the First Hush swept the rim three centuries ago, our spires rang for forty "
+            "days straight to guide Choir-Refugee barges inward before their fuel froze. Since that "
+            "winter my own tuning fork has drifted a quarter-tone flat -- I practice alone after "
+            "vespers so the junior choir will not hear. Between the Bellwrights' Exiles preaching "
+            "muted chimes, the Static Cult scrambling our frequencies, and Factor Krag's bailiffs "
+            "still dunning us for Five-Lamp tolls, holding one steady note takes everything we have."
         ),
         "ABOUT_BOMB": (
-            "\n\nOnly the Mycelid Chorus of Cunning truly understands our harmony — when their green "
-            "sun fell beneath the Stillness veil, half our evening hymns lost their bass line. Even "
-            "our oldest Precursor-era scores mention a deeper stone-chord sleeping out past the Iron "
-            "Penitents' bronze ships at Eta Ephemeris, as though some living mountain once taught our "
-            "forebears how to tune a star."
+            "\n\nOnly the Mycelid Chorus of Cunning truly understood our harmony -- when their green "
+            "sun vanished beneath the frost-veil, our evening hymns lost half their foundation. "
+            "Even our oldest Concord scores note a deep, resonant bass-chord rising out of the rock "
+            "near the Iron Penitents' blockade at Eta Ephemeris, though none of our Bellwrights ever "
+            "learned what slept beneath that basalt."
         ),
     },
 
     # (Mycelid Chorus / supox is now fully written in harmonic rhyming couplets & riddles above!)
 
     # -------------------------------------------------------------------------
-    # STATIC CULT (umgah) — Lullaby theology, limericks, Krag neon, Lattice opera myth, Hollowed kin
+    # STATIC CULT (umgah) — Fragile, frightened sincerity beneath the dry static
     # -------------------------------------------------------------------------
     "UMGAH_OVERRIDES": {
         "SPACE_PRE_ZOMBIE_HELLO_1": (
-            "\n\nDo not be alarmed by our rhythmic static, Captain — it is a courtesy! Three hundred "
-            "years ago during the First Hush, our founders learned that blank forms, mistranslated "
-            "poetry, and warm white hiss lull Below back into drowsy peace. Arch-Scrambler Null-Nine "
-            "still hides terrible limericks inside every garbled manifest just to check who is awake."
+            "\n\nPlease do not mistake our white noise for mockery, Captain. Three hundred years "
+            "ago during the First Hush, our founders watched fourteen bright systems fall silent "
+            "in a single winter while warships shouted into the dark and vanished. We file blank "
+            "forms and scramble verse because small, silly noise is the only blanket that ever "
+            "kept the frost from knocking on our hatch."
         ),
         "SPACE_PRE_ZOMBIE_HELLO_2": (
-            "\n\nLook at the lunatics we share a neighborhood with: Factor Krag broadcasts shipping "
-            "invoices in forty-decibel neon — a walking dinner bell for the abyss! The Veshari bang "
-            "bronze gongs at dawn! And the Lattice Architects are plainly broadcasting a giant "
-            "mathematical opera to summon a second Sa-Matra! Only the Hollowed nomads in the dimmed "
-            "rim know how to whisper politely in a cosmic library."
+            "\n\nEvery time Factor Krag blasts an unencrypted shipping manifest, or the Veshari "
+            "strike their bronze spires at Eta Longreach, or the Lattice Architects pulse another "
+            "crystal array across the rim, our listening posts shiver. Only the Hollowed out in "
+            "the darkened stars truly understand how heavy a bright beacon feels when something "
+            "below is trying to sleep."
         ),
         "POST_ZOMBIE_HWLD_HELLO": (
-            "\n\nEven Trader Krell spreads slander claiming our order is a Korrak tax-shelter front! "
-            "If we wanted Krag's credits we would file legible spreadsheets instead of turning heroic "
-            "epics into turnip-soup recipes. Still, you decoded our Lullaby instead of silencing our "
-            "tower — perhaps one Orion-Arm captain finally understands the mercy of turning down the dial."
+            "\n\nTrader Krell tells half the Drift we are a Korrak shell company; Cantor Sola calls "
+            "us vandals. Let them talk -- so long as they talk softly. You chose to decode our "
+            "Lullaby instead of shattering our tower, Captain. Perhaps one Orion-Arm crew finally "
+            "hears the fear beneath our static."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # CHIEF VANCE (syreen) — Krag respect, Orz distrust, Laleel hologram theory, lab humor
+    # CHIEF VANCE (syreen) — Exhausted irony & strengthened First-Hush Arilou secret (§5 #1)
     # -------------------------------------------------------------------------
     "SYREEN_OVERRIDES": {
         "HOW_CAN_YOU_BE_HERE": (
-            "\n\nMy engineers cope with dimensional horror the old university way: we name every "
-            "leaking anomaly after our worst thesis advisors. The violet eddy off bay four is Professor "
-            "Halvorsen. Factor Krag is loud, greedy, and serves battery-acid coffee, yet his Korrak "
-            "barges are the sole reason our Siphon coolant pumps still have gaskets — which is more "
-            "help than we ever got from the Orz, whose cheerful 'happy camper' chatter stops the second "
-            "you ask where the rest of our Androsynth fleet went."
+            "\n\nMy engineers cope with dimensional drift the old university way: we name every "
+            "leaking phase-eddy after our worst thesis advisors. The violet seam off bay four is "
+            "Professor Halvorsen. Even Factor Krag's grumpy coolant crews know not to weld near "
+            "Halvorsen without ear protection -- and if an Orz patrol pokes its sensors into our "
+            "perimeter, every lab tech still freezes where they stand."
         ),
         "WHAT_ABOUT_DEEP_CHILDREN": (
-            "\n\nOff the record, Captain: during the First Hush our station salvaged a black box from "
-            "a crashed Arilou watch-skiff far off the Lantern's official patrol grid. The telemetry "
-            "proved the Arilou knew about Under-Space — and about an ancient Precursor Anchor named "
-            "Vael-Orr — long before your ship crossed the seam. Half my staff suspects Caretaker Laleel "
-            "is actually an antique Precursor hologram running a very convincing boarding house."
+            "\n\nOff the record, Captain: during the First Hush our station salvaged a black box "
+            "from a crashed Arilou watch-skiff out near Brightdoor. Its logs did not merely prove "
+            "the Watchers knew about Under-Space and Archon Vael-Orr -- they proved the Arilou "
+            "detected the First-Hush surge weeks early and deliberately chose not to warn those "
+            "fourteen frontier stars, fearing a loud evacuation would wake even more of Below."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # LIVING TAALO (slylandro) — Warm geological humor, Penitents love, Concord bass, Laleel youth
+    # LIVING TAALO (slylandro) — Warm geological cadence & basalt dreaming hum (§5 #5)
     # -------------------------------------------------------------------------
     "SLYLANDRO_OVERRIDES": {
         "URQUAN_NICE_GUYS": (
-            "\n\nTwenty thousand Earth years our Ur-Quan friends have circled overhead in bronze armor, "
-            "blaming themselves for a storm neither of us could stop. Tell Warden Kael his stubborn "
-            "vigil is heard beneath the basalt — and tell him the Veshari bells carry a tiny echo of "
-            "our stone-song too, from five thousand years ago when we softly hummed the foundation "
-            "chord beneath their very first Five Lamps."
+            "\n\nTwenty thousand Earth years our Ur-Quan friends have circled overhead in bronze "
+            "armor, blaming themselves for a storm neither of us could stop. Tell Warden Kael his "
+            "stubborn vigil is felt through the deep rock -- and tell him even the Veshari bells "
+            "carry an accidental echo of our Ark's dreaming hum, which leaked through the basalt "
+            "five thousand years ago while their forebears tuned the Five Lamps."
         ),
         "PRECURSORS": (
-            "\n\nFive Earth years since your great battle, Captain? Barely time for a pebble to roll "
-            "downhill! Even sweet Caretaker Laleel at The Lantern is still practically an apprentice "
-            "— fifty thousand years on watch, and she still frets over every hallway draft. Only "
-            "Archon Vael-Orr down in the Amber Sanctuary remembers the sky before the Pale Door closed, "
-            "and our stone remembers his voice as clearly as warm noon."
+            "\n\nFive Earth years since your great battle, Captain? Barely time for a pebble to "
+            "settle in a riverbed. Even Caretaker Laleel at The Lantern has only kept watch for "
+            "fifty thousand years -- still young enough to worry over every hallway draft. Only "
+            "Archon Vael-Orr down in the Amber Sanctuary remembers the sky before the Pale Door "
+            "closed, and our stone remembers his cadence as clearly as warm noon."
         ),
     },
 
     # -------------------------------------------------------------------------
-    # ARCHON VAEL-ORR (pkunk) — Self-deprecating Precursor humor, Krell myth, mundane joys
+    # ARCHON VAEL-ORR (pkunk) — Austere warmth, Orin's survey crew, zero duplication
     # -------------------------------------------------------------------------
     "PKUNK_OVERRIDES": {
         "FRIENDLY_SPACE_HELLO_1": (
-            "\n\nEveryone up in TrueSpace says 'the Precursors' in hushed cathedral tones, as though "
-            "we never misplaced our spanners, burnt our lunch, or argued over committee minutes! "
-            "Wait — did you meet the Melnorme trader Krell on your way down? From the ledger structure "
-            "on your nav-buoys, I remain half-convinced his Directorate evolved from our runaway "
-            "quartermaster corps."
+            "\n\nEveryone up in TrueSpace says 'the Precursors' in hushed cathedral tones, as "
+            "though Survey Corps 7 never misplaced a spanner, burnt their lunch rations, or "
+            "argued over High Council subcommittees while mapping the first amber cracks. "
+            "My engineer Orin swore nobody a quarter-million years later would believe we were "
+            "just tired surveyors trying to mend a roof we had broken."
         ),
         "FRIENDLY_SPACE_HELLO_2": (
-            "\n\nTell me something wonderfully trivial from the bright side of the Door before we speak "
-            "of locks and hinges, Captain. How is the rain on Cunning's moss-terraces? Are the Spathi "
-            "still inventing majestic military names for hiding under rocks? Did our old survey crews' "
-            "field diaries survive on the frontier moons? Two hundred and fifty thousand years in amber "
-            "makes a keeper hungry for ordinary news."
+            "\n\nTell me something ordinary from the bright side of the Door before we speak "
+            "of locks and hinges, Captain. How does the rain fall on Cunning's moss-terraces? "
+            "Are the Spathi still inventing grand military titles for hiding under rocks? Did "
+            "Orin's buried survey diaries survive on the frontier moons? Two hundred and fifty "
+            "thousand years in amber makes a keeper hungry for small, living news."
         ),
     },
 }

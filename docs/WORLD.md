@@ -15,9 +15,19 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 | **I. The Spark & The Hinge** | ~250,000 Earth years ago | Heavy Precursor QuasiSpace traffic rains sparks into Under-Space and wakes the **Stillness**. The Precursors forge the **Pale Door** lock and step into Under-Space as living anchors; **Archon Vael-Orr** takes the final watch. | Precursor Surveyor's Diary (4-planet Lore Trail); Rainbow/Diamond/Black anchor worlds; Vael-Orr's Amber Sanctuary. |
 | **II. The Watchers' Nightlight** | ~50,000 Earth years ago (`AY 00001`) | The **Arilou Watch** crosses QuasiSpace into the Pale Drift and anchors **The Lantern** over the quietest seam of the rim — less a welcoming lighthouse than a nightlight to keep Below from looking up. | Watchman's Off-Ledger Notes (4-planet Lore Trail); Crashed Arilou Skiff POI; Caretaker Laleel's `AY 51725` chronometer sync. |
 | **III. The Guilt & The Ark** | ~20,000 Earth years ago | An Ur-Quan dreadnought fleet carrying Dnyarri/Taalo grief follows a Precursor distress beacon into the Drift, discovers a sleeping **Living Taalo Ark** at **Eta Ephemeris**, and swears the **Path of the Anchor** as the **Iron Penitents**. | Penitent Deserter's Confession (4-planet Lore Trail); Warden Kael's bronze blockade; Stone-Speaker Korrath's resonance stone. |
-| **IV. The Concord of Five Lamps** *(Lost Golden Age)* | ~5,000 Earth years ago | Proto-Veshari Bellwrights, early Korrak shipping charters, Mycelid spore-singers, **The Tally** (star-counting archivist machines), and outer-rim wayfarers forge a pan-species trade, song, and star-chart compact powered by five public resonance lamps. It collapses in the **Tariff Schism** when core toll-collectors starve the outer lamps. | Fall of the Concord of Five Lamps (4-planet Lore Trail); Automated Harvest-Festival Station POI; Tally Census Obelisks; Korrak–Veshari feud over unpaid Five-Lamp tolls. |
+| **IV. The Concord of Five Lamps** *(Lost Golden Age)* | ~5,000 Earth years ago | Proto-Veshari Bellwrights, early Korrak shipping charters, Mycelid spore-singers, **The Tally** (star-counting archivist machines), and a **fifth signatory whose name was deliberately chiselled off the Lamp One charter** (foreshadowing the ancestors of **The Hollowed**) forge a pan-species trade, song, and star-chart compact powered by five public resonance lamps. It collapses in the **Tariff Schism** when core toll-collectors starve the outer lamps. | Fall of the Concord of Five Lamps (4-planet Lore Trail); Automated Harvest-Festival Station POI; Tally Census Obelisks; Korrak–Veshari feud over unpaid Five-Lamp tolls; the chiselled Fifth Lamp mystery. |
 | **V. The First Hush** | ~300 Earth years ago | The Stillness's last major surge sweeps the outer rim, dimming fourteen frontier stars overnight. Refugees flee inward; the **Static Cult** codifies the White-Noise Lullaby; isolated border nomads (**The Hollowed**) accept partial stillness to survive; **Kesh Salvage Clans** begin stripping darkened skies. | A Hollowed Child's Letters (4-planet Lore Trail); Static Cult Jammer Doctrine; Choir-Refugee Convoy routes; modern Drift borders. |
 | **VI. The Crateris Twin Rift** | Now (`AY 51725`) | Five Earth years after the Sa-Matra blast cracks the outer hinge, your future self (the **Mirror**) reaches back through the tear and pulls your rebuilt Vindicator-class flagship across 40,000 light-years. **Cunning** dims on Day 1. | The active campaign, Moral Clock, Footprints Log, and Earned Endings. |
+
+### Who Knew What, When (Knowledge of the Stillness)
+
+| Era / Faction | What They Knew | What They Did NOT Know |
+| :--- | :--- | :--- |
+| **Precursors (~250,000 ya)** | Knew the full mechanism: QuasiSpace traffic scalded a sleeping collective Below awake, so they forged the Pale Door hinge and left Archon Vael-Orr as living Anchor. | Could not foresee a mortal super-weapon (the Sa-Matra) cracking the outer hinge 40,000 ly away. |
+| **Arilou Watch (~50,000 ya–Now)** | Knew the mechanism and monitored Under-Space from The Lantern (`Order 44-Null`). Detected the First Hush surge early and **chose not to warn the 14 outer stars**, fearing a loud mass evacuation would wake even more of Below. | Did not realize the silhouette reaching back through the Crateris rift was the player's own future Mirror self. |
+| **Concord of Five Lamps & The Tally (~5,000 ya)** | Knew **folk wisdom only** — *"loud lamps and noisy cruisers attract frost from Below"* — so they built the Tally acoustic ceiling (`Echo <= 3`) as a practical precaution. | Did not know Under-Space, the Pale Door hinge, Archon Vael-Orr, or that the frost was a conscious collective. |
+| **Static Cult & The Hollowed (~300 ya, First Hush)** | Learned **empirically** during the First Hush that white noise and hushed minds caused the frost to pass them by. | Did not know the Arilou Watch had seen the surge coming and kept silent. |
+| **Chief Vance / Androsynth Echoes (First Hush–Now)** | Salvaged a crashed Arilou watch-skiff black box proving the Arilou **chose** not to warn the 14 First-Hush stars. | Still piecing together how the Abyssal Siphon connects to the Precursor Anchor vault. |
 
 ---
 
@@ -133,7 +143,7 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 - **What They Fear:** That their own dimensional tinkering — like Earth's Sa-Matra blast — is what keeps tearing holes for Below to reach through.
 - **Internal Schism:** **Bridge-Builders** (Vance's pragmatic engineers working alongside Krag's Siphon valves) vs. **Fold-Sealers** (trauma-scarred researchers terrified of touching Orz space ever again).
 - **Named Individual & Personal Want:** **Chief Researcher Vance** — wants to prove to one Orion-Arm captain that the Androsynth were explorers, not monsters, before her station's reactors burn out.
-- **Secret:** Her station's oldest black box wasn't pulled from the Siphon — it was recovered from a **crashed Arilou watch-skiff** during the First Hush, revealing that the Arilou knew about Under-Space all along.
+- **Secret:** Her station's oldest black box wasn't pulled from the Siphon — it was recovered from a **crashed Arilou watch-skiff** during the First Hush, revealing that the Arilou detected the surge early and **chose not to warn the 14 First-Hush stars**, fearing a noisy evacuation would wake even more of Below.
 - **Quirk / Dry Humor:** Names every dangerous dimensional anomaly after her worst university lab supervisors (*"Ah yes, Professor Halvorsen — still leaking violet plasma"*).
 - **Opinions of Others:**
   - *Ally:* **Factor Krag** — *"Greedy, loud, terrible coffee — and the only reason our coolant pumps still have gaskets."*
@@ -185,7 +195,7 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 - **What They Fear:** That their Ur-Quan friends will destroy themselves out of guilt before realizing the Taalo never blamed them.
 - **Internal Schism:** **Deep-Sleepers** (cautious elders wary of waking fully into a Stillness war) vs. **Song-Wakers** (Korrath's circle, handing you the Taalo Resonance Stone to break the hush).
 - **Named Individual & Personal Want:** **Stone-Speaker Korrath** — remembers the exact rhythm of Ur-Quan footsteps from 20,000 years ago and wants to hear a dreadnought crew laugh again.
-- **Secret:** The Taalo Ark quietly lent its bass resonance to help **Proto-Veshari** tune the original Five Lamps 5,000 years ago — the Veshari forgot who taught them the chord.
+- **Secret:** The Ark's dreaming hum leaked through the basalt beneath Eta Ephemeris 5,000 years ago; the **Proto-Veshari** tuned their original Five Lamps to it without knowing what it was.
 - **Quirk / Dry Humor:** Speaks with slow, warm geological patience (*"Five Earth years? Barely time for a pebble to roll downhill, Captain."*).
 - **Opinions of Others:**
   - *Ally:* **Iron Penitents** — *"Our loud, stubborn shields. Tell Warden Kael he may put down his lance; his friends are awake."*
@@ -206,13 +216,13 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
   - *Unreliable Misconception:* Assumes the **Melnorme Directorate** is an evolved branch of Precursor quartermasters (actually an independent younger species who simply inherited a love of balance sheets).
 
 ### 15. The Tally — Autonomous Concord Acoustic Auditors (`probe`)
-- **Origin:** Ancient brass-and-slate census and acoustic-compliance automata built ~5,000 years ago by the **Concord of Five Lamps** to keep harbor tolls honest, count living vs. dimmed stars, and stop noisy cruisers from waking Below.
+- **Origin:** Ancient brass-and-slate census and acoustic-compliance automata built ~5,000 years ago by the **Concord of Five Lamps** to keep harbor tolls honest, count living vs. dimmed stars, and stop noisy cruisers from waking Below (based on Concord folk wisdom that loud lamps attract frost).
 - **What They Want:** Enforce the Concord Decibel Ceiling (`Echo <= 3`), issue permanent **Authorized Five-Lamp Vessel** clearance to captains who recover Concord Lore Trail records, and out-predict the Lattice Architects' crystal prisms by `0.04%`.
 - **What They Fear:** Unlicensed high-Echo Precursor hulls waking the Stillness — and anyone tampering with their mechanical abacus rods.
 - **Internal Schism:** Mobile **Tally Acoustic Auditors** (roaming HyperSpace inspection units) vs. stationary **Tally Census Obelisks** (like Epsilon Motesong I) quietly tallying dimmed First-Hush stars.
-- **Named Individual & Personal Want:** **Tally Auditor Unit 07** — deeply proud of beating the Lattice Architects' twenty-million-facet prism array with brass beads; secretly respects Factor Krag's two fuel barges that broke the Schism embargo to rescue Mycelid seed-ships.
+- **Named Individual & Personal Want:** **Tally Auditor Unit 07** — deeply proud of beating the Lattice Architects' twenty-million-facet prism array with brass beads; secretly respects the two Korrak fuel barges that broke the Schism embargo to rescue Mycelid seed-ships.
 - **Secret:** Grants **tariff-free / permanent safe passage** to captains who run a Low-Echo Stealth Hull (`Echo <= 3`) or recover the Concord of Five Lamps Bronze Charter at **Gamma Braidstar I (`492.3, 29.4`)** — zero forced combat! Its Archive Query menu also unlocks questions dynamically only as you encounter or hear about the Lattice Architects, Factor Krag, or the First Hush.
-- **Quirk / Dry Humor:** Clicks mechanical abacus beads while issuing polite five-thousand-year-old harbor citations (*"Audit Case 44-B: Factor Krag still owes five millennia of compound late fees."*).
+- **Quirk / Dry Humor:** Clicks mechanical abacus beads while issuing polite five-thousand-year-old harbor citations addressed to the office (*"Audit Case 44-B: contract-holder of record, currently designated Factor Krag, still owes five millennia of compound late fees."*).
 - **Opinions of Others:**
   - *Ally:* **Mycelid Chorus & Quiet Captains** — grants whisper-clean `Echo <= 3` hulls immediate tariff-free transit and frontier survey tips.
   - *Rival:* **Lattice Architects** — *"Our clicking brass beads still beat their crystal prisms by 0.04 percent!"*
@@ -234,8 +244,8 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 ---
 
 ### Frontier Neighbours (Seeded in Lore Trails, POIs & Rumors — Ready for v0.30/v0.32)
-1. **The Hollowed** — Border nomads from the First Hush (~300 ya) who chose partial Stillness to survive inside dimmed `[STATIC]` stars; whisper their letters across frost-glass worlds (*A Hollowed Child's Letters* Lore Trail).
-2. **Kesh Salvage Clans** — Human-scale outer-rim scavengers who strip-mine dimmed stars and fence Black-Box Requiems to Krag's rogue captains; foils to the Mycelid Chorus.
+1. **The Hollowed** — Border nomads from the First Hush (~300 ya) who chose partial Stillness to survive inside dimmed `[STATIC]` stars; whisper their letters across frost-glass worlds (*A Hollowed Child's Letters* Lore Trail) — and their ancestors were the chiselled-off fifth signatory of the Concord of Five Lamps.
+2. **Kesh Salvage Clans** — Small, quick, many-handed outer-rim scavengers who strip-mine dimmed stars and fence Black-Box Requiems to Krag's rogue captains; foils to the Mycelid Chorus.
 3. **The Bellwrights' Exiles** — Veshari heretics banished from Eta Longreach for casting *silent* dampening bells that soothe rather than challenge Below.
 4. **The Tally Census Obelisks** — Stationary sister obelisks to the roaming **Tally Acoustic Auditors** (now a full playable diplomacy/audit faction in `probe`!), tallying every living and dimmed sun since ~5,000 ya.
 5. **Choir-Refugee Convoy** — Displaced frontier colonists fleeing ahead of the expanding Moral Clock (sighted on long-range hails at Moral Clock Tier II+).
