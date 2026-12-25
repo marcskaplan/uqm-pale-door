@@ -286,12 +286,12 @@ PrintCoarseScanPC (void)
 
 	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
 	{
-		snprintf (buf, sizeof (buf), "HUSHED - STILLNESS FROST VEIL");
+		snprintf (buf, sizeof (buf), "FROST-VEIL SEALED (HUSHED)");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
 	}
 	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
-		snprintf (buf, sizeof (buf), "STATIC - RIFT ECHO ANOMALY");
+		snprintf (buf, sizeof (buf), "EXTINGUISHED STAR (STILLNESS)");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
 	}
 	else
@@ -328,8 +328,10 @@ PrintCoarseScanPC (void)
 	utf8StringCopy (buf, sizeof (buf), ORBITSCAN_TEXT (2));
 	PrintScanTitlePC (&t, buf, LEFT_SIDE_BASELINE_X_PC); // "Atmo: "
 
-	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
-		utf8StringCopy (buf, sizeof (buf), "NULL/STATIC");
+	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+		utf8StringCopy (buf, sizeof (buf), "FROZEN SEAL");
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		utf8StringCopy (buf, sizeof (buf), "COLLAPSED");
 	else if (pSolarSysState->SysInfo.PlanetInfo.AtmoDensity
 			== GAS_GIANT_ATMOSPHERE)
 		utf8StringCopy (buf, sizeof (buf), ORBITSCAN_TEXT (3)); // "Super Thick"
@@ -347,8 +349,10 @@ PrintCoarseScanPC (void)
 	utf8StringCopy (buf, sizeof (buf), ORBITSCAN_TEXT (6));
 	PrintScanTitlePC (&t, buf, LEFT_SIDE_BASELINE_X_PC); // "Temp: "
 
-	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
-		snprintf (buf, sizeof (buf), "---%s (ECHO)", STR_DEGREE_SIGN);
+	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+		snprintf (buf, sizeof (buf), "-214%s c", STR_DEGREE_SIGN);
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		snprintf (buf, sizeof (buf), "-240%s c", STR_DEGREE_SIGN);
 	else
 		snprintf (buf, sizeof (buf), "%d%s c",
 				pSolarSysState->SysInfo.PlanetInfo.SurfaceTemperature,
@@ -477,12 +481,12 @@ PrintCoarseScan3DO (void)
 	t.CharCount = (COUNT)~0;
 	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
 	{
-		snprintf (buf, sizeof (buf), "HUSHED - STILLNESS FROST VEIL");
+		snprintf (buf, sizeof (buf), "FROST-VEIL SEALED (HUSHED)");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
 	}
 	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
 	{
-		snprintf (buf, sizeof (buf), "STATIC - RIFT ECHO ANOMALY");
+		snprintf (buf, sizeof (buf), "EXTINGUISHED STAR (STILLNESS)");
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB8, 0xFF, 0xFF));
 	}
 	else
@@ -1408,6 +1412,14 @@ DoScan (MENU_STATE *pMS)
 		{
 			COUNT fuel_required;
 
+			if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+			{	/* Pale Drift v0.27: Stillness Frost-Veil physically blocks landing! */
+				PlayMenuSound (MENU_SOUND_FAILURE);
+				DrawSISMessage ("FROST-VEIL SEALED! LANDING BLOCKED");
+				DrawStatusMessage ("VEIL SEALED");
+				return TRUE;
+			}
+
 			if (pSolarSysState->pOrbitalDesc->data_index & PLANET_SHIELDED
 					|| pSolarSysState->SysInfo.PlanetInfo.AtmoDensity ==
 						GAS_GIANT_ATMOSPHERE)
@@ -1438,6 +1450,13 @@ DoScan (MENU_STATE *pMS)
 		}
 
 		// Various scans
+		if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+		{	/* Pale Drift v0.27: Stillness Frost-Veil blocks orbital scanners! */
+			PlayMenuSound (MENU_SOUND_FAILURE);
+			DrawSISMessage ("STILLNESS VEIL BLOCKS SENSORS!");
+			DrawStatusMessage ("VEIL SEALED");
+			return TRUE;
+		}
 		if (pSolarSysState->pOrbitalDesc->data_index & PLANET_SHIELDED)
 		{	// cannot scan shielded planets
 			PlayMenuSound (MENU_SOUND_FAILURE);
@@ -1661,7 +1680,8 @@ GeneratePlanetSide (void)
 			// yet, otherwise, it is 1 more than the creature type.
 
 	InitDisplayList ();
-	if (pSolarSysState->pOrbitalDesc->data_index & PLANET_SHIELDED)
+	if ((pSolarSysState->pOrbitalDesc->data_index & PLANET_SHIELDED)
+			|| (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr)))
 		return;
 
 	memset (life_init_tab, 0, sizeof life_init_tab);

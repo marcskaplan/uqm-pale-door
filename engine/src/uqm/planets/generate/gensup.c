@@ -117,6 +117,53 @@ static bool
 GenerateSupox_generateOrbital (SOLARSYS_STATE *solarSys,
 		PLANET_DESC *world)
 {
+	/* Pale Drift v0.27: While Cunning is hushed under the Stillness, Spore-Heart is
+	 * physically sealed beneath an impenetrable frost-veil. On first approach (or once
+	 * carrying a Living Resonance key), the lone Mycelid Refugee Pod outside the veil
+	 * hails you; if still hushed afterward, you drop into Spore-Heart's locked orbital
+	 * view where scanning and landing are physically blocked. Moon I-a also hosts the
+	 * Refugee Pod so you can re-hail them anytime! */
+	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+	{
+		BOOLEAN isHome = matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET);
+		BOOLEAN isRefugeeMoon = matchWorld (solarSys, world, MATCH_PBYTE, 0);
+
+		if (isRefugeeMoon || (isHome && (GET_GAME_STATE (SUPOX_HOME_VISITS) == 0
+				|| PD14_GetMycelidRescueMethod () != PD14_RESCUE_NONE)))
+		{
+			if (StartSphereTracking (SUPOX_SHIP))
+			{
+				NotifyOthers (SUPOX_SHIP, IPNL_ALL_CLEAR);
+				PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+				ReinitQueue (&GLOBAL (ip_group_q));
+				assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
+
+				CloneShipFragment (SUPOX_SHIP, &GLOBAL (npc_built_ship_q), 1);
+
+				GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
+				InitCommunication (SUPOX_CONVERSATION);
+
+				if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
+				{
+					GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
+					ReinitQueue (&GLOBAL (npc_built_ship_q));
+					GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
+				}
+
+				/* If the player just shattered the Stillness or visited the refugee moon,
+				 * return straight to IP space so the newly rekindled green sun appears! */
+				if (isRefugeeMoon || PD14_IsMycelidFreed ()
+						|| (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
+					return true;
+			}
+		}
+
+		/* Fall through into locked orbital display of the frost-veiled world */
+		GenerateDefault_generateOrbital (solarSys, world);
+		return true;
+	}
+
 	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
 	{
 		if (StartSphereTracking (SUPOX_SHIP))

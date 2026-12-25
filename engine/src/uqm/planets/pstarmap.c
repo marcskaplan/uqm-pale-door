@@ -1958,23 +1958,14 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 		}
 	}
 
-	/* Pale Drift 0.22: Sleek 11px Bottom Tactical HUD Bar (zoom, mode & hotkeys) */
+	/* Pale Drift v0.27: Plain-English Bottom StarMap Bar (no cryptic abbreviations!) */
 	if (race_update == 0 && which_space <= 1 && !PD5_HAS (PD5_IN_UNDERSPACE))
 	{
 		RECT bar, sep;
 		TEXT bt;
 		char leftBuf[48];
-		const char *modeTag = "CLEAN";
 		int zoomMult = 1 << zoomLevel;
-
-		if (which_starmap == CONSTELLATION_MAP)
-			modeTag = "CONST";
-		else if (which_starmap == HOMEWORLDS_MAP)
-			modeTag = "HOMES";
-		else if (which_starmap == RAINBOW_MAP)
-			modeTag = "WNDRS";
-		else if (!starmapCleanMode)
-			modeTag = "GRID";
+		int leadCount = PD15_GetStarLeadCount ();
 
 		bar.corner.x = 0;
 		bar.corner.y = SIS_SCREEN_HEIGHT - RES_SCALE (11);
@@ -1991,8 +1982,19 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 		DrawFilledRectangle (&sep);
 
 		SetContextFont (TinyFont);
-		snprintf (leftBuf, sizeof leftBuf, "%dx %s STR:%d/8",
-				zoomMult, modeTag, PD13_GetRiftStrain ());
+		if (which_starmap == CONSTELLATION_MAP)
+			snprintf (leftBuf, sizeof leftBuf, "ZOOM %dx  CONSTELLATIONS", zoomMult);
+		else if (which_starmap == HOMEWORLDS_MAP)
+			snprintf (leftBuf, sizeof leftBuf, "ZOOM %dx  HOMEWORLDS", zoomMult);
+		else if (which_starmap == RAINBOW_MAP)
+			snprintf (leftBuf, sizeof leftBuf, "ZOOM %dx  WONDERS", zoomMult);
+		else if (leadCount > 0)
+			snprintf (leftBuf, sizeof leftBuf, "ZOOM %dx  LEADS:%d", zoomMult, leadCount);
+		else if (!starmapCleanMode)
+			snprintf (leftBuf, sizeof leftBuf, "ZOOM %dx  GRID", zoomMult);
+		else
+			snprintf (leftBuf, sizeof leftBuf, "ZOOM %dx  MAP", zoomMult);
+
 		bt.align = ALIGN_LEFT;
 		bt.baseline.x = RES_SCALE (4);
 		bt.baseline.y = SIS_SCREEN_HEIGHT - RES_SCALE (3);
@@ -2003,7 +2005,7 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 		bt.align = ALIGN_RIGHT;
 		bt.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (4);
-		bt.pStr = "L:SCAN N:LEADS P:PIN F:LOG +/-";
+		bt.pStr = "L:SCAN N:LEADS F:LOG ?:HELP";
 		bt.CharCount = (COUNT)~0;
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		font_DrawText (&bt);
@@ -2533,28 +2535,58 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 			}
 		}
 
-		/* Central Star Core + Halo */
-		dr.corner.x = cx - RES_SCALE (starRad + 2);
-		dr.corner.y = cy - RES_SCALE (starRad + 2);
-		dr.extent.width = RES_SCALE ((starRad + 2) * 2);
-		dr.extent.height = RES_SCALE ((starRad + 2) * 2);
-		SetContextForeGroundColor (starCol);
-		DrawOval (&dr, 0, IS_HD);
+		/* Central Star Core + Halo (or Black Eclipse Void if dimmed by Stillness!) */
+		if (dimmed)
 		{
-			RECT sbox;
-			sbox.corner.x = cx - RES_SCALE (starRad - 1);
-			sbox.corner.y = cy - RES_SCALE (starRad - 1);
-			sbox.extent.width = RES_SCALE ((starRad - 1) * 2 + 1);
-			sbox.extent.height = RES_SCALE ((starRad - 1) * 2 + 1);
+			dr.corner.x = cx - RES_SCALE (starRad + 3);
+			dr.corner.y = cy - RES_SCALE (starRad + 3);
+			dr.extent.width = RES_SCALE ((starRad + 3) * 2);
+			dr.extent.height = RES_SCALE ((starRad + 3) * 2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+			DrawOval (&dr, 0, IS_HD);
+
+			dr.corner.x = cx - RES_SCALE (starRad + 1);
+			dr.corner.y = cy - RES_SCALE (starRad + 1);
+			dr.extent.width = RES_SCALE ((starRad + 1) * 2);
+			dr.extent.height = RES_SCALE ((starRad + 1) * 2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x02, 0x02, 0x06, 0xFF));
+			DrawFilledOval (&dr);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB4, 0xFE, 0xFF));
+			DrawOval (&dr, 0, IS_HD);
+		}
+		else
+		{
+			dr.corner.x = cx - RES_SCALE (starRad + 2);
+			dr.corner.y = cy - RES_SCALE (starRad + 2);
+			dr.extent.width = RES_SCALE ((starRad + 2) * 2);
+			dr.extent.height = RES_SCALE ((starRad + 2) * 2);
 			SetContextForeGroundColor (starCol);
-			DrawFilledRectangle (&sbox);
+			DrawOval (&dr, 0, IS_HD);
+			{
+				RECT sbox;
+				sbox.corner.x = cx - RES_SCALE (starRad - 1);
+				sbox.corner.y = cy - RES_SCALE (starRad - 1);
+				sbox.extent.width = RES_SCALE ((starRad - 1) * 2 + 1);
+				sbox.extent.height = RES_SCALE ((starRad - 1) * 2 + 1);
+				SetContextForeGroundColor (starCol);
+				DrawFilledRectangle (&sbox);
+			}
 		}
 
 		/* Bottom caption inside orbital scope */
 		SetContextFont (TinyFont);
 		t.align = ALIGN_CENTER;
 		t.baseline.x = cx;
-		if (scanned)
+		if (dimmed)
+		{
+			t.baseline.y = RES_SCALE (147);
+			t.pStr = PD14_IsHushedHomeworld (sd)
+					? "SUN BLACK - SEALED"
+					: "STAR EXTINGUISHED";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+			font_DrawText (&t);
+		}
+		else if (scanned)
 		{
 			if (hasAnomaly && !knownDetails)
 			{
@@ -2563,7 +2595,7 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 			}
 			else if (bioWorlds > 0)
 			{
-				snprintf (lineBuf, sizeof lineBuf, "%d ORB - %d BIO", nPlan, bioWorlds);
+				snprintf (lineBuf, sizeof lineBuf, "%d ORB - %d LIFE", nPlan, bioWorlds);
 				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
 			}
 			else
@@ -2579,7 +2611,7 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		else
 		{
 			t.baseline.y = RES_SCALE (138);
-			t.pStr = "OUT OF LRS RANGE";
+			t.pStr = "OUT OF SCAN RANGE";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
 			font_DrawText (&t);
 
@@ -2611,8 +2643,10 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 
 		PD12_GetSpectralLabel (sd->Type, specBuf, sizeof specBuf);
 		t.baseline.y = ty;
-		t.pStr = specBuf;
-		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+		t.pStr = dimmed ? (UNICODE *)"EXTINGUISHED STAR" : (UNICODE *)specBuf;
+		SetContextForeGroundColor (dimmed
+				? BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF)
+				: BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 		font_DrawText (&t);
 
 		ty += RES_SCALE (9);
@@ -2623,14 +2657,14 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 
 		/* Fuel Computer */
 		ty += RES_SCALE (11);
-		snprintf (lineBuf, sizeof lineBuf, "DIST: %.1f LY", distUnits / 10.0);
+		snprintf (lineBuf, sizeof lineBuf, "DISTANCE: %.1f LY", distUnits / 10.0);
 		t.baseline.y = ty;
 		t.pStr = lineBuf;
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xF8, 0xFA, 0xFC, 0xFF));
 		font_DrawText (&t);
 
 		ty += RES_SCALE (9);
-		snprintf (lineBuf, sizeof lineBuf, "1W:%u.%uF  RT:%u.%uF",
+		snprintf (lineBuf, sizeof lineBuf, "1-WAY:%u.%u  ROUND:%u.%u",
 				(unsigned)(oneWayFuel / FUEL_TANK_SCALE),
 				(unsigned)((oneWayFuel % FUEL_TANK_SCALE) / 10),
 				(unsigned)(roundTripFuel / FUEL_TANK_SCALE),
@@ -2649,12 +2683,12 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		}
 		else if (onBoardFuel >= oneWayFuel)
 		{
-			t.pStr = "FUEL: 1-WAY ONLY";
+			t.pStr = "FUEL: ONE-WAY ONLY";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
 		}
 		else
 		{
-			t.pStr = "FUEL: LOW / SHORT!";
+			t.pStr = "FUEL: NOT ENOUGH!";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
 		}
 		font_DrawText (&t);
@@ -2665,8 +2699,8 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		if (dimmed)
 		{
 			t.pStr = PD14_IsHushedHomeworld (sd)
-					? "HUSHED BY STILLNESS"
-					: "STATIC SILENCE STAR";
+					? "HUSHED - FROST-VEIL SEALED"
+					: "STILLNESS DARKENED STAR";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
 		}
 		else if (sd->Index == SOL_DEFINED)
@@ -2717,7 +2751,7 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		}
 		else if (pinned)
 		{
-			t.pStr = "STATUS: PINNED STAR";
+			t.pStr = "STATUS: YOUR BOOKMARK";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
 		}
 		else if (visited)
@@ -2727,7 +2761,7 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 		}
 		else
 		{
-			t.pStr = inRange ? "STATUS: IN LRS SWEEP" : "STATUS: UNCHARTED";
+			t.pStr = inRange ? "STATUS: IN SCAN RANGE" : "STATUS: UNCHARTED";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		}
 		font_DrawText (&t);
@@ -2742,15 +2776,20 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 
 			ty += RES_SCALE (9);
 			t.baseline.y = ty;
-			if (bioWorlds > 0)
+			if (dimmed)
 			{
-				snprintf (lineBuf, sizeof lineBuf, "BIO: %d WRLD%s (%d SIG)",
+				snprintf (lineBuf, sizeof lineBuf, "LIFE: FROZEN / NO SIGNAL");
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+			}
+			else if (bioWorlds > 0)
+			{
+				snprintf (lineBuf, sizeof lineBuf, "LIFE: %d WORLD%s (%d SIG)",
 						bioWorlds, bioWorlds == 1 ? "" : "S", totalBioSignals);
 				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
 			}
 			else
 			{
-				snprintf (lineBuf, sizeof lineBuf, "BIO: NO LIFE SIGNATURES");
+				snprintf (lineBuf, sizeof lineBuf, "LIFE: NO SIGNATURES");
 				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
 			}
 			t.pStr = lineBuf;
@@ -2759,19 +2798,21 @@ PD12_RenderLongRangeScanner (int starIdx, int clusterPos, int clusterTotal)
 			for (p = 0; p < maxShow; ++p)
 			{
 				const char *tag = "";
-				if (planetKinds[p] == 6)
+				if (dimmed)
+					tag = " - FROZEN";
+				else if (planetKinds[p] == 6)
 					tag = "";
 				else if (planetBio[p] > 0)
-					tag = " [BIO]";
+					tag = " - LIFE";
 				else if (planetKinds[p] == 5 || planetMin[p] >= 18)
-					tag = " [MIN]";
+					tag = " - ORE";
 
 				ty += RES_SCALE (9);
-				if (planetKinds[p] == 6)
+				if (planetKinds[p] == 6 && !dimmed)
 					snprintf (lineBuf, sizeof lineBuf, "%s: %.17s",
 							rom[p], planetNames[p]);
 				else if (tag[0] != '\0')
-					snprintf (lineBuf, sizeof lineBuf, "%s: %.13s%s",
+					snprintf (lineBuf, sizeof lineBuf, "%s: %.11s%s",
 							rom[p], planetNames[p], tag);
 				else
 					snprintf (lineBuf, sizeof lineBuf, "%s: %.17s",
@@ -3026,46 +3067,8 @@ exit_lrs:
 }
 
 static void
-PD14_RenderFootprintsLog (void)
+PD14_RenderJournalPage (int page, int leadSel)
 {
-	static const struct
-	{
-		DWORD flag;
-		const char *title;
-		const char *foundLine;
-		const char *hintLine;
-	} clues[5] = {
-		{
-			PD11_MIRROR_CLUE_CLENCH,
-			"[1] QUIET RIM SIGHTING (CLENCH)",
-			"Scorched twin ship raced past Lantern VI.",
-			"??? - Ask frontier scouts near Lantern"
-		},
-		{
-			PD11_MIRROR_CLUE_KRAG,
-			"[2] FUTURE INVOICE (FACTOR KRAG)",
-			"Section 4 ledger signed in your own hand.",
-			"??? - Audit salvage brokers at Korrak"
-		},
-		{
-			PD11_MIRROR_CLUE_VESHARI,
-			"[3] BROKEN BELL CHORD (SOLA)",
-			"Bell-Spire caught a shattered twin echo.",
-			"??? - Listen at Veshari Bell-Spire"
-		},
-		{
-			PD11_MIRROR_CLUE_LANDER,
-			"[4] CRASHED LANDER (BLUEFLASH)",
-			"Your hull serial & half-burned charts.",
-			"??? - Scan wrecks at Beta Blueflash"
-		},
-		{
-			PD11_MIRROR_CLUE_KRELL,
-			"[5] DUPLICATE LEDGER (KRELL)",
-			"Second captain ID on Melnorme array.",
-			"??? - Check Melnorme bridge records"
-		}
-	};
 	RECT box;
 	TEXT t;
 	char lineBuf[96];
@@ -3074,10 +3077,7 @@ PD14_RenderFootprintsLog (void)
 	int silence = PD5_GetSilenceCount ();
 	int strain = PD13_GetRiftStrain ();
 	int echo = PD5_GetEchoLevel ();
-	BOOLEAN accordOk = (PD8_HAS (PD11_PRECURSOR_MET)
-			&& PD8_HAS (PD11_TAALO_URQUAN_HEALED)
-			&& PD8_HAS (PD11_MIRROR_ALLIED)
-			&& silence <= 6);
+	int leadCount = PD15_GetStarLeadCount ();
 
 	SetContext (SpaceContext);
 	BatchGraphics ();
@@ -3093,7 +3093,7 @@ PD14_RenderFootprintsLog (void)
 	/* Header Box */
 	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (4);
 	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
-	box.extent.height = RES_SCALE (24);
+	box.extent.height = RES_SCALE (23);
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x13, 0x26, 0xFF));
 	DrawFilledRectangle (&box);
 	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
@@ -3102,126 +3102,417 @@ PD14_RenderFootprintsLog (void)
 	t.align = ALIGN_LEFT;
 	t.baseline.x = RES_SCALE (9);
 	t.baseline.y = RES_SCALE (12);
-	t.pStr = "MIRROR FOOTPRINTS LOG";
 	t.CharCount = (COUNT)~0;
+	if (page == 0)
+		t.pStr = "CAPTAIN'S JOURNAL - STATUS";
+	else if (page == 1)
+		t.pStr = "CAPTAIN'S JOURNAL - CLUES";
+	else
+		t.pStr = "CAPTAIN'S JOURNAL - LEADS";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
 	font_DrawText (&t);
 
 	SetContextFont (TinyFont);
-	snprintf (lineBuf, sizeof lineBuf, "CLUES: %d/5", foundCount);
+	snprintf (lineBuf, sizeof lineBuf, "PAGE %d OF 3", page + 1);
 	t.align = ALIGN_RIGHT;
 	t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
 	t.pStr = lineBuf;
-	SetContextForeGroundColor (foundCount >= 5
-			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
-			: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
 	font_DrawText (&t);
 
+	/* Tab strip inside header */
 	t.align = ALIGN_LEFT;
 	t.baseline.x = RES_SCALE (9);
-	t.baseline.y = RES_SCALE (23);
-	if (PD8_HAS (PD11_MIRROR_ALLIED))
-	{
-		t.pStr = "STATUS: MIRROR WINGMAN SYNCHRONIZED!";
-		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
-	}
-	else if (foundCount > 0)
-	{
-		t.pStr = "TRAIL OF YOUR FUTURE SELF ACROSS DRIFT";
-		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
-	}
-	else
-	{
-		t.pStr = "NO MIRROR CLUES RECORDED YET";
-		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
-	}
+	t.baseline.y = RES_SCALE (22);
+	SetContextForeGroundColor (page == 0
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	t.pStr = "1:STATUS";
 	font_DrawText (&t);
 
-	/* 5 Footprint Clue Cards */
-	for (i = 0; i < 5; ++i)
-	{
-		BOOLEAN found = PD8_HAS (clues[i].flag);
-		COORD ry = RES_SCALE (31 + i * 22);
+	t.baseline.x = RES_SCALE (72);
+	SetContextForeGroundColor (page == 1
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	t.pStr = "2:MYSTERIES";
+	font_DrawText (&t);
 
-		box.corner.x = RES_SCALE (4);
-		box.corner.y = ry;
+	t.baseline.x = RES_SCALE (154);
+	snprintf (lineBuf, sizeof lineBuf, "3:LEADS (%d)", leadCount);
+	SetContextForeGroundColor (page == 2
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	t.pStr = lineBuf;
+	font_DrawText (&t);
+
+	if (page == 0)
+	{
+		/* PAGE 1: Plain-English Campaign Status — ZERO cryptic abbreviations! */
+		const char *echoLabel = (echo <= 3) ? "QUIET" : (echo <= 6 ? "MODERATE" : "LOUD!");
+		Color echoCol = (echo <= 3)
+				? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+				: (echo <= 6 ? BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF)
+						: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+
+		/* Card 1: Darkened Stars (Stillness) */
+		box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (30);
 		box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
-		box.extent.height = RES_SCALE (20);
-		SetContextForeGroundColor (found
-				? BUILD_COLOR_RGBA (0x08, 0x1D, 0x24, 0xFF)
-				: BUILD_COLOR_RGBA (0x06, 0x0B, 0x18, 0xFF));
+		box.extent.height = RES_SCALE (25);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
 		DrawFilledRectangle (&box);
-		PD12_DrawRectOutline (&box, found
-				? BUILD_COLOR_RGBA (0x2A, 0x8F, 0x7A, 0xFF)
-				: BUILD_COLOR_RGBA (0x1B, 0x30, 0x4A, 0xFF));
+		PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x3D, 0x62, 0xFF));
 
 		SetContextFont (TinyFontBold);
-		t.align = ALIGN_LEFT;
-		t.baseline.x = RES_SCALE (9);
-		t.baseline.y = ry + RES_SCALE (8);
-		t.pStr = found ? (UNICODE *)clues[i].title : (UNICODE *)"[?] UNDISCOVERED FOOTPRINT";
-		SetContextForeGroundColor (found
-				? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
-				: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (39);
+		t.pStr = "DARKENED STARS (STILLNESS)";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
 		font_DrawText (&t);
 
 		SetContextFont (TinyFont);
-		t.baseline.y = ry + RES_SCALE (17);
-		t.pStr = (UNICODE *)(found ? clues[i].foundLine : clues[i].hintLine);
-		SetContextForeGroundColor (found
-				? BUILD_COLOR_RGBA (0xF1, 0xF5, 0xF9, 0xFF)
-				: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		snprintf (lineBuf, sizeof lineBuf, "%d OF 12 DARK", silence);
+		t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (silence <= 6
+				? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+				: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (49);
+		t.pStr = "Stars snuffed out by rift (6 or less for Accord)";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+
+		/* Card 2: Rift Strain */
+		box.corner.y = RES_SCALE (57);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+		DrawFilledRectangle (&box);
+		PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x3D, 0x62, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (66);
+		t.pStr = "RIFT STRAIN (EXPANSION PACE)";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		snprintf (lineBuf, sizeof lineBuf, "%d OF 8", strain);
+		t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (76);
+		t.pStr = "Builds from QuasiSpace jumps & major events";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+
+		/* Card 3: Ship Echo */
+		box.corner.y = RES_SCALE (84);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+		DrawFilledRectangle (&box);
+		PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x3D, 0x62, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (93);
+		t.pStr = "SHIP ECHO (RIFT NOISE)";
+		SetContextForeGroundColor (echoCol);
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		snprintf (lineBuf, sizeof lineBuf, "%d/10 %s", echo, echoLabel);
+		t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (echoCol);
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (103);
+		t.pStr = "Loud weapons draw hunters; low Echo calms rifts";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+
+		/* Card 4: Frontier Exploration */
+		box.corner.y = RES_SCALE (111);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+		DrawFilledRectangle (&box);
+		PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x3D, 0x62, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (120);
+		t.pStr = "FRONTIER DISCOVERIES";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		snprintf (lineBuf, sizeof lineBuf, "REQUIEMS: %d", PD13_GetRequiemsRecorded ());
+		t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (130);
+		snprintf (lineBuf, sizeof lineBuf, "Lore Logs: %d of 20   Landmarks: %d of 36",
+				PD15_GetLoreTrailsFound (), PD15_GetPoisFound ());
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+
+		/* Card 5: Hushed Homeworld Status */
+		box.corner.y = RES_SCALE (138);
+		SetContextForeGroundColor (PD14_IsMycelidFreed ()
+				? BUILD_COLOR_RGBA (0x07, 0x1D, 0x18, 0xFF)
+				: BUILD_COLOR_RGBA (0x12, 0x0A, 0x22, 0xFF));
+		DrawFilledRectangle (&box);
+		PD12_DrawRectOutline (&box, PD14_IsMycelidFreed ()
+				? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+				: BUILD_COLOR_RGBA (0x93, 0x33, 0xEA, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (147);
+		t.pStr = "CUNNING (570.8, 460.4)";
+		SetContextForeGroundColor (PD14_IsMycelidFreed ()
+				? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+				: BUILD_COLOR_RGBA (0xD8, 0xB4, 0xFE, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+		t.pStr = PD14_IsMycelidFreed () ? "SUN REKINDLED" : "VEIL SEALED";
+		SetContextForeGroundColor (PD14_IsMycelidFreed ()
+				? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+				: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (157);
+		t.pStr = PD14_IsMycelidFreed ()
+				? "Mycelid Chorus freed! Permanent -1 Ship Echo"
+				: "Sun black & sealed; bring a Living Resonance";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
 		font_DrawText (&t);
 	}
+	else if (page == 1)
+	{
+		/* PAGE 2: Mirror Clues & True Accord Eligibility in Plain English */
+		static const struct
+		{
+			DWORD flag;
+			const char *title;
+			const char *foundLine;
+			const char *hintLine;
+		} clues[5] = {
+			{
+				PD11_MIRROR_CLUE_CLENCH,
+				"1. QUIET RIM SIGHTING (CLENCH)",
+				"Scorched twin ship raced past Lantern VI.",
+				"Undiscovered - Ask scouts near Lantern"
+			},
+			{
+				PD11_MIRROR_CLUE_KRAG,
+				"2. FUTURE INVOICE (FACTOR KRAG)",
+				"Section 4 ledger signed in your own hand.",
+				"Undiscovered - Check salvage brokers"
+			},
+			{
+				PD11_MIRROR_CLUE_VESHARI,
+				"3. BROKEN BELL CHORD (SOLA)",
+				"Bell-Spire caught a shattered twin echo.",
+				"Undiscovered - Listen at Bell-Spire"
+			},
+			{
+				PD11_MIRROR_CLUE_LANDER,
+				"4. CRASHED LANDER (BLUEFLASH)",
+				"Your hull serial & half-burned charts.",
+				"Undiscovered - Scan Beta Blueflash wrecks"
+			},
+			{
+				PD11_MIRROR_CLUE_KRELL,
+				"5. DUPLICATE LEDGER (KRELL)",
+				"Second captain ID on Melnorme array.",
+				"Undiscovered - Check Melnorme bridge logs"
+			}
+		};
 
-	/* Bottom Accord Eligibility + Rift Strain Box */
-	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (143);
+		for (i = 0; i < 5; ++i)
+		{
+			BOOLEAN found = PD8_HAS (clues[i].flag);
+			COORD ry = RES_SCALE (30 + i * 21);
+
+			box.corner.x = RES_SCALE (4);
+			box.corner.y = ry;
+			box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+			box.extent.height = RES_SCALE (19);
+			SetContextForeGroundColor (found
+					? BUILD_COLOR_RGBA (0x08, 0x1D, 0x24, 0xFF)
+					: BUILD_COLOR_RGBA (0x06, 0x0B, 0x18, 0xFF));
+			DrawFilledRectangle (&box);
+			PD12_DrawRectOutline (&box, found
+					? BUILD_COLOR_RGBA (0x2A, 0x8F, 0x7A, 0xFF)
+					: BUILD_COLOR_RGBA (0x1B, 0x30, 0x4A, 0xFF));
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (9);
+			t.baseline.y = ry + RES_SCALE (8);
+			t.pStr = found ? (UNICODE *)clues[i].title : (UNICODE *)"UNDISCOVERED MIRROR CLUE";
+			SetContextForeGroundColor (found
+					? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
+					: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.baseline.y = ry + RES_SCALE (16);
+			t.pStr = (UNICODE *)(found ? clues[i].foundLine : clues[i].hintLine);
+			SetContextForeGroundColor (found
+					? BUILD_COLOR_RGBA (0xF1, 0xF5, 0xF9, 0xFF)
+					: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+		}
+
+		/* Plain-English True Accord Progress Box */
+		box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (137);
+		box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+		box.extent.height = RES_SCALE (28);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x13, 0x26, 0xFF));
+		DrawFilledRectangle (&box);
+		PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (145);
+		snprintf (lineBuf, sizeof lineBuf, "MIRROR CLUES: %d/5   TRUE ACCORD:", foundCount);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.baseline.y = RES_SCALE (154);
+		snprintf (lineBuf, sizeof lineBuf, "Precursor: %s   Taalo Peace: %s",
+				PD8_HAS (PD11_PRECURSOR_MET) ? "MET" : "UNKNOWN",
+				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "HEALED" : "PENDING");
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+		font_DrawText (&t);
+
+		t.baseline.y = RES_SCALE (162);
+		snprintf (lineBuf, sizeof lineBuf, "Mirror Twin: %s   Dark Stars: %d (Max 6)",
+				PD8_HAS (PD11_MIRROR_ALLIED) ? "ALLIED" : "UNMET", silence);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (silence <= 6
+				? BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF)
+				: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+		font_DrawText (&t);
+	}
+	else
+	{
+		/* PAGE 3: Interactive Alien Coordinate Leads List! */
+		if (leadCount <= 0)
+		{
+			box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (32);
+			box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+			box.extent.height = RES_SCALE (132);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+			DrawFilledRectangle (&box);
+			PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x3D, 0x62, 0xFF));
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_CENTER;
+			t.baseline.x = SIS_SCREEN_WIDTH / 2;
+			t.baseline.y = RES_SCALE (74);
+			t.pStr = "NO ALIEN COORDINATE LEADS YET";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.baseline.y = RES_SCALE (92);
+			t.pStr = "Talk to aliens or explore frontier ruins.";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = RES_SCALE (104);
+			t.pStr = "Any star coordinates they mention will";
+			font_DrawText (&t);
+
+			t.baseline.y = RES_SCALE (116);
+			t.pStr = "auto-pin here & on your StarMap in gold!";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+			font_DrawText (&t);
+		}
+		else
+		{
+			int maxVis = 6;
+			int startIdx = 0;
+			if (leadSel >= maxVis)
+				startIdx = leadSel - maxVis + 1;
+
+			for (i = 0; i < maxVis && (startIdx + i) < leadCount; ++i)
+			{
+				int idx = startIdx + i;
+				int sIdx = -1, ux = 0, uy = 0;
+				const char *lbl = "";
+				UNICODE sname[64] = "";
+				BOOLEAN sel = (idx == leadSel);
+				COORD ry = RES_SCALE (30 + i * 22);
+
+				PD15_GetStarLeadByIndex (idx, &sIdx, &ux, &uy, &lbl, NULL);
+				if (sIdx >= 0 && sIdx < NUM_SOLAR_SYSTEMS)
+					GetClusterName (&star_array[sIdx], sname);
+
+				box.corner.x = RES_SCALE (4); box.corner.y = ry;
+				box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+				box.extent.height = RES_SCALE (20);
+				SetContextForeGroundColor (sel
+						? BUILD_COLOR_RGBA (0x16, 0x26, 0x3D, 0xFF)
+						: BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+				DrawFilledRectangle (&box);
+				PD12_DrawRectOutline (&box, sel
+						? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+						: BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5A, 0xFF));
+
+				SetContextFont (TinyFontBold);
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = ry + RES_SCALE (8);
+				snprintf (lineBuf, sizeof lineBuf, "%s%.22s", sel ? "> " : "", sname[0] ? sname : "STAR");
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (sel
+						? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+						: BUILD_COLOR_RGBA (0xF8, 0xFA, 0xFC, 0xFF));
+				font_DrawText (&t);
+
+				SetContextFont (TinyFont);
+				snprintf (lineBuf, sizeof lineBuf, "%d.%d : %d.%d",
+						ux / 10, ux % 10, uy / 10, uy % 10);
+				t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+				font_DrawText (&t);
+
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = ry + RES_SCALE (17);
+				snprintf (lineBuf, sizeof lineBuf, "%.38s", lbl ? lbl : "Coordinate Lead");
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+				font_DrawText (&t);
+			}
+		}
+	}
+
+	/* Footer Controls Bar */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (168);
 	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
-	box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (147);
+	box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (172);
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x13, 0x26, 0xFF));
 	DrawFilledRectangle (&box);
 	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
 
 	SetContextFont (TinyFont);
-	t.align = ALIGN_LEFT;
-	t.baseline.x = RES_SCALE (9);
-	t.baseline.y = RES_SCALE (153);
-	snprintf (lineBuf, sizeof lineBuf, "ACCORD: VAEL[%c] TAALO[%c] MIR[%c] SIL:%d/6",
-			PD8_HAS (PD11_PRECURSOR_MET) ? '*' : '-',
-			PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? '*' : '-',
-			PD8_HAS (PD11_MIRROR_ALLIED) ? '*' : '-',
-			silence);
-	t.pStr = lineBuf;
-	SetContextForeGroundColor (accordOk
-			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
-			: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
-	font_DrawText (&t);
-
-	t.baseline.y = RES_SCALE (163);
-	snprintf (lineBuf, sizeof lineBuf, "STR:%d/8 ECH:%d REQ:%d TRL:%d/20 POI:%d/36",
-			strain, echo, PD13_GetRequiemsRecorded (),
-			PD15_GetLoreTrailsFound (), PD15_GetPoisFound ());
-	t.pStr = lineBuf;
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SIS_SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (178);
+	if (page == 2 && leadCount > 0)
+		t.pStr = "UP/DOWN: PICK   ENTER: JUMP TO STAR";
+	else
+		t.pStr = "< LEFT / RIGHT: SWITCH JOURNAL PAGE >";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 	font_DrawText (&t);
 
-	t.baseline.y = RES_SCALE (173);
-	if (PD14_IsMycelidFreed ())
-	{
-		t.pStr = "CUNNING: MYCELID CHORUS FREED! (-1 ECHO)";
-		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
-	}
-	else
-	{
-		t.pStr = "CUNNING (570.8:460.4): HUSHED BY STILLNESS";
-		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
-	}
-	font_DrawText (&t);
-
-	t.align = ALIGN_CENTER;
-	t.baseline.x = SIS_SCREEN_WIDTH / 2;
-	t.baseline.y = RES_SCALE (186);
-	t.pStr = "PRESS ESC / SPACE / F TO RETURN";
+	t.baseline.y = RES_SCALE (188);
+	t.pStr = "ESC / F: RETURN TO STARMAP";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 	font_DrawText (&t);
 
@@ -3232,30 +3523,318 @@ static void
 PD14_ShowFootprintsLog (void)
 {
 	int ticks = 0;
+	int page = 0;
+	int leadSel = 0;
 
 	FlushInput ();
 	while (GetNextCharacter () != 0) {}
 
-	PD14_RenderFootprintsLog ();
-	DrawSISMessage ("MIRROR FOOTPRINTS & ACCORD LOG");
+	PD14_RenderJournalPage (page, leadSel);
+	DrawSISMessage ("CAPTAIN'S JOURNAL (1-3 PAGES)");
 
 	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
 	{
 		UniChar ch;
+		int leadCount = PD15_GetStarLeadCount ();
+		BOOLEAN redraw = FALSE;
+		int testAct = 0, testArg = 0;
+
 		UpdateInputState ();
+
+		if (pd5_test_poll_starmap_action (&testAct, &testArg))
+		{
+			if (testAct == 9) /* switch journal page in autotest */
+			{
+				page = (testArg >= 0 && testArg < 3) ? testArg : ((page + 1) % 3);
+				redraw = TRUE;
+			}
+			else if (testAct == 5)
+				break;
+		}
+
+		if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_CANCEL])
+			break;
+
+		if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_LEFT])
+		{
+			page = (page + 2) % 3;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_RIGHT])
+		{
+			page = (page + 1) % 3;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 2 && leadCount > 0
+				&& PulsedInputState.menu[KEY_MENU_UP])
+		{
+			leadSel = (leadSel + leadCount - 1) % leadCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 2 && leadCount > 0
+				&& PulsedInputState.menu[KEY_MENU_DOWN])
+		{
+			leadSel = (leadSel + 1) % leadCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_SELECT])
+		{
+			if (page == 2 && leadCount > 0)
+			{
+				int ux = 0, uy = 0;
+				if (PD15_GetStarLeadByIndex (leadSel, NULL, &ux, &uy, NULL, NULL))
+				{
+					cursorLoc.x = (COORD)ux;
+					cursorLoc.y = (COORD)uy;
+					if (zoomLevel > 0)
+						mapOrigin = cursorLoc;
+					PlayMenuSound (MENU_SOUND_SUCCESS);
+				}
+				break;
+			}
+			else
+				break;
+		}
+
+		while ((ch = GetNextCharacter ()) != 0)
+		{
+			if (ch == '1') { page = 0; redraw = TRUE; }
+			else if (ch == '2') { page = 1; redraw = TRUE; }
+			else if (ch == '3') { page = 2; redraw = TRUE; }
+			else if (ch == '\t') { page = (page + 1) % 3; redraw = TRUE; }
+			else if (ch == 'f' || ch == 'F' || ch == 27 || ch == ' ')
+				goto done_footprints;
+		}
+
+		if (redraw)
+			PD14_RenderJournalPage (page, leadSel);
+
+		SleepThread (ONE_SECOND / 30);
+		++ticks;
+	}
+done_footprints:
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+}
+
+static void
+PD15_RenderStarMapLegend (void)
+{
+	RECT box, dot;
+	DRECT dr;
+	TEXT t;
+	int i;
+	static const char *const symLabels[6] = {
+		"Alien Coordinate Lead (press N to jump)",
+		"Your Star Bookmark (press P to toggle)",
+		"Star Hushed / Extinguished by Stillness",
+		"Unexplored Planetary Anomaly",
+		"Supergiant Trade Star / Wonder World",
+		"Previously Visited Star System"
+	};
+	static const char *const keyNames[6] = {
+		"L / S",
+		"N",
+		"F",
+		"P",
+		"+ / -",
+		"M / C"
+	};
+	static const char *const keyDesc[6] = {
+		"Long-Range Scanner (planets, life, fuel)",
+		"Jump cursor to next Alien Coordinate Lead",
+		"Captain's Journal (Status, Clues, Leads)",
+		"Pin or unpin your bookmark on a star",
+		"Zoom map in / out (0 resets full view)",
+		"Switch map layers / toggle sector grid"
+	};
+
+	SetContext (SpaceContext);
+	BatchGraphics ();
+
+	box.corner.x = 0; box.corner.y = 0;
+	box.extent.width = SIS_SCREEN_WIDTH;
+	box.extent.height = SIS_SCREEN_HEIGHT;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x04, 0x08, 0x14, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x38, 0x98, 0xB8, 0xFF));
+
+	/* Header */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (4);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = RES_SCALE (18);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x13, 0x26, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SIS_SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (16);
+	t.CharCount = (COUNT)~0;
+	t.pStr = "STARMAP LEGEND & CONTROLS";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+	font_DrawText (&t);
+
+	/* Map Symbols Box */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (25);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = RES_SCALE (72);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (34);
+	t.pStr = "MAP SYMBOLS";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	for (i = 0; i < 6; ++i)
+	{
+		COORD sy = RES_SCALE (43 + i * 9);
+		COORD sx = RES_SCALE (14);
+
+		if (i == 0)
+		{
+			/* Gold crosshair beacon */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+			dot.corner.x = sx - RES_SCALE (2); dot.corner.y = sy - RES_SCALE (3);
+			dot.extent.width = RES_SCALE (5); dot.extent.height = RES_SCALE (1);
+			DrawFilledRectangle (&dot);
+			dot.corner.x = sx; dot.corner.y = sy - RES_SCALE (5);
+			dot.extent.width = RES_SCALE (1); dot.extent.height = RES_SCALE (5);
+			DrawFilledRectangle (&dot);
+		}
+		else if (i == 1)
+		{
+			/* Green pin marker */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+			dot.corner.x = sx - RES_SCALE (2); dot.corner.y = sy - RES_SCALE (4);
+			dot.extent.width = RES_SCALE (4); dot.extent.height = RES_SCALE (4);
+			DrawFilledRectangle (&dot);
+		}
+		else if (i == 2)
+		{
+			/* Violet hushed ring */
+			dr.corner.x = sx - RES_SCALE (3); dr.corner.y = sy - RES_SCALE (6);
+			dr.extent.width = RES_SCALE (6); dr.extent.height = RES_SCALE (6);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+			DrawOval (&dr, 0, IS_HD);
+		}
+		else if (i == 3)
+		{
+			/* Amber anomaly diamond */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			dot.corner.x = sx - RES_SCALE (1); dot.corner.y = sy - RES_SCALE (5);
+			dot.extent.width = RES_SCALE (3); dot.extent.height = RES_SCALE (3);
+			DrawFilledRectangle (&dot);
+		}
+		else if (i == 4)
+		{
+			/* Orange/Cyan trade & wonder */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF));
+			dot.corner.x = sx - RES_SCALE (2); dot.corner.y = sy - RES_SCALE (4);
+			dot.extent.width = RES_SCALE (4); dot.extent.height = RES_SCALE (3);
+			DrawFilledRectangle (&dot);
+		}
+		else
+		{
+			/* Blue visited star */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x93, 0xC5, 0xFD, 0xFF));
+			dot.corner.x = sx - RES_SCALE (1); dot.corner.y = sy - RES_SCALE (4);
+			dot.extent.width = RES_SCALE (3); dot.extent.height = RES_SCALE (3);
+			DrawFilledRectangle (&dot);
+		}
+
+		t.baseline.x = RES_SCALE (24);
+		t.baseline.y = sy;
+		t.pStr = (UNICODE *)symLabels[i];
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+		font_DrawText (&t);
+	}
+
+	/* Controls Box */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (100);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = RES_SCALE (72);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+	DrawFilledRectangle (&box);
+	PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (9); t.baseline.y = RES_SCALE (109);
+	t.pStr = "STARMAP HOTKEYS";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	for (i = 0; i < 6; ++i)
+	{
+		COORD ky = RES_SCALE (118 + i * 9);
+		SetContextFont (TinyFontBold);
+		t.baseline.x = RES_SCALE (9); t.baseline.y = ky;
+		t.pStr = (UNICODE *)keyNames[i];
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.baseline.x = RES_SCALE (42);
+		t.pStr = (UNICODE *)keyDesc[i];
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+		font_DrawText (&t);
+	}
+
+	/* Footer */
+	SetContextFont (TinyFont);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SIS_SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (186);
+	t.pStr = "PRESS ESC / SPACE / H TO RETURN";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+}
+
+static void
+PD15_ShowStarMapLegend (void)
+{
+	int ticks = 0;
+
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+
+	PD15_RenderStarMapLegend ();
+	DrawSISMessage ("STARMAP LEGEND & CONTROLS");
+
+	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
+	{
+		UniChar ch;
+		int testAct = 0, testArg = 0;
+		UpdateInputState ();
+		if (pd5_test_poll_starmap_action (&testAct, &testArg))
+		{
+			if (testAct == 5 || testAct == 8)
+				break;
+		}
 		if (ticks >= 4 && (PulsedInputState.menu[KEY_MENU_CANCEL]
 				|| PulsedInputState.menu[KEY_MENU_SELECT]
 				|| PulsedInputState.menu[KEY_MENU_SPECIAL]))
 			break;
 		while ((ch = GetNextCharacter ()) != 0)
 		{
-			if (ch == 'f' || ch == 'F' || ch == 27 || ch == ' ' || ch == '\r' || ch == '\n')
-				goto done_footprints;
+			if (ch == 'h' || ch == 'H' || ch == '?' || ch == 27 || ch == ' ' || ch == '\r' || ch == '\n')
+				goto done_legend;
 		}
 		SleepThread (ONE_SECOND / 30);
 		++ticks;
 	}
-done_footprints:
+done_legend:
 	FlushInput ();
 	while (GetNextCharacter () != 0) {}
 }
@@ -3658,24 +4237,18 @@ UpdateCursorInfo (UNICODE *prevbuf)
 						
 				if (which_starmap == NORMAL_STARMAP)
 				{
-					if (PD5_GetSilenceCount () > 0 && astrolabeLvl > 0)
+					if (PD5_GetSilenceCount () > 0)
 					{
-						snprintf (buf, sizeof buf, "SILENCE:%d/12 ECHO:%d ASTRO:%s",
-								PD5_GetSilenceCount (), PD5_GetEchoLevel (),
-								astrolabeLvl >= 2 ? "II" : "I");
-					}
-					else if (PD5_GetSilenceCount () > 0)
-					{
-						snprintf (buf, sizeof buf, "SILENCE:%d/12  ECHO:%d/10",
+						snprintf (buf, sizeof buf, "DARK STARS: %d/12   ECHO: %d/10",
 								PD5_GetSilenceCount (), PD5_GetEchoLevel ());
 					}
 					else if (astrolabeLvl >= 2)
 					{
-						snprintf (buf, sizeof buf, "ASTROLABE MK II: 240LY SCAN");
+						snprintf (buf, sizeof buf, "SCANNER MK II: 240 LY RANGE");
 					}
 					else if (astrolabeLvl == 1)
 					{
-						snprintf (buf, sizeof buf, "ASTROLABE MK I: FUEL+GIANTS");
+						snprintf (buf, sizeof buf, "SCANNER MK I: 180 LY RANGE");
 					}
 				}
 				DrawSISMessageEx (buf, -1, -1, DSME_MYCOLOR);
@@ -4492,6 +5065,15 @@ DoMoveCursor (MENU_STATE *pMS)
 				UpdateFuelRequirement ();
 				PD12_SyncStarMapState (TRUE);
 			}
+			else if (testAct == 8)
+			{
+				PD15_ShowStarMapLegend ();
+				DrawStarMap (0, NULL);
+				last_buf[0] = '\0';
+				UpdateCursorInfo (last_buf);
+				UpdateFuelRequirement ();
+				PD12_SyncStarMapState (TRUE);
+			}
 		}
 
 		ZoomIn = ZoomOut = 0;
@@ -4500,7 +5082,7 @@ DoMoveCursor (MENU_STATE *pMS)
 		else if (PulsedInputState.menu[KEY_MENU_ZOOM_OUT])
 			ZoomOut = 1;
 
-		/* Friendly single-key StarMap shortcuts (+/-/0 zoom, L/S scan, F footprints, C clean, M layers, P pin) */
+		/* Friendly single-key StarMap shortcuts (+/-/0 zoom, L/S scan, F journal, H/? legend, N leads, C grid, M layers, P pin) */
 		while ((ch = GetNextCharacter ()) != 0)
 		{
 			if (ch == '+' || ch == '=')
@@ -4531,6 +5113,16 @@ DoMoveCursor (MENU_STATE *pMS)
 			else if (ch == 'f' || ch == 'F')
 			{
 				PD14_ShowFootprintsLog ();
+				DrawStarMap (0, NULL);
+				last_buf[0] = '\0';
+				UpdateCursorInfo (last_buf);
+				UpdateFuelRequirement ();
+				PD12_SyncStarMapState (TRUE);
+				break;
+			}
+			else if (ch == 'h' || ch == 'H' || ch == '?')
+			{
+				PD15_ShowStarMapLegend ();
 				DrawStarMap (0, NULL);
 				last_buf[0] = '\0';
 				UpdateCursorInfo (last_buf);

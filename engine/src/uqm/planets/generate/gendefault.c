@@ -228,6 +228,16 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 				? "DIAMOND!"
 				: "BLACK WRLD!");
 	}
+	else if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
+	{
+		DrawSISMessage ("FROST-VEIL SEALED - LANDING BLOCKED");
+		DrawStatusMessage ("VEIL SEALED");
+	}
+	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+	{
+		DrawSISMessage ("STAR EXTINGUISHED - FROZEN WORLD");
+		DrawStatusMessage ("DEAD STAR");
+	}
 
 	return true;
 }
@@ -269,6 +279,9 @@ COUNT
 GenerateDefault_generateLife (const SOLARSYS_STATE *solarSys,
 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
 {
+	/* Pale Drift v0.27: Extinguished / hushed stars freeze all surface life. */
+	if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))
+		return 0;
 	return GenerateLifeForms (&solarSys->SysInfo, whichNode, info);
 	(void) world;
 }
