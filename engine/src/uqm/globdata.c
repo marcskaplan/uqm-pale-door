@@ -2264,7 +2264,7 @@ PD14_ShowMycelidLiberation (int method)
 
 		t.baseline.y = RES_SCALE (126);
 		t.pStr = broke
-				? "The frost-hush shatters across Spore-Heart!"
+				? "The frost-veil shatters across Cunning I!"
 				: "Violet static cracks under living harmonic fire...";
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xF8, 0xFA, 0xFC, 0xFF));
 		font_DrawText (&t);
@@ -2299,6 +2299,135 @@ PD14_ShowMycelidLiberation (int method)
 	}
 	FlushInput ();
 	SetContext (oldCtx);
+}
+
+BOOLEAN g_pd14_just_freed_mycelid = FALSE;
+
+BOOLEAN
+PD14_PromptShatterFrostVeil (int method)
+{
+	CONTEXT oldCtx;
+	RECT box, optR;
+	TEXT t;
+	char lineBuf[96];
+	int sel = 0; /* 0 = Fire resonance, 1 = Hold fire */
+	int ticks = 0;
+	const char *mLabel = PD14_GetMycelidRescueLabel (method);
+	BOOLEAN fire = FALSE;
+
+	oldCtx = SetContext (SpaceContext);
+	DrawSISMessage ("RESONANCE LOCK ON FROST-VEIL");
+	FlushInput ();
+
+	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
+	{
+		UpdateInputState ();
+
+		BatchGraphics ();
+		box.corner.x = RES_SCALE (8);
+		box.corner.y = RES_SCALE (24);
+		box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (16);
+		box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (48);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x09, 0x18, 0xFF));
+		DrawFilledRectangle (&box);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+		{
+			RECT ed = box;
+			ed.extent.height = RES_SCALE (1); DrawFilledRectangle (&ed);
+			ed.corner.y = box.corner.y + box.extent.height - RES_SCALE (1); DrawFilledRectangle (&ed);
+			ed = box; ed.extent.width = RES_SCALE (1); DrawFilledRectangle (&ed);
+			ed.corner.x = box.corner.x + box.extent.width - RES_SCALE (1); DrawFilledRectangle (&ed);
+		}
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_CENTER;
+		t.baseline.x = SIS_SCREEN_WIDTH / 2;
+		t.CharCount = (COUNT)~0;
+		t.baseline.y = RES_SCALE (40);
+		t.pStr = "STILLNESS FROST-VEIL DETECTED";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xD8, 0xB4, 0xFE, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.baseline.y = RES_SCALE (56);
+		t.pStr = "Cunning I is frozen beneath an ice cage.";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+		font_DrawText (&t);
+
+		snprintf (lineBuf, sizeof lineBuf, "Your %.26s", mLabel);
+		t.baseline.y = RES_SCALE (69);
+		t.pStr = lineBuf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+		font_DrawText (&t);
+
+		t.baseline.y = RES_SCALE (79);
+		t.pStr = "resonates in counter-phase with the veil!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+
+		/* Option 0: Fire resonance */
+		optR.corner.x = RES_SCALE (16);
+		optR.corner.y = RES_SCALE (94);
+		optR.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (32);
+		optR.extent.height = RES_SCALE (18);
+		SetContextForeGroundColor (sel == 0
+				? BUILD_COLOR_RGBA (0x10, 0x3A, 0x2E, 0xFF)
+				: BUILD_COLOR_RGBA (0x0A, 0x12, 0x24, 0xFF));
+		DrawFilledRectangle (&optR);
+		SetContextFont (TinyFontBold);
+		t.baseline.y = RES_SCALE (106);
+		t.pStr = sel == 0 ? "> SHATTER FROST-VEIL WITH RESONANCE" : "  SHATTER FROST-VEIL WITH RESONANCE";
+		SetContextForeGroundColor (sel == 0
+				? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
+				: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+
+		/* Option 1: Hold fire */
+		optR.corner.y = RES_SCALE (118);
+		SetContextForeGroundColor (sel == 1
+				? BUILD_COLOR_RGBA (0x1B, 0x24, 0x3E, 0xFF)
+				: BUILD_COLOR_RGBA (0x0A, 0x12, 0x24, 0xFF));
+		DrawFilledRectangle (&optR);
+		SetContextFont (TinyFont);
+		t.baseline.y = RES_SCALE (130);
+		t.pStr = sel == 1 ? "> HOLD FIRE AND REMAIN IN ORBIT" : "  HOLD FIRE AND REMAIN IN ORBIT";
+		SetContextForeGroundColor (sel == 1
+				? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+				: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+
+		t.baseline.y = RES_SCALE (154);
+		t.pStr = "UP/DOWN: CHOOSE   ENTER: CONFIRM";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+		font_DrawText (&t);
+		UnbatchGraphics ();
+
+		if (ticks >= 4)
+		{
+			if (PulsedInputState.menu[KEY_MENU_UP] || PulsedInputState.menu[KEY_MENU_DOWN])
+			{
+				sel ^= 1;
+				PlayMenuSound (MENU_SOUND_MOVE);
+			}
+			else if (PulsedInputState.menu[KEY_MENU_SELECT])
+			{
+				fire = (sel == 0);
+				PlayMenuSound (fire ? MENU_SOUND_SUCCESS : MENU_SOUND_MOVE);
+				break;
+			}
+			else if (PulsedInputState.menu[KEY_MENU_CANCEL])
+			{
+				fire = FALSE;
+				break;
+			}
+		}
+
+		SleepThread (ONE_SECOND / 30);
+		++ticks;
+	}
+	FlushInput ();
+	SetContext (oldCtx);
+	return fire;
 }
 
 void

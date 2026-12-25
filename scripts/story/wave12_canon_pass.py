@@ -478,7 +478,7 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "If etiquette permitted, I would strap on the Mask of Unrestrained Crystal\n"
             "Cartwheels right now! The Tuning Matrix has pushed the Numbness completely\n"
             "off our atmosphere -- children are singing in the quartz canyons again, and\n"
-            "the Mycelids say our overtones reach all the way to Spore-Heart! Every bell\n"
+            "the Mycelids say our overtones reach all the way to Cunning I! Every bell\n"
             "on this world rings your name, Captain."
         ),
         "GOODBYE_ALLIED_HOMEWORLD": (
@@ -621,7 +621,7 @@ WAVE12_DIALOGUE_OVERLAYS = {
             "by the Precursors to steady the Pale Door!"
         ),
         "OUT_TAKES": (
-            "Fresh turquoise spores drift across Spore-Heart tonight, Captain of\n"
+            "Fresh turquoise spores drift across Cunning I tonight, Captain of\n"
             "<% state.sis.getShipName() %>. Our memory-roots have woven your voyage into\n"
             "the oldest ring of our canopy -- a quiet promise that when the dark knocks,\n"
             "living worlds can answer together."

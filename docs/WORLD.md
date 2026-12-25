@@ -89,7 +89,7 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
   - *Unreliable Misconception:* Believes the **Iron Penitents** forged their bronze Dreadnought armor by melting down a stolen Concord bell-tower (false — it's Ur-Quan Kor-Ah penance alloy).
 
 ### 6. Root-Speaker Moss & The Mycelid Chorus (`supox`)
-- **Origin:** Symbiotic fungal-plant network centered on Spore-Heart in **Cunning (`570.8 : 460.4`)**, keepers of memory-spores since the Concord of Five Lamps.
+- **Origin:** Symbiotic fungal-plant network centered on `Cunning I` in **Cunning (`570.8 : 460.4`)**, keepers of memory-spores since the Concord of Five Lamps.
 - **What They Want:** Free Cunning from the Day-1 Stillness frost-veil, preserve the **Black-Box Requiems** of every dimmed star so no dead world is forgotten, and relight dark suns.
 - **What They Fear:** Not death itself, but **forgetting** — becoming a frost-glass canopy whose roots no longer remember the names of its neighbors.
 - **Internal Schism:** **Frost-Sleepers** (older roots urging stillness-hibernation to wait out the century) vs. **Sprout-Singers** (Moss's choir insisting on singing through the ice and welcoming outsiders).

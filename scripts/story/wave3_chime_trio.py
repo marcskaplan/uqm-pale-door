@@ -225,7 +225,7 @@ UTWIG_WAVE3 = {
     "ULTRON_IS_GREAT": (
         "If etiquette permitted, I would strap on the Mask of Unrestrained Crystal Cartwheels right now!\n"
         "The Great Chime has pushed the Numbness completely off our atmosphere --\n"
-        "children are singing in the quartz canyons again, and the Mycelids say our overtones reach all the way to Spore-Heart!\n"
+        "children are singing in the quartz canyons again, and the Mycelids say our overtones reach all the way to Cunning I!\n"
         "Every bell on this world rings your name, Captain."
     ),
     "bye_allied_homeworld": "Keep the towers singing, Veshari. We'll be back soon.",
@@ -298,7 +298,7 @@ SUPOX_WAVE3 = {
     ),
     "are_you_copying": "Wait -- you said your homeworld is also called 'Earth'? Are you mirroring our speech?",
     "YEAH_SORRY": (
-        "Oh, pardon our roots! In our chemical tongue, Spore-Heart translates literally as 'Good Living Soil' --\n"
+        "Oh, pardon our roots! In our chemical tongue, Cunning I translates literally as 'Good Living Soil' --\n"
         "and when we sampled your radio static, 'Earth' sounded delightfully identical!\n"
         "Isn't convergent vocabulary marvelous?"
     ),
@@ -429,7 +429,7 @@ SUPOX_WAVE3 = {
     ),
     "UP_TO_YOU": (
         "The Void-Shards are simply too relentless -- even our combined fleets could only slow the Bleed.\n"
-        "Every root in Spore-Heart knows the truth now, Captain:\n"
+        "Every root in Cunning I knows the truth now, Captain:\n"
         "Only the Vanguard can breach the Threshold and end the Stillness for good."
     ),
     "can_you_help": "Two roots drink from the same soil -- could your Spore-Pods reinforce our fleet?",
@@ -439,7 +439,7 @@ SUPOX_WAVE3 = {
     ),
     "DONT_NEED": (
         "Your fleet manifest is already bursting with loyal escorts, friend!\n"
-        "We'll keep our spare Spore-Pods guarding Spore-Heart until you have room in your formation."
+        "We'll keep our spare Spore-Pods guarding Cunning I until you have room in your formation."
     ),
     "HAVE_4_SHIPS": (
         "Our roots agree! Four fresh Mycelid Spore-Pods are lifting off the canopy to join your fleet right now!"

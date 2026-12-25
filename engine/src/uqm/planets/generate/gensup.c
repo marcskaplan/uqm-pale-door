@@ -117,28 +117,32 @@ static bool
 GenerateSupox_generateOrbital (SOLARSYS_STATE *solarSys,
 		PLANET_DESC *world)
 {
-	/* Pale Drift v0.27: While Cunning is hushed under the Stillness, Spore-Heart is
-	 * physically sealed beneath an impenetrable frost-veil. On first approach (or once
-	 * carrying a Living Resonance key), the lone Mycelid Refugee Pod outside the veil
-	 * hails you; if still hushed afterward, you drop into Spore-Heart's locked orbital
-	 * view where scanning and landing are physically blocked. Moon I-a also hosts the
-	 * Refugee Pod so you can re-hail them anytime! */
+	/* Pale Drift v0.27: While Cunning is hushed under the Stillness, Cunning I is
+	 * completely sealed beneath an impenetrable frost-veil and NO aliens appear at
+	 * the planet. If the player returns carrying a Living Resonance key, the ship's
+	 * computer offers to shatter the frost-veil; ONLY AFTER the ice breaks and the
+	 * sun rekindles do the freed Mycelids emerge and hail you! */
 	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
 	{
 		BOOLEAN isHome = matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET);
-		BOOLEAN isRefugeeMoon = matchWorld (solarSys, world, MATCH_PBYTE, 0);
+		int method = isHome ? PD14_GetMycelidRescueMethod () : PD14_RESCUE_NONE;
 
-		if (isRefugeeMoon || (isHome && (GET_GAME_STATE (SUPOX_HOME_VISITS) == 0
-				|| PD14_GetMycelidRescueMethod () != PD14_RESCUE_NONE)))
+		if (isHome && method != PD14_RESCUE_NONE
+				&& PD14_PromptShatterFrostVeil (method))
 		{
-			if (StartSphereTracking (SUPOX_SHIP))
+			PD14_ShowMycelidLiberation (method);
+			PD14_FreeMycelidChorus (method);
+			g_pd14_just_freed_mycelid = TRUE;
+
+			if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
 			{
 				NotifyOthers (SUPOX_SHIP, IPNL_ALL_CLEAR);
 				PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
 				ReinitQueue (&GLOBAL (ip_group_q));
 				assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
 
-				CloneShipFragment (SUPOX_SHIP, &GLOBAL (npc_built_ship_q), 1);
+				CloneShipFragment (SUPOX_SHIP, &GLOBAL (npc_built_ship_q),
+						INFINITE_FLEET);
 
 				GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
 				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
@@ -150,16 +154,11 @@ GenerateSupox_generateOrbital (SOLARSYS_STATE *solarSys,
 					ReinitQueue (&GLOBAL (npc_built_ship_q));
 					GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
 				}
-
-				/* If the player just shattered the Stillness or visited the refugee moon,
-				 * return straight to IP space so the newly rekindled green sun appears! */
-				if (isRefugeeMoon || PD14_IsMycelidFreed ()
-						|| (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
-					return true;
 			}
+			return true;
 		}
 
-		/* Fall through into locked orbital display of the frost-veiled world */
+		/* Sealed & silent: drop directly into the locked Frost-Veil orbital display */
 		GenerateDefault_generateOrbital (solarSys, world);
 		return true;
 	}

@@ -594,7 +594,7 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 	else if (requiems >= 2 && (fac == PD15_FAC_SUPOX || fac == PD15_FAC_KOHRAH))
 		msg = (fac == PD15_FAC_KOHRAH)
 			? "You carry Black-Box Requiems from our quieted stars. Why wake sleeping songs when frost already gave them rest?"
-			: "Bright songs hum within your hold, Requiem voices brave and bold! Bring them home to Spore-Heart's glade, so no lost world shall ever fade.";
+			: "Bright songs hum within your hold, Requiem voices brave and bold! Bring them home to Cunning's glade, so no lost world shall ever fade.";
 	else if (PD8_IsStealthHull () && fac == PD15_FAC_URQUAN)
 		msg = "Your hull enters our perimeter almost unheard -- low Echo, clean drive. An Iron Penitent respects discipline over bravado.";
 	else if (PD5_GetEchoLevel () >= 8 && fac == PD15_FAC_UMGAH)

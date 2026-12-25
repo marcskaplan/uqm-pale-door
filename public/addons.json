@@ -13,9 +13,9 @@
     "id": "pale-door",
     "name": "Beyond the Pale Door v0.27 \u2014 World Bible, Gossip Network, Krell Rumor Market, 5 Lore Trails & 36 Frontier POIs",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=41",
-    "packVersion": 41,
-    "sizeBytes": 16271710,
+    "url": "/assets/pale-door.uqm?v=42",
+    "packVersion": 42,
+    "sizeBytes": 16271705,
     "required": true
   },
   "hdBasePack": {
@@ -40,9 +40,9 @@
     "id": "pale-door-voices",
     "name": "Beyond the Pale Door v0.27 \u2014 19-Race Neural AI Spoken Voice Pack (+ Gossip, Rumors & Tally)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=20",
-    "packVersion": 20,
-    "sizeBytes": 57035835,
+    "url": "/assets/pale-door-voices.uqm?v=21",
+    "packVersion": 21,
+    "sizeBytes": 56834094,
     "required": false
   },
   "addons": [

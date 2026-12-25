@@ -182,7 +182,7 @@ ExitConversation (RESPONSE_REF R)
 				else if (!PD14_IsMycelidFreed ())
 				{
 					SpliceTrack (NULL,
-							"\nCantor Sola grips the console: 'Now that our Harmonic Core rings true, carry this chord straight to Cunning (570.8 : 460.4)! Our oldest partners -- the Mycelid Chorus -- went dim under the Stillness before you arrived. Break the frost-hush over Spore-Heart and bring their green sun back!'",
+							"\nCantor Sola grips the console: 'Now that our Harmonic Core rings true, carry this chord straight to Cunning (570.8 : 460.4)! Our oldest partners -- the Mycelid Chorus -- froze under the Stillness before you arrived. Shatter the frost-veil over their world and bring their green sun back!'",
 							NULL, NULL);
 				}
 			}

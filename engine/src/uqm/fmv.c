@@ -282,7 +282,7 @@ ep_render_frame (const PD12EpilogueState *pES)
 		if (PD14_IsMycelidFreed ())
 		{
 			snprintf (lineBuf, sizeof lineBuf,
-					"Freed via %s -- Spore-Heart blooms!",
+					"Freed via %s -- Cunning I blooms!",
 					PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ()));
 			ep_draw_row (94, "CUNNING & THE MYCELID CHORUS:", lineBuf, colCyan, colGreen);
 		}

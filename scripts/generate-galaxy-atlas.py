@@ -119,7 +119,7 @@ PLOT_META = {
     36: ("plot",    "Veshari Bell-Spire",    "Veshari Conclave — Harmonic Core",
          "Home of the crystalline Veshari bell-makers guarding the Harmonic Core.",
          "Main Objective · Harmonic Core"),
-    37: ("faction", "Mycelid Spore-Heart (Hushed)", "Mycelid Chorus — Hushed by Stillness",
+    37: ("faction", "Mycelid Homeworld (Frozen)", "Mycelid Chorus — Frozen by Stillness",
          "Starts visibly dimmed beneath a Stillness frost-veil! Break the hush from orbit with any living resonance (Taalo Stone, Veshari Harmonic Chord, Inverted Static Lullaby, or 2+ Requiems) to rekindle Cunning's green sun.",
          "Rescue Quest · Fleet Ally & -1 Echo"),
     38: ("faction", "Exile Wing-Clans",      "Frontier Wing-Clans",

@@ -214,7 +214,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     441: "The Source",
     442: "Spathi Refuge",
     443: "Bell-Spire",
-    444: "Spore-Heart",
+    444: "Cunning I",
     445: "Korrak Prime",
     446: "Krell's Depot",
     447: "Echo Vault",

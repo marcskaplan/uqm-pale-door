@@ -1331,7 +1331,7 @@ Spathi Refuge
 Bell-Spire
 
 #(Gaia)
-Spore-Heart
+Cunning I
 
 #(Fahz)
 Korrak Prime

@@ -19,7 +19,7 @@ until the Veshari bells ring clear, a winter hush hangs far too near.
 #(HOSTILE_SPACE_HELLO_1)	supox-004.ogg
 Ash-bringers darkening our <% comm.getColor("green", "supox") %> sky,
 who scorch the root and let songs die!
-Turn back your prow from Spore-Heart's lane, or meet our storm of thorny rain!
+Turn back your prow from Cunning's lane, or meet our storm of thorny rain!
 
 #(HOSTILE_SPACE_HELLO_2)	supox-005.ogg
 Cold metal cutters, harsh and proud, who wrap our memory-grove in shroud!

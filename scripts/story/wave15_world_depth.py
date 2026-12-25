@@ -253,7 +253,7 @@ WAVE15_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "HOSTILE_SPACE_HELLO_1": (
             "Ash-bringers darkening our <% comm.getColor(\"green\", \"supox\") %> sky,\n"
             "who scorch the root and let songs die!\n"
-            "Turn back your prow from Spore-Heart's lane, or meet our storm of thorny rain!"
+            "Turn back your prow from Cunning's lane, or meet our storm of thorny rain!"
         ),
         "HOSTILE_SPACE_HELLO_2": (
             "Cold metal cutters, harsh and proud, who wrap our memory-grove in shroud!\n"

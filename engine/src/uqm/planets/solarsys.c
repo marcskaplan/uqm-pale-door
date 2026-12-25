@@ -2309,7 +2309,7 @@ ResetSolarSys (void)
 	/* Pale Drift v0.26: Hushed Mycelid homeworld distress whisper vs. [STATIC] phantom hail */
 	if (CurStarDescPtr && PD14_IsHushedHomeworld (CurStarDescPtr))
 	{
-		DrawSISMessage ("CUNNING: SPORE-HEART FROZEN");
+		DrawSISMessage ("CUNNING: WORLD FROZEN");
 		DrawStatusMessage ("HUSHED WORLD");
 	}
 	else if (CurStarDescPtr && PD5_IsStarDimmedBySilence (CurStarDescPtr))

@@ -1473,7 +1473,9 @@ extern int PD14_GetMycelidRescueMethod (void);
 extern int PD14_GetMycelidFreedMethod (void);
 extern const char *PD14_GetMycelidRescueLabel (int method);
 extern BOOLEAN PD14_FreeMycelidChorus (int method);
+extern BOOLEAN PD14_PromptShatterFrostVeil (int method);
 extern void PD14_ShowMycelidLiberation (int method);
+extern BOOLEAN g_pd14_just_freed_mycelid;
 
 #if defined(__cplusplus)
 }
