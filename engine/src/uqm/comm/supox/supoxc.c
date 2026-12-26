@@ -214,6 +214,14 @@ AlliedHome (RESPONSE_REF R)
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_add.ogg", detail);
 		}
 	}
+	else if (R == (RESPONSE_REF)0x7473)
+	{
+		PD16_SET (PD16_TRAIL4_DELIVERED);
+		DeltaSISGauges (0, 0, 1800);
+		DrawSISMessage ("HOLLOWED LETTERS PLANTED (+1800 RU, -1 ECHO)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail4_moss_child.ogg",
+				"Four folded pages from a darkened sky, where one small whisper kept the frost awry! Our Canopy drinks every word with grace, and plants her brother's name in sunlit space! Your hull's loud Echo softens down by one, and eighteen hundred RU shines like noon-day sun -- the Hollowed child shall never fade away, her story blooms in Cunning's glade today!");
+	}
 	else if (EXTENDED && PLAYER_SAID (R, give_info))
 	{
 		NPCPhrase (GOOD_HINTS);
@@ -222,6 +230,12 @@ AlliedHome (RESPONSE_REF R)
 	}
 	SET_GAME_STATE (SUPOX_WAR_NEWS, News);
 
+	if (PD15_IsTrailComplete (4) && !PD16_HAS (PD16_TRAIL4_DELIVERED))
+	{
+		static UNICODE pd16_lbl_t4_moss[] =
+				"Deliver the Hollowed Child's four letters to the Mycelid Canopy (Trail 4).";
+		DoResponsePhrase ((RESPONSE_REF)0x7473, AlliedHome, pd16_lbl_t4_moss);
+	}
 	if (PD13_GetRequiemsUndelivered () > 0)
 	{
 		static UNICODE pd13_req_allied[128];

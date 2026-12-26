@@ -994,6 +994,8 @@ START_GAME_STATE
 	/* Pale Drift v0.27.2 Per-Topic Gossip Heard Bitmask (56 topics, rev 11) */
 	ADD_GAME_STATE (PD15_GOSSIP_LO, 32)
 	ADD_GAME_STATE (PD15_GOSSIP_HI, 24)
+	/* Pale Drift v0.28 Echoes of the Frontier: Trail Payoffs, Hollowed, Kesh, Vael-Orr & Bosses (rev 12) */
+	ADD_GAME_STATE (PD16_FLAGS, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 
@@ -1485,6 +1487,50 @@ extern BOOLEAN PD14_FreeMycelidChorus (int method);
 extern BOOLEAN PD14_PromptShatterFrostVeil (int method);
 extern void PD14_ShowMycelidLiberation (int method);
 extern BOOLEAN g_pd14_just_freed_mycelid;
+
+/* Pale Drift v0.28 ("Echoes of the Frontier") — 32-bit PD16_FLAGS (Savegame Rev 12) */
+#define PD16_TRAIL1_KRAG          (1u << 0)  /* Concord of Five Lamps: Krag signed border truce */
+#define PD16_TRAIL1_SOLA          (1u << 1)  /* Concord of Five Lamps: Cantor Sola ratified border truce */
+#define PD16_TRAIL2_VAELORR       (1u << 2)  /* Precursor Surveyor's Diary: Vael-Orr remembered Orin */
+#define PD16_TRAIL3_KAEL          (1u << 3)  /* Penitent Deserter: Told Warden Kael Vorn's refugees survived */
+#define PD16_TRAIL4_DELIVERED     (1u << 4)  /* Hollowed Child's Letters: Delivered to Moss or Vael-Orr */
+#define PD16_TRAIL5_LALEEL        (1u << 5)  /* Watchman's Notes: Confronted Laleel gently about 44-Null & Lira */
+#define PD16_VAELORR_REFL_SHIFT   6u         /* 2 bits: 0=none, 1=rain, 2=music, 3=courage */
+#define PD16_VAELORR_REFL_MASK    (3u << PD16_VAELORR_REFL_SHIFT)
+#define PD16_VAELORR_CHORD_SHIFT  8u         /* 2 bits: 0=none, 1=remembrance, 2=apology, 3=quiet_promise */
+#define PD16_VAELORR_CHORD_MASK   (3u << PD16_VAELORR_CHORD_SHIFT)
+#define PD16_KORRATH_REUNION      (1u << 10) /* Korrath post-Reunion Stone Blessing received */
+#define PD16_TALLY_BEACON         (1u << 11) /* Tally Concord Transit Beacon & +1200 RU rebate awarded */
+#define PD16_HOLLOWED_SHIFT       12u        /* 2 bits: 0=unmet, 1=left_hidden, 2=supplied, 3=evacuated */
+#define PD16_HOLLOWED_MASK        (3u << PD16_HOLLOWED_SHIFT)
+#define PD16_KESH_SHIFT           14u        /* 2 bits: 0=unmet, 1=fought_won, 2=bought_requiem, 3=truce */
+#define PD16_KESH_MASK            (3u << PD16_KESH_SHIFT)
+#define PD16_ECHO_HUNTER_SEEN     (1u << 16) /* TrueSpace Echo>=6 Stillness Hunter lock-on triggered */
+#define PD16_TETHER_ALPHA_MECH    (1u << 17) /* Saw Tether Alpha Phase-Ambush mechanic */
+#define PD16_TETHER_BETA_MECH     (1u << 18) /* Saw Tether Beta Gravity-Well mechanic */
+#define PD16_TETHER_GAMMA_MECH    (1u << 19) /* Saw Tether Gamma Harmonic Shield cracked by Mirror */
+#define PD16_HOLLOWED_LANTERN_ACK (1u << 20) /* Laleel acknowledged evacuated Hollowed families */
+
+#define PD16_HOLLOWED_UNMET       0
+#define PD16_HOLLOWED_HIDDEN      1
+#define PD16_HOLLOWED_SUPPLIED    2
+#define PD16_HOLLOWED_EVACUATED   3
+
+#define PD16_KESH_UNMET           0
+#define PD16_KESH_FOUGHT_WON      1
+#define PD16_KESH_BOUGHT          2
+#define PD16_KESH_TRUCE           3
+
+#define PD16_HAS(flag)            ((GET_GAME_STATE (PD16_FLAGS) & (flag)) != 0u)
+#define PD16_SET(flag)            SET_GAME_STATE (PD16_FLAGS, GET_GAME_STATE (PD16_FLAGS) | (flag))
+#define PD16_CLR(flag)            SET_GAME_STATE (PD16_FLAGS, GET_GAME_STATE (PD16_FLAGS) & ~(flag))
+#define PD16_GET_FIELD(sh, mask)  ((int)((GET_GAME_STATE (PD16_FLAGS) & (mask)) >> (sh)))
+#define PD16_SET_FIELD(sh, mask, val) \
+	SET_GAME_STATE (PD16_FLAGS, (GET_GAME_STATE (PD16_FLAGS) & ~(mask)) | (((DWORD)(val) << (sh)) & (mask)))
+
+/* Active Under-Space Tether boss mechanic ID (0=none, 1=Alpha, 2=Beta, 3=Gamma) */
+extern int PD16_GetActiveTetherBossId (void);
+extern void PD16_SetActiveTetherBossId (int id);
 
 #if defined(__cplusplus)
 }

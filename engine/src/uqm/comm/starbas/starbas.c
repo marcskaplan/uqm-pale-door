@@ -33,6 +33,7 @@
 #include "uqm/nameref.h"
 #include "uqm/controls.h"
 #include "uqm/pd9_wonders.h"
+#include "uqm/pd15_world_depth.h"
 #include "libs/sound/trackplayer.h"
 #include <stdio.h>
 
@@ -1664,6 +1665,22 @@ NormalStarbase (RESPONSE_REF R)
 			DeltaSISGauges (0, 0, 3000);
 		}
 	}
+	else if (R == (RESPONSE_REF)0x7474)
+	{
+		PD16_SET (PD16_TRAIL5_LALEEL);
+		DeltaSISGauges (0, 0, 2000);
+		DrawSISMessage ("ORDER 44-NULL & LIRA CONFESSED (+2000 RU)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail5_laleel_44null.ogg",
+				"Oh... you found all four of my old watchman logs, including young Scout Lira's note inside the skiff at Brightdoor. Yes, Captain -- Order 44-Null was mine. Three centuries ago I turned the Lantern coils down when the First Hush swept past because I was terrified that lighting the whole porch would draw whatever sleeps Below straight onto our doorstep. Lira was braver than her old warden. Thank you for telling me gently... Take 2,000 RU from my private stores, and let us keep the porch light honest from now on.");
+	}
+	else if (R == (RESPONSE_REF)0x7475)
+	{
+		PD16_SET (PD16_HOLLOWED_LANTERN_ACK);
+		DeltaSISGauges (0, 0, 2200);
+		DrawSISMessage ("HOLLOWED FAMILIES WELCOMED (+2200 RU)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/laleel_hollowed_ack.ogg",
+				"Goodness gracious -- forty-two Hollowed families stepping off your boarding ramp with copper kettles and frost-pressed wildflower jars! We have already opened Bay Four, warmed the tea boilers, and turned the nursery lamps all the way up. Take 2,200 RU for the fuel and kindness, Captain -- The Lantern feels like a real home again!");
+	}
 	else if (PLAYER_SAID (R, new_devices))
 		DiscussDevices (TRUE);
 	else if (PLAYER_SAID (R, repeat_bulletins))
@@ -1724,6 +1741,19 @@ NormalStarbase (RESPONSE_REF R)
 		}
 	}
 
+	if (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) == PD16_HOLLOWED_EVACUATED
+			&& !PD16_HAS (PD16_HOLLOWED_LANTERN_ACK))
+	{
+		static UNICODE pd16_lbl_hol_ack[] =
+				"Caretaker Laleel -- forty-two Hollowed families from a dimmed star need warm shelter!";
+		DoResponsePhrase ((RESPONSE_REF)0x7475, NormalStarbase, pd16_lbl_hol_ack);
+	}
+	if (PD15_IsTrailComplete (5) && !PD16_HAS (PD16_TRAIL5_LALEEL))
+	{
+		static UNICODE pd16_lbl_t5_sb[] =
+				"Caretaker Laleel -- I read all four Watchman's Notes, including Order 44-Null and Scout Lira (Trail 5).";
+		DoResponsePhrase ((RESPONSE_REF)0x7474, NormalStarbase, pd16_lbl_t5_sb);
+	}
 	if (PD8_HAS (PD8_KRELL_RELIC) && !PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
 		Response (aliens_on_earth, NormalStarbase);
 	if (GLOBAL_SIS (TotalElementMass))

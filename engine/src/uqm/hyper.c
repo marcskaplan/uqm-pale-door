@@ -47,6 +47,7 @@
 #include "libs/log.h"
 #include "util.h"
 #include "pd9_wonders.h"
+#include "pd5_testbridge.h"
 
 #define XOFFS ((RADAR_SCAN_WIDTH + (UNIT_SCREEN_WIDTH << 2)) >> 1)
 #define YOFFS ((RADAR_SCAN_HEIGHT + (UNIT_SCREEN_HEIGHT << 2)) >> 1)
@@ -2003,6 +2004,58 @@ SeedUniverse (void)
 			const char *whisper = PD5_CheckHyperSpaceEcho ();
 			if (whisper)
 				DrawStatusMessage (whisper);
+		}
+		/* Pale Drift v0.28: Active TrueSpace Stillness Echo Hunter Patrols when Echo >= 6!
+		 * Low-Echo Stealth hulls (Echo <= 3) fly completely unseen by Stillness Hunters. */
+		{
+			static COUNT tsHunterCooldown = 0;
+			int echo = PD5_GetEchoLevel ();
+			if (tsHunterCooldown > 0)
+				--tsHunterCooldown;
+			if (echo >= 6 && tsHunterCooldown == 0 && !pd5_test_is_enabled ()
+					&& CountLinks (&GLOBAL (encounter_q)) < 2)
+			{
+				SDWORD sdx = (SDWORD)universe.x - (SDWORD)star_array[0].star_pt.x;
+				SDWORD sdy = (SDWORD)universe.y - (SDWORD)star_array[0].star_pt.y;
+				if (sdx * sdx + sdy * sdy > 750L * 750L)
+				{
+					COUNT spawnMod = (COUNT)(echo >= 9 ? 240 : (540 - (echo - 6) * 80));
+					if (((COUNT)TFB_Random () % spawnMod) == 0)
+					{
+						HENCOUNTER hEnc = AllocEncounter ();
+						if (hEnc)
+						{
+							ENCOUNTER *EPtr;
+							COORD dx = ((TFB_Random () & 1) ? 260 : -260);
+							COORD dy = ((TFB_Random () & 2) ? 260 : -260);
+							LockEncounter (hEnc, &EPtr);
+							memset (EPtr, 0, sizeof (*EPtr));
+							EPtr->origin.x = universe.x + dx;
+							EPtr->origin.y = universe.y + dy;
+							EPtr->log_x = UNIVERSE_TO_LOGX (EPtr->origin.x);
+							EPtr->log_y = UNIVERSE_TO_LOGY (EPtr->origin.y);
+							EPtr->radius = 1200;
+							EPtr->flags = 0;
+							EPtr->race_id = BLACK_URQUAN_SHIP;
+							EPtr->num_ships = (echo >= 9) ? 2 : 1;
+							EPtr->ShipList[0].race_id = BLACK_URQUAN_SHIP;
+							EPtr->ShipList[0].crew_level = 18;
+							EPtr->ShipList[0].max_crew = 18;
+							if (EPtr->num_ships > 1)
+							{
+								EPtr->ShipList[1].race_id = BLACK_URQUAN_SHIP;
+								EPtr->ShipList[1].crew_level = 14;
+								EPtr->ShipList[1].max_crew = 14;
+							}
+							UnlockEncounter (hEnc);
+							PutEncounter (hEnc);
+							PD16_SET (PD16_ECHO_HUNTER_SEEN);
+							tsHunterCooldown = 600;
+							DrawSISMessage ("ECHO >= 6: STILLNESS HUNTER LOCKED ON!");
+						}
+					}
+				}
+			}
 		}
 	}
 	else if (PD5_HAS (PD5_IN_UNDERSPACE))

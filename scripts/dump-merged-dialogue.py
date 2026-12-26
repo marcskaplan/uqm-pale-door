@@ -28,6 +28,7 @@ def load_merged_dialogues() -> dict[str, list[tuple[str, str, bool]]]:
         wave11_mirror_taalo_precursor,
         wave12_canon_pass,
         wave15_world_depth,
+        wave16_echoes,
     )
 
     all_override_dicts = {
@@ -77,6 +78,8 @@ def load_merged_dialogues() -> dict[str, list[tuple[str, str, bool]]]:
                 for k_tag, extra_txt in wave15_world_depth.WAVE15_DIALOGUE_APPEND[dict_name].items():
                     if k_tag in overrides:
                         overrides[k_tag] = overrides[k_tag].rstrip() + extra_txt
+            if dict_name in wave16_echoes.WAVE16_DIALOGUE_OVERLAYS:
+                overrides.update(wave16_echoes.WAVE16_DIALOGUE_OVERLAYS[dict_name])
             raw = z.read(rel_path).decode("utf-8")
             parts = re.split(r"(?m)^#\(([^)]+)\)(?:[^\n]*)?$", raw)
             entries: list[tuple[str, str, bool]] = []

@@ -546,6 +546,12 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         for cname, ctxt in supox_hush.items():
             pd15_clips.append(("supox", cname, ctxt))
 
+        # Pale Drift v0.28: Vael-Orr reflections/chord, Korrath post-Reunion, Tally beacon/Q&A,
+        # all 5 Lore Trail payoffs, and The Hollowed & Kesh Salvage living encounters!
+        from story import wave16_echoes as w16
+        for voice_race, cname, ctxt in w16.PD16_INTERACTIVE_CLIPS:
+            pd15_clips.append((voice_race, cname, ctxt))
+
     total_clips = len(unique_clips) + len(pd15_clips)
     print(
         f"Synthesizing Neural AI Voices for {len(races)} Pale Drift factions "

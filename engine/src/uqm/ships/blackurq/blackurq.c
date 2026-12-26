@@ -21,6 +21,8 @@
 #include "resinst.h"
 
 #include "uqm/globdata.h"
+#include "uqm/colors.h"
+#include "uqm/sis.h"
 
 // Core characteristics (Stillness Void-Shard: sleeker, faster obsidian predator)
 #define MAX_CREW 36
@@ -637,10 +639,17 @@ black_urquan_postprocess (ELEMENT *ElementPtr)
 	}
 }
 
+static COUNT g_pd16_tether_ticks = 0;
+static COUNT g_pd16_tether_prev_crew = 0;
+static COUNT g_pd16_gamma_hits = 0;
+static COUNT g_pd16_alpha_flash = 0;
+static BOOLEAN g_pd16_gamma_broken = FALSE;
+
 static void
 black_urquan_preprocess (ELEMENT *ElementPtr)
 {
 	STARSHIP *StarShipPtr;
+	int bossId = PD16_GetActiveTetherBossId ();
 
 	GetElementStarShip (ElementPtr, &StarShipPtr);
 			/* no spinning disks */
@@ -649,12 +658,138 @@ black_urquan_preprocess (ELEMENT *ElementPtr)
 			&& (StarShipPtr->cur_status_flags
 			& StarShipPtr->old_status_flags & WEAPON))
 		++StarShipPtr->weapon_counter;
+
+	/* Pale Drift v0.28: 3 Distinct Abyssal Tether Boss Mechanics in Under-Space! */
+	if (bossId >= 1 && bossId <= 3 && ElementPtr->playerNr == NPC_PLAYER_NUM
+			&& ElementPtr->crew_level > 0)
+	{
+		++g_pd16_tether_ticks;
+
+		if (bossId == 1)
+		{
+			/* TETHER ALPHA: Phase-Ambush Flank Teleport */
+			if (g_pd16_alpha_flash > 0)
+			{
+				--g_pd16_alpha_flash;
+				SetPrimType (&DisplayArray[ElementPtr->PrimIndex],
+						(g_pd16_alpha_flash > 0 && (g_pd16_alpha_flash & 1))
+						? STAMPFILL_PRIM : STAMP_PRIM);
+				if (g_pd16_alpha_flash > 0)
+					SetPrimColor (&DisplayArray[ElementPtr->PrimIndex],
+							BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+			}
+			if (g_pd16_tether_ticks == 75 || (g_pd16_tether_ticks % 145) == 0)
+			{
+				HELEMENT hObj, hNext;
+				for (hObj = GetHeadElement (); hObj; hObj = hNext)
+				{
+					ELEMENT *ObjPtr;
+					LockElement (hObj, &ObjPtr);
+					hNext = GetSuccElement (ObjPtr);
+					if ((ObjPtr->state_flags & PLAYER_SHIP)
+							&& !elementsOfSamePlayer (ObjPtr, ElementPtr))
+					{
+						SDWORD ox = ((TFB_Random () & 1) ? 1 : -1) * DISPLAY_TO_WORLD (RES_SCALE (115));
+						SDWORD oy = ((TFB_Random () & 2) ? 1 : -1) * DISPLAY_TO_WORLD (RES_SCALE (115));
+						ElementPtr->next.location.x = WRAP_X (ObjPtr->current.location.x + ox);
+						ElementPtr->next.location.y = WRAP_Y (ObjPtr->current.location.y + oy);
+						ElementPtr->state_flags |= CHANGING;
+						g_pd16_alpha_flash = 12;
+						PD16_SET (PD16_TETHER_ALPHA_MECH);
+						DrawSISMessage ("TETHER ALPHA: PHASE-AMBUSH FLANK!");
+						UnlockElement (hObj);
+						break;
+					}
+					UnlockElement (hObj);
+				}
+			}
+		}
+		else if (bossId == 2)
+		{
+			/* TETHER BETA: Pulsing Abyssal Gravity Well + Void Shock Ring */
+			COUNT phase = g_pd16_tether_ticks % 140;
+			if (phase == 60)
+			{
+				spawn_rift_plasma_burst (ElementPtr);
+				PD16_SET (PD16_TETHER_BETA_MECH);
+				DrawSISMessage ("TETHER BETA: ABYSSAL GRAVITY WELL!");
+			}
+			if (phase >= 60 && phase < 95)
+			{
+				HELEMENT hObj, hNext;
+				for (hObj = GetHeadElement (); hObj; hObj = hNext)
+				{
+					ELEMENT *ObjPtr;
+					LockElement (hObj, &ObjPtr);
+					hNext = GetSuccElement (ObjPtr);
+					if ((ObjPtr->state_flags & PLAYER_SHIP)
+							&& !elementsOfSamePlayer (ObjPtr, ElementPtr))
+					{
+						SIZE dx = WRAP_DELTA_X (ElementPtr->current.location.x - ObjPtr->current.location.x);
+						SIZE dy = WRAP_DELTA_Y (ElementPtr->current.location.y - ObjPtr->current.location.y);
+						COUNT ang = ARCTAN (dx, dy);
+						SIZE pull = WORLD_TO_VELOCITY (RES_SCALE (2));
+						DeltaVelocityComponents (&ObjPtr->velocity,
+								COSINE (ang, pull), SINE (ang, pull));
+						UnlockElement (hObj);
+						break;
+					}
+					UnlockElement (hObj);
+				}
+			}
+		}
+		else if (bossId == 3)
+		{
+			/* TETHER GAMMA: Harmonic Ice Shield (halves damage until Mirror Wingman cracks it!) */
+			if (!g_pd16_gamma_broken)
+			{
+				if (g_pd16_tether_prev_crew > ElementPtr->crew_level)
+				{
+					COUNT lost = g_pd16_tether_prev_crew - ElementPtr->crew_level;
+					COUNT restore = lost / 2;
+					if (lost == 1 && (g_pd16_gamma_hits & 1))
+						restore = 1;
+					g_pd16_gamma_hits += lost;
+					if (restore > 0)
+						DeltaCrew (ElementPtr, (SIZE)restore);
+				}
+				g_pd16_tether_prev_crew = ElementPtr->crew_level;
+
+				SetPrimType (&DisplayArray[ElementPtr->PrimIndex],
+						((g_pd16_tether_ticks & 3) == 0) ? STAMPFILL_PRIM : STAMP_PRIM);
+				if ((g_pd16_tether_ticks & 3) == 0)
+					SetPrimColor (&DisplayArray[ElementPtr->PrimIndex],
+							BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+
+				if (PD11_HasMirrorWingman () && g_pd16_tether_ticks >= 85)
+				{
+					g_pd16_gamma_broken = TRUE;
+					SetPrimType (&DisplayArray[ElementPtr->PrimIndex], STAMP_PRIM);
+					PD16_SET (PD16_TETHER_GAMMA_MECH);
+					DrawSISMessage ("MIRROR WINGMAN: GAMMA SHIELD CRACKED!");
+				}
+				else if (g_pd16_gamma_hits >= 14)
+				{
+					g_pd16_gamma_broken = TRUE;
+					SetPrimType (&DisplayArray[ElementPtr->PrimIndex], STAMP_PRIM);
+					PD16_SET (PD16_TETHER_GAMMA_MECH);
+					DrawSISMessage ("TETHER GAMMA: HARMONIC SHELL FRACTURED!");
+				}
+			}
+		}
+	}
 }
 
 RACE_DESC*
 init_black_urquan (void)
 {
 	RACE_DESC *RaceDescPtr;
+
+	g_pd16_tether_ticks = 0;
+	g_pd16_tether_prev_crew = MAX_CREW;
+	g_pd16_gamma_hits = 0;
+	g_pd16_alpha_flash = 0;
+	g_pd16_gamma_broken = FALSE;
 
 	if (IS_HD) {
 		black_urquan_desc.characteristics.max_thrust = RES_SCALE (MAX_THRUST);

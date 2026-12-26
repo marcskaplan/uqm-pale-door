@@ -1342,6 +1342,10 @@ PD5_GetEchoLevel (void)
 		echo -= 1; /* Freeing the Mycelid Chorus of Cunning grants permanent Canopy Blessing (-1 Echo) */
 	if (PD13_HasChorusResonance ())
 		echo -= 1; /* Mycelid Chorus Resonance (3+ delivered Requiems) calms hull harmonics */
+	if (PD16_HAS (PD16_TRAIL4_DELIVERED))
+		echo -= 1; /* Hollowed Child's Letters kept in Canopy or Vael-Orr's astrolabe (-1 Echo) */
+	if (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) == PD16_HOLLOWED_HIDDEN)
+		echo -= 1; /* Hollowed quiet-lane chart reduces hull Echo by 1 */
 	scars = PD13_GetStrippedStarsCount ();
 	if (scars > 3)
 		scars = 3;

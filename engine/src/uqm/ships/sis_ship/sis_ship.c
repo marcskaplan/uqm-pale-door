@@ -188,6 +188,9 @@ typedef struct
 	BYTE BlasterKind[6];
 	BYTE SpecialFlags;
 	COUNT CloakTicks;
+	COUNT BlinkCooldown;
+	COUNT SurgeTick;
+	COUNT VolleyCount;
 } SIS_DATA;
 
 static void InitWeaponSlots (RACE_DESC *RaceDescPtr,
@@ -710,6 +713,22 @@ spawn_point_defense (ELEMENT *ElementPtr)
 
 		if (PaidFor && SisData)
 		{
+			/* Pale Drift v0.28: Wraith-Drifter Signature Perk — Phase-Blink Micro-Dodge! */
+			if (PD9_GetActiveChassis () == PD9_CHASSIS_WRAITH
+					&& SisData->BlinkCooldown == 0)
+			{
+				COUNT ang = FACING_TO_ANGLE (StarShipPtr->ShipFacing);
+				SIZE dash = WORLD_TO_VELOCITY (RES_SCALE (18));
+				SisData->CloakTicks = (SisData->CloakTicks < 16) ? 16 : SisData->CloakTicks;
+				SisData->BlinkCooldown = 48;
+				ShipPtr->state_flags |= NONSOLID;
+				SetPrimType (&DisplayArray[ShipPtr->PrimIndex], STAMPFILL_PRIM);
+				SetPrimColor (&DisplayArray[ShipPtr->PrimIndex],
+						BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+				DeltaVelocityComponents (&ShipPtr->velocity,
+						COSINE (ang, dash), SINE (ang, dash));
+			}
+
 			if (SisData->SpecialFlags & PD8_SF_PHASE_CLOAK)
 			{
 				SisData->CloakTicks = 35;
@@ -887,6 +906,27 @@ sis_battle_preprocess (ELEMENT *ElementPtr)
 			}
 		}
 		pd9_prev_battle_crew = ElementPtr->crew_level;
+	}
+
+	/* Pale Drift v0.28: Vindicator-Class Keel Harmonic Surge (+2 battery regen below 50% energy) */
+	if (SisData)
+	{
+		if (SisData->BlinkCooldown > 0)
+			--SisData->BlinkCooldown;
+		if (PD9_GetActiveChassis () == PD9_CHASSIS_VANGUARD
+				&& StarShipPtr->RaceDescPtr->ship_info.energy_level * 2
+				< StarShipPtr->RaceDescPtr->ship_info.max_energy)
+		{
+			if (++SisData->SurgeTick >= 12)
+			{
+				SisData->SurgeTick = 0;
+				DeltaEnergy (ElementPtr, 2);
+			}
+		}
+		else
+		{
+			SisData->SurgeTick = 0;
+		}
 	}
 
 	if (SisData && SisData->CloakTicks > 0)
@@ -1163,6 +1203,50 @@ initialize_blasters (ELEMENT *ShipPtr, HELEMENT BlasterArray[])
 			SetElementStarShip (BlasterPtr, StarShipPtr);
 			UnlockElement (BlasterArray[outCount]);
 			++outCount;
+		}
+	}
+
+	/* Pale Drift v0.28: Prism Sovereign Signature Perk — Beam Refraction Overcharge!
+	 * Every 3rd primary volley refracts twin bonus cyan bolts at +-1 facing angles. */
+	if (outCount > 0 && PD9_GetActiveChassis () == PD9_CHASSIS_PRISM
+			&& StarShipPtr->RaceDescPtr->ship_data.weapon[0])
+	{
+		if (++SisData->VolleyCount >= 3)
+		{
+			static const SBYTE refrOffs[2] = { -1, +1 };
+			int r;
+			SisData->VolleyCount = 0;
+			for (r = 0; r < 2; ++r)
+			{
+				MISSILE_BLOCK rb;
+				HELEMENT hRefr;
+				rb.cx = ShipPtr->next.location.x;
+				rb.cy = ShipPtr->next.location.y;
+				rb.farray = StarShipPtr->RaceDescPtr->ship_data.weapon;
+				rb.face = NORMALIZE_FACING (StarShipPtr->ShipFacing + refrOffs[r]);
+				rb.index = 9;
+				rb.sender = ShipPtr->playerNr;
+				rb.flags = IGNORE_SIMILAR;
+				rb.pixoffs = SIS_VERT_OFFSET;
+				rb.speed = (BLASTER_SPEED_BOOL * 5) / 4;
+				rb.hit_points = 3;
+				rb.damage = 3;
+				rb.life = BLASTER_LIFE + 4;
+				rb.preprocess_func = blaster_preprocess;
+				rb.blast_offs = BLASTER_OFFSET;
+				hRefr = initialize_missile (&rb);
+				if (hRefr)
+				{
+					ELEMENT *RPtr;
+					LockElement (hRefr, &RPtr);
+					RPtr->collision_func = blaster_collision;
+					RPtr->turn_wait = MAKE_BYTE (nt, nt);
+					RPtr->thrust_wait = BLASTER_WEAPON;
+					SetElementStarShip (RPtr, StarShipPtr);
+					UnlockElement (hRefr);
+					PutElement (hRefr);
+				}
+			}
 		}
 	}
 
@@ -1685,6 +1769,15 @@ init_sis (void)
 			if (m > MAX_SHIP_MASS)
 				m = MAX_SHIP_MASS;
 			new_sis_desc.characteristics.ship_mass = (BYTE)m;
+		}
+		if (cinfo->id == PD9_CHASSIS_WRAITH
+				&& new_sis_desc.characteristics.special_energy_cost == 0)
+		{
+			new_sis_desc.characteristics.special_energy_cost = 1;
+		}
+		if (cinfo->id == PD9_CHASSIS_AEGIS)
+		{
+			new_sis_desc.ship_info.max_crew += 10;
 		}
 	}
 	

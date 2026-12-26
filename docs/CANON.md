@@ -59,3 +59,5 @@ The **Dynamic Epilogue** (`Victory()` in `fmv.c`) renders personalized summary c
 3. The Mirror's fate (Living Anchor sacrifice vs. reconciled vs. lost in the loop)
 4. Iron Penitents & Living Taalo reunion status
 5. Drift Coalition allies (Veshari, Mycelids, Androsynth Echoes / Vance, Spathi / Clench, Korrak Syndicate, Caretaker Laleel)
+6. **v0.28 Echoes of the Frontier:** Archon Vael-Orr's shaped Final Stillness Chord (Remembrance / Apology / Quiet Promise) & Field Engineer Orin's Survey Diaries (Trail 2); Stone-Speaker Korrath's post-Reunion blessing & ancient Ur-Quan duets; The Tally's Concord Transit Beacon rebate; Krag–Cantor Sola Concord Border Truce (Trail 1); Brother Vorn's Penitent Deserter vindication (Trail 3); Hollowed Child's Letters kept in Cunning's Canopy or Vael-Orr's astrolabe (Trail 4); Laleel's gentle Order `44-Null` & Scout Lira acknowledgment (Trail 5); and the fates of **The Hollowed** (hidden / supplied / 42 families evacuated to The Lantern's Bay Four) and **Salvage Captain Rask's Kesh Salvage Clans** (defeated in combat / paid / salvage truce).
+

@@ -557,6 +557,14 @@ TradeWorld (RESPONSE_REF R)
 				GLOBAL_SIS (ShipName));
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
+	else if (R == (RESPONSE_REF)0x7470)
+	{
+		PD16_SET (PD16_TRAIL1_KRAG);
+		DeltaSISGauges (0, 0, 1800);
+		DrawSISMessage ("KRAG SIGNED BORDER TRUCE (+1800 RU)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail1_krag_truce.ogg",
+				"Hold everything -- where did you dig up all four unredacted Five-Lamp ledgers?! Look at page nine: the Veshari bells actually paid half my forebears' fuel debt during the Schism, and our barges hauled their bronze castings out of the frost! Fine, fine -- don't look so smug, Orion hero. Stamp my signature on a Korrak-Veshari Border Truce, take 1,800 RU in audit rebates, and haul this parchment to Cantor Sola before I change my mind!");
+	}
 	else if (PLAYER_SAID (R, done_selling))
 		NPCPhrase (OK_DONE_SELLING);
 	else if (PLAYER_SAID (R, done_buying))
@@ -564,6 +572,12 @@ TradeWorld (RESPONSE_REF R)
 	else if (PLAYER_SAID (R, i_will_never_trade_crew))
 		NPCPhrase (YOUR_LOSS);
 
+	if (PD15_IsTrailComplete (1) && !PD16_HAS (PD16_TRAIL1_KRAG))
+	{
+		static UNICODE pd16_lbl_t1_krag[] =
+				"Present all four Concord of Five Lamps logs -- broker a Korrak-Veshari border truce (Trail 1).";
+		DoResponsePhrase ((RESPONSE_REF)0x7470, TradeWorld, pd16_lbl_t1_krag);
+	}
 	if (!PD8_HAS (PD11_MIRROR_CLUE_KRAG))
 	{
 		static UNICODE pd11_lbl_krag[96] =

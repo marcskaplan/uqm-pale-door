@@ -338,6 +338,19 @@ NormalUrquan (RESPONSE_REF R)
 			return;
 		}
 	}
+	else if (R == (RESPONSE_REF)0x7472)
+	{
+		PD16_SET (PD16_TRAIL3_KAEL);
+		DeltaSISGauges (0, 0, 2000);
+		DrawSISMessage ("VORN'S HONOR RESTORED (+2000 RU)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail3_kael_vorn.ogg",
+				"You followed Brother Vorn's trail across four star systems... and his refugee convoy survived? For three centuries our Iron Penitents marked Vorn as an oathbreaker who abandoned the cordon out of cowardice. To hear he spent his last fuel cells guiding stranded colonists safely past the frost to Emberheart... We misjudged a brave Ur-Quan. Take 2,000 RU from our armory and strike Vorn's shame from the ledger. Honor endures in mercy as much as iron.");
+		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		{
+			setSegue (Segue_peace);
+			return;
+		}
+	}
 	else if (PLAYER_SAID (R, i_surrender))
 	{
 		NPCPhrase (DISOBEDIENCE_PUNISHED);
@@ -388,6 +401,12 @@ NormalUrquan (RESPONSE_REF R)
 				snprintf (pd14_lbl_stealth_slip, sizeof pd14_lbl_stealth_slip,
 						"[Stealth Attempt - Echo %d, TOO LOUD] Try to slip past their blockade without Taalo proof.", echo);
 			DoResponsePhrase (PD14_R_STEALTH_SLIP, NormalUrquan, pd14_lbl_stealth_slip);
+		}
+		if (PD15_IsTrailComplete (3) && !PD16_HAS (PD16_TRAIL3_KAEL))
+		{
+			static UNICODE pd16_lbl_t3_kael[] =
+					"Warden Kael -- Brother Vorn's refugee convoy survived and reached Emberheart (Trail 3).";
+			DoResponsePhrase ((RESPONSE_REF)0x7472, NormalUrquan, pd16_lbl_t3_kael);
 		}
 		PD15_OfferGossip (PD15_FAC_URQUAN, NormalUrquan);
 		Response (you_must_surrender, CombatIsInevitable);

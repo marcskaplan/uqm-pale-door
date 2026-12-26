@@ -110,4 +110,12 @@ extern DWORD PD15_GetReactMask (void);
 extern void PD15_RebuildLeadsFromState (void);
 extern void PD15_ResetSessionCounters (void);
 
+/* Pale Drift v0.28: Lore Trail completion helpers & Living Frontier Encounters */
+extern int PD15_GetTrailProgress (int trailId);
+extern BOOLEAN PD15_IsTrailComplete (int trailId);
+extern void PD15_CompleteTrailSites (int trailId);
+extern int PD16_GetTrailsPaidCount (void);
+extern int PD16_RunHollowedEncounter (void);
+extern int PD16_RunKeshEncounter (void);
+
 #endif /* UQM_PD15_WORLD_DEPTH_H_ */

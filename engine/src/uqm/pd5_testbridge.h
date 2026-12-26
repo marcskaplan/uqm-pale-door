@@ -49,6 +49,9 @@ enum
 	PD5_TCMD_WARP_FRONTIER_SITE = 32,    /* a1 = 0..55 Authored Lore Trail or Frontier POI star */
 	PD5_TCMD_SAVE_GAME = 33,             /* a1 = save slot 0..49 (saves real uqmsave.NN to disk) */
 	PD5_TCMD_LOAD_GAME = 34,             /* a1 = save slot 0..49 (wipes session counters & loads uqmsave.NN) */
+	PD5_TCMD_HOLLOWED_ENC = 35,          /* launch voiced The Hollowed living encounter modal */
+	PD5_TCMD_KESH_ENC = 36,              /* launch voiced Kesh Salvage Clans living encounter modal */
+	PD5_TCMD_COMPLETE_TRAILS = 37,       /* a1 = 0 all 5 Lore Trails or 1..5 specific trail */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

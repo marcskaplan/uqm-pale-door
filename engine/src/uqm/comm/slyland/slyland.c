@@ -37,11 +37,14 @@
 #define TALLY_R_ASK_MENU      ((RESPONSE_REF)0x7404)
 #define TALLY_R_LEAVE_PEACE   ((RESPONSE_REF)0x7405)
 #define TALLY_R_DEFY_FIGHT    ((RESPONSE_REF)0x7406)
+#define TALLY_R_BEACON_REBATE ((RESPONSE_REF)0x7407)
 
 #define TALLY_R_Q_WHO         ((RESPONSE_REF)0x7410)
 #define TALLY_R_Q_LATTICE     ((RESPONSE_REF)0x7411)
 #define TALLY_R_Q_KRAG        ((RESPONSE_REF)0x7412)
 #define TALLY_R_Q_HUSH        ((RESPONSE_REF)0x7413)
+#define TALLY_R_Q_HOLLOWED    ((RESPONSE_REF)0x7414)
+#define TALLY_R_Q_KESH        ((RESPONSE_REF)0x7415)
 #define TALLY_R_Q_BACK        ((RESPONSE_REF)0x741F)
 
 static BOOLEAN g_tally_cleared_this_visit = FALSE;
@@ -130,6 +133,8 @@ TallyQuestionMenu (RESPONSE_REF R)
 	static char q1[] = "Why do the Lattice Architects seem so annoyed by your census?";
 	static char q2[] = "Do you really still audit Factor Krag's Korrak Syndicate?";
 	static char q3[] = "What did your census beads record during the First Hush?";
+	static char q4[] = "Who are 'The Hollowed' hiding inside the dimmed frontier stars?";
+	static char q5[] = "Do your patrol ledgers track the Kesh Salvage Clans?";
 	static char qBack[] = "Return to the acoustic audit.";
 
 	if (R == TALLY_R_Q_BACK)
@@ -164,6 +169,18 @@ TallyQuestionMenu (RESPONSE_REF R)
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q3.ogg",
 				"Three centuries ago fourteen outer suns dimmed in a single season. Our beads ticked down fourteen bright lamps and clicked up fourteen cold ones -- plus one stubborn new category we label 'The Hollowed': border families who dimmed their own engines and whispered until the frost sailed past. We keep counting so nobody forgets who stayed behind.");
 	}
+	else if (R == TALLY_R_Q_HOLLOWED)
+	{
+		PD15_GrantKnowledge (PD15_KNOW_FIRST_HUSH | PD15_KNOW_TALLY);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q_hollowed.ogg",
+				"Census Addendum H-14: The Hollowed are frontier colonists whose suns dimmed during the First Hush. Rather than flee into unknown space, they bank their reactors to near-zero and whisper on shortwave bands so the Stillness sails over their rooftops. Approach dimmed systems gently -- they trust quiet hulls and carry Requiems nobody else recorded.");
+	}
+	else if (R == TALLY_R_Q_KESH)
+	{
+		PD15_GrantKnowledge (PD15_KNOW_KESH | PD15_KNOW_CONCORD);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_q_kesh.ogg",
+				"Warrant Docket K-88: Salvage Captain Rask and the Kesh Salvage Clans roam dimmed-star borders stripping Concord black boxes and selling stolen Requiems to the highest bidder. Our brass beads have issued forty-seven cease-and-desist citations, all of which Captain Rask welded onto his bridge bulkhead as trophies!");
+	}
 	else
 	{
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_qopen.ogg",
@@ -177,6 +194,10 @@ TallyQuestionMenu (RESPONSE_REF R)
 		DoResponsePhrase (TALLY_R_Q_KRAG, TallyQuestionMenu, q2);
 	if (PD15_HasKnowledge (PD15_KNOW_FIRST_HUSH))
 		DoResponsePhrase (TALLY_R_Q_HUSH, TallyQuestionMenu, q3);
+	if (PD15_HasKnowledge (PD15_KNOW_FIRST_HUSH) || PD5_GetSilenceCount () >= 1)
+		DoResponsePhrase (TALLY_R_Q_HOLLOWED, TallyQuestionMenu, q4);
+	if (PD15_HasKnowledge (PD15_KNOW_KESH | PD15_KNOW_CONCORD))
+		DoResponsePhrase (TALLY_R_Q_KESH, TallyQuestionMenu, q5);
 	DoResponsePhrase (TALLY_R_Q_BACK, TallyQuestionMenu, qBack);
 }
 
@@ -185,6 +206,7 @@ TallyAuditMenu (RESPONSE_REF R)
 {
 	static char lblStealth[96];
 	static char lblCharter[96];
+	static char lblBeacon[] = "Claim Concord Transit Beacon & Good-Citizen Rebate (+1,200 RU, -1 Strain).";
 	static char lblTariff[96];
 	static char lblAsk[] = "Ask The Tally about its charter and records...";
 	static char lblLeave[] = "Thank you, Auditor -- resuming course across the Drift.";
@@ -222,6 +244,26 @@ TallyAuditMenu (RESPONSE_REF R)
 				tally_ship_name ());
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_charter.ogg", speech);
 	}
+	else if (R == TALLY_R_BEACON_REBATE)
+	{
+		DWORD f13 = GET_GAME_STATE (PD13_FLAGS);
+		int strain = (int)((f13 & PD13_RIFT_STRAIN_MASK) >> PD13_RIFT_STRAIN_SHIFT);
+		if (strain > 0)
+		{
+			--strain;
+			f13 = (f13 & ~PD13_RIFT_STRAIN_MASK) | (((DWORD)strain << PD13_RIFT_STRAIN_SHIFT) & PD13_RIFT_STRAIN_MASK);
+			SET_GAME_STATE (PD13_FLAGS, f13);
+		}
+		PD16_SET (PD16_TALLY_BEACON);
+		SET_GAME_STATE (DESTRUCT_CODE_ON_SHIP, 1);
+		permCleared = TRUE;
+		g_tally_cleared_this_visit = TRUE;
+		DeltaSISGauges (0, 0, 1200);
+		setSegue (Segue_peace);
+		DrawSISMessage ("CONCORD BEACON! +1200 RU, -1 STRAIN");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_beacon_rebate.ogg",
+				"Clicking brass fanfare! Your verified Concord of Five Lamps dossier qualifies your vessel for our five-thousand-year Good-Citizen Rebate! Dispensing one thousand two hundred RU, activating our Concord Transit Beacon to soothe one point of Rift Strain, and stamping your keel in gold ink!");
+	}
 	else if (R == TALLY_R_PAY_TARIFF)
 	{
 		if (GLOBAL_SIS (ResUnits) >= 400)
@@ -252,6 +294,10 @@ TallyAuditMenu (RESPONSE_REF R)
 		snprintf (lblCharter, sizeof lblCharter,
 				"Present Concord Lore Trail credentials for permanent clearance.");
 		DoResponsePhrase (TALLY_R_PASS_CHARTER, TallyAuditMenu, lblCharter);
+	}
+	if ((permCleared || PD15_IsTrailComplete (1)) && !PD16_HAS (PD16_TALLY_BEACON))
+	{
+		DoResponsePhrase (TALLY_R_BEACON_REBATE, TallyAuditMenu, lblBeacon);
 	}
 	if (!g_tally_cleared_this_visit && GLOBAL_SIS (ResUnits) >= 400)
 	{
