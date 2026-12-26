@@ -1238,7 +1238,7 @@ TryFuelAgain:
 				snprintf (bpBuf, sizeof bpBuf,
 						"\nLantern Outfit unlocked (%d of 13):\n%s!",
 						PD8_GetUnlockedKrellTechCount (), bonus);
-				SpliceTrack (NULL, bpBuf, NULL, NULL);
+				PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_tech_unlocked.ogg", bpBuf);
 			}
 		}
 
@@ -1258,7 +1258,7 @@ TryFuelAgain:
 				snprintf (nextBpBuf, sizeof nextBpBuf,
 						"\nBlueprints included (%d Credits):\n%s.",
 						(int)nextTech->price, nextBonus);
-				SpliceTrack (NULL, nextBpBuf, NULL, NULL);
+				PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_tech_preview.ogg", nextBpBuf);
 			}
 		}
 
@@ -1597,7 +1597,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 					"\nSplendid! %d Prism-Diamond World(s) logged -- +%d Credits and +%d Lantern RU wired.%s",
 					sold, cr, ru,
 					gotPrism ? "\nBonus: Prism Sovereign hull blueprint unlocked!" : "");
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_diamond_sold.ogg", detail);
 			DrawSISMessage ("DIAMOND SOLD: +4K RU EACH!");
 		}
 	}
@@ -1616,7 +1616,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 					"\nExtraordinary! %d Obsidian Black World(s) verified -- +%d Credits and +%d Lantern RU wired.%s",
 					sold, cr, ru,
 					gotPrism ? "\nBonus: Prism Sovereign hull blueprint unlocked!" : "");
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_black_sold.ogg", detail);
 			DrawSISMessage ("BLACK WORLD SOLD: +5.5K RU!");
 		}
 	}
@@ -1632,7 +1632,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nConverted 500 Guild Credits into +5,000 Lantern RU.\nCurrent balance: %u RU.",
 					(unsigned)GLOBAL_SIS (ResUnits));
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_exchange_500.ogg", detail);
 			DrawSISMessage ("EXCHANGED: +5,000 RU!");
 		}
 	}
@@ -1648,7 +1648,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nConverted 100 Guild Credits into +1,000 Lantern RU.\nCurrent balance: %u RU.",
 					(unsigned)GLOBAL_SIS (ResUnits));
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_exchange_100.ogg", detail);
 			DrawSISMessage ("EXCHANGED: +1,000 RU!");
 		}
 	}
@@ -1662,7 +1662,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 				PD9_GetBlackFoundCount (),
 				PD9_GetTotalSoldWonders (),
 				(unsigned)GLOBAL_SIS (ResUnits));
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_wonder_ledger.ogg", detail);
 	}
 
 	uDiam = PD9_GetUnsoldDiamondCount ();
@@ -1710,7 +1710,7 @@ DoChassisBay (RESPONSE_REF R)
 		NPCPhrase (OK_BUY_INFO);
 		snprintf (detail, sizeof detail,
 				"\nAny hull schematics you own are decoded in your archive, Captain. Unacquired designs remain sealed until you buy or recover them.");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_bp_inspect.ogg", detail);
 	}
 	else if (R == PD9_R_BUY_WRAITH && !PD9_IsChassisUnlocked (PD9_CHASSIS_WRAITH))
 	{
@@ -1724,7 +1724,7 @@ DoChassisBay (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nWraith-Drifter Blueprint acquired (%d Credits) and decoded in your archive!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
 					PD9_WRAITH_COST_CR);
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_bp_bought_cr.ogg", detail);
 			DrawSISMessage ("BLUEPRINT: WRAITH-DRIFTER!");
 		}
 		else if (GLOBAL_SIS (ResUnits) >= PD9_WRAITH_COST_RU)
@@ -1736,7 +1736,7 @@ DoChassisBay (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nWraith-Drifter Blueprint acquired (%d RU) and decoded in your archive!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
 					PD9_WRAITH_COST_RU);
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_bp_bought_ru.ogg", detail);
 			DrawSISMessage ("BLUEPRINT: WRAITH-DRIFTER!");
 		}
 		else
@@ -1745,7 +1745,7 @@ DoChassisBay (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nYou need %d Guild Credits or %d RU\nfor the sealed stealth hull blueprint.",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_bp_need_funds.ogg", detail);
 		}
 	}
 	else
@@ -1756,7 +1756,7 @@ DoChassisBay (RESPONSE_REF R)
 				"\nActive hull: %s (%d blueprint%s decoded).\nUnpurchased hull schematics remain encrypted until acquired; once decoded, dock at The Lantern to build them.",
 				ci->name, PD9_GetUnlockedChassisCount (),
 				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_bp_menu.ogg", detail);
 	}
 
 	Credit = GetAvailableCredits ();
@@ -1869,7 +1869,7 @@ NatureOfConversation (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nStranger still -- my Deep-Rim ledgers already show a duplicate account under YOUR %s transponder, purchasing frontier charts weeks ahead of schedule!",
 					GLOBAL_SIS (ShipName));
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_signet_clue.ogg", detail);
 		}
 		else if (PLAYER_SAID (R, done_selling))
 		{
@@ -2115,7 +2115,7 @@ DoFirstMeeting (RESPONSE_REF R)
 			snprintf (warn, sizeof warn,
 					"\nBy the way, Captain -- %d frontier trade buoys just flatlined into static on my Bridge ledger.\nMy sensors clock %s at Echo %d/10; loud hulls tear QuasiSpace twice as fast, and dead stars are bad for commerce.",
 					sc, GLOBAL_SIS (ShipName), ec);
-			SpliceTrack (NULL, warn, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_silence_warn.ogg", warn);
 		}
 	}
 	else if (PLAYER_SAID (R, we_are_from_alliance))

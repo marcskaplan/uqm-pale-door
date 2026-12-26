@@ -118,4 +118,12 @@ extern int PD16_GetTrailsPaidCount (void);
 extern int PD16_RunHollowedEncounter (void);
 extern int PD16_RunKeshEncounter (void);
 
+/* Pale Drift v0.29: Discovered Lore Trail & Frontier POI Archive reader for F-key Journal */
+extern int PD15_GetDiscoveredArchiveCount (void);
+extern BOOLEAN PD15_GetDiscoveredArchiveByIndex (int idx,
+		int *outKind, int *outTrailId, int *outChapter,
+		int *outUx10, int *outUy10,
+		const char **outStarName, const char **outTitle,
+		const char **outReportText);
+
 #endif /* UQM_PD15_WORLD_DEPTH_H_ */

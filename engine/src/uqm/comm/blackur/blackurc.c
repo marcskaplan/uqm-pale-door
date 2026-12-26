@@ -478,7 +478,7 @@ Intro (void)
 			{
 				UNICODE line[220];
 				snprintf (line, sizeof line, "\n[WINGMAN COMMS] %s", bark);
-				SpliceTrack (NULL, line, NULL, NULL);
+				PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_mirror_wingman.ogg", line);
 			}
 		}
 		SET_GAME_STATE (KOHR_AH_VISITS, NumVisits);

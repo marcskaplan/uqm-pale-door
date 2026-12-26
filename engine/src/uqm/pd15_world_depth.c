@@ -1557,3 +1557,54 @@ PD16_RunKeshEncounter (void)
 	}
 }
 
+int
+PD15_GetDiscoveredArchiveCount (void)
+{
+	int i, n = 0;
+	for (i = 0; i < PD15_SITE_COUNT; ++i)
+	{
+		if (PD15_IsSiteDiscovered (g_pd15_sites[i].id))
+			++n;
+	}
+	return n;
+}
+
+BOOLEAN
+PD15_GetDiscoveredArchiveByIndex (int idx,
+		int *outKind, int *outTrailId, int *outChapter,
+		int *outUx10, int *outUy10,
+		const char **outStarName, const char **outTitle,
+		const char **outReportText)
+{
+	int pass, i, cur = 0;
+	if (idx < 0)
+		return FALSE;
+	/* Pass 0: Lore Trail logs (kind == 1), Pass 1: Frontier POIs (kind == 2) */
+	for (pass = 0; pass < 2; ++pass)
+	{
+		int wantKind = (pass == 0) ? 1 : 2;
+		for (i = 0; i < PD15_SITE_COUNT; ++i)
+		{
+			if (g_pd15_sites[i].kind != wantKind)
+				continue;
+			if (!PD15_IsSiteDiscovered (g_pd15_sites[i].id))
+				continue;
+			if (cur == idx)
+			{
+				if (outKind) *outKind = g_pd15_sites[i].kind;
+				if (outTrailId) *outTrailId = g_pd15_sites[i].trailId;
+				if (outChapter) *outChapter = g_pd15_sites[i].chapter;
+				if (outUx10) *outUx10 = g_pd15_sites[i].ux10;
+				if (outUy10) *outUy10 = g_pd15_sites[i].uy10;
+				if (outStarName) *outStarName = g_pd15_sites[i].starName;
+				if (outTitle) *outTitle = g_pd15_sites[i].title;
+				if (outReportText) *outReportText = g_pd15_sites[i].reportText;
+				return TRUE;
+			}
+			++cur;
+		}
+	}
+	return FALSE;
+}
+
+

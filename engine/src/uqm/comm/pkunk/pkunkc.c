@@ -954,7 +954,7 @@ PrecursorDialogue (RESPONSE_REF R)
 				PD8_HAS (PD11_TAALO_MET) ? "ATTUNED" : "UNFOUND",
 				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "REUNITED" : "STILL IN PENANCE",
 				PD8_HAS (PD11_MIRROR_ALLIED) ? "SYNCHRONIZED" : "UNRESOLVED");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_vaelorr_threads.ogg", detail);
 		DISABLE_PHRASE (what_about_future);
 	}
 	else if (PLAYER_SAID (R, we_here_to_help))

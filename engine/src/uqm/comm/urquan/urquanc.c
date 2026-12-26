@@ -307,7 +307,7 @@ NormalUrquan (RESPONSE_REF R)
 		NPCPhrase (URQUAN_STORY);
 		snprintf (detail, sizeof detail,
 				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and 3,000 RU from our vault is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_taalo_reunion.ogg", detail);
 		setSegue (Segue_peace);
 		return;
 	}
@@ -323,7 +323,7 @@ NormalUrquan (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\n...Hold weapons, Anchorites. Our lances register only cold drift-slag at Echo %d -- no loud drive dares cross the cordon.\n(Your hushed %s ghosts past the Iron Penitent blockade without firing a shot!)",
 					echo, GLOBAL_SIS (ShipName));
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_stealth_slip.ogg", detail);
 			setSegue (Segue_peace);
 			return;
 		}
@@ -333,7 +333,7 @@ NormalUrquan (RESPONSE_REF R)
 			snprintf (detail, sizeof detail,
 					"\nFoolish human -- %s roars across our scopes at Echo %d! Without living proof that the Taalo endure, or a hull hushed to Echo 3 or less, none pass our cordon alive!",
 					GLOBAL_SIS (ShipName), echo);
-			SpliceTrack (NULL, detail, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_blockade_hostile.ogg", detail);
 			setSegue (Segue_hostile);
 			return;
 		}
@@ -484,7 +484,7 @@ LoserUrquan (RESPONSE_REF R)
 					"\nYou slipped in quiet without even chasing my footprints across the Drift -- and still refused to repeat my mistake!\nSynchronizing phase clocks now. My phase-silver Mirror %s is locking onto your wing for the plunge into Under-Space!",
 					GLOBAL_SIS (ShipName));
 		}
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_mirror_sync.ogg", detail);
 		setSegue (Segue_peace);
 		return;
 	}
@@ -504,7 +504,7 @@ LoserUrquan (RESPONSE_REF R)
 					"\nYou brought the %s in hushed at Echo %d -- and tracked %d of my footprints across the Drift. You're already walking a wiser line than I did.",
 					GLOBAL_SIS (ShipName), PD5_GetEchoLevel (), PD11_GetMirrorClueCount ());
 		}
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_mirror_echo_comment.ogg", detail);
 
 		DISABLE_PHRASE (why_flee);
 	}

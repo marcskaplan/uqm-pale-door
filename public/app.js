@@ -1101,7 +1101,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v60';
+const WASM_BUILD_TAG = 'v61';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -1897,7 +1897,7 @@ function buildVoyageTextSummary(navOverride = null) {
   const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
   const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
   return [
-    `UQM: Beyond the Pale Door (v0.28 · Seed 215908) — Voyage Ledger`,
+    `UQM: Beyond the Pale Door (v0.29 · Seed 215908) — Voyage Ledger`,
     `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
     `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
     `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.mycelidFreed ? ' [Cunning Freed -1]' : ''}${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,

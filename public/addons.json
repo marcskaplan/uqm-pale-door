@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.28.1 \u2014 Cryptic Arilou, Cracked Precursor Bays & Spoiler-Free Journal",
+    "name": "Beyond the Pale Door v0.29 \u2014 100% Bespoke Script, Archives Log Reader & Live Hull Cracks",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=48",
-    "packVersion": 48,
-    "sizeBytes": 16274558,
+    "url": "/assets/pale-door.uqm?v=49",
+    "packVersion": 49,
+    "sizeBytes": 16283078,
     "required": true
   },
   "hdBasePack": {
@@ -38,11 +38,11 @@
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.28.1 \u2014 19-Race Neural AI Spoken Voice Pack (Cryptic Arilou & Distinct Voices)",
+    "name": "Beyond the Pale Door v0.29 \u2014 100% Voiced 19-Race Neural AI Pack (1,727 Clips)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=28",
-    "packVersion": 28,
-    "sizeBytes": 59254594,
+    "url": "/assets/pale-door-voices.uqm?v=29",
+    "packVersion": 29,
+    "sizeBytes": 63370899,
     "required": false
   },
   "addons": [
