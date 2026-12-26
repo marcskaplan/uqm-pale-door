@@ -1709,7 +1709,7 @@ DoChassisBay (RESPONSE_REF R)
 		PD9_ShowBlueprintViewer (PD9_GetActiveChassis ());
 		NPCPhrase (OK_BUY_INFO);
 		snprintf (detail, sizeof detail,
-				"\nBrowse every flagship schematic in my archive, Captain. Once you own a blueprint, dock at The Lantern's Hull Bay to fabricate and commission the ship.");
+				"\nAny hull schematics you own are decoded in your archive, Captain. Unacquired designs remain sealed until you buy or recover them.");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 	else if (R == PD9_R_BUY_WRAITH && !PD9_IsChassisUnlocked (PD9_CHASSIS_WRAITH))
@@ -1722,7 +1722,7 @@ DoChassisBay (RESPONSE_REF R)
 			PD9_ShowBlueprintViewer (PD9_CHASSIS_WRAITH);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\nWraith-Drifter Blueprint acquired (%d Credits) and filed in your Devices bay!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
+					"\nWraith-Drifter Blueprint acquired (%d Credits) and decoded in your archive!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
 					PD9_WRAITH_COST_CR);
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("BLUEPRINT: WRAITH-DRIFTER!");
@@ -1734,7 +1734,7 @@ DoChassisBay (RESPONSE_REF R)
 			PD9_ShowBlueprintViewer (PD9_CHASSIS_WRAITH);
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\nWraith-Drifter Blueprint acquired (%d RU) and filed in your Devices bay!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
+					"\nWraith-Drifter Blueprint acquired (%d RU) and decoded in your archive!\nDock at The Lantern's Flagship Hull Bay to build and commission it.",
 					PD9_WRAITH_COST_RU);
 			SpliceTrack (NULL, detail, NULL, NULL);
 			DrawSISMessage ("BLUEPRINT: WRAITH-DRIFTER!");
@@ -1743,7 +1743,7 @@ DoChassisBay (RESPONSE_REF R)
 		{
 			NPCPhrase (NOTHING_TO_SELL);
 			snprintf (detail, sizeof detail,
-					"\nYou need %d Guild Credits or %d RU\nfor the Wraith-Drifter stealth hull blueprint.",
+					"\nYou need %d Guild Credits or %d RU\nfor the sealed stealth hull blueprint.",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 			SpliceTrack (NULL, detail, NULL, NULL);
 		}
@@ -1753,30 +1753,31 @@ DoChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (WHAT_TO_BUY);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%d of 4 blueprints owned).\nInspect all 4 flagship schematics here -- then dock at The Lantern to build any blueprint you own!",
-				ci->name, PD9_GetUnlockedChassisCount ());
+				"\nActive hull: %s (%d blueprint%s decoded).\nUnpurchased hull schematics remain encrypted until acquired; once decoded, dock at The Lantern to build them.",
+				ci->name, PD9_GetUnlockedChassisCount (),
+				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 
 	Credit = GetAvailableCredits ();
 
 	snprintf (pd9_lbl_viewbp, sizeof pd9_lbl_viewbp,
-			"Inspect Ship Blueprints (Interactive Schematic Viewer).");
+			"Inspect Decoded Ship Blueprints.");
 	DoResponsePhrase (PD9_R_VIEW_BLUEPRINTS, DoChassisBay, pd9_lbl_viewbp);
 
 	if (!PD9_IsChassisUnlocked (PD9_CHASSIS_WRAITH))
 	{
 		if (Credit >= PD9_WRAITH_COST_CR || optInfiniteCredits)
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"Buy Wraith-Drifter Blueprint (%d Cr -- build at The Lantern).",
+					"Buy Sealed Precursor Hull Blueprint (%d Cr -- decode & build at Lantern).",
 					PD9_WRAITH_COST_CR);
 		else if (GLOBAL_SIS (ResUnits) >= PD9_WRAITH_COST_RU)
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"Buy Wraith-Drifter Blueprint (%d RU -- build at The Lantern).",
+					"Buy Sealed Precursor Hull Blueprint (%d RU -- decode & build at Lantern).",
 					PD9_WRAITH_COST_RU);
 		else
 			snprintf (pd9_lbl_buywraith, sizeof pd9_lbl_buywraith,
-					"Buy Wraith-Drifter Blueprint (Need %d Cr or %d RU).",
+					"Buy Sealed Precursor Hull Blueprint (Need %d Cr or %d RU).",
 					PD9_WRAITH_COST_CR, PD9_WRAITH_COST_RU);
 		DoResponsePhrase (PD9_R_BUY_WRAITH, DoChassisBay, pd9_lbl_buywraith);
 	}
@@ -1914,7 +1915,7 @@ NatureOfConversation (RESPONSE_REF R)
 			DoResponsePhrase (PD9_R_OPEN_WONDERS, DoWondersAndExchange, pd9_lbl_wonders);
 
 			snprintf (pd9_lbl_hullbay, sizeof pd9_lbl_hullbay,
-					"Inspect and buy Flagship Ship Blueprints (%d of 4 owned).",
+					"Inspect and buy Flagship Ship Blueprints (%d decoded).",
 					PD9_GetUnlockedChassisCount ());
 			DoResponsePhrase (PD9_R_OPEN_HULLBAY, DoChassisBay, pd9_lbl_hullbay);
 		}

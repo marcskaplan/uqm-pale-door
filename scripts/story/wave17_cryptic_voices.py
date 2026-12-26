@@ -20,14 +20,16 @@ WAVE17_DIALOGUE_OVERLAYS = {
         "ARE_YOU_SUPPLY_SHIP": (
             "Oh... easy, little *spark*. Wipe the frost off your hull and hold your fire! "
             "I am Caretaker Laleel, minding The Lantern -- an Arilou porch-light forty thousand "
-            "light-years from your Sol. We watched your *falling* from Crateris. "
-            "*Time* runs sideways out past the rim, so once you dock I will coax your scrambled "
-            "clocks onto our calendar: Arilou Year 51725."
+            "light-years from your Sol. We watched your *falling* from Crateris... and oh, "
+            "what the *tear* did to your poor Precursor spine! Nearly every empty bay along your hull "
+            "is cracked to slag, save one -- bring salvage to our drydock cradles and we can mend "
+            "your ship's broken bays one by one. *Time* runs sideways out past the rim, too, "
+            "so once you dock I will coax your scrambled clocks onto our calendar: Arilou Year 51725."
         ),
         "THE_WHAT_FROM_WHERE": (
             "Easy, clever child -- <% state.sis.getShipName() %> slipped through the *tear* alive, "
-            "though the crossing scorched nearly every empty bay along your spine. Only one spare bay "
-            "still holds a charge; the rest are fused slag until our drydock mends them. "
+            "though the crossing cracked nearly every empty bay along your spine. Only one spare bay "
+            "still holds a charge; our drydock cradles can mend the rest once you bring us salvage. "
             "Come inside when you are ready."
         ),
         "STARBASE_IS": (
@@ -84,11 +86,10 @@ WAVE17_DIALOGUE_OVERLAYS = {
             "Our drydock cradles and repair bays are open to you, clever ward."
         ),
         "STARBASE_WILL_BE_READY": (
-            "Come dock inside The Lantern and let us tend <% state.sis.getShipName() %> -- "
+            "Come dock inside The Lantern and let our cradles tend <% state.sis.getShipName() %> -- "
             "two Arilou skiffs are already slipping alongside your wing. "
-            "Only one spare bay along your hull survived the *tear* unburned; mend the scorched bays "
-            "in Outfit as you gather salvage, and fit our Drift Refinery when you are ready for long lanes. "
-            "Mind the *drafts* out there."
+            "Step into Outfit whenever you bring salvage to mend those cracked bays or refit your hull, "
+            "and ask about our Drift Refinery before you wander far. Mind the *drafts* out there."
         ),
         "VERY_IMPRESSIVE": (
             "Tidy flying, clever child. Our docking clamps are green and waiting. "

@@ -1765,7 +1765,7 @@ NormalStarbase (RESPONSE_REF R)
 	{
 		static UNICODE pd9_sb_hull[128];
 		snprintf (pd9_sb_hull, sizeof pd9_sb_hull,
-				"Open the Flagship Hull Bay (%s, %d of 4 unlocked).",
+				"Open the Flagship Hull Bay (%s, %d decoded).",
 				PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName,
 				PD9_GetUnlockedChassisCount ());
 		DoResponsePhrase (0x7200, DoLanternChassisBay, pd9_sb_hull);
@@ -1790,8 +1790,9 @@ DoLanternChassisBay (RESPONSE_REF R)
 		ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
-				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+				"\nActive hull: %s (%s), %d decoded hull blueprint%s archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount (),
+				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 	else if (R >= 0x7201 && R <= 0x7204)
@@ -1816,13 +1817,14 @@ DoLanternChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Buy or recover hull blueprints out in the Drift, then build and commission them here.",
-				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+				"\nActive hull: %s (%s), %d decoded hull blueprint%s archived. Acquire encrypted hull blueprints in the Drift, then build and commission them here.",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount (),
+				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 
 	snprintf (sb_view, sizeof sb_view,
-			"Inspect Ship Blueprints (Interactive Schematic Viewer).");
+			"Inspect Decoded Ship Blueprints.");
 	DoResponsePhrase (0x7208, DoLanternChassisBay, sb_view);
 
 	active = PD9_GetActiveChassis ();

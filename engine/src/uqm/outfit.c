@@ -420,45 +420,145 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 		{
 			TEXT t;
 			LINE l;
-			RECT br;
+			RECT br, half;
+			COORD cx = r.corner.x + (r.extent.width >> 1);
+			COORD cy = r.corner.y + (r.extent.height >> 1);
 
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x20, 0x08, 0x10, 0xFF));
+			/* Deep space-slate blueprint backdrop */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0A, 0x0E, 0x1A, 0xFF));
 			DrawFilledRectangle (&r);
 
-			/* Crimson hazard border */
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE1, 0x1D, 0x48, 0xFF));
+			/* Subtle Precursor bronze-crimson frame */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x9F, 0x12, 0x39, 0xFF));
 			br = r; br.extent.height = RES_SCALE (1); DrawFilledRectangle (&br);
 			br.corner.y = r.corner.y + r.extent.height - RES_SCALE (1); DrawFilledRectangle (&br);
 			br = r; br.extent.width = RES_SCALE (1); DrawFilledRectangle (&br);
 			br.corner.x = r.corner.x + r.extent.width - RES_SCALE (1); DrawFilledRectangle (&br);
 
-			/* Subtle crossed crack lines behind text */
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x6B, 0x14, 0x26, 0xFF));
-			l.first.x = r.corner.x + RES_SCALE (4);
-			l.first.y = r.corner.y + RES_SCALE (4);
-			l.second.x = r.corner.x + r.extent.width - RES_SCALE (5);
-			l.second.y = r.corner.y + r.extent.height - RES_SCALE (5);
+			/* Cracked Precursor Artifact Relic (sheared left & right halves) */
+			/* Left sheared casing half (tilted slightly up-left) */
+			half.corner.x = cx - RES_SCALE (19);
+			half.corner.y = cy - RES_SCALE (9);
+			half.extent.width = RES_SCALE (17);
+			half.extent.height = RES_SCALE (16);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x2A, 0x36, 0x4D, 0xFF));
+			DrawFilledRectangle (&half);
+			/* Metallic top bevel & dark bottom edge */
+			br = half; br.extent.height = RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.y = half.corner.y + half.extent.height - RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x14, 0x1B, 0x29, 0xFF));
+			DrawFilledRectangle (&br);
+			/* Precursor bronze trim rib + glowing cyan glyph channel */
+			br.corner.x = half.corner.x + RES_SCALE (3);
+			br.corner.y = half.corner.y + RES_SCALE (4);
+			br.extent.width = RES_SCALE (2);
+			br.extent.height = RES_SCALE (8);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xB4, 0x53, 0x09, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.x = half.corner.x + RES_SCALE (7);
+			br.corner.y = half.corner.y + RES_SCALE (5);
+			br.extent.width = RES_SCALE (6);
+			br.extent.height = RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.y = half.corner.y + RES_SCALE (9);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0E, 0x74, 0x90, 0xFF));
+			DrawFilledRectangle (&br);
+
+			/* Right sheared casing half (displaced slightly down-right) */
+			half.corner.x = cx + RES_SCALE (2);
+			half.corner.y = cy - RES_SCALE (7);
+			half.extent.width = RES_SCALE (17);
+			half.extent.height = RES_SCALE (16);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x23, 0x2E, 0x42, 0xFF));
+			DrawFilledRectangle (&half);
+			br = half; br.extent.height = RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x52, 0x62, 0x78, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.y = half.corner.y + half.extent.height - RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x11, 0x16, 0x22, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.x = half.corner.x + RES_SCALE (12);
+			br.corner.y = half.corner.y + RES_SCALE (4);
+			br.extent.width = RES_SCALE (2);
+			br.extent.height = RES_SCALE (8);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xB4, 0x53, 0x09, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.x = half.corner.x + RES_SCALE (4);
+			br.corner.y = half.corner.y + RES_SCALE (5);
+			br.extent.width = RES_SCALE (6);
+			br.extent.height = RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0E, 0x74, 0x90, 0xFF));
+			DrawFilledRectangle (&br);
+			br.corner.y = half.corner.y + RES_SCALE (9);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x22, 0xD3, 0xEE, 0xFF));
+			DrawFilledRectangle (&br);
+
+			/* Glowing jagged rift fracture splitting the relic down the center */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE1, 0x1D, 0x48, 0xFF));
+			l.first.x = cx + RES_SCALE (4);  l.first.y = cy - RES_SCALE (12);
+			l.second.x = cx - RES_SCALE (1); l.second.y = cy - RES_SCALE (4);
+			DrawLine (&l, RES_SCALE (2));
+			l.first = l.second;
+			l.second.x = cx + RES_SCALE (3); l.second.y = cy + RES_SCALE (2);
+			DrawLine (&l, RES_SCALE (2));
+			l.first = l.second;
+			l.second.x = cx - RES_SCALE (4); l.second.y = cy + RES_SCALE (11);
+			DrawLine (&l, RES_SCALE (2));
+			/* Branching hairline crack into left half */
+			l.first.x = cx - RES_SCALE (1); l.first.y = cy - RES_SCALE (4);
+			l.second.x = cx - RES_SCALE (9); l.second.y = cy - RES_SCALE (1);
 			DrawLine (&l, RES_SCALE (1));
-			l.first.x = r.corner.x + r.extent.width - RES_SCALE (5);
-			l.second.x = r.corner.x + RES_SCALE (4);
+			/* Branching hairline crack into right half */
+			l.first.x = cx + RES_SCALE (3); l.first.y = cy + RES_SCALE (2);
+			l.second.x = cx + RES_SCALE (11); l.second.y = cy;
 			DrawLine (&l, RES_SCALE (1));
 
-			SetContextFont (TinyFontBold);
+			/* Bright amber-gold fissure energy core */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			l.first.x = cx + RES_SCALE (4);  l.first.y = cy - RES_SCALE (12);
+			l.second.x = cx - RES_SCALE (1); l.second.y = cy - RES_SCALE (4);
+			DrawLine (&l, RES_SCALE (1));
+			l.first = l.second;
+			l.second.x = cx + RES_SCALE (3); l.second.y = cy + RES_SCALE (2);
+			DrawLine (&l, RES_SCALE (1));
+			l.first = l.second;
+			l.second.x = cx - RES_SCALE (4); l.second.y = cy + RES_SCALE (11);
+			DrawLine (&l, RES_SCALE (1));
+
+			/* Dark charred fissure core dots */
+			br.extent.width = RES_SCALE (2);
+			br.extent.height = RES_SCALE (2);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x05, 0x10, 0xFF));
+			br.corner.x = cx - RES_SCALE (1); br.corner.y = cy - RES_SCALE (4);
+			DrawFilledRectangle (&br);
+			br.corner.x = cx + RES_SCALE (2); br.corner.y = cy + RES_SCALE (2);
+			DrawFilledRectangle (&br);
+
+			/* Clean dark strip behind top & bottom captions for razor-sharp readability */
+			br.corner.x = r.corner.x + RES_SCALE (1);
+			br.corner.y = r.corner.y + RES_SCALE (1);
+			br.extent.width = r.extent.width - RES_SCALE (2);
+			br.extent.height = RES_SCALE (9);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0D, 0x11, 0x20, 0xFF));
+			DrawFilledRectangle (&br);
+
+			br.corner.y = r.corner.y + r.extent.height - RES_SCALE (10);
+			DrawFilledRectangle (&br);
+
+			SetContextFont (TinyFont);
 			t.align = ALIGN_CENTER;
 			t.CharCount = (COUNT)~0;
-			t.baseline.x = r.corner.x + (r.extent.width >> 1);
-			t.baseline.y = r.corner.y + RES_SCALE (13);
-			t.pStr = "DAMAGED";
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
-			font_DrawText (&t);
-
-			t.baseline.y = r.corner.y + RES_SCALE (22);
-			t.pStr = "HULL BAY";
+			t.baseline.x = cx;
+			t.baseline.y = r.corner.y + RES_SCALE (8);
+			t.pStr = "CRACKED BAY";
 			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xBA, 0x74, 0xFF));
 			font_DrawText (&t);
 
 			SetContextFont (TinyFont);
-			t.baseline.y = r.corner.y + RES_SCALE (34);
+			t.baseline.y = r.corner.y + r.extent.height - RES_SCALE (3);
 			t.pStr = "REPAIR: 1500";
 			SetContextForeGroundColor (GLOBAL_SIS (ResUnits) >= PD16_BAY_REPAIR_COST_RU
 					? BRIGHT_GREEN_COLOR : BRIGHT_RED_COLOR);
@@ -719,11 +819,132 @@ DisplayLanders (MENU_STATE *pMS)
 }
 
 static void
+DrawCrackedPrecursorStrip (COORD x, COORD y, COORD w, COORD h, COUNT slot)
+{
+	RECT r, sub;
+	LINE l;
+	int variant = (int)(slot % 3);
+	COORD midX = x + (w >> 1);
+	COORD midY = y + (h >> 1);
+
+	/* 1. Oxidized Precursor metallic slate casing */
+	r.corner.x = x + RES_SCALE (1);
+	r.corner.y = y + RES_SCALE (1);
+	r.extent.width = w - RES_SCALE (1);
+	r.extent.height = h - RES_SCALE (2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x1B, 0x22, 0x32, 0xFF));
+	DrawFilledRectangle (&r);
+
+	/* Left highlight bevel & right shadow bevel */
+	sub = r;
+	sub.extent.width = RES_SCALE (1);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x4B, 0x5B, 0x74, 0xFF));
+	DrawFilledRectangle (&sub);
+	sub.corner.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0D, 0x11, 0x1B, 0xFF));
+	DrawFilledRectangle (&sub);
+
+	/* Top & bottom Precursor bronze retaining ribs */
+	sub.corner.x = r.corner.x;
+	sub.corner.y = r.corner.y;
+	sub.extent.width = r.extent.width;
+	sub.extent.height = RES_SCALE (2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x85, 0x4D, 0x0E, 0xFF));
+	DrawFilledRectangle (&sub);
+	sub.corner.y = r.corner.y + r.extent.height - RES_SCALE (2);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x6B, 0x3B, 0x0B, 0xFF));
+	DrawFilledRectangle (&sub);
+
+	/* Dim cyan Precursor conduit bars (upper & lower relic halves) */
+	sub.corner.x = r.corner.x + RES_SCALE (2);
+	sub.extent.width = r.extent.width - RES_SCALE (4);
+	sub.extent.height = RES_SCALE (2);
+	if (sub.extent.width >= RES_SCALE (2))
+	{
+		sub.corner.y = r.corner.y + RES_SCALE (4);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x15, 0x5E, 0x75, 0xFF));
+		DrawFilledRectangle (&sub);
+		sub.corner.y = r.corner.y + r.extent.height - RES_SCALE (6);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x16, 0x4E, 0x63, 0xFF));
+		DrawFilledRectangle (&sub);
+	}
+
+	/* 2. Jagged crimson rift-fracture glow splitting the Precursor plating */
+	{
+		COORD p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y;
+		if (variant == 0)
+		{
+			p0x = r.corner.x + RES_SCALE (1);
+			p0y = r.corner.y + RES_SCALE (3);
+			p1x = midX + RES_SCALE (1);
+			p1y = midY - RES_SCALE (3);
+			p2x = midX - RES_SCALE (2);
+			p2y = midY + RES_SCALE (3);
+			p3x = r.corner.x + r.extent.width - RES_SCALE (2);
+			p3y = r.corner.y + r.extent.height - RES_SCALE (3);
+		}
+		else if (variant == 1)
+		{
+			p0x = r.corner.x + r.extent.width - RES_SCALE (2);
+			p0y = r.corner.y + RES_SCALE (3);
+			p1x = midX - RES_SCALE (1);
+			p1y = midY - RES_SCALE (2);
+			p2x = midX + RES_SCALE (2);
+			p2y = midY + RES_SCALE (4);
+			p3x = r.corner.x + RES_SCALE (1);
+			p3y = r.corner.y + r.extent.height - RES_SCALE (3);
+		}
+		else
+		{
+			p0x = midX - RES_SCALE (2);
+			p0y = r.corner.y + RES_SCALE (2);
+			p1x = r.corner.x + r.extent.width - RES_SCALE (2);
+			p1y = midY - RES_SCALE (2);
+			p2x = r.corner.x + RES_SCALE (2);
+			p2y = midY + RES_SCALE (2);
+			p3x = midX + RES_SCALE (2);
+			p3y = r.corner.y + r.extent.height - RES_SCALE (3);
+		}
+
+		/* Outer crimson fracture glow */
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xBE, 0x12, 0x3C, 0xFF));
+		l.first.x = p0x; l.first.y = p0y; l.second.x = p1x; l.second.y = p1y;
+		DrawLine (&l, RES_SCALE (2));
+		l.first = l.second; l.second.x = p2x; l.second.y = p2y;
+		DrawLine (&l, RES_SCALE (2));
+		l.first = l.second; l.second.x = p3x; l.second.y = p3y;
+		DrawLine (&l, RES_SCALE (2));
+
+		/* Secondary spider crack off center */
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x9F, 0x12, 0x39, 0xFF));
+		l.first.x = p1x; l.first.y = p1y;
+		l.second.x = (variant == 1) ? (r.corner.x + r.extent.width - RES_SCALE (1)) : r.corner.x;
+		l.second.y = midY;
+		DrawLine (&l, RES_SCALE (1));
+
+		/* Incandescent amber-gold core crack */
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+		l.first.x = p0x; l.first.y = p0y; l.second.x = p1x; l.second.y = p1y;
+		DrawLine (&l, RES_SCALE (1));
+		l.first = l.second; l.second.x = p2x; l.second.y = p2y;
+		DrawLine (&l, RES_SCALE (1));
+		l.first = l.second; l.second.x = p3x; l.second.y = p3y;
+		DrawLine (&l, RES_SCALE (1));
+
+		/* Dark charred core seam pixel at fracture elbow */
+		sub.corner.x = p1x;
+		sub.corner.y = p1y;
+		sub.extent.width = RES_SCALE (1);
+		sub.extent.height = RES_SCALE (2);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x05, 0x0E, 0xFF));
+		DrawFilledRectangle (&sub);
+	}
+}
+
+static void
 DrawDamagedBayOverlay (COUNT slot)
 {
 	CONTEXT OldContext;
-	RECT r;
-	LINE l;
 	COORD tx, ty, sx, sy, w, th, sh;
 
 	if (slot >= NUM_MODULE_SLOTS)
@@ -745,61 +966,8 @@ DrawDamagedBayOverlay (COUNT slot)
 	if (w < RES_SCALE (3))
 		w = RES_SCALE (3);
 
-	/* Top view: dark crimson scorched bay fill + crisp red border + amber-red X */
-	r.corner.x = tx + RES_SCALE (1);
-	r.corner.y = ty + RES_SCALE (2);
-	r.extent.width = w - RES_SCALE (1);
-	r.extent.height = th - RES_SCALE (4);
-	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x3A, 0x0A, 0x12, 0xFF));
-	DrawFilledRectangle (&r);
-
-	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xDC, 0x26, 0x38, 0xFF));
-	l.first.x = r.corner.x;
-	l.first.y = r.corner.y;
-	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
-	l.second.y = r.corner.y;
-	DrawLine (&l, RES_SCALE (1));
-	l.first.y = r.corner.y + r.extent.height - RES_SCALE (1);
-	l.second.y = l.first.y;
-	DrawLine (&l, RES_SCALE (1));
-
-	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
-	l.first.x = r.corner.x;
-	l.first.y = r.corner.y + RES_SCALE (2);
-	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
-	l.second.y = r.corner.y + r.extent.height - RES_SCALE (3);
-	DrawLine (&l, RES_SCALE (1));
-	l.first.x = r.corner.x + r.extent.width - RES_SCALE (1);
-	l.second.x = r.corner.x;
-	DrawLine (&l, RES_SCALE (1));
-
-	/* Side view: matching scorched bay fill + red cap + X */
-	r.corner.x = sx + RES_SCALE (1);
-	r.corner.y = sy + RES_SCALE (2);
-	r.extent.width = w - RES_SCALE (1);
-	r.extent.height = sh - RES_SCALE (4);
-	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x3A, 0x0A, 0x12, 0xFF));
-	DrawFilledRectangle (&r);
-
-	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xDC, 0x26, 0x38, 0xFF));
-	l.first.x = r.corner.x;
-	l.first.y = r.corner.y;
-	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
-	l.second.y = r.corner.y;
-	DrawLine (&l, RES_SCALE (1));
-	l.first.y = r.corner.y + r.extent.height - RES_SCALE (1);
-	l.second.y = l.first.y;
-	DrawLine (&l, RES_SCALE (1));
-
-	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
-	l.first.x = r.corner.x;
-	l.first.y = r.corner.y + RES_SCALE (1);
-	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
-	l.second.y = r.corner.y + r.extent.height - RES_SCALE (2);
-	DrawLine (&l, RES_SCALE (1));
-	l.first.x = r.corner.x + r.extent.width - RES_SCALE (1);
-	l.second.x = r.corner.x;
-	DrawLine (&l, RES_SCALE (1));
+	DrawCrackedPrecursorStrip (tx, ty + RES_SCALE (1), w, th - RES_SCALE (2), slot);
+	DrawCrackedPrecursorStrip (sx, sy + RES_SCALE (1), w, sh - RES_SCALE (2), slot);
 
 	SetContext (OldContext);
 }

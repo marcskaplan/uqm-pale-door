@@ -882,17 +882,17 @@ bp_render_frame (PD9BlueprintState *pBS)
 	font_DrawText (&t);
 
 	SetContextFont (StarConFont);
-	SetContextForeGroundColor (colWhite);
+	SetContextForeGroundColor (owned ? colWhite : BUILD_COLOR_RGBA (148, 178, 210, 255));
 	t.baseline.x = SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (34);
 	t.align = ALIGN_CENTER;
-	t.pStr = ci->name;
+	t.pStr = owned ? ci->name : "ENCRYPTED HULL DESIGN";
 	font_DrawText (&t);
 
 	SetContextFont (TinyFont);
-	SetContextForeGroundColor (colCyan);
+	SetContextForeGroundColor (owned ? colCyan : BUILD_COLOR_RGBA (120, 152, 188, 255));
 	t.baseline.y = RES_SCALE (44);
-	t.pStr = ci->role;
+	t.pStr = owned ? ci->role : "ACQUIRE BLUEPRINT TO DECODE SCHEMATIC";
 	font_DrawText (&t);
 
 	r.corner.x = RES_SCALE (14); r.corner.y = RES_SCALE (48);
@@ -900,12 +900,13 @@ bp_render_frame (PD9BlueprintState *pBS)
 	SetContextForeGroundColor (colCyanDim);
 	DrawFilledRectangle (&r);
 
-	/* 3. Left Schematic Viewport with live rotating hull sprite */
+	/* 3. Left Schematic Viewport: live rotating hull ONLY if owned, else encrypted lock */
 	r.corner.x = RES_SCALE (14); r.corner.y = RES_SCALE (54);
 	r.extent.width = RES_SCALE (134); r.extent.height = RES_SCALE (118);
 	SetContextForeGroundColor (colPanelBg);
 	DrawFilledRectangle (&r);
-	bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height, colCyan);
+	bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height,
+			owned ? colCyan : colCyanDim);
 
 	/* Drafting crosshair reticle */
 	{
@@ -924,7 +925,7 @@ bp_render_frame (PD9BlueprintState *pBS)
 		bp_draw_rect_outline (RES_SCALE (22), RES_SCALE (62), RES_SCALE (118), RES_SCALE (90),
 				BUILD_COLOR_RGBA (20, 76, 122, 255));
 
-		if (pBS->frames[pBS->curChassis])
+		if (owned && pBS->frames[pBS->curChassis])
 		{
 			COUNT totalF = GetFrameCount (pBS->frames[pBS->curChassis]);
 			COUNT maxAng = (totalF > 16) ? 16 : (totalF > 0 ? totalF : 1);
@@ -934,6 +935,37 @@ bp_render_frame (PD9BlueprintState *pBS)
 					(COUNT)(pBS->angle % (int)maxAng));
 			DrawStamp (&s);
 		}
+		else if (!owned)
+		{
+			/* Encrypted Precursor blueprint seal — reveals zero ship silhouette */
+			RECT seal;
+			seal.corner.x = cx - RES_SCALE (28);
+			seal.corner.y = cy - RES_SCALE (24);
+			seal.extent.width = RES_SCALE (56);
+			seal.extent.height = RES_SCALE (48);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (8, 20, 44, 255));
+			DrawFilledRectangle (&seal);
+			bp_draw_rect_outline (seal.corner.x, seal.corner.y,
+					seal.extent.width, seal.extent.height,
+					BUILD_COLOR_RGBA (52, 124, 178, 255));
+			bp_draw_rect_outline (seal.corner.x + RES_SCALE (3), seal.corner.y + RES_SCALE (3),
+					seal.extent.width - RES_SCALE (6), seal.extent.height - RES_SCALE (6),
+					BUILD_COLOR_RGBA (28, 76, 118, 255));
+
+			SetContextFont (StarConFont);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (92, 176, 224, 255));
+			t.baseline.x = cx;
+			t.baseline.y = cy + RES_SCALE (2);
+			t.align = ALIGN_CENTER;
+			t.pStr = "?";
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (132, 184, 218, 255));
+			t.baseline.y = cy + RES_SCALE (16);
+			t.pStr = "SEALED";
+			font_DrawText (&t);
+		}
 	}
 
 	SetContextFont (TinyFont);
@@ -941,7 +973,10 @@ bp_render_frame (PD9BlueprintState *pBS)
 	t.baseline.x = RES_SCALE (81);
 	t.baseline.y = RES_SCALE (166);
 	t.align = ALIGN_CENTER;
-	snprintf (buf, sizeof buf, "CLASS: %s", ci->shortName);
+	if (owned)
+		snprintf (buf, sizeof buf, "CLASS: %s", ci->shortName);
+	else
+		snprintf (buf, sizeof buf, "CLASS: UNKNOWN");
 	t.pStr = buf;
 	font_DrawText (&t);
 
@@ -960,26 +995,66 @@ bp_render_frame (PD9BlueprintState *pBS)
 	t.pStr = "HULL SPECIFICATIONS";
 	font_DrawText (&t);
 
-	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (72),  "SPEED",   kSpeed[pBS->curChassis],
-			BUILD_COLOR_RGBA (64, 212, 255, 255));
-	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (85),  "AGILITY", kAgility[pBS->curChassis],
-			BUILD_COLOR_RGBA (88, 228, 240, 255));
-	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (98),  "REACTOR", kReactor[pBS->curChassis],
-			BUILD_COLOR_RGBA (255, 204, 72, 255));
-	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (111), "ARMOR",   kArmor[pBS->curChassis],
-			BUILD_COLOR_RGBA (245, 138, 66, 255));
-	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (124), "EFFIC.",  kEffic[pBS->curChassis],
-			BUILD_COLOR_RGBA (84, 232, 152, 255));
-	bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (137), "STEALTH", kStealth[pBS->curChassis],
-			BUILD_COLOR_RGBA (178, 132, 255, 255));
+	if (owned)
+	{
+		bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (72),  "SPEED",   kSpeed[pBS->curChassis],
+				BUILD_COLOR_RGBA (64, 212, 255, 255));
+		bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (85),  "AGILITY", kAgility[pBS->curChassis],
+				BUILD_COLOR_RGBA (88, 228, 240, 255));
+		bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (98),  "REACTOR", kReactor[pBS->curChassis],
+				BUILD_COLOR_RGBA (255, 204, 72, 255));
+		bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (111), "ARMOR",   kArmor[pBS->curChassis],
+				BUILD_COLOR_RGBA (245, 138, 66, 255));
+		bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (124), "EFFIC.",  kEffic[pBS->curChassis],
+				BUILD_COLOR_RGBA (84, 232, 152, 255));
+		bp_draw_stat_bar (RES_SCALE (164), RES_SCALE (137), "STEALTH", kStealth[pBS->curChassis],
+				BUILD_COLOR_RGBA (178, 132, 255, 255));
 
-	SetContextFont (TinyFont);
-	SetContextForeGroundColor (colWhite);
-	t.baseline.x = RES_SCALE (231);
-	t.baseline.y = RES_SCALE (163);
-	t.align = ALIGN_CENTER;
-	t.pStr = kTagline[pBS->curChassis];
-	font_DrawText (&t);
+		SetContextFont (TinyFont);
+		SetContextForeGroundColor (colWhite);
+		t.baseline.x = RES_SCALE (231);
+		t.baseline.y = RES_SCALE (163);
+		t.align = ALIGN_CENTER;
+		t.pStr = kTagline[pBS->curChassis];
+		font_DrawText (&t);
+	}
+	else
+	{
+		static const char *kLabels[6] = {
+			"SPEED", "AGILITY", "REACTOR", "ARMOR", "EFFIC.", "STEALTH"
+		};
+		int li;
+		for (li = 0; li < 6; ++li)
+		{
+			COORD ly = RES_SCALE (72 + li * 13);
+			RECT bar;
+			SetContextFont (TinyFont);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (108, 142, 172, 255));
+			t.baseline.x = RES_SCALE (164);
+			t.baseline.y = ly + RES_SCALE (6);
+			t.align = ALIGN_LEFT;
+			t.pStr = kLabels[li];
+			font_DrawText (&t);
+
+			bar.corner.x = RES_SCALE (220);
+			bar.corner.y = ly + RES_SCALE (1);
+			bar.extent.width = RES_SCALE (68);
+			bar.extent.height = RES_SCALE (6);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (10, 24, 46, 255));
+			DrawFilledRectangle (&bar);
+			bp_draw_rect_outline (bar.corner.x, bar.corner.y,
+					bar.extent.width, bar.extent.height,
+					BUILD_COLOR_RGBA (32, 72, 108, 255));
+		}
+
+		SetContextFont (TinyFont);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (148, 184, 214, 255));
+		t.baseline.x = RES_SCALE (231);
+		t.baseline.y = RES_SCALE (163);
+		t.align = ALIGN_CENTER;
+		t.pStr = "REDACTED UNTIL ACQUIRED";
+		font_DrawText (&t);
+	}
 
 	/* 5. Bottom Ownership / Build Status Banner */
 	r.corner.x = RES_SCALE (14); r.corner.y = RES_SCALE (178);
@@ -1006,20 +1081,14 @@ bp_render_frame (PD9BlueprintState *pBS)
 		else if (pBS->curChassis == PD9_CHASSIS_WRAITH)
 		{
 			statusCol = colCyan;
-			line1 = "LOCKED -- BUY BLUEPRINT FROM TRADER KRELL";
-			line2 = "Price: 300 Credits or 6,000 RU. Fabricated at The Lantern.";
-		}
-		else if (pBS->curChassis == PD9_CHASSIS_AEGIS)
-		{
-			statusCol = colCyan;
-			line1 = "LOCKED -- RECOVER FROM OBSIDIAN BLACK WORLD";
-			line2 = "Survey a derelict Black World to archive this hull schematic.";
+			line1 = "LOCKED -- ENCRYPTED TRADER BLUEPRINT";
+			line2 = "Purchase from Deep-Rim Traders to decode hull schematic.";
 		}
 		else
 		{
 			statusCol = colCyan;
-			line1 = "LOCKED -- RECOVER FROM PRISM-DIAMOND WORLD";
-			line2 = "Orbit a Diamond World (or sell 6 Rare Worlds to Krell).";
+			line1 = "LOCKED -- UNDISCOVERED PRECURSOR SCHEMATIC";
+			line2 = "Recover intact hull blueprints in uncharted space to decode.";
 		}
 
 		bp_draw_rect_outline (r.corner.x, r.corner.y, r.extent.width, r.extent.height, statusCol);
