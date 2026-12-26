@@ -1,75 +1,65 @@
 #(INIT_HELLO)	arilou-000.ogg
-Ah... the Sa-Matra veteran from Sol, arriving aboard <% state.sis.getShipName() %>
-through a door no human vessel was ever meant to cross! Yes, we have kept
-The Lantern watching this far shore for over fifty thousand Earth years --
-well into our fifty-second millennium, Arilou Year 51725. Step lightly in
-QuasiSpace, Captain -- the floor beneath our garden is thinner than we
-ever admitted to Earth.
+Ah... our clever little spark from Sol, slipping aboard <% state.sis.getShipName() %> through a *door* none of your kind were
+meant to find! Oh, do not furrow your brow so --
+we have tended this far *edge* for longer than your cities have had walls. You look half-awake.
+How *lovely*.
 
 #(confused_by_hello)
 Why did the Pale Door pull our ship out here into this uncharted frontier?
 
 #(CONFUSED_RESPONSE)	arilou-001.ogg
-We did not pull your hull, bright child -- your salvaged Precursor keel answered the crack
-all on its own! Yet perhaps chance wears a kindly mask: Falayalaralfali is slipping,
-half our council sits dreaming in silence, and only a mind as stubbornly loud as yours
-can walk through the mist without forgetting its own name.
+Pull you? Oh, my dear child, we do not tug on hulls made of *heavy* metal --
+your borrowed Precursor keel answered the *crack* all by itself! How fortunate for us...
+or perhaps how terribly inconvenient for whatever sleeps *below*. Our Sleepers are already yawning.
 
 #(happy_by_hello)
 Arilou! Something is wrong out on this frontier -- we want to find out what and get home.
 
 #(HAPPY_RESPONSE)	arilou-002.ogg
-Clever, stubborn, magnificent child! Even cast clear across the galaxy
-from Sol, your first instinct is to push back the dark. Do you know how
-precious that stubborn spark is right now? The Sleepers among us call it
-crude. We Watchers call it the brightest flame left in these stars.
+Ha-ha! Still reaching straight for the lamp when the room grows *cold*!
+Your people are so gloriously *solid* -- loud, stubborn, impossible to smooth flat.
+Even when half our council drifts toward *forgetting*, one bright human makes the glass shiver.
 
 #(miffed_by_hello)
 Why did the Arilou hide The Lantern way out here beyond the Pale Door without telling Earth?
 
 #(MIFFED_RESPONSE)	arilou-003.ogg
-Anger! Sharp, bright, glorious anger! Oh, how we missed talking to humans!
-Forgive my delight, Captain. We did not pull you through the gap -- your
-Precursor-rebuilt flagship answered it alone. We kept The Lantern hidden
-on this shore for centuries because if Falayalaralfali falls to the quiet,
-the crack will follow our old corridors straight back to Earth.
+Annoyed! Sharp, hot, delicious anger! Oh, I had forgotten how brightly humans spark when someone hides a
+*door* from them! Forgive my amusement, child. We did not summon <% state.sis.getShipName() %> --
+though now that you are here, perhaps our *times* overlap for a reason.
 
 #(FRIENDLY_SPACE_HELLO_1)	arilou-004.ogg
-Ah, our bright star-farer! Even in the deep Pale Drift your ship hums with stubborn life.
-<% state.pd.getEchoComment("default") %>
+Ah... our stubborn little *spark*, wandering through the mist again!
+Even out here where the stars grow *thin*, your ship hums like a kettle left on the fire. <% state.pd.getEchoComment("default") %>
 
 #(FRIENDLY_SPACE_HELLO_2)	arilou-005.ogg
-Hello again, clever child. Your curiosity cuts right through the mist
-like a silver prow through still water.
+Hello again, my clever ward. Your thoughts still smell of rain and iron --
+how *refreshing* in a place where so many minds are turning to *glass*.
 
 #(FRIENDLY_SPACE_HELLO_3)	arilou-006.ogg
-Last night while your crew dreamed, the Sleepers tried to listen -- and your dreams
-were so loud and contradictory they fled in confusion! Splendid work, Captain.
+Last *cycle* while your crew dreamed, two of our Sleepers leaned in to listen --
+and fled in utter bewilderment! So much *noise* inside such small heads. Splendid work.
 
 #(FRIENDLY_SPACE_HELLO_4)	arilou-007.ogg
-Did your charts bring you to us, Captain, or did the wind lean your way?
+Did your little charts lead you here, child, or did the *current* lean beneath your keel?
 
 #(FRDLY_HOMEWORLD_HELLO_1)	arilou-008.ogg
-Welcome at last to Falayalaralfali -- our sanctuary inside QuasiSpace,
-Captain! Laleel sent you right where you belong. Here where the glass is
-clear, hear what we never dared tell Earth: beneath TrueSpace and
-QuasiSpace lies a third, older abyss we call Below. Your Sa-Matra blast
-rattled the floor separating both halves of the galaxy from that dark --
-and heavy rift shocks or reckless portal jumps strain it further, slowly
-dimming frontier stars into static. Do not panic: unite this frontier's
-survivors to push the Stillness back, ask us about the Silence anytime,
-and bring us an intact Precursor drive core from outer wreckage so we
-can tune your Pale Door Key.
+Ha-ha! Our clever ward has found our nook in *time*! Welcome at last to Falayalaralfali --
+Laleel was right to let you wander until your eyes adjusted.
+Here where the *between* stays clear, listen softly: what rattled your sky at the Sa-Matra rattled a much
+older *floor* beneath our garden too. When the glass trembles, distant suns forget how to burn...
+and some *things* prefer the dark. Walk gently, speak with the strange neighbors outside our eddy, and if
+you ever salvage an unbroken Precursor *heart* from the rim, bring it home to us.
 
 #(FRDLY_HOMEWORLD_HELLO_2)	arilou-009.ogg
-Welcome back to Falayalaralfali, Captain. Every time you visit, the hush recedes a little further.
+Welcome back to our little pocket of *time*, child. The mist seems almost polite whenever you drop by.
 
 #(FRDLY_HOMEWORLD_HELLO_3)	arilou-010.ogg
-Hello, bright one. Have you felt any Numbness yet? Any urge to stop asking questions?
-No? Good. Guard that restlessness with your life.
+Hello, bright one. Have you felt any *smoothness* yet?
+Any sweet wish to put down your charts and simply drift? No? Oh, *good*. Guard that prickly restlessness.
 
 #(FRDLY_HOMEWORLD_HELLO_4)	arilou-011.ogg
-The Arilou Watchers stand with you, Captain. How may we aid you?
+Our nook in *time* is open to you, clever ward. What riddle shall we turn over today?
 
 #(whats_up_1)
 Tell me about the Arilou Schism -- Watchers versus Sleepers.
@@ -78,59 +68,54 @@ Tell me about the Arilou Schism -- Watchers versus Sleepers.
 Why does this creeping silence affect your people so deeply while sparing humans?
 
 #(GENERAL_INFO_1)	arilou-012.ogg
-For eons we shaped ourselves to glide silently between realities, free of clumsy instincts.
-That serenity was our shield -- until something below began humming through the cracks.
-It does not smash minds like the Dnyarri; it soothes them until memory and purpose dissolve.
-Our Sleepers welcome the hush. We Watchers refuse to forget who we are.
-Five thousand years ago, when the Concord of Five Lamps kept open lanes between the Mycelid Chorus, the
-Veshari, and the early Korrak guilds, The Lantern was almost a lively harbor.
-Even today our archives still wonder who chiselled the fifth signatory off the Lamp One charter --
-and whether the Hollowed nomads still remember that name.
+For eons we shaped ourselves to slip lightly between *times*, untouched by clumsy weight.
+That stillness was our cloak -- until something *below* began humming in our own key.
+It does not crush minds the way the old Dnyarri did; it *soothes* them until names melt away.
+Long ago, when the Concord of Five Lamps still traded across this rim with Mycelids and Veshari, even our
+garden heard their distant bells. Strange, isn't it, how someone chiseled a fifth name off the old
+charter... and how the quiet *Hollowed* never quite forgot it?
 
 #(GENERAL_INFO_2)	arilou-013.ogg
-Millennia ago we watched humanity paint fire on cave walls, argue over stars, and build impossible dreams.
-Your thoughts are messy, emotional, contradictory -- pure cognitive static!
-Trying to hush a human mind is like trying to silence a thunderstorm with a whisper.
-I still keep three docking bays heated for Choir-Refugee barges drifting inward ahead of the frost.
-Between Trader Krell's supergiant brokers, Factor Krag's toll tugs, and Chief Vance's leaking Siphon
-monitors, everyone in this arm is improvising on borrowed time --
-and the Arilou Watch waited far too long to say so aloud.
+Ages ago we drifted over your young Earth, watching you paint fire on stone and argue with the sky.
+Your minds were gloriously messy -- grief braided with laughter, stubbornness braided with doubt.
+Trying to hush a human mind is like trying to shush a thunderstorm with a feather!
+Out on this rim, everyone -- Krell's supergiant brokers, Krag's toll-tugs, Vance's haunted refugees --
+is improvising on borrowed *time*. Perhaps we Watchers stayed *polite* far too long.
 
 #(GENERAL_INFO_3)	arilou-014.ogg
-The Precursors knew how fragile the floor between spaces can be, Captain.
-Long before they vanished, they placed quiet counterweights across this rim to keep
-the currents steady. Now those currents are fraying.
-Before the First Hush dimmed fourteen outer suns three centuries ago, even the Tally's old star-counting
-obelisks used to chime once a season. Now we have Static Cult monks scrambling traffic bands out of sheer
-terror, Iron Penitents brooding over Eta Ephemeris like bronze statues, and Veshari bells ringing loud
-enough to tremble my windows.
+The builders who came before you knew how thin the *floor* can wear.
+Long before they stepped *sideways*, they hung strange, bright counterweights among these stars to keep
+the currents from souring. Now even the Tally's old bronze obelisks have grown fretful, and monks out on
+the rim pour static into the air like sand over a spill. Oh!
+I can see I have only given you more questions. Good.
 
 #(GENERAL_INFO_4)	arilou-015.ogg
-Be wary of smiling strangers who speak of 'below' and 'happy campers,' Captain.
-Where the skin between spaces grows thin, strange fingers poke up into the light.
+Be wary of smiling strangers who talk too warmly of *below* and *happy* games, child.
+Where the skin between *places* wears thin, curious *fingers* poke up into the light.
 
 #(why_you_here)
 Why do Arilou skiffs keep patrolling this edge of the Pale Drift?
 
 #(LEARN_THINGS)	arilou-016.ogg
-We are stitching tears in the skin between HyperSpace and QuasiSpace.
-Every eddy we steady buys Falayalaralfali -- and The Lantern -- another month of quiet sleep.
+We are stitching small *drafts* in the skin between your space and our *between*. Oh --
+I see that look in your eyes. I am silly; please disregard.
+It only buys our garden another quiet *morning*.
 
 #(what_things)
 What are you actually hunting inside these QuasiSpace eddies?
 
 #(THESE_THINGS)	arilou-017.ogg
-We net *Nnngn* -- folded sparks of un-remembered time that skip across the Bleed.
-YOU cannot net *Nnngn*... do not even try.
-Your hull is far too loud, too dense, too deliciously real to hold a spark that thin.
+We net *Nnngn* -- folded sparks of un-remembered *time* that skip along the seam.
+YOU cannot net *Nnngn*... do not even try. You are far too *loud*, too dense, too wonderfully real to hold
+a spark that thin.
 
 #(why_do_it)
 So you catch these time-sparks. Then what do you do with them?
 
 #(DO_IT_BECAUSE)	arilou-018.ogg
-We release them, of course! *Nnngn* curdle into Stillness if kept in a jar!
-Captain, the games we play inside the folds are mere tide-pools to you.
-Let our words stay anchored to the Pale Drift... while there is still a Drift to anchor.
+Why, we let them go, of course! *Nnngn* curdle into *quiet* if you bottle them!
+Child, the games we play inside the folds are mere dreams to you.
+Our words should stay tethered to your universe... not ours.
 
 #(give_me_info_1)
 Can the Arilou Watchers help us navigate this frontier safely?
@@ -165,7 +150,7 @@ behind clouds of noise. You will recognize them when your path crosses theirs.
 Stay awake, Watchers. Farewell.
 
 #(GOODBYE_FRIENDLY_SPACE)	arilou-023.ogg
-Keep your static fierce, bright child.
+Keep your spark unruly, clever child... and do not listen too long to the *quiet*.
 
 #(GOT_PART_YET_1)	arilou-024.ogg
 Have you recovered an intact Precursor drive core from the outer rim wreckage, Captain?
@@ -200,9 +185,9 @@ Depart our eddy.
 Wait -- I lost my temper. We're stranded out here far from home. We need the Watchers as allies.
 
 #(NO_ALLY_BUT_MUCH_GIVE)	arilou-029.ogg
-We have never been your enemy, even when our silence felt cruel.
-Yet we cannot march in your formation -- our sanctuary has its own burdens inside this pocket.
-Count us instead as quiet neighbors... who may still share a timely clue when you are ready.
+We have never been your enemy, even when our *distance* stung. Yet we cannot march in your formation --
+that would ask a weight in this *time* our garden cannot bear.
+Count us instead as fond, exasperating friends... with gifts to spare.
 
 #(why_should_i_trust)
 Why should I trust you? You hid this entire frontier from humanity for centuries!
@@ -230,16 +215,12 @@ Speak plainly before you break orbit, Captain -- words travel strangely inside t
 Tell me straight -- what causes the Stillness and why are frontier stars dimming?
 
 #(ABOUT_WAR)	arilou-033.ogg
-Three realities stack here like thin glass, Captain: TrueSpace above, our QuasiSpace
-sanctuary in the middle, and a dark pressure we call Below underneath.
-The Drifting Silence is what happens when that glass shudders -- major upheavals across
-the frontier, or every fourth rift torn into QuasiSpace, slowly dims another outer star
-into static while the Stillness sphere inches outward.
-Your salvaged Precursor hull also sings louder as you bolt on heavy exotic cannons,
-raising your Echo signature so hunters below notice you sooner. Yet you are far from
-helpless: fly a quieter loadout when you want stealth, use QuasiSpace portals sparingly,
-and win major allies to visibly push the Stillness back. Even dimmed static stars are
-worth visiting -- phantom echoes from your old Vindicator still bleed through their dark.
+Oh... you want a diagram of the *floors*, my clever child? How adorably *solid* of you!
+Your stars sit on the bright pane. We keep our garden in the *between*. And *below*... well.
+Heavy hulls that shout too loudly, or careless fingers that tear too many *windows* in a hurry, make the
+glass forget a star or two. Do not ask me for tidy numbers -- *time* does not keep a ledger.
+Fly soft when you wish to pass unseen, mend what broken friendships you can up above, and never assume a
+darkened sun is truly *empty*.
 
 #(what_about_urquan)
 What do you know about the dangerous fleets patrolling this sector?
@@ -258,27 +239,26 @@ Sparks and flint. Sparks and flint. Always the bright, reckless spark.
 Caretaker Laleel hinted you shaped humanity back on Earth. What did you actually do to us?
 
 #(DID_THIS)	arilou-036.ogg
-You ask for the unvarnished record. You have earned it.
-For ten thousand years our skiffs drifted through Earth's upper atmosphere.
-We tuned your minds... subtle harmonics woven beneath your dreams.
+You ask for the unvarnished tale. How *serious* you become! Very well.
+For ten thousand of your years our skiffs drifted through Earth's high air, weaving soft *harmonics*
+beneath your dreams... nudging what grew there.
 
 #(why_did_this)
 You tampered with human minds?! What did you change -- and WHY?!
 
 #(IDF_PARASITES)	arilou-037.ogg
-For millennia we told Earth we shielded you from predators in the dark.
-We left one ledger entry unwritten: every shortcut torn through
-QuasiSpace thins the floor beneath it. When the Sa-Matra shattered five
-years ago, something far older stirred below the glass.
+We told Earth we kept predators from your cradle.
+We left one quiet footnote unsaid: every *window* forced through QuasiSpace thins the pane beneath it.
+When your Sa-Matra shattered five of your years ago, something far older rolled over *below*.
 
 #(tell_more)
 That's terrifying. Tell me everything about what lives out there.
 
 #(NOT_NOW)	arilou-038.ogg
-No. Attention is a two-way corridor in QuasiSpace, Captain.
-Right now the things watching hear your crew as mere weather -- static, laughter, grief, static.
-Name their true geometry too clearly and your own mind builds the lens they look back through.
-Explore the Drift first. Ask the deeper names only when you have seen the dark with your own eyes.
+No, clever child. Attention is a two-way *window* in the *between*.
+Right now the things listening hear your crew as mere weather -- laughter, static, grief.
+Name their true shape too cleanly and your own thoughts build the lens they peer back through.
+Go wander the rim first; ask the deeper names only after your own eyes have met the dark.
 
 #(umgah_acting_weird) 
 We found the Static Cultists at their relay tower -- they're in some kind of psychic trance!
@@ -331,9 +311,9 @@ Slip once, and Cargo Bay 3 will give the orders on your bridge.
 You said the Watchers still have gifts for our expedition. What are they?
 
 #(ABOUT_PORTAL)	arilou-045.ogg
-Our silver Portal Spawner slips cleanly into QuasiSpace, Captain --
-yet do not ask where lost skiffs drift when a fold collapses. Some
-currents beneath our garden are best left undisturbed.
+Our silver spawner slips neatly into the *between*, child --
+yet never ask where lost skiffs drift when a *fold* snaps shut.
+Some currents beneath our garden dislike company.
 
 #(what_about_tpet)
 Wait -- you mentioned an Echo Translator relic. Where did you find it?
@@ -346,8 +326,8 @@ Never wake a sleeping voice unless you are certain whose mind holds the leash.
 Could you brief me again on tuning the Pale Door Key and QuasiSpace portals?
 
 #(PORTAL_AGAIN)	arilou-047.ogg
-Bring us an intact Precursor Anchor Core from the wreckage of the rim, Captain,
-and we Watchers will steady our eddy and tune your QuasiSpace key.
+Find us an unbroken Precursor drive-heart from the outer wreckage, bright one.
+With that old *key* in hand, our eddy will steady and your coils will learn the *between*.
 
 #(got_it)
 We salvaged the intact Anchor Core from the Penitent dreadnought wreck!
@@ -357,15 +337,14 @@ Magnificent! Look at that un-dimmed Precursor alloy -- still thrumming with Anch
 The Sleepers are waking up already! Hold steady while we anchor Falayalaralfali and tune your coils...
 
 #(GIVE_PORTAL)	arilou-049.ogg
-Take this silver Portal Spawner, Sa-Matra Captain -- and tread lightly.
-Repeated shortcuts forced through QuasiSpace slowly strain the floor
-beneath us and dim distant frontier stars into static.
+Take this silver spawner, clever ward -- and step *softly*.
+Too many hurried *windows* torn into our garden make the glass groan beneath distant stars.
 
 #(bye_friendly_homeworld)
 We will seal the Bleed, Watchers. Farewell.
 
 #(GOODBYE_FRDLY_HOMEWORLD)	arilou-050.ogg
-May the Lantern guide you through the mist, Captain.
+Step lightly between the *times*, bright one. Our garden remembers your footprints.
 
 #(HOSTILE_GOODBYE_1)	arilou-051.ogg
 Our words are spent.
@@ -401,9 +380,9 @@ We will never raise our lasers against the crew of <% state.sis.getShipName() %>
 Stand down, weapons! I'm sorry -- the Drift static got to my head.
 
 #(APOLOGIZE_AT_HOMEWORLD)	arilou-058.ogg
-Even when you strike in confusion, we remember what draws you across the Drift.
-Come speak with us peacefully at Falayalaralfali -- enter through your Pale Door Key or the natural
-Pale Door at <% comm.getPoint("43.8 : 637.2", "arilou") %> (open 8 days every month starting the 14th!).
+Even when you strike in confusion, we remember what draws you across the *seam*.
+Come find us peacefully inside Falayalaralfali --
+slip through your silver key, or wait for the natural *door* to shimmer open near <% comm.getPoint("43.8 : 637.2", "arilou") %> .
 
 #(bye_angry_space)
 Breaking channel. Clear skies, Watchers.
@@ -412,8 +391,7 @@ Breaking channel. Clear skies, Watchers.
 When the static clears from your bridge, our eddy will answer you again.
 
 #(OUT_TAKES) arilou-060.ogg
-For fifty thousand Earth years we watched the glass floor tremble and told
-ourselves mortals could never carry that truth. We were wrong, Captain of
-<% state.sis.getShipName() %>. Keep the lantern light gentle wherever your
-keel sails next -- our Watchers will remember this turning of the age.
+For fifty thousand of your years we watched the glass *floor* tremble and told ourselves mortals were too
+fragile to carry such a *secret*. How delightful to be proved wrong by <% state.sis.getShipName() %> .
+Sail gently into the next *age*, clever child.
 

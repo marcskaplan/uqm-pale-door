@@ -1221,6 +1221,7 @@ PD15_CompleteTrailSites (int trailId)
 	PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_PRECURSOR
 			| PD15_KNOW_URQUAN | PD15_KNOW_FIRST_HUSH | PD15_KNOW_ARILOU
 			| PD15_KNOW_DRUUGE | PD15_KNOW_UTWIG | PD15_KNOW_SUPOX | PD15_KNOW_KESH);
+	PD15_RebuildLeadsFromState ();
 }
 
 int
@@ -1454,7 +1455,7 @@ PD16_RunHollowedEncounter (void)
 		DrawSISMessage ("HOLLOWED KEPT HIDDEN (-1 ECHO, +500 RU)");
 		StopTrack ();
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/hollowed_hidden.ogg",
-				"Bless your gentle helm, Captain. Your Echo softens by one, and our children will sleep undisturbed beneath the frost tonight.");
+				"Bless your gentle helm. Take our quiet-lane bearings so your hull slips softer through the cold -- our children will sleep undisturbed beneath the frost tonight.");
 		PlayTrack ();
 		return PD16_HOLLOWED_HIDDEN;
 	}
@@ -1470,7 +1471,7 @@ PD16_RunHollowedEncounter (void)
 		DrawSISMessage ("HOLLOWED SUPPLIED! +REQUIEM +900 RU");
 		StopTrack ();
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/hollowed_supply.ogg",
-				"Fifteen units of warm reactor fuel! Take the uncorrupted Black-Box Requiem our elders recorded the night this sun dimmed, plus 900 RU.");
+				"Warm reactor fuel for three whole winters! Take the uncorrupted Black-Box Requiem our elders recorded the night this sun dimmed, along with our hand-polished drift crystals.");
 		PlayTrack ();
 		return PD16_HOLLOWED_SUPPLIED;
 	}

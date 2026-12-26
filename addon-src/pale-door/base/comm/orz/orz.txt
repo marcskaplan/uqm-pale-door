@@ -76,10 +76,9 @@ right out of the *amber museum*! Even the *Orz* don't steal from
 a *double camper's* old shattered wreck!
 
 #(GENERAL_INFO_ALLY_3)	orz-013.ogg
-Inside *Under-Space*, sail quietly if your *Echo* is three or less
--- the *below sharks* drift right past a *quiet camper*! Shatter
-Abyssal Tethers Alpha, Beta, and Gamma, then reach the *True Heart*
-at 500.0 : 615.0 to choose which *song* ends the *double camper*!
+Inside *below*, quiet *campers* with soft *bells* slip right past the *hungry swimmers*!
+Break the three *sticky pins* first, then swim to the *big singing crack*... oh!
+*So much dancing* when the *heavy floor* wakes up!
 
 #(GENERAL_INFO_ALLY_4)	orz-014.ogg
 Hee-hee! If you strip off the *boomy guns* and visit your own

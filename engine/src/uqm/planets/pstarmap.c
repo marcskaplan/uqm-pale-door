@@ -3334,25 +3334,33 @@ PD14_RenderJournalPage (int page, int leadSel)
 		for (i = 0; i < 5; ++i)
 		{
 			BOOLEAN found = PD8_HAS (clues[i].flag);
+			BOOLEAN sel = (i == leadSel);
 			COORD ry = RES_SCALE (30 + i * 21);
 
 			box.corner.x = RES_SCALE (4);
 			box.corner.y = ry;
 			box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
 			box.extent.height = RES_SCALE (19);
-			SetContextForeGroundColor (found
-					? BUILD_COLOR_RGBA (0x08, 0x1D, 0x24, 0xFF)
-					: BUILD_COLOR_RGBA (0x06, 0x0B, 0x18, 0xFF));
+			SetContextForeGroundColor (sel
+					? BUILD_COLOR_RGBA (0x14, 0x24, 0x3A, 0xFF)
+					: (found
+							? BUILD_COLOR_RGBA (0x08, 0x1D, 0x24, 0xFF)
+							: BUILD_COLOR_RGBA (0x06, 0x0B, 0x18, 0xFF)));
 			DrawFilledRectangle (&box);
-			PD12_DrawRectOutline (&box, found
-					? BUILD_COLOR_RGBA (0x2A, 0x8F, 0x7A, 0xFF)
-					: BUILD_COLOR_RGBA (0x1B, 0x30, 0x4A, 0xFF));
+			PD12_DrawRectOutline (&box, sel
+					? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+					: (found
+							? BUILD_COLOR_RGBA (0x2A, 0x8F, 0x7A, 0xFF)
+							: BUILD_COLOR_RGBA (0x1B, 0x30, 0x4A, 0xFF)));
 
 			SetContextFont (TinyFontBold);
 			t.align = ALIGN_LEFT;
 			t.baseline.x = RES_SCALE (9);
 			t.baseline.y = ry + RES_SCALE (8);
-			t.pStr = found ? (UNICODE *)clues[i].title : (UNICODE *)"UNDISCOVERED MIRROR CLUE";
+			snprintf (lineBuf, sizeof lineBuf, "%s%s",
+					sel ? "> " : "",
+					found ? clues[i].title : "UNDISCOVERED MIRROR CLUE");
+			t.pStr = lineBuf;
 			SetContextForeGroundColor (found
 					? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
 					: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
@@ -3505,31 +3513,76 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.baseline.x = SIS_SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (178);
 	if (page == 2 && leadCount > 0)
-		t.pStr = "UP/DOWN: PICK   ENTER: JUMP TO STAR";
-	else
+		t.pStr = "UP/DOWN: PICK  |  ENTER/SPACE: PLOT & GO";
+	else if (page == 2)
 		t.pStr = "< LEFT / RIGHT: SWITCH JOURNAL PAGE >";
+	else if (page == 1)
+		t.pStr = "UP/DOWN: PICK  |  ENTER: PLOT  |  </>: PAGE";
+	else
+		t.pStr = "ENTER: PLOT CUNNING  |  </>: CLUES & LEADS";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 	font_DrawText (&t);
 
 	t.baseline.y = RES_SCALE (188);
-	t.pStr = "ESC / F: RETURN TO STARMAP";
+	t.pStr = "1/2/3: PAGES   |   ESC / F: BACK TO MAP";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 	font_DrawText (&t);
 
 	UnbatchGraphics ();
 }
 
-static void
-PD14_ShowFootprintsLog (void)
+static BOOLEAN
+pd14_plot_and_jump_to_coords (int ux, int uy, char *outMsg, size_t outSz)
+{
+	POINT pt;
+	STAR_DESC *sd;
+	UNICODE sname[64] = "";
+
+	if (ux <= 0 && uy <= 0)
+		return FALSE;
+
+	pt.x = (COORD)ux;
+	pt.y = (COORD)uy;
+	sd = FindStar (NULL, &pt, 15, 15);
+	if (sd)
+	{
+		pt = sd->star_pt;
+		GetClusterName (sd, sname);
+	}
+
+	cursorLoc = pt;
+	GLOBAL (autopilot) = pt;
+	if (zoomLevel > 0)
+		mapOrigin = cursorLoc;
+	PlayMenuSound (MENU_SOUND_SUCCESS);
+
+	if (outMsg && outSz > 0)
+	{
+		if (sname[0])
+			snprintf (outMsg, outSz, "COURSE PLOTTED -> %.26s", sname);
+		else
+			snprintf (outMsg, outSz, "COURSE PLOTTED -> %d.%d : %d.%d",
+					pt.x / 10, pt.x % 10, pt.y / 10, pt.y % 10);
+	}
+	return TRUE;
+}
+
+static BOOLEAN
+PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 {
 	int ticks = 0;
 	int page = 0;
 	int leadSel = 0;
+	int clueSel = 0;
+	BOOLEAN jumped = FALSE;
+
+	if (outJumpMsg && outJumpSz > 0)
+		outJumpMsg[0] = '\0';
 
 	FlushInput ();
 	while (GetNextCharacter () != 0) {}
 
-	PD14_RenderJournalPage (page, leadSel);
+	PD14_RenderJournalPage (page, (page == 1) ? clueSel : leadSel);
 	DrawSISMessage ("CAPTAIN'S JOURNAL (1-3 PAGES)");
 
 	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
@@ -3547,6 +3600,14 @@ PD14_ShowFootprintsLog (void)
 			{
 				page = (testArg >= 0 && testArg < 3) ? testArg : ((page + 1) % 3);
 				redraw = TRUE;
+			}
+			else if (testAct == 10) /* jump & plot autopilot to lead index in autotest */
+			{
+				int ux = 0, uy = 0;
+				int pick = (testArg >= 0 && testArg < leadCount) ? testArg : leadSel;
+				if (leadCount > 0 && PD15_GetStarLeadByIndex (pick, NULL, &ux, &uy, NULL, NULL))
+					jumped = pd14_plot_and_jump_to_coords (ux, uy, outJumpMsg, outJumpSz);
+				break;
 			}
 			else if (testAct == 5)
 				break;
@@ -3581,24 +3642,19 @@ PD14_ShowFootprintsLog (void)
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
-		else if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_SELECT])
+		else if (ticks >= 4 && page == 1 && PulsedInputState.menu[KEY_MENU_UP])
 		{
-			if (page == 2 && leadCount > 0)
-			{
-				int ux = 0, uy = 0;
-				if (PD15_GetStarLeadByIndex (leadSel, NULL, &ux, &uy, NULL, NULL))
-				{
-					cursorLoc.x = (COORD)ux;
-					cursorLoc.y = (COORD)uy;
-					if (zoomLevel > 0)
-						mapOrigin = cursorLoc;
-					PlayMenuSound (MENU_SOUND_SUCCESS);
-				}
-				break;
-			}
-			else
-				break;
+			clueSel = (clueSel + 4) % 5;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
 		}
+		else if (ticks >= 4 && page == 1 && PulsedInputState.menu[KEY_MENU_DOWN])
+		{
+			clueSel = (clueSel + 1) % 5;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		BOOLEAN doSelect = (ticks >= 4 && PulsedInputState.menu[KEY_MENU_SELECT]) ? TRUE : FALSE;
 
 		while ((ch = GetNextCharacter ()) != 0)
 		{
@@ -3606,12 +3662,49 @@ PD14_ShowFootprintsLog (void)
 			else if (ch == '2') { page = 1; redraw = TRUE; }
 			else if (ch == '3') { page = 2; redraw = TRUE; }
 			else if (ch == '\t') { page = (page + 1) % 3; redraw = TRUE; }
-			else if (ch == 'f' || ch == 'F' || ch == 27 || ch == ' ')
+			else if (ticks >= 4 && (ch == '\r' || ch == '\n' || ch == ' '))
+				doSelect = TRUE;
+			else if (ch == 'f' || ch == 'F' || ch == 27)
 				goto done_footprints;
 		}
 
+		if (doSelect)
+		{
+			if (page == 2 && leadCount > 0)
+			{
+				int ux = 0, uy = 0;
+				if (PD15_GetStarLeadByIndex (leadSel, NULL, &ux, &uy, NULL, NULL))
+					jumped = pd14_plot_and_jump_to_coords (ux, uy, outJumpMsg, outJumpSz);
+				break;
+			}
+			else if (page == 1)
+			{
+				static const struct { DWORD flag; int plotId; } clueStars[5] = {
+					{ PD11_MIRROR_CLUE_CLENCH,  SOL_DEFINED },
+					{ PD11_MIRROR_CLUE_KRAG,    DRUUGE_DEFINED },
+					{ PD11_MIRROR_CLUE_VESHARI, UTWIG_DEFINED },
+					{ PD11_MIRROR_CLUE_LANDER,  MELNORME0_DEFINED },
+					{ PD11_MIRROR_CLUE_KRELL,   MELNORME1_DEFINED }
+				};
+				if (PD8_HAS (clueStars[clueSel].flag))
+				{
+					POINT cp = plot_map[clueStars[clueSel].plotId].star_pt;
+					jumped = pd14_plot_and_jump_to_coords (cp.x, cp.y, outJumpMsg, outJumpSz);
+					break;
+				}
+				PlayMenuSound (MENU_SOUND_FAILURE);
+			}
+			else if (page == 0)
+			{
+				/* Plot course to Cunning (Mycelid hushed homeworld) */
+				POINT cp = plot_map[SUPOX_DEFINED].star_pt;
+				jumped = pd14_plot_and_jump_to_coords (cp.x, cp.y, outJumpMsg, outJumpSz);
+				break;
+			}
+		}
+
 		if (redraw)
-			PD14_RenderJournalPage (page, leadSel);
+			PD14_RenderJournalPage (page, (page == 1) ? clueSel : leadSel);
 
 		SleepThread (ONE_SECOND / 30);
 		++ticks;
@@ -3619,6 +3712,7 @@ PD14_ShowFootprintsLog (void)
 done_footprints:
 	FlushInput ();
 	while (GetNextCharacter () != 0) {}
+	return jumped;
 }
 
 static void
@@ -4032,15 +4126,9 @@ UpdateCursorInfo (UNICODE *prevbuf)
 		else if (GET_GAME_STATE(ARILOU_SPACE_SIDE) < 2 ||
 				whichPortal == NUM_HYPER_VORTICES)
 		{
-			const char *lLbl = NULL;
-			// Hyperspace side, or Arilou homeworld name once known
+			// Hyperspace side, or Arilou homeworld name once known:
+			// always display the clean star name without quest clutter.
 			GetClusterName (BestSDPtr, buf);
-			if (PD15_GetStarLead (BestSDPtr->star_pt.x, BestSDPtr->star_pt.y, &lLbl, NULL) && lLbl)
-			{
-				UNICODE tmp[CURSOR_INFO_BUFSIZE];
-				snprintf (tmp, sizeof tmp, "%.13s: %.17s", buf, lLbl);
-				utf8StringCopy (buf, sizeof buf, tmp);
-			}
 		}
 		else
 		{
@@ -5058,11 +5146,14 @@ DoMoveCursor (MENU_STATE *pMS)
 			}
 			else if (testAct == 5)
 			{
-				PD14_ShowFootprintsLog ();
+				char jumpMsg[64] = "";
+				BOOLEAN jumped = PD14_ShowFootprintsLog (jumpMsg, sizeof jumpMsg);
 				DrawStarMap (0, NULL);
 				last_buf[0] = '\0';
 				UpdateCursorInfo (last_buf);
 				UpdateFuelRequirement ();
+				if (jumped && jumpMsg[0])
+					DrawSISMessage (jumpMsg);
 				PD12_SyncStarMapState (TRUE);
 			}
 			else if (testAct == 8)
@@ -5112,11 +5203,14 @@ DoMoveCursor (MENU_STATE *pMS)
 			}
 			else if (ch == 'f' || ch == 'F')
 			{
-				PD14_ShowFootprintsLog ();
+				char jumpMsg[64] = "";
+				BOOLEAN jumped = PD14_ShowFootprintsLog (jumpMsg, sizeof jumpMsg);
 				DrawStarMap (0, NULL);
 				last_buf[0] = '\0';
 				UpdateCursorInfo (last_buf);
 				UpdateFuelRequirement ();
+				if (jumped && jumpMsg[0])
+					DrawSISMessage (jumpMsg);
 				PD12_SyncStarMapState (TRUE);
 				break;
 			}

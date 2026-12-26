@@ -220,7 +220,7 @@ AlliedHome (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 1800);
 		DrawSISMessage ("HOLLOWED LETTERS PLANTED (+1800 RU, -1 ECHO)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail4_moss_child.ogg",
-				"Four folded pages from a darkened sky, where one small whisper kept the frost awry! Our Canopy drinks every word with grace, and plants her brother's name in sunlit space! Your hull's loud Echo softens down by one, and eighteen hundred RU shines like noon-day sun -- the Hollowed child shall never fade away, her story blooms in Cunning's glade today!");
+				"Four folded pages from a darkened sky, where one small whisper kept the frost awry! Our Canopy drinks every word with grace, and plants her brother's name in sunlit space! Your noisy hull grows gentler on the breeze, our amber sap shines bright beneath the trees -- the Hollowed child shall never fade away, her story blooms in Cunning's glade today!");
 	}
 	else if (EXTENDED && PLAYER_SAID (R, give_info))
 	{
@@ -233,7 +233,7 @@ AlliedHome (RESPONSE_REF R)
 	if (PD15_IsTrailComplete (4) && !PD16_HAS (PD16_TRAIL4_DELIVERED))
 	{
 		static UNICODE pd16_lbl_t4_moss[] =
-				"Deliver the Hollowed Child's four letters to the Mycelid Canopy (Trail 4).";
+				"Entrust the Hollowed child's four folded letters to the Mycelid Canopy.";
 		DoResponsePhrase ((RESPONSE_REF)0x7473, AlliedHome, pd16_lbl_t4_moss);
 	}
 	if (PD13_GetRequiemsUndelivered () > 0)

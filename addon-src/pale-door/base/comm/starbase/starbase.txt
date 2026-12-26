@@ -149,13 +149,10 @@ Superb piloting and prospecting, Captain.
 Pure starship alloy, Captain! Let us turn this ore into hull steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
-Docking clamps green, Captain -- welcome aboard The Lantern. Your bridge
-chronometer is now synced to Arilou Year 51725, and our drydock bays are
-open for <% state.sis.getShipName() %>. Outfitting, shipyards, and fuel
-are at your command whenever you're ready.
-One quiet housekeeping note from Caretaker Laleel: if Factor Krag tries to sell you pre-Concord Lantern
-docking vouchers, they are counterfeit. And if Chief Vance asks whether I am secretly a Precursor
-hologram, tell her holograms do not need chamomile to steady their hands after a long watch.
+Docking clamps green -- welcome back inside The Lantern.
+Your bridge chronometer is synced to Arilou Year 51725 now, and our drydock bays are warm for <% state.sis.getShipName() %> .
+One quiet housekeeping note: if Factor Krag tries to sell you old Lantern docking vouchers, use them as
+coasters. And if Chief Vance asks about our radiator coils, tell her the plumbing is *fine*.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
@@ -297,13 +294,10 @@ They guard these outer lanes like grim wardens. Tread respectfully around their 
 not every battle out here is won with cannons.
 
 #(ABOUT_ARILOU) starbase-079.ogg
-My own people, Captain? We have tended The Lantern out beyond Earth's
-charts for over fifty thousand Earth years -- that is why your synced
-bridge ledger reads Arilou Year 51725. If you want the deeper truth about
-the Stillness stirring beneath QuasiSpace, speak with our Elders directly
-at Falayalaralfali: trigger your Pale Door Key from Devices in HyperSpace,
-or catch the natural silver rift that opens for eight days starting on the
-fourteenth of each month.
+My own people? We have kept this porch light burning out beyond Earth's charts for over fifty thousand of
+your years -- that is why your clock reads Arilou Year 51725.
+If you want the deeper *truth* about what breathes *below* QuasiSpace, visit our Elders at
+Falayalaralfali. They speak in riddles, mind you... even to me.
 
 #(ABOUT_CHENJESU) starbase-080.ogg
 The Lattice Architects! Ancient crystalline builders whose starcraft share deep kinship
@@ -375,21 +369,13 @@ sealed skies. Out here on the Drift, Captain, never assume a race is
 truly gone just because Orion's history books closed their chapter.
 
 #(ABOUT_ALIENS_ON_EARTH) starbase-094.ogg
-...Set the ring on the table, Captain. Let me turn the kettle off.
-No plumbing jokes this time. No 'drafts' or 'muddy shoes.'
-Yes. About an Earth year after you shattered the Sa-Matra, pieces of your
-original Vindicator fell straight through the cracked floor of QuasiSpace
-and froze in the Amber Graveyard. I was Warden Four back then. I went down
-in an unshielded skiff, pulled your bridge signet off the amber shelf, and
-stamped Order 44-Null over the whole incident so Earth would never see how
-badly the ceiling had split.
-When the Pale Door pulled <% state.sis.getShipName() %> across and slammed
-shut behind you, I knew it was my fault for leaving that cellar door
-half-latched. I kept The Lantern's nightlight burning out of guilt, and I
-pushed you out into the dark because I was too scared to go back downstairs
-myself. Here -- take three thousand RU from my locked Warden vault, and
-carry the full truth with you to the True Heart. Whether you choose my
-Seal, Krag's Bleed-Off, or the Cult's Lullaby... I won't lie to you again.
+...Set the ring on the table. Let me take the kettle off the burner. No plumbing jokes this time.
+No 'drafts' or muddy boots. Yes. About a year after you shattered the Sa-Matra, splinters of your first
+Vindicator fell straight through the cracked *floor* and froze in the shelf *below*.
+I was Warden Four then. I took an unshielded skiff down myself, pried your bridge signet out of the ice,
+and hung this porch light so whatever sleeps down there would not look up.
+I should have told you myself -- instead of waiting for Trader Krell's salvage hooks to do it.
+Forgive a tired old watchman. Let <% state.sis.getShipName() %> carry that ring forward... honestly.
 
 #(OK_ENOUGH_ANCIENT) starbase-095.ogg
 Would you like another historical entry from the Lantern library?
@@ -476,8 +462,8 @@ Our passive listening array picked up an unverified radio carrier drifting in fr
 outer rim -- too faint to decode, yet unmistakably artificial.
 
 #(STARBASE_BULLETIN_13) starbase-115.ogg
-A historic breakthrough, Captain! The crystal harmonizers have joined our alliance.
-Their heavy vessels are now unlocked in the Lantern Dockyard -- and they can amplify our Harmonic Core!
+Good news on the dockyard band! The crystal harmonizers have woken from their long sleep and pledged their
+hulls to our berth. Our engineers are already clearing a slip for them.
 
 #(STARBASE_BULLETIN_14) starbase-116.ogg
 The lost scouts have rallied to our banner! Their nimble interceptors are now available in the Lantern
@@ -783,7 +769,8 @@ fuel!
 Stack stronger power cores -- sustained weapon fire is vital in heavy battles.
 
 #(NEED_POINT) starbase-190.ogg
-Mount a point-defense system in Lantern Outfit when you unlock one -- it clears incoming missiles fast!
+If you pick up a point-defense lattice along your travels, fit it in Outfit --
+frontier raiders love missile volleys.
 
 #(have_minerals)
 Laleel, we have Drift minerals ready to offload.
@@ -822,13 +809,13 @@ How do we refuel the <% state.sis.getShipName() %> out here in the Pale Drift?
 What upgrades can the Lantern Outfit bay install on the <% state.sis.getShipName() %>?
 
 #(tell_me_about_crew)
-Where do we recruit replacement crew out here 40,000 light-years from Sol?
+Where can we find steady hands to crew the ship so far from home?
 
 #(tell_me_about_ships)
 How do we commission allied Pale Drift escorts at the Shipyard?
 
 #(tell_me_about_ru)
-How does the Lantern's Resource Unit (RU) economy work?
+How does salvage and refitting work out at The Lantern?
 
 #(tell_me_about_minerals)
 What kinds of planetary minerals are worth mining in the Drift?

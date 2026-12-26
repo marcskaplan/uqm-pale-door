@@ -344,7 +344,7 @@ NormalUrquan (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 2000);
 		DrawSISMessage ("VORN'S HONOR RESTORED (+2000 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail3_kael_vorn.ogg",
-				"You followed Brother Vorn's trail across four star systems... and his refugee convoy survived? For three centuries our Iron Penitents marked Vorn as an oathbreaker who abandoned the cordon out of cowardice. To hear he spent his last fuel cells guiding stranded colonists safely past the frost to Emberheart... We misjudged a brave Ur-Quan. Take 2,000 RU from our armory and strike Vorn's shame from the ledger. Honor endures in mercy as much as iron.");
+				"You followed Brother Vorn's trail across four star systems... and his refugee convoy survived? For three centuries our Iron Penitents marked Vorn as an oathbreaker who abandoned the cordon out of cowardice. To hear he spent his last fuel cells guiding stranded colonists safely past the frost to Emberheart... We misjudged a brave Ur-Quan. Accept tribute from our armory and strike Vorn's shame from the ledger. Honor endures in mercy as much as iron.");
 		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
 		{
 			setSegue (Segue_peace);
@@ -405,7 +405,7 @@ NormalUrquan (RESPONSE_REF R)
 		if (PD15_IsTrailComplete (3) && !PD16_HAS (PD16_TRAIL3_KAEL))
 		{
 			static UNICODE pd16_lbl_t3_kael[] =
-					"Warden Kael -- Brother Vorn's refugee convoy survived and reached Emberheart (Trail 3).";
+					"Warden Kael -- Brother Vorn's refugee convoy survived and reached Emberheart.";
 			DoResponsePhrase ((RESPONSE_REF)0x7472, NormalUrquan, pd16_lbl_t3_kael);
 		}
 		PD15_OfferGossip (PD15_FAC_URQUAN, NormalUrquan);

@@ -350,14 +350,14 @@ AlliedHome (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 1800);
 		DrawSISMessage ("CONCORD BORDER TRUCE RATIFIED (+1800 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail1_sola_truce.ogg",
-				"All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce?! For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Receive 1,800 RU and our harmonized gratitude -- the frontier border stands at peace!");
+				"All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce? For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Accept our treasury's gift and our harmonized gratitude -- the border stands at peace.");
 	}
 	SET_GAME_STATE (UTWIG_WAR_NEWS, News);
 
 	if (PD15_IsTrailComplete (1) && !PD16_HAS (PD16_TRAIL1_SOLA))
 	{
 		static UNICODE pd16_lbl_t1_sola[] =
-				"Present all four Concord of Five Lamps logs -- ratify the Korrak-Veshari border truce (Trail 1).";
+				"Present the four Concord of Five Lamps logs to Cantor Sola.";
 		DoResponsePhrase ((RESPONSE_REF)0x7471, AlliedHome, pd16_lbl_t1_sola);
 	}
 	if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED)
@@ -475,7 +475,7 @@ NeutralUtwig (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 1800);
 		DrawSISMessage ("CONCORD BORDER TRUCE RATIFIED (+1800 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail1_sola_truce.ogg",
-				"All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce?! For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Receive 1,800 RU and our harmonized gratitude -- the frontier border stands at peace!");
+				"All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce? For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Accept our treasury's gift and our harmonized gratitude -- the border stands at peace.");
 	}
 	else if (PLAYER_SAID (R, we_are_vindicator))
 	{
@@ -565,7 +565,7 @@ NeutralUtwig (RESPONSE_REF R)
 	if (PD15_IsTrailComplete (1) && !PD16_HAS (PD16_TRAIL1_SOLA))
 	{
 		static UNICODE pd16_lbl_t1_sola_n[] =
-				"Present all four Concord of Five Lamps logs -- ratify the Korrak-Veshari border truce (Trail 1).";
+				"Present the four Concord of Five Lamps logs to Cantor Sola.";
 		DoResponsePhrase ((RESPONSE_REF)0x7471, NeutralUtwig, pd16_lbl_t1_sola_n);
 	}
 	if (!PD8_HAS (PD11_MIRROR_CLUE_VESHARI))

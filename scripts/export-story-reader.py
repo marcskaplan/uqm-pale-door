@@ -157,6 +157,7 @@ def build_reader_json():
         wave11_mirror_taalo_precursor,
         wave15_world_depth,
         wave16_echoes,
+        wave17_cryptic_voices,
     )
 
     dict_lookup = {
@@ -216,6 +217,7 @@ def build_reader_json():
                 wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS,
                 wave15_world_depth.WAVE15_DIALOGUE_OVERLAYS,
                 wave16_echoes.WAVE16_DIALOGUE_OVERLAYS,
+                wave17_cryptic_voices.WAVE17_DIALOGUE_OVERLAYS,
             ):
                 if ov_key in ov_dict:
                     bkeys |= set(ov_dict[ov_key].keys())

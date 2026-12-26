@@ -53,13 +53,11 @@
 ...
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	pkunk-013.ogg
-At last... a keel of our own bronze-and-crystal ribs crosses the Amber Sanctuary,
-piloted by steady mortal hands! Be not afraid, Captain of <% state.sis.getShipName() %>.
-I am Archon Vael-Orr -- the last living Precursor left awake between the realms.
-Receive the Archon Seal, full crew restoration, full fuel tanks, and 4,000 RU
-of refined Star-Core lattice! If you have healed the Taalo-Ur-Quan wound, made
-peace with your Mirror self, and kept the Drift from total silence, you may
-invoke THE PRECURSOR ACCORD at the True Threshold Heart at 500.0 by 615.0.
+At last... ribs of our own bronze-and-crystal craft cross the Amber Sanctuary, guided by warm mortal
+hands. Do not be afraid, Captain of <% state.sis.getShipName() %> . I am Archon Vael-Orr --
+the last builder left awake between the *floors*. Rest a moment inside my shelter;
+let the sanctuary steady your crew, top your reserves, and lend you my Archon Seal before you face the
+deep.
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	pkunk-014.ogg
 ...
@@ -275,14 +273,10 @@ Sit a moment before you steer for the True Threshold Heart.
 Why did the widening gap pull <% state.sis.getShipName() %> -- and me specifically -- through the Pale Door?
 
 #(WHY_YOU_HERE)	pkunk-063.ogg
-Two hands turned that latch together, Captain. Five Earth years to the day after
-you shattered the Sa-Matra, its shockwave finally cracked my two-hundred-and-fifty-
-millennium hinge. In a desperate future branch, your own Mirror self tried to yank
-the Pale Door shut from inside, tearing a resonant snap backward across space.
-When Earth and the Chmmr rebuilt <% state.sis.getShipName() %> from salvaged Vindicator
-and Precursor ribs, my failing Anchor Lock caught that resonance for eleven
-heartbeats -- pulling the one captain proven against oblivion across, then slamming
-the outer gate shut before the Stillness could flood Sol.
+Two hands turned that latch together. Five of your years after the Sa-Matra broke, its shockwave finally
+split my quarter-million-year lock. And somewhere in a bent branch of *time*, another version of you tried
+to force the door shut from inside -- pulling <% state.sis.getShipName() %> straight across the threshold like iron to a
+lodestone.
 
 #(we_here_to_help)
 Wait -- what happens to my Mirror self looping above Alpha Plumbline under the Accord?
@@ -377,14 +371,11 @@ upper hatch. Sometimes the bravest thing a watchman can do is admit the cellar i
 The entire galaxy has wondered for 250,000 years -- WHY did the Precursors vanish?
 
 #(ABOUT_HISTORY)	pkunk-077.ogg
-Scholars imagined war, plague, or arrogant transcendence. The truth was humbler:
-we dug too deep beneath QuasiSpace and woke the Stillness -- an ancient entropy
-tide that dissolves memory and starlight alike. We forged the Pale Door to hold
-it back, tuned the Rainbow, Diamond, and Black worlds as living counterweights,
-and stepped inside Under-Space ourselves as volunteer anchors to lock the bolt
-from within. One by one, my kin froze into the amber walls of the Graveyard
-all around you -- beside every Arilou rescue skiff that strayed too low --
-leaving only me still awake.
+Younger scholars imagined war, plague, or proud ascension.
+The truth was smaller and sadder: we drilled too deep beneath QuasiSpace and woke a cold tide that
+un-names starlight and memory alike. We raised the Pale Door to hold it back, hung strange bright worlds
+as counterweights across the rim, and stepped inside the chamber ourselves to hold the bolt from within.
+One by one my colleagues drifted into glass. Only I kept my lamp lit.
 
 #(what_about_yehat)
 ...
@@ -420,16 +411,16 @@ sanctuary. Whenever a reckless Arilou skiff drifted too deep and froze in the Gr
 lantern so their hull-plates would catch warm light.
 
 #(what_about_future)
-How does THE PRECURSOR ACCORD differ from Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby?
+Everyone out on the frontier wants something different for the Pale Door -- what are they missing?
 
 #(ABOUT_FUTURE)	pkunk-081.ogg
-Laleel's Seal locks every survivor inside the Drift forever. Krag's Bleed-Off
-keeps a trade road open, yet leaves the seam groaning under tariffed pressure.
-The Static Cult's Lullaby buys quiet truce without healing the broken hinge.
-THE PRECURSOR ACCORD re-seats the lock cleanly and opens a serene silver highway
-home to Sol -- yet even my Seal cannot erase the stars already lost to Drifting
-Silence, and the hinge still demands ONE willing Precursor keel to stay behind
-in the Amber Sanctuary as its living anchor.
+Every voice out on the rim offers you half a truth.
+A tight seal keeps the dark out, yet traps every living soul inside.
+A trader's bleed-off keeps a road open, yet leaves the seam groaning.
+A monk's lullaby buys sleep without mending the hinge. Only a shared chord --
+Taalo stone, forgiven Ur-Quan iron, a reconciled reflection, and a frontier still bright --
+can re-seat the Pale Door cleanly. Even then, no seal restores stars already lost...
+and someone must still watch the latch.
 
 #(enough_about_you)
 ...
@@ -530,7 +521,7 @@ Pale Door from the inside, and took turns standing watch until only I remained a
 ...
 
 #(bye_friendly)
-Hold steady, Archon Vael-Orr. I am flying to 500.0 by 615.0 to speak THE PRECURSOR ACCORD!
+Hold steady, Archon Vael-Orr. I am bound for the True Threshold Heart.
 
 #(GOODBYE_FRIENDLY)	pkunk-100.ogg
 Fly true, Heir of the Precursor Keel! Break any remaining Abyssal Tethers,
@@ -614,16 +605,16 @@ I owe him a mug of warm copper-leaf tea in whatever quiet sky comes next --
 he won that bet by two hundred and fifty thousand years.
 
 #(FORTUNE_IS_3)	pkunk-117.ogg
-Look closely at the three Abyssal Tethers when you shatter them, Captain. They are not merely locks --
-they are scars where the Stillness pressed its palms against our old bulkheads.
-Alpha darts through phase-cracks, Beta drags ships into a cold gravity well, and Gamma wraps itself in
-harmonic ice until a twin frequency cracks its shell.
+Do not treat the three dark anchors in this chamber as simple machines.
+Each is a scar where the Stillness pressed its palm against our old bulkheads --
+one darts like shadow, one drags hulls into cold gravity, and the deepest wears a frost that answers only
+to a second voice singing beside yours.
 
 #(FORTUNE_IS_4)	pkunk-118.ogg
-If you leave me behind under Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby, do not carry guilt
-for my sake. I chose this watch willingly. Yet if you bring the united Accord --
-healed Taalo and Ur-Quan, reconciled Mirror wingman, and a frontier still bright with living voices --
-then I will gladly step beside you into ordinary blue starlight again.
+If you choose another path at the Heart and leave me to my watch, carry no guilt for my sake.
+I stepped into this amber willingly. Yet if you bring the united Accord --
+healed brothers, a reconciled twin, and enough bright stars still burning --
+then I may finally walk back beneath an open sky.
 
 #(FORTUNE_IS_5)	pkunk-119.ogg
 ...

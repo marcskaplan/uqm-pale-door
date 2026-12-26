@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.28 \u2014 Echoes of the Frontier (Endgame Voices, 5 Lore Trail Payoffs, Hollowed & Kesh, 4-Hull Perks)",
+    "name": "Beyond the Pale Door v0.28.1 \u2014 Cryptic & Distinct Voices + Clean StarMap",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=45",
-    "packVersion": 45,
-    "sizeBytes": 16276536,
+    "url": "/assets/pale-door.uqm?v=46",
+    "packVersion": 46,
+    "sizeBytes": 16274504,
     "required": true
   },
   "hdBasePack": {
@@ -38,11 +38,11 @@
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.28 \u2014 19-Race Neural AI Spoken Voice Pack (+ Endgame Voices, 5 Lore Trail Payoffs, Hollowed & Kesh)",
+    "name": "Beyond the Pale Door v0.28.1 \u2014 19-Race Neural AI Spoken Voice Pack (Cryptic Arilou & Distinct Voices)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=25",
-    "packVersion": 25,
-    "sizeBytes": 60737280,
+    "url": "/assets/pale-door-voices.uqm?v=26",
+    "packVersion": 26,
+    "sizeBytes": 59299555,
     "required": false
   },
   "addons": [

@@ -298,10 +298,9 @@ NO. DEPART. IMMEDIATELY.
 You're sabotaging The Lantern and jamming the whole frontier -- shut the Jammer down!
 
 #(YES_VERY_EVIL)	umgah-047.ogg
-KZZZT-- 'Sabotage'?! Factor Krag cries about shipping margins while
-Care-taker Laleel leaves a glaring nightlight on in the kitchen! We do
-not worship silence from malice -- we starve meaning because MEANING IS
-A PARASITE that leads teeth up from Under-Space!
+KZZZT-- 'Sabotage'?! Factor Krag weeps over shipping margins while the Lantern floods the sky with loud,
+shiny welcomes! We do not worship silence from spite --
+we starve signal because MEANING IS A BAIT that draws teeth up through the floor!
 
 #(give_up_or_die)
 Enough static sermons -- hand over that Precursor device or stand aside!
