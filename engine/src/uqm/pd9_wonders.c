@@ -690,6 +690,15 @@ PD9_SetActiveChassis (int chassisId)
 	SET_GAME_STATE (PD9_FLAGS,
 			cur | (((DWORD)chassisId & 0x3u) << PD9_ACTIVE_CHASSIS_SHIFT));
 
+	/* Commissioning a freshly fabricated Precursor chassis in The Lantern's drydock
+	 * replaces the rift-cracked spine with intact internal bays! */
+	if (chassisId != PD9_CHASSIS_VANGUARD && PD16_GET_DAMAGED_SLOTS () != 0u)
+	{
+		PD16_SET_DAMAGED_SLOTS (0u);
+		log_add (log_Info, "Pale Drift v0.29: Fresh '%s' hull commissioned -- all rift-cracked bays restored!",
+				g_pd9_chassis[chassisId].name);
+	}
+
 	/* Refresh the flagship HUD schematic immediately if FlagStatFrame is loaded */
 	if (FlagStatFrame)
 	{

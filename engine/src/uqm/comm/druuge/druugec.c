@@ -555,7 +555,7 @@ TradeWorld (RESPONSE_REF R)
 		snprintf (detail, sizeof detail,
 				"\nLook at the timestamp, Orion hero! A Section 4 Emergency Coolant Voucher signed with YOUR exact %s biometrics -- dated THREE WEEKS FROM NOW!\nYour other self stormed in here half-melted, yelled about a Precursor alive inside Under-Space, and skipped the late fee!",
 				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krag_mirror_clue.ogg", detail);
 	}
 	else if (R == (RESPONSE_REF)0x7470)
 	{

@@ -1298,6 +1298,15 @@ DrawModules (void)
 {
 	STAMP s;
 	COUNT i;
+	RECT slotRect;
+	BOOLEAN haveSlotRect = FALSE;
+
+	if (FlagStatFrame)
+	{
+		FRAME refFrame = SetAbsFrameIndex (FlagStatFrame, FUEL_TANK + 1 + 2);
+		GetFrameRect (refFrame, &slotRect);
+		haveSlotRect = (slotRect.extent.width > 0 && slotRect.extent.height > 0);
+	}
 
 	// This properly centers the modules.
 	s.origin.x = RES_SCALE (1);
@@ -1305,10 +1314,42 @@ DrawModules (void)
 	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
 	{
 		BYTE which_piece = GLOBAL_SIS (ModuleSlots[i]);
-		if (which_piece < EMPTY_SLOT)
+		if (IS_VALID_MODULE (which_piece))
 		{
-			s.frame = SetAbsFrameIndex (FlagStatFrame, which_piece + 1 + 2);
+			BYTE draw_piece = PD8_IsExtendedModule (which_piece)
+					? PD8_GetModuleProxySprite (which_piece)
+					: which_piece;
+			s.frame = SetAbsFrameIndex (FlagStatFrame, draw_piece + 1 + 2);
 			DrawStamp (&s);
+		}
+		else if (haveSlotRect && PD16_IS_SLOT_DAMAGED (i))
+		{
+			/* Live hull-damage fracture tick on the SIS mini-ship spine */
+			RECT dr, pip;
+			dr.corner.x = s.origin.x + slotRect.corner.x + RES_SCALE (1);
+			dr.corner.y = s.origin.y + slotRect.corner.y;
+			dr.extent.width = slotRect.extent.width - RES_SCALE (2);
+			dr.extent.height = RES_SCALE (2);
+			if (dr.extent.width < RES_SCALE (3))
+				dr.extent.width = RES_SCALE (3);
+
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x4C, 0x0D, 0x1E, 0xFF));
+			DrawFilledRectangle (&dr);
+
+			/* Glowing crimson-amber crack glint (alternates left/right per bay) */
+			pip.corner.x = dr.corner.x + ((i & 1) ? RES_SCALE (1) : (dr.extent.width - RES_SCALE (3)));
+			pip.corner.y = dr.corner.y;
+			pip.extent.width = RES_SCALE (2);
+			pip.extent.height = RES_SCALE (1);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+			DrawFilledRectangle (&pip);
+
+			pip.corner.x = dr.corner.x + (dr.extent.width >> 1);
+			pip.corner.y = dr.corner.y + RES_SCALE (1);
+			pip.extent.width = RES_SCALE (1);
+			pip.extent.height = RES_SCALE (1);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			DrawFilledRectangle (&pip);
 		}
 
 		s.origin.y -= RES_SCALE (3);

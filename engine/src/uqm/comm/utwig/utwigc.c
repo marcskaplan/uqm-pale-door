@@ -181,9 +181,8 @@ ExitConversation (RESPONSE_REF R)
 					SetRaceAllied (SUPOX_SHIP, TRUE);
 				else if (!PD14_IsMycelidFreed ())
 				{
-					SpliceTrack (NULL,
-							"\nCantor Sola grips the console: 'Now that our Harmonic Core rings true, carry this chord straight to Cunning (570.8 : 460.4)! Our oldest partners -- the Mycelid Chorus -- froze under the Stillness before you arrived. Shatter the frost-veil over their world and bring their green sun back!'",
-							NULL, NULL);
+					PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_sola_cunning.ogg",
+							"\nCantor Sola grips the console: 'Now that our Harmonic Core rings true, carry this chord straight to Cunning (570.8 : 460.4)! Our oldest partners -- the Mycelid Chorus -- froze under the Stillness before you arrived. Shatter the frost-veil over their world and bring their green sun back!'");
 				}
 			}
 		}
@@ -234,7 +233,7 @@ DoGrievingElders (RESPONSE_REF R)
 				"\nYou broadcast the Mycelid Memory Archive%s across the silent outer spires...\nOne by one, the Grieving Elders lift their quartz masks. 'If the roots remember our dead, we can bear the ache one more cycle.' Bell-Spire stands united -- +1,000 RU & Resonator escorts pledge to %s!",
 				PD13_GetRequiemsRecorded () > 0 ? " and your recorded Dimmed-Star Requiems" : "",
 				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_elders_persuaded.ogg", detail);
 		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
 			AlliedHome ((RESPONSE_REF)0);
 		else
@@ -249,7 +248,7 @@ DoGrievingElders (RESPONSE_REF R)
 		snprintf (detail, sizeof detail,
 				"\nThe eldest Cantor bows without bitterness. 'Thank you, Captain of %s -- no hero ever asked whether we were tired.'\nHalf of Bell-Spire lowers its chimes into voluntary serenity; their quiet blessing softens your passage through the Drift, shaping Bell-Spire's bittersweet epilogue.",
 				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_elders_respected.ogg", detail);
 		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
 			AlliedHome ((RESPONSE_REF)0);
 		else
@@ -262,7 +261,7 @@ DoGrievingElders (RESPONSE_REF R)
 	snprintf (detail, sizeof detail,
 			"\nCantor Sola drops her voice: 'Not every Veshari wants to keep ringing, Captain. Our Grieving Elders have watched %d frontier star(s) go dark and lost generations to the Stillness. They whisper that painless silence is mercy -- and they want to mute the outer towers forever.'",
 			PD5_GetSilenceCount ());
-	SpliceTrack (NULL, detail, NULL, NULL);
+	PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_elders_dilemma.ogg", detail);
 
 	if (hasMemory)
 	{
@@ -553,7 +552,7 @@ NeutralUtwig (RESPONSE_REF R)
 		snprintf (detail, sizeof detail,
 				"\nOur highest spire still trembles from a louder twin of your %s that arrived out of phase!\nShe tried to seize our Core by force, cracked our north chime, and fled toward Eta Ephemeris whispering of living stone...",
 				GLOBAL_SIS (ShipName));
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_sola_mirror_clue.ogg", detail);
 	}
 	else if (PLAYER_SAID (R, what_about_urquan_2))
 	{

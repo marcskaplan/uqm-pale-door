@@ -3177,6 +3177,66 @@ pd14_draw_blank_journal_page (const char *heading, const char *line1, const char
 }
 
 static void
+pd14_draw_wrapped_excerpt (const char *text, COORD x, COORD y, int maxChars, int maxLines, int lineH)
+{
+	const char *p = text ? text : "";
+	TEXT t;
+	int line = 0;
+
+	t.align = ALIGN_LEFT;
+	t.baseline.x = x;
+	t.CharCount = (COUNT)~0;
+
+	/* Skip leading title/header before first blank line if present, or print from start */
+	while (*p == '\n' || *p == '\r' || *p == ' ')
+		++p;
+
+	while (*p && line < maxLines)
+	{
+		char row[64];
+		int len = 0;
+		int lastSpace = -1;
+		while (p[len] && p[len] != '\n' && len < maxChars && len < (int)sizeof (row) - 2)
+		{
+			if (p[len] == ' ')
+				lastSpace = len;
+			++len;
+		}
+		if (p[len] && p[len] != '\n' && lastSpace > 8)
+			len = lastSpace;
+		if (len <= 0)
+		{
+			if (*p == '\n')
+				++p;
+			continue;
+		}
+		memcpy (row, p, (size_t)len);
+		row[len] = '\0';
+		p += len;
+		while (*p == ' ' || *p == '\r')
+			++p;
+		if (*p == '\n')
+		{
+			++p;
+			while (*p == '\n' || *p == '\r')
+				++p;
+		}
+		if (line == maxLines - 1 && *p)
+		{
+			int rlen = (int)strlen (row);
+			if (rlen >= maxChars - 3 && rlen > 3)
+				strcpy (row + maxChars - 3, "...");
+			else if (rlen + 3 < (int)sizeof (row))
+				strcat (row, "...");
+		}
+		t.baseline.y = y + RES_SCALE (line * lineH);
+		t.pStr = row;
+		font_DrawText (&t);
+		++line;
+	}
+}
+
+static void
 PD14_RenderJournalPage (int page, int leadSel)
 {
 	RECT box;
@@ -3190,6 +3250,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 	int loreFound = PD15_GetLoreTrailsFound ();
 	int poisFound = PD15_GetPoisFound ();
 	int reqRecorded = PD13_GetRequiemsRecorded ();
+	int archCount = PD15_GetDiscoveredArchiveCount ();
 	BOOLEAN cunningKnown = pd14_is_cunning_discovered ();
 	BOOLEAN echoKnown = (echo >= 3 || PD16_HAS (PD16_ECHO_HUNTER_SEEN));
 	int foundClues[5];
@@ -3223,22 +3284,24 @@ PD14_RenderJournalPage (int page, int leadSel)
 		t.pStr = "CAPTAIN'S JOURNAL - LOG";
 	else if (page == 1)
 		t.pStr = "CAPTAIN'S JOURNAL - NOTES";
-	else
+	else if (page == 2)
 		t.pStr = "CAPTAIN'S JOURNAL - LEADS";
+	else
+		t.pStr = "CAPTAIN'S JOURNAL - ARCHIVES";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
 	font_DrawText (&t);
 
 	SetContextFont (TinyFont);
-	snprintf (lineBuf, sizeof lineBuf, "PAGE %d OF 3", page + 1);
+	snprintf (lineBuf, sizeof lineBuf, "PAGE %d OF 4", page + 1);
 	t.align = ALIGN_RIGHT;
 	t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
 	t.pStr = lineBuf;
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
 	font_DrawText (&t);
 
-	/* Tab strip inside header */
+	/* 4-Tab strip inside header */
 	t.align = ALIGN_LEFT;
-	t.baseline.x = RES_SCALE (9);
+	t.baseline.x = RES_SCALE (8);
 	t.baseline.y = RES_SCALE (22);
 	SetContextForeGroundColor (page == 0
 			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
@@ -3246,9 +3309,9 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.pStr = "1:LOG";
 	font_DrawText (&t);
 
-	t.baseline.x = RES_SCALE (72);
+	t.baseline.x = RES_SCALE (44);
 	if (foundCount > 0)
-		snprintf (lineBuf, sizeof lineBuf, "2:NOTES (%d)", foundCount);
+		snprintf (lineBuf, sizeof lineBuf, "2:NOTES(%d)", foundCount);
 	else
 		snprintf (lineBuf, sizeof lineBuf, "2:NOTES");
 	SetContextForeGroundColor (page == 1
@@ -3257,12 +3320,23 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.pStr = lineBuf;
 	font_DrawText (&t);
 
-	t.baseline.x = RES_SCALE (154);
+	t.baseline.x = RES_SCALE (104);
 	if (leadCount > 0)
-		snprintf (lineBuf, sizeof lineBuf, "3:LEADS (%d)", leadCount);
+		snprintf (lineBuf, sizeof lineBuf, "3:LEADS(%d)", leadCount);
 	else
 		snprintf (lineBuf, sizeof lineBuf, "3:LEADS");
 	SetContextForeGroundColor (page == 2
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	t.pStr = lineBuf;
+	font_DrawText (&t);
+
+	t.baseline.x = RES_SCALE (166);
+	if (archCount > 0)
+		snprintf (lineBuf, sizeof lineBuf, "4:ARCH(%d)", archCount);
+	else
+		snprintf (lineBuf, sizeof lineBuf, "4:ARCHIVES");
+	SetContextForeGroundColor (page == 3
 			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
 			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
 	t.pStr = lineBuf;
@@ -3550,7 +3624,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 			}
 		}
 	}
-	else
+	else if (page == 2)
 	{
 		/* PAGE 3: Interactive Alien Coordinate Leads List (blank until learned) */
 		if (leadCount <= 0)
@@ -3616,6 +3690,115 @@ PD14_RenderJournalPage (int page, int leadSel)
 			}
 		}
 	}
+	else
+	{
+		/* PAGE 4: Recovered Lore Trails & Frontier POI Archives (blank until found) */
+		if (archCount <= 0)
+		{
+			pd14_draw_blank_journal_page (
+					"BLANK ARCHIVES PAGE",
+					"No recovered field logs or frontier ruins yet.",
+					"Land on frontier sites to file logs for re-reading.");
+		}
+		else
+		{
+			int maxVis = 3;
+			int startIdx = 0;
+			int selKind = 0, selTrail = 0, selChap = 0, selUx = 0, selUy = 0;
+			const char *selStar = "";
+			const char *selTitle = "";
+			const char *selReport = "";
+
+			if (leadSel >= archCount)
+				leadSel = archCount - 1;
+			if (leadSel < 0)
+				leadSel = 0;
+			if (leadSel >= maxVis)
+				startIdx = leadSel - maxVis + 1;
+
+			for (i = 0; i < maxVis && (startIdx + i) < archCount; ++i)
+			{
+				int idx = startIdx + i;
+				int akind = 0, atrail = 0, achap = 0, aux = 0, auy = 0;
+				const char *astar = "";
+				const char *atitle = "";
+				BOOLEAN sel = (idx == leadSel);
+				COORD ry = RES_SCALE (30 + i * 20);
+
+				PD15_GetDiscoveredArchiveByIndex (idx, &akind, &atrail, &achap,
+						&aux, &auy, &astar, &atitle, NULL);
+
+				box.corner.x = RES_SCALE (4); box.corner.y = ry;
+				box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+				box.extent.height = RES_SCALE (18);
+				SetContextForeGroundColor (sel
+						? BUILD_COLOR_RGBA (0x16, 0x26, 0x3D, 0xFF)
+						: BUILD_COLOR_RGBA (0x07, 0x0D, 0x1E, 0xFF));
+				DrawFilledRectangle (&box);
+				PD12_DrawRectOutline (&box, sel
+						? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+						: (akind == 1
+								? BUILD_COLOR_RGBA (0x2A, 0x8F, 0x7A, 0xFF)
+								: BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5A, 0xFF)));
+
+				SetContextFont (TinyFontBold);
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (8);
+				if (akind == 1)
+					snprintf (lineBuf, sizeof lineBuf, "%s[T%d.%d] %.20s",
+							sel ? "> " : "", atrail, achap, atitle ? atitle : "LOG");
+				else
+					snprintf (lineBuf, sizeof lineBuf, "%s[SITE] %.20s",
+							sel ? "> " : "", atitle ? atitle : "SITE");
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (sel
+						? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+						: (akind == 1
+								? BUILD_COLOR_RGBA (0x6E, 0xE7, 0xB7, 0xFF)
+								: BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF)));
+				font_DrawText (&t);
+
+				SetContextFont (TinyFont);
+				snprintf (lineBuf, sizeof lineBuf, "%.13s", astar ? astar : "");
+				t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+				font_DrawText (&t);
+
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (15);
+				if (akind == 1)
+					snprintf (lineBuf, sizeof lineBuf, "Lore Trail %d (%d of 4 recovered)",
+							atrail, PD15_GetTrailProgress (atrail));
+				else
+					snprintf (lineBuf, sizeof lineBuf, "Frontier Discovery (%d.%d : %d.%d)",
+							aux / 10, aux % 10, auy / 10, auy % 10);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+				font_DrawText (&t);
+			}
+
+			/* Bottom Field Log Reader Pane for the currently selected Archive entry */
+			PD15_GetDiscoveredArchiveByIndex (leadSel, &selKind, &selTrail, &selChap,
+					&selUx, &selUy, &selStar, &selTitle, &selReport);
+
+			box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (92);
+			box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+			box.extent.height = RES_SCALE (73);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x06, 0x0C, 0x1A, 0xFF));
+			DrawFilledRectangle (&box);
+			PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (101);
+			snprintf (lineBuf, sizeof lineBuf, "%.34s", selTitle ? selTitle : "RECOVERED LOG");
+			t.pStr = lineBuf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+			pd14_draw_wrapped_excerpt (selReport, RES_SCALE (8), RES_SCALE (111), 40, 6, 9);
+		}
+	}
 
 	/* Footer Controls Bar */
 	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (168);
@@ -3629,7 +3812,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.align = ALIGN_CENTER;
 	t.baseline.x = SIS_SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (178);
-	if (page == 2 && leadCount > 0)
+	if ((page == 2 && leadCount > 0) || (page == 3 && archCount > 0))
 		t.pStr = "UP/DOWN: PICK  |  ENTER/SPACE: PLOT & GO";
 	else if (page == 1 && foundCount > 0)
 		t.pStr = "UP/DOWN: PICK  |  ENTER: PLOT  |  </>: PAGE";
@@ -3641,7 +3824,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 	font_DrawText (&t);
 
 	t.baseline.y = RES_SCALE (188);
-	t.pStr = "1/2/3: PAGES   |   ESC / F: BACK TO MAP";
+	t.pStr = "1-4: PAGES     |   ESC / F: BACK TO MAP";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 	font_DrawText (&t);
 
@@ -3691,6 +3874,7 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 	int page = 0;
 	int leadSel = 0;
 	int clueSel = 0;
+	int archSel = 0;
 	BOOLEAN jumped = FALSE;
 
 	if (outJumpMsg && outJumpSz > 0)
@@ -3699,13 +3883,14 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 	FlushInput ();
 	while (GetNextCharacter () != 0) {}
 
-	PD14_RenderJournalPage (page, (page == 1) ? clueSel : leadSel);
-	DrawSISMessage ("CAPTAIN'S JOURNAL (1-3 PAGES)");
+	PD14_RenderJournalPage (page, 0);
+	DrawSISMessage ("CAPTAIN'S JOURNAL (1-4 PAGES)");
 
 	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
 	{
 		UniChar ch;
 		int leadCount = PD15_GetStarLeadCount ();
+		int archCount = PD15_GetDiscoveredArchiveCount ();
 		int foundClues[5];
 		int foundCount = pd14_collect_discovered_clues (foundClues);
 		BOOLEAN redraw = FALSE;
@@ -3715,6 +3900,10 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			clueSel = foundCount - 1;
 		else if (foundCount == 0)
 			clueSel = 0;
+		if (archCount > 0 && archSel >= archCount)
+			archSel = archCount - 1;
+		else if (archCount == 0)
+			archSel = 0;
 
 		UpdateInputState ();
 
@@ -3722,7 +3911,7 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 		{
 			if (testAct == 9) /* switch journal page in autotest */
 			{
-				page = (testArg >= 0 && testArg < 3) ? testArg : ((page + 1) % 3);
+				page = (testArg >= 0 && testArg < 4) ? testArg : ((page + 1) % 4);
 				redraw = TRUE;
 			}
 			else if (testAct == 10) /* jump & plot autopilot to lead index in autotest */
@@ -3742,13 +3931,13 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 
 		if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_LEFT])
 		{
-			page = (page + 2) % 3;
+			page = (page + 3) % 4;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
 		else if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_RIGHT])
 		{
-			page = (page + 1) % 3;
+			page = (page + 1) % 4;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
@@ -3763,6 +3952,20 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 				&& PulsedInputState.menu[KEY_MENU_DOWN])
 		{
 			leadSel = (leadSel + 1) % leadCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 3 && archCount > 0
+				&& PulsedInputState.menu[KEY_MENU_UP])
+		{
+			archSel = (archSel + archCount - 1) % archCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 3 && archCount > 0
+				&& PulsedInputState.menu[KEY_MENU_DOWN])
+		{
+			archSel = (archSel + 1) % archCount;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
@@ -3787,7 +3990,8 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			if (ch == '1') { page = 0; redraw = TRUE; }
 			else if (ch == '2') { page = 1; redraw = TRUE; }
 			else if (ch == '3') { page = 2; redraw = TRUE; }
-			else if (ch == '\t') { page = (page + 1) % 3; redraw = TRUE; }
+			else if (ch == '4') { page = 3; redraw = TRUE; }
+			else if (ch == '\t') { page = (page + 1) % 4; redraw = TRUE; }
 			else if (ticks >= 4 && (ch == '\r' || ch == '\n' || ch == ' '))
 				doSelect = TRUE;
 			else if (ch == 'f' || ch == 'F' || ch == 27)
@@ -3796,7 +4000,15 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 
 		if (doSelect)
 		{
-			if (page == 2 && leadCount > 0)
+			if (page == 3 && archCount > 0)
+			{
+				int ux = 0, uy = 0;
+				if (PD15_GetDiscoveredArchiveByIndex (archSel, NULL, NULL, NULL,
+						&ux, &uy, NULL, NULL, NULL))
+					jumped = pd14_plot_and_jump_to_coords (ux, uy, outJumpMsg, outJumpSz);
+				break;
+			}
+			else if (page == 2 && leadCount > 0)
 			{
 				int ux = 0, uy = 0;
 				if (PD15_GetStarLeadByIndex (leadSel, NULL, &ux, &uy, NULL, NULL))
@@ -3820,7 +4032,10 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 		}
 
 		if (redraw)
-			PD14_RenderJournalPage (page, (page == 1) ? clueSel : leadSel);
+		{
+			int sel = (page == 1) ? clueSel : ((page == 3) ? archSel : leadSel);
+			PD14_RenderJournalPage (page, sel);
+		}
 
 		SleepThread (ONE_SECOND / 30);
 		++ticks;

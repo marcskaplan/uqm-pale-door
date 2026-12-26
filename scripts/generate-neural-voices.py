@@ -552,6 +552,11 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         for voice_race, cname, ctxt in w16.PD16_INTERACTIVE_CLIPS:
             pd15_clips.append((voice_race, cname, ctxt))
 
+        # Pale Drift v0.29: Voice all 32 remaining dynamic C SpliceTrack blocks!
+        from story import wave18_v029_polish as w18
+        for voice_race, cname, ctxt in w18.PD18_INTERACTIVE_CLIPS:
+            pd15_clips.append((voice_race, cname, ctxt))
+
     total_clips = len(unique_clips) + len(pd15_clips)
     print(
         f"Synthesizing Neural AI Voices for {len(races)} Pale Drift factions "

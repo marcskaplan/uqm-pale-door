@@ -1735,7 +1735,7 @@ NormalStarbase (RESPONSE_REF R)
 			snprintf (warn, sizeof warn,
 					"\nCaptain, look out our viewport -- %d frontier stars have already gone dark into static!\nOur Lantern coils flicker harder every time a loud hull tears QuasiSpace. %s currently rings at Echo %d/10 -- strip loud cannons or seek the Mycelid Chorus if you want the Accord intact.",
 					sc, GLOBAL_SIS (ShipName), ec);
-			SpliceTrack (NULL, warn, NULL, NULL);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_laleel_silence_warn.ogg", warn);
 			if (sc >= 6)
 				DrawSISMessage ("LANTERN BEACON DIMMING: SILENCE HIGH");
 		}
@@ -1793,20 +1793,25 @@ DoLanternChassisBay (RESPONSE_REF R)
 				"\nActive hull: %s (%s), %d decoded hull blueprint%s archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
 				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount (),
 				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_laleel_hull_inspect.ogg", detail);
 	}
 	else if (R >= 0x7201 && R <= 0x7204)
 	{
 		int target = (int)(R - 0x7201);
+		BOOLEAN hadCracks = (PD16_GET_DAMAGED_SLOTS () > 0u) ? TRUE : FALSE;
 		if (PD9_SetActiveChassis (target))
 		{
 			const PD9ChassisInfo *ci = PD9_GetChassisInfo (target);
 			UNICODE banner[48];
 			NPCPhrase (NORMAL_HELLO_A);
 			snprintf (detail, sizeof detail,
-					"\nLantern drydock fabrication complete -- modules, cargo, and crew commissioned aboard %s (%s). %s. Echo: %d/10.",
-					ci->name, ci->role, ci->perkSummary, PD5_GetEchoLevel ());
-			SpliceTrack (NULL, detail, NULL, NULL);
+					"\nLantern drydock fabrication complete -- modules, cargo, and crew commissioned aboard %s (%s). %s.%s Echo: %d/10.",
+					ci->name, ci->role, ci->perkSummary,
+					(hadCracks && target != PD9_CHASSIS_VANGUARD)
+							? " Every internal bay was spun fresh and clear of rift cracks!"
+							: "",
+					PD5_GetEchoLevel ());
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_laleel_hull_built.ogg", detail);
 			snprintf (banner, sizeof banner, "BUILT: %s (ECHO %d)",
 					ci->shortName, PD5_GetEchoLevel ());
 			DrawSISMessage (banner);
@@ -1820,7 +1825,7 @@ DoLanternChassisBay (RESPONSE_REF R)
 				"\nActive hull: %s (%s), %d decoded hull blueprint%s archived. Acquire encrypted hull blueprints in the Drift, then build and commission them here.",
 				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount (),
 				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
-		SpliceTrack (NULL, detail, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_laleel_hull_menu.ogg", detail);
 	}
 
 	snprintf (sb_view, sizeof sb_view,

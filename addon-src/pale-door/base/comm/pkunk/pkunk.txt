@@ -1,56 +1,64 @@
 #(GIVE_SPINDLE)	pkunk-000.ogg
-...
+Take this Amber Harmonic Spindle from my sanctuary's outer ring.
+Its crystal lattice remembers how our vaults once braided light into solid stone --
+carry it gently through the cold below.
 
 #(name_1)
-...
+We hail as keepers of the Pale Watch.
 
 #(name_2)
-...
+We hail under the banner of the Lantern Accord.
 
 #(name_3)
-...
+We fly for the Resonance Fleet of the Drift.
 
 #(name_40)
-...
+We are the Drift Armada, come to seal the hinge.
 
 #(name_41)
-...
+We carry the name of Earth and the far rim together.
 
 #(NEUTRAL_SPACE_HELLO_1)	pkunk-001.ogg
-...
+A mortal hull drifting between amber currents... steady your helm, traveler.
+I am Archon Vael-Orr's resonance projection, watching from the quiet vault.
 
 #(NEUTRAL_SPACE_HELLO_3)	pkunk-002.ogg
-...
+Your Precursor ribs ring softly against the amber tide. Speak, while the current holds clear between us.
 
 #(NEUTRAL_SPACE_HELLO_2)	pkunk-003.ogg
-...
+Hold your weapons, bright voyager. Not every voice inside the deep dark seeks to silence your bridge.
 
 #(NEUTRAL_SPACE_HELLO_4)	pkunk-004.ogg
-...
+Two hundred and fifty thousand years of quiet, and now a mortal captain crosses my threshold.
+What brings you into the deep?
 
 #(FRIENDLY_SPACE_HELLO_1)	pkunk-005.ogg
-...
+Peace to your bridge, Captain of <% state.sis.getShipName() %> .
+My sanctuary's chimes answer your keel like an old friend returning from a long watch.
 
 #(FRIENDLY_SPACE_HELLO_2)	pkunk-006.ogg
-...
+The Amber Sanctuary steadies whenever your flagship glides nearby. May your engines burn warm and soft.
 
 #(FRIENDLY_SPACE_HELLO_3)	pkunk-007.ogg
-...
+Your crew's heartbeat carries further than you realize down here, Captain.
+Even the oldest anchor-stones wake to listen.
 
 #(FRIENDLY_SPACE_HELLO_4)	pkunk-008.ogg
-...
+Well met across the silent lanes, friend. Have the outer stars held their light?
 
 #(FRIENDLY_SPACE_HELLO_5)	pkunk-009.ogg
-...
+I hear the Taalo's old song echoing faintly in your wake, Captain.
+Carry it steadily toward the True Heart.
 
 #(FRIENDLY_SPACE_HELLO_6)	pkunk-010.ogg
-...
+Every time <% state.sis.getShipName() %> passes cleanly through the gloom, the Pale Door trembles a little less.
 
 #(FRIENDLY_SPACE_HELLO_7)	pkunk-011.ogg
-...
+Greetings from the last Precursor watch, traveler. My lamps remain lit for you.
 
 #(FRIENDLY_SPACE_HELLO_8)	pkunk-012.ogg
-...
+Walk gently between the tethers, Captain. The Stillness listens to anger far sooner than it listens to
+resolve.
 
 #(NEUTRAL_HOMEWORLD_HELLO_1)	pkunk-013.ogg
 At last... ribs of our own bronze-and-crystal craft cross the Amber Sanctuary, guided by warm mortal
@@ -60,13 +68,14 @@ let the sanctuary steady your crew, top your reserves, and lend you my Archon Se
 deep.
 
 #(NEUTRAL_HOMEWORLD_HELLO_2)	pkunk-014.ogg
-...
+You return to the Amber Sanctuary, Captain. My stone seat grows heavier each cycle, yet your voice keeps
+the lamp burning.
 
 #(NEUTRAL_HOMEWORLD_HELLO_3)	pkunk-015.ogg
-...
+Enter the calm eddy of the Sanctuary, traveler. Here the hush cannot reach your hull.
 
 #(NEUTRAL_HOMEWORLD_HELLO_4)	pkunk-016.ogg
-...
+The astrolabe above my dais turned before your arrival. Speak freely, mortal captain.
 
 #(FRIENDLY_HOMEWORLD_HELLO_1)	pkunk-017.ogg
 The golden astrolabe turns calmly around <% state.sis.getShipName() %>, Captain.
@@ -93,181 +102,209 @@ cups and lukewarm rations while bolting the first counterweights into the sky.
 Sit a moment before you steer for the True Threshold Heart.
 
 #(FRIENDLY_HOMEWORLD_HELLO_5)	pkunk-021.ogg
-...
+Welcome back to the Amber Sanctuary, friend. Rest your hull in our golden wake for as long as the frontier
+allows.
 
 #(FRIENDLY_HOMEWORLD_HELLO_6)	pkunk-022.ogg
-...
+My brothers' empty seats shine brighter whenever you dock here, Captain.
+What news do you carry from the upper sky?
 
 #(FRIENDLY_HOMEWORLD_HELLO_7)	pkunk-023.ogg
-...
+The Precursor Accord lives not in marble tablets, but in the patience you have shown across this rim.
+Speak, friend.
 
 #(FRIENDLY_HOMEWORLD_HELLO_8)	pkunk-024.ogg
-...
+Even down in the deepest quiet, the melody of your voyage reaches my sanctuary.
+How may the last Archon counsel you?
 
 #(whats_up_neutral)
-...
+What stirs inside Under-Space right now, Archon?
 
 #(GENERAL_INFO_NEUTRAL_1)	pkunk-025.ogg
-...
+Three corrupted tethers still pin the outer hinge of the Pale Door.
+Until their static loops are unwound, no bridge between realms can hold true.
 
 #(GENERAL_INFO_NEUTRAL_2)	pkunk-026.ogg
-...
+When my people built the first QuasiSpace lanes quarter of a million years ago, we mistook the Stillness
+beneath for empty slate. We learned too late that every crossing fell like sparks upon a sleeping giant.
 
 #(GENERAL_INFO_NEUTRAL_3)	pkunk-027.ogg
-...
+Listen carefully to the younger peoples above us --
+the bell-makers, the brokers, the stone-speakers, even the frightened wardens.
+Each holds a shard of what my Council failed to finish.
 
 #(GENERAL_INFO_NEUTRAL_4)	pkunk-028.ogg
-...
+Do not rush blindly toward the True Heart with every cannon blazing. The Stillness feeds on panic;
+calm hulls slip where war fleets shatter.
 
 #(good_reason_1)
-...
+The living stars above still need your watch, Archon.
 
 #(WE_GO_HOME_1)	pkunk-029.ogg
-...
+Then I will hold the Amber Sanctuary steady a little longer, Captain --
+until a worthy anchor steps forward to take my lantern.
 
 #(good_reason_2)
-...
+A unified Drift can heal the Pale Door without losing anyone else.
 
 #(WE_GO_HOME_2)	pkunk-030.ogg
-...
+Your faith warms an old stone heart. Keep gathering those who remember how to mend rather than break, and
+I will keep the sanctuary open.
 
 #(bad_reason_1)
-...
+Abandon the Sanctuary and let the rift sort itself out.
 
 #(NO_GO_HOME_1)	pkunk-031.ogg
-...
+If I release this anchor before the hinge is sealed, the pressure beneath QuasiSpace will swallow both
+halves of the galaxy in a single breath. I cannot leave.
 
 #(bad_reason_2)
-...
+We only need Precursor weapons, not ancient sermons.
 
 #(NO_GO_HOME_2)	pkunk-032.ogg
-...
+Weapons shattered the Sa-Matra and cracked our lock in the first place, Captain.
+I will not trade my post for another volley of blind fire.
 
 #(SENSE_KOHRAH_VICTORY)	pkunk-033.ogg
-...
+I feel the cold tightening around the outer stars... too many suns have already dropped into hush.
+Hurry, Captain, before the last lantern flickers out.
 
 #(SPIRITUAL_PROBLEMS_1)	pkunk-034.ogg
-...
+Forgive the tremor in my voice -- holding a hinge closed for a quarter-million years wears down even a
+Precursor frame.
 
 #(SPIRITUAL_PROBLEMS_2)	pkunk-035.ogg
-...
+Sometimes I forget the names of the twin moons where I was born...
+yet I still remember the exact pitch of the day the Stillness first opened its eyes.
 
 #(SPIRITUAL_PROBLEMS_3)	pkunk-036.ogg
-...
+Do not pity my long vigil, traveler. An anchor does not complain of the tide;
+it waits for the harbor to be safe.
 
 #(SPIRITUAL_PROBLEMS_4)	pkunk-037.ogg
-...
+My kin stepped into the amber stillness one by one to buy the galaxy time. Only my lantern remains lit --
+and it dims a little more each season.
 
 #(HATE_YOU_FOREVER_1)	pkunk-038.ogg
-...
+You struck a sanctuary that offered only shelter.
+Leave this amber eddy before my defense spires finish their charge.
 
 #(HATE_YOU_FOREVER_2)	pkunk-039.ogg
-...
+Violence down here wakes what sleeps below. I will not open my vault to raiders.
 
 #(HATE_YOU_FOREVER_3)	pkunk-040.ogg
-...
+Even a weary Archon remembers how to guard the Anchor Lock. Turn your prow away.
 
 #(HATE_YOU_FOREVER_4)	pkunk-041.ogg
-...
+You chose ruin over accord. My sanctuary's doors are sealed against you.
 
 #(MIGRATING_SPACE_1)	pkunk-042.ogg
-...
+My resonance drones are shifting anchor pylons along the outer amber ring to steady the hinge.
 
 #(MIGRATING_SPACE_2)	pkunk-043.ogg
-...
+The currents of Under-Space bend toward the True Heart; follow the golden wake.
 
 #(MIGRATING_SPACE_3)	pkunk-044.ogg
-...
+An old Precursor relay hums beside your prow -- keep your hull steady in the drift.
 
 #(MIGRATING_SPACE_4)	pkunk-045.ogg
-...
+Do not mistake these amber lanterns for weapons, Captain;
+they are buoys marking safe water above the abyss.
 
 #(MIGRATING_SPACE_5)	pkunk-046.ogg
-...
+Quarter of a million years of stone and wire, still keeping watch over mortal skies.
 
 #(MIGRATING_SPACE_6)	pkunk-047.ogg
-...
+Every star spared above adds another breath of warmth to this cold vault.
 
 #(MIGRATING_SPACE_7)	pkunk-048.ogg
-...
+My watch-buoys report strange echoes near Alpha Plumbline -- tread softly there.
 
 #(MIGRATING_SPACE_8)	pkunk-049.ogg
-...
+Hold true to your course, Captain. The Pale Door waits at the end of the amber lane.
 
 #(die_idiot_fools)
-...
+Enough riddles -- surrender your Precursor vault or fight!
 
 #(VERY_WELL)	pkunk-050.ogg
-...
+If you insist on testing a quarter-million-year-old shield with mortal fire, then brace your bridge.
 
 #(why_insults)
-...
+Why did your outer defenses snap at our sensors?
 
 #(RELEASE_TENSION)	pkunk-051.ogg
-...
+Forgive the harsh chime, traveler. When a loud hull drops suddenly into Under-Space, my ancient wards hiss
+like startled lamps before recognizing a friend.
 
 #(what_about_you_angry)
-...
+Who are you to lecture us from a graveyard?
 
 #(ABOUT_US_ANGRY)	pkunk-052.ogg
-...
+I am the last Precursor who stayed behind so younger civilizations could inherit a quiet sky.
+Speak with respect, or leave my sanctuary.
 
 #(what_about_you)
-...
+Tell me about the Precursors who built the Pale Door.
 
 #(should_be_friends)
-...
+Let us put weapons aside and work together, Archon.
 
 #(YES_FRIENDS)	pkunk-053.ogg
-...
+Gladly, Captain. Harmony was always our finest instrument -- far stronger than any lance.
 
 #(try_to_be_nicer)
-...
+My apologies, Archon -- the Drift has put our whole crew on edge.
 
 #(CANT_ASK_FOR_MORE)	pkunk-054.ogg
-...
+No apology is needed, traveler. Crossing a broken hinge would rattle any mortal crew.
+Peace stands restored between us.
 
 #(VISIT_OUR_HOMEWORLD)	pkunk-055.ogg
-...
+Seek my Amber Sanctuary deeper inside Under-Space whenever you need counsel or a steady dock.
 
 #(CAN_BE_FRIENDS)	pkunk-056.ogg
-...
+Then let our channels stay clear, Captain. The frontier needs allies more than ghosts.
 
 #(bye_angry)
-...
+We are breaking off contact.
 
 #(GOODBYE_ANGRY)	pkunk-057.ogg
-...
+Go in silence, then -- and pray the hush does not follow your wake.
 
 #(we_conquer)
-...
+We came through the rift to claim Precursor dominion over this frontier.
 
 #(WHY_CONQUER)	pkunk-058.ogg
-...
+Dominion over dimming stars and weeping glass?
+Look around this graveyard, traveler, and tell me what crown survives the Stillness.
 
 #(conquer_because_1)
-...
+Only iron command can force these scattered factions to unite.
 
 #(NOT_CONQUER_1)	pkunk-059.ogg
-...
+The Ur-Quan tried iron command for twenty millennia, and it left them chained to grief.
+Alliance freely chosen outlasts every empire.
 
 #(conquer_because_2)
-...
+Strength is the only language the Stillness respects.
 
 #(NOT_CONQUER_2)	pkunk-060.ogg
-...
+No -- strength is the loudest bell you can ring in the dark.
+The Stillness answers fury with an even colder mirror.
 
 #(must_conquer)
-...
+Still, someone must rule the Pale Door once we seize it.
 
 #(BAD_IDEA)	pkunk-061.ogg
-...
+To rule a lock is to become its prisoner, Captain.
+I have worn that chain for two hundred and fifty thousand years; do not covet it.
 
 #(no_conquest)
-...
+You are right -- we are here to save both rims, not rule them.
 
 #(GOOD_IDEA)	pkunk-062.ogg
-...
+Spoken with a clear heart. That alone sets you apart from every empire that burned out before your species
+ever built a ship.
 
 #(we_are_vindicator)
 Why did the widening gap pull <% state.sis.getShipName() %> -- and me specifically -- through the Pale Door?
@@ -300,37 +337,42 @@ I will finally step out of the Amber Sanctuary beside <% state.sis.getShipName()
 the Living Taalo Ark, and the healed Ur-Quan, and see ordinary blue starlight again.
 
 #(exploring_universe)
-...
+We are charting this frontier to find a way to close the rift.
 
 #(SENSE_DEEPER_CONFLICT)	pkunk-066.ogg
-...
+I hear more than curiosity in your voice, Captain --
+there is an echo clinging to your hull, as if another version of you already walked these lanes and wept.
 
 #(fun_cruise)
-...
+Just taking a quiet sightseeing cruise on the far side of the galaxy.
 
 #(REPRESS)	pkunk-067.ogg
-...
+Ha... mortal humor, even inside the Amber Graveyard! My elders would have adored your nerve.
+Keep that spark -- the hush hates laughter.
 
 #(why_ilwrath_fight)
-...
+Why do the Void-Shards hunt every ship that enters Under-Space?
 
 #(ILWRATH_FIGHT_BECAUSE)	pkunk-068.ogg
-...
+The Void-Shards are not soldiers of a rival nation;
+they are splinters of the Stillness itself, drawn upward wherever loud engines crack the calm.
 
 #(when_fight_start)
-...
+When did the Stillness first wake beneath QuasiSpace?
 
 #(FIGHT_START_WHEN)	pkunk-069.ogg
-...
+Two hundred and fifty thousand of your years ago, at the height of our Precursor transit era.
+Our ships sang so loudly through the between-space that we scorched the roof of the world below.
 
 #(how_goes_fight)
-...
+How long can your Anchor Lock hold without help?
 
 #(FIGHT_GOES)	pkunk-070.ogg
-...
+Not many cycles more. The Sa-Matra detonation cracked the outer hinge five of your years ago, and since
+that day the frost has crept closer with every jump.
 
 #(how_goes_war)
-...
+How is the struggle against the Stillness faring across the rim?
 
 #(WAR_GOES_1)	pkunk-071.ogg
 The Stillness is not an empire with admirals and supply lines, Captain.
@@ -356,16 +398,18 @@ out. Tell Caretaker Laleel when you return to The Lantern that I bear the Arilou
 upper hatch. Sometimes the bravest thing a watchman can do is admit the cellar is too deep to climb alone.
 
 #(how_stop_fight)
-...
+How do we permanently mend the Pale Door without losing our crew?
 
 #(STOP_FIGHT_LIKE_SO)	pkunk-075.ogg
-...
+To heal the hinge cleanly requires four harmonies aligned as one: my Precursor Seal, the
+twenty-thousand-year wound between Taalo and Ur-Quan mended, your own Mirror reconciled, and the
+frontier's stars kept mostly bright.
 
 #(enough_ilwrath)
-...
+I understand the Stillness now. Let us speak of other things.
 
 #(OK_ENOUGH_ILWRATH)	pkunk-076.ogg
-...
+Very well, Captain. Ask whatever else weighs upon your helm.
 
 #(what_about_history)
 The entire galaxy has wondered for 250,000 years -- WHY did the Precursors vanish?
@@ -378,7 +422,7 @@ as counterweights across the rim, and stepped inside the chamber ourselves to ho
 One by one my colleagues drifted into glass. Only I kept my lamp lit.
 
 #(what_about_yehat)
-...
+What happened to the rest of the Precursor High Council?
 
 #(ABOUT_YEHAT)	pkunk-078.ogg
 The Arilou at The Lantern meant well when they claimed the upper threshold fifty thousand Earth years ago,
@@ -400,7 +444,7 @@ blueprints. As for the Orz? They are joyful fingers poking through the floorboar
 from somewhere even older than us!
 
 #(elaborate_culture)
-...
+Tell me more about how the Precursors and Taalo worked together.
 
 #(OK_ELABORATE_CULTURE)	pkunk-080.ogg
 You ask how I stayed sane across a quarter-million years of amber dusk? I kept small habits.
@@ -423,10 +467,10 @@ can re-seat the Pale Door cleanly. Even then, no seal restores stars already los
 and someone must still watch the latch.
 
 #(enough_about_you)
-...
+Thank you for sharing the Precursor chronicle, Archon.
 
 #(OK_ENOUGH_ABOUT_US)	pkunk-082.ogg
-...
+Memory is lighter when shared with living minds. What else do you seek?
 
 #(ABOUT_US)	pkunk-083.ogg
 What were we, truly, before the galaxy turned us into statues?
@@ -437,88 +481,99 @@ We planted Rainbow, Diamond, and Obsidian worlds along the outer shell as harmon
 Pale Door from the inside, and took turns standing watch until only I remained awake.
 
 #(where_fleet_1)
-...
+Where are the other ships trapped in the Amber Graveyard from?
 
 #(where_fleet_2)
-...
+Have any other explorers ever reached your Amber Sanctuary?
 
 #(where_fleet_3)
-...
+Can the amber-trapped ships around your sanctuary be freed?
 
 #(MIGRATING_HOMEWORLD_1)	pkunk-084.ogg
-...
+Those silhouettes belong to ancient Arilou scouts, lost Precursor survey hulls, and a handful of bold
+wanderers caught when the first lock slammed shut.
 
 #(MIGRATING_HOMEWORLD_2)	pkunk-085.ogg
-...
+Only one mortal ship reached this threshold before you --
+a scarred twin of your own vessel, desperate and frantic, who fled backward into the hinge.
 
 #(MIGRATING_HOMEWORLD_3)	pkunk-086.ogg
-...
+Their crews slept long ago, Captain. Yet if the Pale Door heals cleanly, the amber tide will soften and
+return their silence to peace.
 
 #(RETURNING_FROM_YEHAT_1)	pkunk-087.ogg
-...
+My watch-lanterns report that the outer frontier is stirring -- old rivals are finally speaking again.
 
 #(RETURNING_FROM_YEHAT_2)	pkunk-088.ogg
-...
+Word of your voyage travels faster than any courier buoy, Captain.
 
 #(am_worried_1)
-...
+I worry we will not reach the True Heart before too many stars go dark.
 
 #(am_worried_2)
-...
+I worry my crew will be trapped on this side of the rift forever.
 
 #(am_worried_3)
-...
+I worry the Mirror self will refuse to trust us at the end.
 
 #(DONT_WORRY_1)	pkunk-089.ogg
-...
+Keep your hull quiet when crossing rifts, and steady the frontier's allies.
+Time bends generously for captains who refuse to panic.
 
 #(DONT_WORRY_2)	pkunk-090.ogg
-...
+The Precursor Accord was written precisely so a mortal crew might sail home without abandoning the far rim
+to the dark.
 
 #(DONT_WORRY_3)	pkunk-091.ogg
-...
+Your Mirror pulled you across the Pale Door out of love for what was lost.
+Show them your footprints, and they will hear you.
 
 #(form_alliance)
-...
+Will you lend your sanctuary's resonance to our coalition?
 
 #(GO_TO_HOMEWORLD)	pkunk-092.ogg
-...
+Dock at my Amber Sanctuary deeper inside Under-Space, Captain --
+there I can attune your keel directly to the Archon Seal.
 
 #(can_you_help)
-...
+Can you repair our hull or stabilize our drive out here?
 
 #(GO_TO_HOMEWORLD_AGAIN)	pkunk-093.ogg
-...
+Bring your vessel into the Amber Sanctuary's calm basin;
+my cradles can steady your systems far from the Void-Shards.
 
 #(hostile_greeting)
-...
+Step aside, ancient relic -- our weapons are armed!
 
 #(DONT_BE_HOSTILE)	pkunk-094.ogg
-...
+Lower your lances, young captain. I have watched empires rise and turn to dust;
+raising your voice inside Under-Space only summons the dark.
 
 #(obey)
-...
+Submit to our command and hand over the Precursor keys!
 
 #(NO_OBEY)	pkunk-095.ogg
-...
+No mortal commands an Archon of the Anchor Watch. Speak as an equal, or drift elsewhere.
 
 #(neutral_bye_space)
-...
+Farewell for now, Archon Vael-Orr.
 
 #(NEUTRAL_GOODBYE_SPACE)	pkunk-096.ogg
-...
+May bright stars guide your keel, traveler.
 
 #(SHIP_GIFT)	pkunk-097.ogg
-...
+Take one of my golden resonance escorts into your wing, Captain --
+its chime will shield your flank against the cold.
 
 #(NO_ROOM)	pkunk-098.ogg
-...
+Your escort wing is already full, Captain. Keep the sky clear and return whenever you need a lantern at
+your side.
 
 #(friendly_bye_space)
-...
+Keep the sanctuary bright, Archon. We will return soon.
 
 #(FRIENDLY_GOODBYE_SPACE)	pkunk-099.ogg
-...
+Fair winds across the quiet dark, friend. My lamps remain lit for you.
 
 #(bye_friendly)
 Hold steady, Archon Vael-Orr. I am bound for the True Threshold Heart.
@@ -529,31 +584,34 @@ enter the True Threshold Heart at 500.0 by 615.0, and speak THE PRECURSOR ACCORD
 At last, the long night between the realms is almost over!
 
 #(ALMOST_ALLIANCE)	pkunk-101.ogg
-...
+Your heart is steady, Captain, and the Accord grows closer with every ally you mend.
+Finish gathering the lost harmonies and meet me at the True Heart.
 
 #(INIT_NO_ROOM)	pkunk-102.ogg
-...
+Your fleet already sails full-handed, traveler. Carry my blessing in place of another escort.
 
 #(INIT_SHIP_GIFT)	pkunk-103.ogg
-...
+Accept a resonant guide-craft from my sanctuary's outer ring to fly beside your flagship.
 
 #(suit_yourself)
-...
+Very well, Archon -- keep your watch in peace.
 
 #(GOODBYE_MIGRATION)	pkunk-104.ogg
-...
+Until the hinge closes true, Captain. Sail gently.
 
 #(what_about_ilwrath)
-...
+Tell me about the shadows hunting beneath QuasiSpace.
 
 #(ABOUT_ILWRATH)	pkunk-105.ogg
-...
+They are Void-Shards -- cold echoes shed by the Stillness whenever loud drives bruise the barrier.
+Fight them if you must, yet remember that quiet hulls draw far fewer blades.
 
 #(whats_up_space)
-...
+What do your amber buoys detect across Under-Space?
 
 #(SHIPS_AT_HOME)	pkunk-106.ogg
-...
+My sanctuary's outer rings remain whole, waiting for you to break the three corrupted tethers and open the
+path to the True Heart.
 
 #(GENERAL_INFO_SPACE_1)	pkunk-107.ogg
 Every time a frontier star dims into frost, a faint cold draft slips down the hinge into my sanctuary.
@@ -578,19 +636,23 @@ the hinge: a note of remembrance for every darkened world, an honest apology for
 open, or a quiet promise that the living will keep tending the lamps long after both of us are gone.
 
 #(GENERAL_INFO_SPACE_5)	pkunk-111.ogg
-...
+If you find Field Engineer Orin's Precursor Survey Diaries scattered on the frontier, bring their memory
+back to my sanctuary -- I would gladly hear my old friend's voice once more.
 
 #(GENERAL_INFO_SPACE_6)	pkunk-112.ogg
-...
+The Arilou at The Lantern kept our porch light burning for fifty thousand years without ever asking for
+praise. Be gentle with Caretaker Laleel when you learn her secret.
 
 #(GENERAL_INFO_SPACE_7)	pkunk-113.ogg
-...
+Stone-Speaker Korrath's Frozen Ark at Eta Ephemeris carries the last Taalo chime we forged together.
+If the Iron Penitents see living stone again, twenty millennia of sorrow will finally thaw.
 
 #(GENERAL_INFO_SPACE_8)	pkunk-114.ogg
-...
+Do not fear the Mirror waiting at Alpha Plumbline. It is not a monster --
+it is your own courage, terrified of failing a second time.
 
 #(tell_my_fortune)
-...
+Read the resonance of our voyage, Archon -- what lies ahead?
 
 #(FORTUNE_IS_1)	pkunk-115.ogg
 Before you approach the True Threshold Heart at 500.0 by 615.0, remember what the Stillness actually
@@ -617,17 +679,22 @@ healed brothers, a reconciled twin, and enough bright stars still burning --
 then I may finally walk back beneath an open sky.
 
 #(FORTUNE_IS_5)	pkunk-119.ogg
-...
+I hear bronze bells mending an ancient tariff feud...
+and two old enemies lowering their shields beneath a thawing green sun.
 
 #(FORTUNE_IS_6)	pkunk-120.ogg
-...
+I see a doorway of silver glass closing without a sound, and a lone twin smiling as a mortal flagship
+sails back toward Orion.
 
 #(FORTUNE_IS_7)	pkunk-121.ogg
-...
+I hear children's lanterns glowing inside a warm station bay, where once only frost and silence kept the
+watch.
 
 #(FORTUNE_IS_8)	pkunk-122.ogg
-...
+The future is never carved in granite, Captain -- not even by Precursors.
+Every kindness you spare on this rim rewrites the chord at the Heart.
 
 #(OUT_TAKES)	pkunk-124.ogg
-...
+Even an Archon of two hundred and fifty millennia occasionally clears his throat when the amber dust
+settles in the astrolabe.
 

@@ -22,10 +22,11 @@ Since the Reunion, Warden Kael's dreadnoughts have begun relaying our harmonic h
 along the frontier. Come listen with us whenever your keel needs quiet counsel.
 
 #(RECALL_PROGRAM_1)	slylandro-004.ogg
-...
+Wait -- let me hum the old Concord quiet-tone into your array.
+If any Tally auditor drones mistake your hull for a trespasser, that cadence calms their brass gears.
 
 #(we_are_us)
-...
+We are explorers from Earth, stranded across the Pale Door.
 
 #(TERRIBLY_EXCITING)	slylandro-005.ogg
 Do not marvel that we speak so calmly of twenty millennia, Captain.
@@ -35,19 +36,21 @@ ever fell across the Sentient Milieu. Holding on to a friend's true name across 
 built to do.
 
 #(happy_to_tell_more)
-...
+Gladly -- ask whatever you wish about our homeworld.
 
 #(TELL_MORE)	slylandro-006.ogg
-...
+A blue ocean world forty millennia removed from our kiln-ship's sleep...
+tell this old stone-speaker how your people found their way into the stars.
 
 #(would_you_like_to_know_more)
-...
+Would you like to hear more of our voyage from Sol?
 
 #(YES_TELL_MORE)	slylandro-007.ogg
-...
+Yes! Silicon minds savor every fresh cadence --
+especially from allies who stood beside the victims of the Dnyarri shadow.
 
 #(we_come_from_earth)
-...
+We come from Earth -- a small green-and-blue world in the Orion Arm.
 
 #(OK_EARTH)	slylandro-008.ogg
 Earth! A small blue ocean world whose people stood beside the Ur-Quan's victims, shattered the Sa-Matra,
@@ -56,7 +59,7 @@ Tell your homeworld, when the Pale Door opens cleanly, that the Living Taalo rem
 us back our oldest friends.
 
 #(we_explore)
-...
+We came to stop the spreading cold that began after the Sa-Matra fell.
 
 #(OK_EXPLORE)	slylandro-009.ogg
 We feel the darkened frontier stars even inside our vault --
@@ -84,7 +87,7 @@ Warden Kael hears our true chime, twenty thousand Earth years of grief will shat
 their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!
 
 #(we_gather)
-...
+We are gathering allies and lost harmonies to heal the Pale Door.
 
 #(MAYBE_INTERESTED)	slylandro-012.ogg
 Carry that Resonance Stone lightly aboard <% state.sis.getShipName() %> .
@@ -93,13 +96,13 @@ it carries the living hum of a people who refused to turn bitter while waiting o
 Even a frightened reflection of your own ship will recognize its calm.
 
 #(enough_about_me)
-...
+Enough about us -- I have questions for the Living Taalo.
 
 #(OK_ENOUGH_YOU)	slylandro-013.ogg
-...
+Fair trade, bright traveler. Ask what you will of our Frozen Ark and the old ages.
 
 #(what_other_visitors)
-...
+Who else has ever visited Eta Ephemeris?
 
 #(VISITORS)	slylandro-014.ogg
 In all our centuries behind the crystal veil, only three outsiders ever lingered at our horizon: the Orz,
@@ -108,7 +111,7 @@ a scarred future reflection of <% state.sis.getShipName() %> that wept static an
 and now you, carrying warm breath and unbroken resolve.
 
 #(any_other_visitors)
-...
+Did any other factions pass near your crystal dome?
 
 #(LONG_AGO)	slylandro-015.ogg
 Five thousand years back, the Concord of Five Lamps mistook the stray hum leaking from our buried Ark for
@@ -117,7 +120,7 @@ Even Cantor Sola's Veshari bells ring in a distant cousin of our Taalo lullaby -
 proof that good music outlives every border drawn on a star chart.
 
 #(what_about_sentient_milieu)
-...
+Tell me about the ancient Sentient Milieu and the Ur-Quan.
 
 #(MET_TAALO_THEY_ARE_FROM)	slylandro-016.ogg
 Yes, the ancient Sentient Milieu -- a hundred worlds of silicon, carbon, and song, where Ur-Quan scouts
@@ -144,7 +147,7 @@ When you descend, let my crystal chime guide your sensors toward the Amber Sanct
 Archon Vael-Orr waits there still, listening for a keel like yours.
 
 #(must_know_more)
-...
+Tell me everything you remember about the old friendship with the Ur-Quan.
 
 #(ALL_WE_KNOW)	slylandro-019.ogg
 Before Archon Vael-Orr sealed his Amber Sanctuary below, he left one tuning crystal with our elders and
@@ -162,13 +165,13 @@ slipped through a hairline shimmer here at Eta Ephemeris and raised our last
 crystalline shield so one living fragment of our people might endure.
 
 #(like_more_about_you)
-...
+Tell me more about the Living Taalo Enclave.
 
 #(SURE_KNOW_WHAT)	slylandro-021.ogg
-...
+Our stone memory runs deep, Captain. Which stratum of our chronicle shall I chime?
 
 #(what_about_home)
-...
+How has your Frozen Ark survived beneath Eta Ephemeris?
 
 #(ABOUT_HOME)	slylandro-022.ogg
 Our Frozen Ark at Eta Ephemeris is no palace --
@@ -178,7 +181,7 @@ one breath per season, and waited for a sky where neither psychic chains nor dim
 our children.
 
 #(what_about_culture)
-...
+How do the Taalo preserve memory across twenty thousand years?
 
 #(ABOUT_CULTURE)	slylandro-023.ogg
 Among the Taalo, a gift is never finished until it is passed onward.
@@ -208,28 +211,31 @@ quiet geometry -- cutting two points off your Echo permanently, softening
 Under-Space hunts, and unlocking calm parley with your own Mirror hull.
 
 #(enough_info)
-...
+Thank you for sharing the Taalo chronicle, Stone-Speaker.
 
 #(OK_ENOUGH_INFO)	slylandro-026.ogg
-...
+Our crystals stay warm whenever someone listens. What else shall we discuss?
 
 #(where_are_you)
-...
+Where exactly is your Enclave hidden on this world?
 
 #(DOWN_HERE)	slylandro-027.ogg
-...
+Three kilometers beneath the basalt crust, cradled inside a quartz refraction vault.
+Your sensors see only barren frost until our shield opens its petals.
 
 #(thats_impossible_1)
-...
+How can silicon life survive sealed underground for twenty millennia?
 
 #(NO_ITS_NOT_1)	slylandro-028.ogg
-...
+Patience is natural to granite, Captain. We slow our mineral pulse to one breath per orbital winter and
+dream in crystal resonance.
 
 #(thats_impossible_2)
-...
+And the Iron Penitents outside never realized you were alive?
 
 #(NO_ITS_NOT_2)	slylandro-029.ogg
-...
+Their dreadnoughts grieve too loudly to hear a whisper beneath three kilometers of stone.
+They stood guard over what they believed was a tomb -- never dreaming it was a cradle.
 
 #(bye)
 Thank you, Stone-Speaker Korrath. We will bring your chime to Warden Kael -- and seek the Last Precursor!
@@ -244,170 +250,194 @@ Our crystal shield hums in your wake, Captain. Carry our peace to the Ur-Quan
 and to the Amber Sanctuary below.
 
 #(what_are_probes)
-...
+What are those brass acoustic drones patrolling the outer Drift?
 
 #(PROBES_ARE)	slylandro-032.ogg
-...
+Those are the Tally -- bronze abacus-machines built five thousand years ago during the Concord of Five
+Lamps to audit reactor noise and keep the sky calm.
 
 #(know_more_probe)
-...
+Tell me more about the Tally auditors.
 
 #(OK_WHAT_MORE_PROBE)	slylandro-033.ogg
-...
+Their ticking brass rods have outlasted the very Concord that minted them. What do you wish to know?
 
 #(where_probes_from)
-...
+Who built the Tally's bronze audit fleet?
 
 #(PROBES_FROM_MELNORME)	slylandro-034.ogg
-...
+The Five-Lamp guildwrights forged their frames from Korrak brass and Veshari tuning quartz, with a few
+Melnorme navigation lenses traded in on credit.
 
 #(why_sell)
-...
+Why did the Concord leave automated auditors running after it fractured?
 
 #(SELL_FOR_INFO)	slylandro-035.ogg
-...
+Because when the Tariff Schism broke the Five Lamps apart, nobody could agree on who owned the off-switch
+-- so the Tally simply kept auditing everyone forever.
 
 #(how_long_ago)
-...
+How long ago did the Concord of Five Lamps fall?
 
 #(FIFTY_THOUSAND_ROTATIONS)	slylandro-036.ogg
-...
+Roughly five thousand of your Earth years ago --
+a brief afternoon to our stones, yet an entire lost golden age to the shorter-lived peoples of the Drift.
 
 #(whats_probes_mission)
-...
+What is the Tally's exact directive?
 
 #(SEEK_OUT_NEW_LIFE)	slylandro-037.ogg
-...
+To measure starship decibels, collect harbor charters, and hush any loud reactor that might wake the
+Stillness beneath QuasiSpace.
 
 #(if_only_one)
-...
+How are there still so many Tally auditors after five millennia?
 
 #(THEY_REPLICATE)	slylandro-038.ogg
-...
+Whenever an auditor collects enough scrap brass from derelict buoys, its foundry bays stamp out a fresh
+clerk -- complete with identical stamped ledgers.
 
 #(enough_probe)
-...
+That explains the Tally auditors. Let us speak of other matters.
 
 #(OK_ENOUGH_PROBE)	slylandro-039.ogg
-...
+As you wish, Captain. May your bridge stay quieter than their abacus.
 
 #(why_probe_always_attack)
-...
+Why do the Tally drones open fire on loud ships?
 
 #(ONLY_DEFEND)	slylandro-040.ogg
-...
+To their brass logic, an unchartered high-Echo hull is an acoustic hazard threatening every neighbor on
+the rim -- so they apply compulsory muffling.
 
 #(talk_more_probe_attack)
-...
+Tell me more about how their acoustic enforcement works.
 
 #(NO_PROBLEM_BUT_SURE)	slylandro-041.ogg
-...
+Listen closely, then -- our stones have overheard their broadcast protocols for five thousand years.
 
 #(tell_me_about_basics)
-...
+What are the Tally's core charter rules?
 
 #(BASIC_COMMANDS)	slylandro-042.ogg
-...
+Three simple statutes: measure every vessel's harmonic echo, honor valid Five-Lamp charters, and protect
+dimmed-star refugees from harbor tariffs.
 
 #(tell_basics_again)
-...
+Repeat those three Concord statutes for our log.
 
 #(OK_BASICS_AGAIN)	slylandro-043.ogg
-...
+Measure harmonic echo, honor verified Concord charters, and shield the Hollowed from predatory tolls --
+simple bronze law, stubbornly kept.
 
 #(what_effect)
-...
+How does our ship's Echo change how the Tally treats us?
 
 #(AFFECTS_BEHAVIOR)	slylandro-044.ogg
-...
+Sail softly with a hushed reactor and their auditors wave you past with a polite bell;
+roar in with heavy weapons and they draw up an immediate citation.
 
 #(how_does_probe_defend)
-...
+Why do their arcs feel like tuning forks rather than plasma?
 
 #(ONLY_SELF_DEFENSE)	slylandro-045.ogg
-...
+Their emitters were designed to damp resonant hulls, not shatter cities --
+though a stubborn brass clerk can still scorch an unprepared cruiser.
 
 #(combat_behavior)
-...
+Are their brass chassis dangerous in a real skirmish?
 
 #(MISSILE_BATTERIES)	slylandro-046.ogg
-...
+Their shock-arcs strike swiftly at close range, Captain, so keep clear of their reach or present a Concord
+charter instead of trading broadsides.
 
 #(what_missile_batteries)
-...
+Even an auditor carries heavy discharge coils?
 
 #(LIGHTNING_ONLY_FOR_HARVESTING)	slylandro-047.ogg
-...
+Originally those arcs cracked asteroid ore to forge new brass beads --
+the clerks simply discovered the same bolt works remarkably well on noisy smugglers.
 
 #(tell_me_about_rep_1)
-...
+Why are they so obsessed with keeping the frontier quiet?
 
 #(ABOUT_REP)	slylandro-048.ogg
-...
+Because the Five-Lamp founders remembered the First Hush -- and before that, the Precursor warnings.
+Noise attracts the cold from below.
 
 #(what_set_priority)
-...
+What takes highest priority in the Tally's ancient ledger?
 
 #(MAXIMUM)	slylandro-049.ogg
-...
+Preserving the starlight census! Every time a frontier sun dims, every Tally abacus across the Drift rings
+a mournful brass note in unison.
 
 #(enough_problem)
-...
+We know enough about the Tally's quirks now.
 
 #(OK_ENOUGH_PROBLEM)	slylandro-050.ogg
-...
+Wise to keep their bronze ledger on your good side, Captain.
 
 #(probe_has_bug)
-...
+It sounds like the Tally's logic has drifted over five millennia.
 
 #(NO_IT_DOESNT)	slylandro-051.ogg
-...
+Perhaps a little stiff in the joints -- yet their hearts of brass are kinder than most empires I have
+watched pass overhead.
 
 #(tell_me_about_attack)
-...
+Still, fining explorers with lightning seems extreme.
 
 #(ATTACK_NO_PROBLEM)	slylandro-052.ogg
-...
+Carry our Taalo Resonance Stone aboard your ship, Captain --
+its calm harmony hushes your hull so even the strictest auditor nods in approval.
 
 #(tell_me_about_rep_2)
-...
+Do the Tally know about the Hollowed and the Kesh raiders?
 
 #(REP_NO_PROBLEM)	slylandro-053.ogg
-...
+They exempt the Hollowed from every fee and issue endless brass warrants against Salvage Captain Rask --
+though Rask mostly welds their citations to his hull.
 
 #(what_about_rep_priorities)
-...
+Could the Tally ever ally with the Drift Coalition?
 
 #(MAXIMUM_SO_WHAT)	slylandro-054.ogg
-...
+Recover the four lost charters of the Concord of Five Lamps, and their clerks will honor your flagship as
+a lawful envoy of the old Compact.
 
 #(think_about_rep_priorities)
-...
+So the Five-Lamp charters still carry real authority?
 
 #(UH_OH)	slylandro-055.ogg
-...
+More than Korrak Factor Krag cares to admit! Five thousand years of unbroken accounting is a formidable
+shield.
 
 #(hunt_them_down)
-...
+Should we dismantle the Tally auditors before they cause trouble?
 
 #(GROW_TOO_FAST)	slylandro-056.ogg
-...
+No, Captain -- save your fire for the Void-Shards below.
+The Tally are quirky neighbors, not enemies of the light.
 
 #(sue_melnorme)
-...
+Maybe we should ask Trader Krell to audit the Tally back.
 
 #(SIGNED_WAIVER)	slylandro-057.ogg
-...
+Ha! Even the Deep-Rim Melnorme Directorate pays their harbor stamps on time rather than argue decimal
+places with four hundred bronze abacus rods.
 
 #(recall_signal)
-...
+Is there a Concord pass-phrase that calms them peacefully?
 
 #(NOT_THIS_MODEL)	slylandro-058.ogg
-...
+Only a quiet hull or a restored Five-Lamp charter --
+bronze clerks respect both silence and properly stamped paperwork.
 
 #(mega_self_destruct)
-...
+Could we broadcast a harmonic pulse to shut the auditors down?
 
 #(WHY_YES_THERE_IS)	slylandro-059.ogg
-...
+We could hum a dampening chord, Captain, yet I urge you not to silence the last honest census-keepers of
+the old Concord. Let them count the stars we save.
 

@@ -24,6 +24,7 @@
 #include "uqm/build.h"
 #include "uqm/battle.h"
 #include "uqm/sounds.h"
+#include "uqm/pd15_world_depth.h"
 
 #define STROBE_RATE   30
 #define STROBE_LENGTH (ONE_SECOND / 3)
@@ -697,7 +698,7 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 		snprintf (note, sizeof note,
 				"\nArchon Vael-Orr's Precursor Accord remains unaligned -- it requires Taalo-Ur-Quan peace, a synchronized Mirror anchor, and at most 6 dimmed frontier stars (currently %d/12).",
 				PD5_GetSilenceCount ());
-		SpliceTrack (NULL, note, NULL, NULL);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_accord_unaligned.ogg", note);
 	}
 	if (unlockedMask & PD12_END_BIT_LALEEL)
 		Response (compel_urquan, ChooseFinalePhilosophy);
