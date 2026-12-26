@@ -601,6 +601,7 @@ Intro (void)
 		{
 			/* Pale Drift 8.0/11.0: Low-Echo Stealth OR Mirror Footprints OR Taalo Shield unlocks calm Mirror Vanguard parley! */
 			PD8_SET (PD8_MIRROR_CALM_TALK);
+			PD5_SET (PD5_SHADOW_SPIRE_SEEN);
 			SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
 			NPCPhrase (INIT_FLEE_HUMAN);
 			PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);

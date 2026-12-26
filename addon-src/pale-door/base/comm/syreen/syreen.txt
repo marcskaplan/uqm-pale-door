@@ -1,21 +1,19 @@
 #(HELLO_BEFORE_AMBUSH_1)	syreen-000.ogg
-Archivist Vance of the Androsynth Echoes -- step inside the Faraday cone,
-Captain. Stop treating those Fatigue Black Boxes like ordinary salvage and
-read them like a detective! Every single faction in the Pale Drift is
-hiding half the story.
+Chief Researcher Vance of the Androsynth Echoes --
+step inside the Faraday cone and cut your high-band emitters, Captain.
+Out here in the Pale Drift, an unshielded Precursor keel rings like a struck bell over thin ice.
 
 #(HELLO_BEFORE_AMBUSH_2)	syreen-001.ogg
-Frozen Ark's Box One exposes Laleel's pre-war Warden cover-up. Dead Relay's
-Box Two catches the Arilou panicking over <% state.sis.getShipName() %>
-right beside Krag's Section 4 audit. And Penitent Wreck's Box Three proves
-Krag cooled The Lantern at a loss while Static Cult noise held Below back!
-Bring at least two Boxes plus the Orz Phase Membrane from Eta Ephemeris!
+Welcome back to Echo Vault, Captain. Two meters of depleted lead overhead, Professor Halvorsen's
+phase-leak off Bay Four holding steady, and our flight-recorder bays open if you have recovered fresh
+black boxes from the outer wrecks.
 
 #(HELLO_BEFORE_AMBUSH_3)	syreen-002.ogg
 Welcome to Echo Vault, Captain. Every dome here is wrapped in six feet of lead to block the Stillness.
 
 #(HELLO_BEFORE_AMBUSH_4)	syreen-003.ogg
-Human signals in the Pale Drift... pinch me, Captain, before I think the Bleed is hallucinating.
+An Orion-Arm transponder clear across the galaxy from Sol...
+pinch me, Captain, before I assume the outer frost is hallucinating.
 
 #(we_are_vice_squad)
 Wait -- why are you wearing a heavy lead-lined EVA rig inside your own starbase?
@@ -96,51 +94,49 @@ You think I enjoy talking through scratchy CRT relays in a lead-lined basement?
 Give me hard proof we have a fighting chance, and I'll open every vault we own.
 
 #(know_about_deep_children)
-Vance, have your sensors ever logged anomalous 'Deep Spore' punctures in the Drift?
+Vance, what have Echo Vault's black-box decoders uncovered about the First Hush and the Siphon?
 
 #(WHAT_ABOUT_DEEP_CHILDREN)	syreen-013.ogg
-Wait... yes. Decades ago our deep-crust probes intercepted bizarre, rhythmic broadcasts
-from corrupted volcanic colonies -- rambling about 'Deep Children' and 'Spears of Light.'
-We dismissed it as Bleed-warped static at the time. Why do you bring that up now?
-Off the record, Captain: during the First Hush our station salvaged a black box from a crashed Arilou
-watch-skiff out near Brightdoor. Its logs did not merely prove the Watchers knew about Under-Space and
-Archon Vael-Orr -- they proved the Arilou detected the First-Hush surge weeks early and deliberately chose
-not to warn those fourteen frontier stars, fearing a loud evacuation would wake even more of Below.
+More than Caretaker Laleel ever printed in her Lantern welcome notes, Captain.
+During the First Hush three centuries ago, our crews salvaged a black box from a crashed Arilou
+watch-skiff near Brightdoor. Its logs proved the Watchers knew about Under-Space and Archon Vael-Orr all
+along -- and proved they detected the First-Hush surge weeks early yet chose NOT to warn fourteen frontier
+stars, terrified a noisy evacuation would wake even more of Below.
 
 #(mycons_involved)
-What if those corrupted deep-crust spores shattered your first Drift refuge?
+If the Watchers hid the First Hush, who is actually keeping the Abyssal Siphon stable now?
 
 #(WHAT_PROOF)	syreen-014.ogg
-Stop right there, Captain. Do NOT joke about the collapse of First Haven.
-Four thousand Androsynth died when that crust split open into magma and acid vapor.
-Our geologists logged it as a rogue comet impact!
-Are you telling me something *engineered* that puncture? Do you have proof?
+Hold on -- carefully with that question, Captain.
+Every faction on this rim spins its own alibi: Laleel calls The Lantern a quaint porch-light, Factor Krag
+swears his Section 4 tariffs pay for Siphon coolant, and Null-Nine's Static Cult jams every clean channel.
+Before I risk twelve thousand Androsynth lives opening Faraday Chamber Zero to forge an Under-Space
+projector, I need cross-checked physical black-box proof.
 
 #(have_no_proof)
-No sample yet -- but everything in the planetary records points to engineered deep-crust pods.
+Not all of the flight logs yet -- tell me exactly what Echo Vault needs to forge the Siphon.
 
 #(NEED_PROOF)	syreen-015.ogg
-Captain... bring me at least two Fatigue Black Boxes from the Frozen Ark,
-Dead Relay, or Penitent Wreck, plus an Orz Phase Membrane from Eta
-Ephemeris. Once our telemetry matches, we'll open Faraday Chamber Zero,
-forge your Abyssal Siphon, and launch our lead-shielded Echo fleet!
+Pull at least two conflicting Fatigue Black Boxes from the old rim wrecks --
+the Dead Relay at Gamma Tidepool, the Penitent Wreck at Epsilon Stingveil, or our old outer bunker logs --
+so we can cross-examine every faction's lie. Pair those with a living dimensional phase-anchor: either an
+Orz Phase Key from Alpha Ephemeris or the Taalo Resonance Stone from Eta Ephemeris.
+Bring them here and Faraday Chamber Zero opens!
 
 #(have_proof)
-Archivist Vance -- I brought physical proof of what shattered your colony's crust.
+Chief Vance -- I recovered conflicting Fatigue Black Boxes from the frontier wrecks.
 
 #(SEE_PROOF)	syreen-016.ogg
-Transmit the scan immediately, Captain! Let me see it with my own eye!
+Feed the flight-recorder spools straight into the Faraday analyzer, Captain!
 
 #(look_at_egg_sacks)
-Scan these Fatigue Black Boxes -- every conflicting log points straight to Under-Space.
+Run the cross-check -- Laleel's Order 44-Null, Krag's coolant ledger, and the Below ping!
 
 #(HORRIBLE_TRUTH)	syreen-017.ogg
-My God... look at the thermal lattice on that casing! It matches the obsidian residue
-we pulled from First Haven's crater down to the isotope!
-No natural meteor could survive atmospheric entry with organic filaments intact --
-it was *grown* to crack tectonic plates!
-Give my lab one hour to run full resonance verification. When it confirms, Echo Vault is
-coming out of hiding -- and the Pale Drift is going to remember the Androsynth!
+My God... look at the phase-timestamps when you lay these spools side by side!
+Laleel sealed Order 44-Null out of terror, Factor Krag secretly vented four hundred tons of coolant at a
+loss to keep The Lantern from cracking, and the Static Cult's absurd white-noise poetry genuinely pushed
+back Under-Space tendrils! Every single rival has been holding up one corner of a collapsing sky!
 
 #(what_doing_here)
 How have the Androsynth Echoes survived the Stillness so long?
@@ -212,11 +208,10 @@ that betray early Numbness. Good news, Captain: your brainwaves are gloriously n
 How many Androsynth survived the jump from Orion and the loss of First Haven?
 
 #(MATES_KILLED)	syreen-025.ogg
-Twenty-four ships made the blind jump from Orion; fewer than twelve thousand of us survived
-the fall of First Haven. Thousands more still sleep inside our lead-clad Echo Ark,
-waiting in suspended animation until the Bleed is sealed and it's safe to wake them.
-We bolted drives onto orbital labs, archive pods, anything that held pressure, and limped here.
-That's why I guard every single life in Echo Vault like a dragon.
+Twenty-four Androsynth ships made the blind jump when the Orz poured into our Orion colonies;
+fewer than twelve thousand of us survived the crash at First Haven.
+Thousands more still sleep inside our lead-clad Echo Ark, waiting until the Stillness is halted and we can
+open the domes to real starlight again.
 
 #(get_lonely)
 Doesn't locking yourself inside lead bunkers for decades drive you half-mad?
@@ -242,9 +237,9 @@ help us unseal the Iron Penitent Stabilizer Vault and launch our Echo fleet!
 Tell me the exact plan, Vance -- how do we unseal the Stabilizer Vault?
 
 #(OPEN_VAULT)	syreen-028.ogg
-The Iron Penitents sealed an entire reserve wing inside a subterranean Stabilizer Vault before the Bleed
-worsened. My engineers built a lead-shielded shuttle that can coax those acoustic locks open without
-waking everything beneath the crust.
+The Iron Penitents sealed a reserve stabilizer wing inside a subterranean hangar at Beta Sailsong before
+the First Hush deepened. My engineers built a Faraday shuttle cipher that can part those bronze locks
+without waking Below.
 
 #(where_is_it)
 Where did the Iron Penitents hide their Stabilizer Vault?
@@ -291,17 +286,13 @@ Our lead-shielded Echo interceptors fly on randomized static frequencies -- they
 our ambush coming until twin plasma stilettos cut their hulls in half!
 
 #(whats_my_reward)
-We cross-checked the conflicting Black Boxes and brought the Orz Phase Membrane -- open Faraday Chamber Zero!
+We have two cross-checked Black Boxes and a dimensional phase key -- unseal Faraday Chamber Zero!
 
 #(HERES_REWARD)	syreen-035.ogg
-Brilliant detective work, Captain! Lay those conflicting tapes side by side
-and the whole conspiracy snaps into focus: Laleel welded the amber floor
-shut out of guilt, the Arilou panicked when <% state.sis.getShipName() %>
-answered the widening gap, Krag's stingy spreadsheets were subsidizing The
-Lantern's coolant, and the Static Cult's absurd poetry was the only lullaby
-keeping Below asleep!
-Step into Faraday Chamber Zero -- we're braiding that Orz Phase Membrane
-into Portal Spawner Two: THE ABYSSAL SIPHON!
+Cleanest detective work I've seen in forty years underground, Captain!
+With those conflicting flight logs reconciled, the Siphon pressure math finally balances: Laleel's guilty
+silence, Krag's hidden coolant runs, and Null-Nine's three-century lullaby all point straight beneath
+QuasiSpace. Step into Faraday Chamber Zero -- we're braiding your phase key into the Abyssal Siphon!
 
 #(bye_after_vault)
 Watch your flank out there, Archivist Vance.
@@ -425,10 +416,9 @@ home opens, the Androsynth Echoes will sail through it right beside
 <% state.sis.getShipName() %>.
 
 #(MORE_COMFORTABLE)	syreen-058.ogg
-Lead containment sealed. Acoustic dampeners at maximum. Stand clear of
-the coils -- I am splicing the Orz Phase Membrane straight into
-<% state.sis.getShipName() %>'s rift projector to forge PORTAL SPAWNER TWO:
-THE ABYSSAL SIPHON! Done! Your Abyssal Siphon is live, and two Echo
+Lead shutters locked. Acoustic baffles green. Stand clear of the primary ring --
+I am braiding your dimensional phase key directly into <% state.sis.getShipName() %> 's rift projector to forge THE ABYSSAL
+SIPHON! Coils locked! Your Under-Space projector is online in Devices, and two lead-shielded Echo
 interceptors have joined your wing!
 
 #(in_the_spirit)
@@ -490,24 +480,23 @@ or trigger a spawner for an emergency pull back to TrueSpace.
 Will <% state.sis.getShipName() %>'s hull survive Under-Space pressure?
 
 #(YES_SURE)	syreen-066.ogg
-With the Orz Phase Membrane braided into the Abyssal Siphon, yes! Without
-it, Under-Space would fold our ship inside out in three seconds. Now we
-can hunt the Stillness on their own home ground.
+With a calibrated phase key braided into the Abyssal Siphon, yes!
+Without it, Under-Space shear would fold a mortal hull inside out in three seconds.
+Now you can descend beneath QuasiSpace and mend the hinge at its root.
 
 #(boy_they_never_taught)
 Star Control never charted a third spatial realm below QuasiSpace.
 
 #(THEN_LET_ME_TEACH)	syreen-067.ogg
-One tactical tip before you activate the Abyssal Siphon, Captain: watch
-<% state.sis.getShipName() %>'s harmonic Echo rating carefully in The
-Lantern's outfitting bay. Strip loud cannons or fit Stealth Dampers to
-run whisper-quiet -- Under-Space hunters go half-blind against a silent
-hull, AND your own Mirror flagship at Alpha Plumbline will hold fire and
-talk! And don't ignore dimmed static stars on your chart -- there are
-ghosts of your old Vindicator hidden under that white noise.
+One physicist's warning before you dive, Captain: Under-Space hunts by reactor volume.
+Watch <% state.sis.getShipName() %> 's Echo profile whenever you refit --
+heavy weapons ring through the amber floor like sonar, while a dampened, low-Echo hull slips past hunters
+unseen and lets anomalous contacts parley instead of firing.
+And if a frontier star dims to static, orbit its worlds --
+faint black-box Requiems linger in the frost before scavengers strip them bare.
 
 #(not_much_more_to_say)
-Portal Spawner #2 is hot. Open the blast doors -- we have a Scar to seal.
+The Abyssal Siphon is hot. Open the blast doors -- we have a hinge to mend.
 
 #(THEN_STOP_TALKING)	syreen-068.ogg
 Copy the whole cipher onto <% state.sis.getShipName() %>'s memory core right now --

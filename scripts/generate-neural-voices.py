@@ -557,6 +557,11 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         for voice_race, cname, ctxt in w18.PD18_INTERACTIVE_CLIPS:
             pd15_clips.append((voice_race, cname, ctxt))
 
+        # Pale Drift v0.31: Voice of the Stillness True Heart parley, Orz Phase Key & Vael-Orr Mirror warning!
+        from story import wave19_v031_story_coherence as w19
+        for voice_race, cname, ctxt in w19.PD19_INTERACTIVE_CLIPS:
+            pd15_clips.append((voice_race, cname, ctxt))
+
     total_clips = len(unique_clips) + len(pd15_clips)
     print(
         f"Synthesizing Neural AI Voices for {len(races)} Pale Drift factions "

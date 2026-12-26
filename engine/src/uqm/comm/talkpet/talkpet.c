@@ -17,6 +17,7 @@
  */
 
 #include "../commall.h"
+#include "../blackur/resinst.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -25,6 +26,7 @@
 #include "uqm/battle.h"
 #include "uqm/sounds.h"
 #include "uqm/pd15_world_depth.h"
+#include <stdio.h>
 
 #define STROBE_RATE   30
 #define STROBE_LENGTH (ONE_SECOND / 3)
@@ -52,148 +54,9 @@ static LOCDATA talkpet_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	TALKING_PET_CONVERSATION_PHRASES, /* PlayerPhrases */
-	18, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
-		{
-			7, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			10, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			13, /* StartIndex */
-			3, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			16, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{	/* Blink right eye */
-			18, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 13) /* BlockMask */
-		},
-		{	/* Blink left eye */
-			21, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 12) | (1 << 14), /* BlockMask */
-		},
-		{
-			24, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			26, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			28, /* StartIndex */
-			4, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			32, /* StartIndex */
-			3, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			35, /* StartIndex */
-			5, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			40, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			42, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 5), /* BlockMask */
-		},
-		{	/* Right eyebrow */
-			48, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 4), /* BlockMask */
-		},
-		{	/* Left eyebrow */
-			50, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 5), /* BlockMask */
-		},
-		{
-			52, /* StartIndex */
-			2, /* NumFrames */
-			RANDOM_ANIM | WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{	/* Mind control strobe (on-demand) */
-			1, /* StartIndex */
-			NUM_STROBES * 2, /* NumFrames */
-			CIRCULAR_ANIM | COLORXFORM_ANIM | ONE_SHOT_ANIM
-					| ANIM_DISABLED, /* AnimFlags */
-			ONE_SECOND / (STROBE_RATE * 2), 0, /* FrameRate */
-			0, 0, /* RestartRate */
-			0, /* BlockMask */
-		},
+	0, /* NumAnimations (custom 4-frame Pale Door portraits) */
+	{ /* AlienAmbientArray */
+		{ 0, 0, ANIM_DISABLED, 0, 0, 0, 0, 0 },
 	},
 	{ /* AlienTransitionDesc */
 		0, /* StartIndex */
@@ -205,10 +68,10 @@ static LOCDATA talkpet_desc =
 	},
 	{ /* AlienTalkDesc */
 		1, /* StartIndex */
-		6, /* NumFrames */
+		3, /* NumFrames */
 		0, /* AnimFlags */
-		ONE_SECOND / 15, 0, /* FrameRate */
-		ONE_SECOND / 12, 0, /* RestartRate */
+		ONE_SECOND / 8, ONE_SECOND / 12, /* FrameRate */
+		ONE_SECOND / 10, ONE_SECOND / 12, /* RestartRate */
 		0, /* BlockMask */
 	},
 	NULL, /* AlienNumberSpeech - none */
@@ -648,7 +511,10 @@ PetDeal (RESPONSE_REF R)
 }
 
 #define PD11_R_PRECURSOR_ACCORD ((RESPONSE_REF)0x71B1)
+#define PD19_R_ASK_STILLNESS    ((RESPONSE_REF)0x71B2)
 static UNICODE pd11_lbl_accord[160];
+static UNICODE pd19_lbl_ask[160];
+static BOOLEAN pd19_asked_stillness = FALSE;
 
 static void
 ChooseFinalePhilosophy (RESPONSE_REF R)
@@ -684,6 +550,12 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 		setSegue (Segue_hostile);
 		return;
 	}
+	else if (R == PD19_R_ASK_STILLNESS)
+	{
+		pd19_asked_stillness = TRUE;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_heart_question_reply.ogg",
+				"Because your kind builds highways through our dreams. Every unmanaged rift, every super-weapon, every screaming beacon pours fire through the thin floor into our quiet dark. We keep the last songs of the fourteen First-Hush suns pressed gently inside our silence -- not out of hatred, Captain, only to stop the burning. Show us a lock that holds without scalding us, and we will close our eyes.");
+	}
 
 	unlockedMask = PD12_GetUnlockedEndingsMask ();
 	if (unlockedMask & PD12_END_BIT_ACCORD)
@@ -692,7 +564,7 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 				"The Precursor Accord -- free Archon Vael-Orr, let our Mirror take the Anchor Watch, and heal the Pale Door!");
 		DoResponsePhrase (PD11_R_PRECURSOR_ACCORD, ChooseFinalePhilosophy, pd11_lbl_accord);
 	}
-	else if (PD8_HAS (PD11_PRECURSOR_MET))
+	else if (PD8_HAS (PD11_PRECURSOR_MET) && R != PD19_R_ASK_STILLNESS)
 	{
 		UNICODE note[256];
 		snprintf (note, sizeof note,
@@ -706,6 +578,12 @@ ChooseFinalePhilosophy (RESPONSE_REF R)
 		Response (compel_that_ship, ChooseFinalePhilosophy);
 	if (unlockedMask & PD12_END_BIT_STATIC)
 		Response (im_scared, ChooseFinalePhilosophy);
+	if (!pd19_asked_stillness)
+	{
+		snprintf (pd19_lbl_ask, sizeof pd19_lbl_ask,
+				"Ask the Voice of Below: Why hush two halves of the galaxy instead of letting both live?");
+		DoResponsePhrase (PD19_R_ASK_STILLNESS, ChooseFinalePhilosophy, pd19_lbl_ask);
+	}
 }
 
 static void
@@ -723,15 +601,26 @@ Intro (void)
 
 	if (LOBYTE (GLOBAL (CurrentActivity)) == IN_LAST_BATTLE)
 	{
+		int silence = PD5_GetSilenceCount ();
+
+		pd19_asked_stillness = FALSE;
 		SET_GAME_STATE (SHIP_TO_COMPEL, 0);
 		setSegue (Segue_hostile);
-		if (!(GLOBAL (glob_flags) & CYBORG_ENABLED))
+		NPCPhrase (HUMAN_PEP_TALK);
+		if (silence <= 3 && (PD13_GetRequiemsRecorded () > 0 || PD14_IsMycelidFreed ()))
 		{
-			NPCPhrase (HUMAN_PEP_TALK);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_heart_merciful.ogg",
+					"We watched your wake across the upper sky, Captain. You freed frozen Cunning, carried the Requiems of darkened worlds so their names would not vanish, and walked softer than the builders of old. Tell us honestly: when every bright star burns toward grief, why refuse painless rest?");
+		}
+		else if (silence <= 6 && PD13_GetStrippedStarsCount () == 0)
+		{
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_heart_strained.ogg",
+					"Already frontier suns have slipped beneath our cool glass while your engines searched for answers. Your Precursor ribs groan under the memory of two wars. Lay down the noise here, and neither Crateris nor this Drift need ache again.");
 		}
 		else
 		{
-			NPCPhrase (HUMAN_PEP_TALK);
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_heart_bleak.ogg",
+					"Look behind your wake, loud Captain -- darkened suns and stripped ruins mark the price of your haste. Is your shouting galaxy truly kinder than our mirror-flat sleep? Choose your final chord if you dare.");
 		}
 		ChooseFinalePhilosophy ((RESPONSE_REF)0);
 	}
@@ -903,10 +792,17 @@ init_talkpet_comm (void)
 
 	if (LOBYTE (GLOBAL (CurrentActivity)) != IN_LAST_BATTLE)
 	{
+		talkpet_desc.AlienFrameRes = TALKING_PET_PMAP_ANIM;
+		talkpet_desc.AlienColorMapRes = TALKING_PET_COLOR_MAP;
+		talkpet_desc.AlienSongRes = TALKING_PET_MUSIC;
 		setSegue (Segue_peace);
 	}
 	else
 	{
+		/* True Threshold Heart parley: face The Voice of the Stillness directly! */
+		talkpet_desc.AlienFrameRes = BLACKURQ_PMAP_ANIM;
+		talkpet_desc.AlienColorMapRes = BLACKURQ_COLOR_MAP;
+		talkpet_desc.AlienSongRes = BLACKURQ_MUSIC;
 		setSegue (Segue_hostile);
 	}
 

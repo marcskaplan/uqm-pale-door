@@ -85,12 +85,100 @@ ep_draw_row (COORD y, const char *label, const char *val, Color labelCol, Color 
 	font_DrawText (&t);
 }
 
+static COORD
+ep_draw_wrapped_text (COORD x, COORD y, SIZE maxW, COORD lineH, COORD maxY,
+		const char *txt, Color col)
+{
+	TEXT t;
+	RECT tr;
+	char line[160];
+	char cand[160];
+	const char *p = txt;
+
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (col);
+	t.align = ALIGN_LEFT;
+	line[0] = '\0';
+
+	while (*p != '\0')
+	{
+		char word[96];
+		size_t wl = 0;
+
+		while (*p == ' ')
+			++p;
+		if (*p == '\0')
+			break;
+
+		while (p[wl] != '\0' && p[wl] != ' ' && p[wl] != '\n' && wl < sizeof (word) - 1)
+			++wl;
+		memcpy (word, p, wl);
+		word[wl] = '\0';
+		p += wl;
+
+		if (line[0] == '\0')
+			snprintf (cand, sizeof cand, "%s", word);
+		else
+			snprintf (cand, sizeof cand, "%s %s", line, word);
+
+		t.baseline.x = x;
+		t.baseline.y = y;
+		t.pStr = cand;
+		t.CharCount = (COUNT)~0;
+		TextRect (&t, &tr, NULL);
+
+		if (line[0] != '\0' && tr.extent.width > maxW)
+		{
+			if (y <= maxY)
+			{
+				t.pStr = line;
+				t.CharCount = (COUNT)~0;
+				font_DrawText (&t);
+			}
+			y += lineH;
+			snprintf (line, sizeof line, "%s", word);
+		}
+		else
+		{
+			snprintf (line, sizeof line, "%s", cand);
+		}
+
+		if (*p == '\n')
+		{
+			++p;
+			if (line[0] != '\0' && y <= maxY)
+			{
+				t.baseline.x = x;
+				t.baseline.y = y;
+				t.pStr = line;
+				t.CharCount = (COUNT)~0;
+				font_DrawText (&t);
+			}
+			y += lineH;
+			line[0] = '\0';
+		}
+	}
+
+	if (line[0] != '\0' && y <= maxY)
+	{
+		t.baseline.x = x;
+		t.baseline.y = y;
+		t.pStr = line;
+		t.CharCount = (COUNT)~0;
+		font_DrawText (&t);
+		y += lineH;
+	}
+
+	return y;
+}
+
 static void
 ep_render_frame (const PD12EpilogueState *pES)
 {
 	RECT r;
 	TEXT t;
-	UNICODE lineBuf[128];
+	UNICODE lineBuf[160];
+	UNICODE paraBuf[512];
 	UNICODE dateBuf[32];
 	const char *shipName = GLOBAL_SIS (ShipName)[0] ? GLOBAL_SIS (ShipName) : "Vindicator";
 	const char *endTitle;
@@ -156,8 +244,12 @@ ep_render_frame (const PD12EpilogueState *pES)
 	t.baseline.x = SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (24);
 	t.align = ALIGN_CENTER;
-	snprintf (lineBuf, sizeof lineBuf, "EPILOGUE (%d/2) -- %s",
-			pES->page + 1, endTitle);
+	if (pES->page == 0)
+		snprintf (lineBuf, sizeof lineBuf, "EPILOGUE (1/3) -- %s", endTitle);
+	else if (pES->page == 1)
+		snprintf (lineBuf, sizeof lineBuf, "EPILOGUE (2/3) -- VOICES OF THE FRONTIER");
+	else
+		snprintf (lineBuf, sizeof lineBuf, "EPILOGUE (3/3) -- VOYAGE LEDGER");
 	t.pStr = lineBuf;
 	font_DrawText (&t);
 
@@ -178,12 +270,190 @@ ep_render_frame (const PD12EpilogueState *pES)
 
 	if (pES->page == 0)
 	{
-		/* Page 1: Moral Clock, Mirror Fate, Taalo-Ur-Quan, Archon Vael-Orr, Return Status */
-		if (silence == 0)
+		/* Page 1: Narrative Prose — Chronicle of the Crossing */
+		COORD x = RES_SCALE (18);
+		COORD y = RES_SCALE (65);
+		SIZE maxW = SCREEN_WIDTH - RES_SCALE (36);
+		COORD lineH = RES_SCALE (9);
+		COORD maxY = RES_SCALE (199);
+		const char *silClause = (silence == 0)
+				? "leaving every living star across the frontier unscarred."
+				: (silence <= 5)
+				? "halting the frost before more than a handful of rim suns went dark."
+				: "halting the frost at last after a heavy toll of darkened rim suns.";
+
+		if (pES->ending == PD11_ENDING_PRECURSOR_CHOICE)
 		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Beneath the golden dome of the True Heart, %s wove Taalo basalt harmony with Precursor lattice law -- healing the Sa-Matra tear on both sides of the gulf and %s",
+					shipName, silClause);
+		}
+		else if (pES->ending == PD8_ENDING_LALEEL)
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Choosing Caretaker Laleel's lock at the True Heart, %s collapsed the Pale Door from inside -- saving Crateris across the gulf and %s",
+					shipName, silClause);
+		}
+		else if (pES->ending == PD8_ENDING_KRAG)
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Locking Factor Krag's QuasiSpace shunt onto the True Heart, %s vented the twin rift surge into iron baffles -- bracing a loud working bridge back to Sol and %s",
+					shipName, silClause);
+		}
+		else if (pES->ending == PD8_ENDING_STATIC)
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Braiding Null-Nine's White-Noise Lullaby through the True Heart, %s hushed the burning floor into painless dream -- letting quiet hulls slip homeward and %s",
+					shipName, silClause);
+		}
+		else
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Driving deep into the True Heart of Under-Space, %s severed the twin Sa-Matra tear across forty thousand light-years and %s",
+					shipName, silClause);
+		}
+		y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colWhite) + RES_SCALE (5);
+
+		if (pES->ending == PD11_ENDING_PRECURSOR_CHOICE)
+		{
+			int chord = PD16_GET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK);
+			const char *chordPhrase = (chord == 1)
+					? "carrying your Chord of Remembrance toward blue stars"
+					: (chord == 2)
+					? "carrying your Honest Apology toward blue stars"
+					: (chord == 3)
+					? "carrying your Quiet Promise toward blue stars"
+					: "rising from 250,000 years of amber vigil to see blue stars";
+			snprintf (paraBuf, sizeof paraBuf,
+					"Your phase-born Mirror stepped willingly onto the Anchor Throne so %s could fly home, while last Precursor Archon Vael-Orr unsealed his skiff -- %s.",
+					shipName, chordPhrase);
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGold) + RES_SCALE (5);
+		}
+		else if (PD8_HAS (PD11_MIRROR_ALLIED))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Beside your wing in Under-Space, your Mirror twin held the harmonic flank until the hinge locked, then dissolved into peaceful starlight while Archon Vael-Orr kept his ancient amber watch.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colCyan) + RES_SCALE (5);
+		}
+		else if (PD8_HAS (PD8_MIRROR_CALM_TALK))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Above Alpha Plumbline, your dampened hull allowed a quiet parley with your own reflection -- letting your Mirror twin lay down its guns and fade without firing a shot.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colCyan) + RES_SCALE (5);
+		}
+		else
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Above Alpha Plumbline, the phase-born reflection of %s shattered in bright fire before either half of your crossing could speak in peace.",
+					shipName);
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colMuted) + RES_SCALE (5);
+		}
+
+		if (PD16_HAS (PD16_HOLLOWED_LANTERN_ACK))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Back at The Lantern, Caretaker Laleel threw open Bay Four's warm lamps for forty-two rescued Hollowed families -- keeping an honest porch light long after Order 44-Null.");
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGreen);
+		}
+		else if (PD16_HAS (PD16_TRAIL5_LALEEL) || PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Back at The Lantern, Caretaker Laleel set Warden 04's cracked slate beside her kettle -- keeping an honest porch light over Quiet Rim now that Order 44-Null is forgiven.");
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGreen);
+		}
+		else
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Back at Quiet Rim, Caretaker Laleel dimmed her silver skiff beside The Lantern's dock, watching the mended seam with three centuries of unspoken watchfulness.");
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colMuted);
+		}
+	}
+	else if (pES->page == 1)
+	{
+		/* Page 2: Narrative Prose — Voices of the Stillness Frontier */
+		COORD x = RES_SCALE (18);
+		COORD y = RES_SCALE (65);
+		SIZE maxW = SCREEN_WIDTH - RES_SCALE (36);
+		COORD lineH = RES_SCALE (9);
+		COORD maxY = RES_SCALE (199);
+		char reqNames[96] = "";
+		int nNamed = PD14_GetRequiemWorldNames (reqNames, sizeof reqNames, 3);
+
+		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED) && PD14_IsMycelidFreed ())
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"At Eta Ephemeris, Stone-Speaker Korrath's waking Ark absolved Warden Kael's Iron Penitents after twenty millennia, while Cunning I's freed Mycelid Chorus sang fresh rhyme through warm canopy air.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGreen) + RES_SCALE (5);
+		}
+		else if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"At Eta Ephemeris, Stone-Speaker Korrath's waking Ark lifted twenty thousand years of Ur-Quan penance from Warden Kael's fleet, though distant Cunning slept on beneath frost-glass.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colCyan) + RES_SCALE (5);
+		}
+		else if (PD14_IsMycelidFreed ())
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Above Cunning I, Speaker Moss's Mycelid Chorus bloomed free in rhyming light%s, while Kael's bronze Penitents kept their quiet cordon at Eta Ephemeris.",
+					PD16_HAS (PD16_TRAIL4_DELIVERED) ? " and guarded a Hollowed child's letters" : "");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colCyan) + RES_SCALE (5);
+		}
+		else
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Across the rim, Kael's bronze dreadnoughts held their solitary vigil at Eta Ephemeris while Cunning's rhyming spore-forest dreamed untouched beneath pale frost.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colMuted) + RES_SCALE (5);
+		}
+
+		if (PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Chief Vance unsealed Echo Vault's lead shutters to open sky, Cantor Sola and Factor Krag ratified a rare border truce under the Concord of Five Lamps, and Scout Clench survived to boast about all of it.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colWhite) + RES_SCALE (5);
+		}
+		else
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"At Threshold Key, Chief Vance unlatched Faraday Chamber Zero's lead shutters at last, Trader Krell balanced the guild ledgers, and Scout Clench proudly took credit for surviving the Quiet Rim.");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colWhite) + RES_SCALE (5);
+		}
+
+		if (nNamed > 0)
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"In %s's memory banks live the recorded Requiems of %s -- %s",
+					shipName, reqNames,
+					PD14_WasStarRelit ()
+					? "their chorus even kindled a darkened frontier sun back into living gold."
+					: "ensuring no world hushed during your crossing vanished without its final song.");
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGold);
+		}
+		else if (silence == 0)
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Not a single living star dimmed during %s's watch; every bell-tower from Veshara to Brightdoor kept its own unbroken song.",
+					shipName);
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGold);
+		}
+		else
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"Though %d frontier %s slipped into static before the hinge closed, the remaining constellations now shine steady above a mended floor.",
+					silence, (silence == 1) ? "sun" : "suns");
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colAmber);
+		}
+	}
+	else
+	{
+		/* Page 3: Compact Voyage Ledger & Completion Telemetry */
+		int allies = 0;
+		UNICODE allyBuf[128] = "";
+		int hol = PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK);
+		int kesh = PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK);
+
+		if (silence == 0)
 			ep_draw_row (66, "MORAL CLOCK (DRIFTING SILENCE):",
 					"0/12 dimmed -- an unscarred frontier shines whole.", colGold, colGreen);
-		}
 		else if (silence <= 5)
 		{
 			snprintf (lineBuf, sizeof lineBuf,
@@ -200,186 +470,51 @@ ep_render_frame (const PD12EpilogueState *pES)
 
 		if (pES->ending == PD11_ENDING_PRECURSOR_CHOICE)
 		{
-			snprintf (lineBuf, sizeof lineBuf,
-					"Took Vael-Orr's watch so %s flies home.", shipName);
-			ep_draw_row (94, "MIRROR SELF (ALPHA PLUMBLINE):", lineBuf, colCyan, colGold);
-		}
-		else if (PD8_HAS (PD11_MIRROR_ALLIED))
-		{
-			ep_draw_row (94, "MIRROR SELF (ALPHA PLUMBLINE):",
-					"Flew beside you Below and dissolved in peace.", colCyan, colGreen);
-		}
-		else if (PD8_HAS (PD8_MIRROR_CALM_TALK))
-		{
-			ep_draw_row (94, "MIRROR SELF (ALPHA PLUMBLINE):",
-					"Held fire on low Echo and faded to starlight.", colCyan, colWhite);
-		}
-		else
-		{
-			ep_draw_row (94, "MIRROR SELF (ALPHA PLUMBLINE):",
-					"Shattered in fire above Plumbline without talk.", colCyan, colMuted);
-		}
-
-		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
-		{
-			ep_draw_row (122, "LIVING TAALO & IRON PENITENTS:",
-					"20,000-yr grief healed! Ark sails with Ur-Quan.", colCyan, colGreen);
-		}
-		else if (PD8_HAS (PD11_TAALO_MET))
-		{
-			ep_draw_row (122, "LIVING TAALO & IRON PENITENTS:",
-					"Enclave found; Penitents still keep silent watch.", colCyan, colAmber);
-		}
-		else
-		{
-			ep_draw_row (122, "LIVING TAALO & IRON PENITENTS:",
-					"Eta Ephemeris vault unvisited; Penitents alone.", colCyan, colMuted);
-		}
-
-		if (pES->ending == PD11_ENDING_PRECURSOR_CHOICE)
-		{
 			int chord = PD16_GET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK);
-			const char *chordTxt = (chord == 1)
-					? "Freed with Chord of Remembrance -- blue stars!"
-					: (chord == 2)
-					? "Freed with Honest Apology -- sees blue stars!"
-					: (chord == 3)
-					? "Freed with Quiet Promise -- sees blue stars!"
-					: "Freed after 250,000 yrs to see blue stars again.";
-			ep_draw_row (150, "ARCHON VAEL-ORR (LAST PRECURSOR):",
-					chordTxt, colCyan, colGold);
-		}
-		else if (PD8_HAS (PD11_PRECURSOR_MET))
-		{
-			ep_draw_row (150, "ARCHON VAEL-ORR (LAST PRECURSOR):",
-					"Met Below, yet stays alone on the ancient watch.", colCyan, colAmber);
+			const char *cName = (chord == 1) ? "Remembrance"
+					: (chord == 2) ? "Honest Apology"
+					: (chord == 3) ? "Quiet Promise" : "Accord";
+			snprintf (lineBuf, sizeof lineBuf,
+					"Mirror holds watch; Vael-Orr freed (%s)!", cName);
+			ep_draw_row (94, "MIRROR & ARCHON VAEL-ORR:", lineBuf, colCyan, colGold);
 		}
 		else
 		{
-			ep_draw_row (150, "ARCHON VAEL-ORR (LAST PRECURSOR):",
-					"Amber Sanctuary at 500:540 stayed undiscovered.", colCyan, colMuted);
+			snprintf (lineBuf, sizeof lineBuf,
+					"Mirror: %s  |  Vael-Orr: %s",
+					PD8_HAS (PD11_MIRROR_ALLIED) ? "Allied"
+					: PD8_HAS (PD8_MIRROR_CALM_TALK) ? "Parleyed" : "Fought",
+					PD8_HAS (PD11_PRECURSOR_MET) ? "Met Below" : "Unmet");
+			ep_draw_row (94, "MIRROR & ARCHON VAEL-ORR:", lineBuf, colCyan, colWhite);
 		}
 
-		if (pES->ending == PD8_ENDING_LALEEL)
-			snprintf (lineBuf, sizeof lineBuf,
-					"%s stays in the safe Drift; Door sealed.", shipName);
-		else if (pES->ending == PD8_ENDING_KRAG)
-			snprintf (lineBuf, sizeof lineBuf,
-					"%s flies home via Krag's loud Toll Gate.", shipName);
-		else if (pES->ending == PD8_ENDING_STATIC)
-			snprintf (lineBuf, sizeof lineBuf,
-					"%s slips quietly homeward under truce.", shipName);
-		else
-			snprintf (lineBuf, sizeof lineBuf,
-					"%s leads the united fleet home to Sol.", shipName);
-		ep_draw_row (178, "VOYAGE OUTCOME:", lineBuf, colGold, colWhite);
-	}
-	else
-	{
-		/* Page 2: Core Cast, Coalition Allies, Hollowed/Kesh, and Survey Record */
-		int allies = 0;
-		UNICODE allyBuf[128] = "";
-		int hol = PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK);
-		int kesh = PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK);
-
-		if (PD16_HAS (PD16_HOLLOWED_LANTERN_ACK))
-			ep_draw_row (66, "CARETAKER LALEEL & THE HOLLOWED:",
-					"42 Hollowed families warmed Bay Four at Lantern!", colGold, colGreen);
-		else if (PD16_HAS (PD16_TRAIL5_LALEEL) || PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
-			ep_draw_row (66, "CARETAKER LALEEL (THE LANTERN):",
-					"Confessed Order 44-Null; keeps porch light honest.", colGold, colGreen);
-		else
-			ep_draw_row (66, "CARETAKER LALEEL (THE LANTERN):",
-					"Kept Warden 04's secret behind warm tea & jokes.", colGold, colMuted);
-
-		if (PD14_IsMycelidFreed ())
-		{
-			snprintf (lineBuf, sizeof lineBuf,
-					"Freed via %s%s",
-					PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ()),
-					PD16_HAS (PD16_TRAIL4_DELIVERED) ? " + Child's Letters kept!" : " -- Cunning I blooms!");
-			ep_draw_row (94, "CUNNING & THE MYCELID CHORUS:", lineBuf, colCyan, colGreen);
-		}
-		else
-		{
-			ep_draw_row (94, "CUNNING & THE MYCELID CHORUS:",
-					"Cunning's canopy slept on beneath frost-glass.", colCyan, colAmber);
-		}
+		snprintf (lineBuf, sizeof lineBuf,
+				"Taalo-Ur-Quan: %s  |  Cunning: %s",
+				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "20,000-yr Peace"
+				: PD8_HAS (PD11_TAALO_MET) ? "Met" : "Unvisited",
+				PD14_IsMycelidFreed ()
+				? PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ())
+				: "Still Hushed");
+		ep_draw_row (122, "LIVING TAALO & CUNNING:", lineBuf, colCyan,
+				(PD8_HAS (PD11_TAALO_URQUAN_HEALED) && PD14_IsMycelidFreed ()) ? colGreen : colAmber);
 
 		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
-		{
 			strncat (allyBuf, allies++ ? ", Veshari" : "Veshari", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		}
 		if (CheckAlliance (SUPOX_SHIP) == GOOD_GUY)
-		{
 			strncat (allyBuf, allies++ ? ", Mycelids" : "Mycelids", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		}
 		if (PD5_HAS (PD5_ABYSSAL_SIPHON) || CheckAlliance (SYREEN_SHIP) == GOOD_GUY)
-		{
 			strncat (allyBuf, allies++ ? ", Echoes" : "Echoes", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		}
 		if (CheckAlliance (ORZ_SHIP) == GOOD_GUY || PD8_HAS (PD8_ORZ_DOUBLE_CAMPER))
-		{
 			strncat (allyBuf, allies++ ? ", Orz" : "Orz", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		}
 		if (CheckAlliance (SPATHI_SHIP) == GOOD_GUY)
-		{
 			strncat (allyBuf, allies++ ? ", Spathi" : "Spathi", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		}
 		if (CheckAlliance (CHMMR_SHIP) == GOOD_GUY)
-		{
 			strncat (allyBuf, allies++ ? ", Architects" : "Architects", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		}
 		if (allies == 0)
 			snprintf (allyBuf, sizeof allyBuf, "Solo flight -- %s held the line alone.", shipName);
-		else if (PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA))
-			strncat (allyBuf, " (+Concord Truce)", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		else if (PD5_HAS (PD5_JAMMER_DECODED))
-			strncat (allyBuf, " (+Lullaby)", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		ep_draw_row (122, "DRIFT COALITION ALLIES:", allyBuf, colCyan, colGreen);
-
-		{
-			char reqNames[96] = "";
-			int nNamed = PD14_GetRequiemWorldNames (reqNames, sizeof reqNames, 3);
-			if (hol != PD16_HOLLOWED_UNMET || kesh != PD16_KESH_UNMET)
-			{
-				const char *holStr = (hol == PD16_HOLLOWED_EVACUATED) ? "Evacuated"
-						: (hol == PD16_HOLLOWED_SUPPLIED) ? "Supplied"
-						: (hol == PD16_HOLLOWED_HIDDEN) ? "Kept Hidden" : "Unmet";
-				const char *keshStr = (kesh == PD16_KESH_FOUGHT_WON) ? "Defeated"
-						: (kesh == PD16_KESH_BOUGHT) ? "Paid"
-						: (kesh == PD16_KESH_TRUCE) ? "Truce" : "Unmet";
-				snprintf (lineBuf, sizeof lineBuf,
-						"Hollowed: %s  |  Kesh Clans: %s  |  Req: %d",
-						holStr, keshStr, PD13_GetRequiemsRecorded ());
-				ep_draw_row (150, "FRONTIER NEIGHBORS & REQUIEMS:", lineBuf, colCyan, colGreen);
-			}
-			else if (nNamed > 0)
-			{
-				const char *hdr = PD14_WasStarRelit ()
-						? "REQUIEMS CARRIED HOME (1 STAR RELIT!):"
-						: "REQUIEMS CARRIED HOME:";
-				snprintf (lineBuf, sizeof lineBuf,
-						"You carried the last song of %.36s home.", reqNames);
-				ep_draw_row (150, hdr, lineBuf, colCyan, colGreen);
-			}
-			else if (PD13_GetEldersChoice () == PD13_ELDERS_PERSUADED)
-				ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
-						"Elders moved by Memory Archive; Bell-Spire rings!", colCyan, colGreen);
-			else if (PD13_GetEldersChoice () == PD13_ELDERS_RESPECTED)
-				ep_draw_row (150, "BELL-SPIRE & MEMORY CHORUS:",
-						"Elders' hush honored; half-silent towers keep peace.", colCyan, colAmber);
-			else
-			{
-				snprintf (lineBuf, sizeof lineBuf,
-						"Requiems:%d  Stripped:%d  Rainbow:%d/10  Diam/Blk:%d/16",
-						PD13_GetRequiemsRecorded (),
-						PD13_GetStrippedStarsCount (),
-						PD9_GetRainbowFoundCount (),
-						PD9_GetDiamondFoundCount () + PD9_GetBlackFoundCount ());
-				ep_draw_row (150, "FRONTIER SURVEY & REQUIEMS:", lineBuf, colCyan, colWhite);
-			}
-		}
+		else if (hol != PD16_HOLLOWED_UNMET || kesh != PD16_KESH_UNMET)
+			strncat (allyBuf, " (+Frontier)", sizeof (allyBuf) - strlen (allyBuf) - 1);
+		ep_draw_row (150, "COALITION & NEIGHBORS:", allyBuf, colCyan, colGreen);
 
 		snprintf (lineBuf, sizeof lineBuf,
 				"Clues:%d/5  Tech:%d/13  Hulls:%d/4  Req:%d  End:%d/4",
@@ -401,8 +536,10 @@ ep_render_frame (const PD12EpilogueState *pES)
 	t.baseline.y = RES_SCALE (222);
 	t.align = ALIGN_CENTER;
 	t.pStr = (pES->page == 0)
-			? "SPACE / RIGHT: PAGE 2     ESC: CONTINUE"
-			: "LEFT: PAGE 1     SPACE / ESC: FINISH";
+			? "SPACE / RIGHT: PAGE 2     ESC: FINISH"
+			: (pES->page == 1)
+			? "LEFT: PAGE 1   SPACE / RIGHT: LEDGER   ESC: FINISH"
+			: "LEFT: PAGE 2     SPACE / ESC: FINISH";
 	font_DrawText (&t);
 
 	UnbatchGraphics ();
@@ -423,27 +560,27 @@ DoDynamicEpilogueInput (void *pInputState)
 	}
 	if (PulsedInputState.menu[KEY_MENU_LEFT] || PulsedInputState.menu[KEY_MENU_UP])
 	{
-		if (pES->page != 0)
+		if (pES->page > 0)
 		{
-			pES->page = 0;
+			pES->page--;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			ep_render_frame (pES);
 		}
 	}
 	else if (PulsedInputState.menu[KEY_MENU_RIGHT] || PulsedInputState.menu[KEY_MENU_DOWN])
 	{
-		if (pES->page != 1)
+		if (pES->page < 2)
 		{
-			pES->page = 1;
+			pES->page++;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			ep_render_frame (pES);
 		}
 	}
 	else if (PulsedInputState.menu[KEY_MENU_SELECT])
 	{
-		if (pES->page == 0)
+		if (pES->page < 2)
 		{
-			pES->page = 1;
+			pES->page++;
 			PlayMenuSound (MENU_SOUND_SUCCESS);
 			ep_render_frame (pES);
 		}
@@ -817,12 +954,9 @@ CheckPaleDoorInterludes (void)
 		toPlay = 5;
 		flag = PD5_INTERLUDE_5;
 	}
-	/* Interlude IV: Shadow Spire mirage unmasked OR Lattice Core forged */
+	/* Interlude IV: Shadow Spire mirage unmasked at Alpha Plumbline (never spoiler-fired early!) */
 	else if (!PD5_HAS (PD5_INTERLUDE_4)
-			&& (PD5_HAS (PD5_SHADOW_SPIRE_SEEN)
-					|| (!(LastActivity & CHECK_RESTART)
-							&& (PD5_BEACONS_COUNT () >= 2
-									|| GET_GAME_STATE (CHMMR_BOMB_STATE) >= 2))))
+			&& PD5_HAS (PD5_SHADOW_SPIRE_SEEN))
 	{
 		toPlay = 4;
 		flag = PD5_INTERLUDE_4;
@@ -837,10 +971,11 @@ CheckPaleDoorInterludes (void)
 		toPlay = 3;
 		flag = PD5_INTERLUDE_3;
 	}
-	/* Interlude II: Siphon Conspiracy uncovered (Dead Relay log or Krag/Jammer) */
+	/* Interlude II: Siphon Conspiracy uncovered (Dead Relay log, Krag, or Static Cult Jammer) */
 	else if (!PD5_HAS (PD5_INTERLUDE_2)
 			&& (PD5_HAS (PD5_KRAG_BLACKMAIL)
 					|| PD5_HAS (PD5_JAMMER_BROKEN)
+					|| PD5_HAS (PD5_JAMMER_DECODED)
 					|| PD5_HAS (PD5_KRAG_MERC_DEAL)
 					|| (PD5_HAS (PD5_CLUE_RELAY_LOG)
 							&& !(LastActivity & CHECK_RESTART))))

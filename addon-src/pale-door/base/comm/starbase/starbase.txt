@@ -147,10 +147,13 @@ Pure starship alloy, Captain! Let us turn this ore into hull steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
 Docking clamps green -- welcome inside The Lantern.
-Your bridge chronometer is synced to Arilou Year 51725 now, and our drydock bays are warm for <% state.sis.getShipName() %> .
-Only one spare hull bay survived the *tear* intact;
-the rest are rift-scorched until you have our cradles mend them in Outfit.
-One quiet housekeeping note: if Factor Krag tries to sell you old Lantern vouchers, use them as coasters.
+Your bridge chronometer is synced to Arilou Year 51725 now, and our cradles are warm for <% state.sis.getShipName() %> .
+Only one spare hull bay survived the *tear* uncracked;
+in Outfit we can fit our Arilou Drift Refinery or mend scorched bays one by one as you bring salvage.
+When you undock, three quiet threads await: a timid little *flutter* hiding on Planet VI at the rim of
+this very system, Melnorme trading ships anchored around *supergiant* suns who barter rim charts for
+strange life, and our Watchers' nook inside *QuasiSpace* when you are ready to hear why your home sky and
+this Drift ache together.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
@@ -219,9 +222,11 @@ Space out here is far from empty, bright one, though I will not spoil every surp
 nearly all of them keep *secrets*.
 
 #(MUST_DEFEAT) starbase-062.ogg
-Whatever is creeping across these outer stars isn't an ordinary empire you can simply outshoot.
-Stars are dimming, old signals are going quiet, and the gap that swallowed your ship slammed shut.
-Explore the rim, gather allies, and piece together what lies behind the Pale Door.
+What dims the stars around the Sa-Matra scar and freezes suns like *Cunning* out here is no empire you can
+simply outgun, bright one. Both wounds bleed from the same cracked *hinge* beneath QuasiSpace.
+Check the nervous signal on Quiet Rim before leaving this sky, trade with the Melnorme at supergiants, and
+seek Falayalaralfali in QuasiSpace -- each neighbor out in the mist holds a piece of how to close the
+Door.
 
 #(DEFEAT_LIKE_SO) starbase-063.ogg
 Three things keep a captain alive out here: a well-refitted flagship, trustworthy allies
@@ -376,9 +381,9 @@ Forgive a tired old watchman. Let <% state.sis.getShipName() %> carry that ring 
 Would you like another historical entry from the Lantern library?
 
 #(URQUAN_STARTED_WAR) starbase-096.ogg
-Long before your ship ever crossed the gap, Captain, whole outer star-lanes began
-growing strangely quiet -- radio traffic fading, colonies forgetting why they built
-starships at all. We started calling it the Bleed.
+Three centuries before your crossing, child, fourteen outer frontier suns went *quiet* in a single winter
+-- we call that season the First Hush. Radio lanes cooled, beacons dimmed, and the survivors learned
+either to whisper behind white noise or ring bronze bells against the frost.
 
 #(WAR_WAS_LIKE_SO) starbase-097.ogg
 A few stubborn species tried to hold the rim back by force, walling off dead sectors
@@ -469,8 +474,9 @@ Our QuasiSpace sensors logged a shimmering ripple near <% comm.getPoint("100:50"
 Another Drift faction appears to be migrating across the Pale Wake.
 
 #(STARBASE_BULLETIN_16) starbase-118.ogg
-Captain, our sensors spotted an erratic Precursor survey drone tumbling along the outer shipping lanes.
-Its memory core may be corrupted by the Bleed -- watch out if it starts self-replicating!
+A small housekeeping note, Captain: ancient bronze-and-slate Tally auditors from the fallen Concord of
+Five Lamps still roam the outer lanes measuring reactor *noise*.
+Fly softly or carry an old Five-Lamp charter, and their abacus rods stay polite.
 
 #(STARBASE_BULLETIN_18) starbase-119.ogg
 Captain, something eerie just brushed the Lantern's sensor deck.
@@ -482,8 +488,9 @@ It is done, Captain! The Harmonic Core has been fused into <% state.sis.getShipN
 At full resonance, it will shatter the Threshold and seal the Voice of Below forever!
 
 #(STARBASE_BULLETIN_22) starbase-121.ogg
-Somber news, Captain. Stillness patrols have overrun the border near <% comm.getConstellation("Lanthorn", "zoqfot") %>.
-Time is running short before the Bleed reaches Lantern Point.
+A cold *draft* just brushed my outer buoys, Captain.
+Void-Shard silhouettes were sighted drifting near <% comm.getConstellation("Lanthorn", "zoqfot") %> .
+Do not linger with loud engines where the stars look thin.
 
 #(STARBASE_BULLETIN_27) starbase-122.ogg
 Captain, quick housekeeping note from the Lantern dock-crew.
@@ -522,8 +529,9 @@ Activate it from Devices in HyperSpace for just 3 fuel to slip into QuasiSpace a
 across the Pale Drift! Deliver an Anchor Core to Falayalaralfali to tune it down to 1 fuel per jump.
 
 #(ABOUT_TALKPET) starbase-130.ogg
-SUBJECT: Echo Translator. DATA: A rare telepathic amplifier capable of piercing the Stillness's hush
-and speaking directly to the Iron Penitents' command cortex without triggering their defensive wards.
+SUBJECT: White-Noise Lullaby. DATA: An eerie broadband static hymn maintained for three centuries by
+Arch-Scrambler Null-Nine's monks at Beta Shoalstar --
+unsightly to clean instruments, yet remarkably soothing to whatever listens *below*.
 
 #(ABOUT_BOMB) starbase-131.ogg
 SUBJECT: Precursor Harmonic Core. DATA: A primordial resonance engine
@@ -532,9 +540,8 @@ unfocused. Once the Lattice Architects fuse it into <% state.sis.getShipName() %
 Precursor hull, it can safely re-tune the Threshold Heart inside Under-Space.
 
 #(ABOUT_SUN) starbase-132.ogg
-SUBJECT: Abyssal Siphon. DATA: Archivist Vance's second Portal Spawner,
-braided with an Orz Phase Membrane. Activate it in HyperSpace to tear open
-a blood-violet passage beneath QuasiSpace into Under-Space.
+SUBJECT: Abyssal Siphon. DATA: Chief Researcher Vance's dual-phase Under-Space projector at Echo Vault,
+braided with a living phase key. Triggered in HyperSpace, it parts the amber floor beneath QuasiSpace.
 
 #(ABOUT_MAIDENS) starbase-133.ogg
 SUBJECT: Cryo-Stasis Bio-Pods.
@@ -555,9 +562,9 @@ SUBJECT: Phase Prism. DATA: A Precursor quartz prism that refracts
 QuasiSpace carrier waves into shimmering bands for deep-rim navigation.
 
 #(ABOUT_ULTRON_0) starbase-137.ogg
-SUBJECT: Veshari Tuning Matrix. DATA: The Veshari's sacred harmonic
-stabilizer, currently out of phase after being siphoned during Factor
-Krag's desperate pressure-bleed dispute.
+SUBJECT: Veshari Tuning Matrix. DATA: Cantor Sola's sacred harmonic stabilizer from Eta Longreach,
+requisitioned during Factor Krag's pressure-bleed dispute and currently locked inside the Static Cult's
+broadcast abbey at Beta Shoalstar.
 
 #(ABOUT_ULTRON_1) starbase-138.ogg
 SUBJECT: Veshari Tuning Matrix. DATA: Partially recalibrated -- consult
@@ -702,8 +709,9 @@ Your <% state.sis.getShipName() %> now carries the amplified Harmonic Core -- re
 Your allied Pale Drift armada is at peak strength!
 
 #(GO_DESTROY_SAMATRA) starbase-171.ogg
-Everything is in place, Captain! Fly to the Threshold, punch through the Void-Shards,
-and seal the Bleed before the Pale Drift goes silent forever!
+Every harmonic thread is gathered, bright one.
+Face the phase shadow waiting at Alpha Plumbline, slip beneath the floor into *Under-Space*, and decide
+how the Pale Door shall finally close.
 
 #(GOOD_LUCK_AGAIN) starbase-172.ogg
 Keep the Lantern burning out there, Captain. Clear skies and steady headings.
@@ -915,7 +923,7 @@ Done reviewing the sealed-zone dossiers.
 What ancient builders left these beacons and relics across the Pale Drift?
 
 #(old_races)
-What happened to the civilizations that lived here before the Bleed?
+What happened to the civilizations that flourished here before the First Hush?
 
 #(aliens_on_earth)
 Krell fished my old Vindicator bridge signet out of the Amber Graveyard -- stamped 'WARDEN 04: LALEEL'. Talk.
@@ -927,7 +935,7 @@ Fascinating -- let's return to mission operations.
 How did the Stillness first break into the Pale Drift?
 
 #(what_was_war_like)
-What happened when the Drift's civilizations tried to fight the Bleed?
+What happened when the Drift's peoples tried to resist the creeping Stillness?
 
 #(why_lose_war)
 Why did the old Anchors fall silent?

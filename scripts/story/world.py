@@ -176,7 +176,7 @@ GAMESTRINGS_INDEX_OVERRIDES = {
     164: "Taalo Stone",
     165: "Hull Blueprints",
     166: "Rift Log",
-    167: "Orz Membrane",
+    167: "Phase Key",
     168: "Black Box",
     169: "Black Box",
     170: "Black Box",
@@ -831,10 +831,14 @@ from .wave5_scar_of_samatra import WAVE5_LANDER_OVERLAYS
 from .wave7_unreliable_narrators import WAVE7_LANDER_OVERLAYS
 from .wave8_silent_hull import WAVE8_LANDER_OVERLAYS
 from .wave11_mirror_taalo_precursor import WAVE11_LANDER_OVERLAYS
+from .wave19_v031_story_coherence import WAVE19_INTERLUDES, WAVE19_LANDER_OVERLAYS
+
+STORY_INTERLUDES[:] = WAVE19_INTERLUDES
 
 LANDER_TEXT_OVERRIDES.update(LANDER_WAVE1_OVERRIDES)
 LANDER_TEXT_OVERRIDES.update(WAVE5_LANDER_OVERLAYS)
 LANDER_TEXT_OVERRIDES.update(WAVE7_LANDER_OVERLAYS)
 LANDER_TEXT_OVERRIDES.update(WAVE8_LANDER_OVERLAYS)
 LANDER_TEXT_OVERRIDES.update(WAVE11_LANDER_OVERLAYS)
+LANDER_TEXT_OVERRIDES.update(WAVE19_LANDER_OVERLAYS)
 

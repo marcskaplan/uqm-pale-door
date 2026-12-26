@@ -256,7 +256,7 @@ If the Void-Shards notice us waving a coalition banner, they'll hush our whole m
 Our Precursor flagship and Anchor coalition are stronger than anything in the Drift!
 
 #(YOURE_NOT)	safeones-038.ogg
-Wake up from your heroic daydream, Captain! One shiny boat versus the cosmic Bleed?!
+Wake up from your heroic daydream, Captain! One scorched ship versus the creeping Stillness?!
 
 #(yes_we_are)
 Look at <% state.sis.getShipName() %> -- a genuine Precursor starship! Isn't that proof enough?
@@ -471,9 +471,9 @@ Hello Captain! Have you sealed the Pale Drift yet so our whole Retreat Flotilla 
 Any fresh intelligence from your Refuge listening posts?
 
 #(GENERAL_INFO_1)	safeones-074.ogg
-Well, Captain, our listening array picked up wild bursts from the Static Cultists' relay tower!
-Normally those antenna-crowned lunatics just broadcast pirate noise to drown out the Bleed,
-yet lately their frequency turned eerily rhythmic -- almost hypnotic! Something woke up in their tower!
+Well, Captain, our deep-bunker antennas picked up wild static bursts from Beta Shoalstar!
+Arch-Scrambler Null-Nine's monks have been cranking their White-Noise Lullaby dishes to maximum ever since
+your Precursor keel tumbled through the Door -- they're terrified noisy newcomers will wake Below!
 
 #(GENERAL_INFO_2)	safeones-075.ogg
 Chilling news from the neighboring sectors: our long-range scopes saw strange Orz ships

@@ -287,25 +287,21 @@ Tread carefully around <% comm.getStarName("Beta Shoalstar", "talking pet") %>, 
 not every noisy broadcast out on this rim is as mindless as it sounds.
 
 #(tell_arilou_about_tpet)
-The source of the Cultists' trance is the Precursor Echo Translator you traded them --
-it woke up and started broadcasting a full harmonic override!
+We visited Beta Shoalstar -- Arch-Scrambler Null-Nine's Static Cultists are blanketing whole sectors in white noise!
 
 #(BAD_NEWS_ABOUT_TPET)	arilou-043.ogg
-Oh, bright stars... that is grave news indeed.
-That relic was never a harmless translation crystal. Its core carries an imprint from the Dnyarri --
-the ancient psychic tyrants who once bent half the known spiral to their whim twenty thousand years ago.
-When the Ur-Quan broke their leash, the Precursors sealed the last resonant Echoes inside dormant relays.
-Exposure to the Pale Drift's rift-shear must have stripped the damper right off its mind!
+Ah, yes... Null-Nine's noisy little *lullaby* monks!
+When fourteen outer suns cooled during the First Hush three centuries ago, those frightened mortals
+noticed that un-indexed static tasted like chalk to whatever listens *below*. Clumsy, terrible poets --
+yet their snow blanket kept their roofs warm.
 
 #(what_do_about_tpet)
-What should we do with an awakened Echo Translator carrying Dnyarri resonance?
+Should we silence their jammer dish or decode their White-Noise Lullaby?
 
 #(DANGEROUS_BUT_USEFUL)	arilou-044.ogg
-In normal space, a Dnyarri mind is poison -- a parasite that hollows out free will.
-Yet inside this strange frontier, where deep silence threatens to swallow living minds,
-a relic that forces psychic resonance could crack hostile cordons where raw firepower fails.
-Do NOT let it speak unshielded to your crew -- keep it behind Faraday shielding on a tight leash.
-Slip once, and Cargo Bay 3 will give the orders on your bridge.
+Shattering a frightened neighbor's roof rarely improves the *weather*, clever child.
+Listen beneath their static before you reach for a cannon --
+even a scrambled hymn can teach a loud Precursor keel how to walk *lightly* across thin glass.
 
 #(what_give_me)
 You said the Watchers still have gifts for our expedition. What are they?
@@ -316,11 +312,11 @@ yet never ask where lost skiffs drift when a *fold* snaps shut.
 Some currents beneath our garden dislike company.
 
 #(what_about_tpet)
-Wait -- you mentioned an Echo Translator relic. Where did you find it?
+What do the Watchers make of the Static Cult's jammer abbey at Beta Shoalstar?
 
 #(ABOUT_TPET)	arilou-046.ogg
-Older psychic relics still slumber in the wreckage of this rim, Captain.
-Never wake a sleeping voice unless you are certain whose mind holds the leash.
+Out past <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> and Beta Shoalstar, younger crews salvage fallen hulls and hide behind curtains
+of *snow*. Listen to what their black boxes recorded before judging who kept this rim alive.
 
 #(about_portal_again)
 Could you brief me again on tuning the Pale Door Key and QuasiSpace portals?
@@ -341,7 +337,7 @@ Take this silver spawner, clever ward -- and step *softly*.
 Too many hurried *windows* torn into our garden make the glass groan beneath distant stars.
 
 #(bye_friendly_homeworld)
-We will seal the Bleed, Watchers. Farewell.
+We will mend what cracked at the Sa-Matra scar, Watchers. Farewell.
 
 #(GOODBYE_FRDLY_HOMEWORLD)	arilou-050.ogg
 Step lightly between the *times*, bright one. Our garden remembers your footprints.

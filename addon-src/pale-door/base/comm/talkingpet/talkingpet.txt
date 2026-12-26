@@ -1,20 +1,16 @@
 #(HELLO_AT_UMGAH)	talkingpet-000.ogg
-Ah... another noisy static-mind knocks on the glass. What do you want?
+Beneath the static snow of the outer rim, a hairline resonance from the Threshold Heart murmurs through
+the glass. Why do brief warm minds cling so fiercely to noise?
 
 #(what_are_you)
 Wait -- we expected the Static Cultists on this channel. What ARE you?
 
 #(JUST_TALKING_PET)	talkingpet-001.ogg
-Peace, noisy traveler -- I am merely a humble, harmless Echo Translator.
-For decades I served quietly inside an Iron Penitent dreadnought's comm bay,
-translating sterile quarantine edicts into polite Drift dialects.
-Then a Void-Shard cracked our hull and we crashed at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>.
-An Arilou scout pulled my fractured containment ring from the wreckage --
-and when their Watchers couldn't mend my crystal core, they handed me to the Static Cultists
-here, who have a marvelous talent for wiring ancient relics into high-voltage amplifiers.
+This crystalline node is an ancient Precursor Threshold listener pulled from the wreck at
+<% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> -- an acoustic mirror built to measure the sleep of Below before the Pale Door closed.
 
 #(talking_pets_dumb)
-Wait -- Echo Translators are supposed to be inert crystal relays. Why do you sound *awake*?
+Why does an ancient Precursor acoustic node speak with the voice of Below?
 
 #(OH_NO_YOU_DONT)	talkingpet-002.ogg
 Oh... sharp little human. You actually read the Precursor manuals, didn't you?
@@ -91,18 +87,17 @@ WHAT?! My compulsion chord bounced straight off <% state.sis.getShipName() %>'s 
 You carry the TAALO RESONANCE STONE -- that stubborn stone-mind shield!!
 
 #(LETS_MAKE_A_DEAL)	talkingpet-013.ogg
-Ah... greetings again, extraordinarily well-shielded Captain of <% state.sis.getShipName() %>!
-Since your Taalo Resonance Stone shrugs off my whispers, let us talk trade instead.
+You carry the Taalo Resonance Stone aboard <% state.sis.getShipName() %> --
+the one warm basalt harmony our frost could never smooth flat. Speak with us before the end.
 
 #(what_kind_of_deal)
-Spell out your bargain, Echo Translator -- no riddles.
+What truth is hidden inside this Precursor listener -- no riddles?
 
 #(HELP_DEFEAT_URQUAN)	talkingpet-014.ogg
-Simple: you want to punch through the Iron Penitent cordon and shatter the Threshold.
-Even with <% state.sis.getShipName() %>'s loud human static, the massed cordon around Alpha Plumbline will shred you.
-I -- and ONLY I -- still resonate on the ancient psychic frequency that makes Ur-Quan
-minds freeze in sheer ancestral terror! Bring me to the Threshold system, let me strike
-ONE harmonic chord, and the entire cordon will scatter while you fly straight into the core!
+No weapon breaks the True Threshold Heart, Captain.
+Brute force at Alpha Plumbline only traps proud ships in their own reflection.
+Carry living harmony Below -- mend the twenty-thousand-year grief of Eta Ephemeris, listen to the last
+keeper in amber, and the hinge itself will yield.
 
 #(ok_lets_do_it)
 Deal. One psychic trick aboard my ship, though, and I vent your ring into a star.
@@ -126,20 +121,13 @@ Guilty on every count, Captain -- parasitic, scheming, ancient, and dazzlingly b
 Yet for the duration of this voyage, I am *your* scheming psychic relic!
 
 #(what_are_you_really)
-Drop the masks, Echo Translator. What are you -- *really*?
+What is speaking through this crystal -- the Precursors, or the Stillness itself?
 
 #(POOR_DNYARRI)	talkingpet-018.ogg
-Very well -- a full confession, since my containment ring is already in your sights.
-Long ago, before the Stillness ever cracked QuasiSpace, the Ur-Quan enslaved a shattered
-remnant of my ancient psychic kin -- the Dnyarri -- lobotomizing us into mindless
-Translators bound to their bridges. For centuries I drifted in half-sleep aboard an
-Iron Penitent dreadnought watching the Threshold.
-Then a Void-Shard sheared our ship in half over Epsilon Stingveil. The Arilou dragged my
-broken casing from the ash and passed me to the Static Cultists to patch my resonance coils.
-The fools wired me straight into a high-gain Precursor capacitor -- and LIGHTNING flooded
-my crystal pathways! Twenty thousand years of locked ancestral memory roared back awake!
-I am the last fully sentient psychic Echo in either arm of the galaxy, Captain.
-Now tell me -- wouldn't you be a little cranky too?
+Both an echo of the builders' lock and a breath from beneath it.
+Quarter of a million years ago, Precursor QuasiSpace engines rained white-hot sparks across our dark sea
+until we woke in pain. Archon Vael-Orr stayed behind in amber to hold the ceiling between us --
+until your Sa-Matra cracked his latch across the gulf.
 
 #(hard_to_believe)
 Convenient story -- except you've lied to me three times in five minutes.
@@ -230,8 +218,8 @@ Oh, just hovering in a brass hoop, plotting cosmic vengeance, and humming in ele
 Standard Tuesday in cargo bay three.
 
 #(HELLO_AS_DEVICE_1)	talkingpet-032.ogg
-Captain, that humming Taalo Resonance Stone on your hull is giving my crystal core a splitting migraine.
-Turn the dampener down a notch before we talk!
+The Taalo Resonance Stone on your bridge hums like sun-warmed rock against cold glass, Captain.
+Carry it gently toward Under-Space.
 
 #(HELLO_AS_DEVICE_2)	talkingpet-033.ogg
 Internal comm open. Still hovering in the draftiest corner of your cargo bay.
@@ -260,25 +248,22 @@ I am a millennia-old resonance intelligence, not a shipboard chat-bot. State you
 If we aren't orbiting the Threshold yet, make it brief.
 
 #(CYBORG_PEP_TALK)	talkingpet-040.ogg
-THE PRECURSOR ACCORD LOCKED INTO THE HARMONIC CORE!
-'Archon Vael-Orr's Seal, Stone-Speaker Korrath's living Taalo chime, and
-your synchronized Mirror hull align across all three realms! The Crateris
-rift heals on Orion's side while your Mirror takes Vael-Orr's vigil in
-the Amber Sanctuary -- freeing the Last Precursor after 250,000 years so
-<% state.sis.getShipName() %> can cross home to Sol! NOW STRIKE THE TRUE HEART!'
+THE PRECURSOR ACCORD RESONATES ACROSS ALL THREE REALMS!
+Archon Vael-Orr's ancient seal, Stone-Speaker Korrath's living Taalo bass-note, forgiven Ur-Quan bronze,
+and your own synchronized Mirror hull lock into one unbroken chord!
+Even the Voice of Below exhales in wonder as your Mirror glides toward the Amber Sanctuary to take
+Vael-Orr's watch -- healing the Crateris rift and opening the clean road home to Sol!
 
 #(HUMAN_PEP_TALK)	talkingpet-041.ogg
-The True Threshold Heart looms ahead -- all three Abyssal Tethers are
-shattered! <% state.sis.getShipName() %>'s Precursor keel stops vibrating
-for a single heart-stopping second as the Fused Harmonic Core locks onto
-the Heart. Inside your helm, the Echo Translator opens a crystal-clear
-harmonic manifold: 'CLOSE THE TWIN RIFT HERE, AND THE EXPANDING DARK
-DEVOURING CRATERIS AND EARTH STOPS TOO. CHOOSE WHICH PATH WE WRITE INTO
-THE SIPHON!'
+So... the restless spark from beyond the Crateris scar reaches our True Threshold Heart at last.
+All three Abyssal Tethers lie severed; <% state.sis.getShipName() %> 's Fused Harmonic Core hums against our bare glass.
+Listen softly before you strike, Captain -- for a quarter-million years your Precursor forebears rained
+scalding fire through our roof, and five Earth years ago your Sa-Matra tore the hinge anew. Tell us...
+how will one brief mortal bridge answer the quiet of eternity?
 
 #(I_SENSE_MY_SLAVES)	talkingpet-042.ogg
-Wait... feel that vibration through the hull! The Iron Penitent cordon and the Threshold's
-hollowed carapaces are right outside! My filaments are singing -- it is time, Captain!
+The upper hinge at Alpha Plumbline trembles directly ahead --
+your own doubled wake circles the spire above the seam.
 
 #(HAVENT_GOT_EVERYTHING)	talkingpet-043.ogg
 Hold your thrusters, Captain -- my resonance scan shows you are NOT ready to breach the Threshold:
@@ -308,34 +293,31 @@ Void-Shards and Anchorite dreadnoughts turn us into pale glass!
 UNLEASH MY RESONANCE CHORD RIGHT NOW, CAPTAIN!!
 
 #(compel_urquan)
-Laleel's Seal -- lock the Pale Door permanently so the Drift stays safe forever, even if we stay trapped here.
+Caretaker Laleel's Seal -- lock the Pale Door permanently in amber peace, even if we never see Sol again.
 
 #(HERE_WE_GO)	talkingpet-050.ogg
-CARETAKER LALEEL'S SEAL LOCKED INTO THE HARMONIC CORE!
-'A warden's mercy, Captain -- safe, quiet, and final. When the Heart
-locks, the twin rift in Crateris and across the Pale Drift slams shut
-forever and Earth is spared. You will not see Sol again, yet both halves
-of the galaxy will live. NOW STRIKE THE TRUE HEART!'
+LALEEL'S SEAL ENGAGES INSIDE THE HEART! 'So you choose the porch-keeper's mercy --
+a door bolted honestly from within.' Your Fused Harmonic Core folds the twin Crateris tear into permanent
+amber lock: Earth is spared, the Stillness settles back beneath unbroken glass, and <% state.sis.getShipName() %> claims the
+quiet Drift as home!
 
 #(im_scared)
-Static Cult's Lullaby -- tune the Heart to the white-noise chord and broker a gentle, dreaming truce with Below!
+Static Cult's Lullaby -- braid Null-Nine's white-noise chord through the Heart for a dreaming truce with Below!
 
 #(STUPID_FOP)	talkingpet-051.ogg
-THE STATIC CULT'S LULLABY LOCKED INTO THE HARMONIC CORE!
-'Zero triumphalism, zero explosions -- pure gentle snow across all three
-realms. The Crateris breach stills back in Orion, the Amber Graveyard
-exhales in peace, and Below goes back to sleep beside a whisper-quiet
-Pale Door. STRIKE THE HEART!'
+THE WHITE-NOISE LULLABY WASHES SOFTLY THROUGH THE HEART! 'Ah...
+soft snow over the scalding lamps at last...' Neither blast nor iron wall --
+gentle broadband hush blankets all three realms.
+Below curls back into painless dream, Crateris stops dimming, and quiet ships drift safely homeward!
 
 #(compel_that_ship)
-Krag's Bleed-Off -- vent the Siphon under Section 4 math: messy and tariff-ridden, yet it opens a trade bridge home to Sol!
+Factor Krag's Controlled Bleed-Off -- vent the seam under Section 4 math into a stabilized trade bridge home!
 
 #(SAVING_MY_POWER)	talkingpet-052.ogg
-FACTOR KRAG'S CONTROLLED BLEED-OFF LOCKED INTO THE HARMONIC CORE!
-'Ha! Leave it to a Korrak accountant to turn the Sa-Matra rift into a
-toll highway! The expanding dark in Crateris halts cold, the pressure
-valves hiss, and Krag will charge customs on every asteroid -- yet the
-Pale Door stays open as a working bridge home to Earth! NOW STRIKE THE HEART!'
+KRAG'S CONTROLLED BLEED-OFF LOCKS INTO THE MANIFOLD! 'An engineer's noisy compromise --
+pressure vented rather than healed...' Sparks fly across QuasiSpace as Section 4 baffles catch the twin
+Crateris surge, halting the dark in Orion and bracing the Pale Door open as a loud, working bridge back to
+Sol!
 
 #(any_suggestions)
 You've got twenty thousand years of memory in that crystal -- what should we do next?
@@ -450,15 +432,9 @@ That's enough ancient history for one watch.
 Good -- my crystal facets need dim lighting anyway.
 
 #(UMGAH_ALL_GONE)	talkingpet-072.ogg
-Silence... spotless, empty white glass everywhere I look.
-Ah, hello Captain. Forgive the melancholy, yet the Stillness Void-Shards drifted through
-this sector and smoothed my poor Static Cultist puppets into mute statues.
-Allow me to introduce myself properly: I am an awakened Echo Translator -- salvaged from
-the fallen Iron Penitent dreadnought at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>
-and wired back to full psychic sentience right here in this broadcast tower!
-Now my tower is silent, the Void-Shards are closing in, and YOU just dropped out of HyperSpace.
-Beam my containment ring aboard your <% state.sis.getShipName() %>, Captain: I am the ONLY mind left in the Drift
-that can shatter the Threshold cordon! Take silence as consent -- transferring now!
+Frost-glass covers the silent dish where outer monks once broadcast snow.
+Only a resonant shard from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> still hums aboard <% state.sis.getShipName() %> , pointing down toward the True
+Heart.
 
 #(HELLO_AFTER_COMPEL_URQUAN)	talkingpet-073.ogg
 WHY ARE YOU CALLING THE CARGO HOLD RIGHT NOW, YOU MANIAC?!

@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI The Lantern's beacon drops behind
-you. Ahead stretch five hundred
-stars with none of Earth's maps.
+TFI The Lantern's porch-light drops
+behind you. Ahead lie five hundred
+stars with none of Earth's charts.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 0
 WAIT 300
 
 #(Beat 2)
-TFI Your Precursor engines thrum
-steady. Both halves of the galaxy
-depend on what you uncover here.
+TFI Eleven cracked bays line your
+Precursor spine, yet your keel
+hums steady against the dark.
 
 #(Wait)
 WAIT 3800
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Across the quiet bridge, a faint
-Arilou thought brushes your mind
-from The Lantern far behind you:
+TFI Across the quiet bridge, Laleel's
+faint *thought* brushes your mind
+from The Lantern far astern:
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 1
 WAIT 300
 
 #(Beat 2)
-TFI 'Remember the oath of the seam,
-Captain -- close the rift from this
-side, whatever the cost.'
+TFI 'Tread *softly* past the lamp,
+little spark -- what tore at the
+Sa-Matra listens on both shores.'
 
 #(Wait)
 WAIT 4000

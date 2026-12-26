@@ -8,52 +8,48 @@ WAIT!! That harmonic signature -- you carry true Precursor Anchor resonance!!
 Hold fire... my carapace rings clear... speak, Precursor heir!
 
 #(INIT_URQUAN_WAKE_UP)	urquan-002.ogg
-Stand down all lances! Look at <% state.sis.getShipName() %>'s harmonics --
-the Bleed cannot touch them! Captain... for twenty thousand Earth years we
-believed only endless quarantine could atone for the Taalo and hold back
-the Stillness. Speak the Oath of the Anchor -- show us why you came!
+Stand down all lances! Look at <% state.sis.getShipName() %> 's thruster wake --
+your bridge just snapped out of a deep-band static trance right across our bow!
+For twenty thousand Earth years we have guarded Eta Ephemeris against every snare of Below.
+Report your mind's condition at once, Captain!
 
 #(where_am_i)
 Wait -- what just happened?! Where am I?!
 
 #(YOU_ARE_HERE)	urquan-003.ogg
-You stand before the Bronze Cordon of Eta Ephemeris without tribute, clearance seal, or even the courtesy
-of cutting your thruster harmonics. Twenty thousand Earth years ago our forebears crossed into this Drift
-bearing the fresh scar of Dnyarri chains and the unbearable memory of the Taalo who died to shield our
-minds. Here we swore the Path of the Anchor. State your species, your purpose, and your preferred form of
-apology.
+You drifted dark across the Bronze Cordon of Eta Ephemeris with your helm locked on dead-band autopilot.
+Twenty thousand Earth years ago our forebears swore the Path of the Anchor over these stars to mourn the
+Taalo who shielded our minds from Dnyarri slavery.
+State your species, why your sensors were blank, and your preferred apology.
 
 #(why_does_my_head_hurt)
 Ugh... why does my head feel like it's packed with wet static?
 
 #(HURTS_BECAUSE)	urquan-004.ogg
-Do not mistake our stillness for weakness, Captain.
-There is a rift inside our own dreadnought ranks that we seldom confess to outsiders: my Oath-Keepers hold
-the bronze line as sworn, yet younger captains — the Quiet-Tempted — have begun listening to the Stillness
-on dead bands. It whispers to them as the Dnyarri once did, promising that if they surrender their
-memories, twenty thousand years of shame will finally stop burning.
-I would rather shatter my own keel than trade freedom for painless forgetting.
+Your skull aches because an unshielded sub-harmonic undertow brushed your bridge conduits while you
+crossed the outer fog. My own younger captains -- the Quiet-Tempted --
+suffer that same ringing pull when they listen too long to the Stillness whispering painless forgiveness
+on dead channels, just as the Dnyarri once hijacked our wills.
+An Oath-Keeper endures the ache rather than surrender memory.
 
 #(what_about_2_weeks)
 Hold on -- my chronometer skipped two whole weeks! Where did the time go?!
 
 #(ABOUT_2_WEEKS)	urquan-005.ogg
-Three hundred years ago, during the First Hush, fourteen frontier suns went dark in a single season.
-One of my own juniors broke formation without orders to escort three Choir-Refugee barges clear of the
-frost line. By strict Anchor code I should have stripped his hull plates.
-Instead I misfiled the court-martial docket beneath twenty millennia of basalt surveys.
-Even an Iron Penitent knows when the law weighs less than a living ship.
+Your chronometer skipped fourteen days because your flagship coasted in silent phase-lag through an outer
+frost eddy before our picket dreadnoughts grappled your wake!
+Three hundred years ago during the First Hush, fourteen suns went dark under that exact temporal chill --
+one of my own juniors broke ranks to tow three Choir-Refugee barges out of the lag, and I quietly buried
+his court-martial beneath basalt surveys.
 
 #(compulsion)
 Wait... I think my mind was hijacked by some kind of psychic compulsion!
 
 #(WHAT_COMPULSION)	urquan-006.ogg
-The other races of this Drift invent absurd fables about our vigilance.
-The Veshari Cantors insist we forged our dreadnought armor by melting down one of their fallen Five-Lamp
-bell-towers — an insult to Ur-Quan metallurgy.
-Meanwhile Factor Krag of the Korrak Syndicate smells so strongly of Orion's old Druuge slave-brokers that
-my gunners request leave to vaporize his barge every watch.
-Only the Mycelid Chorus and the sleeping stone beneath us understand duty.
+Psychic compulsion?! Do not use that word lightly before an Ur-Quan bridge, human!
+The Veshari Cantors already slander our dreadnoughts as melted Five-Lamp bell-towers, and Factor Krag's
+Korrak tugs reek of old Druuge profiteers -- yet if an active mind- snare is broadcasting from the outer
+ruins alongside the Stillness, every sentinel on this cordon must know what touched your helm!
 
 #(wascally_little_guy)
 It was a creepy little creature hiding out in the static-cult ruins!
@@ -68,11 +64,10 @@ Like a bloated, whispering amphibian with eyes full of old static.
 Like an Ur-Quan Talking Pet -- except its mind-voice hit like a sledgehammer!
 
 #(BAD_NEWS)	urquan-008.ogg
-An awakened Dnyarri mind -- loose inside the Pale Drift alongside the Stillness?!
-That is the blackest omen in twenty thousand years! If the Bleed merges with a psychic tyrant,
-not even the Third Doctrine can hold the Threshold!
-Human -- you have done the Iron Penitents an unforgivably grave service by warning us.
-Withdraw from our cordon at once and return to your Lantern while we reinforce the Anchorite line!
+A waking psychic predator broadcasting through the outer static while the Stillness rises Below?!
+That is the blackest omen in twenty thousand years! Human --
+you have done the Iron Penitents a grave service by reporting this snare.
+Clear our perimeter at once while we double the bronze watch!
 
 #(turd_and_toad)
 Honestly? Half swamp-toad, half nightmare.
@@ -84,21 +79,19 @@ Your human metaphors are gibberish! Give me tactical facts!
 Something took over my bridge -- pure alien mind control!
 
 #(WHAT_FELT_LIKE)	urquan-010.ogg
-I keep a palm-sized sliver of Eta Ephemeris basalt wedged inside my command gauntlet.
-When the Stillness murmurs across the outer buoys and my younger officers grow weary, I press my claw
-against that stone and remember why we did not become Kzer-Za conquerors or Kohr-Ah exterminators.
-If even one living Taalo still breathes beneath this world, twenty thousand years of lonely watch will
-have been a bargain.
+Alien mind-lock overriding your own hands... I press a sliver of Eta Ephemeris basalt inside my gauntlet
+whenever that memory stirs. Remembering Dnyarri compulsion is why we refused both Kzer-Za chains and
+Kohr-Ah slaughter to stand this twenty-thousand-year watch.
+Tell me exactly how that presence seized your crew!
 
 #(possessed_by_devil)
 Like being possessed by a demon wearing my own voice.
 
 #(STUPID_DEVIL)	urquan-011.ogg
-The Spathi scout at Quiet Rim — Clench, I believe his terrified squeak translates as — once broadcast an
-entire encyclopedia of frantic excuses just because one of our picket ships blinked its running lamps.
-Imagine fearing bronze shields when the true enemy wears velvet silence.
-Still, I confess I respect a creature honest enough to admit it prefers hiding under a boulder to
-pretending it owns the sky.
+A voice wearing your own command tone is no superstition --
+even Scout Clench at Quiet Rim, who transmits ten pages of panicked excuses whenever our running lamps
+blink, knows the difference between fear and hijacked thrusters.
+Speak plainly: what did that compulsion feel like inside your bridge?
 
 #(falling_asleep)
 Like sliding into a cold, numb sleep while someone else steered my hands.
@@ -143,20 +136,18 @@ greatest sin. Present the Taalo Resonance Stone, withdraw on silent engines -- o
 Uh oh. Wrong cordon again.
 
 #(NO_UH_OH)	urquan-017.ogg
-Your Arilou Caretaker at The Lantern pretends she merely tends a quaint little lighthouse.
-We watched Arilou skiffs flitting through the QuasiSpace seams long before the Concord of Five Lamps ever
-lit its first beacon. Ask Laleel why her Watchers never warned our dreadnoughts when the outer Pale Door
-hinge cracked — and watch how swiftly she changes the subject to tea.
+Save the Sheepish routine for Caretaker Laleel at The Lantern, Captain.
+We watched Arilou skiffs slipping through QuasiSpace seams millennia before the Concord of Five Lamps lit
+its first tower, yet Laleel never warned our cordon when the outer Pale Door hinge cracked.
+Turn your prow clear of our perimeter unless you carry living Taalo proof!
 
 #(stop_meeting)
 We really have to stop bumping into each other like this, Warden!
 
 #(NO_STOP_MEETING)	urquan-018.ogg
-Trader Krell offered to purchase our ancestral star-charts for a handful of glowing trinkets and a rumored
-'Precursor blueprint.' I informed him that an Ur-Quan oath is not listed on the supergiant exchange.
-He replied by quoting me a three-percent discount on hull polish.
-I almost admired his nerve before ordering our escort fighters to escort him three parsecs past the
-boundary.
+You sound as cavalier as Trader Krell offering us a three-percent discount on hull polish in exchange for
+our sacred Eta Ephemeris charts! An Iron Penitent cordon is not a supergiant bazaar.
+Withdraw unless you bear the Taalo Resonance Stone!
 
 #(bye_sub_hypno)
 My mistake -- full reverse thrusters! Goodbye!
@@ -165,9 +156,8 @@ My mistake -- full reverse thrusters! Goodbye!
 No trespasser breaks the Anchorite quarantine twice. Prepare to engage!
 
 #(CAUGHT_YA)	urquan-020.ogg
-SO -- WE TRACED YOUR HYPERWAVE WAKE STRAIGHT BACK TO YOUR HIDING PLACE!
-An unshielded sanctuary orbiting inside the Drift, broadcasting reckless static into the Bleed!
-For the safety of every star left awake, your Waystation cannot remain unquarantined.
+SO -- WE TRACED YOUR HYPERWAVE WAKE BACK TO THIS OUTER RELAY!
+Unshielded high-gain beacons draw Void-Shard packs straight toward our quarantine line.
 Stand down and submit to Anchorite inspection!
 
 #(INIT_FLEE_HUMAN)	urquan-021.ogg
@@ -192,9 +182,12 @@ The rift threw my own echo back in my teeth and pinned me in this loop above Alp
 How do I break the loop permanently when I dive into Under-Space?
 
 #(HAPPENS_NOW)	urquan-024.ogg
-Don't repeat my mistake. Down inside Under-Space, three dark tethers choke the Heart -- break them first.
-And before you touch the Heart itself, listen for an ancient amber lantern hidden in that same dark.
-If you met the Living Taalo at Eta Ephemeris, you already hold the thread that leads straight to him.
+Alpha Plumbline sits directly above the Pale Door's upper hinge --
+that's why my failed jump snapped me back here!
+When you dive into Under-Space via Vance's Abyssal Siphon, don't charge the Heart blind like I did.
+Steer first to 500.0 by 540.0 in Under-Space: an Amber Sanctuary still burns there where Archon Vael-Orr
+-- the last living Precursor -- holds the dying latch!
+Speak with him, sever the three Abyssal Tethers, and you can heal what I broke.
 
 #(what_about_you)
 What happens to you -- my mirror hull -- once I leave Alpha Plumbline?
@@ -214,15 +207,15 @@ Take my flight logs, keep your head when you go downstairs, and finish what I co
 #(SEND_MESSAGE)	urquan-027.ogg
 AUTOMATED IRON PENITENT CORDON BEACON -- RECORDED EDICT:
 Attention, unidentified vessel! You are approaching a quarantined Pale Drift boundary.
-Your ship does not transmit a valid Third Doctrine Anchor signature.
-All unverified vessels risk amplifying the Bleed and waking Void-Shard patrols.
-Hold position for Anchorite verification -- or depart this sector immediately.
+High-decibel Precursor emissions risk drawing Stillness Void-Shards from Below.
+Present living Taalo resonance, drop your reactor Echo, or depart immediately.
 
 #(INIT_HELLO)	urquan-028.ogg
-Halt, small vessel! You cross the perimeter of the Iron Penitents!
-We are Ur-Quan -- yet neither Kzer-Za slavers nor Kohr-Ah destroyers.
-Centuries ago we followed a Precursor warning into this Drift and swore a Third Doctrine:
-THE PATH OF THE ANCHOR. Until the Bleed is sealed, none shall disturb our watch!
+Halt, small vessel! You cross the bronze cordon of the Iron Penitents! We are Ur-Quan --
+yet neither Kzer-Za conquerors nor Kohr-Ah exterminators.
+Twenty thousand Earth years ago we followed a Precursor distress beacon into this Drift, carrying the scar
+of Dnyarri chains and the memory of our lost Taalo friends, and swore a Third Doctrine: THE PATH OF THE
+ANCHOR. Until the Stillness recedes, none trespass our watch!
 
 #(SUBSEQUENT_HELLO_1)	urquan-029.ogg
 The Iron Penitents hold the Threshold Watch. State your purpose or yield, human.
@@ -257,8 +250,8 @@ must face the Iron Penitents in combat!
 Not a chance! <% state.sis.getShipName() %> answers to no quarantine!
 
 #(BAD_CHOICE)	urquan-035.ogg
-Then you share the folly of every loud fool who fed the Bleed.
-Our Anchorite lances and fighter-drones will teach you discipline!
+Then you share the loud folly that woke the frost Below.
+Our Anchorite lances and fighter-drones will enforce the quarantine!
 
 #(i_will_surrender)
 Seriously -- weapons powered down, shields lowered, we surrender!
@@ -288,8 +281,8 @@ Stand and be judged by the Third Doctrine!
 Why are you fighting us when we're both trying to stop the Stillness?
 
 #(GENERAL_INFO_1)	urquan-039.ogg
-The Void-Shards of the Stillness are no longer Ur-Quan -- their minds were hollowed out by the Bleed
-and remade into silent heralds of Below.
+The obsidian Void-Shards are no kin to our Third Doctrine --
+they are cold vessels shaped by the Stillness Below to hush every loud mind into glass.
 
 #(whats_up_2)
 Wait -- listen to me! We're allies against the Voice of Below!

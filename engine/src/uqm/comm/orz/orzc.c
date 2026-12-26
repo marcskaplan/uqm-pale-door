@@ -239,6 +239,13 @@ ExitConversation (RESPONSE_REF R)
 		SET_GAME_STATE (ORZ_PERSONAL_INFO, 0);
 		SET_GAME_STATE (ORZ_MANNER, 3);
 		SetRaceAllied (ORZ_SHIP, TRUE);
+		if (!PD5_HAS (PD5_PHASE_MEMBRANE))
+		{
+			PD5_SET (PD5_PHASE_MEMBRANE);
+			DrawSISMessage ("ORZ PHASE KEY ACQUIRED!");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_orz_phase_key.ogg",
+					"\nOoh! Catch this slippery purple *Orz Phase Key*, shiny *camper*! Tucked safe into your bridge pocket so grumpy Vance can open the downstairs door into *Below*!");
+		}
 	}
 	else if (PLAYER_SAID (R, demand_to_land))
 	{

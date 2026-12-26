@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Piecing together the Arilou
-warnings and deep-scan traces,
-you grasp what lies below it.
+TFI Piecing together the Watchers'
+riddles and deep-phase telemetry,
+you see what lies beneath the mist.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 4
 WAIT 300
 
 #(Beat 2)
-TFI Under-Space is a graveyard of
-failed rescues: pre-war craft and
-old Arilou skiffs held in amber.
+TFI Under-Space is an amber vault of
+lost rescues: ancient hulls and
+Watch-skiffs frozen mid-prayer.
 
 #(Wait)
 WAIT 4000
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Even the Watchers hid the full
-cost of tearing open portals
-across the skin of QuasiSpace.
+TFI Even the Arilou hid the true cost
+of cutting bright shortcuts across
+the thin floor of QuasiSpace.
 
 #(Wait)
 WAIT 3800
@@ -149,8 +149,8 @@ WAIT 300
 
 #(Beat 2)
 TFI TrueSpace, QuasiSpace, Below --
-three stacked realms resting on
-one trembling glass floor.
+three stacked realms resting upon
+one cracked Precursor hinge.
 
 #(Wait)
 WAIT 4000

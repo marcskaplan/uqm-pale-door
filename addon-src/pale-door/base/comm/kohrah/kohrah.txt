@@ -136,7 +136,7 @@ True serenity is a glass sea with no wind to wrinkle its surface.
 Every chaotic mind that remains awake threatens to ripple the whole ocean.
 
 #(please_dont_kill_3)
-Stop the Bleed! Turn back to the Threshold before there's nothing left!
+Halt your Void-Shards! Pull back Below before every star goes dark!
 
 #(WILL_KILL_3)	kohrah-020.ogg
 The Iron Penitents could not stop us. The Precursors fled down their Rainbow Trail rather than
@@ -146,9 +146,9 @@ face us. What makes one loud human flagship believe it can shout down the abyss?
 Is there ANY bargain that would make the Stillness seal the Threshold?
 
 #(WILL_KILL_4)	kohrah-021.ogg
-Only one: extinguish every lantern, silence every crystal chime, lay down every name and memory
-across the Drift -- including your own. Then the Bleed will rest.
-No noisy spark ever accepts. So our Void-Shards continue.
+Only one peace exists: extinguish every porch-lamp, mute every bronze bell, lay down every loud name and
+memory across both arms -- including your own. Then the Stillness sleeps again. No spark ever accepts.
+So our frost continues.
 
 #(bye_frenzy_1)
 We're breaking contact. Somehow, we will seal the Threshold!

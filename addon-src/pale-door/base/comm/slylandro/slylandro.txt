@@ -194,21 +194,20 @@ sleeping.
 How has your Enclave stayed hidden from the Stillness and the Orz right here at Eta Ephemeris?
 
 #(ABOUT_HISTORY)	slylandro-024.ogg
-The Orz call us *heavy dancers* and politely leave our crystal cavern untouched
--- they know our shield keeps the rift seam from fraying under their boots.
-As for the Stillness: we have watched a future echo of <% state.sis.getShipName() %>
-flash past our sensors out of phase, screaming into Alpha Plumbline.
-With our Resonance Stone aboard, your Mirror self will finally pause and listen.
+The Orz call us *heavy dancers* and politely leave our basalt cavern untouched --
+they know our deep hum steadies the local seam.
+As for the upper hinge: we have felt a troubled, out-of-phase shadow matching <% state.sis.getShipName() %> 's own keel
+circling Alpha Plumbline. With our Resonance Stone aboard, whatever haunts that spire will feel our calm
+and pause to listen.
 
 #(what_about_biology)
 What makes this crystal stone quiet the cold outside?
 
 #(ABOUT_BIOLOGY)	slylandro-025.ogg
-Our thoughts move through crystalline silicon rather than wet nerves, so
-psychic compulsion and dimensional erasure slide off us like rain off basalt.
-Your Resonance Stone wraps <% state.sis.getShipName() %>'s Precursor core in that same
-quiet geometry -- cutting two points off your Echo permanently, softening
-Under-Space hunts, and unlocking calm parley with your own Mirror hull.
+Our thoughts move through crystalline silicon rather than wet nerves, so psychic snare and cold hush slide
+off us like rain off warm basalt. Your Taalo Resonance Stone wraps <% state.sis.getShipName() %> 's Precursor spine in that
+same quiet geometry -- muffling your wake against hunters Below and steadying any fractured echo you meet
+along the hinge.
 
 #(enough_info)
 Thank you for sharing the Taalo chronicle, Stone-Speaker.

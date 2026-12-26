@@ -542,6 +542,7 @@ def build_dialogues(z: zipfile.ZipFile):
         wave16_echoes,
         wave17_cryptic_voices,
         wave18_v029_polish,
+        wave19_v031_story_coherence,
     )
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
@@ -576,6 +577,8 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave17_cryptic_voices.WAVE17_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave18_v029_polish.WAVE18_DIALOGUE_OVERLAYS:
             overrides.update(wave18_v029_polish.WAVE18_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave19_v031_story_coherence.WAVE19_DIALOGUE_OVERLAYS:
+            overrides.update(wave19_v031_story_coherence.WAVE19_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")

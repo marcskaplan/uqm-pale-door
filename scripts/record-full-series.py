@@ -30,7 +30,7 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
-WORK_DIR = Path("/tmp/pd_series_v030")
+WORK_DIR = Path("/tmp/pd_series_v031")
 SCENES_DIR = WORK_DIR / "scenes"
 QA_DIR = WORK_DIR / "qa"
 SLATES_DIR = WORK_DIR / "slates"
@@ -536,14 +536,16 @@ def boot_engine(page, port: int, chapter: int = 1, skip_intro: bool = True, ente
                 break
             page.keyboard.press("Escape")
             time.sleep(0.35)
-        time.sleep(0.6)
+        time.sleep(0.9)
         if enter_ip:
             st_cur = get_st(page)
             if not st_cur.get("inHyperspace") and not st_cur.get("inUnderSpace"):
-                # Exit SolarSysMenu (STARMAP/MANIFEST/GAME/NAVIGATE) -> NAVIGATE (DOWN x3 + SELECT)
-                pulse(page, "DOWN", 3, 180)
-                pulse(page, "SELECT", 1, 240)
-                time.sleep(0.8)
+                # Always exit initial SolarSysMenu (STARMAP/MANIFEST/GAME/NAVIGATE) -> NAVIGATE (DOWN x3 + SELECT)
+                # Note: pSolarSysState->InIpFlight is already true during SolarSysMenu, so always pulse DOWN x3 + SELECT!
+                pulse(page, "DOWN", 3, 220)
+                time.sleep(0.15)
+                pulse(page, "SELECT", 1, 260)
+                time.sleep(0.9)
     return layout
 
 
@@ -707,10 +709,15 @@ def extract_qa_keyframes(mp4: Path, scene_id: str, dur_s: float):
 
 
 def run_scene(scene_id: str, fn, port: int) -> dict:
+    subprocess.run(
+        ["bash", "-c", "pkill -9 -f '[p]laywright_chromiumdev_profile|[X]vfb :97|[f]fmpeg.*x11grab' 2>/dev/null || true"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    time.sleep(0.3)
     lock = Path(f"/tmp/.X{DISPLAY.lstrip(':')}-lock")
     if lock.exists():
-        subprocess.run(["pkill", "-f", f"Xvfb {DISPLAY}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(0.3)
+        lock.unlink(missing_ok=True)
 
     xvfb = subprocess.Popen(
         ["Xvfb", DISPLAY, "-screen", "0", "1400x1200x24", "-ac", "+extension", "GLX", "+render", "-noreset"],
@@ -896,8 +903,8 @@ def ep1_s4_krell(page, port, rec):
     rec.start(page, layout)
     time.sleep(0.8)
 
-    warp_plot(page, 8, watch_auto_interlude=True)
-    page.evaluate("() => window.__uqmTest.orbitWorld(-99, 0)")
+    warp_plot(page, 8, watch_auto_interlude=False)
+    page.evaluate("() => { window.__uqmTest.orbitWorld(-99, 0).catch(() => {}); }")
     st = wait_comm_full(page, read_pause_s=2.2)
     # Advance through Krell's first-meet Directorate intro into his main trade menu!
     for _ in range(5):
@@ -1222,16 +1229,17 @@ def ep3_s2_lattice_orz(page, port, rec):
     page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ch.get('plotPlanet', 0)}, -1)")
     st = wait_comm_full(page, read_pause_s=2.2)
     pick_matching(page, ["beacon", "stillness", "help", "lattice", "build"], fallback_idx=0)
+    pick_matching(page, ["further", "what can we do", "rainbow", "beacon", "process"], fallback_idx=0)
     ask_gossip_topics(page, count=2)
     exit_comm_naturally(page)
     exit_orbit_to_ip(page)
 
-    log("  Visiting Alpha Ephemeris (Orz 'Double Camper')...")
+    log("  Visiting Alpha Ephemeris (Orz 'Double Camper' & Orz Phase Key)...")
     st_o = warp_plot(page, 40, watch_auto_interlude=False)
     page.evaluate(f"() => window.__uqmTest.orbitWorld({st_o.get('plotPlanet', 0)}, -1)")
     st = wait_comm_full(page, read_pause_s=2.2)
-    pick_matching(page, ["double", "camper", "below", "door", "under", "androsynth"], fallback_idx=0)
-    pick_matching(page, ["phase", "key", "under", "door", "stillness"], fallback_idx=0)
+    pick_matching(page, ["alliance", "ally", "double", "camper", "below", "phase", "key"], fallback_idx=0)
+    pick_matching(page, ["alliance", "phase", "key", "under", "door", "stillness"], fallback_idx=0)
     ask_gossip_topics(page, count=2)
     exit_comm_naturally(page)
     exit_orbit_to_ip(page)
@@ -1391,22 +1399,21 @@ def ep4_s1_requiems(page, port, rec):
 
 
 def ep4_s2_mirror(page, port, rec):
-    """Interlude IV (The Shadow Mirage) -> Low-Echo Stealth-Hull Parley with Mirror Vanguard Mk II at Alpha Plumbline!"""
-    log("=== EP4 S2: Interlude IV & Calm Mirror Paradox at Alpha Plumbline ===")
+    """Low-Echo Stealth-Hull Parley with Your Mirror Flagship at Alpha Plumbline -> Interlude IV (The Mirror Keel)!"""
+    log("=== EP4 S2: Calm Mirror Paradox at Alpha Plumbline & Interlude IV ===")
     layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
+    page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_INTERLUDE_4}, 1)")
     page.evaluate(f"() => window.__uqmTest.setPd8Flag({ALL_5_CLUES | PD11_TAALO_MET | PD11_TAALO_URQUAN_HEALED}, 1)")
     page.evaluate("() => window.__uqmTest.equipStealthKit()")
     time.sleep(0.4)
     rec.start(page, layout)
     time.sleep(0.8)
 
-    watch_interlude_full(page, 4)
-
-    log("  Approaching Alpha Plumbline (Shadow Spire -> Mirror Vanguard Mk II)...")
+    log("  Approaching Alpha Plumbline (Shadow Spire -> Mirror Flagship)...")
     st_ap = warp_plot(page, 29, watch_auto_interlude=False)
     page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ap.get('plotPlanet', 0)}, {st_ap.get('plotMoon', -1)})")
     st_mir = wait_comm_full(page, read_pause_s=2.5)
-    # Walk through the full calm Stealth-Hull revelation & synchronize the Mirror Wingman!
+    # Walk through the full calm Stealth-Hull revelation & synchronize the Mirror Wingman (+ Under-Space 500.0:540.0 bearing)!
     for _ in range(4):
         if not get_st(page).get("inComm") or not get_st(page).get("responses"):
             break
@@ -1425,6 +1432,9 @@ def ep4_s2_mirror(page, port, rec):
             break
         pulse(page, "SELECT", 1, 220)
         time.sleep(0.5)
+    time.sleep(1.0)
+    # Now play Interlude IV AFTER the Mirror reveal (zero premature spoiler)!
+    watch_interlude_full(page, 4)
     time.sleep(1.2)
 
 
@@ -1517,8 +1527,8 @@ def ep4_s4_tethers(page, port, rec):
 # =============================================================================
 
 def ep5_s1_heart(page, port, rec):
-    """The True Threshold Heart — All 4 Earned Endings Unlocked -> Choosing The Precursor Accord!"""
-    log("=== EP5 S1: True Threshold Heart (All 4 Philosophies Unlocked) ===")
+    """The True Threshold Heart — Face-to-Face Parley with The Voice of the Stillness -> All 4 Philosophies -> Precursor Accord!"""
+    log("=== EP5 S1: True Threshold Heart (Face-to-Face Stillness Parley & All 4 Philosophies) ===")
     # Boot chapter 4 (AY 51725 synced + upgraded flagship, zero Under-Space Orz patrols) & suppress all interludes!
     all_interludes = (1 << 21) | (1 << 22) | (1 << 23) | PD5_INTERLUDE_4 | PD5_INTERLUDE_5
     layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
@@ -1530,16 +1540,24 @@ def ep5_s1_heart(page, port, rec):
     rec.start(page, layout)
     time.sleep(1.0)
 
-    log("  Opening True Threshold Heart with all 4 endings unlocked...")
+    log("  Opening True Threshold Heart face-to-face Stillness parley...")
     page.evaluate("() => { window.__uqmTest.startHeartFinale().catch(() => {}); }")
-    st_h = wait_comm_full(page, read_pause_s=5.5, max_s=75.0)
+    st_h = wait_comm_full(page, read_pause_s=4.0, max_s=95.0)
     resps = st_h.get("responses") or []
-    log(f"  True Heart unlocked responses (mask={st_h.get('unlockedEndingsMask')}): {resps}")
+    log(f"  True Heart initial responses (mask={st_h.get('unlockedEndingsMask')}): {resps}")
+
+    # First ask The Voice of the Stillness why it tries to hush two halves of the galaxy!
+    ask_q = next((r for r in resps if "ask the voice" in r.lower() or "why hush" in r.lower()), None)
+    if ask_q is not None:
+        log(f"  Asking philosophical question at the True Heart: {ask_q!r}")
+        st_h = choose_full(page, ask_q, read_pause_s=4.0, max_s=95.0)
+        resps = st_h.get("responses") or []
+
     acc = next((r for r in resps if "accord" in r.lower() or "precursor" in r.lower() or "vael" in r.lower()), resps[0] if resps else 0)
-    choose_full(page, acc, read_pause_s=2.0, max_s=75.0)
+    choose_full(page, acc, read_pause_s=2.0, max_s=95.0)
     # Wait for the Heart's lock-in voice track to finish cleanly
     finish_t = time.time()
-    while time.time() - finish_t < 35.0:
+    while time.time() - finish_t < 40.0:
         if not get_st(page).get("inComm"):
             break
         time.sleep(0.4)
@@ -1547,7 +1565,7 @@ def ep5_s1_heart(page, port, rec):
 
 
 def _record_ending_cutscene(page, port, rec, ending_id: int, label: str):
-    """Helper to record the FULL Ending Cutscene slides + 2-Page Dynamic Epilogue for Ending 1..4."""
+    """Helper to record the FULL Ending Cutscene slides + 3-Page Dynamic Prose & Ledger Epilogue for Ending 1..4."""
     log(f"=== Recording Ending {ending_id}: {label} ===")
     all_interludes = (1 << 21) | (1 << 22) | (1 << 23) | PD5_INTERLUDE_4 | PD5_INTERLUDE_5
     layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
@@ -1572,17 +1590,19 @@ def _record_ending_cutscene(page, port, rec, ending_id: int, label: str):
             saw_slides = True
             log(f"  Playing {label} Slides (activeInterlude={ai}) at +{elapsed:.1f}s")
         if ai >= 121:
-            log(f"  Reached Dynamic Epilogue Page 1 (activeInterlude={ai}) at +{elapsed:.1f}s")
+            log(f"  Reached Dynamic Epilogue Page 1/3 (activeInterlude={ai}) at +{elapsed:.1f}s")
             break
         if elapsed - last_log >= 15.0:
             last_log = elapsed
             log(f"    [slide progress] +{elapsed:.1f}s ai={ai} act={st.get('activity')}")
         time.sleep(0.5)
 
-    # Hold Dynamic Epilogue Page 1 for 10s, flip to Page 2 for 11s!
-    time.sleep(10.0)
+    # Flip across all 3 pages of the v0.31 Narrative Prose & Ledger Dynamic Epilogue!
+    time.sleep(8.5)
     page.evaluate("() => { window.__uqmTest.pulseMenu('RIGHT', 1, 200).catch(() => {}); }")
-    time.sleep(11.0)
+    time.sleep(8.5)
+    page.evaluate("() => { window.__uqmTest.pulseMenu('RIGHT', 1, 200).catch(() => {}); }")
+    time.sleep(6.5)
 
 
 def ep5_s2_ending_accord(page, port, rec):
@@ -1609,63 +1629,63 @@ SCENES: dict[str, tuple[str, str, callable]] = {
     # Episode 1
     "ep1_s1_intro": ("PROLOGUE — THE CRATERIS TWIN RIFT", "Five Earth Years After the Sa-Matra · Opening Intro Cutscene & Original Score", ep1_s1_intro),
     "ep1_s2_lantern": ("THE LANTERN WAYSTATION", "Sapphire Lantern Prime · Blank 4-Page Journal · Cryptic Laleel (AY 51725) · Cracked Bays", ep1_s2_lantern),
-    "ep1_s3_clench": ("INTERLUDE I & QUIET RIM", "The Stillness Frontier · Scout Clench's Stowaway Pod · Mirror Clue #1 & Gossip", ep1_s3_clench),
+    "ep1_s3_clench": ("INTERLUDE I & QUIET RIM", "Into the Pale Drift · Scout Clench's Stowaway Pod · Mirror Clue #1 & Gossip", ep1_s3_clench),
     "ep1_s4_krell": ("TRADER KRELL & THE DEEP RIM", "Melnorme Directorate · Sealed Ship Blueprints · Drift Rumor Market & Gossip", ep1_s4_krell),
     # Episode 2
-    "ep2_s1_krag": ("INTERLUDE II & FACTOR KRAG", "The Siphon Conspiracy · Korrak Prime Docks · Mineral Barter & Audit Truth", ep2_s1_krag),
-    "ep2_s2_static": ("THE STATIC CULT LULLABY", "Peacefully Decoding the White-Noise Jammer · Three Centuries Since the First Hush", ep2_s2_static),
+    "ep2_s1_krag": ("INTERLUDE II & FACTOR KRAG", "The Siphon Dispute · Korrak Prime Docks · Mineral Barter & Audit Truth", ep2_s1_krag),
+    "ep2_s2_static": ("ARCH-SCRAMBLER NULL-NINE", "Peacefully Decoding the White-Noise Jammer · Three Centuries Since the First Hush", ep2_s2_static),
     "ep2_s3_veshari": ("THE VESHARI BELL-SPIRE", "Cantor Sola · The Broken Tuning Matrix · Harmony Against the Frost", ep2_s3_veshari),
-    "ep2_s4_vance": ("CHIEF VANCE & ANDROSYNTH ECHOES", "Abyssal Siphon Black Boxes · Professor Halvorsen · The First-Hush Watch-Skiff Secret", ep2_s4_vance),
+    "ep2_s4_vance": ("CHIEF VANCE & ANDROSYNTH ECHOES", "First-Hush Black-Box Detective Arc · Faraday Chamber Zero & Abyssal Siphon", ep2_s4_vance),
     "ep2_s5_trails": ("FRONTIER LORE TRAILS", "Gamma Braidstar (Fifth Lamp) · Brightdoor (Crashed Skiff + Scout Lira) · Beta Blueflash (Clue #4)", ep2_s5_trails),
     "ep2_s6_wonders": ("RARE WONDERS & ARCHIVES READER", "Page 4 Archives Log Reader · Prism-Diamond & Obsidian Black Storms · Fresh Chassis Spine", ep2_s6_wonders),
     # Episode 3
-    "ep3_s1_quasispace": ("INTERLUDE III & FALAYALARALFALI", "The Amber Graveyard · Live Emerald QuasiSpace Flight · The Arilou Watchers", ep3_s1_quasispace),
-    "ep3_s2_lattice_orz": ("LATTICE ARCHITECTS & THE ORZ", "Awakening Delta Lattice · Alpha Ephemeris · The Orz 'Double Camper' Paradox", ep3_s2_lattice_orz),
-    "ep3_s3_taalo_penitents": ("THE LIVING TAALO & IRON PENITENTS", "Stone-Speaker Korrath · Taalo Resonance Stone · Healing 20,000 Years of Ur-Quan Guilt", ep3_s3_taalo_penitents),
+    "ep3_s1_quasispace": ("INTERLUDE III & FALAYALARALFALI", "Below QuasiSpace · Live Emerald QuasiSpace Flight · The Arilou Watchers", ep3_s1_quasispace),
+    "ep3_s2_lattice_orz": ("LATTICE ARCHITECTS & ORZ PHASE KEY", "Delta Lattice Forge · Alpha Ephemeris 'Double Camper' & Orz Phase Key", ep3_s2_lattice_orz),
+    "ep3_s3_taalo_penitents": ("ETA EPHEMERIS — TAALO & PENITENTS", "Stone-Speaker Korrath · Taalo Resonance Stone · Healing 20,000 Years of Ur-Quan Guilt", ep3_s3_taalo_penitents),
     "ep3_s4_cunning": ("LIBERATING HUSHED CUNNING", "Shattering the Frost-Veil · Rekindling the Green Sun · Rhyming Mycelid Chorus", ep3_s4_cunning),
     "ep3_s5_combat": ("EXOTIC ARSENAL SPACE COMBAT", "30 FPS MegaMod HD Live Battle · Precursor Flagship vs. Stillness Void-Shard", ep3_s5_combat),
     # Episode 4
     "ep4_s1_requiems": ("DIMMED-STAR REQUIEMS", "Phantom Vindicator Hail · Glitched Orbital Scan · Preserving a Darkened World's Song", ep4_s1_requiems),
-    "ep4_s2_mirror": ("INTERLUDE IV & ALPHA PLUMBLINE", "The Shadow Mirage · Stealth-Hull Parley with Your Future Mirror Self", ep4_s2_mirror),
+    "ep4_s2_mirror": ("ALPHA PLUMBLINE & INTERLUDE IV", "Stealth-Hull Parley with Your Future Mirror Self · Under-Space Bearing 500.0 : 540.0", ep4_s2_mirror),
     "ep4_s3_vaelorr": ("INTERLUDE V & ARCHON VAEL-ORR", "Descent into Under-Space · The Last Living Precursor & The 250,000-Year Hinge", ep4_s3_vaelorr),
     "ep4_s4_tethers": ("UNDER-SPACE & ABYSSAL TETHERS", "Under-Space StarMap · 5/5 F Footprints Log · Mirror Wingman Radio Bark", ep4_s4_tethers),
     # Episode 5
-    "ep5_s1_heart": ("THE TRUE THRESHOLD HEART", "All Four Earned Philosophies Unlocked · Facing the Stillness at the Anchor Lock", ep5_s1_heart),
-    "ep5_s2_ending_accord": ("TRUE ENDING — THE PRECURSOR ACCORD", "The Mirror Stays as Living Anchor · Vael-Orr Rests · Flagship Home to Sol", ep5_s2_ending_accord),
-    "ep5_s3_ending_laleel": ("ALTERNATE ENDING I — LALEEL'S SEAL", "The Pale Door Locks Forever · The Drift Saved at the Cost of Home", ep5_s3_ending_laleel),
-    "ep5_s4_ending_krag": ("ALTERNATE ENDING II — KRAG'S BLEED-OFF", "A Messy, Tariffed Bridge Back to Sol · The Frost Still Lingers on the Rim", ep5_s4_ending_krag),
-    "ep5_s5_ending_static": ("ALTERNATE ENDING III — STATIC LULLABY", "A Dreaming Truce with Below · Quiet Low-Echo HyperSpace Forever", ep5_s5_ending_static),
+    "ep5_s1_heart": ("THE TRUE THRESHOLD HEART", "Face-to-Face Parley with The Voice of the Stillness · All Four Earned Philosophies", ep5_s1_heart),
+    "ep5_s2_ending_accord": ("TRUE ENDING — THE PRECURSOR ACCORD", "3-Page Narrative Prose & Ledger Epilogue · Mirror Anchor · Vael-Orr Freed", ep5_s2_ending_accord),
+    "ep5_s3_ending_laleel": ("ALTERNATE ENDING I — LALEEL'S SEAL", "3-Page Narrative Prose & Ledger Epilogue · The Drift Saved at the Cost of Home", ep5_s3_ending_laleel),
+    "ep5_s4_ending_krag": ("ALTERNATE ENDING II — KRAG'S BLEED-OFF", "3-Page Narrative Prose & Ledger Epilogue · A Loud Tariffed Bridge Back to Sol", ep5_s4_ending_krag),
+    "ep5_s5_ending_static": ("ALTERNATE ENDING III — STATIC LULLABY", "3-Page Narrative Prose & Ledger Epilogue · A Dreaming Truce with Below", ep5_s5_ending_static),
 }
 
 EPISODES: dict[int, dict] = {
     1: {
         "slug": "Ep1_Through_the_Pale_Door",
         "title": "EPISODE 1 — THROUGH THE PALE DOOR",
-        "subtitle": "Opening Cutscene · Sapphire Lantern Prime · Cryptic Laleel & Cracked Bays · Clench · Trader Krell",
+        "subtitle": "Opening Cutscene · Sapphire Lantern Prime · Laleel's Act I Compass · Clench · Trader Krell",
         "scenes": ["ep1_s1_intro", "ep1_s2_lantern", "ep1_s3_clench", "ep1_s4_krell"],
     },
     2: {
         "slug": "Ep2_The_Siphon_and_the_Frontier",
         "title": "EPISODE 2 — THE SIPHON & THE FRONTIER",
-        "subtitle": "Factor Krag · Static Cult · Cantor Sola · Chief Vance · Lore Trails · Diamond & Black World Storms",
+        "subtitle": "Factor Krag · Arch-Scrambler Null-Nine · Cantor Sola · Chief Vance · Lore Trails · Wonder Storms",
         "scenes": ["ep2_s1_krag", "ep2_s2_static", "ep2_s3_veshari", "ep2_s4_vance", "ep2_s5_trails", "ep2_s6_wonders"],
     },
     3: {
         "slug": "Ep3_Above_and_Between",
         "title": "EPISODE 3 — ABOVE & BETWEEN",
-        "subtitle": "QuasiSpace & Falayalaralfali · Lattice & Orz · Living Taalo & Penitents · Freeing Cunning · HD Combat",
+        "subtitle": "QuasiSpace · Lattice & Orz Phase Key · Unified Eta Ephemeris Taalo & Penitents · Freeing Cunning · HD Combat",
         "scenes": ["ep3_s1_quasispace", "ep3_s2_lattice_orz", "ep3_s3_taalo_penitents", "ep3_s4_cunning", "ep3_s5_combat"],
     },
     4: {
         "slug": "Ep4_The_Mirror_and_Under_Space",
         "title": "EPISODE 4 — THE MIRROR & UNDER-SPACE",
-        "subtitle": "Dimmed-Star Requiems · Alpha Plumbline Mirror Parley · Archon Vael-Orr · Abyssal Tethers",
+        "subtitle": "Dimmed-Star Requiems · Alpha Plumbline Mirror Parley & Interlude IV · Archon Vael-Orr · Abyssal Tethers",
         "scenes": ["ep4_s1_requiems", "ep4_s2_mirror", "ep4_s3_vaelorr", "ep4_s4_tethers"],
     },
     5: {
         "slug": "Ep5_The_True_Heart_and_All_4_Endings",
         "title": "EPISODE 5 — THE TRUE HEART & ALL 4 ENDINGS",
-        "subtitle": "True Threshold Heart · Precursor Accord · Laleel's Seal · Krag's Bleed-Off · Static Lullaby",
+        "subtitle": "Face-to-Face Stillness Heart Parley · Precursor Accord · Laleel's Seal · Krag's Bleed-Off · Static Lullaby",
         "scenes": ["ep5_s1_heart", "ep5_s2_ending_accord", "ep5_s3_ending_laleel", "ep5_s4_ending_krag", "ep5_s5_ending_static"],
     },
 }
@@ -1711,7 +1731,7 @@ def make_slate_mp4(tag_id: str, header: str, title: str, subtitle: str, out_path
 
 def episode_output_path(ep_num: int) -> Path:
     slug = EPISODES[ep_num]["slug"]
-    return Path(f"/tmp/Pale_Door_v0_30_{slug}_{DATE_STAMP}.mp4")
+    return Path(f"/tmp/Pale_Door_v0_31_{slug}_{DATE_STAMP}.mp4")
 
 
 def stitch_episode(ep_num: int) -> tuple[Path, dict]:
@@ -1720,7 +1740,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
     ep_slate = SLATES_DIR / f"ep_{ep_num}_title.mp4"
     make_slate_mp4(
         f"ep_{ep_num}_title",
-        f"UQM: BEYOND THE PALE DOOR  ·  V0.30  ·  FULL-STORY SERIES ({ep_num}/5)",
+        f"UQM: BEYOND THE PALE DOOR  ·  V0.31  ·  FULL-STORY SERIES ({ep_num}/5)",
         ep["title"],
         ep["subtitle"],
         ep_slate,
@@ -1733,7 +1753,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
         sc_slate = SLATES_DIR / f"scene_{sid}.mp4"
         make_slate_mp4(
             f"scene_{sid}",
-            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.30  ·  MEGAMOD HD",
+            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.31  ·  MEGAMOD HD",
             title,
             sub,
             sc_slate,
@@ -1775,7 +1795,7 @@ def stitch_full_movie() -> tuple[Path, dict]:
     with concat_txt.open("w") as f:
         for p in parts:
             f.write(f"file '{p}'\n")
-    out_mp4 = Path(f"/tmp/Pale_Door_v0_27_2_Complete_Full_Story_Movie_{DATE_STAMP}.mp4")
+    out_mp4 = Path(f"/tmp/Pale_Door_v0_31_Complete_Full_Story_Movie_{DATE_STAMP}.mp4")
     log(f"Stitching all 5 episodes -> {out_mp4} ...")
     subprocess.run(
         [

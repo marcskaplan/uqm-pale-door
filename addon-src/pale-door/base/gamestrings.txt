@@ -500,7 +500,7 @@ Hull Blueprints
 Rift Log
 
 #(Taalo Shield)
-Orz Membrane
+Phase Key
 
 #(Egg Case)
 Black Box

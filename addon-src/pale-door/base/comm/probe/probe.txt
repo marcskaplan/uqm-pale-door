@@ -64,7 +64,7 @@ IT IS SIMPLY IMPROPER TO SHOUT IN A LIBRARY WHEN SOMETHING HUNGRY SLEEPS UNDER T
 What exactly are you -- and who launched you into the Pale Drift?
 
 #(something_wrong_2)
-Your diagnostics are clearly scrambled by Bleed static! Run a self-check!
+Your diagnostics are scrambled by frontier frost! Run a self-check!
 
 #(something_wrong_3)
 Listen to me -- we're on the same side! Stop attacking!

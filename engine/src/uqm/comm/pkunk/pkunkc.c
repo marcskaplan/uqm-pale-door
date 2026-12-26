@@ -1046,6 +1046,11 @@ Intro (void)
 	}
 
 	PD15_AppendReactiveGreeting (PD15_FAC_PKUNK);
+	if (!PD8_HAS (PD11_MIRROR_ALLIED))
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_vaelorr_mirror_hint.ogg",
+				"\nOne gentle warning before you approach the True Heart, Captain: my amber astrolabe still feels a phase-locked echo of your own keel circling Alpha Plumbline up in TrueSpace. Until you reconcile with that reflection above the hinge, no living hand can take my Anchor watch for the Precursor Accord.");
+	}
 	PrecursorDialogue ((RESPONSE_REF)0);
 }
 

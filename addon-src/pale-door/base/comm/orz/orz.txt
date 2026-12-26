@@ -1,9 +1,8 @@
 #(INIT_HELLO)	orz-000.ogg
-OH!! NO NO NO -- *SQUEAK!* DO NOT POKE THE *GLASS* SO LOUDLY!
-Wait... sniff-sniff... why are there TWO of your *funny Sa-Matra smell*
-wearing the SAME *silver camper*?! One loud *camper* here, and one
-*folded camper* stuck sideways at Alpha Plumbline! You are a forbidden
-*DOUBLE CAMPER*!! That violates TWELVE fire codes of *BELOW*!!
+OH!! NO NO NO -- *SQUEAK!* DO NOT POKE THE *GLASS* SO LOUDLY! Wait... sniff-sniff...
+why are there TWO of your *funny Sa-Matra smell* wearing the SAME *silver camper*?!
+One loud *camper* right here, and one *folded camper* hiding out in the *cold dark*!
+You are a forbidden *DOUBLE CAMPER*!! That violates TWELVE folding rules of *BELOW*!!
 
 #(who_you)
 Wait -- you're Orz! How are you out here in the Pale Drift?
@@ -13,7 +12,7 @@ Silly *camper*! Distance is only for *flat* things up in *Heavy Space*!
 Down *Below*, everything touches! We poke our *fingers* up at the Smiling Reef and wave!
 
 #(why_here)
-Are the Orz causing the Still Zones and the Bleed?!
+Are the Orz behind the dimming stars and the creeping Stillness?!
 
 #(HERE_BECAUSE)	orz-002.ogg
 Oh no, no! *Stillness* is the *Quiet Neighbor* down *Below* -- very rude, eats all the *party*!
@@ -62,29 +61,24 @@ just to watch the *fancy hats* wobble!
 Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling Reef?
 
 #(GENERAL_INFO_ALLY_1)	orz-011.ogg
-Clear those *clanking Iron Penitents* off our *Under-Space Door* at
-Eta Ephemeris to grab our *Orz Phase Membrane*! Just don't let your
-*double camper* bounce through *QuasiSpace* too much -- every jump
-dims another frontier star into *static* where your old
-*broken camper* still whispers on the radio!
+Hold onto the *Orz Phase Key* we tucked into your *pocket*, *double camper*!
+Grumpy Vance at Echo Vault needs a *slippery key* like ours --
+or old *Taalo singing stone* from Eta Ephemeris -- to open a *purple door* into *Below* without squishing!
 
 #(GENERAL_INFO_ALLY_2)	orz-012.ogg
-Our *Phase Membrane* waits by the *Under-Space Door* near
-<% comm.getPoint("372.1, 261.9", "taalo protector") %> -- and
-listen, *folded camper*: Trader Krell has been fishing shiny trash
-right out of the *amber museum*! Even the *Orz* don't steal from
-a *double camper's* old shattered wreck!
+Over near <% comm.getPoint("372.1, 261.9", "taalo protector") %> at Eta Ephemeris, *clanking bronze Ur-Quan* guard a *sleeping stone song* from
+twenty thousand *pieces* ago -- AND listen, *folded camper*: Trader Krell has been fishing shiny trash out
+of the *amber museum* from an old *Vindicator* bridge!
 
 #(GENERAL_INFO_ALLY_3)	orz-013.ogg
-Inside *below*, quiet *campers* with soft *bells* slip right past the *hungry swimmers*!
-Break the three *sticky pins* first, then swim to the *big singing crack*... oh!
-*So much dancing* when the *heavy floor* wakes up!
+Down inside *Below*, quiet *campers* with soft *engines* slip right past the *hungry swimmers*!
+Unpin the three *sticky tethers* first, check the *golden lamp* in the middle, and then swim to the *big
+singing Heart*!
 
 #(GENERAL_INFO_ALLY_4)	orz-014.ogg
-Hee-hee! If you strip off the *boomy guns* and visit your own
-*folded camper* at Alpha Plumbline with a *quiet hull*, it won't
-even shoot you! Two *campers* having polite tea -- very illegal
-in *below*, VERY funny to watch!
+Hee-hee! Five little *footprints* your *folded camper* dropped across the Drift like crumbs!
+Keep your *boomy guns* quiet when you chase your own *smell* toward the *deep spire* --
+loud *campers* only scare themselves into *loops*!
 
 #(more_about_you)
 I'm still trying to wrap my head around what the Orz actually are and where you come from.
@@ -189,7 +183,7 @@ Pleasant *overlaps*! My *fingers* have been *anticipating* your noisy engines.
 Do you want a *party* before the *Quiet Neighbor* turns out the lights?
 
 #(NEUTRAL_SPACE_HELLO_3)	orz-031.ogg
-So much *bright static*! Let's start *party time* before the Bleed catches up!
+So much *bright static*! Let's play *happy games* before the *Quiet Neighbor* shushes the room!
 
 #(NEUTRAL_SPACE_HELLO_4)	orz-032.ogg
 Hi, *loud campers*! Ready for some *snappy fun* across the Pale Drift?
@@ -223,8 +217,9 @@ Let us be *loud allies* and send happy Orz *fingers* right onto your Lantern Way
 We've reconsidered -- let's ally against the Stillness.
 
 #(OK_TALK_ALLIANCE)	orz-037.ogg
-Splendid *combinations*!! Orz have been *wiggling* for *alliance* time!
-Together our Nemesis *fingers* and your *<% state.sis.getShipName() %>* will make the Pale Drift way too loud for the Bleed!
+Splendid *combinations*!! Orz have been *wiggling* for *alliance* time! Here --
+catch our *slippery purple Phase Key* for grumpy Vance's *Siphon*, and let our Nemesis *fingers* dance
+beside *<% state.sis.getShipName() %>* against the *Quiet Neighbor*!
 
 #(yes_alliance)
 Alright, Orz -- we've got a deal. Welcome to the Pale Drift coalition.
@@ -390,12 +385,8 @@ before we *pinch* your hull!
 Would you mind if we sent a lander down to survey the anomalies on this world?
 
 #(SURE_LAND)	orz-065.ogg
-YES YES, take our *Orz Phase Membrane* from Eta Ephemeris and GO!
-Fold it into Archivist Vance's *Siphon*, dive into *Under-Space*,
-and please *un-double* your loud *folded camper* before the *Quiet
-Neighbor* files a noise complaint with *below*! Tip: if you strap
-quiet *Stealth Dampers* to your hull, the *below hunters* can barely
-smell a *double camper* at all!
+YES YES, take our *Orz Phase Key* to grumpy Vance's *Siphon*, dive into *Under-Space*, and please
+*un-double* your *folded camper* before the *Quiet Neighbor* files a noise complaint downstairs!
 
 #(ALLIES_CAN_VISIT)	orz-066.ogg
 Only *allied campers* get a *picnic pass* to the *Ward Playground*!

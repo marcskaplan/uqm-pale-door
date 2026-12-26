@@ -32,14 +32,14 @@ every empty bay along your spine. Only one spare bay still holds a charge;
 our drydock cradles can mend the rest once you bring us salvage. Come inside when you are ready.
 
 #(ABOUT_TIME) commander-007.ogg
-By the Watchers, you made it! Our harmonic tether was minutes from slipping into the Bleed!
-Begin transferring any radioactive ore you've salvaged immediately so we can lock Lantern Prime's orbit!
+Ah... gently with the thrusters, little *spark*. Our coronal siphon was growing thin against the *draft*.
+Let our cradles draw those radioactive isotopes in before the porch-light dims.
 
 #(MESSAGE_GARBLED_1) commander-008.ogg
-Say again, Captain -- Bleed static clipped your transmission.
+Say again, bright one -- drift *static* clipped your voice across the mist.
 
 #(MESSAGE_GARBLED_2) commander-009.ogg
-Still breaking up through the mist, Captain. Repeat on tight-beam!
+Still ghosting across the *seam*, Captain. Narrow your beam and try once more.
 
 #(HERE_IS_A_NEW_LANDER) commander-010.ogg
 Fabricating a fresh planetary lander strains our reserve alloys, yet we cannot survey
@@ -62,21 +62,22 @@ The Resonance Fleet. Let's hope the neighbors appreciate a bold tune when you ha
 The Drift <% state.sis.getShipName() %>! Bold, noisy, and impossible to forget. That will certainly turn heads out here.
 
 #(FUEL_UP0) commander-016.ogg
-Receiving radioactive isotopes now, Captain. Routing directly into the Lantern's harmonic core...
+Drawing your isotope canisters into The Lantern's siphon coils now... easy, easy...
 
 #(FUEL_UP1) commander-017.ogg
-...Anchor lock achieved! Power climbing into the green, mist-screens holding!
-Our long-range array is finally online -- and look at that hull signature!
-That salvaged Precursor alloy carried <% state.sis.getShipName() %> across
-the galactic gulf without cracking!
+...Siphon steady, porch-light warm in the *amber* band.
+Look at <% state.sis.getShipName() %> on my scopes: eleven internal bays fractured to slag by the *tear*, yet those old
+Precursor ribs still carried your bridge across intact. Come inside -- we have clocks to mend.
 
 #(WHAT_KIND_OF_IDIOT) commander-018.ogg
-Hold on -- your cargo bay is dry of radioactives! Without fuel-grade isotopes to stabilize
-our tether, the Lantern will drift right into a Still Zone! Please mine some from the inner worlds!
+Hm? Your hold has no radioactives yet, child.
+Skim the hot inner worlds of this Lantern sky first so our coronal tether stays steady against the
+*draft*.
 
 #(DONT_KNOW_WHO_YOU_ARE) commander-019.ogg
-We have hundreds of Arilou Watchers and station keepers counting on this Waystation,
-Captain. Mine radioactive ore from the inner planets of Lantern Prime and hurry back!
+This old porch-light has burned for fifty thousand *years* without losing a guest on the doorstep,
+Captain. Gather a little radioactive ore from the inner worlds of Lantern and bring your cracked hull home
+to the dock.
 
 #(THATS_IMPOSSIBLE) commander-020.ogg
 A simple patrol near <% comm.getStarName("Pilotstar", "start colony") %> ? Oh, how *adorable*!
