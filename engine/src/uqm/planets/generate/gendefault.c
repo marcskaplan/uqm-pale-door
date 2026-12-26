@@ -197,6 +197,36 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 	sysInfo = &solarSys->SysInfo;
 
 	DoPlanetaryAnalysis (sysInfo, world);
+	if (wonderKind == PD9_WONDER_DIAMOND)
+	{
+		/* Prism-Diamond World: crystalline refraction storms & harmonic tremors,
+		 * sub-zero faceted ice-diamond surface (never magma). */
+		if (sysInfo->PlanetInfo.AtmoDensity < 35)
+			sysInfo->PlanetInfo.AtmoDensity = 48;
+		if (sysInfo->PlanetInfo.Weather < 4)
+			sysInfo->PlanetInfo.Weather = 4;
+		if (sysInfo->PlanetInfo.Tectonics < 2)
+			sysInfo->PlanetInfo.Tectonics = 2;
+		if (sysInfo->PlanetInfo.SurfaceTemperature > -12)
+			sysInfo->PlanetInfo.SurfaceTemperature = -28;
+	}
+	else if (wonderKind == PD9_WONDER_BLACK)
+	{
+		/* Obsidian Black World: Under-Space gravity fissures, violet-gold void arcs,
+		 * and glowing rift vents across pitch-black obsidian crust. */
+		if (sysInfo->PlanetInfo.AtmoDensity < 25)
+			sysInfo->PlanetInfo.AtmoDensity = 36;
+		if (sysInfo->PlanetInfo.Weather < 3)
+			sysInfo->PlanetInfo.Weather = 3;
+		if (sysInfo->PlanetInfo.Tectonics < 4)
+			sysInfo->PlanetInfo.Tectonics = 4;
+		else if (sysInfo->PlanetInfo.Tectonics > 5)
+			sysInfo->PlanetInfo.Tectonics = 5;
+		if (sysInfo->PlanetInfo.SurfaceTemperature < 168)
+			sysInfo->PlanetInfo.SurfaceTemperature = 178;
+		else if (sysInfo->PlanetInfo.SurfaceTemperature > 195)
+			sysInfo->PlanetInfo.SurfaceTemperature = 190;
+	}
 	rand_val = RandomContext_GetSeed (SysGenRNG);
 
 	sysInfo->PlanetInfo.ScanSeed[BIOLOGICAL_SCAN] = rand_val;

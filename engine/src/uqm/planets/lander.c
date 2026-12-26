@@ -42,7 +42,13 @@
 #include "options.h"
 #include "uqm/menustat.h"
 #include "../pd5_testbridge.h"
+#include "../pd9_wonders.h"
 #include "../util.h"
+
+/* Pale Drift v0.30: Distinct surface storm & hazard state for Diamond / Obsidian Black Wonders */
+static int g_pd30_wonder_kind = PD9_WONDER_NONE;
+static DWORD g_pd30_storm_tick = 0;
+static int g_pd30_storm_flash = 0;
 
 //define SPIN_ON_LAUNCH to let the planet spin while
 // the lander animation is playing
@@ -1212,12 +1218,24 @@ AddLightning (void)
 		{
 			SetPrimType (&DisplayArray[LightningElementPtr->PrimIndex],
 					STAMPFILL_PRIM);
-			SetPrimColor (&DisplayArray[LightningElementPtr->PrimIndex],
-					WHITE_COLOR);
+			if (g_pd30_wonder_kind == PD9_WONDER_DIAMOND)
+				SetPrimColor (&DisplayArray[LightningElementPtr->PrimIndex],
+						BUILD_COLOR_RGBA (0x67, 0xF8, 0xFF, 0xFF));
+			else if (g_pd30_wonder_kind == PD9_WONDER_BLACK)
+				SetPrimColor (&DisplayArray[LightningElementPtr->PrimIndex],
+						BUILD_COLOR_RGBA (0xD8, 0x84, 0xFF, 0xFF));
+			else
+				SetPrimColor (&DisplayArray[LightningElementPtr->PrimIndex],
+						WHITE_COLOR);
 		}
 		else
 			SetPrimType (&DisplayArray[LightningElementPtr->PrimIndex],
 					STAMP_PRIM);
+
+		if (g_pd30_wonder_kind == PD9_WONDER_DIAMOND)
+			g_pd30_storm_flash = 14;
+		else if (g_pd30_wonder_kind == PD9_WONDER_BLACK)
+			g_pd30_storm_flash = 16;
 
 		DisplayArray[LightningElementPtr->PrimIndex].Object.Stamp.frame =
 				LanderFrame[2];
@@ -1272,6 +1290,8 @@ AddGroundDisaster (COUNT which_disaster)
 
 			pPrim->Object.Stamp.frame = LanderFrame[1];
 			GroundDisasterElementPtr->turn_wait = MAKE_BYTE (2, 2);
+			if (g_pd30_wonder_kind == PD9_WONDER_BLACK && g_pd30_storm_flash < 12)
+				g_pd30_storm_flash = 12;
 		}
 		else /* if (which_disaster == LAVASPOT_DISASTER) */
 		{
@@ -1280,6 +1300,8 @@ AddGroundDisaster (COUNT which_disaster)
 					NORMALIZE_FACING (TFB_Random ());
 			pPrim->Object.Stamp.frame = LanderFrame[3];
 			GroundDisasterElementPtr->turn_wait = MAKE_BYTE (0, 0);
+			if (g_pd30_wonder_kind == PD9_WONDER_BLACK && g_pd30_storm_flash < 10)
+				g_pd30_storm_flash = 10;
 		}
 		GroundDisasterElementPtr->life_span =
 				GetFrameCount (pPrim->Object.Stamp.frame)
@@ -1416,6 +1438,213 @@ BuildObjectList (void)
 	}
 }
 
+/* Pale Drift v0.30: Bespoke atmospheric storm & surface hazard polish for
+ * Prism-Diamond Worlds (prismatic refraction beams, crystal facet glints, ice motes)
+ * and Obsidian Black Worlds (glowing violet-gold Under-Space fissures, rising void embers,
+ * and pulsing gravity-rift shockwave rings). Fully scaled for SD and MegaMod HD. */
+static void
+PD30_DrawWonderSurfaceFX (POINT viewCenter)
+{
+	const int w = MapSurface.width;
+	const int h = MapSurface.height;
+	const int mapW = SCALED_MAP_WIDTH << MAG_SHIFT;
+	const int mapH = MAP_HEIGHT << MAG_SHIFT;
+	const int px = RES_SCALE (1);
+	int i;
+	DWORD t;
+
+	if (g_pd30_wonder_kind != PD9_WONDER_DIAMOND
+			&& g_pd30_wonder_kind != PD9_WONDER_BLACK)
+		return;
+
+	++g_pd30_storm_tick;
+	t = g_pd30_storm_tick;
+	if (g_pd30_storm_flash > 0)
+		--g_pd30_storm_flash;
+
+	if (g_pd30_wonder_kind == PD9_WONDER_DIAMOND)
+	{
+		/* 1. World-locked twinkling diamond crystal facets */
+		for (i = 0; i < 16; ++i)
+		{
+			DWORD seed = (DWORD)(i * 2654435761u + 0x9E3779B9u);
+			int wx = (int)(seed % (DWORD)mapW);
+			int wy = (int)(((seed >> 11) * 40503u) % (DWORD)mapH);
+			int dx = wx - viewCenter.x;
+			int dy = wy - viewCenter.y;
+			int sx, sy, pulse, arm;
+			RECT r;
+
+			if (dx > (mapW >> 1)) dx -= mapW;
+			if (dx < -(mapW >> 1)) dx += mapW;
+			sx = (w >> 1) + dx;
+			sy = (h >> 1) + dy;
+			if (sx < RES_SCALE (4) || sx >= w - RES_SCALE (4)
+					|| sy < RES_SCALE (4) || sy >= h - RES_SCALE (4))
+				continue;
+
+			pulse = (int)((t + (DWORD)(i * 7)) % 28u);
+			if (pulse > 14)
+				continue;
+			arm = RES_SCALE ((pulse < 4 || pulse > 10) ? 2 : 4);
+
+			SetContextForeGroundColor ((i & 1)
+					? BUILD_COLOR_RGBA (0x67, 0xF8, 0xFF, 0xFF)
+					: BUILD_COLOR_RGBA (0xE0, 0xB0, 0xFF, 0xFF));
+			r.corner.x = sx - arm; r.corner.y = sy;
+			r.extent.width = (arm << 1) + px; r.extent.height = px;
+			DrawFilledRectangle (&r);
+			r.corner.x = sx; r.corner.y = sy - arm;
+			r.extent.width = px; r.extent.height = (arm << 1) + px;
+			DrawFilledRectangle (&r);
+
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFF, 0xFF, 0xFF, 0xFF));
+			r.corner.x = sx; r.corner.y = sy;
+			r.extent.width = px * 2; r.extent.height = px * 2;
+			DrawFilledRectangle (&r);
+		}
+
+		/* 2. Drifting diamond-dust motes across the refracted wind */
+		for (i = 0; i < 20; ++i)
+		{
+			int sx = (int)(((DWORD)(i * 37) * (DWORD)px + t * (DWORD)RES_SCALE (2 + (i % 2))) % (DWORD)w);
+			int sy = (int)(((DWORD)(i * 53) * (DWORD)px + (t >> 1) * (DWORD)px) % (DWORD)h);
+			RECT r;
+			SetContextForeGroundColor ((i % 3 == 0)
+					? BUILD_COLOR_RGBA (0xFF, 0xFF, 0xFF, 0xFF)
+					: ((i % 3 == 1)
+						? BUILD_COLOR_RGBA (0x38, 0xED, 0xFF, 0xFF)
+						: BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF)));
+			r.corner.x = sx;
+			r.corner.y = sy;
+			r.extent.width = RES_SCALE (2);
+			r.extent.height = px;
+			DrawFilledRectangle (&r);
+		}
+
+		/* 3. Shimmering prismatic refraction rays on lightning strike or periodic sweep */
+		{
+			int sweepPhase = (int)(t % 90u);
+			BOOLEAN activeSweep = (g_pd30_storm_flash > 0) || (sweepPhase < 24);
+			if (activeSweep)
+			{
+				int baseX = (g_pd30_storm_flash > 0)
+						? (w / 3 + ((int)(t * 17u) % (w / 2)))
+						: (w / 6 + (sweepPhase * w) / 22);
+				int band;
+				Color prismCols[3] = {
+					BUILD_COLOR_RGBA (0x06, 0xB6, 0xD4, 0xFF),
+					BUILD_COLOR_RGBA (0x25, 0x63, 0xEB, 0xFF),
+					BUILD_COLOR_RGBA (0xD9, 0x46, 0xEF, 0xFF)
+				};
+				for (band = 0; band < 3; ++band)
+				{
+					int step;
+					SetContextForeGroundColor (prismCols[band]);
+					for (step = 0; step < h; step += RES_SCALE (5))
+					{
+						int rx = baseX + band * RES_SCALE (5) - (step >> 1);
+						if (rx >= 0 && rx < w - RES_SCALE (3))
+						{
+							RECT sr;
+							sr.corner.x = rx;
+							sr.corner.y = step;
+							sr.extent.width = RES_SCALE (3);
+							sr.extent.height = RES_SCALE (3);
+							DrawFilledRectangle (&sr);
+						}
+					}
+				}
+			}
+		}
+	}
+	else if (g_pd30_wonder_kind == PD9_WONDER_BLACK)
+	{
+		/* 1. World-locked pulsing violet-gold Under-Space obsidian fissures */
+		for (i = 0; i < 12; ++i)
+		{
+			DWORD seed = (DWORD)(i * 1597334677u + 0xA511E9B3u);
+			int wx = (int)(seed % (DWORD)mapW);
+			int wy = (int)(((seed >> 9) * 3266489917u) % (DWORD)mapH);
+			int dx = wx - viewCenter.x;
+			int dy = wy - viewCenter.y;
+			int sx, sy, seg, glow;
+
+			if (dx > (mapW >> 1)) dx -= mapW;
+			if (dx < -(mapW >> 1)) dx += mapW;
+			sx = (w >> 1) + dx;
+			sy = (h >> 1) + dy;
+			if (sx < -RES_SCALE (18) || sx >= w + RES_SCALE (18)
+					|| sy < -RES_SCALE (10) || sy >= h + RES_SCALE (10))
+				continue;
+
+			glow = (int)((t + (DWORD)(i * 11)) % 36u);
+			for (seg = 0; seg < 5; ++seg)
+			{
+				int fx = sx + (seg - 2) * RES_SCALE (4);
+				int fy = sy + ((seg & 1) ? RES_SCALE (2) : -RES_SCALE (1));
+				RECT fr;
+				if (fx < 0 || fx >= w - RES_SCALE (4) || fy < 0 || fy >= h - RES_SCALE (2))
+					continue;
+				SetContextForeGroundColor ((glow < 14 && seg == 2)
+						? BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF)
+						: BUILD_COLOR_RGBA (0x93, 0x33, 0xEA, 0xFF));
+				fr.corner.x = fx;
+				fr.corner.y = fy;
+				fr.extent.width = RES_SCALE (4);
+				fr.extent.height = px;
+				DrawFilledRectangle (&fr);
+			}
+		}
+
+		/* 2. Anti-gravity violet & gold void embers drifting upward off obsidian crust */
+		for (i = 0; i < 20; ++i)
+		{
+			int sx = (int)(((DWORD)(i * 41) * (DWORD)px + ((t >> 2) * (DWORD)((i & 1) ? 1 : -1) * (DWORD)px) + (DWORD)w) % (DWORD)w);
+			int sy = (int)((DWORD)h - 1u - (((DWORD)(i * 29) * (DWORD)px + t * (DWORD)RES_SCALE (1 + (i % 2))) % (DWORD)h));
+			RECT r;
+			SetContextForeGroundColor ((i % 4 == 0)
+					? BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF)
+					: BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+			r.corner.x = sx;
+			r.corner.y = sy;
+			r.extent.width = px * 2;
+			r.extent.height = px * 2;
+			DrawFilledRectangle (&r);
+		}
+
+		/* 3. Expanding violet-gold Gravity Rift shockwave ring on quake/arc or periodic pulse */
+		{
+			int pulsePhase = (g_pd30_storm_flash > 0)
+					? (16 - g_pd30_storm_flash)
+					: (int)(t % 130u);
+			if (pulsePhase >= 0 && pulsePhase < 22)
+			{
+				int rad = RES_SCALE (10 + pulsePhase * 4);
+				int cx = w >> 1;
+				int cy = h >> 1;
+				int seg;
+				LINE ln;
+				SetContextForeGroundColor ((pulsePhase & 1)
+						? BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF)
+						: BUILD_COLOR_RGBA (0xA8, 0x55, 0xF7, 0xFF));
+				for (seg = 0; seg < 16; ++seg)
+				{
+					COUNT a0 = (COUNT)((seg * FULL_CIRCLE) / 16);
+					COUNT a1 = (COUNT)(((seg + 1) * FULL_CIRCLE) / 16);
+					ln.first.x = cx + COSINE (a0, rad);
+					ln.first.y = cy + SINE (a0, rad);
+					ln.second.x = cx + COSINE (a1, rad);
+					ln.second.y = cy + SINE (a1, rad);
+					if (ln.first.x >= 0 && ln.first.x < w && ln.first.y >= 0 && ln.first.y < h
+							&& ln.second.x >= 0 && ln.second.x < w && ln.second.y >= 0 && ln.second.y < h)
+						DrawLine (&ln, px);
+				}
+			}
+		}
+	}
+}
+
 static void
 ScrollPlanetSide (SIZE dx, SIZE dy, int landingOffset)
 {
@@ -1474,6 +1703,8 @@ ScrollPlanetSide (SIZE dx, SIZE dy, int landingOffset)
 	BuildObjectList ();
 	
 	DrawBatch (DisplayArray, DisplayLinks, 0);
+
+	PD30_DrawWonderSurfaceFX (new_pt);
 
 	// Draw the lander while is still alive and keep drawing for a few
 	// frames while it is exploding
@@ -2647,6 +2878,12 @@ PlanetSide (POINT planetLoc)
 	memset (&PSD, 0, sizeof (PSD));
 	PSD.InTransit = TRUE;
 
+	g_pd30_wonder_kind = (CurStarDescPtr && pSolarSysState && pSolarSysState->pOrbitalDesc)
+			? PD9_GetWonderPlanetType (CurStarDescPtr, pSolarSysState->pOrbitalDesc)
+			: PD9_WONDER_NONE;
+	g_pd30_storm_tick = 0;
+	g_pd30_storm_flash = (g_pd30_wonder_kind != PD9_WONDER_NONE) ? 12 : 0;
+
 	// Set our chances of hazards occurring.
 	PSD.TectonicsChance = GetHazardChance (EARTHQUAKE_DISASTER,
 			pSolarSysState->SysInfo.PlanetInfo.Tectonics);
@@ -2914,6 +3151,16 @@ PlanetSide (POINT planetLoc)
 			DrawStatusMessage ("ECHO STATIC");
 		}
 	}
+	else if (g_pd30_wonder_kind == PD9_WONDER_DIAMOND)
+	{
+		DrawSISMessage ("PRISM-DIAMOND STORM: REFRACTION ARCS");
+		DrawStatusMessage ("PRISM STORM");
+	}
+	else if (g_pd30_wonder_kind == PD9_WONDER_BLACK)
+	{
+		DrawSISMessage ("OBSIDIAN VOID-RIFT: GRAVITY FISSURES");
+		DrawStatusMessage ("VOID RIFTS");
+	}
 
 	landerInputState.Initialized = FALSE;
 	landerInputState.InputFunc = DoPlanetSide;
@@ -2977,6 +3224,8 @@ PlanetSide (POINT planetLoc)
 	}
 
 	planetSideDesc = NULL;
+	g_pd30_wonder_kind = PD9_WONDER_NONE;
+	g_pd30_storm_flash = 0;
 
 	{
 		HELEMENT hElement, hNextElement;

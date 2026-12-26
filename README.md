@@ -1,4 +1,4 @@
-# The Ur-Quan Masters: Beyond the Pale Door (`v0.29` Alpha/Beta)
+# The Ur-Quan Masters: Beyond the Pale Door (`v0.30` Alpha/Beta)
 
 An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaMod 0.8.5 WebAssembly** — playable directly in any modern browser with offline PWA support, **1-click MegaMod HD (`1280×960`)**, **19 Neural AI voices (100% voiced interactive dialogue)**, **36-track Soundtrack Jukebox**, an **Echo-Weighted Moral Clock & Requiem System**, **5 Multi-Star Lore Trails & 36 Frontier POIs**, a **4-Page Blank-Until-Discovered Captain's Journal**, **Playthrough Theater**, and zero backend required.
 
@@ -7,18 +7,19 @@ An **unofficial, non-commercial fan-made total conversion** built on **UQM MegaM
 - **Interactive 502-Star Galaxy Atlas:** https://uqm-web-new.web.app/atlas.html
 - **Playthrough Theater (5-Episode Full HD Campaign):** https://uqm-web-new.web.app/watch.html
 - **Walkthrough & Exact Seed `215908` Coordinates:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
-- **Authoritative Lore Bible (`v0.20–v0.29`):** [`docs/CANON.md`](docs/CANON.md)
+- **Authoritative Lore Bible (`v0.20–v0.30`):** [`docs/CANON.md`](docs/CANON.md)
 - **Visual Story Editor:** [`studio/Pale_Door_Story_Studio.html`](studio/Pale_Door_Story_Studio.html)
 
 ---
 
-## Story & Engine Overhaul (`v0.20` Canon → `v0.29` Polish, Archives, Voices & Live Hull HUD)
+## Story & Engine Overhaul (`v0.20` Canon → `v0.30` Lantern Parity, Wonder Storms & Full HD Series)
 
 **Five Earth years to the day after the Sa-Matra exploded**, the old battleground remains a dead wasteland with a slowly widening silver spatial gap. Earth and the Chmmr salvaged the ruined original *Vindicator* wreck, fused it with Precursor alloy into a new **Vindicator-class flagship** (named by the player), and sent its war-tested veteran captain to investigate. Something between captain and Precursor keel answered the rift — pulling your flagship across **alone**, slamming the Pale Door shut behind you, shearing your weapons bare, cracking 11 of your 12 spare internal hull bays, and scrambling your ship's clocks (`CLK ??·????`).
 
 Waiting on the far side of the galaxy is **The Lantern** — an ancient Arilou lighthouse stationed out in the **Pale Drift** for **over 50,000 Earth years** (`Arilou Year AY 51725`).
 
 ### Key Features Over Classic UQM
+- **1:1 Lantern Prime Procedural Globe & Wonder World Surface Storms (`v0.30`):** All 9 Lantern system worlds and moons — including crystalline **Lantern Prime** (`Sapphire World`) — render their true procedural globes from interplanetary approach through orbital scan and surface landing in both SD and MegaMod HD (no residual Earth globe). Landing on **Prism-Diamond Worlds** unleashes twinkling crystal facets and sweeping cyan/sapphire/magenta prismatic refraction storms, while **Obsidian Black Worlds** surge with pulsing violet-gold gravity fissures, anti-gravity embers, and expanding shockwave rings.
 - **100% Bespoke Pale Drift Script & 100% Voiced Interactive Dialogue (`v0.29`):** Every reachable alien conversation across all 19 voices — including Archon Vael-Orr (180/180 bespoke) and Stone-Speaker Korrath (114/114 bespoke) — is custom-written for the Pale Drift, with classic `*...*` cryptic Arilou cadence and zero silent interactive C `SpliceTrack` lines.
 - **Rift-Damaged Hull Bays, Live Mini-Ship HUD Cracks & Fresh Chassis Spines (`v0.28.1–v0.29`):** Crossing the Pale Door fractures 11 of your 12 spare internal module bays — visibly rendered both as cracked Precursor artifact plating in Outfit (`1,500 RU` per bay repair) and as live crimson/amber fracture ticks on your right-hand SIS mini-ship schematic. Commissioning a newly fabricated Precursor chassis (*Wraith-Drifter*, *Aegis Bastion*, or *Prism Sovereign*) at The Lantern spins a fresh intact spine and clears all remaining cracks immediately; unpurchased hull blueprints remain sealed until acquired.
 - **4-Page Blank-Until-Discovered Captain's Journal (`F` on StarMap, `v0.28.1–v0.29`):** Clean StarMap labels without quest clutter, paired with a spoiler-free 4-page Captain's Journal (**`1:LOG`** Mirror Footprints, **`2:NOTES`** Field Notes, **`3:LEADS`** Alien Leads, and **`4:ARCHIVES`** scrollable wrapped Field Log Reader for discovered Lore Trails & Frontier POIs) with direct **`ENTER`/`SPACE` Autopilot plotting**.

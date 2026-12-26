@@ -2673,8 +2673,11 @@ GeneratePlanetSurface (PLANET_DESC *pPlanetDesc, FRAME SurfDefFrame,
 	SDWORD PlanetRotation;
 	COUNT spherespanx, radius;
 	BOOLEAN ForIP;
-	BOOLEAN customTexture =
-			solTexturesPresent && CurStarDescPtr->Index == SOL_DEFINED;
+	/* Beyond the Pale Door: SOL_DEFINED is The Lantern Sanctuary (alien Pale Drift
+	 * worlds), never Earth/Sol -- always use procedural topography & colormaps so
+	 * distant IP globes, orbital views, and surface maps match 100% in SD and HD. */
+	BOOLEAN customTexture = FALSE;
+	(void)solTexturesPresent;
 
 	if (!width && !height)
 	{

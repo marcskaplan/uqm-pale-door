@@ -1,6 +1,6 @@
-# *UQM: Beyond the Pale Door* — Alpha/Beta `v0.29` Walkthrough
+# *UQM: Beyond the Pale Door* — Alpha/Beta `v0.30` Walkthrough
 
-**Release:** `v0.29` (Alpha/Beta — **100% Bespoke Pale Drift Script & 100% Voiced Interactive Dialogue**, **Rift-Damaged Hull Bays + Live Mini-Ship HUD Cracks + Fresh Chassis Spines**, **Blank-Until-Discovered 4-Page Captain's Journal with `4:ARCHIVES` Log Reader**, **5 Multi-Star Lore Trails & 36 Frontier POIs**, **The Hollowed & Kesh Salvage Clans**, **MegaMod HD `1280×960`**, `packVersion: 49`, 19 Neural AI Voices)  
+**Release:** `v0.30` (Alpha/Beta — **1:1 Lantern Prime Procedural Globe Parity**, **Prism-Diamond Refraction Storms & Obsidian Black Void-Rifts**, **Fresh 5-Episode v0.30 MegaMod HD Series**, **100% Bespoke Pale Drift Script & 100% Voiced Interactive Dialogue**, **Rift-Damaged Hull Bays + Live Mini-Ship HUD Cracks + Fresh Chassis Spines**, **Blank-Until-Discovered 4-Page Captain's Journal with `4:ARCHIVES` Log Reader**, **MegaMod HD `1280×960`**, `packVersion: 49`, 19 Neural AI Voices)  
 **Canonical Lore Bible:** [`docs/CANON.md`](docs/CANON.md)  
 **World Bible & 16 Faction Sheets:** [`docs/WORLD.md`](docs/WORLD.md)  
 **Canonical Map Seed:** `215908`  
