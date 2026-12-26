@@ -30,13 +30,13 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
-WORK_DIR = Path("/tmp/pd_series_v0272")
+WORK_DIR = Path("/tmp/pd_series_v030")
 SCENES_DIR = WORK_DIR / "scenes"
 QA_DIR = WORK_DIR / "qa"
 SLATES_DIR = WORK_DIR / "slates"
 DISPLAY = ":97"
 DEFAULT_PORT = 8096
-DATE_STAMP = "2026-12-25"
+DATE_STAMP = "2026-12-26"
 
 # Persistent flag bit constants (from engine/src/uqm/globdata.h)
 PD5_CLUE_RELAY_LOG = 1 << 2
@@ -518,13 +518,17 @@ def boot_engine(page, port: int, chapter: int = 1, skip_intro: bool = True, ente
     time.sleep(0.25)
 
     if skip_intro:
-        for _ in range(10):
+        time.sleep(1.0)
+        for _ in range(14):
             st = get_st(page)
             if st.get("starName") or st.get("inHyperspace") or st.get("inUnderSpace"):
                 break
-            pulse(page, "SELECT", 1, 240)
-            time.sleep(0.25)
-        wait_for(page, "s => !!s.starName || s.inHyperspace || s.inUnderSpace", 20000)
+            try:
+                pulse(page, "SELECT", 1, 240)
+            except Exception:
+                page.keyboard.press("Enter")
+            time.sleep(0.35)
+        wait_for(page, "s => !!s.starName || s.inHyperspace || s.inUnderSpace", 25000)
         time.sleep(0.4)
         page.mouse.click(640, 480)
         for _ in range(8):
@@ -591,6 +595,10 @@ class SmoothRecorder:
                 pass
             self.ff.wait(timeout=20)
         self.ff = None
+
+        if not self.raw_vid.exists() or self.raw_vid.stat().st_size < 1000:
+            log(f"  [REC SKIP] {self.scene_id}: recording never started")
+            return {}
 
         has_audio = False
         try:
@@ -788,42 +796,47 @@ def ep1_s1_intro(page, port, rec):
 
 
 def ep1_s2_lantern(page, port, rec):
-    """Day-1 StarMap (Hushed Cunning), Zoom, LRS Anomaly Scanner, F Log -> Dock Lantern -> Caretaker Laleel Full Briefing + Gossip."""
-    log("=== EP1 S2: StarMap, LRS, F Log & Caretaker Laleel ===")
+    """Day-1 StarMap, LRS, Blank 4-Page Journal, Sapphire Lantern Prime, Cryptic Laleel (AY 51725) & Cracked Bays."""
+    log("=== EP1 S2: StarMap, 4-Page Journal, Sapphire Lantern Prime, Laleel & Cracked Bays ===")
     layout = boot_engine(page, port, chapter=1, skip_intro=True, enter_ip=False)
     rec.start(page, layout)
-    time.sleep(1.2)
+    time.sleep(1.4)
 
-    # Open Day-1 StarMap -> show Hushed Cunning, zoom, LRS, F Footprints Log
+    # Open Day-1 StarMap -> show clean names + Hushed Cunning, zoom, LRS, and Blank 4-Page Journal (1:LOG..4:ARCHIVES)
     pulse(page, "SELECT", 1, 240)
-    time.sleep(3.2)
+    time.sleep(2.8)
     page.keyboard.press("=")
-    time.sleep(2.2)
-    page.keyboard.press("0")
     time.sleep(1.8)
+    page.keyboard.press("0")
+    time.sleep(1.5)
     page.keyboard.press("l")
-    time.sleep(3.5)
+    time.sleep(3.0)
     page.keyboard.press("ArrowRight")
-    time.sleep(2.4)
-    page.keyboard.press("ArrowRight")
-    time.sleep(2.4)
+    time.sleep(2.0)
     page.keyboard.press("Escape")
-    time.sleep(1.2)
+    time.sleep(1.0)
     page.keyboard.press("f")
-    time.sleep(5.0)
+    time.sleep(2.6)
+    page.evaluate("() => window.__uqmTest.starmapAction(9, 3)")  # Blank Page 4 (4:ARCHIVES)
+    time.sleep(2.6)
     page.keyboard.press("Escape")
     time.sleep(0.7)
     page.keyboard.press("Escape")
-    time.sleep(1.2)
+    time.sleep(1.0)
 
-    # Dock at The Lantern -> Caretaker Laleel full opening briefing (all spoken lines!)
+    # Briefly orbit Lantern Prime (Sapphire World matching outer-system globe 1:1 — zero Earth!)
+    page.evaluate("() => window.__uqmTest.orbitWorld(2, -1)")
+    wait_for(page, "s => s.inOrbit === true", 12000)
+    time.sleep(3.2)
+    exit_orbit_to_ip(page)
+    time.sleep(0.8)
+
+    # Dock at The Lantern -> Caretaker Laleel's cryptic *...* opening briefing (AY 51725 + cracked bays mention!)
     page.evaluate("() => window.__uqmTest.dockStarbase()")
     st = wait_comm_full(page, read_pause_s=2.4)
-    # Walk through Laleel's opening questions (Syncs clock to AY 51725, explains Twin Rift, Melnorme & Planet VI)
     for _ in range(4):
         if not st.get("inComm") or not st.get("responses"):
             break
-        # Avoid clicking goodbye early
         resps = st["responses"]
         pick = next(
             (i for i, r in enumerate(resps) if not any(k in r.lower() for k in ("goodbye", "farewell", "leave", "depart", "later"))),
@@ -834,12 +847,20 @@ def ep1_s2_lantern(page, port, rec):
         st = choose_full(page, pick, read_pause_s=2.2)
     exit_comm_naturally(page, max_s=60.0)
     wait_for(page, "s => s.inStarbase === true && !s.inComm", 25000)
-    time.sleep(1.8)
+    time.sleep(1.4)
+
+    # Peek at Outfit Flagship (DOWN x1 + SELECT) to showcase cracked Precursor bays & 1,500 RU repair!
+    pulse(page, "DOWN", 1, 200)
+    pulse(page, "SELECT", 1, 260)
+    time.sleep(3.6)
+    pulse(page, "CANCEL", 1, 240)
+    time.sleep(0.8)
+    pulse(page, "UP", 1, 200)
+    time.sleep(0.5)
 
     # Inside Lantern Waystation menu -> TALK TO COMMANDER (Caretaker Laleel Hub + Gossip!)
     pulse(page, "SELECT", 1, 240)
     st = wait_comm_full(page, read_pause_s=2.2)
-    # Ask about Refinery / Fuel converter & drift news + Laleel's per-faction gossip!
     pick_matching(page, ["refinery", "fuel", "lantern", "mineral", "what happened"], fallback_idx=0)
     ask_gossip_topics(page, count=2)
     exit_comm_naturally(page)
@@ -1055,6 +1076,100 @@ def ep2_s5_trails(page, port, rec):
     time.sleep(1.2)
 
 
+def ep2_s6_wonders(page, port, rec):
+    """Page 4 Archives Log Reader, Prism-Diamond & Obsidian Black World Surface Storms & Fresh Chassis Clearing Cracks."""
+    log("=== EP2 S6: Archives Reader, Diamond & Obsidian Black Storms & Fresh Chassis ===")
+    layout = boot_engine(page, port, chapter=2, skip_intro=True, enter_ip=False)
+    page.evaluate("() => window.__uqmTest.setResources(5000, 12000)")
+    page.evaluate("() => window.__uqmTest.completeAllTrails(1)")
+    page.evaluate("() => window.__uqmTest.unlockChassis(1)")
+    rec.start(page, layout)
+    time.sleep(0.8)
+
+    # 1. Open StarMap -> F-key Journal -> Page 4 (4:ARCHIVES) populated with Concord logs!
+    pulse(page, "SELECT", 1, 240)
+    time.sleep(0.8)
+    page.evaluate("() => window.__uqmTest.starmapAction(5, 0)")
+    time.sleep(0.6)
+    page.evaluate("() => window.__uqmTest.starmapAction(9, 3)")
+    time.sleep(3.5)
+    pulse(page, "DOWN", 1, 220)
+    time.sleep(3.2)
+    page.evaluate("() => window.__uqmTest.starmapAction(5, 0)")
+    time.sleep(0.5)
+    pulse(page, "CANCEL", 1, 240)
+    time.sleep(0.6)
+    # Exit SolarSys menu to IP flight
+    pulse(page, "DOWN", 3, 180)
+    pulse(page, "SELECT", 1, 240)
+    time.sleep(0.6)
+
+    def showcase_wonder_landing(kind: str):
+        expect_star = "Braidstar" if kind == "diamond" else "Redwhisper"
+        if kind == "diamond":
+            page.evaluate("() => { window.__uqmTest.warpDiamondStar(0).catch(() => {}); }")
+        else:
+            page.evaluate("() => { window.__uqmTest.warpBlackStar(0).catch(() => {}); }")
+        t0 = time.time()
+        while time.time() - t0 < 25.0:
+            st = get_st(page)
+            if st.get("activeInterlude", 0) > 0:
+                pulse(page, "CANCEL", 1, 200)
+                page.keyboard.press("Escape")
+                time.sleep(0.5)
+                continue
+            if expect_star in (st.get("starName") or "") and st.get("inIpFlight") and st.get("planetCount", 0) > 0:
+                time.sleep(1.2)
+                if get_st(page).get("activeInterlude", 0) == 0:
+                    break
+            time.sleep(0.3)
+        page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+        wait_for(page, "s => s.inOrbit === true", 12000)
+        time.sleep(1.5)
+        pulse(page, "SELECT", 1, 280)  # Enter SCAN
+        time.sleep(2.4)
+        pulse(page, "DOWN", 1, 220)    # AUTOSCAN -> DISPATCH
+        pulse(page, "SELECT", 1, 280)  # Landing site
+        time.sleep(0.5)
+        pulse(page, "SELECT", 1, 280)  # Launch lander
+        wait_for(page, "s => s.inLander === true", 15000)
+        time.sleep(1.5)
+        # Drive briefly so viewers see world-locked crystal facets / obsidian fissures scroll!
+        page.keyboard.down("ArrowUp")
+        time.sleep(1.4)
+        page.keyboard.up("ArrowUp")
+        time.sleep(1.4)
+        if get_st(page).get("inLander"):
+            page.evaluate("() => window.__uqmTest.landerTakeoff()")
+            wait_for(page, "s => s.inLander === false", 15000)
+        time.sleep(0.8)
+        exit_orbit_to_ip(page)
+        time.sleep(0.6)
+
+    # 2. Prism-Diamond World #0 (Theta Braidstar) — Prismatic Refraction Storm!
+    log("  Landing on Prism-Diamond World #0 (Prismatic Refraction Storm)...")
+    showcase_wonder_landing("diamond")
+
+    # 3. Obsidian Black World #0 (Gamma Redwhisper) — Violet-Gold Void-Rift Gravity Fissures!
+    log("  Landing on Obsidian Black World #0 (Obsidian Void-Rift Fissures)...")
+    showcase_wonder_landing("black")
+
+    # 4. Return to The Lantern -> Flagship Hull Bay -> Build Wraith-Drifter (clears all 11 HUD cracks live!)
+    log("  Returning to The Lantern -> Commissioning Wraith-Drifter (fresh spine clears cracked bays)...")
+    warp_plot(page, 1, watch_auto_interlude=False)
+    page.evaluate("() => window.__uqmTest.dockStarbase()")
+    wait_for(page, "s => s.inStarbase === true && !s.inComm", 20000)
+    time.sleep(1.0)
+    pulse(page, "SELECT", 1, 240)  # Talk to Commander Laleel
+    wait_comm_full(page, read_pause_s=1.8)
+    ok, _ = pick_matching(page, ["flagship hull bay"], fallback_idx=None, read_pause_s=2.0)
+    if ok:
+        pick_matching(page, ["wraith-drifter"], fallback_idx=None, read_pause_s=2.8)
+        pick_matching(page, ["return to caretaker"], fallback_idx=-1, read_pause_s=1.4)
+    exit_comm_naturally(page)
+    time.sleep(2.0)
+
+
 # =============================================================================
 # EPISODE 3 — ABOVE & BETWEEN (QuasiSpace/Arilou, Lattice, Orz, Taalo/Penitents, Cunning, Combat)
 # =============================================================================
@@ -1067,17 +1182,20 @@ def ep3_s1_quasispace(page, port, rec):
     time.sleep(0.8)
 
     watch_interlude_full(page, 3)
+    time.sleep(1.5)
 
     # Fly live in emerald QuasiSpace straight into Falayalaralfali (6134, 5900)!
     log("  Entering emerald QuasiSpace south of Falayalaralfali...")
-    page.evaluate("() => window.__uqmTest.warpStar(6134, 5884, 1)")
-    wait_for(page, "s => s.inQuasiSpace === true", 15000)
+    page.evaluate("() => { window.__uqmTest.warpStar(6134, 5884, 1).catch(() => {}); }")
+    wait_for(page, "s => s.inQuasiSpace === true", 20000)
+    log("  Inside emerald QuasiSpace! Flying north into Falayalaralfali...")
     time.sleep(2.5)
     page.keyboard.down("ArrowUp")
     try:
-        wait_for(page, "s => s.inEncounter || s.inComm", 15000)
+        wait_for(page, "s => s.inEncounter || s.inComm", 20000)
     finally:
         page.keyboard.up("ArrowUp")
+    log("  Falayalaralfali Arilou comm active!")
 
     st = wait_comm_full(page, read_pause_s=2.2)
     # First-meet response -> main Arilou Home menu
@@ -1320,9 +1438,18 @@ def ep4_s3_vaelorr(page, port, rec):
     time.sleep(0.8)
 
     watch_interlude_full(page, 5)
+    time.sleep(1.5)
 
     log("  Hailing Archon Vael-Orr in Under-Space Amber Sanctuary...")
-    page.evaluate("() => window.__uqmTest.hailPrecursor()")
+    page.evaluate("() => { window.__uqmTest.hailPrecursor().catch(() => {}); }")
+    t_wait = time.time()
+    while time.time() - t_wait < 6.0:
+        if get_st(page).get("inComm"):
+            break
+        time.sleep(0.3)
+    if not get_st(page).get("inComm"):
+        log("  Retrying hailPrecursor after post-interlude settle...")
+        page.evaluate("() => { window.__uqmTest.hailPrecursor().catch(() => {}); }")
     st_v = wait_comm_full(page, read_pause_s=2.4)
     pick_matching(page, ["precursor", "hinge", "stillness", "why", "250", "origin"], fallback_idx=0)
     pick_matching(page, ["anchor", "accord", "heart", "tether", "how", "mirror"], fallback_idx=1 if len(st_v.get("responses") or []) > 1 else 0)
@@ -1481,15 +1608,16 @@ def ep5_s5_ending_static(page, port, rec):
 SCENES: dict[str, tuple[str, str, callable]] = {
     # Episode 1
     "ep1_s1_intro": ("PROLOGUE — THE CRATERIS TWIN RIFT", "Five Earth Years After the Sa-Matra · Opening Intro Cutscene & Original Score", ep1_s1_intro),
-    "ep1_s2_lantern": ("THE LANTERN WAYSTATION", "Day-1 StarMap (Hushed Cunning) · LRS Scanner · F Log · Caretaker Laleel (AY 51725)", ep1_s2_lantern),
+    "ep1_s2_lantern": ("THE LANTERN WAYSTATION", "Sapphire Lantern Prime · Blank 4-Page Journal · Cryptic Laleel (AY 51725) · Cracked Bays", ep1_s2_lantern),
     "ep1_s3_clench": ("INTERLUDE I & QUIET RIM", "The Stillness Frontier · Scout Clench's Stowaway Pod · Mirror Clue #1 & Gossip", ep1_s3_clench),
-    "ep1_s4_krell": ("TRADER KRELL & THE DEEP RIM", "Melnorme Directorate · 360° Ship Blueprints · Drift Rumor Market & Gossip", ep1_s4_krell),
+    "ep1_s4_krell": ("TRADER KRELL & THE DEEP RIM", "Melnorme Directorate · Sealed Ship Blueprints · Drift Rumor Market & Gossip", ep1_s4_krell),
     # Episode 2
     "ep2_s1_krag": ("INTERLUDE II & FACTOR KRAG", "The Siphon Conspiracy · Korrak Prime Docks · Mineral Barter & Audit Truth", ep2_s1_krag),
     "ep2_s2_static": ("THE STATIC CULT LULLABY", "Peacefully Decoding the White-Noise Jammer · Three Centuries Since the First Hush", ep2_s2_static),
     "ep2_s3_veshari": ("THE VESHARI BELL-SPIRE", "Cantor Sola · The Broken Tuning Matrix · Harmony Against the Frost", ep2_s3_veshari),
     "ep2_s4_vance": ("CHIEF VANCE & ANDROSYNTH ECHOES", "Abyssal Siphon Black Boxes · Professor Halvorsen · The First-Hush Watch-Skiff Secret", ep2_s4_vance),
     "ep2_s5_trails": ("FRONTIER LORE TRAILS", "Gamma Braidstar (Fifth Lamp) · Brightdoor (Crashed Skiff + Scout Lira) · Beta Blueflash (Clue #4)", ep2_s5_trails),
+    "ep2_s6_wonders": ("RARE WONDERS & ARCHIVES READER", "Page 4 Archives Log Reader · Prism-Diamond & Obsidian Black Storms · Fresh Chassis Spine", ep2_s6_wonders),
     # Episode 3
     "ep3_s1_quasispace": ("INTERLUDE III & FALAYALARALFALI", "The Amber Graveyard · Live Emerald QuasiSpace Flight · The Arilou Watchers", ep3_s1_quasispace),
     "ep3_s2_lattice_orz": ("LATTICE ARCHITECTS & THE ORZ", "Awakening Delta Lattice · Alpha Ephemeris · The Orz 'Double Camper' Paradox", ep3_s2_lattice_orz),
@@ -1513,14 +1641,14 @@ EPISODES: dict[int, dict] = {
     1: {
         "slug": "Ep1_Through_the_Pale_Door",
         "title": "EPISODE 1 — THROUGH THE PALE DOOR",
-        "subtitle": "Opening Cutscene · Caretaker Laleel (AY 51725) · Scout Clench · Trader Krell & Rumor Market",
+        "subtitle": "Opening Cutscene · Sapphire Lantern Prime · Cryptic Laleel & Cracked Bays · Clench · Trader Krell",
         "scenes": ["ep1_s1_intro", "ep1_s2_lantern", "ep1_s3_clench", "ep1_s4_krell"],
     },
     2: {
         "slug": "Ep2_The_Siphon_and_the_Frontier",
         "title": "EPISODE 2 — THE SIPHON & THE FRONTIER",
-        "subtitle": "Factor Krag · Static Cult Jammer · Cantor Sola · Chief Vance · Frontier Lore Trails",
-        "scenes": ["ep2_s1_krag", "ep2_s2_static", "ep2_s3_veshari", "ep2_s4_vance", "ep2_s5_trails"],
+        "subtitle": "Factor Krag · Static Cult · Cantor Sola · Chief Vance · Lore Trails · Diamond & Black World Storms",
+        "scenes": ["ep2_s1_krag", "ep2_s2_static", "ep2_s3_veshari", "ep2_s4_vance", "ep2_s5_trails", "ep2_s6_wonders"],
     },
     3: {
         "slug": "Ep3_Above_and_Between",
@@ -1564,7 +1692,7 @@ def make_slate_mp4(tag_id: str, header: str, title: str, subtitle: str, out_path
     d.text((W // 2, 305), header, font=f_tag, fill=(98, 223, 208), anchor="mm")
     d.text((W // 2, 430), title, font=f_t, fill=(255, 255, 255), anchor="mm")
     d.text((W // 2, 520), subtitle, font=f_s, fill=(244, 198, 92), anchor="mm")
-    d.text((W // 2, 690), "FULL-STORY LIVE GAMEPLAY · 30 FPS MEGAMOD HD · ORIGINAL SCORE & 19 NEURAL AI VOICES", font=f_f, fill=(148, 163, 184), anchor="mm")
+    d.text((W // 2, 690), "FULL-STORY LIVE GAMEPLAY · 30 FPS MEGAMOD HD · ORIGINAL SCORE & 100% VOICED 19-RACE AI PACK", font=f_f, fill=(148, 163, 184), anchor="mm")
     png_p = SLATES_DIR / f"{tag_id}.png"
     im.save(png_p)
     subprocess.run(
@@ -1583,7 +1711,7 @@ def make_slate_mp4(tag_id: str, header: str, title: str, subtitle: str, out_path
 
 def episode_output_path(ep_num: int) -> Path:
     slug = EPISODES[ep_num]["slug"]
-    return Path(f"/tmp/Pale_Door_v0_27_2_{slug}_{DATE_STAMP}.mp4")
+    return Path(f"/tmp/Pale_Door_v0_30_{slug}_{DATE_STAMP}.mp4")
 
 
 def stitch_episode(ep_num: int) -> tuple[Path, dict]:
@@ -1592,7 +1720,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
     ep_slate = SLATES_DIR / f"ep_{ep_num}_title.mp4"
     make_slate_mp4(
         f"ep_{ep_num}_title",
-        f"UQM: BEYOND THE PALE DOOR  ·  V0.27.2  ·  FULL-STORY SERIES ({ep_num}/5)",
+        f"UQM: BEYOND THE PALE DOOR  ·  V0.30  ·  FULL-STORY SERIES ({ep_num}/5)",
         ep["title"],
         ep["subtitle"],
         ep_slate,
@@ -1605,7 +1733,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
         sc_slate = SLATES_DIR / f"scene_{sid}.mp4"
         make_slate_mp4(
             f"scene_{sid}",
-            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.27.2  ·  MEGAMOD HD",
+            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.30  ·  MEGAMOD HD",
             title,
             sub,
             sc_slate,

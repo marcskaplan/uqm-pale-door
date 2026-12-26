@@ -320,57 +320,18 @@ GenerateTexturedMoons (SOLARSYS_STATE *system, PLANET_DESC *planet)
 
 			pSolarSysState->pOrbitalDesc = pMoonDesc;
 
+			/* Beyond the Pale Door: SOL_DEFINED is The Lantern Sanctuary, NOT Sol.
+			 * Render all Lantern moons procedurally from their Pale Drift data_index
+			 * (e.g. Pellucid Lantern Tether, Cyanic/Azure/Emerald Drifter's Veil moons)
+			 * so orbital sprites match scan/surface topography 1:1 in SD and HD. */
 			if (CurStarDescPtr->Index == SOL_DEFINED)
-			{	// png defined moons in Sol
+			{
 				COUNT curr_planet_index =
 						planetIndex (pSolarSysState, planet);
-
-				switch (curr_planet_index)
-				{
-					case 2:	// EARTH
-						if (i == 1)
-						{	// LUNA
-							maskAnim = IP_LUNA_MASK_ANIM;
-							planetInfo->RotationPeriod = 240 * 29;
-						}
-						break;
-					case 4:	// JUPITER
-						switch (i)
-						{
-							case 0: // IO
-								maskAnim = IP_IO_MASK_ANIM;
-								planetInfo->RotationPeriod = 390;
-								break;
-							case 1: // EUROPA
-								maskAnim = IP_EUROPA_MASK_ANIM;
-								planetInfo->RotationPeriod = 840;
-								break;
-							case 2: // GANYMEDE
-								maskAnim = IP_GANYMEDE_MASK_ANIM;
-								planetInfo->RotationPeriod = 1728;
-								break;
-							case 3: // CALLISTO
-								maskAnim = IP_CALLISTO_MASK_ANIM;
-								planetInfo->RotationPeriod = 4008;
-								break;
-						}
-						break;
-					case 5:	// SATURN
-						// TITAN
-						maskAnim = IP_TITAN_MASK_ANIM;
-						planetInfo->RotationPeriod = 3816;
-						break;
-					case 7:	// NEPTUNE
-						// TRITON
-						maskAnim = IP_TRITON_MASK_ANIM;
-						planetInfo->RotationPeriod = 4300;
-						break;
-					case 8:	// PLUTO
-						// CHARON
-						maskAnim = IP_CHARON_MASK_ANIM;
-						planetInfo->RotationPeriod = 6.4 * EARTH_HOURS;
-						break;
-				}
+				if (curr_planet_index == 2 && i == 1)
+					planetInfo->RotationPeriod = 600;
+				else
+					planetInfo->RotationPeriod = 840;
 			}
 
 			MoonDiameter = pMoonDesc->data_index > LAST_SMALL_ROCKY_WORLD ?
@@ -680,56 +641,37 @@ GenerateTexturedPlanets (void)
 		
 		// BW : precompute the generated texture to display it in IP
 		pSolarSysState->pOrbitalDesc = pCurDesc;
+		/* Beyond the Pale Door: SOL_DEFINED is The Lantern Sanctuary (6 alien Pale Drift
+		 * worlds — Shards of Falay, Beacon Hollow, Lantern Prime [Sapphire], Drifter's Veil
+		 * [Cyan Gas Giant], Still Deep [Magnetic], Quiet Rim [Fluorescent]). Never paint
+		 * vanilla Sol/Earth masks onto them; match gensol.c axial tilt & rotation 1:1. */
 		if (CurStarDescPtr->Index == SOL_DEFINED)
 		{
 			switch (i)
 			{
-			case 0: /* MERCURY */
-				maskanim = IP_MERCURY_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 3;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod =
-						59 * 240;
+			case 0: /* Shards of Falay (SHATTERED_WORLD) */
+				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 14;
+				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 310;
 				break;
-			case 1: /* VENUS */
-				maskanim = IP_VENUS_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 177;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod =
-						243 * 240;
+			case 1: /* Beacon Hollow (OPALESCENT_WORLD) */
+				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 19;
+				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 220;
 				break;
-			case 2: // EARTH
-				maskanim = EARTH_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 23;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 240;
+			case 2: /* Lantern Prime (SAPPHIRE_WORLD) */
+				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 16;
+				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 210;
 				break;
-			case 3: // MARS
-				maskanim = IP_MARS_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 24;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 246;
+			case 3: /* Drifter's Veil (CYA_GAS_GIANT) */
+				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 12;
+				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 110;
 				break;
-			case 4: /* JUPITER */
-				maskanim = IP_JUPITER_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 3;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 98;
+			case 4: /* Still Deep (MAGNETIC_WORLD) */
+				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 44;
+				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 480;
 				break;
-			case 5: /* SATURN */
-				maskanim = IP_SATURN_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 27;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 102;
-				break;
-			case 6: /* URANUS */
-				maskanim = IP_URANUS_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 98;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 172;
-				break;
-			case 7: /* NEPTUNE */
-				maskanim = IP_NEPTUNE_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 30;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 182;
-				break;
-			case 8: /* PLUTO */
-				maskanim = IP_PLUTO_MASK_ANIM;
-				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 119;
-				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 1533;
+			case 5: /* Quiet Rim (FLUORESCENT_WORLD) */
+				pSolarSysState->SysInfo.PlanetInfo.AxialTilt = 78;
+				pSolarSysState->SysInfo.PlanetInfo.RotationPeriod = 920;
 				break;
 			}
 		}
