@@ -889,7 +889,7 @@ PrecursorChordMenu (RESPONSE_REF R)
 		PD16_SET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK, 1);
 		DrawSISMessage ("STILLNESS CHORD: REMEMBRANCE");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_chord_rem.ogg",
-				"A Chord of Remembrance -- every dimmed star, every lost skiff in the Amber Graveyard, and every Requiem carried home braided into the hinge so nothing is ever erased again. I will hold that harmony beside your keel when you reach 500.0 by 615.0.");
+				"A Chord of Remembrance -- every dimmed star, every lost skiff in the amber dark, and every song carried home braided into the lock so nothing is ever erased again. I will hold that harmony beside your keel when you reach the True Threshold Heart.");
 	}
 	else if (R == PD16_R_VAELORR_CHORD_APOL)
 	{
@@ -922,8 +922,8 @@ PrecursorDialogue (RESPONSE_REF R)
 {
 	static char lblRefl[] = "Share an ordinary memory from the bright side of the Pale Door...";
 	static char lblChord[] = "Shape the final Stillness Chord we will sing at the Heart...";
-	static char lblTrail2[] = "Give Archon Vael-Orr Field Engineer Orin's four Survey Diaries (Trail 2).";
-	static char lblTrail4[] = "Entrust the Hollowed Child's four letters to Archon Vael-Orr (Trail 4).";
+	static char lblTrail2[] = "I found four tea-stained notebooks signed by Field Engineer Orin.";
+	static char lblTrail4[] = "Entrust the Hollowed child's four folded letters to Archon Vael-Orr.";
 
 	if (PLAYER_SAID (R, what_about_history))
 	{
@@ -950,10 +950,10 @@ PrecursorDialogue (RESPONSE_REF R)
 		UNICODE detail[384];
 		NPCPhrase (ABOUT_FUTURE);
 		snprintf (detail, sizeof detail,
-				"\nStatus of the Accord -- Taalo Shield: %s, Ur-Quan Reunion: %s, Mirror Wingman: %s.\nApproach the True Threshold Heart (500.0 : 615.0) and speak the Precursor Accord to heal the Pale Door cleanly!",
-				PD8_HAS (PD11_TAALO_MET) ? "ATTUNED" : "UNFOUND (Eta Ephemeris)",
-				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "REUNITED!" : "STILL IN PENANCE",
-				PD8_HAS (PD11_MIRROR_ALLIED) ? "SYNCHRONIZED!" : "UNRESOLVED");
+				"\nThe Accord's threads -- Taalo Stone: %s | Ur-Quan Peace: %s | Mirror Wingman: %s.",
+				PD8_HAS (PD11_TAALO_MET) ? "ATTUNED" : "UNFOUND",
+				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "REUNITED" : "STILL IN PENANCE",
+				PD8_HAS (PD11_MIRROR_ALLIED) ? "SYNCHRONIZED" : "UNRESOLVED");
 		SpliceTrack (NULL, detail, NULL, NULL);
 		DISABLE_PHRASE (what_about_future);
 	}
@@ -973,7 +973,7 @@ PrecursorDialogue (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 2500);
 		DrawSISMessage ("ORIN'S DIARIES DELIVERED (+2500 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_trail2_orin.ogg",
-				"Wait -- those four logs are Field Engineer Orin's hand! My stubborn, tea-stained chief surveyor hid his diaries across Gamma Aegis, Longreach, Motesong, and Theta Threshold before we stepped down into the amber! He really wrote that he bet me a copper kettle somebody would come knocking... Oh, Captain, take 2,500 RU from my survey vault and my deepest gratitude. You just brought my oldest friend's voice back through two hundred and fifty thousand years.");
+				"Wait -- those four logs are Field Engineer Orin's hand! My stubborn, tea-stained chief surveyor hid his diaries across four rim worlds before we stepped down into the amber. He really wrote that he bet me a copper kettle somebody would come knocking... Please, accept the refined lattice from my survey vault. You just brought my oldest friend's voice back across quarter of a million years.");
 	}
 	else if (R == PD16_R_VAELORR_TRAIL4)
 	{
@@ -981,7 +981,7 @@ PrecursorDialogue (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 1800);
 		DrawSISMessage ("HOLLOWED LETTERS KEPT (+1800 RU, -1 ECHO)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_trail4_child.ogg",
-				"Four folded letters from a child who kept whispering bedtime stories to a dimmed sun so the frost would not take her little brother's name... Lay them right here on my golden astrolabe, Captain. If I walk back into TrueSpace under the Accord, I will read those pages aloud to every bright star we pass. Your ship's Echo softens by one, and 1,800 RU of amber lattice is yours.");
+				"Four folded letters from a child who kept whispering bedtime stories to a dimmed sun so the frost would not take her little brother's name... Lay them right here on my golden astrolabe. If I walk back beneath bright stars, I will read those pages aloud to every sky we pass. Let my vault's amber calm quiet your hull.");
 	}
 
 	if (PD15_IsTrailComplete (2) && !PD16_HAS (PD16_TRAIL2_VAELORR))

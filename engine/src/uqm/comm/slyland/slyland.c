@@ -262,7 +262,7 @@ TallyAuditMenu (RESPONSE_REF R)
 		setSegue (Segue_peace);
 		DrawSISMessage ("CONCORD BEACON! +1200 RU, -1 STRAIN");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/tally_beacon_rebate.ogg",
-				"Clicking brass fanfare! Your verified Concord of Five Lamps dossier qualifies your vessel for our five-thousand-year Good-Citizen Rebate! Dispensing one thousand two hundred RU, activating our Concord Transit Beacon to soothe one point of Rift Strain, and stamping your keel in gold ink!");
+				"Clicking brass fanfare! Your verified Concord of Five Lamps dossier qualifies your vessel for our five-thousand-year Good-Citizen Rebate! Dispensing harbor credit, activating our Concord Transit Beacon to calm the lanes ahead, and stamping your keel in gold ink!");
 	}
 	else if (R == TALLY_R_PAY_TARIFF)
 	{

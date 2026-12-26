@@ -414,6 +414,7 @@ refresh_json_snapshot (void)
 			"\"totalMass\":%u,\"bioMass\":%u,\"landerBio\":%u,\"landerMineral\":%u,"
 			"\"hasRefinery\":%s,\"dynamoCount\":%d,"
 			"\"amBombCount\":%d,\"pd5Flags\":%u,\"pd8Flags\":%u,\"commRace\":%d,"
+			"\"damagedSlotMask\":%u,\"damagedSlotCount\":%d,"
 			"\"weapons\":[%d,%d,%d,%d],\"cargo\":[",
 			++g_tick, doneSeq, act,
 			inHyperSpace () ? "true" : "false",
@@ -493,6 +494,8 @@ refresh_json_snapshot (void)
 			(unsigned)GET_GAME_STATE (RESERVED),
 			(unsigned)GET_GAME_STATE (PD8_FLAGS),
 			g_comm_race,
+			(unsigned)PD16_GET_DAMAGED_SLOTS (),
+			PD16_GetDamagedSlotCount (),
 			(int)GLOBAL_SIS (ModuleSlots[15]),
 			(int)GLOBAL_SIS (ModuleSlots[14]),
 			(int)GLOBAL_SIS (ModuleSlots[13]),

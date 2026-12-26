@@ -1,8 +1,7 @@
 #(WHY_YOU_HERE_1)	chmmr-000.ogg
-We are the Lattice Architects -- distant kin of the Chmmr who helped the
-Alliance build <% state.sis.getShipName() %> on a Precursor hull fitted
-with ancient relics. Orbit any TWO Precursor Rainbow Beacon worlds to
-sync the Twin Lattice, and we shall awaken to fuse your Harmonic Core!
+We are the Lattice Architects -- distant kin of the Chmmr who helped shape <% state.sis.getShipName() %> from salvaged
+Precursor ribs. Our crystal shell sleeps until two singing Rainbow Beacons answer one another across the
+rim; carry their twin resonance back to Delta Lattice, and we shall wake.
 
 #(WHY_YOU_HERE_2)	chmmr-001.ogg
 Your hull exhibits eleven point four percent less structural wobble than our last orbital estimate
@@ -54,12 +53,12 @@ No genuinely panicked pilot could stumble onto an exact temporal Mirror sighting
 could he?
 
 #(what_if_more_energy)
-What if we bring Twin Precursor Rainbow Beacon harmonics to unlock your stasis shell?
+Is there a harmonic key out in the Drift that could wake your stasis shell?
 
 #(DANGER_TO_US)	chmmr-007.ogg
-TWIN PRECURSOR RAINBOW BEACONS! YES -- ORBIT ANY TWO RAINBOW BEACON
-WORLDS ACROSS THE PALE DRIFT TO CAPTURE THEIR RESONANT HARMONICS, THEN
-RETURN TO DELTA LATTICE AND OUR STASIS SHELL WILL SHATTER AUTOMATICALLY!
+TWIN RAINBOW HARMONICS... YES. Visit two of the painted Precursor worlds that still sing in this frontier,
+let your sensors drink their twin chord, and return to Delta Lattice.
+Our crystal shell will open like frost at dawn.
 
 #(need_advice)
 Give us your counsel on sealing the Threshold and stopping the Stillness.
@@ -74,9 +73,9 @@ stone.
 How can we seal the Threshold and push back the Voice of Below?
 
 #(DEFEAT_LIKE_SO)	chmmr-009.ogg
-Step one: Shatter Abyssal Tethers Alpha (576.0 : 442.0), Beta (424.0 : 448.0),
-and Gamma (500.0 : 390.0) inside Under-Space. Step two: Fly directly into
-The True Threshold Heart at 500.0 : 615.0 with your Fused Harmonic Core!
+Three dark tethers pin the deep chamber below --
+sever their tension before carrying your fused crystal to the True Threshold Heart.
+Your star charts will mark their resonance the moment you cross beneath the floor.
 
 #(what_about_tpet)
 We recovered an awakened Echo Translator from the Static Cultists -- it carries ancient Dnyarri resonance.

@@ -333,7 +333,7 @@ PD16_INTERACTIVE_CLIPS = [
     (
         "pkunk",
         "vaelorr_chord_rem.ogg",
-        "A Chord of Remembrance -- every dimmed star, every lost skiff in the Amber Graveyard, and every Requiem carried home braided into the hinge so nothing is ever erased again. I will hold that harmony beside your keel when you reach 500.0 by 615.0.",
+        "A Chord of Remembrance -- every dimmed star, every lost skiff in the amber dark, and every song carried home braided into the lock so nothing is ever erased again. I will hold that harmony beside your keel when you reach the True Threshold Heart.",
     ),
     (
         "pkunk",
@@ -349,19 +349,19 @@ PD16_INTERACTIVE_CLIPS = [
     (
         "pkunk",
         "vaelorr_trail2_orin.ogg",
-        "Wait -- those four logs are Field Engineer Orin's hand! My stubborn, tea-stained chief surveyor hid his diaries across Gamma Aegis, Longreach, Motesong, and Theta Threshold before we stepped down into the amber! He really wrote that he bet me a copper kettle somebody would come knocking... Oh, Captain, take 2,500 RU from my survey vault and my deepest gratitude. You just brought my oldest friend's voice back through two hundred and fifty thousand years.",
+        "Wait -- those four logs are Field Engineer Orin's hand! My stubborn, tea-stained chief surveyor hid his diaries across four rim worlds before we stepped down into the amber. He really wrote that he bet me a copper kettle somebody would come knocking... Please, accept the refined lattice from my survey vault. You just brought my oldest friend's voice back across quarter of a million years.",
     ),
     # --- Archon Vael-Orr: Trail 4 Delivery (Hollowed Child's Letters) ---
     (
         "pkunk",
         "vaelorr_trail4_child.ogg",
-        "Four folded letters from a child who kept whispering bedtime stories to a dimmed sun so the frost would not take her little brother's name... Lay them right here on my golden astrolabe, Captain. If I walk back into TrueSpace under the Accord, I will read those pages aloud to every bright star we pass. Your ship's Echo softens by one, and 1,800 RU of amber lattice is yours.",
+        "Four folded letters from a child who kept whispering bedtime stories to a dimmed sun so the frost would not take her little brother's name... Lay them right here on my golden astrolabe. If I walk back beneath bright stars, I will read those pages aloud to every sky we pass. Let my vault's amber calm quiet your hull.",
     ),
     # --- Stone-Speaker Korrath: Post-Reunion Dialogue ---
     (
         "slylandro",
         "korrath_reunion_blessing.ogg",
-        "Our crystal dome still rings with Warden Kael's voice! Twenty thousand Earth years we waited to tell our green-armored brothers that we forgave them before the first shot ever fell. Take our Living Stone Blessing, Captain: 2,000 RU of pure resonant quartz, full hull tuning, and our promise that the Taalo Ark sails beside the Ur-Quan into whatever dawn you open!",
+        "Our crystal dome still rings with Warden Kael's voice! Twenty thousand Earth years we waited to tell our green-armored brothers that we forgave them before the first shot ever fell. Accept our Living Stone Blessing -- pure resonant quartz from our kilns, calm hull tuning, and our promise that the Taalo Ark sails beside the Ur-Quan into whatever dawn you open.",
     ),
     (
         "slylandro",
@@ -372,7 +372,7 @@ PD16_INTERACTIVE_CLIPS = [
     (
         "probe",
         "tally_beacon_rebate.ogg",
-        "Clicking brass fanfare! Your verified Concord of Five Lamps dossier qualifies your vessel for our five-thousand-year Good-Citizen Rebate! Dispensing one thousand two hundred RU, activating our Concord Transit Beacon to soothe one point of Rift Strain, and stamping your keel in gold ink!",
+        "Clicking brass fanfare! Your verified Concord of Five Lamps dossier qualifies your vessel for our five-thousand-year Good-Citizen Rebate! Dispensing harbor credit, activating our Concord Transit Beacon to calm the lanes ahead, and stamping your keel in gold ink!",
     ),
     (
         "probe",
@@ -388,46 +388,46 @@ PD16_INTERACTIVE_CLIPS = [
     (
         "druuge",
         "trail1_krag_truce.ogg",
-        "Hold everything -- where did you dig up all four unredacted Five-Lamp ledgers?! Look at page nine: the Veshari bells actually paid half my forebears' fuel debt during the Schism, and our barges hauled their bronze castings out of the frost! Fine, fine -- don't look so smug, Orion hero. Stamp my signature on a Korrak-Veshari Border Truce, take 1,800 RU in audit rebates, and haul this parchment to Cantor Sola before I change my mind!",
+        "Hold everything -- where did you dig up all four unredacted Five-Lamp ledgers?! Look at page nine: the Veshari bells actually paid half my forebears' fuel debt during the Schism, and our barges hauled their bronze castings out of the frost! Fine, fine -- wipe that smirk off your face. Stamp my signature on a Korrak-Veshari Border Truce, take your audit rebate, and haul this parchment to Cantor Sola before I change my mind!",
     ),
     (
         "utwig",
         "trail1_sola_truce.ogg",
-        "All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce?! For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Receive 1,800 RU and our harmonized gratitude -- the frontier border stands at peace!",
+        "All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce? For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Accept our treasury's gift and our harmonized gratitude -- the border stands at peace.",
     ),
     # --- Trail 3 Payoff: Penitent Deserter -> Warden Kael ---
     (
         "urquan",
         "trail3_kael_vorn.ogg",
-        "You followed Brother Vorn's trail across four star systems... and his refugee convoy survived? For three centuries our Iron Penitents marked Vorn as an oathbreaker who abandoned the cordon out of cowardice. To hear he spent his last fuel cells guiding stranded colonists safely past the frost to Emberheart... We misjudged a brave Ur-Quan. Take 2,000 RU from our armory and strike Vorn's shame from the ledger. Honor endures in mercy as much as iron.",
+        "You followed Brother Vorn's trail across four star systems... and his refugee convoy survived? For three centuries our Iron Penitents marked Vorn as an oathbreaker who abandoned the cordon out of cowardice. To hear he spent his last fuel cells guiding stranded colonists safely past the frost to Emberheart... We misjudged a brave Ur-Quan. Accept tribute from our armory and strike Vorn's shame from the ledger. Honor endures in mercy as much as iron.",
     ),
     # --- Trail 4 Payoff: Hollowed Child's Letters -> Root-Speaker Moss (MUST RHYME!) ---
     (
         "supox",
         "trail4_moss_child.ogg",
-        "Four folded pages from a darkened sky, where one small whisper kept the frost awry! Our Canopy drinks every word with grace, and plants her brother's name in sunlit space! Your hull's loud Echo softens down by one, and eighteen hundred RU shines like noon-day sun -- the Hollowed child shall never fade away, her story blooms in Cunning's glade today!",
+        "Four folded pages from a darkened sky, where one small whisper kept the frost awry! Our Canopy drinks every word with grace, and plants her brother's name in sunlit space! Your noisy hull grows gentler on the breeze, our amber sap shines bright beneath the trees -- the Hollowed child shall never fade away, her story blooms in Cunning's glade today!",
     ),
     # --- Trail 5 Payoff: Watchman's Notes -> Caretaker Laleel ---
     (
         "arilou",
         "trail5_laleel_44null.ogg",
-        "Oh... you found all four of my old watchman logs, including young Scout Lira's note inside the skiff at Brightdoor. Yes, Captain -- Order 44-Null was mine. Three centuries ago I turned the Lantern coils down when the First Hush swept past because I was terrified that lighting the whole porch would draw whatever sleeps Below straight onto our doorstep. Lira was braver than her old warden. Thank you for telling me gently... Take 2,000 RU from my private stores, and let us keep the porch light honest from now on.",
+        "Oh... you found all four of my old watchman logs, including young Scout Lira's note inside the skiff at Brightdoor. Yes -- Order 44-Null was mine. Three centuries ago I turned the Lantern coils down when the First Hush swept past because I was terrified that lighting the whole porch would draw whatever sleeps *below* straight onto our doorstep. Lira was braver than her old warden. Thank you for telling me gently... let my private stores ease your hull, and let us keep the porch light honest from now on.",
     ),
     # --- Pillar 2: Living Encounter 1 — THE HOLLOWED (dimmed star survivors) ---
     (
         "syreen",
         "hollowed_intro.ogg",
-        "Whisper-band hail, quiet keel... do not raise your floodlights! We are the Hollowed -- forty-two border families living dark beneath this frosted sun since the First Hush. Our stoves run on cold-coil embers so the Stillness sails over our domes. Will you leave our refuge hidden, share fifteen units of fuel for our Requiem archive, or ferry our children out to The Lantern?",
+        "Whisper-band hail, quiet keel... do not raise your floodlights! We are the Hollowed -- forty-two border families living dark beneath this frosted sun since the First Hush. Our stoves run on cold-coil embers so the Stillness sails over our domes. Will you leave our refuge hidden, share reactor fuel for our winter greenhouses, or ferry our children out to The Lantern?",
     ),
     (
         "syreen",
         "hollowed_hidden.ogg",
-        "Bless your gentle helm, Captain. We are scrubbing our beacon from your public charts and transmitting our secret quiet-lane bearings -- your Echo softens by one, and our children will sleep undisturbed beneath the frost tonight.",
+        "Bless your gentle helm. We are scrubbing our beacon from public charts and transmitting our quiet-lane bearings so your hull slips softer through the cold -- our children will sleep undisturbed beneath the frost tonight.",
     ),
     (
         "syreen",
         "hollowed_supply.ogg",
-        "Fifteen units of warm reactor fuel... enough to keep our hydroponics glowing for three whole winters! In return, take the uncorrupted Black-Box Requiem our elders recorded the night this sun dimmed, plus 900 RU in hand-polished drift crystals. Carry our star's true name to the bright sky!",
+        "Warm reactor fuel -- enough to keep our hydroponics glowing for three whole winters! In return, take the uncorrupted Black-Box Requiem our elders recorded the night this sun dimmed, along with our hand-polished drift crystals. Carry our star's true name to the bright sky!",
     ),
     (
         "syreen",
@@ -437,7 +437,7 @@ PD16_INTERACTIVE_CLIPS = [
     (
         "arilou",
         "laleel_hollowed_ack.ogg",
-        "Goodness gracious -- forty-two Hollowed families stepping off your boarding ramp with copper kettles and frost-pressed wildflower jars! We have already opened Bay Four, warmed the tea boilers, and turned the nursery lamps all the way up. Take 2,200 RU for the fuel and kindness, Captain -- The Lantern feels like a real home again!",
+        "Goodness gracious -- forty-two Hollowed families stepping off your boarding ramp with copper kettles and frost-pressed wildflower jars! We have already opened Bay Four, warmed the tea boilers, and turned the nursery lamps all the way up. Let our dockyard settle your fuel and kindness in full -- The Lantern feels like a real home again!",
     ),
     # --- Pillar 2: Living Encounter 2 — KESH SALVAGE CLANS (Salvage Captain Rask) ---
     (

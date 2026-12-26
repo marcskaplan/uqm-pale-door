@@ -996,6 +996,8 @@ START_GAME_STATE
 	ADD_GAME_STATE (PD15_GOSSIP_HI, 24)
 	/* Pale Drift v0.28 Echoes of the Frontier: Trail Payoffs, Hollowed, Kesh, Vael-Orr & Bosses (rev 12) */
 	ADD_GAME_STATE (PD16_FLAGS, 32)
+	/* Pale Drift v0.28.1 Rift-Damaged Flagship Module Bays bitmask (16 bays, rev 13) */
+	ADD_GAME_STATE (PD16_DAMAGED_SLOTS, 16)
 
 	/* end rev 5, MegaMod v0.8.4 */
 
@@ -1531,6 +1533,18 @@ extern BOOLEAN g_pd14_just_freed_mycelid;
 /* Active Under-Space Tether boss mechanic ID (0=none, 1=Alpha, 2=Beta, 3=Gamma) */
 extern int PD16_GetActiveTetherBossId (void);
 extern void PD16_SetActiveTetherBossId (int id);
+
+/* Pale Drift v0.28.1 — Rift-Damaged Flagship Module Bays (Savegame Rev 13)
+ * Starter occupied bays: 1 (Fuel), 2 (Crew), 8 (Storage), 15 (Gun).
+ * Intact extra bay by default: 14 (1 spare bay ready immediately).
+ * Damaged bays (11 total): 0, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13 -> 0x3EF9. */
+#define PD16_BAY_REPAIR_COST_RU     1500u
+#define PD16_DEFAULT_DAMAGED_SLOTS  0x3EF9u
+#define PD16_GET_DAMAGED_SLOTS()    ((DWORD)GET_GAME_STATE (PD16_DAMAGED_SLOTS))
+#define PD16_SET_DAMAGED_SLOTS(m)   SET_GAME_STATE (PD16_DAMAGED_SLOTS, (DWORD)((m) & 0xFFFFu))
+#define PD16_IS_SLOT_DAMAGED(slot)  (((COUNT)(slot) < NUM_MODULE_SLOTS) && ((PD16_GET_DAMAGED_SLOTS () & (1u << (slot))) != 0u))
+#define PD16_REPAIR_SLOT(slot)      do { if ((COUNT)(slot) < NUM_MODULE_SLOTS) PD16_SET_DAMAGED_SLOTS (PD16_GET_DAMAGED_SLOTS () & ~(1u << (slot))); } while (0)
+extern int PD16_GetDamagedSlotCount (void);
 
 #if defined(__cplusplus)
 }

@@ -1671,7 +1671,7 @@ NormalStarbase (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 2000);
 		DrawSISMessage ("ORDER 44-NULL & LIRA CONFESSED (+2000 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail5_laleel_44null.ogg",
-				"Oh... you found all four of my old watchman logs, including young Scout Lira's note inside the skiff at Brightdoor. Yes, Captain -- Order 44-Null was mine. Three centuries ago I turned the Lantern coils down when the First Hush swept past because I was terrified that lighting the whole porch would draw whatever sleeps Below straight onto our doorstep. Lira was braver than her old warden. Thank you for telling me gently... Take 2,000 RU from my private stores, and let us keep the porch light honest from now on.");
+				"Oh... you found all four of my old watchman logs, including young Scout Lira's note inside the skiff at Brightdoor. Yes -- Order 44-Null was mine. Three centuries ago I turned the Lantern coils down when the First Hush swept past because I was terrified that lighting the whole porch would draw whatever sleeps *below* straight onto our doorstep. Lira was braver than her old warden. Thank you for telling me gently... let my private stores ease your hull, and let us keep the porch light honest from now on.");
 	}
 	else if (R == (RESPONSE_REF)0x7475)
 	{
@@ -1679,7 +1679,7 @@ NormalStarbase (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 2200);
 		DrawSISMessage ("HOLLOWED FAMILIES WELCOMED (+2200 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/laleel_hollowed_ack.ogg",
-				"Goodness gracious -- forty-two Hollowed families stepping off your boarding ramp with copper kettles and frost-pressed wildflower jars! We have already opened Bay Four, warmed the tea boilers, and turned the nursery lamps all the way up. Take 2,200 RU for the fuel and kindness, Captain -- The Lantern feels like a real home again!");
+				"Goodness gracious -- forty-two Hollowed families stepping off your boarding ramp with copper kettles and frost-pressed wildflower jars! We have already opened Bay Four, warmed the tea boilers, and turned the nursery lamps all the way up. Let our dockyard settle your fuel and kindness in full -- The Lantern feels like a real home again!");
 	}
 	else if (PLAYER_SAID (R, new_devices))
 		DiscussDevices (TRUE);
@@ -1751,7 +1751,7 @@ NormalStarbase (RESPONSE_REF R)
 	if (PD15_IsTrailComplete (5) && !PD16_HAS (PD16_TRAIL5_LALEEL))
 	{
 		static UNICODE pd16_lbl_t5_sb[] =
-				"Caretaker Laleel -- I read all four Watchman's Notes, including Order 44-Null and Scout Lira (Trail 5).";
+				"Caretaker Laleel -- I read all four Watchman's Notes, including Order 44-Null and Scout Lira.";
 		DoResponsePhrase ((RESPONSE_REF)0x7474, NormalStarbase, pd16_lbl_t5_sb);
 	}
 	if (PD8_HAS (PD8_KRELL_RELIC) && !PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
@@ -1765,7 +1765,7 @@ NormalStarbase (RESPONSE_REF R)
 	{
 		static UNICODE pd9_sb_hull[128];
 		snprintf (pd9_sb_hull, sizeof pd9_sb_hull,
-				"Open the Flagship Hull Bay (%s, %d of 4 unlocked).",
+				"Open the Flagship Hull Bay (%s, %d decoded).",
 				PD9_GetChassisInfo (PD9_GetActiveChassis ())->shortName,
 				PD9_GetUnlockedChassisCount ());
 		DoResponsePhrase (0x7200, DoLanternChassisBay, pd9_sb_hull);
@@ -1790,8 +1790,9 @@ DoLanternChassisBay (RESPONSE_REF R)
 		ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
-				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+				"\nActive hull: %s (%s), %d decoded hull blueprint%s archived. Choose any owned blueprint below to fabricate and commission it in our drydock.",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount (),
+				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 	else if (R >= 0x7201 && R <= 0x7204)
@@ -1816,13 +1817,14 @@ DoLanternChassisBay (RESPONSE_REF R)
 		const PD9ChassisInfo *ci = PD9_GetChassisInfo (PD9_GetActiveChassis ());
 		NPCPhrase (NORMAL_HELLO_B);
 		snprintf (detail, sizeof detail,
-				"\nActive hull: %s (%s), %d of 4 chassis blueprints archived. Buy or recover hull blueprints out in the Drift, then build and commission them here.",
-				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount ());
+				"\nActive hull: %s (%s), %d decoded hull blueprint%s archived. Acquire encrypted hull blueprints in the Drift, then build and commission them here.",
+				ci->name, ci->perkSummary, PD9_GetUnlockedChassisCount (),
+				PD9_GetUnlockedChassisCount () == 1 ? "" : "s");
 		SpliceTrack (NULL, detail, NULL, NULL);
 	}
 
 	snprintf (sb_view, sizeof sb_view,
-			"Inspect Ship Blueprints (Interactive Schematic Viewer).");
+			"Inspect Decoded Ship Blueprints.");
 	DoResponsePhrase (0x7208, DoLanternChassisBay, sb_view);
 
 	active = PD9_GetActiveChassis ();

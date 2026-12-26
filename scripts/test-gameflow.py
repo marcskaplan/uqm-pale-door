@@ -390,8 +390,9 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 180)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
             time.sleep(0.5)
-            # Inside Outfit: DOWN (MODULES) -> SELECT (slot 0) -> SELECT (module catalog) -> UP x1 (clean card + top banner)
+            # Inside Outfit: DOWN (MODULES) -> SELECT (slot 0) -> SELECT (repair bay for 1500 RU) -> SELECT (module catalog) -> UP x1
             page.evaluate("() => window.__uqmTest.pulseMenu('DOWN', 1, 180)")
+            page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 350)")
             page.evaluate("() => window.__uqmTest.pulseMenu('SELECT', 1, 300)")
             page.evaluate("() => window.__uqmTest.pulseMenu('UP', 1, 180)")

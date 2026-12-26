@@ -2,14 +2,12 @@
 A psychic echo?! Useless! You cannot compel the Stillness -- there is no mind left here to bend!
 
 #(HELLO_AND_DIE_1)	kohrah-001.ogg
-WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF STATIC LULLABY,
-SHATTERED BY THE SA-MATRA VETERAN! Laleel's amber nightlight cannot hide
-how loudly <% state.sis.getShipName() %> rings across the Drift!
+WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF SOFT WINTER, SPLIT BY THE SA-MATRA VETERAN!
+No Arilou beacon can muffle how loudly <% state.sis.getShipName() %> rings across the dark.
 
 #(HELLO_AND_DIE_2)	kohrah-002.ogg
-EVERY WEAPON YOU BOLT ONTO THAT HULL SHOUTS YOUR COORDINATES INTO THE
-AMBER GRAVEYARD! Look closely at the ancient Arilou skiffs frozen in our
-walls, Captain -- soon <% state.sis.getShipName() %> joins the collection!
+EVERY HEAVY CANNON BOLTED TO THAT HULL SINGS YOUR BEARING STRAIGHT INTO OUR WALLS.
+Look closely at the old Arilou skiffs frozen beneath the glass -- soon <% state.sis.getShipName() %> rests beside them.
 
 #(HELLO_AND_DIE_3)	kohrah-003.ogg
 Another lantern-drunk vessel rattling across our ceiling. Do you hear yourselves up there?
@@ -125,11 +123,9 @@ keep both echoes in amber.
 Please -- listen to reason! People want to live, remember, and choose for themselves!
 
 #(WILL_KILL_1)	kohrah-018.ogg
-No negotiations. Caretaker Laleel hides behind her teacup at The Lantern pretending a tiny Arilou
-nightlight can hold back an ocean of dark. Chief Vance patches Krag's Siphon valves with borrowed
-Androsynth math while the floor cracks beneath her boots.
-Every faction in the Drift has a different excuse for making noise.
-None of them will save your engines when the frost lands.
+No bargains. The watchman at The Lantern mistakes a single candle for a wall against winter.
+The refugees patch their leaking siphons while the ice creeps beneath their boots.
+Everything noisy runs out of breath in the end.
 
 #(please_dont_kill_2)
 Your logic is hollow! If you erase every mind in the galaxy, nothing is left to feel peace!
@@ -244,18 +240,11 @@ No sorrow. No curiosity. No noise. Perfection.
 Then how did you turn proud Ur-Quan dreadnoughts into your Void-Shards?
 
 #(YOU_DIE)	kohrah-034.ogg
-Because no species in the galaxy ever screamed louder than the Ur-Quan.
-Twenty thousand Earth years ago, their expeditionary spearhead followed a
-Precursor distress beacon into the Pale Drift. Even free of their ancient
-slave-masters, every Ur-Quan carried scars of the Excruciator -- millennia
-of phantom agony coiled inside their minds, driving them mad with terror.
-When their scouts approached the Threshold rift, the Voice of Below
-whispered one promise: 'Lay down the memory of pain. Lay down your name.
-Never hurt again.' Half of them wept and opened their airlocks to the
-quiet. They became our Void-Shards -- serene, weightless, cured of rage.
-The other half chained themselves in iron, calling themselves the Iron
-Penitents, choosing eternal penance over peace. Tell me, noisy human --
-which half was truly mad?
+Because no voice in your spiral ever screamed louder than the Ur-Quan.
+Twenty thousand Earth years ago their spearhead crossed into this Drift carrying the old scars of the
+Excruciator -- rage, grief, and iron echoing so violently it woke us from deep sleep.
+They mistook our quiet for another master's whip, and built a bronze wall to fight a winter they
+themselves had roused.
 
 #(guess_thats_all)
 I understand now... and it's still a lie. We're leaving.

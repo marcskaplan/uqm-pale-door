@@ -242,9 +242,9 @@ help us unseal the Iron Penitent Stabilizer Vault and launch our Echo fleet!
 Tell me the exact plan, Vance -- how do we unseal the Stabilizer Vault?
 
 #(OPEN_VAULT)	syreen-028.ogg
-The Iron Penitents sealed an entire reserve fleet inside a subterranean Stabilizer Vault
-before the Bleed escalated. Our engineers built a lead-shielded Echo Shuttle capable of
-unlocking the vault's acoustic seals without alerting the Stillness!
+The Iron Penitents sealed an entire reserve wing inside a subterranean Stabilizer Vault before the Bleed
+worsened. My engineers built a lead-shielded shuttle that can coax those acoustic locks open without
+waking everything beneath the crust.
 
 #(where_is_it)
 Where did the Iron Penitents hide their Stabilizer Vault?
@@ -261,9 +261,8 @@ We already found the Iron Penitent Stabilizer Vault at <% comm.getStarName("Beta
 You already spotted the Stabilizer Vault?! Brilliant -- then we're halfway home!
 
 #(GIVE_SHUTTLE)	syreen-031.ogg
-Outstanding! Transferring the lead-shielded Echo Shuttle to <% state.sis.getShipName() %>'s hangar now.
-Fly straight back to <% comm.getStarName("Beta Sailsong", "ship vault") %>, unlock the Stabilizer Vault,
-and our Echo fleet will immediately join the Lantern Accord and push back the Stillness Sphere!
+Good -- transferring the lead-shielded shuttle to <% state.sis.getShipName() %> 's bay now.
+Take it back to <% comm.getStarName("Beta Sailsong", "ship vault") %> , wake that Vault, and our reserve interceptors will fly beside you.
 
 #(im_on_my_way)
 Understood, Archivist Vance. Plotting course for the Stabilizer Vault now.
@@ -275,14 +274,13 @@ We're bringing the Androsynth Echoes back into the light, Vance. Count on it.
 If we don't make it back, make sure our logs reach Caretaker Laleel at the Lantern.
 
 #(GOOD_LUCK)	syreen-032.ogg
-Don't talk like that, Captain -- you're the loudest thing to hit the Pale Drift in a century.
-Unseal that Vault, come back in one piece, and I'll unlock the black-box archive I've never
-shown another living soul.
+Don't talk like that -- you're the loudest thing to cross this rim in a century.
+Open that Vault, come back in one piece, and I'll show you the black-box archive I've never trusted to
+another living soul.
 
 #(OK_FOUND_VAULT)	syreen-033.ogg
-Faraday Chamber Zero is unsealed and our lead-shielded Echo fleet is
-airborne! Our Echo interceptors are now unlocked in The Lantern Dockyard,
-ready to escort <% state.sis.getShipName() %> into the dark!
+Faraday Chamber Zero is open and our lead-shielded Echo wing is airborne!
+Our pilots are already docking at The Lantern, ready to fly beside <% state.sis.getShipName() %> into the dark.
 
 #(what_now)
 Are you sure our Echo patrols can hold the line once the Vault opens?
@@ -445,9 +443,9 @@ into Under-Space -- completely separate from your silver QuasiSpace key!
 Show me what waits on the far side of Under-Space.
 
 #(SOMETHING_LIKE_THIS)	syreen-060.ogg
-Look at the holographic scan: seven crimson nodes suspended beneath
-reality. Three Abyssal Tethers -- Alpha, Beta, and Gamma -- anchor the
-True Threshold Heart at 500.0 : 615.0. Shatter all three Tethers first!
+Look at the holo-sweep: seven crimson nodes hanging beneath normal space.
+Three dark tethers pin the True Threshold Heart in place --
+break all three before you push straight into the center.
 
 #(hands_off)
 Hold on, Vance -- shut that projection down! That frequency is making my teeth ache!
@@ -484,9 +482,9 @@ Steady, Captain. The Faraday cage is airtight -- just watch the final sixty seco
 What happens when we fire the Abyssal Siphon in HyperSpace?
 
 #(THIS_HAPPENS)	syreen-065.ogg
-A blood-violet rift blooms dead ahead of your prow. Fly straight in to
-enter Under-Space! To leave, use the central Return Rift at 500.0 : 500.0
-or fire either Portal Spawner again for an emergency jump back to HyperSpace.
+A violet tear blooms right across your bow. Fly straight in to cross beneath the floor.
+When you need air again, steer back to the central Return Rift --
+or trigger a spawner for an emergency pull back to TrueSpace.
 
 #(are_you_sure_this_is_ok)
 Will <% state.sis.getShipName() %>'s hull survive Under-Space pressure?

@@ -243,10 +243,9 @@ flattens forty star systems -- and guess whose policy doesn't cover
 'catastrophic cellar implosion'? Mine!
 
 #(GEN_INFO_AT_TRADE_WORLD_2)	druuge-043.ogg
-You fancy Orion-Arm heroes fly in here piloting salvaged Precursor
-cruisers, never filing an impact assessment! Caretaker Laleel sits under
-her cozy amber nightlight sipping tea while I'm stuck auditing pressure
-valves with a pencil stub and three overworked smelter clerks!
+You Orion-Arm heroes breeze in aboard Precursor hulls without filing a single transit bond!
+Laleel pours tea behind her Lantern shields while I'm out here balancing pressure valves with a pencil
+stub and three overdue underwriters!
 
 #(GEN_INFO_AT_TRADE_WORLD_3)	druuge-044.ogg
 The Static Cult at Beta Shoalstar kept spamming our compliance queue
@@ -270,16 +269,12 @@ Our metallurgists would trade a shiny new Korrak Dredger for a sample!
 
 #(SCAN_DRUUGE_CASTER)	druuge-048.ogg
 By my audited ledgers -- that's our missing Dead Relay Carrier Log!
-Fine, Captain, read the fine print and wipe that smug Orion-Arm smirk
-off your face! I didn't siphon the Veshari Tuning Matrix out of greed --
-I'm the ONLY idiot in this entire sector keeping the lights on! The
-Static Cult wants to yank the Siphon plug out of religious zeal, which
-violates Section 4 of the Rift Maintenance Accord and will implode the
-Stillness Frontier like a crushed tin can! I've been hoarding fuel and
-minerals to fund a controlled pressure bleed-off! Now you can fly to
-Beta Shoalstar and settle with the Cult (smash OR decode their Jammer so
-Veshari, Mycelids, and Korrak share the load) -- OR pay 2,500 RU for my
-backup Tuning Matrix plus two Dredgers so my books don't bleed red!
+Fine, read the fine print and wipe that righteous smirk off your face!
+I didn't borrow the Veshari Tuning Matrix out of greed --
+I'm the ONLY broker on this rim doing the pressure math!
+Shut the Siphon down cold like those static-cult fanatics want, and the whole frontier collapses like a
+stepped-on tin can. I'm hoarding fuel and alloys to buy time for a controlled bleed-off --
+and if you're half as clever as Laleel thinks, you won't blow up my ledger.
 
 #(SCAN_ARILOU_SPAWNER)	druuge-049.ogg
 WAIT A SECOND -- is that an Arilou Pale Door Key humming on your deck?!

@@ -384,11 +384,10 @@ Let's test those plasma coils for real!
 Very well, Captain. Balance due in plasma!
 
 #(TRADING_INFO)	melnorme-068.ogg
-I buy Pale Drift bio-scans plus verified coordinates of any rare anomalous worlds you find!
-Rainbow Beacons pay +500 Credits and +2,500 Lantern RU each.
-Prism-Diamond Worlds pay +750 Credits and +4,000 RU each.
-Obsidian Black Worlds pay +1,000 Credits and +5,500 RU each.
-I don't know where they hide or how many exist -- that's why I pay explorers like you to find them!
+I purchase Pale Drift biological data and verified charts of rare anomalous worlds --
+Rainbow Beacons, Prism-Diamond planets, and the rarest prize of all, Obsidian Black worlds.
+The rarer the world, the more generously the Deep-Rim Directorate settles both your Bridge account and
+your Lantern drydock credit.
 
 #(BUY_OR_SELL)	melnorme-069.ogg
 Shall we buy upgrades and Drift intelligence, or sell your latest discoveries?
@@ -441,7 +440,7 @@ Your ship's log indicates that you discovered the whereabouts of
 In exchange, we will give you 
 
 #(SOLD_RAINBOW_LOCATIONS3)	melnorme-204.ogg
- Credits -- plus a direct 2,500 RU Lantern wire for every Rainbow Beacon logged!
+Bridge Credits settled -- plus a generous Lantern drydock credit for every Rainbow Beacon charted!
 
 #(sell_precursor_find)
 Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
@@ -736,10 +735,9 @@ Static Cult's butchered poetry? A century-old lullaby your loud hull
 just accidentally interrupted!
 
 #(OK_BUY_HISTORY_7)	melnorme-121.ogg
-And as for Caretaker Laleel's charming 'lighthouse keeper' routine at
-The Lantern? Pure Arilou misdirection, Captain. She's a retired warden
-leaving a nightlight on so the amber graveyard downstairs won't look
-up -- and she's using your Precursor ship as a discount exterminator!
+And Caretaker Laleel's weary 'lighthouse keeper' act at The Lantern? Classic Arilou theater.
+She was a Warden long before you arrived, keeping that bright beacon lit so the frozen wrecks downstairs
+won't stir -- and quietly letting your hull do the dangerous errands she cannot.
 
 #(OK_BUY_HISTORY_8)	melnorme-122.ogg
 THE LOST RAINBOW TRAIL: Guild folklore speaks of ancient Rainbow Beacons scattered across
@@ -749,8 +747,8 @@ why every verified beacon survey you bring me commands top Guild prices. Seal th
 Captain, and we may finally learn where the Precursors went.
 
 #(OK_BUY_HISTORY_9)	melnorme-123.ogg
-THE THRESHOLD: Inside <% comm.getConstellation("Plumbline", "samatra") %> (<% comm.getStarName("Alpha Plumbline", "samatra") %>)
-hangs the Shadow Mirage -- while the True Threshold Heart waits deep inside Under-Space at 500.0 : 615.0!
+THE THRESHOLD: Inside <% comm.getConstellation("Plumbline", "samatra") %> (<% comm.getStarName("Alpha Plumbline", "samatra") %>) hangs a haunting mirage --
+while the True Threshold Heart beats deeper still, beneath QuasiSpace itself.
 
 #(INFO_ALL_GONE)	melnorme-124.ogg
 Remarkable! You have purchased every verified secret in my Pale Drift vault, Captain.
@@ -773,12 +771,12 @@ Top off all my fuel tanks to maximum.
 Pumping pure Bridge-grade propellant -- every tank brimming!
 
 #(BUY_NEW_TECH_INTRO)	melnorme-126.ogg
-Ah, investing in survival! Wise captains know the Pale Drift eats under-equipped ships alive.
-Each Precursor or Guild blueprint unlocks permanently at the Lantern Dockyard -- or installs
-directly onto your landers -- for a flat 150 Bridge Credits.
+Ah, investing in longevity! Wise captains know the Pale Drift eats bare hulls alive.
+Every Precursor or Guild schematic I release goes straight to your Lantern engineers --
+or directly onto your landers -- for a tidy sum in Bridge Credits.
 
 #(OK_BUY_NEW_TECH)	melnorme-127.ogg
-Currently unlocked in my Bridge-Ship engineering bay:
+Available now from my Bridge-Ship vault:
 
 #(OK_NO_BUY_NEW_TECH)	melnorme-128.ogg
 What else from the Bridge inventory?
@@ -810,8 +808,8 @@ Lander Retrofit: Expanded Ore Hopper -- doubles every lander's cargo hold so you
 twice as much Drift metal per drop.
 
 #(NEW_TECH_6)	melnorme-136.ogg
-Blueprint: Quasi-Cell Fuel Pod -- doubles fuel storage to 100 units per bay and unlocks
-Rift Compression Tanks at The Lantern, upgrading your Starmap with Safe Return fuel rings!
+Schematic: Quasi-Cell Fuel Pod -- doubles fuel storage per bay and equips your navigation console with
+safe-return range projections across the Drift.
 
 #(NEW_TECH_7)	melnorme-137.ogg
 Lander Retrofit: Rapid-Cycle Stun Beam -- dramatically increases your lander's stunner

@@ -792,7 +792,7 @@ TaaloDialogue (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 2000);
 		DrawSISMessage ("TAALO REUNION BLESSING (+2000 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/korrath_reunion_blessing.ogg",
-				"Our crystal dome still rings with Warden Kael's voice! Twenty thousand Earth years we waited to tell our green-armored brothers that we forgave them before the first shot ever fell. Take our Living Stone Blessing, Captain: 2,000 RU of pure resonant quartz, full hull tuning, and our promise that the Taalo Ark sails beside the Ur-Quan into whatever dawn you open!");
+				"Our crystal dome still rings with Warden Kael's voice! Twenty thousand Earth years we waited to tell our green-armored brothers that we forgave them before the first shot ever fell. Accept our Living Stone Blessing -- pure resonant quartz from our kilns, calm hull tuning, and our promise that the Taalo Ark sails beside the Ur-Quan into whatever dawn you open.");
 	}
 	else if (R == PD16_R_KORRATH_SONGS)
 	{

@@ -171,13 +171,10 @@ For the safety of every star left awake, your Waystation cannot remain unquarant
 Stand down and submit to Anchorite inspection!
 
 #(INIT_FLEE_HUMAN)	urquan-021.ogg
-(Static clears -- your own bridge console answers on Channel Zero.)
-...Wait. Hold weapons! You didn't stumble into Alpha Plumbline blind.
-Whether you slipped past my sensors on low Echo, traced my footprints
-across the Drift, or brought the living Taalo Resonance Stone from Eta
-Ephemeris -- thank god one version of us finally listened instead of
-firing! Look at your hull monitor, Captain. That's <% state.sis.getShipName() %>
-six cycles out of phase -- the timeline branch you refused to become.
+(Static clears -- your own bridge console answers on Channel Zero.) ...Wait. Hold your fire.
+You didn't stumble into Alpha Plumbline blind.
+Look at my hull markings, look at the scorch scar along the port fin -- it's <% state.sis.getShipName() %> . I'm you...
+from the branch where we got here first, and got it terribly wrong.
 
 #(SUBSEQUENT_FLEE_HUMAN)	urquan-022.ogg
 Why are you still sailing through this dying Drift, human?!
@@ -187,41 +184,32 @@ Flee before the Void-Shards reach your Lantern!
 That's my own <% state.sis.getShipName() %>?! How did you get trapped in this mirror loop?
 
 #(FLEE_BECAUSE)	urquan-023.ogg
-By acting like an Orion-Arm action hero! I bolted Hellfire Plasma and
-Antimatter Bombs onto every bay, rang at Echo ten across the Drift,
-and tried to slam the Pale Door shut from the inside by brute force.
-The rift bounced our salvaged Precursor resonance right back at me and
-pinned our hull in amber phase above Alpha Plumbline. Because you came
-in silent -- Echo three or lower -- the loop can finally let go.
+By charging in like a conquering hero! I bolted every loud Precursor cannon I could buy onto the hull,
+rang like a struck gong across the whole frontier, and tried to slam the Pale Door shut by brute force.
+The rift threw my own echo back in my teeth and pinned me in this loop above Alpha Plumbline.
 
 #(what_happens_now)
 How do I break the loop permanently when I dive into Under-Space?
 
 #(HAPPENS_NOW)	urquan-024.ogg
-Shatter Abyssal Tethers Alpha, Beta, and Gamma inside Under-Space, then
-fly to the True Threshold Heart at 500.0 by 615.0. And listen closely:
-if you visited Stone-Speaker Korrath at Eta Ephemeris, steer to Under-Space
-500.0 by 540.0 first! Archon Vael-Orr waits in the Amber Sanctuary with a
-fourth path -- THE PRECURSOR ACCORD. If the hinge still needs a living
-anchor so you can fly home... well, I'm already out of phase with time.
+Don't repeat my mistake. Down inside Under-Space, three dark tethers choke the Heart -- break them first.
+And before you touch the Heart itself, listen for an ancient amber lantern hidden in that same dark.
+If you met the Living Taalo at Eta Ephemeris, you already hold the thread that leads straight to him.
 
 #(what_about_you)
 What happens to you -- my mirror hull -- once I leave Alpha Plumbline?
 
 #(ABOUT_US)	urquan-025.ogg
-I can either drop the Spire projection cleanly and dissolve into starlight
-with 2,000 RU of loop telemetry -- OR synchronize our timelines right now
-so I align our phases, transfer 2,500 RU, and fly on <% state.sis.getShipName() %>'s
-wing all the way into Under-Space. If Vael-Orr needs someone to take the
-Anchor Watch at the end, I'll take it gladly.
+We have two ways out of this knot. I can drop the spire's projection right now and let my loop dissolve
+into clean starlight -- or we can sync our phases, fold my hull beside yours, and let <% state.sis.getShipName() %> fly into
+the dark with the one wingman who already knows how the traps spring.
 
 #(bye_wars_over)
 Standing down weapons, Mirror. I'll quiet the Precursor core the right way.
 
 #(GOODBYE_WARS_OVER)	urquan-026.ogg
-Good flying, quiet me. Transmitting two thousand RU of loop telemetry and
-dropping the Spire projection now -- zero shots fired. Give Laleel, Krag,
-and the Cult my regards before you flip the switch downstairs!
+Good flying, quieter me. Dropping the projection now -- zero shots fired.
+Take my flight logs, keep your head when you go downstairs, and finish what I couldn't.
 
 #(SEND_MESSAGE)	urquan-027.ogg
 AUTOMATED IRON PENITENT CORDON BEACON -- RECORDED EDICT:
