@@ -410,16 +410,80 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 
 	if (IS_EMPTY_SLOT_ID (NewModule) || !IS_VALID_MODULE (NewModule))
 	{
+		BOOLEAN isDamaged = (pMS->CurState == EMPTY_SLOT + 2
+				&& PD16_IS_SLOT_DAMAGED (pMS->delta_item));
 		r.corner = s.origin;
 		r.extent.width = RADAR_WIDTH;
 		r.extent.height = RADAR_HEIGHT;
-		SetContextForeGroundColor (BLACK_COLOR);
-		DrawFilledRectangle (&r);
 
-		snprintf (bannerBuf, sizeof bannerBuf,
-				"Empty Bay (Krell Tech: %d/13 Unlocked)",
-				PD8_GetUnlockedKrellTechCount ());
-		DrawSISMessage (bannerBuf);
+		if (isDamaged)
+		{
+			TEXT t;
+			LINE l;
+			RECT br;
+
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x20, 0x08, 0x10, 0xFF));
+			DrawFilledRectangle (&r);
+
+			/* Crimson hazard border */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE1, 0x1D, 0x48, 0xFF));
+			br = r; br.extent.height = RES_SCALE (1); DrawFilledRectangle (&br);
+			br.corner.y = r.corner.y + r.extent.height - RES_SCALE (1); DrawFilledRectangle (&br);
+			br = r; br.extent.width = RES_SCALE (1); DrawFilledRectangle (&br);
+			br.corner.x = r.corner.x + r.extent.width - RES_SCALE (1); DrawFilledRectangle (&br);
+
+			/* Subtle crossed crack lines behind text */
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x6B, 0x14, 0x26, 0xFF));
+			l.first.x = r.corner.x + RES_SCALE (4);
+			l.first.y = r.corner.y + RES_SCALE (4);
+			l.second.x = r.corner.x + r.extent.width - RES_SCALE (5);
+			l.second.y = r.corner.y + r.extent.height - RES_SCALE (5);
+			DrawLine (&l, RES_SCALE (1));
+			l.first.x = r.corner.x + r.extent.width - RES_SCALE (5);
+			l.second.x = r.corner.x + RES_SCALE (4);
+			DrawLine (&l, RES_SCALE (1));
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_CENTER;
+			t.CharCount = (COUNT)~0;
+			t.baseline.x = r.corner.x + (r.extent.width >> 1);
+			t.baseline.y = r.corner.y + RES_SCALE (13);
+			t.pStr = "DAMAGED";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = r.corner.y + RES_SCALE (22);
+			t.pStr = "HULL BAY";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xBA, 0x74, 0xFF));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.baseline.y = r.corner.y + RES_SCALE (34);
+			t.pStr = "REPAIR: 1500";
+			SetContextForeGroundColor (GLOBAL_SIS (ResUnits) >= PD16_BAY_REPAIR_COST_RU
+					? BRIGHT_GREEN_COLOR : BRIGHT_RED_COLOR);
+			font_DrawText (&t);
+
+			snprintf (bannerBuf, sizeof bannerBuf,
+					"DAMAGED BAY - REPAIR (%u RU)",
+					(unsigned)PD16_BAY_REPAIR_COST_RU);
+			DrawSISMessage (bannerBuf);
+		}
+		else
+		{
+			int dmgLeft = PD16_GetDamagedSlotCount ();
+			SetContextForeGroundColor (BLACK_COLOR);
+			DrawFilledRectangle (&r);
+
+			if (dmgLeft > 0)
+				snprintf (bannerBuf, sizeof bannerBuf,
+						"INTACT BAY (%d DAMAGED LEFT)", dmgLeft);
+			else
+				snprintf (bannerBuf, sizeof bannerBuf,
+						"Empty Bay (Krell Tech: %d/13)",
+						PD8_GetUnlockedKrellTechCount ());
+			DrawSISMessage (bannerBuf);
+		}
 	}
 	else if (pMS->CurFrame)
 	{
@@ -654,6 +718,100 @@ DisplayLanders (MENU_STATE *pMS)
 	}
 }
 
+static void
+DrawDamagedBayOverlay (COUNT slot)
+{
+	CONTEXT OldContext;
+	RECT r;
+	LINE l;
+	COORD tx, ty, sx, sy, w, th, sh;
+
+	if (slot >= NUM_MODULE_SLOTS)
+		return;
+	if (!PD16_IS_SLOT_DAMAGED (slot))
+		return;
+	if (IS_VALID_MODULE (GLOBAL_SIS (ModuleSlots[slot])))
+		return;
+
+	OldContext = SetContext (SpaceContext);
+
+	tx = MODULE_TOP_X + slot * SHIP_PIECE_OFFSET;
+	ty = MODULE_TOP_Y;
+	sx = MODULE_SIDE_X + slot * SHIP_PIECE_OFFSET;
+	sy = MODULE_SIDE_Y;
+	w = SHIP_PIECE_OFFSET - RES_SCALE (1);
+	th = RES_SCALE (32);
+	sh = RES_SCALE (23);
+	if (w < RES_SCALE (3))
+		w = RES_SCALE (3);
+
+	/* Top view: dark crimson scorched bay fill + crisp red border + amber-red X */
+	r.corner.x = tx + RES_SCALE (1);
+	r.corner.y = ty + RES_SCALE (2);
+	r.extent.width = w - RES_SCALE (1);
+	r.extent.height = th - RES_SCALE (4);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x3A, 0x0A, 0x12, 0xFF));
+	DrawFilledRectangle (&r);
+
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xDC, 0x26, 0x38, 0xFF));
+	l.first.x = r.corner.x;
+	l.first.y = r.corner.y;
+	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	l.second.y = r.corner.y;
+	DrawLine (&l, RES_SCALE (1));
+	l.first.y = r.corner.y + r.extent.height - RES_SCALE (1);
+	l.second.y = l.first.y;
+	DrawLine (&l, RES_SCALE (1));
+
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+	l.first.x = r.corner.x;
+	l.first.y = r.corner.y + RES_SCALE (2);
+	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	l.second.y = r.corner.y + r.extent.height - RES_SCALE (3);
+	DrawLine (&l, RES_SCALE (1));
+	l.first.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	l.second.x = r.corner.x;
+	DrawLine (&l, RES_SCALE (1));
+
+	/* Side view: matching scorched bay fill + red cap + X */
+	r.corner.x = sx + RES_SCALE (1);
+	r.corner.y = sy + RES_SCALE (2);
+	r.extent.width = w - RES_SCALE (1);
+	r.extent.height = sh - RES_SCALE (4);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x3A, 0x0A, 0x12, 0xFF));
+	DrawFilledRectangle (&r);
+
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xDC, 0x26, 0x38, 0xFF));
+	l.first.x = r.corner.x;
+	l.first.y = r.corner.y;
+	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	l.second.y = r.corner.y;
+	DrawLine (&l, RES_SCALE (1));
+	l.first.y = r.corner.y + r.extent.height - RES_SCALE (1);
+	l.second.y = l.first.y;
+	DrawLine (&l, RES_SCALE (1));
+
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+	l.first.x = r.corner.x;
+	l.first.y = r.corner.y + RES_SCALE (1);
+	l.second.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	l.second.y = r.corner.y + r.extent.height - RES_SCALE (2);
+	DrawLine (&l, RES_SCALE (1));
+	l.first.x = r.corner.x + r.extent.width - RES_SCALE (1);
+	l.second.x = r.corner.x;
+	DrawLine (&l, RES_SCALE (1));
+
+	SetContext (OldContext);
+}
+
+static void
+RedrawAllDamagedBays (void)
+{
+	COUNT s;
+	for (s = 0; s < NUM_MODULE_SLOTS; ++s)
+		DrawDamagedBayOverlay (s);
+}
+
 static BOOLEAN
 DoInstallModule (MENU_STATE *pMS)
 {
@@ -727,8 +885,53 @@ DoInstallModule (MENU_STATE *pMS)
 		new_slot_piece = pMS->CurState;
 		if (select)
 		{
-			if (IS_VALID_MODULE (new_slot_piece))
+			if (new_slot_piece == EMPTY_SLOT + 2
+					&& IS_EMPTY_SLOT_ID (old_slot_piece)
+					&& PD16_IS_SLOT_DAMAGED (pMS->delta_item))
 			{
+				if (GLOBAL_SIS (ResUnits) < PD16_BAY_REPAIR_COST_RU)
+				{
+					PlayMenuSound (MENU_SOUND_FAILURE);
+					DrawSISMessage ("NEED 1500 RU TO REPAIR THIS BAY");
+					return (TRUE);
+				}
+
+				SetContext (SpaceContext);
+				SetFlashRect (NULL, FALSE);
+
+				PD16_REPAIR_SLOT (pMS->delta_item);
+				DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA,
+						-(int)PD16_BAY_REPAIR_COST_RU);
+				PlayMenuSound (MENU_SOUND_SUCCESS);
+
+				BatchGraphics ();
+				DrawShipPiece (pMS->ModuleFrame, EMPTY_SLOT + 2,
+						pMS->delta_item, FALSE);
+				RedrawAllDamagedBays ();
+				DrawFlagshipStats ();
+				UnbatchGraphics ();
+
+				new_slot_piece = EMPTY_SLOT + 2;
+				pMS->CurState = EMPTY_SLOT + 2;
+				DrawModuleStrings (pMS, new_slot_piece);
+				ManipulateModules (new_slot_piece);
+				DrawSISMessage ("BAY REPAIRED! SELECT TO INSTALL");
+				if (optWhichMenu == OPT_PC)
+				{
+					DumpAdditionalRect ();
+					SetAdditionalRect (&pMS->flash_rect1, TRUE);
+				}
+				SetFlashRect (&pMS->flash_rect0, optWhichMenu == OPT_PC);
+				return (TRUE);
+			}
+			else if (IS_VALID_MODULE (new_slot_piece))
+			{
+				if (new_slot_piece >= CREW_POD
+						&& PD16_IS_SLOT_DAMAGED (pMS->delta_item))
+				{
+					PlayMenuSound (MENU_SOUND_FAILURE);
+					return (TRUE);
+				}
 				if (GLOBAL_SIS (ResUnits) < PD8_GetModuleCostRU (new_slot_piece))
 				{	// not enough RUs to build
 					PlayMenuSound (MENU_SOUND_FAILURE);
@@ -831,6 +1034,7 @@ DoInstallModule (MENU_STATE *pMS)
 				{
 					DrawShipPiece (pMS->ModuleFrame, new_slot_piece,
 							pMS->delta_item, FALSE);
+					RedrawAllDamagedBays ();
 
 					if (new_slot_piece > TURNING_JETS
 							&& old_slot_piece > TURNING_JETS)
@@ -1316,6 +1520,7 @@ DoOutfit (MENU_STATE *pMS)
 					DrawShipPiece (pMS->ModuleFrame, which_piece,
 							num_frames, FALSE);
 			}
+			RedrawAllDamagedBays ();
 			RedistributeFuel ();
 			DisplayLanders (pMS);
 			if (GET_GAME_STATE (CHMMR_BOMB_STATE) < 3)

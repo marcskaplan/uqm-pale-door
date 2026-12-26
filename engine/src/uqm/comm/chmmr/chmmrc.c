@@ -212,6 +212,7 @@ ExitConversation (RESPONSE_REF R)
 			GLOBAL_SIS (DriveSlots[i]) = FUSION_THRUSTER;
 		for (i = 0; i < NUM_JET_SLOTS; ++i)
 			GLOBAL_SIS (JetSlots[i]) = TURNING_JETS;
+		PD16_SET_DAMAGED_SLOTS (PD16_GET_DAMAGED_SLOTS () & ~0x03FFu);
 		GLOBAL_SIS (ModuleSlots[0]) = BOMB_MODULE_4;
 		GLOBAL_SIS (ModuleSlots[1]) = BOMB_MODULE_5;
 		GLOBAL_SIS (ModuleSlots[2]) = BOMB_MODULE_3;

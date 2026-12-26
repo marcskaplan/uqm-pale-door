@@ -650,6 +650,10 @@ InitGameStructures (void)
 	GLOBAL_SIS (ModuleSlots[8]) = STORAGE_BAY;
 	GLOBAL_SIS (ModuleSlots[1]) = FUEL_TANK;
 	GLOBAL_SIS (FuelOnBoard) = 50 * FUEL_TANK_SCALE;
+	/* Pale Drift v0.28.1: Crossing the Pale Door rift scorched 11 of 12 empty
+	 * internal bays, leaving only 1 intact spare bay (slot 14). Each damaged
+	 * bay can be repaired at The Lantern Outfit dock for 1,500 RU. */
+	PD16_SET_DAMAGED_SLOTS (PD16_DEFAULT_DAMAGED_SLOTS);
 
 	/* Initial Pale Drift debris survey sample recovered across the Pale Door:
 	 * lets players test Caretaker Laleel's Lantern mineral offload or the
@@ -1031,6 +1035,23 @@ InitGameStructures (void)
 				GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (4820);
 				GLOBAL (ShipStamp.origin.x) = 5000;
 				GLOBAL (ShipStamp.origin.y) = 4820;
+			}
+
+			/* Clear rift-damaged flags on any bay already fitted in Chapter 2-3
+			 * presets (and clear all damaged bays in late-game Chapters 4-5). */
+			if (chap >= 4)
+			{
+				PD16_SET_DAMAGED_SLOTS (0u);
+			}
+			else
+			{
+				DWORD dmg = PD16_GET_DAMAGED_SLOTS ();
+				for (k = 0; k < NUM_MODULE_SLOTS; ++k)
+				{
+					if (!IS_EMPTY_SLOT_ID (GLOBAL_SIS (ModuleSlots[k])))
+						dmg &= ~(1u << k);
+				}
+				PD16_SET_DAMAGED_SLOTS (dmg);
 			}
 		}
 	}
@@ -2853,3 +2874,18 @@ replaceChar (char *pStr, const char find, const char replace)
 
 	return count;
 }
+
+int
+PD16_GetDamagedSlotCount (void)
+{
+	DWORD mask = PD16_GET_DAMAGED_SLOTS ();
+	int count = 0;
+	int i;
+	for (i = 0; i < NUM_MODULE_SLOTS; ++i)
+	{
+		if ((mask & (1u << i)) != 0u && IS_EMPTY_SLOT_ID (GLOBAL_SIS (ModuleSlots[i])))
+			++count;
+	}
+	return count;
+}
+

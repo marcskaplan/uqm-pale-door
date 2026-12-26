@@ -12,6 +12,104 @@ and private metaphors.
 
 WAVE17_DIALOGUE_OVERLAYS = {
     # =========================================================================
+    # FIRST MEETING WITH THE ARILOU / CARETAKER LALEEL (COMMANDER_OVERRIDES)
+    # Classic SC2 Arilou *...* emphasis, cryptic mystery, zero early spoilers,
+    # and introduces the rift-damaged flagship module bays.
+    # =========================================================================
+    "COMMANDER_OVERRIDES": {
+        "ARE_YOU_SUPPLY_SHIP": (
+            "Oh... easy, little *spark*. Wipe the frost off your hull and hold your fire! "
+            "I am Caretaker Laleel, minding The Lantern -- an Arilou porch-light forty thousand "
+            "light-years from your Sol. We watched your *falling* from Crateris. "
+            "*Time* runs sideways out past the rim, so once you dock I will coax your scrambled "
+            "clocks onto our calendar: Arilou Year 51725."
+        ),
+        "THE_WHAT_FROM_WHERE": (
+            "Easy, clever child -- <% state.sis.getShipName() %> slipped through the *tear* alive, "
+            "though the crossing scorched nearly every empty bay along your spine. Only one spare bay "
+            "still holds a charge; the rest are fused slag until our drydock mends them. "
+            "Come inside when you are ready."
+        ),
+        "STARBASE_IS": (
+            "Listen *softly*, bright one. What shattered at the Sa-Matra did not stay politely in Orion -- "
+            "it cracked the thin *glass* beneath space itself and woke a cold *quiet* on this far rim. "
+            "And do not imagine <% state.sis.getShipName() %> stumbled here by accident. "
+            "My people have tended this *edge* for fifty thousand of your years... and our Watchers "
+            "saw something *below* reach up for that Precursor keel before the *door* ever snapped open."
+        ),
+        "HAPPENED_TO_EARTH": (
+            "If this *hush* slips its latch, neither rim survives -- not these far stars, "
+            "and not your bright Earth either. You were pulled across to mend what started at Crateris, "
+            "even if shutting the *door* from this side leaves you far from home forever. "
+            "Do not ask a tired porch-keeper for every secret, child -- if you want the deeper *truth*, "
+            "find our Elders at Falayalaralfali inside the *between*."
+        ),
+        "URQUAN_LEFT": (
+            "You need not wander *entirely* blind. We Arilou have always watched humanity, "
+            "so we know you have bargained with the Melnorme before -- their bridge-ships drift near "
+            "this rim's supergiant stars too, still hungry for rare worlds and strange life. "
+            "And before you leave this system, listen closely to the sixth planet, Quiet Rim... "
+            "someone down there is broadcasting in an awful hurry."
+        ),
+        "BASE_ON_MOON": (
+            "A way back across the *seam*... ah, that is the riddle, isn't it? "
+            "First, drift out past Lantern Tether -- our little lunar relay. "
+            "Since the *door* snapped open, odd whispers have been rattling off its pylon. "
+            "Make sure no unwelcome *houseguest* followed your wake, and our drydock cradles are yours."
+        ),
+        "THATS_IMPOSSIBLE": (
+            "A simple patrol near <% comm.getStarName(\"Pilotstar\", \"start colony\") %>? "
+            "Oh, how *adorable*! Our Watchers knew that Precursor hull the instant it tumbled "
+            "through the *crack* alone... you are the one who broke the Sa-Matra."
+        ),
+        "ACKNOWLEDGE_SECRET": (
+            "Yes... long before the *door* opened, my Elders knew the hum of that Precursor keel "
+            "all the way from <% comm.getStarName(\"Pilotstar\", \"start colony\") %> to Sol. "
+            "Tell me plainly, little *spark*: will you keep watch with The Lantern?"
+        ),
+        "THIS_MAY_SEEM_SILLY": (
+            "Before I unbolt the outer dock and let you slip into the *quiet* hallways, "
+            "my old station ledger asks for a name -- what shall we call this little voyage of yours?"
+        ),
+        "COOK_BUTTS": (
+            "Ha-ha! That stubborn, noisy human grit -- oh, how we *missed* it! "
+            "This sleepy side of the galaxy has no idea what just fell through its ceiling."
+        ),
+        "OVERTHROW_ALIENS": (
+            "Patient and watchful. *Good*. Out where the wrong sort of *noise* makes the dark lean closer, "
+            "a careful helm keeps both crew and keel whole."
+        ),
+        "KILL_MONSTERS": (
+            "Spoken like the veteran who shattered the Sa-Matra. "
+            "Our drydock cradles and repair bays are open to you, clever ward."
+        ),
+        "STARBASE_WILL_BE_READY": (
+            "Come dock inside The Lantern and let us tend <% state.sis.getShipName() %> -- "
+            "two Arilou skiffs are already slipping alongside your wing. "
+            "Only one spare bay along your hull survived the *tear* unburned; mend the scorched bays "
+            "in Outfit as you gather salvage, and fit our Drift Refinery when you are ready for long lanes. "
+            "Mind the *drafts* out there."
+        ),
+        "VERY_IMPRESSIVE": (
+            "Tidy flying, clever child. Our docking clamps are green and waiting. "
+            "Now tell an old watchman -- how do you mean to meet this *quiet* frontier?"
+        ),
+        "GOOD_LUCK_WITH_BASE": (
+            "Step softly out toward Lantern Tether, child. Sometimes a *draft* lets an uninvited "
+            "houseguest slip in behind a bright ship."
+        ),
+        "overthrow_evil_aliens": (
+            "We will check Quiet Rim, seek Falayalaralfali, and learn what sleeps behind this rift."
+        ),
+        "annihilate_those_monsters": (
+            "We will gather allies, mend our hull, and finish what started at Crateris."
+        ),
+        "cook_their_butts": (
+            "Both halves of the galaxy on the line? Fine -- let's chart the dark and shut that door."
+        ),
+    },
+
+    # =========================================================================
     # ARILOU — Classic SC2 *...* emphasis, eerie playfulness, zero hand-holding
     # =========================================================================
     "ARILOU_OVERRIDES": {
@@ -178,18 +276,89 @@ WAVE17_DIALOGUE_OVERLAYS = {
     # STARBASE (CARETAKER LALEEL) — Domestic lighthouse keeper + subtle Arilou *...*
     # =========================================================================
     "STARBASE_OVERRIDES": {
+        "NORMAL_HELLO_A": (
+            "Welcome back inside the *warm*, clever child -- wipe the static off your hull plates. "
+            "<% state.pd.getEchoComment(\"laleel\") %>"
+        ),
+        "NORMAL_HELLO_B": (
+            "The tea's gone cool and the cellar floorboards are *creaking* again. "
+            "<% state.pd.getEchoComment(\"laleel\") %>"
+        ),
+        "NORMAL_HELLO_C": (
+            "Ah, my stubborn little *spark* returns. My teacup rattled three seconds before "
+            "your Precursor keel even stepped out of the *mist*."
+        ),
+        "NORMAL_HELLO_D": (
+            "Docking clamps green. Half this rim thinks I am just a sleepy porch-keeper; "
+            "let us leave them their cozy *illusion* while we mend your hull."
+        ),
+        "NORMAL_HELLO_E": (
+            "Mind the *draft* by Airlock Two -- space out here never quite sits still for long. "
+            "What needs mending today?"
+        ),
+        "NORMAL_HELLO_F": (
+            "Good timing, bright one. My beacon filament flickered twice while you were out -- "
+            "something *below* is turning over in its sleep."
+        ),
+        "NORMAL_HELLO_G": (
+            "Welcome home to The Lantern. Offload your ore, mend a scorched bay or two, "
+            "and tell me what you heard out in the *quiet*."
+        ),
+        "NORMAL_HELLO_H": (
+            "Your hull looks steadier than when it tumbled through the *crack* -- though your "
+            "Precursor keel still hums an odd little *note* I pretend not to hear."
+        ),
+        "RETURN_HELLO": (
+            "The Lantern docks are green. Step into Outfit to fit our Arilou Drift Refinery onto "
+            "<% state.sis.getShipName() %> or mend any rift-scorched bays along your spine -- "
+            "and mind what you wake out past the rim."
+        ),
+        "NORMAL_GOODBYE_A": (
+            "Mind the hallway *drafts*, clever child. And if your hull ever begins humming "
+            "that old Sa-Matra *tune* out in the dark... do not open the airlock."
+        ),
+        "NORMAL_GOODBYE_B": (
+            "I will keep the porch-light steady. Tread *lightly* past the bright lanes -- "
+            "quiet space is rarely empty space."
+        ),
         "STARBASE_IS_READY": (
-            "Docking clamps green -- welcome back inside The Lantern. Your bridge chronometer is synced "
+            "Docking clamps green -- welcome inside The Lantern. Your bridge chronometer is synced "
             "to Arilou Year 51725 now, and our drydock bays are warm for <% state.sis.getShipName() %>. "
-            "One quiet housekeeping note: if Factor Krag tries to sell you old Lantern docking vouchers, "
-            "use them as coasters. And if Chief Vance asks about our radiator coils, tell her the plumbing "
-            "is *fine*."
+            "Only one spare hull bay survived the *tear* intact; the rest are rift-scorched until you "
+            "have our cradles mend them in Outfit. One quiet housekeeping note: if Factor Krag tries "
+            "to sell you old Lantern vouchers, use them as coasters."
         ),
         "ABOUT_ARILOU": (
             "My own people? We have kept this porch light burning out beyond Earth's charts for over "
             "fifty thousand of your years -- that is why your clock reads Arilou Year 51725. "
             "If you want the deeper *truth* about what breathes *below* QuasiSpace, visit our Elders "
             "at Falayalaralfali. They speak in riddles, mind you... even to me."
+        ),
+        "ABOUT_FUEL": (
+            "Our siphon drinks gently from Lantern Prime's corona whenever you dock. "
+            "If you plan to wander far from the porch light, mount our Arilou Drift Refinery onto "
+            "an intact bay of <% state.sis.getShipName() %> so raw ore turns straight into fuel out in the dark."
+        ),
+        "ABOUT_MODULES": (
+            "The crossing through the *tear* burned out nearly all your empty internal bays, child -- "
+            "only one spare bay survived clean. In Outfit, highlight any rift-scorched bay to have "
+            "our drydock mend its conduits for salvage credit before fitting new Precursor tech. "
+            "Our Arilou Drift Refinery is already waiting in stock whenever you want it."
+        ),
+        "ABOUT_RU": (
+            "Bring raw frontier ore back to our fabricators, and we convert it into drydock credit "
+            "to mend scorched bays, outfit <% state.sis.getShipName() %>, replace lost landers, "
+            "and float allied escorts."
+        ),
+        "ABOUT_LIFE": (
+            "The Lantern has no use for living specimens -- our cradles drink metal, not moss. "
+            "Still, the Melnorme drift near supergiant stars out on this rim, and they have never "
+            "lost their appetite for strange *life* or unmapped worlds."
+        ),
+        "ABOUT_ALIENS": (
+            "Space out here is far from empty, bright one, though I will not spoil every surprise "
+            "hiding behind the *mist*. Hail before you shoot -- half the strange voices in this Drift "
+            "are older than they look, and nearly all of them keep *secrets*."
         ),
         "ABOUT_ALIENS_ON_EARTH": (
             "...Set the ring on the table. Let me take the kettle off the burner. "

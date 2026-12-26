@@ -827,6 +827,11 @@ const GameStateBitMap gameStateBitMap[] = {
 	{ "PD16_FLAGS", 32 },
 
 	/* end rev 12, Pale Drift v0.28 */
+	{ NULL, 13 },
+	/* begin rev 13, Pale Drift v0.28.1 */
+	{ "PD16_DAMAGED_SLOTS", 16 },
+
+	/* end rev 13, Pale Drift v0.28.1 */
 	{ NULL, 0 },
 };
 
@@ -845,7 +850,8 @@ const char* gameStateBitMapRevTag[] = {
 	"Pale Drift v0.26",
 	"Pale Drift v0.27.1",
 	"Pale Drift v0.27.2",
-	"Pale Drift v0.28"
+	"Pale Drift v0.28",
+	"Pale Drift v0.28.1"
 };
 
 // XXX: these should handle endian conversions later

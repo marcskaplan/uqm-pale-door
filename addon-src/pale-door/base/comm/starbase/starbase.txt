@@ -20,49 +20,46 @@ Our Arilou scouts just transmitted a priority report to the Lantern.
 I know your holds are humming, Captain, but listen to this first.
 
 #(NORMAL_HELLO_A) starbase-007.ogg
-Welcome back inside, Captain -- wipe the static off your hull plates.
-<% state.pd.getEchoComment("laleel") %>
+Welcome back inside the *warm*, clever child -- wipe the static off your hull plates. <% state.pd.getEchoComment("laleel") %>
 
 #(NORMAL_HELLO_B) starbase-008.ogg
-Coffee's lukewarm and the cellar floorboards are creaking, Captain.
-<% state.pd.getEchoComment("laleel") %>
+The tea's gone cool and the cellar floorboards are *creaking* again. <% state.pd.getEchoComment("laleel") %>
 
 #(NORMAL_HELLO_C) starbase-009.ogg
-Ah, my favorite Sa-Matra veteran returns. My teacup actually rattled
-on the console three seconds before your Precursor keel dropped from warp.
+Ah, my stubborn little *spark* returns. My teacup rattled three seconds before your Precursor keel even
+stepped out of the *mist*.
 
 #(NORMAL_HELLO_D) starbase-010.ogg
-Docking bay's open, Captain. Half this frontier thinks I'm just an
-eccentric lighthouse keeper; let's keep it that way while we patch your keel.
+Docking clamps green. Half this rim thinks I am just a sleepy porch-keeper;
+let us leave them their cozy *illusion* while we mend your hull.
 
 #(NORMAL_HELLO_E) starbase-011.ogg
-Mind the draft by Airlock Two, Captain -- space out here never quite
-sits still for long. What do you need refitted today?
+Mind the *draft* by Airlock Two -- space out here never quite sits still for long.
+What needs mending today?
 
 #(NORMAL_HELLO_F) starbase-012.ogg
-Good timing, Captain. My beacon filament flickered twice while you
-were out. Whatever is waking past the rim is getting restless.
+Good timing, bright one. My beacon filament flickered twice while you were out --
+something *below* is turning over in its sleep.
 
 #(NORMAL_HELLO_G) starbase-013.ogg
-Welcome home to The Lantern, Captain. Offload your ore, tune your bays,
-and tell me what you've found out in the dark.
+Welcome home to The Lantern. Offload your ore, mend a scorched bay or two, and tell me what you heard out
+in the *quiet*.
 
 #(NORMAL_HELLO_H) starbase-014.ogg
-Hull looks cleaner than when you tumbled through the gap, Captain --
-though your Precursor reactor's still humming an odd note I can't place.
+Your hull looks steadier than when it tumbled through the *crack* --
+though your Precursor keel still hums an odd little *note* I pretend not to hear.
 
 #(RETURN_HELLO) starbase-015.ogg
-The Lantern docks are green, Captain. Step into our outfitting bay to fit
-our Arilou Drift Refinery onto <% state.sis.getShipName() %> if you haven't
-already, offload any Drift ore you've gathered, or inspect the dockyard.
+The Lantern docks are green. Step into Outfit to fit our Arilou Drift Refinery onto <% state.sis.getShipName() %> or mend any
+rift-scorched bays along your spine -- and mind what you wake out past the rim.
 
 #(NORMAL_GOODBYE_A) starbase-016.ogg
-Mind the hallway drafts, Captain. And if the hull ever starts humming
-that strange Sa-Matra pitch out past the rim... don't open the airlock.
+Mind the hallway *drafts*, clever child. And if your hull ever begins humming that old Sa-Matra *tune* out
+in the dark... do not open the airlock.
 
 #(NORMAL_GOODBYE_B) starbase-017.ogg
-I'll keep the beacon burning, Captain. Tread carefully out beyond
-the charted lanes -- quiet space isn't always empty space.
+I will keep the porch-light steady. Tread *lightly* past the bright lanes --
+quiet space is rarely empty space.
 
 #(NORMAL_GOODBYE_C) starbase-018.ogg
 Return before the mist thickens, Captain.
@@ -149,10 +146,11 @@ Superb piloting and prospecting, Captain.
 Pure starship alloy, Captain! Let us turn this ore into hull steel.
 
 #(STARBASE_IS_READY) starbase-045.ogg
-Docking clamps green -- welcome back inside The Lantern.
+Docking clamps green -- welcome inside The Lantern.
 Your bridge chronometer is synced to Arilou Year 51725 now, and our drydock bays are warm for <% state.sis.getShipName() %> .
-One quiet housekeeping note: if Factor Krag tries to sell you old Lantern docking vouchers, use them as
-coasters. And if Chief Vance asks about our radiator coils, tell her the plumbing is *fine*.
+Only one spare hull bay survived the *tear* intact;
+the rest are rift-scorched until you have our cradles mend them in Outfit.
+One quiet housekeeping note: if Factor Krag tries to sell you old Lantern vouchers, use them as coasters.
 
 #(WHAT_KIND_OF_INFO) starbase-046.ogg
 Certainly, Captain. What corner of the Pale Drift shall we examine?
@@ -171,18 +169,15 @@ What part of your expedition across this frontier shall we discuss?
 Understood, Captain. Anything else before you undock?
 
 #(ABOUT_FUEL) starbase-051.ogg
-The Lantern's siphon taps Lantern Prime's corona directly, giving you pure
-HyperSpace fuel at dock. Better yet, mount our Arilou Drift Refinery onto
-one of <% state.sis.getShipName() %>'s hull slots in our outfitting bay --
-once fitted, your engineers can refine mined minerals directly into fuel
-right from your cargo hold anywhere in deep space!
+Our siphon drinks gently from Lantern Prime's corona whenever you dock.
+If you plan to wander far from the porch light, mount our Arilou Drift Refinery onto an intact bay of
+<% state.sis.getShipName() %> so raw ore turns straight into fuel out in the dark.
 
 #(ABOUT_MODULES) starbase-052.ogg
-Our Arilou drydock stocks dependable starter modules right away --
-including our Arilou Drift Refinery for two thousand RU, which you must
-mount on a hull slot to refine mined ore into fuel straight from your
-cargo hold. If you want stranger schematics, keep an eye out near
-supergiant stars where Melnorme traders anchor.
+The crossing through the *tear* burned out nearly all your empty internal bays, child --
+only one spare bay survived clean. In Outfit, highlight any rift-scorched bay to have our drydock mend its
+conduits for salvage credit before fitting new Precursor tech.
+Our Arilou Drift Refinery is already waiting in stock whenever you want it.
 
 #(ABOUT_CREW) starbase-053.ogg
 Dedicated Arilou technicians and rescued Drift spacers are stationed aboard The Lantern,
@@ -195,8 +190,8 @@ to share its schematics. For now you have two Arilou Skiffs flying your wing --
 earn friends out in the Drift and our slipways will expand.
 
 #(ABOUT_RU) starbase-055.ogg
-Every ton of ore you offload here is converted into Resource Units (RU) inside the Lantern's fabricators.
-Use RU to outfit <% state.sis.getShipName() %>, replace lost landers, buy fuel, and build escort ships.
+Bring raw frontier ore back to our fabricators, and we convert it into drydock credit to mend scorched
+bays, outfit <% state.sis.getShipName() %> , replace lost landers, and float allied escorts.
 
 #(ABOUT_MINERALS) starbase-056.ogg
 Radioactives and Exotic minerals yield the highest RU per ton -- look for hot inner worlds,
@@ -204,9 +199,9 @@ tectonic crusts, and shimmering emerald or sapphire worlds out in the Drift.
 Be careful of lightning storms, quakes, and corrosive atmospheres when landing.
 
 #(ABOUT_LIFE) starbase-057.ogg
-The Lantern doesn't pay RU for biological specimens -- we need metals for the shipyard.
-Still, the Melnorme are known to wander this region and anchor near supergiant stars.
-If they haven't changed their habits, they'll gladly barter for strange lifeform scans.
+The Lantern has no use for living specimens -- our cradles drink metal, not moss.
+Still, the Melnorme drift near supergiant stars out on this rim, and they have never lost their appetite
+for strange *life* or unmapped worlds.
 
 #(OK_ENOUGH_STARBASE) starbase-058.ogg
 Anything else about the Lantern Waystation, Captain?
@@ -219,9 +214,9 @@ Mine nearby mineral-rich worlds first to upgrade <% state.sis.getShipName() %>'s
 A fast ship with deep fuel reserves can explore the entire frontier without ever getting stranded.
 
 #(ABOUT_ALIENS) starbase-061.ogg
-Space out here isn't empty, Captain, though I won't pretend I know everyone who is still
-awake behind the mist. Speak first whenever an unfamiliar ship hails you -- every survivor
-out in this Drift has their own story and their own scars.
+Space out here is far from empty, bright one, though I will not spoil every surprise hiding behind the
+*mist*. Hail before you shoot -- half the strange voices in this Drift are older than they look, and
+nearly all of them keep *secrets*.
 
 #(MUST_DEFEAT) starbase-062.ogg
 Whatever is creeping across these outer stars isn't an ordinary empire you can simply outshoot.

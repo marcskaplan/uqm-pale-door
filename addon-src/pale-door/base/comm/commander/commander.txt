@@ -10,11 +10,11 @@ That nearly drains our auxiliary tanks, Captain -- fly carefully until the main 
 Transferring emergency fuel now.
 
 #(ARE_YOU_SUPPLY_SHIP) commander-003.ogg
-Easy, Captain -- wipe your boots on the airlock mat and hold fire!
-Caretaker Laleel here, minding The Lantern -- an Arilou waystation
-forty thousand light-years from Sol. We saw everything that happened
-at Crateris. Time flows strangely out here, so once you dock I'll
-sync your scrambled clocks to our calendar: Arilou Year 51725.
+Oh... easy, little *spark*. Wipe the frost off your hull and hold your fire!
+I am Caretaker Laleel, minding The Lantern --
+an Arilou porch-light forty thousand light-years from your Sol. We watched your *falling* from Crateris.
+*Time* runs sideways out past the rim, so once you dock I will coax your scrambled clocks onto our
+calendar: Arilou Year 51725.
 
 #(DO_YOU_HAVE_RADIO_THIS_TIME) commander-004.ogg
 Did your landers recover the radioactive ore needed to stabilize the Lantern's tether cores?
@@ -24,9 +24,9 @@ Another lander lost to the Drift?!
 Our fabricators are printing a replacement now -- please bring this one back intact, Captain!
 
 #(THE_WHAT_FROM_WHERE) commander-006.ogg
-Easy, Captain -- <% state.sis.getShipName() %> made it through the Crateris rift in one piece!
-Dock at The Lantern as soon as you're ready; our Arilou drydock bays will patch your hull
-and fit our Drift Refinery so mined minerals keep your HyperSpace tanks full.
+Easy, clever child -- <% state.sis.getShipName() %> slipped through the *tear* alive, though the crossing scorched nearly
+every empty bay along your spine. Only one spare bay still holds a charge;
+the rest are fused slag until our drydock mends them. Come inside when you are ready.
 
 #(ABOUT_TIME) commander-007.ogg
 By the Watchers, you made it! Our harmonic tether was minutes from slipping into the Bleed!
@@ -43,9 +43,8 @@ Fabricating a fresh planetary lander strains our reserve alloys, yet we cannot s
 the Pale Drift without one. Deploying replacement lander to your hangar now.
 
 #(THIS_MAY_SEEM_SILLY) commander-011.ogg
-Before I open the dockyard doors and send you out into the quiet
-hallways, Captain, my station registry needs a name for whatever
-coalition you're building out here.
+Before I unbolt the outer dock and let you slip into the *quiet* hallways, my old station ledger asks for
+a name -- what shall we call this little voyage of yours?
 
 #(OK_THE_NAFS) commander-012.ogg
 The Pale Watch. A steady flame in an uncharted dark. I like the sound of that, Captain.
@@ -77,9 +76,9 @@ We have hundreds of Arilou Watchers and station keepers counting on this Waystat
 Captain. Mine radioactive ore from the inner planets of Lantern Prime and hurry back!
 
 #(THATS_IMPOSSIBLE) commander-020.ogg
-A survey patrol near <% comm.getStarName("Pilotstar", "start colony") %>?
-Captain, our Watchers recognized that Precursor hull the instant it dropped through
-the Pale Door alone -- you are the veteran who broke the Sa-Matra.
+A simple patrol near <% comm.getStarName("Pilotstar", "start colony") %> ? Oh, how *adorable*!
+Our Watchers knew that Precursor hull the instant it tumbled through the *crack* alone...
+you are the one who broke the Sa-Matra.
 
 #(ASK_AWAY) commander-021.ogg
 Our archives are open, Captain. Ask whatever you need to know about the Pale Drift.
@@ -92,43 +91,34 @@ Watch out for thermal hotspots and quakes when you drop your lander!
 Every gram counts, Captain -- the Lantern won't forget this favor.
 
 #(STARBASE_IS) commander-024.ogg
-Listen closely: the blast that shattered the Sa-Matra didn't stop in
-Orion. It cracked the thin hinge beneath space and opened a twin rift
-right here on the far rim of the galaxy -- dimming stars into a cold
-hush the Stillness spreads. And it is no accident that the rift pulled
-<% state.sis.getShipName() %> across: my people have watched this shore
-for over fifty thousand Earth years, and our Watchers saw something
-reach through from the other side of the seam before you ever crossed.
+Listen *softly*, bright one. What shattered at the Sa-Matra did not stay politely in Orion --
+it cracked the thin *glass* beneath space itself and woke a cold *quiet* on this far rim.
+And do not imagine <% state.sis.getShipName() %> stumbled here by accident.
+My people have tended this *edge* for fifty thousand of your years...
+and our Watchers saw something *below* reach up for that Precursor keel before the *door* ever snapped
+open.
 
 #(HAPPENED_TO_EARTH) commander-025.ogg
-If this creeping Stillness breaks loose, both halves of the galaxy
-fall -- this frontier and Earth alike. You must finish what began at
-Crateris and find a way to close the rift from this side, Captain,
-even if sealing it leaves you stranded here forever. For the deeper
-truth of what stirs beneath the seam, visit our Elders at
-Falayalaralfali inside QuasiSpace.
+If this *hush* slips its latch, neither rim survives --
+not these far stars, and not your bright Earth either.
+You were pulled across to mend what started at Crateris, even if shutting the *door* from this side leaves
+you far from home forever. Do not ask a tired porch-keeper for every secret, child --
+if you want the deeper *truth*, find our Elders at Falayalaralfali inside the *between*.
 
 #(URQUAN_LEFT) commander-026.ogg
-You won't have to fly blind. We Arilou have always watched humanity,
-Captain, so we know you've bargained with the Melnorme before -- their
-bridge-ships roam this side of the galaxy too, anchoring near supergiant
-stars to trade advanced tech for rare worlds and bio-scans. Check the
-sixth planet, Quiet Rim, before leaving -- we caught a frantic signal
-there -- and look for the pale hushed star Cunning on your chart, where
-the gentle Mycelid Chorus fell under a Stillness frost-veil before you arrived.
+You need not wander *entirely* blind. We Arilou have always watched humanity, so we know you have
+bargained with the Melnorme before -- their bridge-ships drift near this rim's supergiant stars too, still
+hungry for rare worlds and strange life. And before you leave this system, listen closely to the sixth
+planet, Quiet Rim... someone down there is broadcasting in an awful hurry.
 
 #(BASE_ON_MOON) commander-027.ogg
-Find a way back across the rift... yes, Captain, that is the puzzle before us.
-First, look down at Lantern Tether -- our lunar relay moon. Since your arrival,
-strange static transmissions have been echoing off the Tether pylon, and I want
-to be sure no unwelcome scout is snooping around our orbit.
-Check Lantern Tether and confirm our perimeter is clear, and the Lantern's full dockyard
-and Precursor refit cradles are yours!
+A way back across the *seam*... ah, that is the riddle, isn't it? First, drift out past Lantern Tether --
+our little lunar relay. Since the *door* snapped open, odd whispers have been rattling off its pylon.
+Make sure no unwelcome *houseguest* followed your wake, and our drydock cradles are yours.
 
 #(ACKNOWLEDGE_SECRET) commander-028.ogg
-Yes -- long before the Pale Door opened, my elders knew the signature of that Precursor hull
-all the way from <% comm.getStarName("Pilotstar", "start colony") %> to Sol.
-Now tell me straight, Captain: are you ready to work with the Lantern out here on the frontier?
+Yes... long before the *door* opened, my Elders knew the hum of that Precursor keel all the way from
+<% comm.getStarName("Pilotstar", "start colony") %> to Sol. Tell me plainly, little *spark*: will you keep watch with The Lantern?
 
 #(ABOUT_BASE) commander-029.ogg
 Lantern Tether carries an automated signal relay that helps keep our waystation
@@ -136,8 +126,8 @@ tethered to local space. Ever since the Pale Door snapped open over Lantern Prim
 anomalous transmissions have been bouncing off its surface.
 
 #(GOOD_LUCK_WITH_BASE) commander-030.ogg
-Fly sharp out to Lantern Tether, Captain. Keep your point-defense ready in case
-some unwelcome houseguest was drawn by the rift opening.
+Step softly out toward Lantern Tether, child.
+Sometimes a *draft* lets an uninvited houseguest slip in behind a bright ship.
 
 #(DEALT_WITH_BASE_YET) commander-031.ogg
 Have you checked the signal pylon on Lantern Tether yet, Captain?
@@ -148,8 +138,8 @@ Sensors read hostile intrusion -- watch your shields and engage at close r-ng--
 C-pt-in! St-tic is j-mming our --
 
 #(VERY_IMPRESSIVE) commander-033.ogg
-Magnificent flying, Captain! The Lantern's docking array is locked in and ready.
-Now tell me -- how do you plan to tackle this uncharted frontier?
+Tidy flying, clever child. Our docking clamps are green and waiting. Now tell an old watchman --
+how do you mean to meet this *quiet* frontier?
 
 #(IT_WAS_ABANDONED) commander-034.ogg
 Only an automated Tether pylon and Scout Clench's panicked chatter?
@@ -184,34 +174,35 @@ Check Lantern Tether, the moon orbiting Lantern Prime, and confirm whether those
 strange broadcasts are just our automated relay or an unwelcome scout.
 
 #(COOK_BUTTS) commander-043.ogg
-Ha! That right there -- that reckless human grit -- is exactly what this quiet frontier needs!
-This side of space has no idea what just fell through its ceiling.
+Ha-ha! That stubborn, noisy human grit -- oh, how we *missed* it!
+This sleepy side of the galaxy has no idea what just fell through its ceiling.
 
 #(OVERTHROW_ALIENS) commander-044.ogg
-Cunning and patient. Good. Out here, where the wrong kind of noise draws unwelcome attention,
-a careful Captain charts every lane and keeps both crew and ship intact.
+Patient and watchful. *Good*. Out where the wrong sort of *noise* makes the dark lean closer, a careful
+helm keeps both crew and keel whole.
 
 #(KILL_MONSTERS) commander-045.ogg
-Spoken like the veteran who broke the Sa-Matra. The Lantern's dockyards and refit bays are yours, Captain.
+Spoken like the veteran who shattered the Sa-Matra.
+Our drydock cradles and repair bays are open to you, clever ward.
 
 #(GOOD_LUCK_AGAIN) commander-046.ogg
 Fair winds, Captain -- report back once you've surveyed the Tether.
 
 #(STARBASE_WILL_BE_READY) commander-047.ogg
-Come dock at The Lantern and let our drydock patch <% state.sis.getShipName() %> --
-two Arilou Skiffs are already flying your wing. First, fit our Arilou Drift
-Refinery in the outfitting bay so mined ore turns straight into deep-space
-fuel. Whenever you're ready to visit our Elders at Falayalaralfali, trigger
-your Pale Door Key from Devices once you reach HyperSpace.
+Come dock inside The Lantern and let us tend <% state.sis.getShipName() %> --
+two Arilou skiffs are already slipping alongside your wing.
+Only one spare bay along your hull survived the *tear* unburned;
+mend the scorched bays in Outfit as you gather salvage, and fit our Drift Refinery when you are ready for
+long lanes. Mind the *drafts* out there.
 
 #(overthrow_evil_aliens) 
-We will check Quiet Rim, find Falayalaralfali, and learn how to close this rift -- whatever it costs.
+We will check Quiet Rim, seek Falayalaralfali, and learn what sleeps behind this rift.
 
 #(annihilate_those_monsters)
-We gather whatever allies and tech we can out here, stop the Stillness, and finish what started at Crateris.
+We will gather allies, mend our hull, and finish what started at Crateris.
 
 #(cook_their_butts)
-Save both halves of the galaxy? Fine -- let's chart this frontier and seal that rift for good!
+Both halves of the galaxy on the line? Fine -- let's chart the dark and shut that door.
 
 #(where_get_radios)
 Where in the Lantern system can we mine radioactive ore quickly?
