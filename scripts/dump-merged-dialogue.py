@@ -218,6 +218,21 @@ def main():
                     counts[rule_name] = counts.get(rule_name, 0) + 1
                     hits.setdefault(rule_name, []).append((src, tag, m.group(0)))
 
+        # Also lint web shell HTML pages for hardcoded player/ship name leaks
+        web_rules = [
+            ("HARDCODED_CAPTAIN_REYES", r"\b(Captain|Mirror)\s+Reyes\b"),
+            ("HARDCODED_THE_VANGUARD", r"\bthe\s+Vanguard(\s+Mk\s*II)?\b"),
+        ]
+        for web_rel in ("public/index.html", "public/watch.html"):
+            wpath = ROOT / web_rel
+            if wpath.exists():
+                wtxt = wpath.read_text(encoding="utf-8")
+                for rule_name, pat in web_rules:
+                    m = re.search(pat, wtxt, re.I)
+                    if m:
+                        counts[rule_name] = counts.get(rule_name, 0) + 1
+                        hits.setdefault(rule_name, []).append(("web", web_rel, m.group(0)))
+
     if len(forty_k_hits) > 3:
         counts["FORTY_THOUSAND_LY_SPAM"] = len(forty_k_hits)
         hits["FORTY_THOUSAND_LY_SPAM"] = [(r, t, "40k ly") for r, t in forty_k_hits]

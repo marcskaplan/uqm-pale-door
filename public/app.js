@@ -92,6 +92,11 @@ const state = {
     cutsceneId: 'intro',
     cutsceneSlide: 0,
     cutsceneShowAll: false,
+    trailsSearch: '',
+    trailsFilter: 'all',
+    gossipSearch: '',
+    gossipFaction: 'all',
+    rumorsSearch: '',
   },
 };
 
@@ -201,9 +206,26 @@ const els = {
   countFactions: document.getElementById('count-factions'),
   countLanders: document.getElementById('count-landers'),
   countCutscenes: document.getElementById('count-cutscenes'),
+  countTrails: document.getElementById('count-trails'),
+  countGossip: document.getElementById('count-gossip'),
+  countRumors: document.getElementById('count-rumors'),
   readerViewFactions: document.getElementById('reader-view-factions'),
   readerViewLanders: document.getElementById('reader-view-landers'),
   readerViewCutscenes: document.getElementById('reader-view-cutscenes'),
+  readerViewTrails: document.getElementById('reader-view-trails'),
+  readerViewGossip: document.getElementById('reader-view-gossip'),
+  readerViewRumors: document.getElementById('reader-view-rumors'),
+  readerTrailsSearch: document.getElementById('reader-trails-search'),
+  readerTrailsFilter: document.getElementById('reader-trails-filter'),
+  readerTrailsCount: document.getElementById('reader-trails-count'),
+  readerTrailsGrid: document.getElementById('reader-trails-grid'),
+  readerGossipSearch: document.getElementById('reader-gossip-search'),
+  readerGossipFaction: document.getElementById('reader-gossip-faction'),
+  readerGossipCount: document.getElementById('reader-gossip-count'),
+  readerGossipGrid: document.getElementById('reader-gossip-grid'),
+  readerRumorsSearch: document.getElementById('reader-rumors-search'),
+  readerRumorsCount: document.getElementById('reader-rumors-count'),
+  readerRumorsGrid: document.getElementById('reader-rumors-grid'),
   readerFactionList: document.getElementById('reader-faction-list'),
   commBridgeHeader: document.getElementById('comm-bridge-header'),
   readerSearch: document.getElementById('reader-search'),
@@ -2573,14 +2595,182 @@ function stepCutscene(delta) {
   renderCutscenesView();
 }
 
+function renderTrailsView() {
+  if (!state.storyData || !els.readerTrailsGrid) return;
+  const q = state.reader.trailsSearch.trim().toLowerCase();
+  const filt = state.reader.trailsFilter;
+
+  if (filt === 'biomes') {
+    const biomes = (state.storyData.biomeSurveys || []).filter((b) => {
+      if (!q) return true;
+      return `${b.name} ${b.description} ${b.xenofauna}`.toLowerCase().includes(q);
+    });
+    if (els.readerTrailsCount) {
+      els.readerTrailsCount.textContent = `Showing ${biomes.length} of ${(state.storyData.biomeSurveys || []).length} rich frontier biomes`;
+    }
+    els.readerTrailsGrid.innerHTML = biomes.length
+      ? biomes
+          .map(
+            (b) => `
+          <article class="lander-card">
+            <div class="lander-card-head">
+              <span class="wave-badge wave2">Rich Biome</span>
+              <code class="tag-code">${escapeHtml(b.name)}</code>
+            </div>
+            <h4>${escapeHtml(b.name)}</h4>
+            <p class="lander-log-entry">${escapeHtml(b.description)}</p>
+            <p class="lander-log-entry" style="color:var(--accent-cyan);">${escapeHtml(b.xenofauna)}</p>
+          </article>`
+          )
+          .join('')
+      : '<p class="muted">No frontier biomes match that search.</p>';
+    return;
+  }
+
+  const trails = state.storyData.loreTrails || [];
+  const pois = state.storyData.frontierPois || [];
+  let items = [...trails, ...pois];
+  if (filt === 'trails') {
+    items = trails;
+  } else if (filt.startsWith('trail-')) {
+    const tid = Number(filt.slice(6));
+    items = trails.filter((t) => t.trailId === tid);
+  } else if (filt === 'pois') {
+    items = pois;
+  }
+  if (q) {
+    items = items.filter((s) =>
+      `${s.star} ${s.coords} ${s.trailName} ${s.title} ${s.report}`.toLowerCase().includes(q)
+    );
+  }
+
+  if (els.readerTrailsCount) {
+    els.readerTrailsCount.textContent = `Showing ${items.length} of ${trails.length + pois.length} authored frontier sites`;
+  }
+  els.readerTrailsGrid.innerHTML = items.length
+    ? items
+        .map(
+          (s) => `
+        <article class="lander-card">
+          <div class="lander-card-head">
+            <span class="wave-badge ${s.kind === 'Lore Trail' ? 'wave1' : 'wave2'}">${escapeHtml(s.trailName ? `${s.trailName} (${s.step}/4)` : 'Frontier POI')}</span>
+            <code class="tag-code">★ ${escapeHtml(s.star)} (${escapeHtml(s.coords)}) · P${s.planet}</code>
+          </div>
+          <h4>${escapeHtml(s.title)}</h4>
+          <p class="lander-log-entry" style="white-space:pre-line;">${escapeHtml(s.report)}</p>
+          ${s.rewardRu > 0 ? `<p class="muted" style="margin-top:6px;font-size:0.76rem;">Salvage reward: +${s.rewardRu} RU</p>` : ''}
+        </article>`
+        )
+        .join('')
+    : '<p class="muted">No lore trails or frontier sites match that search.</p>';
+}
+
+function renderGossipView() {
+  if (!state.storyData || !els.readerGossipGrid) return;
+  const groups = state.storyData.factionGossip || [];
+  const q = state.reader.gossipSearch.trim().toLowerCase();
+  const facFilter = state.reader.gossipFaction;
+
+  // Populate faction selector once
+  if (els.readerGossipFaction && els.readerGossipFaction.options.length <= 1 && groups.length) {
+    groups.forEach((g) => {
+      const opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = g.name;
+      els.readerGossipFaction.appendChild(opt);
+    });
+  }
+
+  const cards = [];
+  let totalMatches = 0;
+  groups.forEach((g) => {
+    if (facFilter !== 'all' && g.id !== facFilter) return;
+    const topics = (g.topics || []).filter((t) => {
+      if (!q) return true;
+      return `${g.name} ${g.opener} ${t.prompt} ${t.earlyPrompt} ${t.reply}`.toLowerCase().includes(q);
+    });
+    const reacts = (g.reacts || []).filter((r) => {
+      if (!q) return true;
+      return `${g.name} ${r.text}`.toLowerCase().includes(q);
+    });
+    const openerMatches = !q || `${g.name} ${g.opener}`.toLowerCase().includes(q);
+    if (!openerMatches && topics.length === 0 && reacts.length === 0) return;
+
+    totalMatches += topics.length + reacts.length;
+    cards.push(`
+      <article class="lander-card">
+        <div class="lander-card-head">
+          <span class="wave-badge wave1">${escapeHtml(g.name)}</span>
+          <code class="tag-code">${topics.length} gossip · ${reacts.length} reactive</code>
+        </div>
+        ${g.opener ? `<p class="lander-log-entry" style="border-left:2px solid var(--accent-amber);padding-left:10px;"><strong>Gossip Opener:</strong> “${escapeHtml(g.opener)}”</p>` : ''}
+        ${topics
+          .map(
+            (t) => `
+          <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-subtle);">
+            <div style="font-weight:700;color:var(--accent-cyan);font-size:0.84rem;">Q: ${escapeHtml(t.prompt)}</div>
+            <p class="lander-log-entry" style="margin-top:4px;">${escapeHtml(t.reply)}</p>
+          </div>`
+          )
+          .join('')}
+        ${reacts.length
+          ? `<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-subtle);">
+              <div style="font-weight:700;color:var(--accent-amber);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;">Reactive Greetings (${reacts.length})</div>
+              ${reacts.map((r) => `<p class="lander-log-entry" style="margin-top:5px;">• ${escapeHtml(r.text)}</p>`).join('')}
+            </div>`
+          : ''}
+      </article>`);
+  });
+
+  if (els.readerGossipCount) {
+    els.readerGossipCount.textContent = `Showing ${cards.length} factions (${totalMatches} gossip & reactive entries)`;
+  }
+  els.readerGossipGrid.innerHTML = cards.length
+    ? cards.join('')
+    : '<p class="muted">No faction gossip entries match that search.</p>';
+}
+
+function renderRumorsView() {
+  if (!state.storyData || !els.readerRumorsGrid) return;
+  const all = state.storyData.krellRumors || [];
+  const q = state.reader.rumorsSearch.trim().toLowerCase();
+  const matched = all.filter((r) => {
+    if (!q) return true;
+    return `${r.title} ${r.rumor} ${r.payoff}`.toLowerCase().includes(q);
+  });
+
+  if (els.readerRumorsCount) {
+    els.readerRumorsCount.textContent = `Showing ${matched.length} of ${all.length} Deep-Rim Rumor Market whispers`;
+  }
+  els.readerRumorsGrid.innerHTML = matched.length
+    ? matched
+        .map(
+          (r) => `
+        <article class="lander-card">
+          <div class="lander-card-head">
+            <span class="wave-badge ${r.verifiedLead ? 'wave1' : 'wave2'}">${r.verifiedLead ? 'Verifiable Star Lead' : 'Unreliable / Drift Tale'}</span>
+            <code class="tag-code">Rumor #${r.id + 1}</code>
+          </div>
+          <h4>${escapeHtml(r.title)}</h4>
+          <p class="lander-log-entry">${escapeHtml(r.rumor)}</p>
+          ${r.payoff ? `<p class="lander-log-entry" style="margin-top:8px;border-left:2px solid var(--accent-cyan);padding-left:10px;color:var(--ink-primary);"><strong>Revisit Payoff:</strong> ${escapeHtml(r.payoff)}</p>` : ''}
+        </article>`
+        )
+        .join('')
+    : '<p class="muted">No Krell rumors match that search.</p>';
+}
+
 function setReaderView(view) {
   state.reader.view = view;
   document.querySelectorAll('.reader-subtab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.readerView === view);
   });
-  els.readerViewFactions.classList.toggle('hidden', view !== 'factions');
-  els.readerViewLanders.classList.toggle('hidden', view !== 'landers');
-  els.readerViewCutscenes.classList.toggle('hidden', view !== 'cutscenes');
+  els.readerViewFactions?.classList.toggle('hidden', view !== 'factions');
+  els.readerViewLanders?.classList.toggle('hidden', view !== 'landers');
+  els.readerViewCutscenes?.classList.toggle('hidden', view !== 'cutscenes');
+  els.readerViewTrails?.classList.toggle('hidden', view !== 'trails');
+  els.readerViewGossip?.classList.toggle('hidden', view !== 'gossip');
+  els.readerViewRumors?.classList.toggle('hidden', view !== 'rumors');
 
   if (view === 'factions') {
     renderFactionList();
@@ -2589,6 +2779,12 @@ function setReaderView(view) {
     renderLandersView();
   } else if (view === 'cutscenes') {
     renderCutscenesView();
+  } else if (view === 'trails') {
+    renderTrailsView();
+  } else if (view === 'gossip') {
+    renderGossipView();
+  } else if (view === 'rumors') {
+    renderRumorsView();
   }
 }
 
@@ -2598,10 +2794,14 @@ async function ensureStoryReaderReady() {
     const data = await loadStoryData();
     els.readerLoading.classList.add('hidden');
     const totalBespoke = data.factions.reduce((acc, f) => acc + f.bespokeCount, 0);
+    const totalFrontier = (data.loreTrails?.length || 0) + (data.frontierPois?.length || 0);
     els.countFactions.textContent = String(data.factions.length);
     els.countLanders.textContent = String(data.landers.length);
     els.countCutscenes.textContent = String(data.cutscenes.length);
-    els.readerSubtitle.textContent = `Live archive compiled from pale-door.uqm: ${data.factions.length} comm trees (${totalBespoke.toLocaleString()} bespoke lines), ${data.landers.length} planetary discovery logs, and ${data.cutscenes.length} cutscenes.`;
+    if (els.countTrails) els.countTrails.textContent = String(totalFrontier);
+    if (els.countGossip) els.countGossip.textContent = String(data.factionGossip?.length || 0);
+    if (els.countRumors) els.countRumors.textContent = String(data.krellRumors?.length || 0);
+    els.readerSubtitle.textContent = `Live archive compiled from pale-door.uqm: ${data.factions.length} comm trees (${totalBespoke.toLocaleString()} bespoke lines), ${data.landers.length} planetary logs, ${data.cutscenes.length} cutscenes, ${totalFrontier} Frontier Lore Trails & POIs, ${data.factionGossip?.length || 0} Faction Gossip books, and ${data.krellRumors?.length || 0} Krell Rumors.`;
     setReaderView(state.reader.view);
   } catch (err) {
     els.readerLoading.classList.remove('hidden');
@@ -2706,6 +2906,27 @@ function setupEventHandlers() {
   els.readerLanderCat?.addEventListener('change', () => {
     state.reader.landerCat = els.readerLanderCat.value;
     renderLandersView();
+  });
+
+  els.readerTrailsSearch?.addEventListener('input', () => {
+    state.reader.trailsSearch = els.readerTrailsSearch.value;
+    renderTrailsView();
+  });
+  els.readerTrailsFilter?.addEventListener('change', () => {
+    state.reader.trailsFilter = els.readerTrailsFilter.value;
+    renderTrailsView();
+  });
+  els.readerGossipSearch?.addEventListener('input', () => {
+    state.reader.gossipSearch = els.readerGossipSearch.value;
+    renderGossipView();
+  });
+  els.readerGossipFaction?.addEventListener('change', () => {
+    state.reader.gossipFaction = els.readerGossipFaction.value;
+    renderGossipView();
+  });
+  els.readerRumorsSearch?.addEventListener('input', () => {
+    state.reader.rumorsSearch = els.readerRumorsSearch.value;
+    renderRumorsView();
   });
 
   els.btnCutsceneAll?.addEventListener('click', () => {

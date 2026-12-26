@@ -671,13 +671,14 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <div class="brand-text">
         <span class="brand-title">Beyond the Pale Door</span>
-        <span class="brand-sub">Playthrough Theater · v0.27.2 · 30 FPS MegaMod HD</span>
+        <span class="brand-sub">Playthrough Theater · v0.27.3 · 30 FPS MegaMod HD</span>
       </div>
     </a>
 
     <nav class="topbar-actions" aria-label="Site Navigation">
       <a class="btn btn-primary" href="/">Play Game</a>
       <a class="btn btn-cyan" href="/atlas.html">Star Atlas</a>
+      <button type="button" class="btn btn-cyan" id="btn-spoiler-shield" aria-pressed="true" title="Hide late-game plot twists for Episodes 2–5">Spoiler Shield: ON</button>
       <a class="btn btn-amber" href="https://drive.google.com/drive/folders/1XgjKatjgQn4K4JbsEWkO9LPaoFb_K-ol" target="_blank" rel="noopener">Drive Folder &#8599;</a>
     </nav>
   </header>
@@ -687,8 +688,8 @@
       <div>
         <span class="series-eyebrow">Full-Story Real-Time Campaign Series · Seed 215908</span>
         <h1>Beyond the Pale Door — Complete 5-Episode Playthrough</h1>
-        <p class="series-subtitle">
-          Watch the entire story from the Crateris Twin Rift opening through every faction, QuasiSpace, the Living Taalo, Archon Vael-Orr, Under-Space, and all four earned endings — captured live in 1280×960 MegaMod HD with synced 48 kHz music and 19 Neural AI Voices.
+        <p class="series-subtitle" id="series-subtitle">
+          Watch the complete campaign from the Crateris Twin Rift opening through every frontier faction and finale — captured live in 1280×960 MegaMod HD with synced 48 kHz music and 19 Neural AI Voices.
         </p>
       </div>
       <div class="series-stats" aria-label="Series Technical Specs">
@@ -738,9 +739,20 @@
             </div>
             <a class="btn btn-primary" id="btn-play-chapter" href="/?chapter=1">Play Chapter 1 in Game &#8594;</a>
           </div>
-          <p class="dossier-summary" id="dossier-summary"></p>
-          <h3 class="scenes-heading">Scenes Included in This Episode</h3>
-          <ul class="scene-list" id="dossier-scenes"></ul>
+          <div id="dossier-spoiler-gate" style="display:none;padding:18px;border-radius:10px;border:1px dashed rgba(98,223,208,0.42);background:rgba(6,12,17,0.68);margin-bottom:14px;">
+            <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:0.9rem;">
+              <strong style="color:var(--accent-amber);">Spoiler Shield Active:</strong> Episode synopsis and scene titles are hidden so late-game twists aren't spoiled before you watch.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-cyan" id="btn-reveal-ep-dossier">Reveal Episode Synopsis (Spoilers)</button>
+              <button type="button" class="btn" id="btn-disable-shield-inline">Turn Off Spoiler Shield</button>
+            </div>
+          </div>
+          <div id="dossier-body">
+            <p class="dossier-summary" id="dossier-summary"></p>
+            <h3 class="scenes-heading">Scenes Included in This Episode</h3>
+            <ul class="scene-list" id="dossier-scenes"></ul>
+          </div>
           <div class="dossier-footer">
             <div class="tech-tags" id="dossier-tags"></div>
             <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);" id="dossier-audit"></span>
@@ -765,17 +777,22 @@
   </main>
 
   <script>
+    const BANNER_SAFE_TEXT = 'Watch the complete campaign from the Crateris Twin Rift opening through every frontier faction and finale — captured live in 1280×960 MegaMod HD with synced 48 kHz music and 19 Neural AI Voices.';
+    const BANNER_FULL_TEXT = 'Watch the entire story from the Crateris Twin Rift opening through every faction, QuasiSpace, the Living Taalo, Archon Vael-Orr, Under-Space, and all four earned endings — captured live in 1280×960 MegaMod HD with synced 48 kHz music and 19 Neural AI Voices.';
+
     const EPISODES = [
       {
         num: 1,
         chapter: 1,
         fileId: '1ssllj4YPfZImaHCb3b0QwVVQyiocGQJn',
         title: 'Through the Pale Door',
+        safeTitle: 'Through the Pale Door',
         runtime: '14:44',
         sizeMb: '80.9 MB',
         meanDb: '-13.4 dB',
         thumb: '/img/hero-pale-door.jpg',
         tagline: 'Opening Cutscene · Caretaker Laleel (AY 51725) · Scout Clench · Trader Krell',
+        safeTagline: 'Opening Cutscene · Caretaker Laleel (AY 51725) · Scout Clench · Trader Krell',
         summary: 'Five Earth years after the Sa-Matra detonation, the Crateris Twin Rift pulls your rebuilt Vindicator-class flagship across the Pale Door with scrambled clocks. Tour the Day-1 StarMap, Long-Range Scanner, and F Footprints Log, dock at The Lantern Waystation to meet Caretaker Laleel (syncing to Arilou Year AY 51725), uncover Mirror Clue #1 from Scout Clench, and browse Trader Krell’s 360° Wraith-Drifter Blueprints and Drift Rumor Market.',
         tags: ['76s Opening Score', 'Caretaker Laleel', 'Scout Clench', 'Trader Krell', '360° Blueprints', 'Rumor Market'],
         scenes: [
@@ -790,11 +807,13 @@
         chapter: 2,
         fileId: '1AycSqqMHtK7vFVUTUviySoEzivfkRkYy',
         title: 'The Siphon & the Frontier',
+        safeTitle: 'Act II — Into the Frontier',
         runtime: '13:30',
         sizeMb: '82.0 MB',
         meanDb: '-12.8 dB',
         thumb: '/img/korrak.jpg',
         tagline: 'Factor Krag · Static Cult Jammer · Cantor Sola · Chief Vance · Frontier Trails',
+        safeTagline: 'Spoiler Shield active · Click to watch Episode 2 or reveal synopsis',
         summary: 'Uncover the truth behind the Siphon Conspiracy. Meet Factor Krag at Beta Smiling Reef and learn why halting the Siphon recklessly would crush the frontier, peacefully decode the Static Cult’s White-Noise Lullaby Jammer, commune with Cantor Sola at the Veshari Bell-Spire, hear Chief Vance’s First-Hush Arilou secret, and trace three signature frontier ruins including Brightdoor I’s 300-year skiff and Scout Lira’s 5-year-old note.',
         tags: ['Interlude II', 'Factor Krag', 'Static Cult Lullaby', 'Veshari Bell-Spire', 'Chief Vance', 'Frontier Ruins'],
         scenes: [
@@ -810,11 +829,13 @@
         chapter: 3,
         fileId: '1kmCHUw6EmurB70DR5sksuzhbtKUcODKp',
         title: 'Above & Between',
+        safeTitle: 'Act III — Beyond TrueSpace',
         runtime: '11:25',
         sizeMb: '75.9 MB',
         meanDb: '-12.5 dB',
         thumb: '/img/cutscene-intro-realms.jpg',
         tagline: 'QuasiSpace & Falayalaralfali · Lattice & Orz · Living Taalo · Freeing Cunning · HD Combat',
+        safeTagline: 'Spoiler Shield active · Click to watch Episode 3 or reveal synopsis',
         summary: 'Pierce the veil into emerald QuasiSpace to confront the Arilou Watchers at Falayalaralfali, awaken the Delta Lattice Architects, hear the Orz panic over your "Double Camper" echo, discover Stone-Speaker Korrath of the Living Taalo Enclave to heal 20,000 years of Ur-Quan Penitent grief, shatter the Frost-Veil over Hushed Cunning to free the rhyming Mycelid Chorus, and test your exotic flagship arsenal in live 30 FPS HD combat.',
         tags: ['Interlude III', 'Live QuasiSpace', 'Orz Double Camper', 'Living Taalo', 'Warden Kael Reunion', 'Hushed Cunning Freed'],
         scenes: [
@@ -830,18 +851,20 @@
         chapter: 4,
         fileId: '1_3hAUdmiwr3Am0hpoqQ4yEOHlVmOyl4I',
         title: 'The Mirror & Under-Space',
+        safeTitle: 'Act IV — Deep Threshold',
         runtime: '09:06',
         sizeMb: '59.1 MB',
         meanDb: '-11.3 dB',
         thumb: '/img/precursor-vaelorr.jpg',
         tagline: 'Dimmed-Star Requiems · Alpha Plumbline Mirror Parley · Archon Vael-Orr · Abyssal Tethers',
+        safeTagline: 'Spoiler Shield active · Click to watch Episode 4 or reveal synopsis',
         summary: 'Survey a dimmed [STATIC] frontier star to record a Black-Box Requiem, approach Alpha Plumbline under a low-echo Stealth Hull to synchronize timelines with your future Mirror self as an allied Wingman, descend through Interlude V into Under-Space to meet Archon Vael-Orr — the Last Living Precursor — and challenge Abyssal Tether #1 with live Mirror Wingman radio support.',
         tags: ['Black-Box Requiem', 'Interlude IV', 'Mirror Wingman', 'Interlude V', 'Archon Vael-Orr', 'Abyssal Tether'],
         scenes: [
           { title: 'Dimmed-Star Requiems', dur: '0:39', desc: 'Entering extinguished Beta Plumbline, phantom Vindicator hail, and preserving Requiem #1.' },
-          { title: 'Interlude IV & Alpha Plumbline Mirror Parley', dur: '2:11', desc: 'The Shadow Mirage reveal and calm Stealth-Hull timeline synchronization with Mirror Captain Reyes.' },
+          { title: 'Interlude IV & Alpha Plumbline Mirror Parley', dur: '2:11', desc: 'The Shadow Mirage reveal and calm Stealth-Hull timeline synchronization with your Mirror self.' },
           { title: 'Interlude V & Archon Vael-Orr', dur: '4:24', desc: 'Descent into Under-Space and the 250,000-year secret of why the Precursors vanished.' },
-          { title: 'Under-Space StarMap & Abyssal Tether #1', dur: '1:38', desc: 'Completed 5/5 F Footprints Log, Under-Space navigation, and Abyssal Tether clash with live Mirror bark.' },
+          { title: 'Under-Space StarMap & Abyssal Tether #1', dur: '1:38', desc: 'F Footprints Log, Under-Space navigation, and Abyssal Tether clash with live Mirror bark.' },
         ],
       },
       {
@@ -849,11 +872,13 @@
         chapter: 5,
         fileId: '19LVEESTubh-NFk6T1dFMyO44WTQ9-4ic',
         title: 'The True Heart & All 4 Endings',
+        safeTitle: 'Act V — Campaign Finale',
         runtime: '06:42',
         sizeMb: '36.0 MB',
         meanDb: '-14.4 dB',
         thumb: '/img/ending-precursor.jpg',
         tagline: 'True Threshold Heart · Precursor Accord · Laleel’s Seal · Krag’s Bleed-Off · Static Lullaby',
+        safeTagline: 'Spoiler Shield active · Click to watch Episode 5 or reveal synopsis',
         summary: 'Stand before the True Threshold Heart in Under-Space with all four earned philosophies unlocked on your upgraded AY 51725 flagship, then witness every single ending cutscene and 2-page Dynamic Epilogue Ledger back-to-back: The Precursor Accord (Canonical True Ending), Caretaker Laleel’s Seal, Factor Krag’s Controlled Bleed-Off, and the Static Cult’s Lullaby.',
         tags: ['True Threshold Heart', 'Precursor Accord', 'Laleel’s Seal', 'Krag’s Bleed-Off', 'Static Lullaby', 'Dynamic Epilogues'],
         scenes: [
@@ -870,6 +895,9 @@
     const state = {
       currentEp: 1,
       watched: new Set(),
+      revealed: new Set([1]),
+      spoilerShield: true,
+      spoilerShieldExplicit: false,
       wide: false,
     };
 
@@ -879,13 +907,24 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.watched)) {
-            parsed.watched.forEach((n) => state.watched.add(Number(n)));
+            parsed.watched.forEach((n) => {
+              state.watched.add(Number(n));
+              state.revealed.add(Number(n));
+            });
           }
           if (parsed.lastEp >= 1 && parsed.lastEp <= EPISODES.length) {
             state.currentEp = Number(parsed.lastEp);
           }
+          if (typeof parsed.spoilerShield === 'boolean') {
+            state.spoilerShield = parsed.spoilerShield;
+            state.spoilerShieldExplicit = true;
+          }
         }
       } catch (_) {}
+
+      if (!state.spoilerShieldExplicit) {
+        state.spoilerShield = state.watched.size < 3;
+      }
 
       const params = new URLSearchParams(window.location.search);
       const qEp = Number(params.get('ep'));
@@ -899,12 +938,15 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           lastEp: state.currentEp,
           watched: Array.from(state.watched).sort((a, b) => a - b),
+          spoilerShield: state.spoilerShield,
         }));
       } catch (_) {}
     }
 
     const els = {
       grid: document.getElementById('cinema-grid'),
+      bannerSub: document.getElementById('series-subtitle'),
+      btnSpoilerShield: document.getElementById('btn-spoiler-shield'),
       iframe: document.getElementById('drive-player'),
       loading: document.getElementById('player-loading'),
       loadingText: document.getElementById('player-loading-text'),
@@ -916,6 +958,10 @@
       btnPlayChapter: document.getElementById('btn-play-chapter'),
       kicker: document.getElementById('dossier-kicker'),
       title: document.getElementById('dossier-title'),
+      spoilerGate: document.getElementById('dossier-spoiler-gate'),
+      btnRevealDossier: document.getElementById('btn-reveal-ep-dossier'),
+      btnDisableShieldInline: document.getElementById('btn-disable-shield-inline'),
+      dossierBody: document.getElementById('dossier-body'),
       summary: document.getElementById('dossier-summary'),
       scenes: document.getElementById('dossier-scenes'),
       tags: document.getElementById('dossier-tags'),
@@ -928,6 +974,18 @@
       els.loading.classList.add('hidden');
     });
 
+    function isEpisodeMasked(epNum) {
+      if (!state.spoilerShield || epNum === 1) return false;
+      return !state.revealed.has(epNum) && !state.watched.has(epNum);
+    }
+
+    function syncSpoilerBanner() {
+      els.bannerSub.textContent = state.spoilerShield ? BANNER_SAFE_TEXT : BANNER_FULL_TEXT;
+      els.btnSpoilerShield.textContent = state.spoilerShield ? 'Spoiler Shield: ON' : 'Spoiler Shield: OFF';
+      els.btnSpoilerShield.setAttribute('aria-pressed', state.spoilerShield ? 'true' : 'false');
+      els.btnSpoilerShield.classList.toggle('btn-cyan', state.spoilerShield);
+    }
+
     function renderPlaylist() {
       els.playlist.innerHTML = '';
       els.watchedCounter.textContent = `${state.watched.size} / ${EPISODES.length} watched`;
@@ -935,6 +993,9 @@
       EPISODES.forEach((ep) => {
         const isActive = ep.num === state.currentEp;
         const isWatched = state.watched.has(ep.num);
+        const masked = isEpisodeMasked(ep.num);
+        const displayTitle = masked ? ep.safeTitle : ep.title;
+        const displaySub = masked ? ep.safeTagline : ep.tagline;
 
         const card = document.createElement('button');
         card.type = 'button';
@@ -944,13 +1005,13 @@
 
         card.innerHTML = `
           <div class="ep-thumb-wrap">
-            <img src="${ep.thumb}" alt="Episode ${ep.num}: ${ep.title}" loading="lazy" />
+            <img src="${ep.thumb}" alt="Episode ${ep.num}: ${displayTitle}" loading="lazy" style="${masked ? 'filter:blur(5px) brightness(0.7);transform:scale(1.08);' : ''}" />
             <span class="ep-num-badge">EP ${ep.num}</span>
             <span class="ep-dur-badge">${ep.runtime}</span>
           </div>
           <div class="ep-meta">
-            <span class="ep-card-title">${ep.title}</span>
-            <span class="ep-card-sub">${ep.tagline}</span>
+            <span class="ep-card-title">${displayTitle}</span>
+            <span class="ep-card-sub">${displaySub}</span>
             <span class="ep-card-status">
               ${isActive ? '<span class="now-playing">&#9654; Now Playing</span>' : `<span>${ep.sizeMb} · 30 FPS</span>`}
               ${isWatched ? '<span class="watched-badge">&#10003; Watched</span>' : ''}
@@ -963,6 +1024,36 @@
       });
     }
 
+    function renderDossier(ep) {
+      const masked = isEpisodeMasked(ep.num);
+      const displayTitle = masked ? ep.safeTitle : ep.title;
+      els.kicker.textContent = `Episode ${ep.num} of ${EPISODES.length} · ${ep.runtime} · MegaMod HD (1280×960)`;
+      els.title.textContent = displayTitle;
+      document.title = `Ep ${ep.num}: ${displayTitle} — Beyond the Pale Door Theater`;
+
+      if (masked) {
+        els.spoilerGate.style.display = 'block';
+        els.dossierBody.style.display = 'none';
+        els.btnRevealDossier.textContent = `Reveal Episode ${ep.num} Synopsis (Spoilers)`;
+        els.tags.innerHTML = '<span class="tech-tag">Spoiler Shield Active</span><span class="tech-tag">30 FPS MegaMod HD</span>';
+      } else {
+        els.spoilerGate.style.display = 'none';
+        els.dossierBody.style.display = 'block';
+        els.summary.textContent = ep.summary;
+        els.scenes.innerHTML = ep.scenes.map((sc) => `
+          <li class="scene-item">
+            <div class="scene-item-top">
+              <span class="scene-title">${sc.title}</span>
+              <span class="scene-dur">${sc.dur}</span>
+            </div>
+            <p class="scene-desc">${sc.desc}</p>
+          </li>
+        `).join('');
+        els.tags.innerHTML = ep.tags.map((t) => `<span class="tech-tag">${t}</span>`).join('');
+      }
+      els.audit.textContent = `30.0 FPS · 0 drops · ${ep.meanDb} · ${ep.sizeMb}`;
+    }
+
     function selectEpisode(epNum, pushUrl = false) {
       const ep = EPISODES.find((e) => e.num === epNum) || EPISODES[0];
       state.currentEp = ep.num;
@@ -971,10 +1062,11 @@
       // Update iframe embed
       const previewUrl = `https://drive.google.com/file/d/${ep.fileId}/preview`;
       if (els.iframe.src !== previewUrl) {
-        els.loadingText.textContent = `Loading Episode ${ep.num}: ${ep.title}...`;
+        const displayTitle = isEpisodeMasked(ep.num) ? ep.safeTitle : ep.title;
+        els.loadingText.textContent = `Loading Episode ${ep.num}: ${displayTitle}...`;
         els.loading.classList.remove('hidden');
         els.iframe.src = previewUrl;
-        els.iframe.title = `Episode ${ep.num}: ${ep.title} — UQM: Beyond the Pale Door`;
+        els.iframe.title = `Episode ${ep.num}: ${displayTitle} — UQM: Beyond the Pale Door`;
       }
 
       // Update toolbar controls
@@ -986,25 +1078,8 @@
       els.btnPlayChapter.href = `/?chapter=${ep.chapter}`;
       els.btnPlayChapter.textContent = `Play Chapter ${ep.chapter} in Game →`;
 
-      // Update Dossier
-      els.kicker.textContent = `Episode ${ep.num} of ${EPISODES.length} · ${ep.runtime} · MegaMod HD (1280×960)`;
-      els.title.textContent = ep.title;
-      els.summary.textContent = ep.summary;
-
-      els.scenes.innerHTML = ep.scenes.map((sc) => `
-        <li class="scene-item">
-          <div class="scene-item-top">
-            <span class="scene-title">${sc.title}</span>
-            <span class="scene-dur">${sc.dur}</span>
-          </div>
-          <p class="scene-desc">${sc.desc}</p>
-        </li>
-      `).join('');
-
-      els.tags.innerHTML = ep.tags.map((t) => `<span class="tech-tag">${t}</span>`).join('');
-      els.audit.textContent = `30.0 FPS · 0 drops · ${ep.meanDb} · ${ep.sizeMb}`;
-
-      document.title = `Ep ${ep.num}: ${ep.title} — Beyond the Pale Door Theater`;
+      syncSpoilerBanner();
+      renderDossier(ep);
 
       if (pushUrl) {
         const nextUrl = new URL(window.location.href);
@@ -1015,12 +1090,32 @@
       renderPlaylist();
     }
 
+    function setSpoilerShield(enabled) {
+      state.spoilerShield = Boolean(enabled);
+      state.spoilerShieldExplicit = true;
+      saveState();
+      syncSpoilerBanner();
+      const ep = EPISODES.find((e) => e.num === state.currentEp) || EPISODES[0];
+      renderDossier(ep);
+      renderPlaylist();
+    }
+
+    els.btnSpoilerShield.addEventListener('click', () => setSpoilerShield(!state.spoilerShield));
+    els.btnDisableShieldInline.addEventListener('click', () => setSpoilerShield(false));
+    els.btnRevealDossier.addEventListener('click', () => {
+      state.revealed.add(state.currentEp);
+      const ep = EPISODES.find((e) => e.num === state.currentEp) || EPISODES[0];
+      renderDossier(ep);
+      renderPlaylist();
+    });
+
     els.btnPrev.addEventListener('click', () => {
       if (state.currentEp > 1) selectEpisode(state.currentEp - 1, true);
     });
 
     els.btnNext.addEventListener('click', () => {
       state.watched.add(state.currentEp);
+      state.revealed.add(state.currentEp);
       if (state.currentEp < EPISODES.length) {
         selectEpisode(state.currentEp + 1, true);
       } else {
@@ -1034,9 +1129,12 @@
         state.watched.delete(state.currentEp);
       } else {
         state.watched.add(state.currentEp);
+        state.revealed.add(state.currentEp);
       }
       saveState();
       els.btnWatched.textContent = state.watched.has(state.currentEp) ? '✓ Watched' : 'Mark Watched';
+      const ep = EPISODES.find((e) => e.num === state.currentEp) || EPISODES[0];
+      renderDossier(ep);
       renderPlaylist();
     });
 

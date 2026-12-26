@@ -60,10 +60,10 @@
       <div id="launcher-overlay" class="launcher-overlay">
         <div class="hero-card">
           <div class="hero-media">
-            <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — the Vanguard crossing the Arilou rift into the Pale Drift" />
+            <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — your Vindicator-class flagship crossing the Crateris rift into the Pale Drift" />
             <div class="hero-media-scrim"></div>
             <div class="hero-caption">
-              <span class="eyebrow">Alpha/Beta v0.27.2 · Optional MegaMod HD (1280×960) · 76s Intro Score · AY 51725 · 4 Earned Endings</span>
+              <span class="eyebrow">Alpha/Beta v0.27.3 · Optional MegaMod HD (1280×960) · 76s Intro Score · AY 51725 · 4 Earned Endings</span>
               <h1>The Ur-Quan Masters:<br />Beyond the Pale Door</h1>
               <p class="hero-lead">
                 Command your custom-named, Precursor-rebuilt <strong>Vindicator-class flagship</strong> across the Stillness Frontier —
@@ -126,7 +126,7 @@
 
           <div class="chapter-strip" id="chapter-strip" aria-label="Chapter Select">
             <div class="chapter-strip-head">
-              <span class="chapter-eyebrow">Alpha/Beta v0.27.2 · 1-Click Chapter Select</span>
+              <span class="chapter-eyebrow">Alpha/Beta v0.27.3 · 1-Click Chapter Select</span>
               <span class="chapter-active-summary" id="chapter-active-summary">Lantern Arrival (Scrambled Clock at Lantern Prime)</span>
             </div>
             <div class="chapter-pills" id="chapter-pills" role="radiogroup" aria-label="Starting Chapter">
@@ -396,6 +396,9 @@
             <button type="button" class="reader-subtab active" data-reader-view="factions">Factions &amp; Comms <span class="count-pill" id="count-factions">19</span></button>
             <button type="button" class="reader-subtab" data-reader-view="landers">Planetary Ruins <span class="count-pill" id="count-landers">33</span></button>
             <button type="button" class="reader-subtab" data-reader-view="cutscenes">Cutscenes &amp; Endings <span class="count-pill" id="count-cutscenes">15</span></button>
+            <button type="button" class="reader-subtab" data-reader-view="trails">Lore Trails &amp; POIs <span class="count-pill" id="count-trails">56</span></button>
+            <button type="button" class="reader-subtab" data-reader-view="gossip">Faction Gossip <span class="count-pill" id="count-gossip">14</span></button>
+            <button type="button" class="reader-subtab" data-reader-view="rumors">Krell's Rumors <span class="count-pill" id="count-rumors">12</span></button>
           </div>
         </div>
 
@@ -450,7 +453,7 @@
           <div class="lander-grid" id="reader-lander-grid"></div>
         </div>
 
-        <!-- VIEW 3: CUTSCENES & ENDINGS (6) -->
+        <!-- VIEW 3: CUTSCENES & ENDINGS (15) -->
         <div id="reader-view-cutscenes" class="reader-view hidden">
           <div class="cutscene-selector" id="reader-cutscene-tabs"></div>
           <div class="cutscene-stage">
@@ -467,6 +470,47 @@
             </div>
             <div id="cutscene-slides-body" class="cutscene-slides-body"></div>
           </div>
+        </div>
+
+        <!-- VIEW 4: LORE TRAILS (20) & FRONTIER POIs (36) + BIOMES (14) -->
+        <div id="reader-view-trails" class="reader-view hidden">
+          <div class="comm-toolbar">
+            <input type="search" id="reader-trails-search" class="reader-input" placeholder="Search 5 Lore Trails, 36 Frontier POIs &amp; 14 Biomes (e.g. Concord, Brightdoor, Lira, Hollowed)..." aria-label="Search Lore Trails and Frontier POIs" />
+            <select id="reader-trails-filter" class="reader-select" aria-label="Filter Lore Trails and POIs">
+              <option value="all" selected>All 56 Frontier Sites (20 Trail + 36 POIs)</option>
+              <option value="trails">All 5 Lore Trails (20 Logs)</option>
+              <option value="trail-1">Trail 1: Concord of Five Lamps</option>
+              <option value="trail-2">Trail 2: Precursor Surveyor's Diary</option>
+              <option value="trail-3">Trail 3: Penitent Deserter</option>
+              <option value="trail-4">Trail 4: Hollowed Child's Letters</option>
+              <option value="trail-5">Trail 5: Watchman's Notes</option>
+              <option value="pois">One-Off Frontier POIs (36)</option>
+              <option value="biomes">14 Rich Frontier Biomes</option>
+            </select>
+            <span class="muted" id="reader-trails-count"></span>
+          </div>
+          <div class="lander-grid" id="reader-trails-grid"></div>
+        </div>
+
+        <!-- VIEW 5: 14-FACTION GOSSIP & REACTIVE GREETINGS -->
+        <div id="reader-view-gossip" class="reader-view hidden">
+          <div class="comm-toolbar">
+            <input type="search" id="reader-gossip-search" class="reader-input" placeholder="Search 14-faction gossip, openers &amp; 21 reactive greetings..." aria-label="Search Faction Gossip" />
+            <select id="reader-gossip-faction" class="reader-select" aria-label="Filter gossip by faction">
+              <option value="all" selected>All 14 Factions</option>
+            </select>
+            <span class="muted" id="reader-gossip-count"></span>
+          </div>
+          <div class="lander-grid" id="reader-gossip-grid"></div>
+        </div>
+
+        <!-- VIEW 6: TRADER KRELL'S 12-ITEM RUMOR MARKET -->
+        <div id="reader-view-rumors" class="reader-view hidden">
+          <div class="comm-toolbar">
+            <input type="search" id="reader-rumors-search" class="reader-input" placeholder="Search Trader Krell's 12 Rumor Market leads &amp; revisit payoffs..." aria-label="Search Krell Rumors" />
+            <span class="muted" id="reader-rumors-count"></span>
+          </div>
+          <div class="lander-grid" id="reader-rumors-grid"></div>
         </div>
       </div>
 

@@ -794,7 +794,7 @@ InitGameStructures (void)
 			}
 			else if (chap == 3)
 			{
-				/* Ch 3: The Androsynth Secret & Portal Spawner #2 — arrive at Echo Vault with Fatigue Boxes & Orz Phase Membrane! */
+				/* Ch 3: The Androsynth Secret & Portal Spawner #2 — arrive at Echo Vault with Fatigue Boxes, Orz Phase Membrane & early Mirror Clues! */
 				for (k = 1; k < 8; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
 				for (k = 0; k < 6; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
 				GLOBAL_SIS (ModuleSlots[0]) = FUEL_TANK;
@@ -815,10 +815,14 @@ InitGameStructures (void)
 				GLOBAL_SIS (ResUnits) = 22000;
 				GLOBAL_SIS (NumLanders) = 3;
 
-				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
+				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_DECODED
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2);
+				PD8_SET (PD11_MIRROR_CLUE_CLENCH | PD11_MIRROR_CLUE_KRAG | PD8_ORZ_DOUBLE_CAMPER);
+				PD15_GrantKnowledge (PD15_KNOW_ARILOU | PD15_KNOW_MELNORME | PD15_KNOW_SPATHI
+						| PD15_KNOW_DRUUGE | PD15_KNOW_UTWIG | PD15_KNOW_UMGAH
+						| PD15_KNOW_ORZ | PD15_KNOW_SYREEN);
 				PD5_SetSilenceCount (2);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
@@ -849,7 +853,7 @@ InitGameStructures (void)
 			}
 			else if (chap == 4)
 			{
-				/* Ch 4: Shadow Spire & First Dive into Under-Space — BOTH Portal Spawners + Fused Harmonic Core! */
+				/* Ch 4: Shadow Mirage & First Dive into Under-Space — Stealth-capable hull, 4 Mirror Clues, Taalo/Penitent peace & Cunning freed! */
 				for (k = 0; k < NUM_DRIVE_SLOTS; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
 				for (k = 0; k < NUM_JET_SLOTS; ++k) GLOBAL_SIS (JetSlots[k]) = TURNING_JETS;
 				GLOBAL_SIS (ModuleSlots[0]) = BOMB_MODULE_4;
@@ -862,12 +866,13 @@ InitGameStructures (void)
 				GLOBAL_SIS (ModuleSlots[7]) = BOMB_MODULE_4;
 				GLOBAL_SIS (ModuleSlots[8]) = BOMB_MODULE_5;
 				GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
+				/* Stealth-capable bays (Echo <= 3 with Taalo Stone so calm Mirror parley works naturally) */
 				GLOBAL_SIS (ModuleSlots[10]) = HIGHEFF_FUELSYS;
 				GLOBAL_SIS (ModuleSlots[11]) = CREW_POD;
-				GLOBAL_SIS (ModuleSlots[12]) = ANTIMISSILE_DEFENSE; /* Antimatter Bomb Thrower! */
-				GLOBAL_SIS (ModuleSlots[13]) = SHIVA_FURNACE;       /* Veshari Resonance Core! */
-				GLOBAL_SIS (ModuleSlots[14]) = TRACKING_SYSTEM;
-				GLOBAL_SIS (ModuleSlots[15]) = CANNON_WEAPON;       /* Hellfire Plasma Cannon! */
+				GLOBAL_SIS (ModuleSlots[12]) = PD8_STEALTH_LULLABY;
+				GLOBAL_SIS (ModuleSlots[13]) = PD8_STEALTH_BAFFLE;
+				GLOBAL_SIS (ModuleSlots[14]) = PD8_WEAP_STATIC_WEB;
+				GLOBAL_SIS (ModuleSlots[15]) = PD8_WEAP_PHASE_NEEDLE;
 				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY;
 				GLOBAL_SIS (FuelOnBoard) = 100 * FUEL_TANK_SCALE;
 				GLOBAL_SIS (ResUnits) = 38000;
@@ -875,12 +880,22 @@ InitGameStructures (void)
 				for (k = 0; k < NUM_ELEMENT_CATEGORIES; ++k) GLOBAL_SIS (ElementAmounts[k]) = 0;
 				GLOBAL_SIS (TotalElementMass) = 0;
 
-				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
+				PD5_SET (PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_DECODED
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE | PD5_ABYSSAL_SIPHON
 						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2 | PD5_INTERLUDE_3);
-				PD5_SetSilenceCount (4);
+				PD8_SET (PD8_DETECTIVE_SYNTHESIS | PD8_ORZ_DOUBLE_CAMPER
+						| PD11_MIRROR_CLUE_CLENCH | PD11_MIRROR_CLUE_KRAG
+						| PD11_MIRROR_CLUE_VESHARI | PD11_MIRROR_CLUE_LANDER
+						| PD11_TAALO_MET | PD11_TAALO_URQUAN_HEALED);
+				PD14_SET (PD14_MYCELID_FREED | ((DWORD)PD14_RESCUE_TAALO << PD14_MYCELID_METHOD_SHIFT));
+				PD15_GrantKnowledge (PD15_KNOW_ARILOU | PD15_KNOW_MELNORME | PD15_KNOW_SPATHI
+						| PD15_KNOW_DRUUGE | PD15_KNOW_UTWIG | PD15_KNOW_SUPOX
+						| PD15_KNOW_UMGAH | PD15_KNOW_CHMMR | PD15_KNOW_SYREEN
+						| PD15_KNOW_URQUAN | PD15_KNOW_KOHRAH | PD15_KNOW_ORZ
+						| PD15_KNOW_TAALO | PD15_KNOW_MIRROR);
+				PD5_SetSilenceCount (3);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -901,6 +916,7 @@ InitGameStructures (void)
 				SetRaceAllied (SUPOX_SHIP, TRUE);
 				SetRaceAllied (SYREEN_SHIP, TRUE);
 				SetRaceAllied (ORZ_SHIP, TRUE);
+				SetRaceAllied (URQUAN_SHIP, TRUE);
 				AddEscortShips (CHMMR_SHIP, 2);
 				AddEscortShips (UTWIG_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
@@ -921,7 +937,9 @@ InitGameStructures (void)
 			}
 			else if (chap == 5)
 			{
-				/* Ch 5: Heart of Under-Space — spawns DIRECTLY INSIDE UNDER-SPACE ("BELOW")!
+				/* Ch 5: Heart of Under-Space — spawns DIRECTLY INSIDE UNDER-SPACE ("BELOW") with
+				 * all 5 Mirror Clues, Taalo-Ur-Quan Reunion, Mirror Wingman, Archon Vael-Orr,
+				 * Cunning freed, and ALL 4 EARNED ENDINGS genuinely unlocked (mask == 0xF)!
 				 * 2 of 3 Abyssal Tethers already shattered; Tether Gamma south at (500.0 : 390.0),
 				 * True Threshold Heart north at (500.0 : 615.0)! */
 				for (k = 0; k < NUM_DRIVE_SLOTS; ++k) GLOBAL_SIS (DriveSlots[k]) = FUSION_THRUSTER;
@@ -951,13 +969,21 @@ InitGameStructures (void)
 				for (k = 0; k < NUM_ELEMENT_CATEGORIES; ++k) GLOBAL_SIS (ElementAmounts[k]) = 0;
 				GLOBAL_SIS (TotalElementMass) = 0;
 
-				PD5_SET (PD5_IN_UNDERSPACE | PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_BROKEN
+				PD5_SET (PD5_IN_UNDERSPACE | PD5_CLUE_RELAY_LOG | PD5_KRAG_BLACKMAIL | PD5_JAMMER_DECODED
 						| PD5_FATIGUE_BOX_1 | PD5_FATIGUE_BOX_2 | PD5_FATIGUE_BOX_3
 						| PD5_ORZ_PROBE_SILENCED | PD5_PHASE_MEMBRANE | PD5_ABYSSAL_SIPHON
 						| PD5_BEACON_1_TUNED | PD5_BEACON_2_TUNED | PD5_SHADOW_SPIRE_SEEN
 						| PD5_TETHER_ALPHA_BROKEN | PD5_TETHER_BETA_BROKEN
 						| PD5_INTERLUDE_1 | PD5_INTERLUDE_2 | PD5_INTERLUDE_3 | PD5_INTERLUDE_4);
-				PD5_SetSilenceCount (5);
+				PD8_SET (PD8_KRELL_RELIC | PD8_LALEEL_RELIC_SHOWN | PD8_MIRROR_CALM_TALK
+						| PD8_ORZ_DOUBLE_CAMPER | PD8_DETECTIVE_SYNTHESIS
+						| PD11_MIRROR_CLUE_CLENCH | PD11_MIRROR_CLUE_KRAG
+						| PD11_MIRROR_CLUE_VESHARI | PD11_MIRROR_CLUE_LANDER
+						| PD11_MIRROR_CLUE_KRELL | PD11_MIRROR_ALLIED
+						| PD11_TAALO_MET | PD11_TAALO_URQUAN_HEALED | PD11_PRECURSOR_MET);
+				PD14_SET (PD14_MYCELID_FREED | ((DWORD)PD14_RESCUE_TAALO << PD14_MYCELID_METHOD_SHIFT));
+				PD15_GrantKnowledge (0x7FFFFu);
+				PD5_SetSilenceCount (3);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SET_GAME_STATE (ULTRON_CONDITION, 4);
 				SET_GAME_STATE (UTWIG_HAVE_ULTRON, 1);
@@ -982,11 +1008,13 @@ InitGameStructures (void)
 				SetRaceAllied (SUPOX_SHIP, TRUE);
 				SetRaceAllied (SYREEN_SHIP, TRUE);
 				SetRaceAllied (ORZ_SHIP, TRUE);
+				SetRaceAllied (URQUAN_SHIP, TRUE);
 				AddEscortShips (CHMMR_SHIP, 2);
 				AddEscortShips (UTWIG_SHIP, 2);
 				AddEscortShips (SYREEN_SHIP, 2);
 				AddEscortShips (ORZ_SHIP, 2);
 				AddEscortShips (SUPOX_SHIP, 2);
+				AddEscortShips (URQUAN_SHIP, 2);
 				StartSphereTracking (DRUUGE_SHIP);
 				StartSphereTracking (UTWIG_SHIP);
 				StartSphereTracking (SUPOX_SHIP);
