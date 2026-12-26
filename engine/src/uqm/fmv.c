@@ -238,8 +238,16 @@ ep_render_frame (const PD12EpilogueState *pES)
 
 		if (pES->ending == PD11_ENDING_PRECURSOR_CHOICE)
 		{
+			int chord = PD16_GET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK);
+			const char *chordTxt = (chord == 1)
+					? "Freed with Chord of Remembrance -- blue stars!"
+					: (chord == 2)
+					? "Freed with Honest Apology -- sees blue stars!"
+					: (chord == 3)
+					? "Freed with Quiet Promise -- sees blue stars!"
+					: "Freed after 250,000 yrs to see blue stars again.";
 			ep_draw_row (150, "ARCHON VAEL-ORR (LAST PRECURSOR):",
-					"Freed after 250,000 yrs to see blue stars again.", colCyan, colGold);
+					chordTxt, colCyan, colGold);
 		}
 		else if (PD8_HAS (PD11_PRECURSOR_MET))
 		{
@@ -268,13 +276,18 @@ ep_render_frame (const PD12EpilogueState *pES)
 	}
 	else
 	{
-		/* Page 2: Core Cast, Coalition Allies, and Survey Record */
+		/* Page 2: Core Cast, Coalition Allies, Hollowed/Kesh, and Survey Record */
 		int allies = 0;
 		UNICODE allyBuf[128] = "";
+		int hol = PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK);
+		int kesh = PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK);
 
-		if (PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
+		if (PD16_HAS (PD16_HOLLOWED_LANTERN_ACK))
+			ep_draw_row (66, "CARETAKER LALEEL & THE HOLLOWED:",
+					"42 Hollowed families warmed Bay Four at Lantern!", colGold, colGreen);
+		else if (PD16_HAS (PD16_TRAIL5_LALEEL) || PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
 			ep_draw_row (66, "CARETAKER LALEEL (THE LANTERN):",
-					"Confessed Order 44-Null; clicked nightlight off.", colGold, colGreen);
+					"Confessed Order 44-Null; keeps porch light honest.", colGold, colGreen);
 		else
 			ep_draw_row (66, "CARETAKER LALEEL (THE LANTERN):",
 					"Kept Warden 04's secret behind warm tea & jokes.", colGold, colMuted);
@@ -282,8 +295,9 @@ ep_render_frame (const PD12EpilogueState *pES)
 		if (PD14_IsMycelidFreed ())
 		{
 			snprintf (lineBuf, sizeof lineBuf,
-					"Freed via %s -- Cunning I blooms!",
-					PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ()));
+					"Freed via %s%s",
+					PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ()),
+					PD16_HAS (PD16_TRAIL4_DELIVERED) ? " + Child's Letters kept!" : " -- Cunning I blooms!");
 			ep_draw_row (94, "CUNNING & THE MYCELID CHORUS:", lineBuf, colCyan, colGreen);
 		}
 		else
@@ -318,6 +332,8 @@ ep_render_frame (const PD12EpilogueState *pES)
 		}
 		if (allies == 0)
 			snprintf (allyBuf, sizeof allyBuf, "Solo flight -- %s held the line alone.", shipName);
+		else if (PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA))
+			strncat (allyBuf, " (+Concord Truce)", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		else if (PD5_HAS (PD5_JAMMER_DECODED))
 			strncat (allyBuf, " (+Lullaby)", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		ep_draw_row (122, "DRIFT COALITION ALLIES:", allyBuf, colCyan, colGreen);
@@ -325,7 +341,20 @@ ep_render_frame (const PD12EpilogueState *pES)
 		{
 			char reqNames[96] = "";
 			int nNamed = PD14_GetRequiemWorldNames (reqNames, sizeof reqNames, 3);
-			if (nNamed > 0)
+			if (hol != PD16_HOLLOWED_UNMET || kesh != PD16_KESH_UNMET)
+			{
+				const char *holStr = (hol == PD16_HOLLOWED_EVACUATED) ? "Evacuated"
+						: (hol == PD16_HOLLOWED_SUPPLIED) ? "Supplied"
+						: (hol == PD16_HOLLOWED_HIDDEN) ? "Kept Hidden" : "Unmet";
+				const char *keshStr = (kesh == PD16_KESH_FOUGHT_WON) ? "Defeated"
+						: (kesh == PD16_KESH_BOUGHT) ? "Paid"
+						: (kesh == PD16_KESH_TRUCE) ? "Truce" : "Unmet";
+				snprintf (lineBuf, sizeof lineBuf,
+						"Hollowed: %s  |  Kesh Clans: %s  |  Req: %d",
+						holStr, keshStr, PD13_GetRequiemsRecorded ());
+				ep_draw_row (150, "FRONTIER NEIGHBORS & REQUIEMS:", lineBuf, colCyan, colGreen);
+			}
+			else if (nNamed > 0)
 			{
 				const char *hdr = PD14_WasStarRelit ()
 						? "REQUIEMS CARRIED HOME (1 STAR RELIT!):"

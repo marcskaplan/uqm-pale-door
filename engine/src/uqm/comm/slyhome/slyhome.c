@@ -769,10 +769,49 @@ TaaloExit (RESPONSE_REF R)
 	setSegue (Segue_peace);
 }
 
+#define PD16_R_KORRATH_REUNION  ((RESPONSE_REF)0x7460)
+#define PD16_R_KORRATH_SONGS    ((RESPONSE_REF)0x7461)
+#define PD16_R_KORRATH_KILNS    ((RESPONSE_REF)0x7462)
+#define PD16_R_KORRATH_ALTAR    ((RESPONSE_REF)0x7463)
+
+static BOOLEAN g_korrath_songs_asked = FALSE;
+static BOOLEAN g_korrath_kilns_asked = FALSE;
+static BOOLEAN g_korrath_altar_asked = FALSE;
+
 static void
 TaaloDialogue (RESPONSE_REF R)
 {
-	if (PLAYER_SAID (R, who_are_you))
+	static char lblReunion[] = "Stone-Speaker Korrath -- Warden Kael heard your chime! The Ur-Quan Reunion is real!";
+	static char lblSongs[] = "What were the old Ur-Quan and Taalo duets like before the Dnyarri fell?";
+	static char lblKilns[] = "Tell me about your Frozen Ark and the old Taalo crystal kilns.";
+	static char lblAltar[] = "How did Archon Vael-Orr leave word for you before sealing Under-Space?";
+
+	if (R == PD16_R_KORRATH_REUNION)
+	{
+		PD16_SET (PD16_KORRATH_REUNION);
+		DeltaSISGauges (0, 0, 2000);
+		DrawSISMessage ("TAALO REUNION BLESSING (+2000 RU)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/korrath_reunion_blessing.ogg",
+				"Our crystal dome still rings with Warden Kael's voice! Twenty thousand Earth years we waited to tell our green-armored brothers that we forgave them before the first shot ever fell. Take our Living Stone Blessing, Captain: 2,000 RU of pure resonant quartz, full hull tuning, and our promise that the Taalo Ark sails beside the Ur-Quan into whatever dawn you open!");
+	}
+	else if (R == PD16_R_KORRATH_SONGS)
+	{
+		g_korrath_songs_asked = TRUE;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/korrath_old_songs.ogg",
+				"Before the Dnyarri shadow, Ur-Quan scouts and Taalo crystal-barges used to sing duets across blue-giant atmospheres -- their deep thrusters carrying the bass while our silicon spires rang the overtones. Last cycle Warden Kael transmitted the first three bars over open comms and missed the fourth note by half an octave. Every elder in our cavern laughed until the stalactites rattled!");
+	}
+	else if (R == PD16_R_KORRATH_KILNS)
+	{
+		g_korrath_kilns_asked = TRUE;
+		NPCPhrase (ABOUT_HOME);
+		NPCPhrase (ABOUT_CULTURE);
+	}
+	else if (R == PD16_R_KORRATH_ALTAR)
+	{
+		g_korrath_altar_asked = TRUE;
+		NPCPhrase (ALL_WE_KNOW);
+	}
+	else if (PLAYER_SAID (R, who_are_you))
 	{
 		NPCPhrase (WE_ARE_SLY);
 		DISABLE_PHRASE (who_are_you);
@@ -808,6 +847,15 @@ TaaloDialogue (RESPONSE_REF R)
 		DISABLE_PHRASE (what_about_biology);
 	}
 
+	if (PD8_HAS (PD11_TAALO_URQUAN_HEALED) && !PD16_HAS (PD16_KORRATH_REUNION))
+		DoResponsePhrase (PD16_R_KORRATH_REUNION, TaaloDialogue, lblReunion);
+	if (PD8_HAS (PD11_TAALO_URQUAN_HEALED) && !g_korrath_songs_asked)
+		DoResponsePhrase (PD16_R_KORRATH_SONGS, TaaloDialogue, lblSongs);
+	if (!g_korrath_kilns_asked)
+		DoResponsePhrase (PD16_R_KORRATH_KILNS, TaaloDialogue, lblKilns);
+	if (!g_korrath_altar_asked)
+		DoResponsePhrase (PD16_R_KORRATH_ALTAR, TaaloDialogue, lblAltar);
+
 	if (PHRASE_ENABLED (who_are_you))
 		Response (who_are_you, TaaloDialogue);
 	if (PHRASE_ENABLED (we_fight_urquan))
@@ -829,13 +877,20 @@ TaaloDialogue (RESPONSE_REF R)
 static void
 Intro (void)
 {
-	/* Pale Drift 11.0: Stone-Speaker Korrath of the Living Taalo Enclave (Eta Ephemeris)! */
+	/* Pale Drift v0.28: Stone-Speaker Korrath of the Living Taalo Enclave (Eta Ephemeris)! */
+	g_korrath_songs_asked = FALSE;
+	g_korrath_kilns_asked = FALSE;
+	g_korrath_altar_asked = FALSE;
 	if (!PD8_HAS (PD11_TAALO_MET))
 	{
 		PD8_SET (PD11_TAALO_MET);
 		DeltaSISGauges (0, 0, 1500);
 		DrawSISMessage ("TAALO RESONANCE STONE! -2 ECHO");
 		NPCPhrase (HELLO_1);
+	}
+	else if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+	{
+		NPCPhrase (PD16_HAS (PD16_KORRATH_REUNION) ? HELLO_4 : HELLO_3);
 	}
 	else
 	{

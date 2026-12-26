@@ -155,6 +155,8 @@ def build_reader_json():
         wave7_unreliable_narrators,
         wave8_silent_hull,
         wave11_mirror_taalo_precursor,
+        wave15_world_depth,
+        wave16_echoes,
     )
 
     dict_lookup = {
@@ -194,6 +196,9 @@ def build_reader_json():
         "chmmr": "CHMMR_OVERRIDES",
         "kohrah": "KOHRAH_OVERRIDES",
         "talkingpet": "TALKINGPET_OVERRIDES",
+        "probe": "PROBE_OVERRIDES",
+        "slylandro": "SLYLANDRO_OVERRIDES",
+        "pkunk": "PKUNK_OVERRIDES",
     }
 
     factions = []
@@ -209,6 +214,8 @@ def build_reader_json():
                 wave7_unreliable_narrators.WAVE7_DIALOGUE_OVERLAYS,
                 wave8_silent_hull.WAVE8_DIALOGUE_OVERLAYS,
                 wave11_mirror_taalo_precursor.WAVE11_DIALOGUE_OVERLAYS,
+                wave15_world_depth.WAVE15_DIALOGUE_OVERLAYS,
+                wave16_echoes.WAVE16_DIALOGUE_OVERLAYS,
             ):
                 if ov_key in ov_dict:
                     bkeys |= set(ov_dict[ov_key].keys())

@@ -48,12 +48,14 @@
 #include "../pd5_testbridge.h"
 #include "../pd9_wonders.h"
 #include "../pd10_music.h"
+#include "../pd15_world_depth.h"
 #include "../fmv.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
 #include "libs/mathlib.h"
 #include "libs/log.h"
 #include "libs/misc.h"
+#include "libs/sound/trackplayer.h"
 #include "scan.h"
 #include "libs/graphics/cmap.h"
 
@@ -2067,6 +2069,140 @@ IP_frame (void)
 			}
 			RepairSISBorder ();
 			return;
+		}
+		else if (tCmd == PD5_TCMD_HOLLOWED_ENC)
+		{
+			PD16_RunHollowedEncounter ();
+			return;
+		}
+		else if (tCmd == PD5_TCMD_KESH_ENC)
+		{
+			int res = PD16_RunKeshEncounter ();
+			if (res == 1)
+			{
+				BYTE savedFlags = GLOBAL (glob_flags);
+				if (pSolarSysState->InIpFlight)
+					FreeSolarSys ();
+				ReinitQueue (&GLOBAL (npc_built_ship_q));
+				CloneShipFragment (DRUUGE_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				CloneShipFragment (DRUUGE_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				SetBattlePlanet ();
+				BuildBattle (NPC_PLAYER_NUM);
+				BuildBattle (RPG_PLAYER_NUM);
+				if (tA1)
+				{
+					GLOBAL (glob_flags) = (GLOBAL (glob_flags) & ~COMBAT_SPEED_MASK)
+							| CYBORG_ENABLED | (1 << COMBAT_SPEED_SHIFT);
+				}
+				EncounterBattle ();
+				UninitEncounter ();
+				GLOBAL (glob_flags) = savedFlags;
+				if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+						&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0
+						&& GetHeadLink (&GLOBAL (npc_built_ship_q)) == 0)
+				{
+					int s;
+					for (s = 0; s < 12; ++s)
+					{
+						if (!(GET_GAME_STATE (PD14_FLAGS) & (1u << (unsigned)s)))
+						{
+							PD13_RecordRequiem (s);
+							break;
+						}
+					}
+					PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_FOUGHT_WON);
+					DeltaSISGauges (0, 0, 1500);
+					DrawSISMessage ("KESH DEFEATED! +REQUIEM +1500 RU");
+					StopTrack ();
+					PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/kesh_victory.ogg",
+							"Engines cooked! Pull back! Take the Black-Box Requiem and fifteen hundred RU, Captain!");
+					PlayTrack ();
+				}
+				ReinitQueue (&GLOBAL (npc_built_ship_q));
+				if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+						&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0)
+				{
+					LoadSolarSys ();
+					CheckZoomLevel ();
+					ValidateOrbits ();
+					ValidateInnerOrbits ();
+					ResetSolarSys ();
+				}
+				RepairSISBorder ();
+			}
+			return;
+		}
+	}
+
+	/* Pale Drift v0.28: Living Frontier Encounters inside Dimmed [STATIC] Stars!
+	 *  - First unmet dimmed star visit: whisper-band hail from The Hollowed
+	 *  - Subsequent dimmed star visit: Salvage Captain Rask & the Kesh Salvage Clans */
+	if (CurStarDescPtr != NULL && !pSolarSysState->InOrbit && !pd5_test_is_enabled ())
+	{
+		static const STAR_DESC *s_pd16_last_static_star = NULL;
+		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
+		if (sslot >= 0 && CurStarDescPtr != s_pd16_last_static_star)
+		{
+			s_pd16_last_static_star = CurStarDescPtr;
+			if (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) == PD16_HOLLOWED_UNMET)
+			{
+				PD16_RunHollowedEncounter ();
+				return;
+			}
+			else if (PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK) == PD16_KESH_UNMET)
+			{
+				int res = PD16_RunKeshEncounter ();
+				if (res == 1)
+				{
+					if (pSolarSysState->InIpFlight)
+						FreeSolarSys ();
+					ReinitQueue (&GLOBAL (npc_built_ship_q));
+					CloneShipFragment (DRUUGE_SHIP, &GLOBAL (npc_built_ship_q), 0);
+					CloneShipFragment (DRUUGE_SHIP, &GLOBAL (npc_built_ship_q), 0);
+					SetBattlePlanet ();
+					BuildBattle (NPC_PLAYER_NUM);
+					BuildBattle (RPG_PLAYER_NUM);
+					EncounterBattle ();
+					UninitEncounter ();
+					if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+							&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0
+							&& GetHeadLink (&GLOBAL (npc_built_ship_q)) == 0)
+					{
+						int s;
+						for (s = 0; s < 12; ++s)
+						{
+							if (!(GET_GAME_STATE (PD14_FLAGS) & (1u << (unsigned)s)))
+							{
+								PD13_RecordRequiem (s);
+								break;
+							}
+						}
+						PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_FOUGHT_WON);
+						DeltaSISGauges (0, 0, 1500);
+						DrawSISMessage ("KESH DEFEATED! +REQUIEM +1500 RU");
+						StopTrack ();
+						PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/kesh_victory.ogg",
+								"Engines cooked! Pull back! Take the Black-Box Requiem and fifteen hundred RU, Captain!");
+						PlayTrack ();
+					}
+					ReinitQueue (&GLOBAL (npc_built_ship_q));
+					if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+							&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0)
+					{
+						LoadSolarSys ();
+						CheckZoomLevel ();
+						ValidateOrbits ();
+						ValidateInnerOrbits ();
+						ResetSolarSys ();
+					}
+					RepairSISBorder ();
+				}
+				return;
+			}
+		}
+		else if (sslot < 0)
+		{
+			s_pd16_last_static_star = NULL;
 		}
 	}
 

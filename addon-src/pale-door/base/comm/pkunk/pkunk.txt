@@ -76,13 +76,23 @@ My amber lantern still burns at 500.0 by 540.0. Ask whatever you wish
 before you carry the Precursor Accord to the True Threshold Heart.
 
 #(FRIENDLY_HOMEWORLD_HELLO_2)	pkunk-018.ogg
-...
+Your golden keel steadies the dust in my chamber, Captain of <% state.sis.getShipName() %> .
+For two hundred and fifty thousand years the only sound down here was amber creaking against the hinges of
+the Pale Door and the slow tide of the Stillness breathing under the floor.
+Having a living captain drop anchor beside my lantern feels like somebody finally cracked open a shuttered
+attic window.
 
 #(FRIENDLY_HOMEWORLD_HELLO_3)	pkunk-019.ogg
-...
+Even my oldest bronze astrolabe turns faster when <% state.sis.getShipName() %> enters orbit around the Amber Sanctuary.
+My engineer Orin used to joke that our starships were stubborn dogs --
+give them a captain who listens instead of barking orders, and they will walk through pitch-black water
+without losing the scent of home.
 
 #(FRIENDLY_HOMEWORLD_HELLO_4)	pkunk-020.ogg
-...
+Welcome back to 500.0 by 540.0, Captain. Up in TrueSpace, empires write myths about the Precursors in
+gilded marble; down here in Under-Space, I still remember how Survey Corps 7 argued over cracked ceramic
+cups and lukewarm rations while bolting the first counterweights into the sky.
+Sit a moment before you steer for the True Threshold Heart.
 
 #(FRIENDLY_HOMEWORLD_HELLO_5)	pkunk-021.ogg
 ...
@@ -329,16 +339,27 @@ the Living Taalo Ark, and the healed Ur-Quan, and see ordinary blue starlight ag
 ...
 
 #(WAR_GOES_1)	pkunk-071.ogg
-...
+The Stillness is not an empire with admirals and supply lines, Captain.
+It is an ancient appetite for quiet -- the pressure of unremembered space trying to flatten every melody
+back into white silence. That is why your Echo matters so deeply: shout at the dark and it rushes toward
+your voice; walk gently and it drifts right past your hull.
 
 #(WAR_GOES_2)	pkunk-072.ogg
-...
+I felt the exact instant your Mirror self tore loose from your wake above Alpha Plumbline.
+All your haste, all your terror of failing Earth twice, crystallized into a second keel six cycles ahead
+of you. When you lowered your weapons and invited them to fly beside you as a wingman, you solved a
+paradox my finest mathematicians declared unsolvable.
 
 #(WAR_GOES_3)	pkunk-073.ogg
-...
+Even the Veshari Bell-Spire and the Concord of Five Lamps were built on top of our old survey pylons,
+though five thousand years of tariffs and liturgy disguised the blueprints.
+Every race in the Stillness Frontier is living inside the scaffolding Survey Corps 7 left behind --
+and making it warmer than we ever did.
 
 #(WAR_GOES_4)	pkunk-074.ogg
-...
+The Amber Graveyard holds ships older than Earth's oceans, frozen mid-turn where they tried to haul us
+out. Tell Caretaker Laleel when you return to The Lantern that I bear the Arilou no anger for sealing the
+upper hatch. Sometimes the bravest thing a watchman can do is admit the cellar is too deep to climb alone.
 
 #(how_stop_fight)
 ...
@@ -369,7 +390,11 @@ leaving only me still awake.
 ...
 
 #(ABOUT_YEHAT)	pkunk-078.ogg
-...
+The Arilou at The Lantern meant well when they claimed the upper threshold fifty thousand Earth years ago,
+yet they behaved like caretakers who locked a cellar door and hid the key from their own apprentices.
+By contrast, your Living Taalo friends at Eta Ephemeris never forgot how to listen to living stone.
+When Stone-Speaker Korrath and Warden Kael's Iron Penitents lay down twenty thousand years of grief, the
+resonance reaches all the way down here -- even the amber walls hum a semitone warmer.
 
 #(what_about_culture)
 What was your connection to the Taalo, the Arilou, and the Orz?
@@ -387,7 +412,12 @@ from somewhere even older than us!
 ...
 
 #(OK_ELABORATE_CULTURE)	pkunk-080.ogg
-...
+You ask how I stayed sane across a quarter-million years of amber dusk? I kept small habits.
+Every thousand orbits I recalibrated the three counterweights by hand.
+Every ten thousand I recited the names of Survey Corps 7 aloud so the Stillness could not peel them off my
+tongue -- Orin, Tala, Vesh, Senn, and twenty-eight others who folded into the amber walls around this
+sanctuary. Whenever a reckless Arilou skiff drifted too deep and froze in the Graveyard, I angled my
+lantern so their hull-plates would catch warm light.
 
 #(what_about_future)
 How does THE PRECURSOR ACCORD differ from Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby?
@@ -408,7 +438,12 @@ in the Amber Sanctuary as its living anchor.
 ...
 
 #(ABOUT_US)	pkunk-083.ogg
-...
+What were we, truly, before the galaxy turned us into statues?
+We were builders with terrible foresight and stubborn consciences.
+When our deep-bore surveyors pierced beneath QuasiSpace and woke the Stillness, the High Council debated
+evacuating to another spiral arm. Instead, Survey Corps 7 volunteered to stay inside the lock.
+We planted Rainbow, Diamond, and Obsidian worlds along the outer shell as harmonic weights, sealed the
+Pale Door from the inside, and took turns standing watch until only I remained awake.
 
 #(where_fleet_1)
 ...
@@ -530,16 +565,26 @@ At last, the long night between the realms is almost over!
 ...
 
 #(GENERAL_INFO_SPACE_1)	pkunk-107.ogg
-...
+Every time a frontier star dims into frost, a faint cold draft slips down the hinge into my sanctuary.
+When you record a darkened star's Requiem and carry it to Cunning's Mycelid Canopy, that draft warms by a
+single degree. Even down here, kindness leaves a measurable footprint in the dark.
 
 #(GENERAL_INFO_SPACE_2)	pkunk-108.ogg
-...
+Have you met the Hollowed hiding inside the dimmed systems, Captain?
+Or the Kesh salvage clans picking brass plates off quiet wrecks?
+Even in the coldest shadows of the Drift, living folk keep bargaining, whispering, and lighting tiny
+stoves. That stubbornness is the only reason the Stillness has never swallowed the whole frontier.
 
 #(GENERAL_INFO_SPACE_3)	pkunk-109.ogg
-...
+When I first felt <% state.sis.getShipName() %> snap through the Pale Door five Earth years after the Sa-Matra fell, I feared
+the outer lock had broken completely. Instead, I watched you repair friendships we did not even know
+existed when we closed the Door. You have done more with one salvaged keel than our High Council managed
+with a hundred dreadnoughts.
 
 #(GENERAL_INFO_SPACE_4)	pkunk-110.ogg
-...
+Before you sing the final chord at the True Threshold Heart, tell me what note you want me to weave into
+the hinge: a note of remembrance for every darkened world, an honest apology for the vault my people broke
+open, or a quiet promise that the living will keep tending the lamps long after both of us are gone.
 
 #(GENERAL_INFO_SPACE_5)	pkunk-111.ogg
 ...
@@ -557,16 +602,28 @@ At last, the long night between the realms is almost over!
 ...
 
 #(FORTUNE_IS_1)	pkunk-115.ogg
-...
+Before you approach the True Threshold Heart at 500.0 by 615.0, remember what the Stillness actually
+fears. It does not fear megaton cannons; loud weapons only help it find your keel in the dark.
+It fears stubborn, ordinary remembrance -- a song kept for a darkened world, a child's folded letter, a
+debt forgiven across millennia. Carry that weight with you.
 
 #(FORTUNE_IS_2)	pkunk-116.ogg
-...
+My engineer Orin swore that any species brave enough to rebuild a shattered Precursor keel after surviving
+the Sa-Matra would also be foolish enough to knock on our cellar door.
+I owe him a mug of warm copper-leaf tea in whatever quiet sky comes next --
+he won that bet by two hundred and fifty thousand years.
 
 #(FORTUNE_IS_3)	pkunk-117.ogg
-...
+Look closely at the three Abyssal Tethers when you shatter them, Captain. They are not merely locks --
+they are scars where the Stillness pressed its palms against our old bulkheads.
+Alpha darts through phase-cracks, Beta drags ships into a cold gravity well, and Gamma wraps itself in
+harmonic ice until a twin frequency cracks its shell.
 
 #(FORTUNE_IS_4)	pkunk-118.ogg
-...
+If you leave me behind under Laleel's Seal, Krag's Bleed-Off, or the Static Lullaby, do not carry guilt
+for my sake. I chose this watch willingly. Yet if you bring the united Accord --
+healed Taalo and Ur-Quan, reconciled Mirror wingman, and a frontier still bright with living voices --
+then I will gladly step beside you into ordinary blue starlight again.
 
 #(FORTUNE_IS_5)	pkunk-119.ogg
 ...

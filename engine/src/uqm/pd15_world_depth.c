@@ -5,7 +5,10 @@
 #include "pd15_world_depth.h"
 
 #include "build.h"
+#include "colors.h"
+#include "controls.h"
 #include "globdata.h"
+#include "setup.h"
 #include "sis.h"
 #include "sounds.h"
 #include "gamestr.h"
@@ -14,6 +17,10 @@
 #include "planets/generate.h"
 #include "starmap.h"
 #include "pd5_testbridge.h"
+#include "libs/graphics/gfx_common.h"
+#include "libs/inplib.h"
+#include "libs/sound/trackplayer.h"
+#include "libs/timelib.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -1160,3 +1167,392 @@ PD15_PickupFrontierEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 
 	return FALSE;
 }
+
+/* ==================== 5. PALE DRIFT v0.28: LORE TRAIL HELPERS & LIVING ENCOUNTERS ==================== */
+
+static int g_pd16_active_tether_boss = 0;
+
+int
+PD16_GetActiveTetherBossId (void)
+{
+	return g_pd16_active_tether_boss;
+}
+
+void
+PD16_SetActiveTetherBossId (int id)
+{
+	g_pd16_active_tether_boss = (id >= 0 && id <= 3) ? id : 0;
+}
+
+int
+PD15_GetTrailProgress (int trailId)
+{
+	int i, n = 0;
+	if (trailId < 1 || trailId > 5)
+		return 0;
+	for (i = 0; i < PD15_SITE_COUNT; ++i)
+	{
+		if (g_pd15_sites[i].kind == 1
+				&& g_pd15_sites[i].trailId == trailId
+				&& PD15_IsSiteDiscovered (g_pd15_sites[i].id))
+			++n;
+	}
+	return n;
+}
+
+BOOLEAN
+PD15_IsTrailComplete (int trailId)
+{
+	return (PD15_GetTrailProgress (trailId) >= 4) ? TRUE : FALSE;
+}
+
+void
+PD15_CompleteTrailSites (int trailId)
+{
+	int i;
+	for (i = 0; i < PD15_SITE_COUNT; ++i)
+	{
+		if (g_pd15_sites[i].kind == 1
+				&& (trailId == 0 || g_pd15_sites[i].trailId == trailId))
+		{
+			pd15_mark_site_discovered (g_pd15_sites[i].id);
+		}
+	}
+	PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_PRECURSOR
+			| PD15_KNOW_URQUAN | PD15_KNOW_FIRST_HUSH | PD15_KNOW_ARILOU
+			| PD15_KNOW_DRUUGE | PD15_KNOW_UTWIG | PD15_KNOW_SUPOX | PD15_KNOW_KESH);
+}
+
+int
+PD16_GetTrailsPaidCount (void)
+{
+	int n = 0;
+	if (PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA)) ++n;
+	if (PD16_HAS (PD16_TRAIL2_VAELORR)) ++n;
+	if (PD16_HAS (PD16_TRAIL3_KAEL)) ++n;
+	if (PD16_HAS (PD16_TRAIL4_DELIVERED)) ++n;
+	if (PD16_HAS (PD16_TRAIL5_LALEEL)) ++n;
+	return n;
+}
+
+static void
+pd16_record_bonus_requiem (void)
+{
+	int s;
+	for (s = 0; s < 12; ++s)
+	{
+		if (!(GET_GAME_STATE (PD14_FLAGS) & (1u << (unsigned)s)))
+		{
+			PD13_RecordRequiem (s);
+			return;
+		}
+	}
+}
+
+static void
+pd16_draw_box_border (const RECT *r, Color col)
+{
+	RECT ed;
+	SetContextForeGroundColor (col);
+	ed = *r; ed.extent.height = RES_SCALE (1); DrawFilledRectangle (&ed);
+	ed.corner.y = r->corner.y + r->extent.height - RES_SCALE (1); DrawFilledRectangle (&ed);
+	ed = *r; ed.extent.width = RES_SCALE (1); DrawFilledRectangle (&ed);
+	ed.corner.x = r->corner.x + r->extent.width - RES_SCALE (1); DrawFilledRectangle (&ed);
+}
+
+static int
+pd16_run_3choice_modal (const char *header, const char *subline,
+		const char *intro1, const char *intro2,
+		const char *voiceClip, const char *voiceSubtitle,
+		Color borderCol, Color accentCol,
+		const char *optTitle[3], const char *optSub[3], const char *optTag[3])
+{
+	CONTEXT oldCtx = SetContext (SpaceContext);
+	RECT clipR, box, optR;
+	TEXT t;
+	int sel = 0, i, frames = 0;
+	BOOLEAN decided = FALSE;
+
+	GetContextClipRect (&clipR);
+	LoadIntoExtraScreen (&clipR);
+	FlushInput ();
+	EnterCharacterMode ();
+
+	if (voiceClip && voiceClip[0])
+	{
+		StopTrack ();
+		PD15_SpeakTrack (voiceClip, voiceSubtitle ? voiceSubtitle : header);
+		PlayTrack ();
+	}
+
+	while (!decided && !(GLOBAL (CurrentActivity) & CHECK_ABORT))
+	{
+		TimeCount t0 = GetTimeCounter ();
+		UniChar ch;
+		++frames;
+
+		BatchGraphics ();
+		box.corner.x = RES_SCALE (6);
+		box.corner.y = RES_SCALE (6);
+		box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (12);
+		box.extent.height = SIS_SCREEN_HEIGHT - RES_SCALE (12);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x0A, 0x16, 0xFF));
+		DrawFilledRectangle (&box);
+		pd16_draw_box_border (&box, borderCol);
+
+		SetContextFont (TinyFontBold);
+		t.CharCount = (COUNT)~0;
+		t.align = ALIGN_CENTER;
+		t.baseline.x = SIS_SCREEN_WIDTH >> 1;
+		t.baseline.y = RES_SCALE (20);
+		t.pStr = (UNICODE *)header;
+		SetContextForeGroundColor (accentCol);
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.baseline.y = RES_SCALE (31);
+		t.pStr = (UNICODE *)subline;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+
+		t.baseline.y = RES_SCALE (42);
+		t.pStr = (UNICODE *)intro1;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+		font_DrawText (&t);
+
+		t.baseline.y = RES_SCALE (52);
+		t.pStr = (UNICODE *)intro2;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+
+		for (i = 0; i < 3; ++i)
+		{
+			char titleLine[96];
+			optR.corner.x = RES_SCALE (12);
+			optR.corner.y = RES_SCALE (60 + i * 38);
+			optR.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (24);
+			optR.extent.height = RES_SCALE (34);
+			SetContextForeGroundColor (sel == i
+					? BUILD_COLOR_RGBA (0x12, 0x26, 0x3A, 0xFF)
+					: BUILD_COLOR_RGBA (0x0C, 0x12, 0x22, 0xFF));
+			DrawFilledRectangle (&optR);
+			pd16_draw_box_border (&optR, sel == i
+					? accentCol
+					: BUILD_COLOR_RGBA (0x33, 0x41, 0x55, 0xFF));
+
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (18);
+			t.baseline.y = optR.corner.y + RES_SCALE (11);
+			snprintf (titleLine, sizeof titleLine, "%s[%d] %s",
+					sel == i ? "> " : "  ", i + 1, optTitle[i]);
+			t.pStr = titleLine;
+			SetContextForeGroundColor (sel == i
+					? accentCol
+					: BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = optR.corner.y + RES_SCALE (21);
+			t.pStr = (UNICODE *)optSub[i];
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = optR.corner.y + RES_SCALE (30);
+			t.pStr = (UNICODE *)optTag[i];
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+			font_DrawText (&t);
+		}
+
+		t.align = ALIGN_CENTER;
+		t.baseline.x = SIS_SCREEN_WIDTH >> 1;
+		t.baseline.y = SIS_SCREEN_HEIGHT - RES_SCALE (13);
+		t.pStr = "UP/DOWN OR 1/2/3  |  ENTER: CONFIRM";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+		font_DrawText (&t);
+		UnbatchGraphics ();
+
+		UpdateInputState ();
+		pd5_test_on_input_frame ();
+		if (frames > 8)
+		{
+			if (PulsedInputState.menu[KEY_MENU_UP])
+			{
+				sel = (sel + 2) % 3;
+				PlayMenuSound (MENU_SOUND_MOVE);
+			}
+			else if (PulsedInputState.menu[KEY_MENU_DOWN])
+			{
+				sel = (sel + 1) % 3;
+				PlayMenuSound (MENU_SOUND_MOVE);
+			}
+			else if (PulsedInputState.menu[KEY_MENU_SELECT])
+			{
+				decided = TRUE;
+			}
+			else if (PulsedInputState.menu[KEY_MENU_CANCEL])
+			{
+				sel = 0;
+				decided = TRUE;
+			}
+			while ((ch = GetNextCharacter ()) != 0)
+			{
+				if (ch == '1') { sel = 0; decided = TRUE; }
+				else if (ch == '2') { sel = 1; decided = TRUE; }
+				else if (ch == '3') { sel = 2; decided = TRUE; }
+			}
+		}
+		else
+		{
+			while (GetNextCharacter () != 0)
+				;
+		}
+		SleepThreadUntil (t0 + ONE_SECOND / 30);
+	}
+
+	ExitCharacterMode ();
+	FlushInput ();
+	DrawFromExtraScreen (&clipR);
+	SetContext (oldCtx);
+	return sel;
+}
+
+int
+PD16_RunHollowedEncounter (void)
+{
+	const char *optTitle[3] = {
+		"LEAVE REFUGE HIDDEN",
+		"SHARE 15 FUEL FOR REQUIEM",
+		"EVACUATE 42 FAMILIES TO LANTERN"
+	};
+	const char *optSub[3] = {
+		"SCRUB BEACON FOR SECRET QUIET-LANE CHART",
+		"WARM HYDROPONICS FOR 3 WINTERS (-15 FUEL)",
+		"BOARD SHUTTLE BAYS -> CARETAKER LALEEL"
+	};
+	const char *optTag[3] = {
+		"REWARD: PERMANENT -1 ECHO + 500 RU",
+		"REWARD: UNCORRUPTED REQUIEM + 900 RU",
+		"REWARD: +400 NOW, +2200 AT LANTERN"
+	};
+	int sel;
+
+	PD15_GrantKnowledge (PD15_KNOW_FIRST_HUSH);
+	sel = pd16_run_3choice_modal (
+			"LIVING ENCOUNTER: THE HOLLOWED",
+			"WHISPER-BAND HAIL FROM A DIMMED SUN",
+			"42 FAMILIES LIVE DARK SINCE FIRST HUSH,",
+			"BANKING REACTORS SO STILLNESS PASSES BY.",
+			"addons/pale-door-voices/base/comm/pd15/hollowed_intro.ogg",
+			"Whisper-band hail, quiet keel... do not raise your floodlights! We are the Hollowed -- forty-two border families living dark beneath this frosted sun since the First Hush.",
+			BUILD_COLOR_RGBA (0x38, 0xBD, 0xF8, 0xFF),
+			BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF),
+			optTitle, optSub, optTag);
+
+	if (sel == 0)
+	{
+		PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_HIDDEN);
+		DeltaSISGauges (0, 0, 500);
+		DrawSISMessage ("HOLLOWED KEPT HIDDEN (-1 ECHO, +500 RU)");
+		StopTrack ();
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/hollowed_hidden.ogg",
+				"Bless your gentle helm, Captain. Your Echo softens by one, and our children will sleep undisturbed beneath the frost tonight.");
+		PlayTrack ();
+		return PD16_HOLLOWED_HIDDEN;
+	}
+	else if (sel == 1)
+	{
+		DWORD fuelCost = 15 * FUEL_TANK_SCALE;
+		if (GLOBAL_SIS (FuelOnBoard) > fuelCost)
+			DeltaSISGauges (0, -(SIZE)fuelCost, 900);
+		else
+			DeltaSISGauges (0, 0, 900);
+		pd16_record_bonus_requiem ();
+		PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_SUPPLIED);
+		DrawSISMessage ("HOLLOWED SUPPLIED! +REQUIEM +900 RU");
+		StopTrack ();
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/hollowed_supply.ogg",
+				"Fifteen units of warm reactor fuel! Take the uncorrupted Black-Box Requiem our elders recorded the night this sun dimmed, plus 900 RU.");
+		PlayTrack ();
+		return PD16_HOLLOWED_SUPPLIED;
+	}
+	else
+	{
+		PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_EVACUATED);
+		DeltaSISGauges (0, 0, 400);
+		DrawSISMessage ("42 HOLLOWED FAMILIES ABOARD -> LANTERN!");
+		StopTrack ();
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/hollowed_evac.ogg",
+				"All forty-two families are aboard your shuttle bays! Set course for Caretaker Laleel at The Lantern whenever you pass through safe space.");
+		PlayTrack ();
+		return PD16_HOLLOWED_EVACUATED;
+	}
+}
+
+int
+PD16_RunKeshEncounter (void)
+{
+	char buySub[72];
+	const char *optTitle[3] = {
+		"FIGHT KESH RAIDERS FOR THE REQUIEM!",
+		"BUY STOLEN REQUIEM (1200 RU)",
+		"STRIKE FRONTIER SALVAGE TRUCE"
+	};
+	const char *optSub[3];
+	const char *optTag[3] = {
+		"LIVE HD BATTLE -> WIN: +REQUIEM +1500 RU",
+		"PEACEFUL BUY -> +REQUIEM (NO COMBAT)",
+		"KESH SPARE DOMES -> +600 RU + STAR LEAD"
+	};
+	int sel;
+
+	snprintf (buySub, sizeof buySub, "PAY RASK 1200 RU (YOU HAVE %u RU)",
+			(unsigned)GLOBAL_SIS (ResUnits));
+	optSub[0] = "INTERCEPT 2 CRUISERS & SAVE BLACK BOX";
+	optSub[1] = buySub;
+	optSub[2] = "SPLIT DARK LANES & SPARE THE HOLLOWED";
+
+	PD15_GrantKnowledge (PD15_KNOW_KESH | PD15_KNOW_CONCORD);
+	sel = pd16_run_3choice_modal (
+			"LIVING ENCOUNTER: KESH SALVAGE CLANS",
+			"SALVAGE CAPTAIN RASK -- RAIDER CLAIM",
+			"KESH RAIDERS PRIED A BLACK-BOX REQUIEM",
+			"OFF A DIMMED RELAY. YOUR MOVE, CAPTAIN:",
+			"addons/pale-door-voices/base/comm/pd15/kesh_intro.ogg",
+			"Hold right there, shiny Orion flagship! Salvage Captain Rask of the Kesh Salvage Clans, and you are drifting across our frost-claim!",
+			BUILD_COLOR_RGBA (0xFB, 0x92, 0x3C, 0xFF),
+			BUILD_COLOR_RGBA (0xFD, 0xBA, 0x74, 0xFF),
+			optTitle, optSub, optTag);
+
+	if (sel == 0)
+	{
+		StopTrack ();
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/kesh_fight.ogg",
+				"Big talk from a hero carrying Precursor paint! All Kesh cutters, lock plasma arcs and strip that flagship down to scrap!");
+		PlayTrack ();
+		return 1; /* Caller launches live HD battle against 2 Kesh raiders! */
+	}
+	else if (sel == 1 && GLOBAL_SIS (ResUnits) >= 1200)
+	{
+		DeltaSISGauges (0, 0, -1200);
+		pd16_record_bonus_requiem ();
+		PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_BOUGHT);
+		DrawSISMessage ("BOUGHT REQUIEM FROM KESH (-1200 RU)");
+		StopTrack ();
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/kesh_buy.ogg",
+				"Twelve hundred RU counted clean -- tossing the uncracked Black-Box Requiem straight into your cargo bay!");
+		PlayTrack ();
+		return 2;
+	}
+	else
+	{
+		PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_TRUCE);
+		DeltaSISGauges (0, 0, 600);
+		PD15_AddStarLead (4911, 180, "HOLLOWED REFUGE LEAD", "CAPT. RASK");
+		DrawSISMessage ("KESH SALVAGE TRUCE! (+600 RU)");
+		StopTrack ();
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/kesh_truce.ogg",
+				"Deal -- the Kesh Clans will leave every Hollowed dome and Requiem recorder untouched, and we will spot you six hundred RU!");
+		PlayTrack ();
+		return 3;
+	}
+}
+

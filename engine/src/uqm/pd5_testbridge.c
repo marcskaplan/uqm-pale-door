@@ -90,7 +90,7 @@ static int g_active_interlude = 0;
 static int g_last_interlude = 0;
 static int g_comm_race = -1;
 static int g_comm_num_resp = 0;
-static char g_comm_resps[10][160];
+static char g_comm_resps[14][160];
 static int g_last_save_ok = -1;
 static int g_last_load_ok = -1;
 
@@ -217,8 +217,8 @@ pd5_test_set_comm_state (BOOLEAN active, int alienConv,
 	g_in_comm = active;
 	g_comm_race = active ? alienConv : -1;
 	g_comm_num_resp = (active && numResponses > 0) ? numResponses : 0;
-	if (g_comm_num_resp > 10)
-		g_comm_num_resp = 10;
+	if (g_comm_num_resp > 14)
+		g_comm_num_resp = 14;
 	for (i = 0; i < g_comm_num_resp; ++i)
 	{
 		const char *s = (responseTexts && responseTexts[i]) ? responseTexts[i] : "";
@@ -549,7 +549,10 @@ refresh_json_snapshot (void)
 	pos += (size_t)snprintf (buf + pos, cap - pos,
 			",\"inRequiemModal\":%s,\"requiemsRecorded\":%d,\"requiemsDelivered\":%d,"
 			"\"strippedStars\":%d,\"chorusResonance\":%s,\"silenceTier\":%d,\"riftStrain\":%d,"
-			"\"eldersChoice\":%d,\"mirrorWingmanCount\":%d,\"arilouEscortCount\":%d,\"lastSilenceAlert\":",
+			"\"eldersChoice\":%d,\"mirrorWingmanCount\":%d,\"arilouEscortCount\":%d,"
+			"\"pd16Flags\":%u,\"hollowedOutcome\":%d,\"keshOutcome\":%d,\"trailsPaid\":%d,"
+			"\"vaelorrChord\":%d,\"vaelorrRefl\":%d,\"korrathReunion\":%s,\"tallyBeacon\":%s,"
+			"\"echoHunterSeen\":%s,\"lastSilenceAlert\":",
 			g_in_requiem_modal ? "true" : "false",
 			PD13_GetRequiemsRecorded (),
 			PD13_GetRequiemsDelivered (),
@@ -559,7 +562,16 @@ refresh_json_snapshot (void)
 			PD13_GetRiftStrain (),
 			PD13_GetEldersChoice (),
 			(int)CountEscortShips (HUMAN_SHIP),
-			(int)CountEscortShips (ARILOU_SHIP));
+			(int)CountEscortShips (ARILOU_SHIP),
+			(unsigned)GET_GAME_STATE (PD16_FLAGS),
+			PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK),
+			PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK),
+			PD16_GetTrailsPaidCount (),
+			PD16_GET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK),
+			PD16_GET_FIELD (PD16_VAELORR_REFL_SHIFT, PD16_VAELORR_REFL_MASK),
+			PD16_HAS (PD16_KORRATH_REUNION) ? "true" : "false",
+			PD16_HAS (PD16_TALLY_BEACON) ? "true" : "false",
+			PD16_HAS (PD16_ECHO_HUNTER_SEEN) ? "true" : "false");
 	append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos,
@@ -748,7 +760,10 @@ refresh_nav_json_snapshot (void)
 				"\"tethersBroken\":%d,\"alliesCount\":%d,"
 				"\"wondersFound\":%d,\"krellTechCount\":%d,"
 				"\"unlockedChassisCount\":%d,\"activeInterlude\":%d,"
-				"\"lastSilenceAlert\":",
+				"\"pd16Flags\":%u,\"hollowedOutcome\":%d,\"keshOutcome\":%d,"
+				"\"trailsPaid\":%d,\"loreTrailsFound\":%d,\"poisFound\":%d,"
+				"\"vaelorrChord\":%d,\"korrathReunion\":%s,\"tallyBeacon\":%s,"
+				"\"echoHunterSeen\":%s,\"lastSilenceAlert\":",
 				PD13_GetSilenceTier (), PD13_GetRiftStrain (),
 				PD13_GetRequiemsRecorded (), PD13_GetRequiemsDelivered (),
 				PD13_GetStrippedStarsCount (),
@@ -770,7 +785,17 @@ refresh_nav_json_snapshot (void)
 				(int)PD5_TETHERS_COUNT (), alliesCount,
 				PD9_GetRainbowFoundCount () + PD9_GetDiamondFoundCount () + PD9_GetBlackFoundCount (),
 				PD8_GetUnlockedKrellTechCount (), PD9_GetUnlockedChassisCount (),
-				g_active_interlude);
+				g_active_interlude,
+				(unsigned)GET_GAME_STATE (PD16_FLAGS),
+				PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK),
+				PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK),
+				PD16_GetTrailsPaidCount (),
+				PD15_GetLoreTrailsFound (),
+				PD15_GetPoisFound (),
+				PD16_GET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK),
+				PD16_HAS (PD16_KORRATH_REUNION) ? "true" : "false",
+				PD16_HAS (PD16_TALLY_BEACON) ? "true" : "false",
+				PD16_HAS (PD16_ECHO_HUNTER_SEEN) ? "true" : "false");
 		append_json_escaped (buf, cap, &pos, PD13_GetLastSilenceAlert ());
 
 		pos += (size_t)snprintf (buf + pos, cap - pos, ",\"lastStillnessVoice\":");
@@ -1373,6 +1398,13 @@ pd5_test_on_input_frame (void)
 				break;
 			}
 
+			case PD5_TCMD_COMPLETE_TRAILS:
+			{
+				PD15_CompleteTrailSites (g_cmd_a1);
+				pd5_test_complete_command ();
+				break;
+			}
+
 			case PD5_TCMD_SAVE_GAME:
 			{
 				COUNT slot = (COUNT)((g_cmd_a1 >= 0 && g_cmd_a1 < 50) ? g_cmd_a1 : 0);
@@ -1572,7 +1604,9 @@ pd5_test_has_pending_ip_command (void)
 		return FALSE;
 
 	return (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD
-			|| g_cmd_type == PD5_TCMD_START_SKIRMISH) ? TRUE : FALSE;
+			|| g_cmd_type == PD5_TCMD_START_SKIRMISH
+			|| g_cmd_type == PD5_TCMD_HOLLOWED_ENC
+			|| g_cmd_type == PD5_TCMD_KESH_ENC) ? TRUE : FALSE;
 }
 
 BOOLEAN
@@ -1588,7 +1622,9 @@ pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3)
 		return FALSE;
 
 	if (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD
-			|| g_cmd_type == PD5_TCMD_START_SKIRMISH)
+			|| g_cmd_type == PD5_TCMD_START_SKIRMISH
+			|| g_cmd_type == PD5_TCMD_HOLLOWED_ENC
+			|| g_cmd_type == PD5_TCMD_KESH_ENC)
 	{
 		*outCmd = g_cmd_type;
 		*outA1 = g_cmd_a1;

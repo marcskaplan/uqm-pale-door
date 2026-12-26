@@ -52,7 +52,7 @@
 
 #include <ctype.h>
 
-#define MAX_RESPONSES 10
+#define MAX_RESPONSES 14
 #define PD5_BARTER_RESPONSE_REF ((RESPONSE_REF)0xFFFE)
 static UNICODE pd5_barter_label[128];
 
@@ -2476,7 +2476,9 @@ RaceCommunication (void)
 					CloneShipFragment (BLACK_URQUAN_SHIP, &GLOBAL (npc_built_ship_q), 0);
 				CloneShipFragment (ORZ_SHIP, &GLOBAL (npc_built_ship_q), 0);
 				SET_GAME_STATE (BATTLE_SEGUE, 1);
+				PD16_SetActiveTetherBossId ((int)tether);
 				InitCommunication (BLACKURQ_CONVERSATION);
+				PD16_SetActiveTetherBossId (0);
 				if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
 						&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0
 						&& GetHeadLink (&GLOBAL (npc_built_ship_q)) == 0)

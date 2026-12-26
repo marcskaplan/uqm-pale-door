@@ -2241,3 +2241,316 @@ kbd {
   border-color: rgba(155, 183, 195, 0.20);
   color: var(--ink-secondary);
 }
+
+/* ==================== v0.28 Voyage Milestones & Soundtrack Jukebox ==================== */
+.milestones-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.milestones-header h3 {
+  margin: 4px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(98, 223, 208, 0.14);
+  border: 1px solid rgba(98, 223, 208, 0.35);
+}
+
+.milestones-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.milestones-filter-group {
+  display: flex;
+  gap: 6px;
+}
+
+.milestones-filter-group .active,
+.jukebox-cat-bar .active {
+  border-color: var(--accent-cyan) !important;
+  color: var(--accent-cyan) !important;
+  background: rgba(98, 223, 208, 0.14) !important;
+}
+
+.milestones-progress-wrap {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.milestones-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
+  transition: width 0.35s ease;
+}
+
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+}
+
+.milestone-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 18, 32, 0.68);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.milestone-card.unlocked {
+  border-color: rgba(230, 179, 90, 0.45);
+  background: linear-gradient(135deg, rgba(24, 34, 52, 0.85), rgba(34, 29, 18, 0.55));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.milestone-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.milestone-card.unlocked .milestone-icon {
+  background: rgba(230, 179, 90, 0.16);
+  border-color: rgba(230, 179, 90, 0.48);
+}
+
+.milestone-card.locked .milestone-icon {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.milestone-body h4 {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.milestone-card.unlocked .milestone-body h4 {
+  color: #fde68a;
+}
+
+.milestone-body p {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.38;
+}
+
+.milestone-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.milestone-card.unlocked .milestone-meta {
+  color: var(--accent-cyan);
+}
+
+/* Soundtrack Jukebox */
+.jukebox-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jukebox-deck {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(98, 223, 208, 0.28);
+  background: linear-gradient(145deg, rgba(10, 19, 36, 0.92), rgba(14, 12, 28, 0.88));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.jukebox-now-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.jukebox-now-row h3 {
+  margin: 4px 0 4px;
+  color: #f8fafc;
+}
+
+.jukebox-time-box {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--accent-cyan);
+  background: rgba(98, 223, 208, 0.1);
+  border: 1px solid rgba(98, 223, 208, 0.25);
+  border-radius: 8px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.jukebox-viz {
+  width: 100%;
+  height: 84px;
+  display: block;
+  border-radius: 10px;
+  background: rgba(4, 9, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.jukebox-transport {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.jukebox-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jukebox-btn-row [aria-pressed="true"] {
+  border-color: var(--accent-amber) !important;
+  color: var(--accent-amber) !important;
+  background: rgba(230, 179, 90, 0.16) !important;
+}
+
+.jukebox-sliders {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 280px;
+}
+
+#jukebox-seek {
+  flex: 1 1 180px;
+  accent-color: var(--accent-cyan);
+}
+
+.jukebox-vol-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+#jukebox-volume {
+  width: 82px;
+  accent-color: var(--accent-amber);
+}
+
+.jukebox-status {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.jukebox-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jukebox-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 8px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.jukebox-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 18, 32, 0.72);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.jukebox-track:hover {
+  border-color: rgba(98, 223, 208, 0.42);
+  background: rgba(18, 31, 52, 0.85);
+}
+
+.jukebox-track.playing {
+  border-color: var(--accent-amber);
+  background: linear-gradient(135deg, rgba(28, 44, 66, 0.92), rgba(44, 34, 18, 0.72));
+}
+
+.jukebox-track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.jukebox-track-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jukebox-track.playing .jukebox-track-title {
+  color: #fde68a;
+}
+
+.jukebox-track-sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jukebox-track-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+

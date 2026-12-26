@@ -12,10 +12,15 @@ Our silicon spires hum warmly beside your Precursor keel. What memory
 from the old galaxy or the Stillness Frontier shall we weigh together?
 
 #(HELLO_3)	slylandro-002.ogg
-...
+The deep rock sings today, Captain of <% state.sis.getShipName() %> !
+Even through ten kilometers of basalt and crystal, our Enclave heard Warden Kael's Iron Penitents drop
+their siege-shields and sound the old green-armored greeting chime.
+Twenty thousand Earth years of lonely silence between Taalo and Ur-Quan ended in a single heartbeat!
 
 #(HELLO_4)	slylandro-003.ogg
-...
+Our crystal kilns burn gold-green in your honor, friend of stone and starlight.
+Since the Reunion, Warden Kael's dreadnoughts have begun relaying our harmonic hymns to every watch post
+along the frontier. Come listen with us whenever your keel needs quiet counsel.
 
 #(RECALL_PROGRAM_1)	slylandro-004.ogg
 ...
@@ -24,7 +29,11 @@ from the old galaxy or the Stillness Frontier shall we weigh together?
 ...
 
 #(TERRIBLY_EXCITING)	slylandro-005.ogg
-...
+Do not marvel that we speak so calmly of twenty millennia, Captain.
+Silicon memories do not fray the way wet flesh forgets;
+we still recall the exact resonance of Ur-Quan hull-plates warmed by a young sun before the Dnyarri shadow
+ever fell across the Sentient Milieu. Holding on to a friend's true name across dark ages is what stone is
+built to do.
 
 #(happy_to_tell_more)
 ...
@@ -42,13 +51,19 @@ from the old galaxy or the Stillness Frontier shall we weigh together?
 ...
 
 #(OK_EARTH)	slylandro-008.ogg
-...
+Earth! A small blue ocean world whose people stood beside the Ur-Quan's victims, shattered the Sa-Matra,
+and still chose mercy when you reached the Stillness Frontier.
+Tell your homeworld, when the Pale Door opens cleanly, that the Living Taalo remember the humans who gave
+us back our oldest friends.
 
 #(we_explore)
 ...
 
 #(OK_EXPLORE)	slylandro-009.ogg
-...
+We feel the darkened frontier stars even inside our vault --
+twelve cold pinpricks where sunlight went quiet.
+Carry our Resonance Stone softly when you visit those hushed worlds, and if you meet the Hollowed hiding
+beneath dimmed skies, tell them the stone-speakers know how hard it is to stay silent just to survive.
 
 #(we_fight_urquan)
 The Ur-Quan are here too! Warden Kael's Iron Penitents guard the Drift in endless penance for your fall!
@@ -77,7 +92,10 @@ their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!
 ...
 
 #(MAYBE_INTERESTED)	slylandro-012.ogg
-...
+Take heart, Captain: the Taalo Resonance Stone aboard <% state.sis.getShipName() %> does more than hush your reactor by two
+full Echo levels. It carries the signature of a people who refused to turn bitter in the dark.
+Against the Stillness -- and against your own frightened Mirror self --
+that calm frequency is stronger than any nova cannon.
 
 #(enough_about_me)
 ...
@@ -89,19 +107,29 @@ their quarantine will lift, and Ur-Quan steel will stand at Earth's side again!
 ...
 
 #(VISITORS)	slylandro-014.ogg
-...
+In all our centuries behind the crystal veil, only three outsiders ever lingered at our horizon: the Orz,
+who danced playfully around our shield and called us heavy dancers;
+a scarred future reflection of <% state.sis.getShipName() %> that wept static and vanished toward Alpha Plumbline;
+and now you, carrying warm breath and unbroken resolve.
 
 #(any_other_visitors)
 ...
 
 #(LONG_AGO)	slylandro-015.ogg
-...
+Five thousand years back, the Concord of Five Lamps mistook the stray hum leaking from our buried Ark for
+a natural mineral vein and built their bronze listening beacons to match its pitch.
+Even Cantor Sola's Veshari bells ring in a distant cousin of our Taalo lullaby --
+proof that good music outlives every border drawn on a star chart.
 
 #(what_about_sentient_milieu)
 ...
 
 #(MET_TAALO_THEY_ARE_FROM)	slylandro-016.ogg
-...
+Yes, the ancient Sentient Milieu -- a hundred worlds of silicon, carbon, and song, where Ur-Quan scouts
+once raced Taalo crystal-barges between blue giants for nothing more than bragging rights and polished
+geodes. When the Dnyarri broke our brothers' minds, our last council voted unanimously to forgive the
+Ur-Quan before the first dreadnought even opened fire.
+It has taken twenty thousand years to deliver that letter in person.
 
 #(who_else)
 You recognized <% state.sis.getShipName() %>'s salvaged Precursor keel! Did the Taalo actually know the Precursors?
@@ -131,7 +159,10 @@ no ancient seal ever changes hands without a price.
 ...
 
 #(ALL_WE_KNOW)	slylandro-019.ogg
-...
+Before Archon Vael-Orr sealed the Amber Sanctuary at 500.0 by 540.0, he left one final tuning crystal with
+our ancestors and asked us to listen for a salvaged Precursor keel piloted by mortal hands.
+For two hundred and fifty thousand years that stone sat cold on our altar --
+until <% state.sis.getShipName() %> dropped out of orbit above Eta Ephemeris and made every crystal chime in unison.
 
 #(who_are_you)
 Living Taalo?! Every record in Earth's archives says the Taalo perished twenty thousand years ago!
@@ -153,13 +184,21 @@ crystalline shield so one living fragment of our people might endure.
 ...
 
 #(ABOUT_HOME)	slylandro-022.ogg
-...
+Our Frozen Ark at Eta Ephemeris is no palace --
+it is the last kiln-ship our elders lifted before the Milieu burned.
+We wedged its hull into a basalt mantle beneath a crystalline refraction dome, slowed our metabolic hum to
+one breath per season, and waited for a sky where neither psychic chains nor dimensional frost could reach
+our children.
 
 #(what_about_culture)
 ...
 
 #(ABOUT_CULTURE)	slylandro-023.ogg
-...
+Among the Taalo, a gift is never finished until it is passed onward.
+When we sang beside the Precursors quarter of a million years ago, they taught us how to braid harmonic
+shields into raw quartz; we taught them how to listen to a planet's mantle before drilling into it.
+Had their High Council heeded our patience, perhaps the Stillness beneath QuasiSpace would still be
+sleeping.
 
 #(what_about_history)
 How has your Enclave stayed hidden from the Stillness and the Orz right here at Eta Ephemeris?

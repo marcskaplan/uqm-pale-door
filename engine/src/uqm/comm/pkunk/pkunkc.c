@@ -811,9 +811,120 @@ PrecursorExit (RESPONSE_REF R)
 	setSegue (Segue_peace);
 }
 
+#define PD16_R_VAELORR_REFL_OPEN   ((RESPONSE_REF)0x7450)
+#define PD16_R_VAELORR_REFL_RAIN   ((RESPONSE_REF)0x7451)
+#define PD16_R_VAELORR_REFL_MUSIC  ((RESPONSE_REF)0x7452)
+#define PD16_R_VAELORR_REFL_COUR   ((RESPONSE_REF)0x7453)
+#define PD16_R_VAELORR_CHORD_OPEN  ((RESPONSE_REF)0x7455)
+#define PD16_R_VAELORR_CHORD_REM   ((RESPONSE_REF)0x7456)
+#define PD16_R_VAELORR_CHORD_APOL  ((RESPONSE_REF)0x7457)
+#define PD16_R_VAELORR_CHORD_PROM  ((RESPONSE_REF)0x7458)
+#define PD16_R_VAELORR_TRAIL2      ((RESPONSE_REF)0x7459)
+#define PD16_R_VAELORR_TRAIL4      ((RESPONSE_REF)0x745A)
+#define PD16_R_VAELORR_SUB_BACK    ((RESPONSE_REF)0x745F)
+
+static void PrecursorDialogue (RESPONSE_REF R);
+
+static void
+PrecursorReflections (RESPONSE_REF R)
+{
+	static char lblRain[] = "Tell him about the warm emerald rain on Cunning's thawed moss-terraces.";
+	static char lblMusic[] = "Tell him how Veshari bells, Mycelid rhymes, and Spathi songs answer each other.";
+	static char lblCour[] = "Tell him about ordinary crews sharing fuel and keeping small lamps lit in the dark.";
+	static char lblBack[] = "Return to the Amber Sanctuary.";
+
+	if (R == PD16_R_VAELORR_SUB_BACK)
+	{
+		PrecursorDialogue (R);
+		return;
+	}
+	if (R == PD16_R_VAELORR_REFL_RAIN)
+	{
+		PD16_SET_FIELD (PD16_VAELORR_REFL_SHIFT, PD16_VAELORR_REFL_MASK, 1);
+		DrawSISMessage ("VAEL-ORR: MEMORY OF RAIN");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_refl_rain.ogg",
+				"Warm emerald rain drumming across Cunning's thawed moss-terraces? Oh, Captain -- I had almost forgotten the smell of wet soil after frost breaks! Even the amber walls around this sanctuary seemed to lean closer to hear that. Thank you for bringing weather down into the dark.");
+	}
+	else if (R == PD16_R_VAELORR_REFL_MUSIC)
+	{
+		PD16_SET_FIELD (PD16_VAELORR_REFL_SHIFT, PD16_VAELORR_REFL_MASK, 2);
+		DrawSISMessage ("VAEL-ORR: FRONTIER MUSIC");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_refl_music.ogg",
+				"Veshari bronze bells answering Mycelid rhymes while Spathi scouts hum nervous marching songs? Haha! Then the Stillness has already lost its dearest argument. No cold quiet can erase a frontier that refuses to stop singing in four different keys at once.");
+	}
+	else if (R == PD16_R_VAELORR_REFL_COUR)
+	{
+		PD16_SET_FIELD (PD16_VAELORR_REFL_SHIFT, PD16_VAELORR_REFL_MASK, 3);
+		DrawSISMessage ("VAEL-ORR: ORDINARY COURAGE");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_refl_courage.ogg",
+				"Ordinary crews patching cracked hulls with salvaged wire, sharing fuel with strangers, and keeping small lamps lit in dimmed space? That is braver than anything our High Council ever carved into marble. Survey Corps 7 would have stood and applauded every soul in this Drift.");
+	}
+	else
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_refl_open.ogg",
+				"Before we weigh ancient locks and hinges, tell me one small, ordinary thing from the bright side of the Pale Door, Captain. Quarter of a million years in amber makes a watchman hungry for living news.");
+	}
+
+	DoResponsePhrase (PD16_R_VAELORR_REFL_RAIN, PrecursorReflections, lblRain);
+	DoResponsePhrase (PD16_R_VAELORR_REFL_MUSIC, PrecursorReflections, lblMusic);
+	DoResponsePhrase (PD16_R_VAELORR_REFL_COUR, PrecursorReflections, lblCour);
+	DoResponsePhrase (PD16_R_VAELORR_SUB_BACK, PrecursorReflections, lblBack);
+}
+
+static void
+PrecursorChordMenu (RESPONSE_REF R)
+{
+	static char lblRem[] = "Bind a Chord of Remembrance -- so no dimmed star or lost crew is forgotten.";
+	static char lblApol[] = "Bind an honest Chord of Apology -- admitting the vault was dug too deep.";
+	static char lblProm[] = "Bind a Quiet Promise -- that the living will tend the lamps and listen.";
+	static char lblBack[] = "Return to the Amber Sanctuary.";
+
+	if (R == PD16_R_VAELORR_SUB_BACK)
+	{
+		PrecursorDialogue (R);
+		return;
+	}
+	if (R == PD16_R_VAELORR_CHORD_REM)
+	{
+		PD16_SET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK, 1);
+		DrawSISMessage ("STILLNESS CHORD: REMEMBRANCE");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_chord_rem.ogg",
+				"A Chord of Remembrance -- every dimmed star, every lost skiff in the Amber Graveyard, and every Requiem carried home braided into the hinge so nothing is ever erased again. I will hold that harmony beside your keel when you reach 500.0 by 615.0.");
+	}
+	else if (R == PD16_R_VAELORR_CHORD_APOL)
+	{
+		PD16_SET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK, 2);
+		DrawSISMessage ("STILLNESS CHORD: HONEST APOLOGY");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_chord_apol.ogg",
+				"An honest Chord of Apology -- admitting without pride that our builders dug too deep and left younger peoples to mend the roof. Truth rings cleaner through bronze than boasting ever did. I will sing that confession with you at the Heart.");
+	}
+	else if (R == PD16_R_VAELORR_CHORD_PROM)
+	{
+		PD16_SET_FIELD (PD16_VAELORR_CHORD_SHIFT, PD16_VAELORR_CHORD_MASK, 3);
+		DrawSISMessage ("STILLNESS CHORD: QUIET PROMISE");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_chord_prom.ogg",
+				"A Quiet Promise -- not a grand monument, just a steady vow that the living will tend the lamps and listen before they drill. My engineer Orin would have loved that note most of all. Our hinge is tuned, Captain.");
+	}
+	else
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_chord_open.ogg",
+				"When we re-seat the hinge at the True Threshold Heart, our two Precursor keels must sing one shared chord into the lock. What final note shall we bind into the Pale Door forever, Captain?");
+	}
+
+	DoResponsePhrase (PD16_R_VAELORR_CHORD_REM, PrecursorChordMenu, lblRem);
+	DoResponsePhrase (PD16_R_VAELORR_CHORD_APOL, PrecursorChordMenu, lblApol);
+	DoResponsePhrase (PD16_R_VAELORR_CHORD_PROM, PrecursorChordMenu, lblProm);
+	DoResponsePhrase (PD16_R_VAELORR_SUB_BACK, PrecursorChordMenu, lblBack);
+}
+
 static void
 PrecursorDialogue (RESPONSE_REF R)
 {
+	static char lblRefl[] = "Share an ordinary memory from the bright side of the Pale Door...";
+	static char lblChord[] = "Shape the final Stillness Chord we will sing at the Heart...";
+	static char lblTrail2[] = "Give Archon Vael-Orr Field Engineer Orin's four Survey Diaries (Trail 2).";
+	static char lblTrail4[] = "Entrust the Hollowed Child's four letters to Archon Vael-Orr (Trail 4).";
+
 	if (PLAYER_SAID (R, what_about_history))
 	{
 		NPCPhrase (ABOUT_HISTORY);
@@ -828,6 +939,11 @@ PrecursorDialogue (RESPONSE_REF R)
 	{
 		NPCPhrase (ABOUT_CULTURE);
 		DISABLE_PHRASE (what_about_culture);
+	}
+	else if (PLAYER_SAID (R, elaborate_culture))
+	{
+		NPCPhrase (OK_ELABORATE_CULTURE);
+		DISABLE_PHRASE (elaborate_culture);
 	}
 	else if (PLAYER_SAID (R, what_about_future))
 	{
@@ -851,6 +967,29 @@ PrecursorDialogue (RESPONSE_REF R)
 		NPCPhrase (GIVE_HELP);
 		DISABLE_PHRASE (we_need_help);
 	}
+	else if (R == PD16_R_VAELORR_TRAIL2)
+	{
+		PD16_SET (PD16_TRAIL2_VAELORR);
+		DeltaSISGauges (0, 0, 2500);
+		DrawSISMessage ("ORIN'S DIARIES DELIVERED (+2500 RU)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_trail2_orin.ogg",
+				"Wait -- those four logs are Field Engineer Orin's hand! My stubborn, tea-stained chief surveyor hid his diaries across Gamma Aegis, Longreach, Motesong, and Theta Threshold before we stepped down into the amber! He really wrote that he bet me a copper kettle somebody would come knocking... Oh, Captain, take 2,500 RU from my survey vault and my deepest gratitude. You just brought my oldest friend's voice back through two hundred and fifty thousand years.");
+	}
+	else if (R == PD16_R_VAELORR_TRAIL4)
+	{
+		PD16_SET (PD16_TRAIL4_DELIVERED);
+		DeltaSISGauges (0, 0, 1800);
+		DrawSISMessage ("HOLLOWED LETTERS KEPT (+1800 RU, -1 ECHO)");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_trail4_child.ogg",
+				"Four folded letters from a child who kept whispering bedtime stories to a dimmed sun so the frost would not take her little brother's name... Lay them right here on my golden astrolabe, Captain. If I walk back into TrueSpace under the Accord, I will read those pages aloud to every bright star we pass. Your ship's Echo softens by one, and 1,800 RU of amber lattice is yours.");
+	}
+
+	if (PD15_IsTrailComplete (2) && !PD16_HAS (PD16_TRAIL2_VAELORR))
+		DoResponsePhrase (PD16_R_VAELORR_TRAIL2, PrecursorDialogue, lblTrail2);
+	if (PD15_IsTrailComplete (4) && !PD16_HAS (PD16_TRAIL4_DELIVERED))
+		DoResponsePhrase (PD16_R_VAELORR_TRAIL4, PrecursorDialogue, lblTrail4);
+	DoResponsePhrase (PD16_R_VAELORR_REFL_OPEN, PrecursorReflections, lblRefl);
+	DoResponsePhrase (PD16_R_VAELORR_CHORD_OPEN, PrecursorChordMenu, lblChord);
 
 	if (PHRASE_ENABLED (what_about_history))
 		Response (what_about_history, PrecursorDialogue);
@@ -858,6 +997,8 @@ PrecursorDialogue (RESPONSE_REF R)
 		Response (we_are_vindicator, PrecursorDialogue);
 	if (PHRASE_ENABLED (what_about_culture))
 		Response (what_about_culture, PrecursorDialogue);
+	else if (PHRASE_ENABLED (elaborate_culture))
+		Response (elaborate_culture, PrecursorDialogue);
 	if (PHRASE_ENABLED (what_about_future))
 		Response (what_about_future, PrecursorDialogue);
 	if (PHRASE_ENABLED (we_here_to_help))
@@ -871,9 +1012,12 @@ PrecursorDialogue (RESPONSE_REF R)
 static void
 Intro (void)
 {
-	/* Pale Drift v0.23: Archon Vael-Orr — The Last Living Precursor inside Under-Space!
+	/* Pale Drift v0.28: Archon Vael-Orr — The Last Living Precursor inside Under-Space!
 	 * Balanced survival stabilizer (+25% emergency fuel, +15 crew, +1500 RU) so the final
 	 * push into the True Threshold Heart keeps genuine Under-Space survival tension. */
+	BYTE visits = GET_GAME_STATE (PKUNK_HOME_VISITS);
+	if (visits < 7)
+		SET_GAME_STATE (PKUNK_HOME_VISITS, visits + 1);
 	if (!PD8_HAS (PD11_PRECURSOR_MET))
 	{
 		COUNT maxCrew = GetCrewPodCapacity ();
@@ -892,7 +1036,13 @@ Intro (void)
 	}
 	else
 	{
-		NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_1);
+		switch (visits & 3)
+		{
+			case 0: NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_1); break;
+			case 1: NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_2); break;
+			case 2: NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_3); break;
+			default: NPCPhrase (FRIENDLY_HOMEWORLD_HELLO_4); break;
+		}
 	}
 
 	PD15_AppendReactiveGreeting (PD15_FAC_PKUNK);

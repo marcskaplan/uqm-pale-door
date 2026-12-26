@@ -63,7 +63,7 @@
             <img src="/img/hero-pale-door.jpg" alt="Beyond the Pale Door key art — your Vindicator-class flagship crossing the Crateris rift into the Pale Drift" />
             <div class="hero-media-scrim"></div>
             <div class="hero-caption">
-              <span class="eyebrow">Alpha/Beta v0.27.3 · Optional MegaMod HD (1280×960) · 76s Intro Score · AY 51725 · 4 Earned Endings</span>
+              <span class="eyebrow">Alpha/Beta v0.28 · Optional MegaMod HD (1280×960) · 36-Track Jukebox · AY 51725 · 4 Earned Endings</span>
               <h1>The Ur-Quan Masters:<br />Beyond the Pale Door</h1>
               <p class="hero-lead">
                 Command your custom-named, Precursor-rebuilt <strong>Vindicator-class flagship</strong> across the Stillness Frontier —
@@ -126,7 +126,7 @@
 
           <div class="chapter-strip" id="chapter-strip" aria-label="Chapter Select">
             <div class="chapter-strip-head">
-              <span class="chapter-eyebrow">Alpha/Beta v0.27.3 · 1-Click Chapter Select</span>
+              <span class="chapter-eyebrow">Alpha/Beta v0.28 · 1-Click Chapter Select</span>
               <span class="chapter-active-summary" id="chapter-active-summary">Lantern Arrival (Scrambled Clock at Lantern Prime)</span>
             </div>
             <div class="chapter-pills" id="chapter-pills" role="radiogroup" aria-label="Starting Chapter">
@@ -169,6 +169,8 @@
       <nav class="deck-tabs" role="tablist">
         <button class="tab-btn active" data-tab="codex" role="tab" aria-selected="true">Pale Drift Codex</button>
         <button class="tab-btn" data-tab="reader" role="tab" aria-selected="false">Story &amp; Comm Reader</button>
+        <button class="tab-btn" data-tab="milestones" role="tab" aria-selected="false">Voyage Milestones</button>
+        <button class="tab-btn" data-tab="jukebox" role="tab" aria-selected="false">Soundtrack Jukebox</button>
         <button class="tab-btn" data-tab="display" role="tab" aria-selected="false">Display &amp; Audio</button>
         <button class="tab-btn" data-tab="saves" role="tab" aria-selected="false">Saves &amp; Offline</button>
         <button class="tab-btn" data-tab="controls" role="tab" aria-selected="false">Flight Controls</button>
@@ -178,7 +180,7 @@
       <div id="tab-codex" class="tab-panel active">
         <div class="codex-intro">
           <div>
-            <h3>Mission Briefing · Beyond the Pale Door v0.21 (Arilou Year AY 51725)</h3>
+            <h3>Mission Briefing · Beyond the Pale Door v0.28 (Arilou Year AY 51725)</h3>
             <p>
               <strong>Scrambled Clocks, Mirror Footprints &amp; The Last Precursor:</strong> Five Earth years to the day after
               the Sa-Matra exploded, your custom-named <strong>Vindicator-class flagship</strong> is pulled alone through the
@@ -665,6 +667,82 @@
             </ul>
             <p class="gamepad-line" id="gamepad-status">No gamepad detected yet.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- TAB: VOYAGE MILESTONES (v0.28 Persistent Cross-Run Badges) -->
+      <div id="tab-milestones" class="tab-panel">
+        <div class="milestones-header">
+          <div>
+            <span class="eyebrow">Cross-Run Expedition Ledger · Persisted Locally</span>
+            <h3>Voyage Milestones <span id="milestones-count-pill" class="badge-pill">0 / 12 Unlocked</span></h3>
+            <p class="muted">
+              Achievements unlock automatically from your live flagship telemetry across every playthrough and appear as a permanent ribbon on your Shareable Voyage Card PNG.
+            </p>
+          </div>
+          <div class="milestones-controls">
+            <div class="milestones-filter-group" role="group" aria-label="Filter milestones">
+              <button type="button" class="btn-ghost small active" data-ms-filter="all">All (12)</button>
+              <button type="button" class="btn-ghost small" data-ms-filter="unlocked">Unlocked</button>
+              <button type="button" class="btn-ghost small" data-ms-filter="locked">Locked</button>
+            </div>
+            <button type="button" id="btn-milestones-voyage-card" class="btn-ghost small btn-gold-ghost">Preview Voyage Card</button>
+          </div>
+        </div>
+        <div class="milestones-progress-wrap">
+          <div id="milestones-progress-fill" class="milestones-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="milestones-grid" class="milestones-grid"></div>
+      </div>
+
+      <!-- TAB: SOUNDTRACK JUKEBOX (v0.28 Zero-Duplication In-App .uqm Audio Streamer) -->
+      <div id="tab-jukebox" class="tab-panel">
+        <div class="jukebox-shell">
+          <div class="jukebox-deck">
+            <div class="jukebox-now-row">
+              <div>
+                <span class="eyebrow" id="jukebox-now-cat">Pale Door Original Soundtrack · Streaming from pale-door.uqm</span>
+                <h3 id="jukebox-now-title">Select a track to begin listening</h3>
+                <p class="muted" id="jukebox-now-desc">
+                  All 36 custom Ogg Vorbis compositions stream directly from your cached <code>pale-door.uqm</code> pack with zero duplicated files.
+                </p>
+              </div>
+              <div class="jukebox-time-box">
+                <span id="jukebox-time-cur">0:00</span> / <span id="jukebox-time-dur">0:00</span>
+              </div>
+            </div>
+
+            <canvas id="jukebox-viz" class="jukebox-viz" width="720" height="84" aria-label="Soundtrack frequency spectrum visualizer"></canvas>
+
+            <div class="jukebox-transport">
+              <div class="jukebox-btn-row">
+                <button type="button" id="btn-jb-prev" class="btn-ghost small" title="Previous track">⏮ Prev</button>
+                <button type="button" id="btn-jb-play" class="btn-primary small">▶ Play</button>
+                <button type="button" id="btn-jb-next" class="btn-ghost small" title="Next track">Next ⏭</button>
+                <button type="button" id="btn-jb-shuffle" class="btn-ghost small" aria-pressed="false">🔀 Shuffle</button>
+                <button type="button" id="btn-jb-loop" class="btn-ghost small" aria-pressed="false">🔁 Loop</button>
+              </div>
+              <div class="jukebox-sliders">
+                <input type="range" id="jukebox-seek" min="0" max="1000" value="0" aria-label="Seek track position" />
+                <label class="jukebox-vol-label">
+                  <span>Vol</span>
+                  <input type="range" id="jukebox-volume" min="0" max="100" value="80" aria-label="Jukebox volume" />
+                </label>
+              </div>
+            </div>
+            <div id="jukebox-status" class="jukebox-status muted">Ready — click any track below to unpack and stream directly from pale-door.uqm.</div>
+          </div>
+
+          <div class="jukebox-cat-bar" id="jukebox-cat-bar" role="tablist" aria-label="Soundtrack categories">
+            <button type="button" class="btn-ghost small active" data-jb-cat="all">All Tracks</button>
+            <button type="button" class="btn-ghost small" data-jb-cat="prologue">Prologue &amp; Hub</button>
+            <button type="button" class="btn-ghost small" data-jb-cat="frontier">HyperSpace Regions</button>
+            <button type="button" class="btn-ghost small" data-jb-cat="deep">Orbits &amp; Deep Space</button>
+            <button type="button" class="btn-ghost small" data-jb-cat="realms">Quasi &amp; Under-Space</button>
+            <button type="button" class="btn-ghost small" data-jb-cat="factions">Alien Comm Themes</button>
+          </div>
+
+          <div id="jukebox-list" class="jukebox-list"></div>
         </div>
       </div>
     </section>

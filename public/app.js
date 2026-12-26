@@ -1674,6 +1674,9 @@ function persistLastVoyage(nav) {
   } catch {
     // Ignore storage quota errors
   }
+  if (typeof evaluateMilestonesFromNav === 'function') {
+    evaluateMilestonesFromNav(nav);
+  }
 }
 
 function getEffectiveVoyageNav() {
@@ -1894,7 +1897,7 @@ function buildVoyageTextSummary(navOverride = null) {
   const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
   const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
   return [
-    `UQM: Beyond the Pale Door (v0.26 · Seed 215908) — Voyage Ledger`,
+    `UQM: Beyond the Pale Door (v0.28 · Seed 215908) — Voyage Ledger`,
     `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
     `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
     `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.mycelidFreed ? ' [Cunning Freed -1]' : ''}${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
@@ -1994,7 +1997,7 @@ function renderVoyageCardCanvas(navOverride = null) {
   // Top Header Strip
   ctx.fillStyle = '#62dfd0';
   ctx.font = '700 14px "JetBrains Mono", Menlo, monospace';
-  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.26  ·  SEED 215908', 56, 68);
+  ctx.fillText('THE UR-QUAN MASTERS : BEYOND THE PALE DOOR  ·  V0.28  ·  SEED 215908', 56, 68);
 
   const dateText = `${n.hudDateStr || 'AY51725.001'}  ·  ${(n.curStarName || n.realm || 'STILLNESS FRONTIER').toUpperCase()}`;
   ctx.textAlign = 'right';
@@ -2212,17 +2215,51 @@ function renderVoyageCardCanvas(navOverride = null) {
   });
   ctx.textAlign = 'left';
 
+  // v0.28 Persistent Voyage Milestones Badge Strip (above Footer Bar)
+  if (typeof getUnlockedMilestonesSnapshot === 'function') {
+    const msSnap = getUnlockedMilestonesSnapshot();
+    const stripY = H - 86;
+    ctx.fillStyle = 'rgba(10, 20, 36, 0.85)';
+    ctx.strokeStyle = 'rgba(230, 179, 90, 0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(56, stripY, W - 112, 28, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#e6b35a';
+    ctx.font = '700 11px "JetBrains Mono", Menlo, monospace';
+    ctx.fillText(`MILESTONES ${msSnap.unlockedCount}/${msSnap.total}`, 70, stripY + 18);
+
+    const badgeStart = 216;
+    const badgeStep = Math.floor((W - 112 - 172) / msSnap.total);
+    msSnap.items.forEach((m, idx) => {
+      const bx = badgeStart + idx * badgeStep;
+      ctx.fillStyle = m.unlocked ? 'rgba(98, 223, 208, 0.20)' : 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = m.unlocked ? '#62dfd0' : 'rgba(255, 255, 255, 0.12)';
+      ctx.beginPath();
+      ctx.roundRect(bx, stripY + 4, badgeStep - 6, 20, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = m.unlocked ? '#fff6dc' : '#475569';
+      ctx.font = '700 10px "JetBrains Mono", Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(m.short, bx + (badgeStep - 6) / 2, stripY + 17);
+    });
+    ctx.textAlign = 'left';
+  }
+
   // Footer Signature Bar
   ctx.fillStyle = '#6f8b98';
   ctx.font = '600 13px "JetBrains Mono", Menlo, monospace';
   ctx.fillText(
     `COORDS (${((n.shipX || 0) / 10).toFixed(1)} : ${((n.shipY || 0) / 10).toFixed(1)})  ·  TELEMETRY: ${source.toUpperCase()}`,
     56,
-    H - 46
+    H - 34
   );
   ctx.textAlign = 'right';
   ctx.fillStyle = '#62dfd0';
-  ctx.fillText('PLAY FREE IN BROWSER  ·  uqm-web-new.web.app', W - 56, H - 46);
+  ctx.fillText('PLAY FREE IN BROWSER  ·  uqm-web-new.web.app', W - 56, H - 34);
   ctx.textAlign = 'left';
 
   return canvas.toDataURL('image/png');
@@ -3270,6 +3307,9 @@ function setupAutotestBridge(mod) {
     WARP_FRONTIER_SITE: 32,
     SAVE_GAME: 33,
     LOAD_GAME: 34,
+    HOLLOWED_ENC: 35,
+    KESH_ENC: 36,
+    COMPLETE_TRAILS: 37,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -3364,6 +3404,9 @@ function setupAutotestBridge(mod) {
     warpFrontierSite: (siteIdx = 0) => exec(TCMD.WARP_FRONTIER_SITE, siteIdx),
     saveGame: (slot = 0) => exec(TCMD.SAVE_GAME, slot),
     loadGame: (slot = 0) => exec(TCMD.LOAD_GAME, slot),
+    startHollowedEncounter: () => exec(TCMD.HOLLOWED_ENC),
+    startKeshEncounter: (cyborg = 1) => exec(TCMD.KESH_ENC, cyborg),
+    completeAllTrails: (trailId = 0) => exec(TCMD.COMPLETE_TRAILS, trailId),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;
@@ -3534,7 +3577,576 @@ async function init() {
     setStatus('error', 'Init Error');
   }
 
+  initMilestonesAndJukebox();
   registerServiceWorker();
+}
+
+/* ==================== v0.28 Persistent Cross-Run Voyage Milestones ==================== */
+const MILESTONES_KEY = 'pale_door_milestones_v1';
+
+const MILESTONE_DEFS = [
+  {
+    id: 'lantern_sync',
+    short: 'AY',
+    icon: '🏮',
+    title: 'Lantern Synced',
+    desc: 'Dock at The Lantern and sync your scrambled clocks to Arilou Year AY 51725.',
+    check: (n) => Boolean(n && n.active && (String(n.hudDateStr || '').includes('AY') || n.ru > 0 || n.krellTechCount > 0)),
+  },
+  {
+    id: 'mycelid_freed',
+    short: 'CUN',
+    icon: '🌿',
+    title: 'Thawed the Canopy',
+    desc: 'Shatter the Stillness frost-veil over Cunning and awaken the Mycelid Chorus.',
+    check: (n) => Boolean(n && n.mycelidFreed),
+  },
+  {
+    id: 'taalo_reunion',
+    short: 'TAA',
+    icon: '💎',
+    title: '20,000-Year Reunion',
+    desc: 'Bring Stone-Speaker Korrath’s Resonance Stone to Warden Kael and heal the Taalo–Ur-Quan wound.',
+    check: (n) => Boolean(n && n.taaloUrquanHealed),
+  },
+  {
+    id: 'mirror_sync',
+    short: 'MIR',
+    icon: '🪞',
+    title: 'Paradox Synchronized',
+    desc: 'Reconcile your Mirror self above Alpha Plumbline to fly as an Under-Space wingman.',
+    check: (n) => Boolean(n && n.mirrorAllied),
+  },
+  {
+    id: 'last_precursor',
+    short: 'PRE',
+    icon: '✨',
+    title: 'Amber Sanctuary',
+    desc: 'Reach 500.0 : 540.0 inside Under-Space and commune with Archon Vael-Orr, the Last Precursor.',
+    check: (n) => Boolean(n && n.precursorMet),
+  },
+  {
+    id: 'star_relit',
+    short: 'LIT',
+    icon: '🌟',
+    title: 'Kindled the Dark',
+    desc: 'Deliver three Dimmed-Star Requiems to Cunning and rekindle a darkened frontier star.',
+    check: (n) => Boolean(n && n.starRelit),
+  },
+  {
+    id: 'hollowed_friend',
+    short: 'HOL',
+    icon: '🕯️',
+    title: 'Whisper-Band Ally',
+    desc: 'Encounter The Hollowed inside a dimmed star and choose their fate.',
+    check: (n) => Number(n?.hollowedOutcome || 0) > 0,
+  },
+  {
+    id: 'kesh_resolved',
+    short: 'KSH',
+    icon: '⚔️',
+    title: 'Outer-Rim Reckoning',
+    desc: 'Confront Salvage Captain Rask and the Kesh Salvage Clans over a stolen Black-Box Requiem.',
+    check: (n) => Number(n?.keshOutcome || 0) > 0,
+  },
+  {
+    id: 'lore_historian',
+    short: 'TRL',
+    icon: '📜',
+    title: 'Frontier Historian',
+    desc: 'Complete a 4-part Multi-Planet Lore Trail and deliver its live voiced payoff.',
+    check: (n) => Number(n?.trailsPaid || 0) >= 1,
+  },
+  {
+    id: 'ghost_captain',
+    short: 'STL',
+    icon: '👻',
+    title: 'Whisper Hull',
+    desc: 'Slip past the Penitent cordon or enter Under-Space running a silent hull (Echo 3 or less).',
+    check: (n) => Boolean(n && (n.penitentSnuck || (n.realm === 'underspace' && Number(n.echoLevel || 10) <= 3))),
+  },
+  {
+    id: 'fleet_architect',
+    short: 'HUL',
+    icon: '🚀',
+    title: 'Fleet Architect',
+    desc: 'Archive all four swappable Flagship Hull blueprints at The Lantern.',
+    check: (n) => Number(n?.unlockedChassisCount || 0) >= 4,
+  },
+  {
+    id: 'all_four_endings',
+    short: 'END',
+    icon: '👑',
+    title: 'Keeper of the Pale Door',
+    desc: 'Unlock all four earned endings at the True Threshold Heart.',
+    check: (n) => (Number(n?.unlockedEndingsMask || 0) & 15) === 15,
+  },
+];
+
+let milestonesStore = {};
+let milestonesFilter = 'all';
+
+function loadMilestones() {
+  try {
+    const raw = localStorage.getItem(MILESTONES_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    milestonesStore = parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    milestonesStore = {};
+  }
+}
+
+function saveMilestones() {
+  try {
+    localStorage.setItem(MILESTONES_KEY, JSON.stringify(milestonesStore));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function getUnlockedMilestonesSnapshot() {
+  const items = MILESTONE_DEFS.map((d) => ({
+    ...d,
+    unlocked: Boolean(milestonesStore[d.id]),
+    unlockedAt: milestonesStore[d.id] || null,
+  }));
+  const unlockedCount = items.filter((m) => m.unlocked).length;
+  return { items, unlockedCount, total: MILESTONE_DEFS.length };
+}
+
+function evaluateMilestonesFromNav(nav) {
+  if (!nav) return 0;
+  let newlyUnlocked = 0;
+  const nowIso = new Date().toISOString();
+  for (const def of MILESTONE_DEFS) {
+    if (!milestonesStore[def.id] && def.check(nav)) {
+      milestonesStore[def.id] = nowIso;
+      newlyUnlocked++;
+    }
+  }
+  if (newlyUnlocked > 0) {
+    saveMilestones();
+    renderMilestonesUI();
+  }
+  return newlyUnlocked;
+}
+
+function renderMilestonesUI() {
+  const grid = document.getElementById('milestones-grid');
+  const pill = document.getElementById('milestones-count-pill');
+  const bar = document.getElementById('milestones-progress-fill');
+  if (!grid) return;
+
+  const snap = getUnlockedMilestonesSnapshot();
+  if (pill) pill.textContent = `${snap.unlockedCount} / ${snap.total} Unlocked`;
+  if (bar) bar.style.width = `${Math.round((snap.unlockedCount / snap.total) * 100)}%`;
+
+  const filtered = snap.items.filter((m) => {
+    if (milestonesFilter === 'unlocked') return m.unlocked;
+    if (milestonesFilter === 'locked') return !m.unlocked;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="muted" style="padding:18px 4px;">No milestones in this filter yet — launch a voyage to unlock achievements automatically!</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((m) => {
+      const dateStr = m.unlockedAt ? `Unlocked ${new Date(m.unlockedAt).toLocaleDateString()}` : 'Locked · Undiscovered';
+      return `
+        <article class="milestone-card ${m.unlocked ? 'unlocked' : 'locked'}" data-milestone-id="${m.id}">
+          <div class="milestone-icon" aria-hidden="true">${m.icon}</div>
+          <div class="milestone-body">
+            <h4>${m.title}</h4>
+            <p>${m.desc}</p>
+            <div class="milestone-meta">${dateStr}</div>
+          </div>
+        </article>`;
+    })
+    .join('');
+}
+
+/* ==================== v0.28 In-App Soundtrack Jukebox (Direct .uqm ZIP Streamer) ==================== */
+const JUKEBOX_TRACKS = [
+  { path: 'pale-door/base/cutscene/intro/introx.ogg', title: 'Through the Pale Door (Opening Theme)', cat: 'prologue', desc: '76-second cinematic prologue score for the salvaged Vindicator crossing.' },
+  { path: 'pale-door/base/ui/mainmenu1.ogg', title: 'Main Title — Stillness Frontier', cat: 'prologue', desc: 'Title screen overture for Beyond the Pale Door.' },
+  { path: 'pale-door/base/ui/starbase.ogg', title: 'The Lantern Waystation', cat: 'prologue', desc: 'Warm Arilou lighthouse hearth & drydock bay.' },
+  { path: 'pale-door/base/battle/battle.ogg', title: 'Frontier Skirmish (Combat)', cat: 'prologue', desc: 'High-tempo flagship battle theme.' },
+  { path: 'pale-door/base/music/hyper-lantern.ogg', title: 'HyperSpace — Lantern Reach', cat: 'frontier', desc: 'Gentle amber beacon currents around Lantern Prime.' },
+  { path: 'pale-door/base/music/hyper-korrak.ogg', title: 'HyperSpace — Korrak Trade Lanes', cat: 'frontier', desc: 'Heavy salvage convoy rhythms near Smiling Reef.' },
+  { path: 'pale-door/base/music/hyper-reef.ogg', title: 'HyperSpace — Singing Reefs', cat: 'frontier', desc: 'Shimmering frontier current across outer shoals.' },
+  { path: 'pale-door/base/music/hyper-chime.ogg', title: 'HyperSpace — Bell-Spire Chime', cat: 'frontier', desc: 'Resonant bronze harmonics along the Veshari border.' },
+  { path: 'pale-door/base/music/hyper-echo.ogg', title: 'HyperSpace — Echo Corridor', cat: 'frontier', desc: 'Haunted spatial drift where Mirror footprints linger.' },
+  { path: 'pale-door/base/music/hyper-stillzone.ogg', title: 'HyperSpace — Dimmed Stillzone', cat: 'frontier', desc: 'Cold frost-quiet currents bordering dimmed stars.' },
+  { path: 'pale-door/base/music/hyper-drift-a.ogg', title: 'HyperSpace — Outer Drift I', cat: 'frontier', desc: 'Long-range frontier cruising motif A.' },
+  { path: 'pale-door/base/music/hyper-drift-b.ogg', title: 'HyperSpace — Outer Drift II', cat: 'frontier', desc: 'Long-range frontier cruising motif B.' },
+  { path: 'pale-door/base/music/hyper-drift-c.ogg', title: 'HyperSpace — Outer Drift III', cat: 'frontier', desc: 'Long-range frontier cruising motif C.' },
+  { path: 'pale-door/base/music/hyper-drift-d.ogg', title: 'HyperSpace — Outer Drift IV', cat: 'frontier', desc: 'Long-range frontier cruising motif D.' },
+  { path: 'pale-door/base/music/orbit-frontier.ogg', title: 'Orbit — Frontier World', cat: 'deep', desc: 'Orbital survey theme above uncharted frontier planets.' },
+  { path: 'pale-door/base/music/orbit-prism.ogg', title: 'Orbit — Prism-Diamond World', cat: 'deep', desc: 'Crystalline harmonic shimmer above rare Prism-Diamond worlds.' },
+  { path: 'pale-door/base/music/orbit-obsidian.ogg', title: 'Orbit — Obsidian Black World', cat: 'deep', desc: 'Deep resonant hum above ancient Obsidian Black worlds.' },
+  { path: 'pale-door/base/music/space-sanctuary.ogg', title: 'Deep Space — Sanctuary', cat: 'deep', desc: 'Calm inner-system exploration around safe harbors.' },
+  { path: 'pale-door/base/music/space-frontier.ogg', title: 'Deep Space — Uncharted System', cat: 'deep', desc: 'Open frontier system survey theme.' },
+  { path: 'pale-door/base/music/space-nebula.ogg', title: 'Deep Space — Nebula Drift', cat: 'deep', desc: 'Luminous dust-cloud solar systems.' },
+  { path: 'pale-door/base/music/space-wonder.ogg', title: 'Deep Space — Wonder Sector', cat: 'deep', desc: 'Rare rainbow and crystal anomaly star systems.' },
+  { path: 'pale-door/base/music/space-relic.ogg', title: 'Deep Space — Precursor Relic', cat: 'deep', desc: 'Ancient Survey Corps 7 ruins & Lore Trail systems.' },
+  { path: 'pale-door/base/music/space-abyss.ogg', title: 'Deep Space — Rim Abyss', cat: 'deep', desc: 'Lonely outer rim stars near dimmed space.' },
+  { path: 'pale-door/base/nav/quasispace.ogg', title: 'QuasiSpace — Falayalaralfali', cat: 'realms', desc: 'Emerald-violet threshold currents of QuasiSpace.' },
+  { path: 'pale-door/base/music/underspace.ogg', title: 'Under-Space — The Amber Graveyard', cat: 'realms', desc: 'Subterranean realm beneath QuasiSpace where Vael-Orr keeps watch.' },
+  { path: 'pale-door/base/music/underspace-2.ogg', title: 'Under-Space — Abyssal Tethers', cat: 'realms', desc: 'Deep heart tension before the True Threshold.' },
+  { path: 'pale-door/base/cutscene/ending/victoryf.ogg', title: 'Finale — The Precursor Accord', cat: 'realms', desc: 'Triumphant epilogue fanfare as the Pale Door heals.' },
+  { path: 'pale-door/base/cutscene/gameover/deathmarch.ogg', title: 'Elegy — The Stillness Prevails', cat: 'realms', desc: 'Somber frontier requiem.' },
+  { path: 'pale-door/base/comm/arilou/arilou.ogg', title: 'Comm — Caretaker Laleel & Arilou', cat: 'factions', desc: 'Airy silver harp-synth of the Lantern watchmen.' },
+  { path: 'pale-door/base/comm/melnorme/melnorme.ogg', title: 'Comm — Trader Krell (Deep-Rim Guild)', cat: 'factions', desc: 'Smooth mercantile groove of the Deep-Rim Directorate.' },
+  { path: 'pale-door/base/comm/druuge/druuge.ogg', title: 'Comm — Factor Krag (Korrak Syndicate)', cat: 'factions', desc: 'Gritty industrial salvage ledger brass.' },
+  { path: 'pale-door/base/comm/utwig/utwig.ogg', title: 'Comm — Cantor Sola (Veshari Bell-Spire)', cat: 'factions', desc: 'Resonant ceremonial bells of the Veshari.' },
+  { path: 'pale-door/base/comm/supox/supox.ogg', title: 'Comm — Root-Speaker Moss (Mycelid Chorus)', cat: 'factions', desc: 'Warm rhyming organic pulse of Cunning I.' },
+  { path: 'pale-door/base/comm/urquan/urquan.ogg', title: 'Comm — Warden Kael (Iron Penitents)', cat: 'factions', desc: 'Solemn dreadnought vigil of the Penitent cordon.' },
+  { path: 'pale-door/base/comm/kohrah/kohrah.ogg', title: 'Comm — The Stillness', cat: 'factions', desc: 'Sub-bass void echo from beneath the hinge.' },
+  { path: 'pale-door/base/comm/probe/probe.ogg', title: 'Comm — The Tally (Concord Auditors)', cat: 'factions', desc: 'Clicking mechanical brass abacus rhythm.' },
+];
+
+// Lightweight zero-dependency ZIP Central Directory reader using native DecompressionStream
+class UqmZipReader {
+  constructor(url) {
+    this.url = url;
+    this.buf = null;
+    this.entries = new Map();
+    this.blobUrls = new Map();
+    this.loadPromise = null;
+  }
+
+  async ensureLoaded(onStatus) {
+    if (this.buf) return;
+    if (!this.loadPromise) {
+      this.loadPromise = (async () => {
+        if (onStatus) onStatus('Loading pale-door.uqm soundtrack index...');
+        const resp = await fetch(this.url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${this.url}`);
+        this.buf = await resp.arrayBuffer();
+        this._parseCentralDirectory();
+      })();
+    }
+    return this.loadPromise;
+  }
+
+  _parseCentralDirectory() {
+    const view = new DataView(this.buf);
+    const bytes = new Uint8Array(this.buf);
+    const len = bytes.length;
+    const minOff = Math.max(0, len - 65557);
+    let eocd = -1;
+    for (let i = len - 22; i >= minOff; i--) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocd = i;
+        break;
+      }
+    }
+    if (eocd < 0) throw new Error('Invalid ZIP EOCD in pale-door.uqm');
+    const totalEntries = view.getUint16(eocd + 10, true);
+    let offset = view.getUint32(eocd + 16, true);
+    const decoder = new TextDecoder('utf-8');
+    for (let i = 0; i < totalEntries; i++) {
+      if (view.getUint32(offset, true) !== 0x02014b50) break;
+      const method = view.getUint16(offset + 10, true);
+      const compSize = view.getUint32(offset + 20, true);
+      const uncompSize = view.getUint32(offset + 24, true);
+      const nameLen = view.getUint16(offset + 28, true);
+      const extraLen = view.getUint16(offset + 30, true);
+      const commentLen = view.getUint16(offset + 32, true);
+      const localHdrOff = view.getUint32(offset + 42, true);
+      const name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLen));
+      this.entries.set(name, { method, compSize, uncompSize, localHdrOff });
+      offset += 46 + nameLen + extraLen + commentLen;
+    }
+  }
+
+  async extractOggUrl(path, onStatus) {
+    if (this.blobUrls.has(path)) return this.blobUrls.get(path);
+    await this.ensureLoaded(onStatus);
+    const info = this.entries.get(path);
+    if (!info) throw new Error(`Track not found in pale-door.uqm: ${path}`);
+    const view = new DataView(this.buf);
+    const nameLen = view.getUint16(info.localHdrOff + 26, true);
+    const extraLen = view.getUint16(info.localHdrOff + 28, true);
+    const dataStart = info.localHdrOff + 30 + nameLen + extraLen;
+    const rawSlice = new Uint8Array(this.buf, dataStart, info.compSize);
+    let outBuf;
+    if (info.method === 0) {
+      outBuf = rawSlice;
+    } else if (info.method === 8) {
+      const ds = new DecompressionStream('deflate-raw');
+      const writer = ds.writable.getWriter();
+      writer.write(rawSlice);
+      writer.close();
+      outBuf = await new Response(ds.readable).arrayBuffer();
+    } else {
+      throw new Error(`Unsupported ZIP method ${info.method}`);
+    }
+    const blob = new Blob([outBuf], { type: 'audio/ogg' });
+    const url = URL.createObjectURL(blob);
+    this.blobUrls.set(path, url);
+    return url;
+  }
+}
+
+function initMilestonesAndJukebox() {
+  // 1. Voyage Milestones
+  loadMilestones();
+  if (state.lastNav) evaluateMilestonesFromNav(state.lastNav);
+  renderMilestonesUI();
+
+  document.querySelectorAll('[data-ms-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      milestonesFilter = btn.dataset.msFilter || 'all';
+      document.querySelectorAll('[data-ms-filter]').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      renderMilestonesUI();
+    });
+  });
+
+  document.getElementById('btn-milestones-voyage-card')?.addEventListener('click', () => {
+    openVoyageCard();
+  });
+
+  window.__uqmMilestones = {
+    getSnapshot: () => getUnlockedMilestonesSnapshot(),
+    evaluate: (nav) => evaluateMilestonesFromNav(nav),
+    reset: () => {
+      milestonesStore = {};
+      saveMilestones();
+      renderMilestonesUI();
+    },
+  };
+
+  // 2. Soundtrack Jukebox
+  const listEl = document.getElementById('jukebox-list');
+  const titleEl = document.getElementById('jukebox-now-title');
+  const catEl = document.getElementById('jukebox-now-cat');
+  const descEl = document.getElementById('jukebox-now-desc');
+  const statusEl = document.getElementById('jukebox-status');
+  const curEl = document.getElementById('jukebox-time-cur');
+  const durEl = document.getElementById('jukebox-time-dur');
+  const seekEl = document.getElementById('jukebox-seek');
+  const volEl = document.getElementById('jukebox-volume');
+  const playBtn = document.getElementById('btn-jb-play');
+  const prevBtn = document.getElementById('btn-jb-prev');
+  const nextBtn = document.getElementById('btn-jb-next');
+  const shufBtn = document.getElementById('btn-jb-shuffle');
+  const loopBtn = document.getElementById('btn-jb-loop');
+  const vizCanvas = document.getElementById('jukebox-viz');
+  if (!listEl) return;
+
+  const packEntry = state.catalog?.paleDoorPack;
+  const uqmUrl = packEntry?.url || '/assets/pale-door.uqm';
+  const zipReader = new UqmZipReader(uqmUrl);
+  const audio = new Audio();
+  audio.volume = 0.8;
+
+  let jbCat = 'all';
+  let curIndex = -1;
+  let shuffle = false;
+  let loopTrack = false;
+  let audioCtx = null;
+  let analyser = null;
+  let vizRaf = null;
+
+  const fmtTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
+  function setupAnalyser() {
+    if (audioCtx || !vizCanvas) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const src = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+    } catch {
+      // Fallback: idle waveform still renders
+    }
+  }
+
+  function drawViz() {
+    if (!vizCanvas) return;
+    const ctx = vizCanvas.getContext('2d');
+    const W = vizCanvas.width;
+    const H = vizCanvas.height;
+    ctx.fillStyle = '#040914';
+    ctx.fillRect(0, 0, W, H);
+
+    const bars = 48;
+    const step = W / bars;
+    let bins = null;
+    if (analyser && !audio.paused) {
+      bins = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(bins);
+    }
+
+    const t = performance.now() * 0.0025;
+    for (let i = 0; i < bars; i++) {
+      const mag = bins
+        ? bins[Math.min(i, bins.length - 1)] / 255
+        : (audio.paused ? 0.08 + 0.04 * Math.sin(t + i * 0.35) : 0.25 + 0.2 * Math.abs(Math.sin(t * 2 + i * 0.4)));
+      const bh = Math.max(4, Math.round(mag * (H - 14)));
+      const grad = ctx.createLinearGradient(0, H - bh, 0, H);
+      grad.addColorStop(0, '#e6b35a');
+      grad.addColorStop(1, '#2dd4bf');
+      ctx.fillStyle = grad;
+      ctx.fillRect(i * step + 2, H - bh - 4, Math.max(4, step - 4), bh);
+    }
+    if (!audio.paused) {
+      vizRaf = requestAnimationFrame(drawViz);
+    } else {
+      vizRaf = null;
+    }
+  }
+
+  function renderTrackList() {
+    const filtered = JUKEBOX_TRACKS.map((t, idx) => ({ ...t, idx })).filter(
+      (t) => jbCat === 'all' || t.cat === jbCat
+    );
+    listEl.innerHTML = filtered
+      .map((t) => {
+        const active = t.idx === curIndex;
+        return `
+          <button type="button" class="jukebox-track ${active ? 'playing' : ''}" data-jb-idx="${t.idx}">
+            <div class="jukebox-track-info">
+              <span class="jukebox-track-title">${active && !audio.paused ? '♫ ' : ''}${t.title}</span>
+              <span class="jukebox-track-sub">${t.desc}</span>
+            </div>
+            <span class="jukebox-track-badge">${active ? (audio.paused ? 'PAUSED' : 'PLAYING') : 'OGG'}</span>
+          </button>`;
+      })
+      .join('');
+    listEl.querySelectorAll('[data-jb-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playTrackByIndex(Number(btn.dataset.jbIdx));
+      });
+    });
+  }
+
+  async function playTrackByIndex(idx) {
+    if (idx < 0 || idx >= JUKEBOX_TRACKS.length) return;
+    curIndex = idx;
+    const track = JUKEBOX_TRACKS[idx];
+    if (titleEl) titleEl.textContent = track.title;
+    if (catEl) catEl.textContent = `Pale Door OST · ${track.cat.toUpperCase()} · ${track.path.split('/').pop()}`;
+    if (descEl) descEl.textContent = track.desc;
+    if (statusEl) statusEl.textContent = `Extracting ${track.path.split('/').pop()} from pale-door.uqm...`;
+    renderTrackList();
+    try {
+      const url = await zipReader.extractOggUrl(track.path, (msg) => {
+        if (statusEl) statusEl.textContent = msg;
+      });
+      setupAnalyser();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      audio.src = url;
+      audio.loop = loopTrack;
+      await audio.play();
+      if (playBtn) playBtn.textContent = '⏸ Pause';
+      if (statusEl) statusEl.textContent = `Streaming directly from pale-door.uqm (${zipReader.entries.size} archive entries indexed).`;
+      if (!vizRaf) drawViz();
+      renderTrackList();
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `Playback paused: ${err.message}`;
+      if (playBtn) playBtn.textContent = '▶ Play';
+      renderTrackList();
+    }
+  }
+
+  function stepTrack(dir) {
+    if (shuffle) {
+      const next = Math.floor(Math.random() * JUKEBOX_TRACKS.length);
+      playTrackByIndex(next);
+      return;
+    }
+    const next = curIndex < 0 ? 0 : (curIndex + dir + JUKEBOX_TRACKS.length) % JUKEBOX_TRACKS.length;
+    playTrackByIndex(next);
+  }
+
+  playBtn?.addEventListener('click', () => {
+    if (curIndex < 0) {
+      playTrackByIndex(0);
+    } else if (audio.paused) {
+      audioCtx?.resume().catch(() => {});
+      audio.play().then(() => {
+        playBtn.textContent = '⏸ Pause';
+        if (!vizRaf) drawViz();
+        renderTrackList();
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶ Play';
+      renderTrackList();
+    }
+  });
+  prevBtn?.addEventListener('click', () => stepTrack(-1));
+  nextBtn?.addEventListener('click', () => stepTrack(1));
+  shufBtn?.addEventListener('click', () => {
+    shuffle = !shuffle;
+    shufBtn.setAttribute('aria-pressed', String(shuffle));
+  });
+  loopBtn?.addEventListener('click', () => {
+    loopTrack = !loopTrack;
+    audio.loop = loopTrack;
+    loopBtn.setAttribute('aria-pressed', String(loopTrack));
+  });
+  volEl?.addEventListener('input', () => {
+    audio.volume = Number(volEl.value) / 100;
+  });
+  seekEl?.addEventListener('input', () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(seekEl.value) / 1000) * audio.duration;
+    }
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (curEl) curEl.textContent = fmtTime(audio.currentTime);
+    if (durEl) durEl.textContent = fmtTime(audio.duration);
+    if (seekEl && Number.isFinite(audio.duration) && audio.duration > 0) {
+      seekEl.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+    }
+  });
+  audio.addEventListener('ended', () => {
+    if (!loopTrack) stepTrack(1);
+  });
+
+  document.querySelectorAll('[data-jb-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      jbCat = btn.dataset.jbCat || 'all';
+      document.querySelectorAll('[data-jb-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderTrackList();
+    });
+  });
+
+  renderTrackList();
+  drawViz();
+
+  window.__uqmJukebox = {
+    trackCount: JUKEBOX_TRACKS.length,
+    extractTrack: (idx = 0) => zipReader.extractOggUrl(JUKEBOX_TRACKS[idx].path),
+    playTrack: (idx = 0) => playTrackByIndex(idx),
+    pause: () => audio.pause(),
+    getState: () => ({
+      curIndex,
+      title: curIndex >= 0 ? JUKEBOX_TRACKS[curIndex].title : null,
+      paused: audio.paused,
+      duration: audio.duration || 0,
+      indexedEntries: zipReader.entries.size,
+    }),
+  };
 }
 
 init();
