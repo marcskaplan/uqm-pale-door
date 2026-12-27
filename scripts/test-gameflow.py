@@ -920,7 +920,7 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             )
 
             # Open Interactive Blueprint Viewer and cycle LEFT/RIGHT across ship designs!
-            page.evaluate("() => window.__uqmTest.chooseResponse('Inspect Ship Blueprints')")
+            page.evaluate("() => window.__uqmTest.chooseResponse('Inspect Decoded Ship Blueprints')")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inBlueprintViewer === true, 12000)")
             time.sleep(0.55)
             page.screenshot(path=str(shots_dir / "23a_pd11_blueprint_vanguard.png"))
@@ -932,8 +932,8 @@ def run_suite(base_url: str, shots_dir: Path, only4: bool = False, only5: bool =
             st_hb_after_view = wait_for_comm_responses(page, 18.0)
             print("  Interactive Ship Blueprint Viewer opened, browsed & restored comm screen cleanly!")
 
-            # Buy Wraith-Drifter Blueprint -> auto-opens Wraith-Drifter schematic viewer, does NOT swap hull in deep space!
-            page.evaluate("() => window.__uqmTest.chooseResponse('Buy Wraith-Drifter Blueprint')")
+            # Buy Sealed Precursor Hull Blueprint -> auto-opens Wraith-Drifter schematic viewer, does NOT swap hull in deep space!
+            page.evaluate("() => window.__uqmTest.chooseResponse('Buy Sealed Precursor Hull Blueprint')")
             page.evaluate("() => window.__uqmTest.waitFor(s => s.inBlueprintViewer === true, 12000)")
             time.sleep(0.55)
             page.screenshot(path=str(shots_dir / "23c_pd11_blueprint_wraith_owned.png"))

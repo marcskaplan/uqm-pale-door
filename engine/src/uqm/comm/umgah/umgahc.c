@@ -247,9 +247,12 @@ CombatIsInevitable (RESPONSE_REF R)
 	{
 		NPCPhrase (FUNNY_IDEA);
 
-		AlienTalkSegue ((COUNT)~0);
-		AddEscortShips (UMGAH_SHIP, DIF_CASE(4, 4, 2));
-		SET_GAME_STATE (UMGAH_HOSTILE, 1);
+		if (!PD13_HAS (PD13_CULT_ESCORTS_GIVEN))
+		{
+			PD13_SET (PD13_CULT_ESCORTS_GIVEN);
+			AddEscortShips (UMGAH_SHIP, DIF_CASE (4, 4, 2));
+		}
+		setSegue (Segue_peace);
 	}
 }
 
@@ -267,6 +270,7 @@ Zombies (RESPONSE_REF R)
 		else if (PLAYER_SAID (R, how_goes_tpet))
 		{
 			NPCPhrase (WHAT_TPET);
+			PD5_SET (PD5_JAMMER_DECODED);
 
 			DISABLE_PHRASE (how_goes_tpet);
 		}
@@ -276,6 +280,23 @@ Zombies (RESPONSE_REF R)
 
 			DISABLE_PHRASE (you_told_us);
 		}
+		else if (PLAYER_SAID (R, arilou_told_us))
+		{
+			NPCPhrase (THEN_DIE);
+			PD5_SET (PD5_JAMMER_DECODED);
+			PD5_SET (PD5_JAMMER_BROKEN);
+			SET_GAME_STATE (ULTRON_CONDITION, 4);
+			SET_GAME_STATE (ROSY_SPHERE, 1);
+			SET_GAME_STATE (AQUA_HELIX, 1);
+			SET_GAME_STATE (CLEAR_SPINDLE, 1);
+			SET_GAME_STATE (TALKING_PET, 1);
+			SET_GAME_STATE (TALKING_PET_ON_SHIP, 1);
+			SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
+			SetRaceAllied (DRUUGE_SHIP, TRUE);
+			PushBackStillness (60);
+			setSegue (Segue_peace);
+			return;
+		}
 
 		if (PHRASE_ENABLED (whats_up_zombies) && PHRASE_ENABLED (how_goes_tpet))
 			Response (whats_up_zombies, Zombies);
@@ -283,13 +304,11 @@ Zombies (RESPONSE_REF R)
 			Response (how_goes_tpet, Zombies);
 		else if (PHRASE_ENABLED (you_told_us))
 			Response (you_told_us, Zombies);
-		else
-		{
-			Response (dont_believe, CombatIsInevitable);
-		}
+		if (PD5_HAS (PD5_JAMMER_DECODED))
+			Response (arilou_told_us, Zombies);
 		if (PHRASE_ENABLED (whats_up_zombies) && !PHRASE_ENABLED (how_goes_tpet))
 			Response (whats_up_zombies, Zombies);
-		Response (threat, CombatIsInevitable);
+		Response (give_up_or_die, Zombies);
 		PD15_OfferGossip (PD15_FAC_UMGAH, Zombies);
 		Response (bye_unknown, CombatIsInevitable);
 	}
@@ -370,6 +389,7 @@ Zombies (RESPONSE_REF R)
 				SET_GAME_STATE (AQUA_HELIX, 1);
 				SET_GAME_STATE (CLEAR_SPINDLE, 1);
 				SET_GAME_STATE (TALKING_PET, 1);
+				SET_GAME_STATE (TALKING_PET_ON_SHIP, 1);
 				SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 				SetRaceAllied (DRUUGE_SHIP, TRUE);
 				PushBackStillness (60);
@@ -539,6 +559,7 @@ Intro (void)
 			SET_GAME_STATE (AQUA_HELIX, 1);
 			SET_GAME_STATE (CLEAR_SPINDLE, 1);
 			SET_GAME_STATE (TALKING_PET, 1);
+			SET_GAME_STATE (TALKING_PET_ON_SHIP, 1);
 			SET_GAME_STATE (UMGAH_ZOMBIE_BLOBBIES, 0);
 			SetRaceAllied (DRUUGE_SHIP, TRUE);
 			PushBackStillness (60);

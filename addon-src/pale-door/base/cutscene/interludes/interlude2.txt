@@ -57,8 +57,8 @@ FONT 0
 TVA M
 
 #(Act heading)
-TFI RECOVERED LOG:
-THE SIPHON CONSPIRACY
+TFI THE SIPHON DISPUTE:
+PRESSURE AND STATIC
 
 #(Hold banner)
 WAIT 2200
@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI You braced for a syndicate plot
-inside the Dead Relay. Instead:
-Factor Krag's frantic audit logs.
+TFI No simple villain runs this rim.
+Factor Krag's frantic Section 4
+ledgers tell a starker truth:
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 2
 WAIT 300
 
 #(Beat 2)
-TFI Krag is fuming in triplicate
-that the Static Cult broke
-Section 4 of the Rift Accord...
+TFI Shutting Krag's pressure siphon
+cold would crush forty frontier
+stars under dimensional shear...
 
 #(Wait)
 WAIT 3800
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI ...because halting the Siphon
-crushes the frontier like a tin.
-Then the tape goes dead silent.
+TFI ...while the Static Cult's white
+noise was never madness -- it hid
+living minds from hungry ears.
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 3
 WAIT 300
 
 #(Beat 2)
-TFI One ping answers from Below.
-The Cult's static was a century
-lullaby -- until your hull woke it.
+TFI One cold ping answers from Below.
+Three centuries of fragile hush
+-- cracked wide by the Sa-Matra.
 
 #(Wait)
 WAIT 4000

@@ -39,19 +39,18 @@ BECAUSE IF YOU ARE -- Har! Har! Har! Gotcha! Classic Static Cult fake-out!
 Yo, loud human! Tuning in loud and chaotic! Har! Har!
 
 #(UNKNOWN_ZOMBIE_HELLO_1)	umgah-008.ogg
-KZZZT-- HUSH, NOISY ORION-ARM PARASITE! YOU ARE BROADCASTING MEANING
-AT TWELVE DECIBELS OVER LEGAL STATIC! Welcome to the Beta Shoalstar
-Jammer Abbey. Please submit three blank forms and forget a noun.
+KZZZT-- HUSH, NOISY ORION-ARM PARASITE! I am Arch-Scrambler Null-Nine of the Beta Shoalstar Jammer Abbey,
+and you are broadcasting coherent grammar twelve decibels over legal snow!
+Submit three blank forms, misfile a verb, and lower your reactor voice!
 
 #(UNKNOWN_ZOMBIE_HELLO_2)	umgah-009.ogg
-SHHH--! Earth, Arilou, Chmmr -- all of you chatter like starving crows
-over an open cellar grate! Meaning is a parasite, Captain. That is why
-our holy dishes flood the Pale Drift with blessed, un-indexed snow.
+SHHH--! Earth, Arilou, Lattice Architects -- all of you chatter like starving crows over an open cellar
+grate! Meaning is a parasite, Captain. That is why our holy dishes flood the Pale Drift with blessed,
+un-indexed snow.
 
 #(UNKNOWN_ZOMBIE_HELLO_3)	umgah-010.ogg
-KZZZT-- STOP TRANSMITTING GRAMMAR! Every clean sentence you beam through
-HyperSpace rings like a dinner bell downstairs! Turn off your loud
-Mk II hull or taste our squelch cones!
+KZZZT-- STOP TRANSMITTING CLEAN SYNTAX! Every crisp sentence beamed across HyperSpace rings like brass
+chimes on the ceiling of Below! Muffle that salvaged Precursor hull or taste our squelch cones!
 
 #(UNKNOWN_ZOMBIE_HELLO_4)	umgah-011.ogg
 BLANK FORMS FILED. SONNETS MISTRANSLATED. SIGNAL STARVED.
@@ -62,8 +61,8 @@ NOISY PRECURSOR HULL ATTACKING THE LULLABY DISH! SCRAMBLE ALL THREE
 RELAY DRONES -- PROTECT THE STATIC BEFORE BELOW HEARS US!
 
 #(DESTROY_INTERFERER_2)	umgah-013.ogg
-STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR SA-MATRA ECHO IS
-SHATTERING A CENTURY OF QUIET!
+STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR SA-MATRA ECHO IS SHATTERING THREE CENTURIES OF FRAGILE
+QUIET!
 
 #(DESTROY_INTERFERER_3)	umgah-014.ogg
 NO. INTERFERENCE. WITH. THE. ECHO. PLAN. ELIMINATE. HUMAN.
@@ -113,17 +112,12 @@ Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Shoalstar", "talking pet
 Your heroic Static Cult reward is waiting at the tower!
 
 #(POST_ZOMBIE_HWLD_HELLO)	umgah-026.ogg
-KZZZ--! OUR LULLABY DISH JUST BLEW WIDE OPEN! Fine, loud hero -- the
-intact Veshari Tuning Matrix just ejected into your tractor beam, and
-Krag's foundry is off our line! Just remember what our last tape showed
-before it snapped: our static worked for a hundred years... until
-<% state.sis.getShipName() %> rang through the Pale Door. Bring that
-Matrix to Cantor Sola -- and pray your loud hull doesn't wake the amber
-graveyard!
-Trader Krell tells half the Drift we are a Korrak shell company; Cantor Sola calls us vandals.
-Let them talk -- so long as they talk softly.
-You chose to decode our Lullaby instead of shattering our tower, Captain.
-Perhaps one Orion-Arm crew finally hears the fear beneath our static.
+KZZZ--! Hear our carrier clearly now, Captain: the Veshari Tuning Matrix is yours, and Factor Krag's
+foundry pressure stays balanced on our sub-band!
+Remember what our oldest tape recorded three centuries ago when the First Hush dimmed fourteen suns: soft
+snow kept this rim alive long before <% state.sis.getShipName() %> crossed the Pale Door.
+Trader Krell calls us a tax front and Cantor Sola calls us vandals --
+let them talk, so long as they talk softly!
 
 #(owe_me_big_time)
 You bet you owe me -- your brainwashed drones nearly peeled my paint!
@@ -132,14 +126,11 @@ You bet you owe me -- your brainwashed drones nearly peeled my paint!
 Keep your vacuum tubes on, Cultists -- just tell me what happened here.
 
 #(GIVE_LIFEDATA)	umgah-027.ogg
-No, no -- a Hero who silenced the Echo Translator MUST be rewarded!
-Let's see... spare copper coils? Too mundane! Broken CRT tubes? You look picky!
-OH!! I'VE GOT IT!! FREE SKULL-ANTENNA SURGERY!! YES!! THE ULTIMATE GIFT!!
-Hold still, Captain -- we'll bolt three brass dipoles and an oscilloscope visor right
-into your forehead so you can taste HyperWave snow in 4K!!
-What?! You DON'T want brass bolts in your skull?! How tragically dull...
-Wait -- you just want our raw Pale Drift Biological Scan Archives? For Trader Krell?!
-Fine, fine, beaming ten terabytes of weird Drift biology straight to your databanks!
+A captain who spared the Beta Shoalstar Jammer Abbey deserves Arch-Scrambler Null-Nine's finest honor!
+First prize: a terrible limerick about Factor Krag's overdue laundry tariffs!
+Second prize: ten terabytes of un-indexed Pale Drift biological survey tapes for Trader Krell's supergiant
+ledger! Beaming the bio-archives straight to your hold --
+and keeping the copper foil hat warm for your next visit!
 
 #(THANKS)	umgah-028.ogg
 HAIL! HAIL! You're right, we owe you big! What prize fits the Savior of the Static?
@@ -150,16 +141,13 @@ Fine -- you want our raw Pale Drift Biological Scan Archives instead?
 Weird choice, Hero, yet it's yours! Downloading all our Drift bio-data right now!
 
 #(what_do_with_tpet)
-How on earth did that Echo Translator hijack your whole broadcast tower?
+How did the Static Cult discover the White-Noise Lullaby during the First Hush?
 
 #(TRICK_URQUAN)	umgah-029.ogg
-Blame the Arilou! They dragged that cracked crystal ring out of the fallen Iron Penitent
-dreadnought and begged us to patch its resonance coils because nobody in the Drift solders
-like the Static Cult! While we ran a voltage diagnostic, we spotted dormant Precursor-era
-neural pathways inside the crystal -- so naturally we cranked the transformer to 10,000 volts
-just to see what channel it tuned!
-Big mistake!! Three minutes later that amber eye snapped open, hijacked our HyperWave dish,
-and turned every cultist on the planet into monotone zombies building its 'Grand Revenge'!
+Three centuries ago, when fourteen bright systems went mute in a single winter, every fleet that broadcast
+clear distress calls vanished next. Our abbey's founder accidentally spilled hot soup across a relay
+board, flooding the sector with un-indexed static -- and the frost sailed right past our moon!
+Since then we misfile tax forms, butcher sonnets, and keep the Drift tucked under soft white snow.
 
 #(any_jokes)
 Revenge against who? The Stillness or the Iron Penitents?
@@ -170,11 +158,12 @@ That crystal ring was furious... ancient, simmering, burn-the-skyline furious!
 Whatever the Ur-Quan did to its kin twenty thousand years ago, it never forgot a single second.
 
 #(what_before_tpet)
-So what should we do with the Echo Translator now?
+Now that the Tuning Matrix is heading back to Bell-Spire, will your Lullaby hold?
 
 #(TRKD_SPATHI_AND_ILWRATH)	umgah-031.ogg
-Wait -- you mean the SHATTERED DUST of the Echo Translator, right, Captain?!
-You DID smash its crystal ring into quartz powder, didn't you?!
+So long as our Beta Shoalstar dish stands intact, our Soft-Lullaby Monks will keep humming gentle snow
+across the outer bands -- even if Scout Clench complains our test patterns sound like ghosts under his
+bunk!
 
 #(where_caster)
 Er... sure! Totally shattered! By the way, what were you originally planning to do with it?
@@ -190,12 +179,10 @@ spoil-sport Spathi swiped our favorite blue HyperWave Caster!
 Before I go, share any real secrets your listening towers picked up across the Drift.
 
 #(DO_THIS_NOW)	umgah-033.ogg
-SECRETS?! YOU DARE DEMAND THE SACRED STATIC ARCHIVES?! PREPARE TO BE--
-...Har! Har! Har! Still gets 'em every time!
-All right, one genuine scoop our long-range dishes caught: the deep-crust spore pods
-out past Alpha Nightgap aren't natural fungi at all -- they're engineered Precursor-era
-terraforming constructs warped by Bleed radiation! Don't tell the Mycelids we dissected
-one of their cousins' stray spores, okay? They get awfully preachy about soil ethics.
+One whispered tip from our deepest listening dishes, Captain: out in the frost-dimmed systems live the
+Hollowed -- border families from the First Hush who dimmed their own lamps to survive.
+Treat their quiet signals gently, and watch your reactor Echo whenever you cross near Alpha Plumbline or
+the deep seams!
 
 #(bye_post_zombie)
 Keep your copper crowns grounded, Cultists. We're undocking.
@@ -210,10 +197,9 @@ We're scrambling our salvage drones to throw a going-away laser party! Har! Har!
 Static Cultists -- what strange signals are you wiring up down there?
 
 #(GENERAL_INFO_PRE_ZOMBIE)	umgah-035.ogg
-Oh, you're gonna LOVE this! An Arilou scout dropped off a busted crystalline Echo Translator
-from the crashed Iron Penitent ship at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %>!
-We're wiring it straight into our 50-megawatt HyperWave dish right now to see if it wakes up!
-What could possibly go wrong?! Har! Har! Har!
+Arch-Scrambler Null-Nine's dishes are catching weird triple-echoes off the wreck at <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> --
+even an old Penitent black box out there logged our white noise turning back six Void-Shard tendrils!
+Proof that bad limericks save starships! Har! Har!
 
 #(evil_blobbies_give_up)
 Enough pirate broadcasts -- stand down and lower shields!
@@ -261,32 +247,32 @@ Why are you suddenly talking like broken robots?! What happened to the jokes?
 NOTHING. UNUSUAL. OCCURRING. IN. TOWER. VERY. NORMAL. STATIC.
 
 #(how_goes_tpet)
-Wait -- what happened when you plugged in that Echo Translator from the wreck?!
+Null-Nine -- why lock Cantor Sola's Veshari Tuning Matrix inside your Jammer dish?
 
 #(WHAT_TPET)	umgah-043.ogg
-KZZZT-- ...you actually decoded the carrier instead of shooting?! Listen
-then, Captain, and feel your blood go cold. Our Static is NOT sabotage --
-IT IS A LULLABY! For a full century, our white-noise chord kept the
-sleepers in Under-Space dreaming quietly in the amber. IT WORKED! Then YOU
-tore through the Pale Door aboard <% state.sis.getShipName() %> -- and YOU
-BROKE THE QUIET!
+KZZZT-- ...wait. Hold the squelch dishes, brothers!
+Did an Orion-Arm captain actually DECODE the carrier wave instead of firing plasma at our roof?!
+Three hundred years since the First Hush dimmed fourteen suns, and you are the first outsider to hear our
+fear beneath the hiss! There once was a captain from Sol, who didn't blow holes in our wall... ahem.
+Forgive the limerick. Nervous habit.
 
 #(you_told_us)
 You literally bragged about wiring it into your HyperWave dish!
 
 #(SADLY_IT_DIED)	umgah-044.ogg
-SADLY. THE. RELIC. SHORTED. OUT. DO. NOT. INVESTIGATE. TOWER.
+Because Bell-Spire rings that bronze Matrix at cathedral volume while Factor Krag blasts forty-decibel
+tariff dockets! Together they were rattling the floorboards over Below!
+Only our broadband snow muffled the overtones!
 
 #(dont_believe)
 Nice try -- your oscilloscope goggles are glowing golden-violet! What's controlling you?!
 
 #(THEN_DIE)	umgah-045.ogg
-KZZZT-- ...well fry our filaments. An Orion-Arm hero who actually
-LISTENS instead of blowing up the radio tower! Take the Veshari Tuning
-Matrix then, Captain -- no blood spilled. We'll fold our lullaby
-sub-carrier into Krag's Section 4 bleed-off so the frontier won't crush.
-Just promise us one thing when you go Below: SILENCE THAT PRECURSOR CORE
-before your hull wakes everything our century of static lulled!
+KZZZT-- ...well fry my filaments. An Orion-Arm hero who listens before shooting!
+Take the intact Veshari Tuning Matrix with our blessing, Captain -- zero blood spilled, tower intact!
+We'll braid a soft white-noise sub-carrier into Krag's Section 4 valves so the rim won't implode.
+And if you reach the True Heart Below... remember that a gentle lullaby can hush a wound that cannons only
+widen!
 
 #(bye_unknown)
 Weird... I'm backing out of orbit. Are you going to shoot?
@@ -322,10 +308,9 @@ address straight down into the amber graveyard!
 We came to fix the Pale Door, not pick a fight with radio monks.
 
 #(GOOD_FOR_YOU_2)	umgah-050.ogg
-Every 'peaceful' Arilou, Chmmr, and human talks too loudly! You think
-you're rescuing the Drift, yet <% state.sis.getShipName() %> is the loudest
-lighthouse bell on this side of the galaxy! Listen to our Jammer carrier
-closely before you fire a single shot!
+Every 'peaceful' Arilou, Lattice Architect, and human talks too loudly!
+You think you are rescuing the Drift, yet <% state.sis.getShipName() %> is the loudest lighthouse bell on this side of the
+galaxy! Listen to our Jammer carrier closely before you fire!
 
 #(know_any_jokes)
 Wait -- why are you broadcasting badly mistranslated poems and blank forms?
@@ -354,10 +339,10 @@ Jammer signal right now and see who's laughing when you hear what's
 buried underneath the hiss!
 
 #(what_about_tpet)
-Wait -- run a Fourier pass on your white noise. That isn't random static...
+Arch-Scrambler Null-Nine -- your static isn't gibberish at all! It's a deliberate three-century lullaby hiding the Drift from Below!
 
 #(arilou_told_us)
-Keep your lullaby carrier running! Share that Precursor device so we can stabilize the Drift safely.
+Return Cantor Sola's Veshari Tuning Matrix peacefully, Null-Nine, and I'll carry your Lullaby chord when I face Below.
 
 #(bye_zombie)
 We'll hold fire while we analyze your signal. Clear channel.

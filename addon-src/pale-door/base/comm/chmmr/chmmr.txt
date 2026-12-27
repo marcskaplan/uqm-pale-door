@@ -27,30 +27,31 @@ matrices on three consecutive Moral-Clock shifts. We refuse to acknowledge this 
 Who are you? Why is this whole world sealed inside a crystalline stasis shell?
 
 #(HYBRID_PROCESS)	chmmr-004.ogg
-Do not confuse our crystal minds with the Static Cult's childish white noise.
-Those monks imagine our Rainbow Beacons are loud mathematical operas meant to summon a second Sa-Matra!
-In truth our beacons are phase-locked harmonic calipers — quiet as glass, precise as frost.
-Though I admit Factor Krag's shipping transponders make enough electromagnetic racket to justify at least
-half the Cult's complaints.
+I am Facet-Overseer Septem of the Lattice Architects --
+crystalline thinkers grown from an ancient Precursor survey-foundry here at Delta Lattice.
+When the First Hush dimmed fourteen outer suns three centuries ago, we sealed our world inside this
+refractive stasis shell so the Stillness could not drink our matrices.
+The Static Cult foolishly imagines our beacons are loud mathematical operas, though Factor Krag's roaring
+cargo transponders give those monks half an excuse.
 
 #(need_help)
-The Bleed is swallowing the Pale Drift! We need your help to seal the Threshold!
+The Stillness is swallowing the Pale Drift! We need your help to heal the Pale Door!
 
 #(CANT_HELP)	chmmr-005.ogg
-We maintain an orderly commerce with Trader Krell of the Melnorme Directorate;
-his ledgers balance cleanly even when half his 'rumors' are theatrical inventions.
-By contrast, the Orz remain an intolerable geometric nuisance — non-Euclidean trespassers who fold
-straight QuasiSpace corridors into asymmetrical origami waterfowl whenever we try to take a clean bearing.
+While this stasis shell encloses our planetary forge, we cannot project a single harmonic conduit beyond
+orbit to assist you, Captain. Even our orderly trade with Trader Krell's Melnorme Directorate runs
+strictly by tight-beam ledger, while the Orz remain an intolerable geometric nuisance --
+folding nearby QuasiSpace corridors into non-Euclidean knots that blind our outer arrays.
 
 #(why_no_help)
 Why can't you wake up right now?!
 
 #(LONG_TIME)	chmmr-006.ogg
-Observe Scout Clench of the Spathi detachment at Quiet Rim.
-Our Pure Geometers have spent forty cycles modeling his behavior and concluded he must be a master
-counter-intelligence operative feigning cowardice to map Lattice sensor blind spots.
-No genuinely panicked pilot could stumble onto an exact temporal Mirror sighting purely by accident —
-could he?
+Dissolving a planetary crystal shell from within takes centuries of low-wattage thermal trickle --
+unless an active Precursor keel brings an external twin-beacon key.
+Even Scout Clench's panicked Spathi telemetry at Quiet Rim proved how violently uncalibrated seams crack
+starship spines; our Pure Geometers refuse to drop this barrier one microsecond early without clean
+harmonic lock.
 
 #(what_if_more_energy)
 Is there a harmonic key out in the Drift that could wake your stasis shell?
@@ -78,22 +79,20 @@ sever their tension before carrying your fused crystal to the True Threshold Hea
 Your star charts will mark their resonance the moment you cross beneath the floor.
 
 #(what_about_tpet)
-We recovered an awakened Echo Translator from the Static Cultists -- it carries ancient Dnyarri resonance.
+We met Arch-Scrambler Null-Nine's Static Cultists broadcasting their White-Noise Lullaby.
 
 #(SCARY_BUT_USEFUL)	chmmr-010.ogg
-OUR ARCHIVES REMEMBER THE DNYARRI ONLY AS A BLACK FREQUENCY --
-A PARASITE CHORD THAT ENSLAVED ENTIRE CLUSTERS BEFORE THE UR-QUAN SHATTERED IT.
-KEEP THAT ECHO TRANSLATOR LOCKED BEHIND FARADAY SHIELDING, CAPTAIN.
-YET ITS HARMONIC OVERRIDE IS REAL: AIMED AT THE THRESHOLD'S CORDON,
-IT MAY CRACK THE STILLNESS'S SILENCE WHERE RAW FIREPOWER CANNOT.
+BROADBAND WHITE NOISE IS MATHEMATICALLY INELEGANT, CAPTAIN -- LIKE POURING GRAVEL INTO A CHRONOMETER.
+YET OUR EMPIRICAL MODELS CONFIRM NULL-NINE'S LULLABY GENUINELY MASKS COHERENT THOUGHT FROM BELOW.
+PRESERVING THEIR FREQUENCY MAY OPEN A QUIET OPTION INSIDE THE HEART WHERE RAW FORCE FAILS.
 
 #(what_about_bomb)
 We have the Precursor Harmonic Core from the Veshari! Can it seal the Threshold?
 
 #(ABOUT_BOMB)	chmmr-011.ogg
-Bring us the Veshari Harmonic Core alone -- no Echo Translator or mind
-trinket is needed. We will weld the Fused Harmonic Core directly into
-<% state.sis.getShipName() %>'s forward hull so it can survive Under-Space ignition!
+Bring us the Veshari Harmonic Core from Bell-Spire.
+Once our stasis shell opens, our forge will weld the Fused Harmonic Core directly into <% state.sis.getShipName() %> 's
+forward spine -- preserving your landers, cargo bays, and aft Precursor modules intact!
 
 #(what_about_sun_device)
 We synced Twin Precursor Rainbow Beacons! Ready to awaken your forge?
@@ -106,11 +105,10 @@ OUR CRYSTALLINE STASIS SHELL IS DISSOLVING NOW!
 What do the Precursor archives say about the Threshold itself?
 
 #(ABOUT_SAMATRA)	chmmr-013.ogg
-Heed this warning, Captain: the dark tower orbiting Alpha Plumbline is
-not a Stillness warship -- it is a MIRROR LOOP of <% state.sis.getShipName() %>
-from a future where you tried to slam the door by force! Unmask it, dive
-into Under-Space via the Abyssal Siphon, break all three Tethers, and
-quiet the Precursor core inside the True Threshold Heart!
+Heed our deepest crystal reading, Captain: the dark spire orbiting Alpha Plumbline is not an ordinary
+Void-Shard citadel. It sits directly over the TrueSpace anchor-head of the Pale Door hinge, and its phase
+signature echoes <% state.sis.getShipName() %> 's own keel like a doubled reflection!
+Approach Alpha Plumbline carefully to resolve that anomaly before diving into Under-Space.
 
 #(enough_advice)
 Thank you, Lattice Architects. That is enough counsel for now.
@@ -145,7 +143,7 @@ Just a stubborn captain with a Precursor keel and Twin Beacon harmonics!
 TELL US -- HOW FAR HAS THE STILLNESS SPREAD ACROSS THE PALE DRIFT?
 
 #(serious_1)
-The Bleed is swallowing the cluster. We need your Forge to amplify the Harmonic Core!
+Frontier stars are dimming into frost. We need your Forge to fuse the Harmonic Core!
 
 #(serious_2)
 Together we can seal the Threshold and reopen the Long Door Home to Sol!
@@ -262,15 +260,15 @@ Do your sensors detect any final shift around the Threshold?
 THE STILLNESS IS CONCENTRATING ITS LAST VOID-SHARDS <% comm.swapIfSeeded("IN", "NEAR") %> <% comm.getConstellation("PLUMBLINE", "samatra") %>. STRIKE BEFORE IT RECOVERS!
 
 #(GENERAL_INFO_AFTER_BOMB_2)	chmmr-041.ogg
-THE PATH IS CLEAR. UNMASK THE MIRROR AT <% comm.getConstellation("PLUMBLINE", "samatra") %>,
-DIVE INTO UNDER-SPACE, AND RE-TUNE THE TRUE THRESHOLD HEART TO CLOSE THE TWIN RIFT!
+THE FUSED HARMONIC CORE IS LOCKED. INVESTIGATE THE PHASE SPIRE AT <% comm.getConstellation("PLUMBLINE", "samatra") %> TO FIX YOUR UNDER-SPACE
+BEARING, DESCEND VIA CHIEF VANCE'S ABYSSAL SIPHON, AND RE-TUNE THE TRUE THRESHOLD HEART!
 
 #(what_do_after_bomb)
 What is our final step now?
 
 #(DO_AFTER_BOMB)	chmmr-042.ogg
-USE YOUR PALE DOOR KEY TO JUMP THROUGH QUASISPACE RIGHT TO THE THRESHOLD PORTAL,
-BREAK THE VOID-SHARD GUARD, AND SEAL THE VOICE OF BELOW FOREVER!
+STEER FOR ALPHA PLUMBLINE ABOVE THE HINGE, THEN ACTIVATE YOUR ABYSSAL SIPHON IN HYPERSPACE TO ENTER
+UNDER-SPACE, SEVER THE THREE TETHERS, AND QUIET THE HEART!
 
 #(bye_after_bomb)
 Next stop: the Threshold. Wish us luck, Architects.

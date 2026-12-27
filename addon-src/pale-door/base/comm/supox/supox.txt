@@ -58,10 +58,10 @@ back in the Concord of Five Lamps of old, before the Tariff Schism left outer la
 We sail aboard the Precursor flagship <% state.sis.getShipName() %>.
 
 #(OUR_SHIP)	supox-011.ogg
-Our Spore-Pods grow instead of weld, which makes Factor Krag's inspectors yelled!
-Yet whisper this low, do not tell Smiling Reef: our root-archive hides an old secret of grief --
-when the Tariff Schism broke Five Lamps apart, two Korrak barges had sap in their heart,
-and secretly towed three seed-ships from doom! Neither Krag nor our elders admit that in bloom.
+Our Spore-Pods are grown, never riveted cold -- which baffles each clerk Factor Krag's ledgers hold!
+Yet whisper this low, do not tell Smiling Reef: our root-archive shelters an old tale of grief --
+when the Tariff Schism broke Five Lamps apart, two Korrak tugs carried warm sap in their heart,
+and quietly towed three young seed-ships from doom! Neither Krag nor our elders admit that in bloom.
 
 #(from_alliance)
 We represent <% comm.getPhrase("name_" .. (state.prop.get("NEW_ALLIANCE_NAME") + 1)) %>.
@@ -147,7 +147,7 @@ Thanks for the artifact! Say, your Spore-Pods look suspiciously like giant glowi
 
 #(HIDEOUS_MONSTERS)	supox-022.ogg
 Gasp! Salad-crunching hull-beasts, bold and rude! Nobody jokes that the Chorus is food!
-Prepare to be mulched where the thorny vines grow!
+Thorns to the fore where our wild tendrils swing -- taste bitter bark from our Mycelid wing!
 
 #(got_fixed_ultron)
 Good news -- we recovered the intact Veshari Tuning Matrix!
@@ -192,7 +192,7 @@ Our Spore-Pods dove beside Veshari bronze and broke dark Void-Shards on their ru
 Though Iron Penitents fired whenever we neared, we slowed the cold Sphere and held fast, unfeared.
 
 #(HELLO_BEFORE_KOHRAH_SPACE_1)	supox-029.ogg
-Greetings, bright friend! Our vines unfurl -- our Spore-Pods bloom for the fight ahead!
+Hail, faithful friend, where the star-currents run! Our Spore-Pods unfurl till the long watch is done!
 
 #(HELLO_BEFORE_KOHRAH_SPACE_2)	supox-030.ogg
 May our spores stay bright against the shade -- we fly with the bells to break the blockade!
@@ -207,7 +207,7 @@ Our vines stretch thin against the chill, yet root and bell are holding still!
 Scorched are our fronds and weary our bark, yet memory-roots still sing in the dark!
 
 #(HELLO_AFTER_KOHRAH_SPACE_2)	supox-034.ogg
-Welcome back, <% state.sis.getShipName() %>! Fresh buds are growing where embers fell!
+Bright greetings again to <% state.sis.getShipName() %>'s crew! Where cold embers faded, fresh blossoms break through!
 
 #(whats_up_after_space)
 How did your Spore-Pods fare against the Stillness?
@@ -297,7 +297,7 @@ A lovely verse from root to keel! Tell us how our pods can heal!
 Your escort bay already blooms with friendly ships and crowded rooms!
 
 #(HAVE_4_SHIPS)	supox-052.ogg
-Our roots agree in rhyming chord! Four fresh Spore-Pods climb aboard your wing!
+Our canopy answers in rhyming accord -- four living green Spore-Pods now muster aboard!
 
 #(give_info)
 Is there any forgotten Precursor lore buried deep in your memory-forest?

@@ -90,7 +90,7 @@ FALLBACK_REPLACEMENTS = [
     (r"\bSUPOX\b", "MYCELID"),
     (r"\bSyreen\b", "Androsynth Echoes"),
     (r"\bSYREEN\b", "ANDROSYNTH ECHOES"),
-    (r"\bTalana\b", "Archivist Vance"),
+    (r"\bTalana\b", "Chief Vance"),
     (r"\bSyra\b", "Echo Vault"),
     (r"\bKohr-Ah\b", "Stillness"),
     (r"\bKOHR-AH\b", "STILLNESS"),
@@ -113,7 +113,7 @@ FALLBACK_REPLACEMENTS = [
     (r"\bClear Spindle\b", "Crystal Spindle"),
     (r"\bAqua Helix\b", "Resonance Helix"),
     (r"\bUtwig Bomb\b", "Harmonic Core"),
-    (r"\bTaalo Shield\b", "Orz Phase Membrane"),
+    (r"\bTaalo Shield\b", "Orz Phase Key"),
     (r"\bPortal Spawner\b", "Pale Door Key"),
     (r"\bWarp Pod\b", "Anchor Core"),
     (r"\bTalking Pet\b", "Echo Translator"),
@@ -542,6 +542,7 @@ def build_dialogues(z: zipfile.ZipFile):
         wave16_echoes,
         wave17_cryptic_voices,
         wave18_v029_polish,
+        wave19_v031_story_coherence,
     )
 
     studio_dialogues = load_studio_overrides().get("dialogues", {})
@@ -576,6 +577,8 @@ def build_dialogues(z: zipfile.ZipFile):
             overrides.update(wave17_cryptic_voices.WAVE17_DIALOGUE_OVERLAYS[dict_name])
         if dict_name in wave18_v029_polish.WAVE18_DIALOGUE_OVERLAYS:
             overrides.update(wave18_v029_polish.WAVE18_DIALOGUE_OVERLAYS[dict_name])
+        if dict_name in wave19_v031_story_coherence.WAVE19_DIALOGUE_OVERLAYS:
+            overrides.update(wave19_v031_story_coherence.WAVE19_DIALOGUE_OVERLAYS[dict_name])
         if rel_path in studio_dialogues:
             overrides.update(studio_dialogues[rel_path])
         raw = z.read(rel_path).decode("utf-8")
@@ -690,6 +693,8 @@ def build_dialogues(z: zipfile.ZipFile):
                 ("base/comm/syreen/syreen.txt", "HELLO_AFTER_AMBUSH_1"),
                 ("base/comm/syreen/syreen.txt", "OK_REPEAT_PLAN"),
                 ("base/comm/chmmr/chmmr.txt", "DANGER_TO_US"),
+                ("base/comm/utwig/utwig.txt", "ABOUT_URQUAN_1"),
+                ("base/comm/safeones/safeones.txt", "ABOUT_HIERARCHY"),
             }
             if (
                 rel_path != "base/comm/melnorme/melnorme.txt"

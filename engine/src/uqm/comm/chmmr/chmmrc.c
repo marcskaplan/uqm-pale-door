@@ -137,92 +137,118 @@ ExitConversation (RESPONSE_REF R)
 		SET_GAME_STATE (CHMMR_BOMB_STATE, 2);
 		SET_GAME_STATE (UTWIG_BOMB_ON_SHIP, 0);
 
-		if(!optInfiniteRU)
-			GLOBAL_SIS (ResUnits) = 1000000L;
-		else
-			oldRU = 1000000L;
+		/* Preserve up to 6 of the Captain's installed modules in aft bays 10..15,
+		 * keeping Landers, Storage Bays, Crew, Cargo, and Krell Precursor tech intact! */
+		{
+			BYTE kept[6];
+			int nKept = 0;
+			BOOLEAN hasCrewPod = FALSE;
+			BOOLEAN hasFuelTank = FALSE;
+			COUNT crewCap, storeCap;
+			DWORD fuelCap;
 
-		GLOBAL_SIS (NumLanders) = 0;
-		GLOBAL (ModuleCost[PLANET_LANDER]) = 0;
+			for (i = 0; i < NUM_MODULE_SLOTS && nKept < 6; ++i)
+			{
+				BYTE mod = GLOBAL_SIS (ModuleSlots[i]);
+				if (IS_VALID_MODULE (mod) && mod >= BOMB_MODULE_0 + NUM_BOMB_MODULES)
+					kept[nKept++] = mod;
+			}
+			for (i = NUM_BOMB_MODULES; i < NUM_MODULE_SLOTS && nKept < 6; ++i)
+			{
+				BYTE mod = GLOBAL_SIS (ModuleSlots[i]);
+				if (IS_VALID_MODULE (mod) && mod < BOMB_MODULE_0)
+					kept[nKept++] = mod;
+			}
+			for (i = 0; i < NUM_BOMB_MODULES && nKept < 6; ++i)
+			{
+				BYTE mod = GLOBAL_SIS (ModuleSlots[i]);
+				if (IS_VALID_MODULE (mod) && mod < BOMB_MODULE_0)
+					kept[nKept++] = mod;
+			}
+			for (i = 0; i < (COUNT)nKept; ++i)
+			{
+				if (kept[i] == CREW_POD)
+					hasCrewPod = TRUE;
+				if (kept[i] == FUEL_TANK || kept[i] == HIGHEFF_FUELSYS)
+					hasFuelTank = TRUE;
+			}
+			if (!hasCrewPod && nKept < 6)
+				kept[nKept++] = CREW_POD;
+			if (!hasFuelTank && nKept < 6)
+				kept[nKept++] = HIGHEFF_FUELSYS;
 
-#define EARTH_INDEX 2 /* earth is 3rd planet --> 3 - 1 = 2 */
+			for (i = 0; i < 6; ++i)
+				GLOBAL_SIS (ModuleSlots[NUM_BOMB_MODULES + i]) =
+						(i < (COUNT)nKept) ? kept[i] : (EMPTY_SLOT + 2);
 
-		/* transport player to Earth */
-		// JSD replace old method of teleport to SOL with new method
-		// GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (SOL_X);
-		// GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (SOL_Y);
+			if (GLOBAL_SIS (NumLanders) == 0)
+				GLOBAL_SIS (NumLanders) = 1;
+
+			for (i = 0; i < NUM_DRIVE_SLOTS; ++i)
+				GLOBAL_SIS (DriveSlots[i]) = FUSION_THRUSTER;
+			for (i = 0; i < NUM_JET_SLOTS; ++i)
+				GLOBAL_SIS (JetSlots[i]) = TURNING_JETS;
+			PD16_SET_DAMAGED_SLOTS (0);
+			GLOBAL_SIS (ModuleSlots[0]) = BOMB_MODULE_4;
+			GLOBAL_SIS (ModuleSlots[1]) = BOMB_MODULE_5;
+			GLOBAL_SIS (ModuleSlots[2]) = BOMB_MODULE_3;
+			GLOBAL_SIS (ModuleSlots[3]) = BOMB_MODULE_1;
+			GLOBAL_SIS (ModuleSlots[4]) = BOMB_MODULE_0;
+			GLOBAL_SIS (ModuleSlots[5]) = BOMB_MODULE_1;
+			GLOBAL_SIS (ModuleSlots[6]) = BOMB_MODULE_3;
+			GLOBAL_SIS (ModuleSlots[7]) = BOMB_MODULE_4;
+			GLOBAL_SIS (ModuleSlots[8]) = BOMB_MODULE_5;
+			GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
+
+			crewCap = GetCrewPodCapacity ();
+			if (crewCap == 0 && nKept > 0)
+			{
+				GLOBAL_SIS (ModuleSlots[NUM_MODULE_SLOTS - 1]) = CREW_POD;
+				crewCap = GetCrewPodCapacity ();
+			}
+			if (GLOBAL_SIS (CrewEnlisted) == 0 && crewCap > 0)
+				GLOBAL_SIS (CrewEnlisted) = CREW_POD_CAPACITY;
+			else if (GLOBAL_SIS (CrewEnlisted) > crewCap)
+				GLOBAL_SIS (CrewEnlisted) = crewCap;
+
+			fuelCap = GetFuelTankCapacity ();
+			if (GLOBAL_SIS (FuelOnBoard) < FUEL_RESERVE)
+				GLOBAL_SIS (FuelOnBoard) = FUEL_RESERVE;
+			if (GLOBAL_SIS (FuelOnBoard) > fuelCap)
+				GLOBAL_SIS (FuelOnBoard) = fuelCap;
+
+			storeCap = GetStorageBayCapacity ();
+			if (GLOBAL_SIS (TotalElementMass) > storeCap)
+			{
+				COUNT excess = GLOBAL_SIS (TotalElementMass) - storeCap;
+				DeltaSISGauges (0, 0, excess * 6);
+				for (i = 0; i < NUM_ELEMENT_CATEGORIES && excess > 0; ++i)
+				{
+					COUNT take = (GLOBAL_SIS (ElementAmounts[i]) > excess)
+							? excess : GLOBAL_SIS (ElementAmounts[i]);
+					GLOBAL_SIS (ElementAmounts[i]) -= take;
+					GLOBAL_SIS (TotalElementMass) -= take;
+					excess -= take;
+				}
+			}
+		}
+
+#define EARTH_INDEX 2 /* Lantern Prime slot */
 		GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (plot_map[SOL_DEFINED].star_pt.x);
 		GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (plot_map[SOL_DEFINED].star_pt.y);
 		GLOBAL (ShipFacing) = 1;
-		/* At Earth or at Starbase */
 		GLOBAL (ip_planet) = EARTH_INDEX + 1;
 		GLOBAL (in_orbit) = 0;
-		/* XXX : this should be unhardcoded eventually */
 		GLOBAL (ip_location.x) = EARTH_OUTER_X;
 		GLOBAL (ip_location.y) = EARTH_OUTER_Y;
 
 		if (GET_GAME_STATE (STARBASE_AVAILABLE))
-		{	/* Normal game mode - you are transported to Starbase */
-			GLOBAL_SIS (FuelOnBoard) = FUEL_RESERVE;
-			GLOBAL_SIS (CrewEnlisted) = 0;
-			GLOBAL_SIS (TotalElementMass) = 0;
-			GLOBAL (ModuleCost[STORAGE_BAY]) = 0; /* disable Storage Bay */
-			for (i = 0; i < NUM_ELEMENT_CATEGORIES; ++i)
-				GLOBAL_SIS (ElementAmounts[i]) = 0;
-			for (i = NUM_BOMB_MODULES; i < NUM_MODULE_SLOTS; ++i)
-				GLOBAL_SIS (ModuleSlots[i]) = EMPTY_SLOT + 2;
-
-			/* XXX : this should be unhardcoded eventually */
-			/* transport to Starbase */
-			/* note: if optOrbitingPlanets is enabled, this will be corrected in DoTimePassage */
-			GLOBAL (ShipStamp.origin.x) = RES_SCALE (ORIG_SIS_SCREEN_WIDTH >> 1) + COSINE (HALF_CIRCLE + QUADRANT, MIN_MOON_RADIUS);
-			GLOBAL (ShipStamp.origin.y) = RES_SCALE (ORIG_SIS_SCREEN_HEIGHT >> 1) + SINE (HALF_CIRCLE + QUADRANT, MIN_MOON_RADIUS >> 1);
+		{
+			GLOBAL (ShipStamp.origin.x) = RES_SCALE (ORIG_SIS_SCREEN_WIDTH >> 1)
+					+ COSINE (HALF_CIRCLE + QUADRANT, MIN_MOON_RADIUS);
+			GLOBAL (ShipStamp.origin.y) = RES_SCALE (ORIG_SIS_SCREEN_HEIGHT >> 1)
+					+ SINE (HALF_CIRCLE + QUADRANT, MIN_MOON_RADIUS >> 1);
 		}
-		else
-		{	/* 'Beating Game Differently' mode - never visited Starbase,
-			 * so you are transported to Earth */
-			/* compress the layout -- move all to front */
-			for (i = NUM_MODULE_SLOTS - 1; i > 0; --i)
-			{
-				int m;
-
-				/* find next unused slot */
-				for (; i > 0
-						&& GLOBAL_SIS (ModuleSlots[i]) != EMPTY_SLOT + 2;
-						--i)
-					;
-				if (i == 0)
-					break;
-				/* find next module to move */
-				for (m = i - 1; m >= 0
-						&& GLOBAL_SIS (ModuleSlots[m]) == EMPTY_SLOT + 2;
-						--m)
-					;
-				if (m < 0)
-					break;
-								
-				/* move the module */
-				GLOBAL_SIS (ModuleSlots[i]) = GLOBAL_SIS (ModuleSlots[m]);
-				GLOBAL_SIS (ModuleSlots[m]) = EMPTY_SLOT + 2;
-			}
-		}
-
-		/* install Chmmr-supplied modules */
-		for (i = 0; i < NUM_DRIVE_SLOTS; ++i)
-			GLOBAL_SIS (DriveSlots[i]) = FUSION_THRUSTER;
-		for (i = 0; i < NUM_JET_SLOTS; ++i)
-			GLOBAL_SIS (JetSlots[i]) = TURNING_JETS;
-		PD16_SET_DAMAGED_SLOTS (PD16_GET_DAMAGED_SLOTS () & ~0x03FFu);
-		GLOBAL_SIS (ModuleSlots[0]) = BOMB_MODULE_4;
-		GLOBAL_SIS (ModuleSlots[1]) = BOMB_MODULE_5;
-		GLOBAL_SIS (ModuleSlots[2]) = BOMB_MODULE_3;
-		GLOBAL_SIS (ModuleSlots[3]) = BOMB_MODULE_1;
-		GLOBAL_SIS (ModuleSlots[4]) = BOMB_MODULE_0;
-		GLOBAL_SIS (ModuleSlots[5]) = BOMB_MODULE_1;
-		GLOBAL_SIS (ModuleSlots[6]) = BOMB_MODULE_3;
-		GLOBAL_SIS (ModuleSlots[7]) = BOMB_MODULE_4;
-		GLOBAL_SIS (ModuleSlots[8]) = BOMB_MODULE_5;
-		GLOBAL_SIS (ModuleSlots[9]) = BOMB_MODULE_2;
 	}
 	else if (PLAYER_SAID (R, perhaps_not_install))
 	{
@@ -270,8 +296,10 @@ NotReady (RESPONSE_REF R)
 		Response (where_weapon, NotReady);
 	if (PHRASE_ENABLED (where_distraction)
 			&& !GET_GAME_STATE (TALKING_PET_ON_SHIP)
+			&& !PD5_HAS (PD5_JAMMER_DECODED)
 			&& !GET_GAME_STATE (URQUAN_MESSED_UP)
-			&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+			&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+			&& !PD8_HAS (PD11_TAALO_MET))
 		Response (where_distraction, NotReady);
 	PD15_OfferGossip (PD15_FAC_CHMMR, NotReady);
 	Response (bye, ExitConversation);
@@ -349,8 +377,10 @@ ChmmrFree (RESPONSE_REF R)
 		}
 
 		if (GET_GAME_STATE (TALKING_PET_ON_SHIP)
+				|| PD5_HAS (PD5_JAMMER_DECODED)
 				|| GET_GAME_STATE (URQUAN_MESSED_UP)
-				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+				|| PD8_HAS (PD11_TAALO_MET))
 			NPCPhrase (HAVE_TALKING_PET);
 		else
 			NPCPhrase (NEED_DISTRACTION);
@@ -361,8 +391,10 @@ ChmmrFree (RESPONSE_REF R)
 			NPCPhrase (NEED_WEAPON);
 
 		if ((!GET_GAME_STATE (TALKING_PET_ON_SHIP)
+				&& !PD5_HAS (PD5_JAMMER_DECODED)
 				&& !GET_GAME_STATE (URQUAN_MESSED_UP)
-				&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
+				&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+				&& !PD8_HAS (PD11_TAALO_MET))
 				|| !GET_GAME_STATE (UTWIG_BOMB_ON_SHIP))
 			NotReady ((RESPONSE_REF)0);
 		else
@@ -417,7 +449,8 @@ ChmmrAdvice (RESPONSE_REF R)
 		Response (how_defeat_urquan, ChmmrAdvice);
 		AdviceLeft = TRUE;
 	}
-	if (PHRASE_ENABLED (what_about_tpet) && GET_GAME_STATE (TALKING_PET_ON_SHIP))
+	if (PHRASE_ENABLED (what_about_tpet)
+			&& (GET_GAME_STATE (TALKING_PET_ON_SHIP) || PD5_HAS (PD5_JAMMER_DECODED)))
 	{
 		Response (what_about_tpet, ChmmrAdvice);
 		AdviceLeft = TRUE;
@@ -427,7 +460,7 @@ ChmmrAdvice (RESPONSE_REF R)
 		Response (what_about_bomb, ChmmrAdvice);
 		AdviceLeft = TRUE;
 	}
-	if (PHRASE_ENABLED (what_about_sun_device) && GET_GAME_STATE (SUN_DEVICE_ON_SHIP))
+	if (PHRASE_ENABLED (what_about_sun_device) && PD5_BEACONS_COUNT () >= 2)
 	{
 		Response (what_about_sun_device, ChmmrAdvice);
 		AdviceLeft = TRUE;

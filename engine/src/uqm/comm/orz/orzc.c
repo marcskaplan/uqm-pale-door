@@ -239,6 +239,13 @@ ExitConversation (RESPONSE_REF R)
 		SET_GAME_STATE (ORZ_PERSONAL_INFO, 0);
 		SET_GAME_STATE (ORZ_MANNER, 3);
 		SetRaceAllied (ORZ_SHIP, TRUE);
+		if (!PD5_HAS (PD5_PHASE_MEMBRANE))
+		{
+			PD5_SET (PD5_PHASE_MEMBRANE);
+			DrawSISMessage ("ORZ PHASE KEY ACQUIRED!");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_orz_phase_key.ogg",
+					"\nOoh! Catch this slippery purple *Orz Phase Key*, shiny *camper*! Tucked safe into your bridge pocket so grumpy Vance can open the downstairs door into *Below*!");
+		}
 	}
 	else if (PLAYER_SAID (R, demand_to_land))
 	{
@@ -572,7 +579,10 @@ OrzNeutral (RESPONSE_REF R)
 		pStr[0] = who_you;
 	else if (GET_GAME_STATE (ORZ_ANDRO_STATE) == 1)
 		pStr[0] = why_here;
-	else if (PHRASE_ENABLED (where_androsyn) && GET_GAME_STATE (ORZ_ANDRO_STATE) == 2)
+	else if (PHRASE_ENABLED (where_androsyn)
+			&& GET_GAME_STATE (ORZ_ANDRO_STATE) == 2
+			&& (PD15_HasKnowledge (PD15_KNOW_SYREEN)
+				|| GET_GAME_STATE (SYREEN_HOME_VISITS)))
 		pStr[0] = where_androsyn;
 	if (GET_GAME_STATE (REFUSED_ORZ_ALLIANCE))
 	{
@@ -674,7 +684,9 @@ Intro (void)
 		return;
 	}
 
-	PD8_SET (PD8_ORZ_DOUBLE_CAMPER);
+	Manner = GET_GAME_STATE (ORZ_MANNER);
+	if (Manner != 2)
+		PD8_SET (PD8_ORZ_DOUBLE_CAMPER);
 	if (!GET_GAME_STATE (MET_ORZ_BEFORE))
 		NPCPhrase (INIT_HELLO);
 

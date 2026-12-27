@@ -306,7 +306,7 @@ NormalUrquan (RESPONSE_REF R)
 		DrawSISMessage ("TAALO-UR-QUAN REUNITED! +3000 RU");
 		NPCPhrase (URQUAN_STORY);
 		snprintf (detail, sizeof detail,
-				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and 3,000 RU from our vault is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
+				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and our vault tribute is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_taalo_reunion.ogg", detail);
 		setSegue (Segue_peace);
 		return;
@@ -318,11 +318,12 @@ NormalUrquan (RESPONSE_REF R)
 		if (echo <= 3)
 		{
 			PD14_SET (PD14_PENITENT_SNEAK);
+			SET_GAME_STATE (TAALO_UNPROTECTED, 1);
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
 			DrawSISMessage ("SLIPPED PAST PENITENT CORDON (STEALTH)");
 			NPCPhrase (URQUAN_STORY);
 			snprintf (detail, sizeof detail,
-					"\n...Hold weapons, Anchorites. Our lances register only cold drift-slag at Echo %d -- no loud drive dares cross the cordon.\n(Your hushed %s ghosts past the Iron Penitent blockade without firing a shot!)",
-					echo, GLOBAL_SIS (ShipName));
+					"\n...Hold weapons, Anchorites. Our lances register only cold drift-slag -- no loud drive dares cross the cordon. Stand down.");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_stealth_slip.ogg", detail);
 			setSegue (Segue_peace);
 			return;
@@ -331,8 +332,8 @@ NormalUrquan (RESPONSE_REF R)
 		{
 			NPCPhrase (DISOBEDIENCE_PUNISHED);
 			snprintf (detail, sizeof detail,
-					"\nFoolish human -- %s roars across our scopes at Echo %d! Without living proof that the Taalo endure, or a hull hushed to Echo 3 or less, none pass our cordon alive!",
-					GLOBAL_SIS (ShipName), echo);
+					"\nFoolish human -- %s roars across our scopes! Without living proof that the Taalo endure, or a hushed low-Echo hull, none pass our cordon alive!",
+					GLOBAL_SIS (ShipName));
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_blockade_hostile.ogg", detail);
 			setSegue (Segue_hostile);
 			return;
@@ -351,6 +352,11 @@ NormalUrquan (RESPONSE_REF R)
 			return;
 		}
 	}
+	else if (PLAYER_SAID (R, like_to_leave) && PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+	{
+		setSegue (Segue_peace);
+		return;
+	}
 	else if (PLAYER_SAID (R, i_surrender))
 	{
 		NPCPhrase (DISOBEDIENCE_PUNISHED);
@@ -365,24 +371,32 @@ NormalUrquan (RESPONSE_REF R)
 
 		if (PLAYER_SAID (R, key_phrase))
 		{
-			NPCPhrase (URQUAN_STORY);
 			SET_GAME_STATE (KNOW_URQUAN_STORY, 2);
 
-			/* v0.26: Only living proof of the Taalo (Taalo Resonance Stone)
-			 * heals the Iron Penitents and ends the cordon peacefully! */
 			if (hasTaaloProof && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
 			{
-				PD8_SET (PD11_TAALO_URQUAN_HEALED);
-				SetRaceAllied (URQUAN_SHIP, TRUE);
-				SET_GAME_STATE (URQUAN_MESSED_UP, 1);
-				PushBackStillness (40);
-				setSegue (Segue_peace);
+				NormalUrquan (PD11_R_TAALO_STONE);
 				return;
 			}
-			else if (!hasTaaloProof)
+			else
 			{
-				NPCPhrase (NOPE);
+				NPCPhrase (URQUAN_STORY);
+				if (!hasTaaloProof)
+					NPCPhrase (NOPE);
 			}
+		}
+
+		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		{
+			if (PD15_IsTrailComplete (3) && !PD16_HAS (PD16_TRAIL3_KAEL))
+			{
+				static UNICODE pd16_lbl_t3_kael_ally[] =
+						"Warden Kael -- Brother Vorn's refugee convoy survived and reached Emberheart.";
+				DoResponsePhrase ((RESPONSE_REF)0x7472, NormalUrquan, pd16_lbl_t3_kael_ally);
+			}
+			PD15_OfferGossip (PD15_FAC_URQUAN, NormalUrquan);
+			Response (like_to_leave, NormalUrquan);
+			return;
 		}
 
 		if (hasTaaloProof && !PD8_HAS (PD11_TAALO_URQUAN_HEALED))
@@ -396,10 +410,10 @@ NormalUrquan (RESPONSE_REF R)
 			int echo = PD5_GetEchoLevel ();
 			if (echo <= 3)
 				snprintf (pd14_lbl_stealth_slip, sizeof pd14_lbl_stealth_slip,
-						"[Stealth Echo %d] Cut reactors and drift silently past the Penitent cordon!", echo);
+						"Cut main reactors and drift silently past the Penitent cordon.");
 			else
 				snprintf (pd14_lbl_stealth_slip, sizeof pd14_lbl_stealth_slip,
-						"[Stealth Attempt - Echo %d, TOO LOUD] Try to slip past their blockade without Taalo proof.", echo);
+						"Attempt to slip past the Penitent blockade without Taalo proof.");
 			DoResponsePhrase (PD14_R_STEALTH_SLIP, NormalUrquan, pd14_lbl_stealth_slip);
 		}
 		if (PD15_IsTrailComplete (3) && !PD16_HAS (PD16_TRAIL3_KAEL))
@@ -414,21 +428,7 @@ NormalUrquan (RESPONSE_REF R)
 		{
 			Response (key_phrase, NormalUrquan);
 		}
-		switch (GET_GAME_STATE (URQUAN_INFO))
-		{
-			case 0:
-				Response (whats_up_1, CombatIsInevitable);
-				break;
-			case 1:
-				Response (whats_up_2, CombatIsInevitable);
-				break;
-			case 2:
-				Response (whats_up_3, CombatIsInevitable);
-				break;
-			case 3:
-				Response (whats_up_4, CombatIsInevitable);
-				break;
-		}
+		Response (whats_up_1, CombatIsInevitable);
 		Response (i_surrender, NormalUrquan);
 		Response (like_to_leave, CombatIsInevitable);
 	}
@@ -601,9 +601,9 @@ Intro (void)
 		{
 			/* Pale Drift 8.0/11.0: Low-Echo Stealth OR Mirror Footprints OR Taalo Shield unlocks calm Mirror Vanguard parley! */
 			PD8_SET (PD8_MIRROR_CALM_TALK);
+			PD5_SET (PD5_SHADOW_SPIRE_SEEN);
 			SET_GAME_STATE (AWARE_OF_SAMATRA, 1);
 			NPCPhrase (INIT_FLEE_HUMAN);
-			PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
 			LoserUrquan ((RESPONSE_REF)0);
 		}
 		else if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
@@ -618,7 +618,14 @@ Intro (void)
 		else
 		{
 			NumVisits = GET_GAME_STATE (URQUAN_VISITS);
-			if (!GET_GAME_STATE (KOHR_AH_FRENZY))
+			if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+			{
+				PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_kael_allied_hello.ogg",
+						"Living Taalo harmony still rings across our bronze decks, Captain! Our Anchorite dreadnoughts stand beside your flagship whenever you call.");
+				PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
+				NormalUrquan ((RESPONSE_REF)0);
+			}
+			else if (!GET_GAME_STATE (KOHR_AH_FRENZY))
 			{
 				switch (NumVisits++)
 				{
@@ -649,7 +656,6 @@ Intro (void)
 				{
 					case 0:
 						NPCPhrase (INIT_FLEE_HUMAN);
-						PD15_AppendReactiveGreeting (PD15_FAC_URQUAN);
 						LoserUrquan ((RESPONSE_REF)0);
 						break;
 					case 1:
@@ -706,10 +712,11 @@ init_urquan_comm (void)
 		altResFlags |= USE_ALT_COLORMAP;
 
 	if (GET_GAME_STATE (PLAYER_HYPNOTIZED)
+			|| PD8_HAS (PD11_TAALO_URQUAN_HEALED)
 			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE
 			|| (GET_GAME_STATE (URQUAN_PROTECTING_SAMATRA)
 				&& (PD8_IsStealthHull ()
-				|| PD11_GetMirrorClueCount () >= 2
+				|| PD11_GetMirrorClueCount () >= 1
 				|| PD8_HAS (PD11_TAALO_MET)))
 			|| (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
 			&& GLOBAL (BattleGroupRef)

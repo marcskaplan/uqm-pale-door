@@ -440,7 +440,7 @@ Your ship's log indicates that you discovered the whereabouts of
 In exchange, we will give you 
 
 #(SOLD_RAINBOW_LOCATIONS3)	melnorme-204.ogg
-Bridge Credits settled -- plus a generous Lantern drydock credit for every Rainbow Beacon charted!
+ in Bridge Credits -- plus a generous Lantern drydock credit for every Rainbow Beacon charted!
 
 #(sell_precursor_find)
 Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
@@ -572,14 +572,14 @@ Its black-box carrier log exposes why the Veshari Tuning Matrix was siphoned --
 and who forced Krag's hand!
 
 #(OK_BUY_EVENT_2)	melnorme-092.ogg
-THRESHOLD INTEL -- ALPHA PLUMBLINE: The visible spire of the Bleed
-looms at <% comm.getStarName("Alpha Plumbline", "samatra") %> inside <% comm.getConstellation("Plumbline", "samatra") %>.
-Yet my Deep-Rim sensors read it as a hollow projection cast up from Under-Space itself!
+UPPER HINGE INTEL -- ALPHA PLUMBLINE: Deep-rim phase scopes place the upper anchor-head of the Pale Door
+hinge at <% comm.getStarName("Alpha Plumbline", "samatra") %> inside <% comm.getConstellation("Plumbline", "samatra") %> . Yet the dark spire orbiting there reads like a phase
+reflection cast up from Under-Space itself!
 
 #(OK_BUY_EVENT_3)	melnorme-093.ogg
-WARD & MEMBRANE INTEL: The Static Cult runs its Hijack Jammer from <% comm.getStarName("Beta Shoalstar", "talking pet") %>.
-Meanwhile, over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>, an Iron Penitent patrol guards an Orz door
-holding the Phase Membrane Archivist Vance needs to forge your second Portal Spawner!
+LULLABY & PHASE KEY INTEL: Arch-Scrambler Null-Nine's Static Cult broadcasts its White-Noise Lullaby from
+<% comm.getStarName("Beta Shoalstar", "talking pet") %> . Meanwhile, an Under-Space phase anchor can be earned either from the Orz at Alpha
+Ephemeris or beyond the Iron Penitent cordon at <% comm.getStarName("Eta Ephemeris", "taalo protector") %> !
 
 #(OK_BUY_EVENT_4)	melnorme-094.ogg
 QUASISPACE HIGHWAY: You already carry the prototype Pale Door Key (3 fuel per jump)!
@@ -603,9 +603,9 @@ at <% comm.getStarName("Beta Shoalstar", "talking pet") %> -- or deal with Krag 
 Return the Tuning Matrix to <% comm.getConstellation("Longreach", "utwig") %> to claim the Harmonic Core at <% comm.getStarName("Delta Longreach", "bomb") %>!
 
 #(OK_BUY_EVENT_8)	melnorme-098.ogg
-ANDROSYNTH ECHOES & ABYSSAL SIPHON: Visit Archivist Vance at <% comm.getStarName("Threshold Key", "syreen") %>
-and inspect the Frozen Ark at <% comm.getStarName("Eta Ephemeris", "taalo protector") %> plus Echo Vault at <% comm.getStarName("Beta Sailsong", "ship vault") %>.
-Bring Vance 2 Fatigue Black Boxes and the Orz Phase Membrane to forge the Abyssal Siphon!
+ANDROSYNTH ECHOES & ABYSSAL SIPHON: Visit Chief Researcher Vance at <% comm.getStarName("Threshold Key", "syreen") %> and check the Penitent
+Vault at <% comm.getStarName("Beta Sailsong", "ship vault") %> . Bring Vance two cross-checked Fatigue Black Boxes plus an Orz Phase Key or Taalo
+Resonance Stone to forge the Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_1)	melnorme-099.ogg
 DRIFT HOSTILES & PATROL ZONES: Do not mistake the Pale Drift for a quiet museum, Captain.
@@ -671,33 +671,30 @@ or the monthly rift near <% comm.getConstellation("Falayward", "arilou") %>.
 Bring them the Anchor Core from <% comm.getStarName("Epsilon Stingveil", "urquan wreck") %> for 1-fuel jumps!
 
 #(OK_BUY_ALIEN_RACE_12)	melnorme-110.ogg
-THE FROZEN ARK & ORZ DOOR: Over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>,
-an Iron Penitent cordon guards both a frozen Androsynth ark holding Warden File 44-Null
-and an Orz rift door! Clear that cordon to win the Orz Phase Membrane -- and ask the Orz
-at <% comm.getStarName("Alpha Ephemeris", "orz") %> why they call you a *double camper*!
+THE BRONZE CORDON & SLEEPING ARK: Over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %> , Warden Kael's Iron Penitents have kept a
+twenty-thousand-year quarantine over a shielded crystalline Ark.
+Rumor whispers that living Taalo stone-singers still dream beneath their dreadnoughts --
+holding the only song that can absolve Ur-Quan penance!
 
 #(OK_BUY_ALIEN_RACE_13)	melnorme-111.ogg
-THE RUNAWAY RELAY DRONES: Ah... an awkward footnote in my Guild ledger.
-Early Drift scouts near <% comm.getStarName("Beta Blueflash", "destroyed starbase") %>
-deployed self-replicating survey drones to map the expanding Still Zones.
-Unfortunately, Bleed static flipped their replication priority to maximum -- turning them
-into aggressive salvage-hunters across the Drift. I hold a signed waiver of liability!
+THE TALLY ACOUSTIC AUDITORS: Five-thousand-year-old brass-and-slate census automata built by the fallen
+Concord of Five Lamps! Still roaming the lanes from obelisks near <% comm.getStarName("Beta Blueflash", "destroyed starbase") %> and Epsilon Motesong,
+they audit starship reactor decibels so loud hulls don't wake Below --
+pass free on a quiet hull or show them the original Bronze Charter from Gamma Braidstar I!
 
 #(OK_BUY_ALIEN_RACE_14)	melnorme-112.ogg
 SPATHI REFUGE: An older Spathi Retreat Flotilla slipped through a shimmer years ago and dug bunkers
 near <% comm.getStarName("Delta Threshold", "spathi") %> -- posting poor Scout Clench on Quiet Rim as their lookout!
 
 #(OK_BUY_ALIEN_RACE_15)	melnorme-113.ogg
-ANDROSYNTH ECHOES: Survivors led by Archivist Vance at <% comm.getStarName("Threshold Key", "syreen") %>.
-Bring her two Fatigue Black Boxes and an Orz Phase Membrane so she can open Faraday Chamber Zero
-and braid Portal Spawner #2 -- the Abyssal Siphon!
+ANDROSYNTH ECHOES: Faraday-shielded Orion survivors led by Chief Vance at <% comm.getStarName("Threshold Key", "syreen") %> .
+Bring her two conflicting Fatigue Black Boxes plus an Orz Phase Key or Taalo Stone so Faraday Chamber Zero
+can forge your Under-Space Abyssal Siphon!
 
 #(OK_BUY_ALIEN_RACE_16)	melnorme-114.ogg
-THE DRIFTING SILENCE & QUIET HULLS: Watch your Starmap as your voyage
-unfolds -- heavy shocks and repeated QuasiSpace tears dim frontier stars
-into static. Strip loud cannons or fit Stealth Dampers to run whisper-quiet
-before visiting <% comm.getStarName("Alpha Plumbline", "samatra") %> --
-your mirror hull may actually hold fire and speak!
+DRIFTING SILENCE & QUIET KEELS: Heavy shocks and reckless rift jumps advance the frost across frontier
+stars. Dampen your reactor Echo before approaching the phase anomaly at <% comm.getStarName("Alpha Plumbline", "samatra") %> --
+whatever circles that spire matches your own Precursor harmonics and only listens when you arrive quiet!
 
 #(OK_BUY_HISTORY_1)	melnorme-115.ogg
 PRECURSOR COUNTERWEIGHTS: Quarter of a million Earth years ago, the
@@ -711,14 +708,14 @@ It drinks cognitive dissonance -- curiosity, grief, ambition, art -- smoothing l
 mirror-flat silence.
 
 #(OK_BUY_HISTORY_3)	melnorme-117.ogg
-THE IRON PENITENTS: Long before the Ur-Quan fractured into Kzer-Za and Kohr-Ah back in Orion,
-one expeditionary fleet followed a Precursor distress beacon into the Pale Drift.
-Witnessing the Bleed, they swore a Third Doctrine: the Path of the Anchor.
+THE IRON PENITENTS: Twenty thousand Earth years ago, an Ur-Quan fleet still raw from Dnyarri slavery and
+the loss of the Taalo followed a Precursor beacon into the Pale Drift and swore a Third Doctrine: the Path
+of the Anchor.
 
 #(OK_BUY_HISTORY_4)	melnorme-118.ogg
-THE UNDER-SPACE DOOR: Over at <% comm.getStarName("Eta Ephemeris", "taalo protector") %>,
-Iron Penitents quarantine an ancient rift seam where the Orz slip upward from Below.
-Clear that patrol and the Orz will grant you the Phase Membrane needed to survive Under-Space!
+ETA EPHEMERIS & ALPHA EPHEMERIS: Two neighboring Ephemeris stars hold twin keys to the deep: at
+<% comm.getStarName("Eta Ephemeris", "taalo protector") %> , Iron Penitents guard the sleeping Taalo Resonance Stone and Phase Lens;
+at Alpha Ephemeris, the Orz poke their fingers up from Below with a slippery Phase Key of their own!
 
 #(OK_BUY_HISTORY_5)	melnorme-119.ogg
 A fascinating piece of suppressed Alliance telemetry, Captain: five Earth
@@ -893,8 +890,7 @@ reactors will sing like a cathedral bell -- and your Starmap will light up every
 #(CHARITY)	melnorme-157.ogg
 My scanners show your hull is stripped bare -- nothing left even worth salvaging.
 Very well: I am pumping emergency fuel gratis. Do NOT insult me by calling it charity!
-Consider it a long-term venture investment in keeping the one human who can reopen
-my trade route to Sol alive.
+Consider it a long-term venture investment in keeping our sharpest deep-rim customer alive.
 
 #(NEW_TECH_ALL_GONE)	melnorme-158.ogg
 That empties my entire Precursor and Guild blueprint vault, Captain!

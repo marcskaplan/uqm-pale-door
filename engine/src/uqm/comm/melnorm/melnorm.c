@@ -1004,10 +1004,10 @@ CurrentEvents (void)
 	switch (phraseId)
 	{
 		case OK_BUY_EVENT_1:
-			SetHomeworldKnown (SHOFIXTI_HOME);
+			SetHomeworldKnown (DRUUGE_HOME);
 			break;
 		case OK_BUY_EVENT_6:
-			SetHomeworldKnown (SLYLANDRO_HOME);
+			SetHomeworldKnown (CHMMR_HOME);
 			break;
 	}
 	NPCPhrase (phraseId);
@@ -1019,23 +1019,24 @@ AlienRaces (void)
 {
 	BYTE stack = GET_GAME_STATE (MELNORME_ALIEN_INFO_STACK);
 	const int phraseId = GetLineSafe (ok_buy_alien_race_lines, stack);
-	// Two pieces of alien knowledge trigger state changes.
+	// Pin only active Pale Drift faction homeworlds (never dead SC2 phantom slots).
 	switch (phraseId)
 	{
 		case OK_BUY_ALIEN_RACE_5:
 			SetHomeworldKnown (DRUUGE_HOME);
 			break;
 		case OK_BUY_ALIEN_RACE_7:
-			SetHomeworldKnown (THRADDASH_HOME);
+			SetHomeworldKnown (UTWIG_HOME);
 			break;
 		case OK_BUY_ALIEN_RACE_8:
 			SetHomeworldKnown (CHMMR_HOME);
 			break;
 		case OK_BUY_ALIEN_RACE_12:
-			SetHomeworldKnown (SHOFIXTI_HOME);
+			PD15_GrantKnowledge (PD15_KNOW_URQUAN | PD15_KNOW_TAALO);
+			PD15_AddStarLead (1740, 423, "ETA EPHEMERIS ARK", "TRADER KRELL");
 			break;
 		case OK_BUY_ALIEN_RACE_13:
-			SetHomeworldKnown (SLYLANDRO_HOME);
+			PD15_GrantKnowledge (PD15_KNOW_TALLY | PD15_KNOW_CONCORD);
 			break;
 		case OK_BUY_ALIEN_RACE_14:
 			if (!GET_GAME_STATE (FOUND_PLUTO_SPATHI))
@@ -1054,7 +1055,7 @@ AlienRaces (void)
 			SetHomeworldKnown (SYREEN_HOME);
 			break;
 		case OK_BUY_ALIEN_RACE_16:
-			SetHomeworldKnown (YEHAT_HOME);
+			PD15_AddStarLead (1425, 5404, "ALPHA PLUMBLINE SPIRE", "TRADER KRELL");
 			break;
 	}
 	NPCPhrase (phraseId);

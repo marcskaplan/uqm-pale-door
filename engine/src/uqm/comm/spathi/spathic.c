@@ -359,10 +359,11 @@ SpathiOnPluto (RESPONSE_REF R)
 			NPCPhrase (WONT_JOIN_3);
 	}
 
-	if (!PD8_HAS (PD11_MIRROR_CLUE_CLENCH))
+	if (!PD8_HAS (PD11_MIRROR_CLUE_CLENCH)
+			&& !PHRASE_ENABLED (what_doing_on_pluto_1))
 	{
 		static UNICODE pd11_lbl_clench[96] =
-				"Clench, why did you say you saw my ship pass Quiet Rim earlier?";
+				"Clench, have your Quiet Rim scopes picked up any other traffic since the rift flared?";
 		DoResponsePhrase ((RESPONSE_REF)0x71D1, SpathiOnPluto, pd11_lbl_clench);
 	}
 	PD15_OfferGossip (PD15_FAC_SPATHI, SpathiOnPluto);

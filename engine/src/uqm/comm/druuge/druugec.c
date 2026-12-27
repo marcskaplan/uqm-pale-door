@@ -158,27 +158,26 @@ Buy (RESPONSE_REF R)
 	}
 	else if (PLAYER_SAID (R, buy_druuge_ship))
 	{
-#define SHIP_CREW_COST 100
-		if (GLOBAL_SIS (CrewEnlisted) < SHIP_CREW_COST)
+#define KORRAK_SHIP_RU_COST 1400
+		if (GLOBAL_SIS (ResUnits) < KORRAK_SHIP_RU_COST)
 			NPCPhrase (NOT_ENOUGH_CREW);
 		else if (EscortFeasibilityStudy (DRUUGE_SHIP) == 0)
 			NPCPhrase (NOT_ENOUGH_ROOM);
 		else
 		{
-			DeltaSISGauges (-SHIP_CREW_COST, 0, 0);
-			SlaveryCount += SHIP_CREW_COST;
+			DeltaSISGauges (0, 0, -KORRAK_SHIP_RU_COST);
 			AddEscortShips (DRUUGE_SHIP, 1);
 
 			NPCPhrase (BOUGHT_SHIP);
 		}
 	}
-#define ARTIFACT_CREW_COST 100
 #define KORRAK_SPHERE_RU_COST 2500
+#define KORRAK_CURIO_RU_COST 800
+#define KORRAK_FUEL_RU_COST 100
 	else if (PLAYER_SAID (R, buy_rosy_sphere))
 	{
 		/* Pale Door 5.0 Arc 1 — Mercenary Path: Buy the intact Veshari Tuning Matrix
-		 * & 2 Korrak Dredgers from Factor Krag for 2,500 RU (bypasses Static Cult jammer,
-		 * at the cost of Mycelid alliance!). */
+		 * & 2 Korrak Dredgers from Factor Krag for 2,500 RU (zero crew slavery!). */
 		if (GLOBAL_SIS (ResUnits) >= KORRAK_SPHERE_RU_COST)
 		{
 			DeltaSISGauges (0, 0, -KORRAK_SPHERE_RU_COST);
@@ -191,28 +190,16 @@ Buy (RESPONSE_REF R)
 
 			NPCPhrase (BOUGHT_SPHERE);
 		}
-		else if (GLOBAL_SIS (CrewEnlisted) < ARTIFACT_CREW_COST)
-			NPCPhrase (NOT_ENOUGH_CREW);
 		else
-		{
-			DeltaSISGauges (-ARTIFACT_CREW_COST, 0, 0);
-			SlaveryCount += ARTIFACT_CREW_COST;
-			SET_GAME_STATE (ROSY_SPHERE_ON_SHIP, 1);
-			SET_GAME_STATE (ROSY_SPHERE, 1);
-			SET_GAME_STATE (ULTRON_CONDITION, 4);
-			PD5_SET (PD5_KRAG_MERC_DEAL);
-
-			NPCPhrase (BOUGHT_SPHERE);
-		}
+			NPCPhrase (NOT_ENOUGH_CREW);
 	}
 	else if (PLAYER_SAID (R, buy_art_1))
 	{
-		if (GLOBAL_SIS (CrewEnlisted) < ARTIFACT_CREW_COST)
+		if (GLOBAL_SIS (ResUnits) < KORRAK_CURIO_RU_COST)
 			NPCPhrase (NOT_ENOUGH_CREW);
 		else
 		{
-			DeltaSISGauges (-ARTIFACT_CREW_COST, 0, 0);
-			SlaveryCount += ARTIFACT_CREW_COST;
+			DeltaSISGauges (0, 0, -KORRAK_CURIO_RU_COST);
 			SET_GAME_STATE (WIMBLIS_TRIDENT_ON_SHIP, 1);
 
 			NPCPhrase (BOUGHT_ART_1);
@@ -220,12 +207,11 @@ Buy (RESPONSE_REF R)
 	}
 	else if (PLAYER_SAID (R, buy_art_2))
 	{
-		if (GLOBAL_SIS (CrewEnlisted) < ARTIFACT_CREW_COST)
+		if (GLOBAL_SIS (ResUnits) < KORRAK_CURIO_RU_COST)
 			NPCPhrase (NOT_ENOUGH_CREW);
 		else
 		{
-			DeltaSISGauges (-ARTIFACT_CREW_COST, 0, 0);
-			SlaveryCount += ARTIFACT_CREW_COST;
+			DeltaSISGauges (0, 0, -KORRAK_CURIO_RU_COST);
 			SET_GAME_STATE (GLOWING_ROD_ON_SHIP, 1);
 
 			NPCPhrase (BOUGHT_ART_2);
@@ -233,14 +219,13 @@ Buy (RESPONSE_REF R)
 	}
 	else if (PLAYER_SAID (R, buy_fuel))
 	{
-#define FUEL_CREW_COST 10
-		if (GLOBAL_SIS (CrewEnlisted) < FUEL_CREW_COST)
+#define FUEL_UNITS_BOUGHT 10
+		if (GLOBAL_SIS (ResUnits) < KORRAK_FUEL_RU_COST)
 			NPCPhrase (NOT_ENOUGH_CREW);
 		else
 		{
-			DeltaSISGauges (-FUEL_CREW_COST,
-					FUEL_CREW_COST * FUEL_TANK_SCALE, 0);
-			SlaveryCount += FUEL_CREW_COST;
+			DeltaSISGauges (0,
+					FUEL_UNITS_BOUGHT * FUEL_TANK_SCALE, -KORRAK_FUEL_RU_COST);
 
 			NPCPhrase (BOUGHT_FUEL);
 		}
@@ -443,20 +428,26 @@ Sell (RESPONSE_REF R)
 			|| PLAYER_SAID (R, way))
 	{
 		if (PLAYER_SAID (R, no_way))
+		{
 			NPCPhrase (OK_REGULAR_DEAL);
+		}
+		else if (GLOBAL_SIS (ResUnits) >= KORRAK_SPHERE_RU_COST)
+		{
+			DeltaSISGauges (0, 0, -KORRAK_SPHERE_RU_COST);
+			SET_GAME_STATE (ROSY_SPHERE_ON_SHIP, 1);
+			SET_GAME_STATE (ROSY_SPHERE, 1);
+			SET_GAME_STATE (ULTRON_CONDITION, 4);
+			PD5_SET (PD5_KRAG_MERC_DEAL);
+			SetRaceAllied (DRUUGE_SHIP, TRUE);
+			AddEscortShips (DRUUGE_SHIP, 2);
+			NPCPhrase (OK_HERES_SPHERE);
+		}
 		else
 		{
-			NPCPhrase (OK_HERES_SPHERE);
-
-			SET_GAME_STATE (ROSY_SPHERE_ON_SHIP, 1);
+			NPCPhrase (NOT_ENOUGH_CREW);
 		}
-
-		DoTransaction (LastResponse);
 	}
-	else if (PLAYER_SAID (R, sell_maidens)
-			|| PLAYER_SAID (R, sell_fragments)
-			|| PLAYER_SAID (R, sell_caster)
-			|| PLAYER_SAID (R, sell_spawner))
+	else if (PLAYER_SAID (R, sell_caster))
 	{
 		DoTransaction (R);
 	}
@@ -470,17 +461,8 @@ Sell (RESPONSE_REF R)
 	}		
 	else
 		RespFunc = (RESPONSE_FUNC)Sell;
-	if (GET_GAME_STATE (MAIDENS_ON_SHIP))
-		Response (sell_maidens, RespFunc);
-	if ((GET_GAME_STATE (EGG_CASE0_ON_SHIP)
-			|| GET_GAME_STATE (EGG_CASE1_ON_SHIP)
-			|| GET_GAME_STATE (EGG_CASE2_ON_SHIP))
-			&& GET_GAME_STATE (FRAGMENTS_BOUGHT) < 2)
-		Response (sell_fragments, RespFunc);
 	if (GET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP))
 		Response (sell_caster, RespFunc);
-	if (GET_GAME_STATE (PORTAL_SPAWNER_ON_SHIP))
-		Response (sell_spawner, RespFunc);
 	Response (done_selling, TradeWorld);
 }
 
@@ -578,10 +560,13 @@ TradeWorld (RESPONSE_REF R)
 				"Show Factor Krag the four unredacted Concord of Five Lamps logs.";
 		DoResponsePhrase ((RESPONSE_REF)0x7470, TradeWorld, pd16_lbl_t1_krag);
 	}
-	if (!PD8_HAS (PD11_MIRROR_CLUE_KRAG))
+	if (!PD8_HAS (PD11_MIRROR_CLUE_KRAG)
+			&& (!PHRASE_ENABLED (whats_up_at_trade_world)
+				|| PD5_HAS (PD5_CLUE_RELAY_LOG)
+				|| PD11_GetMirrorClueCount () >= 1))
 	{
-		static UNICODE pd11_lbl_krag[96] =
-				"Krag, why is my ship's serial number already on your unpaid ledger?";
+		static UNICODE pd11_lbl_krag[104] =
+				"Krag, check your Korrak dock registry -- did any other Orion-hulled ship file a Section 4 claim?";
 		DoResponsePhrase ((RESPONSE_REF)0x71D2, TradeWorld, pd11_lbl_krag);
 	}
 	if (PHRASE_ENABLED (whats_up_at_trade_world))

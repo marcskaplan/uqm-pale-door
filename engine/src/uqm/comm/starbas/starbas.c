@@ -337,8 +337,6 @@ AllianceInfo (RESPONSE_REF R)
 		Response (arilou, AllianceInfo);
 	if (!(AllianceMask & ALLIANCE_SHOFIXTI) && CheckSphereTracking (UTWIG_SHIP))
 		Response (shofixti, AllianceInfo);
-	if (!(AllianceMask & ALLIANCE_YEHAT) && CheckSphereTracking (URQUAN_SHIP))
-		Response (yehat, AllianceInfo);
 	if (!(AllianceMask & ALLIANCE_CHENJESU) && CheckSphereTracking (CHMMR_SHIP))
 		Response (chenjesu, AllianceInfo);
 	if (!(AllianceMask & ALLIANCE_MMRNMHRM) && CheckSphereTracking (SUPOX_SHIP))
@@ -410,9 +408,8 @@ HierarchyInfo (RESPONSE_REF R)
 		Response (spathi, HierarchyInfo);
 	if (!(HierarchyMask & HIERARCHY_UMGAH) && CheckSphereTracking (UMGAH_SHIP))
 		Response (umgah, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_ANDROSYNTH) && CheckSphereTracking (SYREEN_SHIP))
-		Response (androsynth, HierarchyInfo);
-	if (!(HierarchyMask & HIERARCHY_ILWRATH) && CheckSphereTracking (ORZ_SHIP))
+	if (!(HierarchyMask & HIERARCHY_ILWRATH)
+			&& (PD15_HasKnowledge (PD15_KNOW_ORZ) || PD5_HAS (PD5_PHASE_MEMBRANE)))
 		Response (ilwrath, HierarchyInfo);
 	if (!(HierarchyMask & HIERARCHY_VUX) && CheckSphereTracking (DRUUGE_SHIP))
 		Response (vux, HierarchyInfo);
@@ -784,9 +781,14 @@ AnalyzeCondition (void)
 			{
 				NPCPhrase (GOT_AWESOME_FLEET);
 				if (!GET_GAME_STATE (TALKING_PET_ON_SHIP)
+						&& !PD5_HAS (PD5_JAMMER_DECODED)
 						&& !GET_GAME_STATE (URQUAN_MESSED_UP)
+						&& !PD8_HAS (PD11_TAALO_URQUAN_HEALED)
+						&& !PD8_HAS (PD11_TAALO_MET)
 						&& !GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP))
 					NPCPhrase (MUST_ELIMINATE_URQUAN_GUARDS);
+				else if (!PD5_HAS (PD5_ABYSSAL_SIPHON))
+					NPCPhrase (ABOUT_SUN);
 				else
 					NPCPhrase (GO_DESTROY_SAMATRA);
 			}
@@ -1234,7 +1236,9 @@ DiscussDevices (BOOLEAN TalkAbout)
 				break;
 #endif /* NEVER */
 			case TAALO_PROTECTOR_DEVICE:
-				if (GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+				if ((GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+						|| PD8_HAS (PD11_TAALO_MET)
+						|| PD5_HAS (PD5_PHASE_MEMBRANE))
 						&& !GET_GAME_STATE (DISCUSSED_TAALO_PROTECTOR))
 				{
 					pStr = ABOUT_SHIELD;
@@ -1364,6 +1368,10 @@ CheckTiming (COUNT month_index, COUNT day_index)
 	};
 
 	mi = GET_GAME_STATE (STARBASE_MONTH);
+	if (mi == 0 || mi > 12)
+		mi = (GLOBAL (GameClock.month_index) >= 1
+				&& GLOBAL (GameClock.month_index) <= 12)
+				? GLOBAL (GameClock.month_index) : 1;
 	year_index = START_YEAR;
 
 	day_index += GET_GAME_STATE (STARBASE_DAY);
@@ -1420,7 +1428,8 @@ CheckBulletins (BOOLEAN Repeat)
 					}
 					break;
 				case 1:
-					if (CheckAlliance (ZOQFOTPIK_SHIP) == GOOD_GUY)
+					if (CheckAlliance (SYREEN_SHIP) == GOOD_GUY
+							|| PD5_HAS (PD5_ABYSSAL_SIPHON))
 					{
 						pStr = STARBASE_BULLETIN_2;
 					}
@@ -1671,7 +1680,7 @@ NormalStarbase (RESPONSE_REF R)
 		DeltaSISGauges (0, 0, 2000);
 		DrawSISMessage ("ORDER 44-NULL & LIRA CONFESSED (+2000 RU)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail5_laleel_44null.ogg",
-				"Oh... you found all four of my old watchman logs, including young Scout Lira's note inside the skiff at Brightdoor. Yes -- Order 44-Null was mine. Three centuries ago I turned the Lantern coils down when the First Hush swept past because I was terrified that lighting the whole porch would draw whatever sleeps *below* straight onto our doorstep. Lira was braver than her old warden. Thank you for telling me gently... let my private stores ease your hull, and let us keep the porch light honest from now on.");
+				"Oh... you found all four watchman logs, even young Scout Lira's fresh note inside that three-century skiff at Brightdoor. Yes -- Order 44-Null was *mine*. Five Earth years ago, when your Sa-Matra blast cracked the outer *hinge*, I sealed the warning instead of waking Earth, terrified a loud evacuation would draw what sleeps *below* straight through both skies. Lira was braver than her old warden. Let my private stores ease your hull, bright one -- our porch-light stays *honest* from here on.");
 	}
 	else if (R == (RESPONSE_REF)0x7475)
 	{
@@ -1687,17 +1696,20 @@ NormalStarbase (RESPONSE_REF R)
 		CheckBulletins (TRUE);
 	else if (R == 0)
 	{
-		if (GET_GAME_STATE (MOONBASE_ON_SHIP))
+		if (GET_GAME_STATE (MOONBASE_ON_SHIP)
+				|| GET_GAME_STATE (STARBASE_MONTH) == 0)
 		{
 			NPCPhrase (STARBASE_IS_READY);
-			DeltaSISGauges (0, 0, 2500);
-			if(optInfiniteRU){
-				oldRU = 2500;
+			if (GET_GAME_STATE (MOONBASE_ON_SHIP))
+			{
+				DeltaSISGauges (0, 0, 2500);
+				if (optInfiniteRU)
+					oldRU = 2500;
 			}
 			SET_GAME_STATE (STARBASE_MONTH,
-					GLOBAL (GameClock.month_index));
+					GLOBAL (GameClock.month_index) ? GLOBAL (GameClock.month_index) : 1);
 			SET_GAME_STATE (STARBASE_DAY,
-					GLOBAL (GameClock.day_index));
+					GLOBAL (GameClock.day_index) ? GLOBAL (GameClock.day_index) : 1);
 		}
 		else if (GET_GAME_STATE (STARBASE_VISITED))
 		{

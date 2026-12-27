@@ -435,16 +435,14 @@ resonance reaches all the way down here -- even the amber walls hum a semitone w
 What was your connection to the Taalo, the Arilou, and the Orz?
 
 #(ABOUT_CULTURE)	pkunk-079.ogg
-The Taalo were our dearest pupils -- their silicon minds helped us calibrate
-the first harmonic shields, and hearing that Korrath's enclave still breathes
-at Eta Ephemeris warms a heart that has waited quarter of a million years.
-The Arilou found our outer QuasiSpace nurseries over fifty thousand Earth years
-ago and appointed themselves wardens at The Lantern without ever reading the lower
-blueprints. As for the Orz? They are joyful fingers poking through the floorboards
-from somewhere even older than us!
+The Taalo were our dearest pupils -- their silicon minds helped us calibrate the first harmonic shields,
+and if any spark of their enclave still dreams beneath Eta Ephemeris, that warms a heart that has waited
+quarter of a million years. The Arilou found our outer QuasiSpace nurseries over fifty thousand Earth
+years ago and appointed themselves wardens at The Lantern without reading the lower blueprints.
+As for the Orz? Joyful fingers poking up from somewhere even older than us!
 
 #(elaborate_culture)
-Tell me more about how the Precursors and Taalo worked together.
+How did you endure two hundred and fifty thousand years alone in this Amber Sanctuary?
 
 #(OK_ELABORATE_CULTURE)	pkunk-080.ogg
 You ask how I stayed sane across a quarter-million years of amber dusk? I kept small habits.

@@ -1423,6 +1423,8 @@ extern BOOLEAN PD11_HasMirrorWingman (void);
 #define PD13_KRELL_TIER_WARN      (1u << 23) /* Krell issued mid-game Silence Tier warning */
 #define PD13_MIRROR_BARK_SHIFT    24u        /* 3-bit mask of Mirror Wingman Under-Space Tether radio barks delivered */
 #define PD13_MIRROR_BARK_MASK     (7u << PD13_MIRROR_BARK_SHIFT)
+#define PD13_CULT_ESCORTS_GIVEN   (1u << 27) /* 4 Static Cultist escorts granted once on peaceful Beta Shoalstar return */
+#define PD13_TRAIL4_TO_VAELORR    (1u << 28) /* Trail 4 Hollowed Child's Letters entrusted to Archon Vael-Orr */
 
 #define PD13_ELDERS_UNRESOLVED    0
 #define PD13_ELDERS_PERSUADED     1          /* Persuaded via Mycelid Memory Archive / Requiems -> Choir holds */

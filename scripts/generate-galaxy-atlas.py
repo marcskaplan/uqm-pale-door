@@ -401,7 +401,7 @@ def enrich_atlas(raw):
         })
 
     return {
-        "edition": "Beyond the Pale Door v0.27 — World Bible, Gossip Network & 56 Authored Frontier Sites",
+        "edition": "Beyond the Pale Door v0.31 — Full Story Coherence, Gossip Network & 56 Authored Frontier Sites",
         "seed": 215908,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "counts": counts,

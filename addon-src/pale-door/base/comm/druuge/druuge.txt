@@ -163,7 +163,7 @@ Korrak Dredger on scope! Got salvage, fuel, or 2,500 RU to trade at Korrak Prime
 <% state.pd.getEchoComment("krag") %>
 
 #(whats_up_in_space)
-Tell me about the Korrak Syndicate -- how do you stay sane out here in the Bleed?
+Tell me about the Korrak Syndicate -- how do you stay profitable out past the Stillness?
 
 #(GENERAL_INFO_IN_SPACE_1)	druuge-028.ogg
 Simple, Captain: NOISE and INDUSTRY!

@@ -140,16 +140,10 @@ Give me loud screaming monsters any day -- quiet monsters are WAY worse!
 What else have your long-range sensors picked up across this region?
 
 #(ABOUT_OTHER_RACES)	spathi-016.ogg
-I'm stuck behind an asteroid, Captain -- I don't exactly go knocking on
-strange airlocks! All I pick up are creepy static bursts on long-range
-bands and the occasional rumor that Melnorme traders still hang around
-supergiant stars out this way. Beyond that? Stay under a blanket!
-...Okay, I *listen* to a LOT of comm chatter, Captain.
-Just because I never knock on strange airlocks does not mean I turn off my long-range receivers!
-Every single neighbor out here broadcasts their neuroses at full volume: Kesh Salvage Clans arguing over
-dark-star scrap, Choir-Refugee convoys begging the Veshari to turn down those giant bronze gongs at Eta
-Longreach, Factor Krag sending me a hiding-permit fee by long-range invoice, Iron Penitents glowering over
-Eta Ephemeris, and Lattice Architects staring at my pod as if a terrified scout were some master spy!
+I'm hiding under three meters of regolith, Captain -- I don't go knocking on strange airlocks!
+All my long-range receivers catch are creepy white-noise bursts across the rim, deep bronze chimes way off
+in the dark, and Melnorme trade beacons winking around supergiant stars. Beyond that?
+Stay under a blanket!
 
 #(what_doing_on_pluto_3)
 Seriously, Clench -- why didn't you just dock at the Lantern Waystation?!

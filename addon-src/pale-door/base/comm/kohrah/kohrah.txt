@@ -1,13 +1,14 @@
 #(SENSE_EVIL)	kohrah-000.ogg
-A psychic echo?! Useless! You cannot compel the Stillness -- there is no mind left here to bend!
+You carry an old acoustic shard upon your bridge, Captain. Put it down gently --
+there is no separate mind left here for any relic to bend.
 
 #(HELLO_AND_DIE_1)	kohrah-001.ogg
-WE HEAR THE SALVAGED PRECURSOR KEEL... A HUNDRED YEARS OF SOFT WINTER, SPLIT BY THE SA-MATRA VETERAN!
-No Arilou beacon can muffle how loudly <% state.sis.getShipName() %> rings across the dark.
+We hear the salvaged Precursor keel. Three centuries of soft winter, split wide by the Sa-Matra spark.
+No Arilou porch-lamp can muffle how brightly <% state.sis.getShipName() %> rings across our ceiling.
 
 #(HELLO_AND_DIE_2)	kohrah-002.ogg
-EVERY HEAVY CANNON BOLTED TO THAT HULL SINGS YOUR BEARING STRAIGHT INTO OUR WALLS.
-Look closely at the old Arilou skiffs frozen beneath the glass -- soon <% state.sis.getShipName() %> rests beside them.
+Every heavy weapon bolted to that hull sings your bearing straight down through the glass.
+Look closely at the old Arilou skiffs resting in the amber below -- soon <% state.sis.getShipName() %> will rest beside them.
 
 #(HELLO_AND_DIE_3)	kohrah-003.ogg
 Another lantern-drunk vessel rattling across our ceiling. Do you hear yourselves up there?
@@ -51,9 +52,8 @@ Now he sits in amber like a retired architect hoping you will patch his hinge fo
 Let him sleep, Captain. Let all of us sleep.
 
 #(HELLO_SAMATRA)	kohrah-009.ogg
-ALL THREE ABYSSAL TETHERS HAVE FALLEN! STAND BEFORE THE THRESHOLD HEART
-AND DECIDE, CAPTAIN OF <% state.sis.getShipName() %>: SEAL THE PALE DOOR
-FOREVER, OR REWRITE THE SIPHON BEFORE SILENCE CLAIMS EVERY STAR!
+All three Abyssal Tethers have parted. Stand before the True Threshold Heart and choose your final chord,
+Captain of <% state.sis.getShipName() %> -- mend the hinge above our sleep, or sink into the quiet with us.
 
 #(WE_KILL_ALL_1)	kohrah-010.ogg
 The Iron Penitent cordon has fallen silent at last.
@@ -136,7 +136,7 @@ True serenity is a glass sea with no wind to wrinkle its surface.
 Every chaotic mind that remains awake threatens to ripple the whole ocean.
 
 #(please_dont_kill_3)
-Stop the Bleed! Turn back to the Threshold before there's nothing left!
+Halt your Void-Shards! Pull back Below before every star goes dark!
 
 #(WILL_KILL_3)	kohrah-020.ogg
 The Iron Penitents could not stop us. The Precursors fled down their Rainbow Trail rather than
@@ -146,9 +146,9 @@ face us. What makes one loud human flagship believe it can shout down the abyss?
 Is there ANY bargain that would make the Stillness seal the Threshold?
 
 #(WILL_KILL_4)	kohrah-021.ogg
-Only one: extinguish every lantern, silence every crystal chime, lay down every name and memory
-across the Drift -- including your own. Then the Bleed will rest.
-No noisy spark ever accepts. So our Void-Shards continue.
+Only one peace exists: extinguish every porch-lamp, mute every bronze bell, lay down every loud name and
+memory across both arms -- including your own. Then the Stillness sleeps again. No spark ever accepts.
+So our frost continues.
 
 #(bye_frenzy_1)
 We're breaking contact. Somehow, we will seal the Threshold!
@@ -219,8 +219,8 @@ We reached upward to close the noisy ceiling.
 Why are you turning entire civilizations Numb across the Pale Drift?
 
 #(WE_WERE_SLAVES)	kohrah-031.ogg
-We do not destroy -- we soothe! Consciousness is a fever that burns across the void,
-filled with war, fear, and longing. When Below drinks that noise, every world becomes glass-calm.
+We do not destroy, Captain -- we soothe. Consciousness is a bright fever burning across the dark, full of
+war, fear, and longing. When Below drinks that noise, every troubled sky becomes glass-calm.
 
 #(relationship_with_urquan)
 What did you do to the Ur-Quan whose hulls you fly?

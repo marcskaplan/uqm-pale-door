@@ -79,9 +79,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI You are not diving Below to
-blow up another Sa-Matra -- you
-are here to end what it started.
+TFI You do not dive Below to detonate
+a second Sa-Matra -- you dive to
+heal the hinge the first one tore.
 
 #(Wait)
 WAIT 3800
@@ -96,9 +96,9 @@ DRAW 7
 WAIT 300
 
 #(Beat 2)
-TFI Close the twin rift here, and
+TFI Quiet the breach down here, and
 the expanding dark devouring
-Crateris and Earth dies with it.
+Crateris and Sol halts with it.
 
 #(Wait)
 WAIT 3800
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Break Abyssal Tethers Alpha,
-Beta, and Gamma, then reach the
-Heart at (500.0 : 615.0):
+TFI Seek the sanctuary deep in amber,
+sever the three Abyssal Tethers,
+and face the Voice in the Heart --
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 8
 WAIT 300
 
 #(Beat 2)
-TFI Seal the rift forever, vent the
-Siphon into a bridge home, or
-sing the Cult's quiet truce.
+TFI where every bond, song, and mercy
+you carried across the Pale Drift
+will shape how both skies heal.
 
 #(Wait)
 WAIT 4000

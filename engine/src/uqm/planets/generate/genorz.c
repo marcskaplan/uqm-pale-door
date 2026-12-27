@@ -163,8 +163,10 @@ GenerateOrz_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 		COUNT i;
 
 		if ((CurStarDescPtr->Index == ORZ_DEFINED
-				|| !GET_GAME_STATE (TAALO_UNPROTECTED))
-				&& StartSphereTracking (ORZ_SHIP))
+				? StartSphereTracking (ORZ_SHIP)
+				: (!GET_GAME_STATE (TAALO_UNPROTECTED)
+					&& !PD8_HAS (PD11_TAALO_URQUAN_HEALED)
+					&& StartSphereTracking (URQUAN_SHIP))))
 		{
 			NotifyOthers (ORZ_SHIP, IPNL_ALL_CLEAR);
 			PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
@@ -181,7 +183,7 @@ GenerateOrz_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 			}
 			else
 			{
-				/* Pale Door 5.0 Arc 2: Iron Penitent Quarantine Patrol guarding the Orz Under-Space Door! */
+				/* Eta Ephemeris Moon II-c: Iron Penitent Watch-Moon Cordon */
 				for (i = 0; i < 3; ++i)
 				{
 					CloneShipFragment (URQUAN_SHIP,
@@ -196,17 +198,18 @@ GenerateOrz_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 				return true;
 
 			{
-				BOOLEAN OrzSurvivors;
+				BOOLEAN BlockadeSurvivors;
 
-				OrzSurvivors = GetHeadLink (&GLOBAL (npc_built_ship_q))
+				BlockadeSurvivors = GetHeadLink (&GLOBAL (npc_built_ship_q))
 						&& (CurStarDescPtr->Index == ORZ_DEFINED
-						|| !GET_GAME_STATE (TAALO_UNPROTECTED));
+						|| (!GET_GAME_STATE (TAALO_UNPROTECTED)
+							&& !PD8_HAS (PD11_TAALO_URQUAN_HEALED)));
 
 				GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
 				ReinitQueue (&GLOBAL (npc_built_ship_q));
 				GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
 
-				if (OrzSurvivors)
+				if (BlockadeSurvivors)
 					return true;
 
 				RepairSISBorder ();
@@ -316,9 +319,6 @@ GenerateOrz_pickupEnergy (SOLARSYS_STATE *solarSys, PLANET_DESC *world,
 
 		SET_GAME_STATE (TAALO_PROTECTOR, 1);
 		SET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP, 1);
-		PD5_SET (PD5_ORZ_PROBE_SILENCED);
-		PD5_SET (PD5_PHASE_MEMBRANE);
-		SetRaceAllied (ORZ_SHIP, TRUE);
 		PushBackStillness (45);
 
 		return true; // picked up

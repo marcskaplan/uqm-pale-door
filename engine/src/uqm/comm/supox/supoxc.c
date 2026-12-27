@@ -193,7 +193,7 @@ AlliedHome (RESPONSE_REF R)
 		{
 			DrawSISMessage ("CHORUS MIRACLE! 1 DARK STAR RELIT!");
 			snprintf (detail, sizeof detail,
-					"Our roots drink the last songs of %s! A green-gold pulse ripples out from Cunning I -- one darkened frontier star rekindles! Your hull's Echo softens by one, and their names will endure in our Epilogue Canopy!",
+					"Our roots drink deep the last sweet chime of %s across all time! Green-gold light leaps through the dark -- one hushed sun wakes from your spark!",
 					worldNames[0] ? worldNames : "those quiet worlds");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_relit.ogg", detail);
 		}
@@ -201,16 +201,16 @@ AlliedHome (RESPONSE_REF R)
 		{
 			DrawSISMessage ("MYCELID CHORUS RESONANCE! ECHO -1");
 			snprintf (detail, sizeof detail,
-					"Our roots drink every last harmonic of %s! The Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by one, and their names will endure in our Epilogue Canopy!",
+					"Through living loam the songs now twine of %s in canopy shine! Around %s our soft spores weave, so quiet stars no longer grieve!",
 					worldNames[0] ? worldNames : "those dark stars", GLOBAL_SIS (ShipName));
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_res.ogg", detail);
 		}
 		else
 		{
-			snprintf (detail, sizeof detail,
-					"Root-Speaker Moss bows low and absorbs your Dimmed-Star Requiem into the memory-soil (%d of 3 needed for Chorus Resonance, plus %d RU gratitude). Bring %d more darkened world's song to weave a calming resonance and relight a dark star.",
-					tot, n * 400, 3 - tot);
 			DrawSISMessage ("REQUIEM ARCHIVED AT CUNNING");
+			snprintf (detail, sizeof detail,
+					"Root-Speaker Moss bows low in grace and tucks that song in warm green space! Bring %s from stars gone cold, and one dark sun shall wake in gold!",
+					(3 - tot == 1) ? "one more hymn" : "two more hymns");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_add.ogg", detail);
 		}
 	}
@@ -422,7 +422,6 @@ NeutralSupox (RESPONSE_REF R)
 		NPCPhrase (TAKE_ULTRON);
 
 		SET_GAME_STATE (SUPOX_WAR_NEWS, 0);
-		SET_GAME_STATE (ULTRON_CONDITION, 1);
 
 		Response (what_do_i_do_now, (EXTENDED ? NeutralSupox : ExitConversation));
 		Response (thanks_now_we_eat_you, ExitConversation);
@@ -474,7 +473,7 @@ NeutralSupox (RESPONSE_REF R)
 		{
 			DrawSISMessage ("CHORUS MIRACLE! 1 DARK STAR RELIT!");
 			snprintf (detail, sizeof detail,
-					"Our roots drink the last songs of %s! A green-gold pulse ripples out from Cunning I -- one darkened frontier star rekindles! Your hull's Echo softens by one, and their names will endure in our Epilogue Canopy!",
+					"Our roots drink deep the last sweet chime of %s across all time! Green-gold light leaps through the dark -- one hushed sun wakes from your spark!",
 					worldNames[0] ? worldNames : "those quiet worlds");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_relit.ogg", detail);
 		}
@@ -482,16 +481,16 @@ NeutralSupox (RESPONSE_REF R)
 		{
 			DrawSISMessage ("MYCELID CHORUS RESONANCE! ECHO -1");
 			snprintf (detail, sizeof detail,
-					"Our roots drink every last harmonic of %s! The Mycelid Chorus weaves their remembrance around %s -- your hull's Echo softens by one, and their names will endure in our Epilogue Canopy!",
+					"Through living loam the songs now twine of %s in canopy shine! Around %s our soft spores weave, so quiet stars no longer grieve!",
 					worldNames[0] ? worldNames : "those dark stars", GLOBAL_SIS (ShipName));
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_res.ogg", detail);
 		}
 		else
 		{
-			snprintf (detail, sizeof detail,
-					"Root-Speaker Moss bows low and absorbs your Dimmed-Star Requiem into the memory-soil (%d of 3 needed for Chorus Resonance, plus %d RU gratitude). Bring %d more darkened world's song to weave a calming resonance and relight a dark star.",
-					tot, n * 400, 3 - tot);
 			DrawSISMessage ("REQUIEM ARCHIVED AT CUNNING");
+			snprintf (detail, sizeof detail,
+					"Root-Speaker Moss bows low in grace and tucks that song in warm green space! Bring %s from stars gone cold, and one dark sun shall wake in gold!",
+					(3 - tot == 1) ? "one more hymn" : "two more hymns");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_req_add.ogg", detail);
 		}
 	}
@@ -502,7 +501,7 @@ NeutralSupox (RESPONSE_REF R)
 		DISABLE_PHRASE (give_info);
 	}
 
-	if (PD13_GetRequiemsUndelivered () > 0)
+	if (PD14_IsMycelidFreed () && PD13_GetRequiemsUndelivered () > 0)
 	{
 		static UNICODE pd13_req_neut[128];
 		snprintf (pd13_req_neut, sizeof pd13_req_neut,
@@ -544,7 +543,7 @@ NeutralSupox (RESPONSE_REF R)
 			break;
 	}
 	NumVisits = GET_GAME_STATE (ULTRON_CONDITION);
-	if (NumVisits == 0)
+	if (NumVisits == 0 && PD14_IsMycelidFreed ())
 	{
 		switch (GET_GAME_STATE (SUPOX_WAR_NEWS))
 		{
@@ -571,7 +570,7 @@ NeutralSupox (RESPONSE_REF R)
 		if (i != LastStack && pStr[i])
 			Response (pStr[i], NeutralSupox);
 	}
-	if (!GET_GAME_STATE (SUPOX_ULTRON_HELP))
+	if (PD14_IsMycelidFreed () && !GET_GAME_STATE (SUPOX_ULTRON_HELP))
 	{
 		switch (NumVisits)
 		{
@@ -759,7 +758,7 @@ Intro (void)
 			if (!PD14_IsMycelidFreed ())
 			{
 				PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/supox_refugee_plea.ogg",
-						"We are lone refugees driven from our home star Cunning (570.8, 460.4)! Our green sun turned black beneath the Stillness, and our world lies frozen under glass-ice! No beam or lander can crack that shell -- only a living harmonic resonance strong enough to wake a dead sky could break it, though we know not where in this Drift such a chord might still be found!");
+						"Lone pods adrift from Cunning's shore (570.8 : 460.4), where green light shines on leaf no more! Black frost seals tight our frozen ground -- till some warm living chord is found, though where such music hides away, poor scattered spores can never say!");
 			}
 		}
 

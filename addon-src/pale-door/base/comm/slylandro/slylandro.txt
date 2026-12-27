@@ -191,24 +191,23 @@ Had their High Council heeded our patience, perhaps the Stillness beneath QuasiS
 sleeping.
 
 #(what_about_history)
-How has your Enclave stayed hidden from the Stillness and the Orz right here at Eta Ephemeris?
+How has your Enclave endured the Stillness -- and the Orz next door at Alpha Ephemeris?
 
 #(ABOUT_HISTORY)	slylandro-024.ogg
-The Orz call us *heavy dancers* and politely leave our crystal cavern untouched
--- they know our shield keeps the rift seam from fraying under their boots.
-As for the Stillness: we have watched a future echo of <% state.sis.getShipName() %>
-flash past our sensors out of phase, screaming into Alpha Plumbline.
-With our Resonance Stone aboard, your Mirror self will finally pause and listen.
+Over at Alpha Ephemeris the Orz call us *heavy dancers* and politely leave our basalt cavern untouched --
+they know our deep hum steadies the local seam.
+As for the upper hinge: we have felt a troubled, out-of-phase shadow matching <% state.sis.getShipName() %> 's own keel
+circling Alpha Plumbline. With our Resonance Stone aboard, whatever haunts that spire will feel our calm
+and pause to listen.
 
 #(what_about_biology)
 What makes this crystal stone quiet the cold outside?
 
 #(ABOUT_BIOLOGY)	slylandro-025.ogg
-Our thoughts move through crystalline silicon rather than wet nerves, so
-psychic compulsion and dimensional erasure slide off us like rain off basalt.
-Your Resonance Stone wraps <% state.sis.getShipName() %>'s Precursor core in that same
-quiet geometry -- cutting two points off your Echo permanently, softening
-Under-Space hunts, and unlocking calm parley with your own Mirror hull.
+Our thoughts move through crystalline silicon rather than wet nerves, so psychic snare and cold hush slide
+off us like rain off warm basalt. Your Taalo Resonance Stone wraps <% state.sis.getShipName() %> 's Precursor spine in that
+same quiet geometry -- muffling your wake against hunters Below and steadying any fractured echo you meet
+along the hinge.
 
 #(enough_info)
 Thank you for sharing the Taalo chronicle, Stone-Speaker.
@@ -238,16 +237,16 @@ Their dreadnoughts grieve too loudly to hear a whisper beneath three kilometers 
 They stood guard over what they believed was a tomb -- never dreaming it was a cradle.
 
 #(bye)
-Thank you, Stone-Speaker Korrath. We will bring your chime to Warden Kael -- and seek the Last Precursor!
+Thank you, Stone-Speaker Korrath. We will carry your living chime to Warden Kael and guard the hinge.
 
 #(GOODBYE_1)	slylandro-030.ogg
 Go softly through the dark, friend of stone and starlight.
-Tell the Iron Penitents their Taalo brothers forgave them long before the first shot fell --
-and tell the watchman in the amber that the stone-speakers still keep faith.
+Tell the Iron Penitents their Taalo brothers forgave them long before the first tear fell --
+and carry warm basalt wherever your road leads down.
 
 #(GOODBYE_2)	slylandro-031.ogg
-Our crystal shield hums in your wake, Captain. Carry our peace to the Ur-Quan
-and to the Amber Sanctuary below.
+Our crystal harmony hums in your wake, Captain.
+Carry our peace to the Ur-Quan overhead and hold steady against the frost.
 
 #(what_are_probes)
 What are those brass acoustic drones patrolling the outer Drift?
@@ -362,8 +361,8 @@ the clerks simply discovered the same bolt works remarkably well on noisy smuggl
 Why are they so obsessed with keeping the frontier quiet?
 
 #(ABOUT_REP)	slylandro-048.ogg
-Because the Five-Lamp founders remembered the First Hush -- and before that, the Precursor warnings.
-Noise attracts the cold from below.
+Because the Five-Lamp founders still remembered the ancient Precursor hinge-warnings --
+and three centuries ago, the First Hush proved them right. Loud pride wakes the cold from below.
 
 #(what_set_priority)
 What takes highest priority in the Tally's ancient ledger?

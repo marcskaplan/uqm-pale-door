@@ -764,7 +764,7 @@ DisplayLanders (MENU_STATE *pMS)
 	STAMP s;
 
 	s.frame = pMS->ModuleFrame;
-	if (GET_GAME_STATE (CHMMR_BOMB_STATE) == 3)
+	if (FALSE && GET_GAME_STATE (CHMMR_BOMB_STATE) == 3)
 	{
 		RECT rect;
 		s.origin.x = -SAFE_X;
@@ -1298,9 +1298,6 @@ DoInstallModule (MENU_STATE *pMS)
 				NewItem = 0;
 				if (GET_GAME_STATE (CHMMR_BOMB_STATE) == 3)
 				{
-					if (NewState == EMPTY_SLOT + 3)
-						NewState = PulsedInputState.menu[KEY_MENU_UP] ?
-								EMPTY_SLOT + 2 : EMPTY_SLOT;
 					if (NewState == EMPTY_SLOT + 2)
 						NewItem = NUM_BOMB_MODULES;
 				}
@@ -1691,7 +1688,7 @@ DoOutfit (MENU_STATE *pMS)
 			RedrawAllDamagedBays ();
 			RedistributeFuel ();
 			DisplayLanders (pMS);
-			if (GET_GAME_STATE (CHMMR_BOMB_STATE) < 3)
+			if (TRUE)
 			{
 				BYTE ShieldFlags;
 				

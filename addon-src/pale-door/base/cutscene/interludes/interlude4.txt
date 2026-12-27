@@ -58,7 +58,7 @@ TVA M
 
 #(Act heading)
 TFI ALPHA PLUMBLINE:
-THE SHADOW MIRAGE
+THE MIRROR KEEL
 
 #(Hold banner)
 WAIT 2200
@@ -79,8 +79,8 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI When the Spire above Alpha
-Plumbline shatters like shimmer,
+TFI When the dark spire above Alpha
+Plumbline parts like cold mist,
 it does not reveal a monster.
 
 #(Wait)
@@ -96,9 +96,9 @@ DRAW 6
 WAIT 300
 
 #(Beat 2)
-TFI It mirrors your own flagship --
+TFI It reveals your own flagship --
 plate for scorched plate, down
-to your Vindicator-class keel.
+to your Precursor-ribbed keel.
 
 #(Wait)
 WAIT 3800
@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI The mirage is a future echo of
-your own ship, trapped in a loop
-by an earlier version of you...
+TFI A future iteration of you rushed
+the Heart by brute force, failed,
+and reached back across the rift...
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 6
 WAIT 300
 
 #(Beat 2)
-TFI ...who tried to force the Pale
-Door shut from inside. Force
-fails. Only tuning breaks it.
+TFI ...pulling you across for one
+second chance -- toward the last
+Precursor waiting down in amber.
 
 #(Wait)
 WAIT 4000
