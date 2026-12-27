@@ -1437,16 +1437,28 @@ PD16_RunHollowedEncounter (void)
 	int sel;
 
 	PD15_GrantKnowledge (PD15_KNOW_FIRST_HUSH);
-	sel = pd16_run_3choice_modal (
-			"LIVING ENCOUNTER: THE HOLLOWED",
-			"WHISPER-BAND HAIL FROM A DIMMED SUN",
-			"42 FAMILIES LIVE DARK SINCE FIRST HUSH,",
-			"BANKING REACTORS SO STILLNESS PASSES BY.",
-			"addons/pale-door-voices/base/comm/pd15/hollowed_intro.ogg",
-			"Whisper-band hail, quiet keel... do not raise your floodlights! We are the Hollowed -- forty-two border families living dark beneath this frosted sun since the First Hush.",
-			BUILD_COLOR_RGBA (0x38, 0xBD, 0xF8, 0xFF),
-			BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF),
-			optTitle, optSub, optTag);
+	for (;;)
+	{
+		if (GLOBAL_SIS (FuelOnBoard) <= 15 * FUEL_TANK_SCALE)
+			optSub[1] = "INSUFFICIENT FUEL (NEED > 15 FUEL)";
+		sel = pd16_run_3choice_modal (
+				"LIVING ENCOUNTER: THE HOLLOWED",
+				"WHISPER-BAND HAIL FROM A DIMMED SUN",
+				"42 FAMILIES LIVE DARK SINCE FIRST HUSH,",
+				"BANKING REACTORS SO STILLNESS PASSES BY.",
+				"addons/pale-door-voices/base/comm/pd15/hollowed_intro.ogg",
+				"Whisper-band hail, quiet keel... do not raise your floodlights! We are the Hollowed -- forty-two border families living dark beneath this frosted sun since the First Hush.",
+				BUILD_COLOR_RGBA (0x38, 0xBD, 0xF8, 0xFF),
+				BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF),
+				optTitle, optSub, optTag);
+		if (sel == 1 && GLOBAL_SIS (FuelOnBoard) <= 15 * FUEL_TANK_SCALE)
+		{
+			PlayMenuSound (MENU_SOUND_FAILURE);
+			DrawSISMessage ("NEED MORE THAN 15 FUEL TO SHARE");
+			continue;
+		}
+		break;
+	}
 
 	if (sel == 0)
 	{
@@ -1462,10 +1474,7 @@ PD16_RunHollowedEncounter (void)
 	else if (sel == 1)
 	{
 		DWORD fuelCost = 15 * FUEL_TANK_SCALE;
-		if (GLOBAL_SIS (FuelOnBoard) > fuelCost)
-			DeltaSISGauges (0, -(SIZE)fuelCost, 900);
-		else
-			DeltaSISGauges (0, 0, 900);
+		DeltaSISGauges (0, -(SIZE)fuelCost, 900);
 		pd16_record_bonus_requiem ();
 		PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_SUPPLIED);
 		DrawSISMessage ("HOLLOWED SUPPLIED! +REQUIEM +900 RU");
@@ -1505,23 +1514,37 @@ PD16_RunKeshEncounter (void)
 	};
 	int sel;
 
-	snprintf (buySub, sizeof buySub, "PAY RASK 1200 RU (YOU HAVE %u RU)",
-			(unsigned)GLOBAL_SIS (ResUnits));
+	if (GLOBAL_SIS (ResUnits) >= 1200)
+		snprintf (buySub, sizeof buySub, "PAY RASK 1200 RU (YOU HAVE %u RU)",
+				(unsigned)GLOBAL_SIS (ResUnits));
+	else
+		snprintf (buySub, sizeof buySub, "INSUFFICIENT RU (NEED 1200, HAVE %u)",
+				(unsigned)GLOBAL_SIS (ResUnits));
 	optSub[0] = "INTERCEPT 2 CRUISERS & SAVE BLACK BOX";
 	optSub[1] = buySub;
 	optSub[2] = "SPLIT DARK LANES & SPARE THE HOLLOWED";
 
 	PD15_GrantKnowledge (PD15_KNOW_KESH | PD15_KNOW_CONCORD);
-	sel = pd16_run_3choice_modal (
-			"LIVING ENCOUNTER: KESH SALVAGE CLANS",
-			"SALVAGE CAPTAIN RASK -- RAIDER CLAIM",
-			"KESH RAIDERS PRIED A BLACK-BOX REQUIEM",
-			"OFF A DIMMED RELAY. YOUR MOVE, CAPTAIN:",
-			"addons/pale-door-voices/base/comm/pd15/kesh_intro.ogg",
-			"Hold right there, shiny Orion flagship! Salvage Captain Rask of the Kesh Salvage Clans, and you are drifting across our frost-claim!",
-			BUILD_COLOR_RGBA (0xFB, 0x92, 0x3C, 0xFF),
-			BUILD_COLOR_RGBA (0xFD, 0xBA, 0x74, 0xFF),
-			optTitle, optSub, optTag);
+	for (;;)
+	{
+		sel = pd16_run_3choice_modal (
+				"LIVING ENCOUNTER: KESH SALVAGE CLANS",
+				"SALVAGE CAPTAIN RASK -- RAIDER CLAIM",
+				"KESH RAIDERS PRIED A BLACK-BOX REQUIEM",
+				"OFF A DIMMED RELAY. YOUR MOVE, CAPTAIN:",
+				"addons/pale-door-voices/base/comm/pd15/kesh_intro.ogg",
+				"Hold right there, shiny Orion flagship! Salvage Captain Rask of the Kesh Salvage Clans, and you are drifting across our frost-claim!",
+				BUILD_COLOR_RGBA (0xFB, 0x92, 0x3C, 0xFF),
+				BUILD_COLOR_RGBA (0xFD, 0xBA, 0x74, 0xFF),
+				optTitle, optSub, optTag);
+		if (sel == 1 && GLOBAL_SIS (ResUnits) < 1200)
+		{
+			PlayMenuSound (MENU_SOUND_FAILURE);
+			DrawSISMessage ("NEED 1200 RU TO BUY REQUIEM");
+			continue;
+		}
+		break;
+	}
 
 	if (sel == 0)
 	{
@@ -1531,7 +1554,7 @@ PD16_RunKeshEncounter (void)
 		PlayTrack ();
 		return 1; /* Caller launches live HD battle against 2 Kesh raiders! */
 	}
-	else if (sel == 1 && GLOBAL_SIS (ResUnits) >= 1200)
+	else if (sel == 1)
 	{
 		DeltaSISGauges (0, 0, -1200);
 		pd16_record_bonus_requiem ();

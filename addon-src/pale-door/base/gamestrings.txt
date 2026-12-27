@@ -497,10 +497,10 @@ Taalo Stone
 Hull Blueprints
 
 #(3 DataPlate)
-Rift Log
+Orz Phase Key
 
 #(Taalo Shield)
-Phase Key
+Phase Lens
 
 #(Egg Case)
 Black Box
@@ -2453,7 +2453,7 @@ DEVＩCES
 CREDITS
 
 #(AMPLIFIED PRECURSOR BOMB)
-|-2|AMPLIFIED PRECURSOR |-1|BOMB
+|-2|FUSED HARMONIC |-1|CORE
 
 #(ESCAPE POD)
 |1|ESCAPE POD

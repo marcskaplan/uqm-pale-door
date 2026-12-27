@@ -865,7 +865,8 @@ PrecursorReflections (RESPONSE_REF R)
 				"Before we weigh ancient locks and hinges, tell me one small, ordinary thing from the bright side of the Pale Door, Captain. Quarter of a million years in amber makes a watchman hungry for living news.");
 	}
 
-	DoResponsePhrase (PD16_R_VAELORR_REFL_RAIN, PrecursorReflections, lblRain);
+	if (PD14_IsMycelidFreed ())
+		DoResponsePhrase (PD16_R_VAELORR_REFL_RAIN, PrecursorReflections, lblRain);
 	DoResponsePhrase (PD16_R_VAELORR_REFL_MUSIC, PrecursorReflections, lblMusic);
 	DoResponsePhrase (PD16_R_VAELORR_REFL_COUR, PrecursorReflections, lblCour);
 	DoResponsePhrase (PD16_R_VAELORR_SUB_BACK, PrecursorReflections, lblBack);
@@ -978,6 +979,7 @@ PrecursorDialogue (RESPONSE_REF R)
 	else if (R == PD16_R_VAELORR_TRAIL4)
 	{
 		PD16_SET (PD16_TRAIL4_DELIVERED);
+		PD13_SET (PD13_TRAIL4_TO_VAELORR);
 		DeltaSISGauges (0, 0, 1800);
 		DrawSISMessage ("HOLLOWED LETTERS KEPT (+1800 RU, -1 ECHO)");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/vaelorr_trail4_child.ogg",
@@ -1001,7 +1003,7 @@ PrecursorDialogue (RESPONSE_REF R)
 		Response (elaborate_culture, PrecursorDialogue);
 	if (PHRASE_ENABLED (what_about_future))
 		Response (what_about_future, PrecursorDialogue);
-	if (PHRASE_ENABLED (we_here_to_help))
+	if (PHRASE_ENABLED (we_here_to_help) && PD8_HAS (PD11_MIRROR_ALLIED))
 		Response (we_here_to_help, PrecursorDialogue);
 	if (PHRASE_ENABLED (we_need_help))
 		Response (we_need_help, PrecursorDialogue);

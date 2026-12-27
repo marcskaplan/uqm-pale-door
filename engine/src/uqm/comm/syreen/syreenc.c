@@ -538,22 +538,36 @@ NormalSyreen (RESPONSE_REF R)
 	{
 		NPCPhrase (HORRIBLE_TRUTH);
 
-		setSegue (Segue_peace);
-		SET_GAME_STATE (SYREEN_HOME_VISITS, 0);
-		SET_GAME_STATE (SYREEN_KNOW_ABOUT_MYCON, 1);
-
-		if(!SyreenVoiceFix && usingSpeech){
-			SyreenShuttle ((RESPONSE_REF)0);
-		}
-		return;
+		PD8_SET (PD8_DETECTIVE_SYNTHESIS);
+		DISABLE_PHRASE (look_at_egg_sacks);
 	}
 
-	/* Pale Door 5.0 Arc 2: No molten-planet Mycon egg proof! Once the Captain brings
-	 * 2+ Fatigue Black Boxes + the Orz Phase Membrane, Archivist Vance immediately
-	 * opens Faraday Chamber Zero to forge Portal Spawner #2 (Abyssal Siphon)! */
+	/* First-Hush & Fatigue Black-Box Detective Q&A Chain (pStr[0]) */
+	if (!PD5_HAS (PD5_ABYSSAL_SIPHON))
+	{
+		if (PHRASE_ENABLED (know_about_deep_children))
+			pStr[0] = know_about_deep_children;
+		else if (GET_GAME_STATE (KNOW_ABOUT_SHATTERED) < 3)
+			pStr[0] = mycons_involved;
+		else if (PD5_FATIGUE_COUNT () >= 2)
+		{
+			if (PHRASE_ENABLED (have_proof))
+				pStr[0] = have_proof;
+			else if (PHRASE_ENABLED (look_at_egg_sacks))
+				pStr[0] = look_at_egg_sacks;
+		}
+		else if (!GET_GAME_STATE (SYREEN_WANT_PROOF))
+			pStr[0] = have_no_proof;
+	}
+
+	/* Pale Door 5.0 / v0.31: Once the Captain brings 2+ Fatigue Black Boxes +
+	 * ANY living phase anchor (Orz Phase Key, Moon II-c Phase Lens, or Stone-Speaker
+	 * Korrath's Taalo Resonance Stone), Chief Vance opens Faraday Chamber Zero! */
 	if (!PD5_HAS (PD5_ABYSSAL_SIPHON)
 			&& PD5_FATIGUE_COUNT () >= 2
-			&& (PD5_HAS (PD5_PHASE_MEMBRANE) || GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)))
+			&& (PD5_HAS (PD5_PHASE_MEMBRANE)
+				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+				|| PD8_HAS (PD11_TAALO_MET)))
 	{
 		PD8_SET (PD8_DETECTIVE_SYNTHESIS);
 		Response (whats_my_reward, Foreplay);
@@ -687,7 +701,14 @@ PlanAmbush (RESPONSE_REF R)
 		UnlockFleetInfo (&GLOBAL (avail_race_q), hSyreen);
 	}
 
-	Response (whats_my_reward, Foreplay);
+	if (!PD5_HAS (PD5_ABYSSAL_SIPHON)
+			&& PD5_FATIGUE_COUNT () >= 2
+			&& (PD5_HAS (PD5_PHASE_MEMBRANE)
+				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+				|| PD8_HAS (PD11_TAALO_MET)))
+	{
+		Response (whats_my_reward, Foreplay);
+	}
 	PD15_OfferGossip (PD15_FAC_SYREEN, PlanAmbush);
 	Response (bye_after_vault, FriendlyExit);
 }
@@ -702,6 +723,14 @@ SyreenVault (RESPONSE_REF R)
 		DISABLE_PHRASE (vault_hint);
 	}
 
+	if (!PD5_HAS (PD5_ABYSSAL_SIPHON)
+			&& PD5_FATIGUE_COUNT () >= 2
+			&& (PD5_HAS (PD5_PHASE_MEMBRANE)
+				|| GET_GAME_STATE (TAALO_PROTECTOR_ON_SHIP)
+				|| PD8_HAS (PD11_TAALO_MET)))
+	{
+		Response (whats_my_reward, Foreplay);
+	}
 	if (PHRASE_ENABLED (vault_hint))
 	{
 		Response (vault_hint, SyreenVault);
@@ -749,7 +778,13 @@ Intro (void)
 		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
 		AfterAmbush ((RESPONSE_REF)0);
 	}
-	else if (GET_GAME_STATE (MYCON_AMBUSH))
+	else if (GET_GAME_STATE (SHIP_VAULT_UNLOCKED) && !GET_GAME_STATE (MYCON_AMBUSH))
+	{
+		PD15_AppendReactiveGreeting (PD15_FAC_SYREEN);
+		PlanAmbush ((RESPONSE_REF)0);
+		NumVisits = 0;
+	}
+	else if (GET_GAME_STATE (MYCON_AMBUSH) && PD5_HAS (PD5_ABYSSAL_SIPHON))
 	{
 		switch (NumVisits++)
 		{

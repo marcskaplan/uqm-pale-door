@@ -96,9 +96,9 @@ DRAW 2
 WAIT 300
 
 #(Beat 2)
-TFI Shutting the Abyssal Siphon cold
-would crush forty frontier stars
-under raw dimensional shear...
+TFI Shutting Krag's pressure siphon
+cold would crush forty frontier
+stars under dimensional shear...
 
 #(Wait)
 WAIT 3800

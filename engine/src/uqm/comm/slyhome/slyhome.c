@@ -853,7 +853,10 @@ TaaloDialogue (RESPONSE_REF R)
 		DoResponsePhrase (PD16_R_KORRATH_SONGS, TaaloDialogue, lblSongs);
 	if (!g_korrath_kilns_asked)
 		DoResponsePhrase (PD16_R_KORRATH_KILNS, TaaloDialogue, lblKilns);
-	if (!g_korrath_altar_asked)
+	if (!g_korrath_altar_asked
+			&& (!PHRASE_ENABLED (precursors_yow)
+				|| PD15_HasKnowledge (PD15_KNOW_PRECURSOR)
+				|| PD8_HAS (PD11_PRECURSOR_MET)))
 		DoResponsePhrase (PD16_R_KORRATH_ALTAR, TaaloDialogue, lblAltar);
 
 	if (PHRASE_ENABLED (who_are_you))

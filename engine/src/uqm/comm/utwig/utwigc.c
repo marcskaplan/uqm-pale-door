@@ -359,7 +359,8 @@ AlliedHome (RESPONSE_REF R)
 				"Present the four Concord of Five Lamps logs to Cantor Sola.";
 		DoResponsePhrase ((RESPONSE_REF)0x7471, AlliedHome, pd16_lbl_t1_sola);
 	}
-	if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED)
+	if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED
+			&& PD5_GetSilenceCount () >= 1)
 	{
 		static UNICODE pd13_eld_allied[] =
 				"Cantor Sola, why have your Grieving Elders muted the outer bell-towers?";
@@ -561,25 +562,29 @@ NeutralUtwig (RESPONSE_REF R)
 		SET_GAME_STATE (UTWIG_STACK2, 2);
 	}
 
-	if (PD15_IsTrailComplete (1) && !PD16_HAS (PD16_TRAIL1_SOLA))
+	if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
 	{
-		static UNICODE pd16_lbl_t1_sola_n[] =
-				"Present the four Concord of Five Lamps logs to Cantor Sola.";
-		DoResponsePhrase ((RESPONSE_REF)0x7471, NeutralUtwig, pd16_lbl_t1_sola_n);
-	}
-	if (!PD8_HAS (PD11_MIRROR_CLUE_VESHARI))
-	{
-		static UNICODE pd11_lbl_veshari[112];
-		snprintf (pd11_lbl_veshari, sizeof pd11_lbl_veshari,
-				"Cantor Sola, did another Vindicator-class %s already visit your Bell-Spire?",
-				GLOBAL_SIS (ShipName));
-		DoResponsePhrase ((RESPONSE_REF)0x71D3, NeutralUtwig, pd11_lbl_veshari);
-	}
-	if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED)
-	{
-		static UNICODE pd13_eld_neut[] =
-				"Cantor Sola, why have your Grieving Elders muted the outer bell-towers?";
-		DoResponsePhrase ((RESPONSE_REF)0x71E4, DoGrievingElders, pd13_eld_neut);
+		if (PD15_IsTrailComplete (1) && !PD16_HAS (PD16_TRAIL1_SOLA))
+		{
+			static UNICODE pd16_lbl_t1_sola_n[] =
+					"Present the four Concord of Five Lamps logs to Cantor Sola.";
+			DoResponsePhrase ((RESPONSE_REF)0x7471, NeutralUtwig, pd16_lbl_t1_sola_n);
+		}
+		if (!PD8_HAS (PD11_MIRROR_CLUE_VESHARI)
+				&& (GET_GAME_STATE (UTWIG_STACK1) >= 1
+					|| PD11_GetMirrorClueCount () >= 1))
+		{
+			static UNICODE pd11_lbl_veshari[] =
+					"Cantor Sola, have your Bell-Spire resonators caught any other Precursor-keel harmonics?";
+			DoResponsePhrase ((RESPONSE_REF)0x71D3, NeutralUtwig, pd11_lbl_veshari);
+		}
+		if (PD13_GetEldersChoice () == PD13_ELDERS_UNRESOLVED
+				&& PD5_GetSilenceCount () >= 1)
+		{
+			static UNICODE pd13_eld_neut[] =
+					"Cantor Sola, why have your Grieving Elders muted the outer bell-towers?";
+			DoResponsePhrase ((RESPONSE_REF)0x71E4, DoGrievingElders, pd13_eld_neut);
+		}
 	}
 	switch (GET_GAME_STATE (UTWIG_STACK1))
 	{
@@ -612,10 +617,10 @@ NeutralUtwig (RESPONSE_REF R)
 	switch (GET_GAME_STATE (UTWIG_STACK2))
 	{
 		case 0:
-			pStr[2] = what_about_urquan_1;
+			pStr[3] = what_about_urquan_1;
 			break;
 		case 1:
-			pStr[2] = what_about_urquan_2;
+			pStr[3] = what_about_urquan_2;
 			break;
 	}
 

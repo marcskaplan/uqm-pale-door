@@ -179,8 +179,8 @@ That's plenty of Refuge gossip for now.
 Wonderful! Talking about scary space monsters gives me heartburn anyway.
 
 #(ABOUT_HIERARCHY)	safeones-025.ogg
-The Iron Penitents near <% comm.getConstellation("Shifting", "thraddash") %> are big and scary,
-though oddly polite compared to the old Ur-Quan. Still, we prefer watching them from three sectors away!
+The Iron Penitents out at Eta Ephemeris are huge and terrifying, though weirdly polite compared to the old
+Orion Ur-Quan. Still, we prefer admiring them from three sectors away!
 
 #(ABOUT_HISTORY)	safeones-026.ogg
 Years before your <% state.sis.getShipName() %> arrived, our Ultimate Retreat Flotilla panicked during the Ur-Quan War,

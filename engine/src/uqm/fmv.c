@@ -364,7 +364,7 @@ ep_render_frame (const PD12EpilogueState *pES)
 		else
 		{
 			snprintf (paraBuf, sizeof paraBuf,
-					"Back at Quiet Rim, Caretaker Laleel dimmed her silver skiff beside The Lantern's dock, watching the mended seam with three centuries of unspoken watchfulness.");
+					"Back at The Lantern, Caretaker Laleel dimmed her silver skiff beside the ancient dock, watching the mended seam with fifty millennia of unspoken watchfulness.");
 			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colMuted);
 		}
 	}
@@ -378,30 +378,39 @@ ep_render_frame (const PD12EpilogueState *pES)
 		COORD maxY = RES_SCALE (199);
 		char reqNames[96] = "";
 		int nNamed = PD14_GetRequiemWorldNames (reqNames, sizeof reqNames, 3);
+		const char *t4Moss = (PD16_HAS (PD16_TRAIL4_DELIVERED)
+				&& !PD13_HAS (PD13_TRAIL4_TO_VAELORR))
+				? ", keeping a Hollowed child's letters safe in the canopy" : "";
+		const char *t4Vael = (PD16_HAS (PD16_TRAIL4_DELIVERED)
+				&& PD13_HAS (PD13_TRAIL4_TO_VAELORR))
+				? ", while Archon Vael-Orr treasured a Hollowed child's letters" : "";
 
 		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED) && PD14_IsMycelidFreed ())
 		{
 			snprintf (paraBuf, sizeof paraBuf,
-					"At Eta Ephemeris, Stone-Speaker Korrath's waking Ark absolved Warden Kael's Iron Penitents after twenty millennia, while Cunning I's freed Mycelid Chorus sang fresh rhyme through warm canopy air.");
+					"At Eta Ephemeris, Stone-Speaker Korrath's waking Ark absolved Warden Kael's Iron Penitents after twenty millennia, while Cunning I's freed Mycelid Chorus sang fresh rhyme through warm air%s%s.",
+					t4Moss, t4Vael);
 			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGreen) + RES_SCALE (5);
 		}
 		else if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
 		{
 			snprintf (paraBuf, sizeof paraBuf,
-					"At Eta Ephemeris, Stone-Speaker Korrath's waking Ark lifted twenty thousand years of Ur-Quan penance from Warden Kael's fleet, though distant Cunning slept on beneath frost-glass.");
+					"At Eta Ephemeris, Stone-Speaker Korrath's waking Ark lifted twenty thousand years of Ur-Quan penance from Warden Kael's fleet, though distant Cunning slept on beneath frost-glass%s.",
+					t4Vael);
 			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colCyan) + RES_SCALE (5);
 		}
 		else if (PD14_IsMycelidFreed ())
 		{
 			snprintf (paraBuf, sizeof paraBuf,
-					"Above Cunning I, Speaker Moss's Mycelid Chorus bloomed free in rhyming light%s, while Kael's bronze Penitents kept their quiet cordon at Eta Ephemeris.",
-					PD16_HAS (PD16_TRAIL4_DELIVERED) ? " and guarded a Hollowed child's letters" : "");
+					"Above Cunning I, Speaker Moss's Mycelid Chorus bloomed free in rhyming light%s%s, while Kael's bronze Penitents kept their quiet cordon at Eta Ephemeris.",
+					t4Moss, t4Vael);
 			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colCyan) + RES_SCALE (5);
 		}
 		else
 		{
 			snprintf (paraBuf, sizeof paraBuf,
-					"Across the rim, Kael's bronze dreadnoughts held their solitary vigil at Eta Ephemeris while Cunning's rhyming spore-forest dreamed untouched beneath pale frost.");
+					"Across the rim, Kael's bronze dreadnoughts held their solitary vigil at Eta Ephemeris while Cunning's rhyming spore-forest dreamed untouched beneath pale frost%s.",
+					t4Vael);
 			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colMuted) + RES_SCALE (5);
 		}
 
@@ -504,7 +513,7 @@ ep_render_frame (const PD12EpilogueState *pES)
 			strncat (allyBuf, allies++ ? ", Mycelids" : "Mycelids", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		if (PD5_HAS (PD5_ABYSSAL_SIPHON) || CheckAlliance (SYREEN_SHIP) == GOOD_GUY)
 			strncat (allyBuf, allies++ ? ", Echoes" : "Echoes", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		if (CheckAlliance (ORZ_SHIP) == GOOD_GUY || PD8_HAS (PD8_ORZ_DOUBLE_CAMPER))
+		if (CheckAlliance (ORZ_SHIP) == GOOD_GUY)
 			strncat (allyBuf, allies++ ? ", Orz" : "Orz", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		if (CheckAlliance (SPATHI_SHIP) == GOOD_GUY)
 			strncat (allyBuf, allies++ ? ", Spathi" : "Spathi", sizeof (allyBuf) - strlen (allyBuf) - 1);

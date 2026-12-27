@@ -99,12 +99,12 @@ Vance, what have Echo Vault's black-box decoders uncovered about the First Hush 
 #(WHAT_ABOUT_DEEP_CHILDREN)	syreen-013.ogg
 More than Caretaker Laleel ever printed in her Lantern welcome notes, Captain.
 During the First Hush three centuries ago, our crews salvaged a black box from a crashed Arilou
-watch-skiff near Brightdoor. Its logs proved the Watchers knew about Under-Space and Archon Vael-Orr all
-along -- and proved they detected the First-Hush surge weeks early yet chose NOT to warn fourteen frontier
-stars, terrified a noisy evacuation would wake even more of Below.
+watch-skiff near Brightdoor. Its logs proved the Watchers knew what slept beneath QuasiSpace all along --
+and proved they detected the First-Hush surge weeks early yet chose NOT to warn fourteen frontier stars,
+terrified a noisy evacuation would wake even more of Below.
 
 #(mycons_involved)
-If the Watchers hid the First Hush, who is actually keeping the Abyssal Siphon stable now?
+If the Watchers hid the First Hush, who is actually keeping the outer pressure stable now?
 
 #(WHAT_PROOF)	syreen-014.ogg
 Hold on -- carefully with that question, Captain.
@@ -120,8 +120,8 @@ Not all of the flight logs yet -- tell me exactly what Echo Vault needs to forge
 Pull at least two conflicting Fatigue Black Boxes from the old rim wrecks --
 the Dead Relay at Gamma Tidepool, the Penitent Wreck at Epsilon Stingveil, or our old outer bunker logs --
 so we can cross-examine every faction's lie. Pair those with a living dimensional phase-anchor: either an
-Orz Phase Key from Alpha Ephemeris or the Taalo Resonance Stone from Eta Ephemeris.
-Bring them here and Faraday Chamber Zero opens!
+Orz Phase Key from Alpha Ephemeris, the Taalo Resonance Stone, or the Phase Lens at Eta Ephemeris.
+Bring them here and Chamber Zero opens!
 
 #(have_proof)
 Chief Vance -- I recovered conflicting Fatigue Black Boxes from the frontier wrecks.
@@ -190,12 +190,11 @@ the way down into the Amber Graveyard.
 What actually happened to your first colony world here in the Drift?
 
 #(DONT_KNOW_HOW)	syreen-023.ogg
-We called it First Haven -- a temperate ocean world three jumps from here.
-For twelve years we rebuilt our archives and thought we'd finally outrun Below.
-Then a single dark projectile punched straight through the crust into the planetary mantle.
-Weeks later, the crater sealed over and we breathed easy... right until the whole planet
-split open like a rotten fruit. Boiling acid clouds, collapsing cities, magma seas.
-Only the orbital survey crews and our sleeper Ark made it out to Echo Vault.
+We called our first colony First Haven -- a temperate ocean world three jumps out.
+For twelve years our exiled Androsynth researchers rebuilt under an open sky and believed we had finally
+outrun our ghosts. Then the First Hush rolled up from beneath QuasiSpace: the sun dimmed to dull ash in an
+afternoon, the oceans flash-froze around our piers, and only our orbital survey crews and lead-clad
+sleeper Ark escaped to Echo Vault.
 
 #(what_about_outfit)
 That cybernetic eyepiece of yours -- is it scanning my ship right now?
@@ -209,7 +208,7 @@ How many Androsynth survived the jump from Orion and the loss of First Haven?
 
 #(MATES_KILLED)	syreen-025.ogg
 Twenty-four Androsynth ships made the blind jump when the Orz poured into our Orion colonies;
-fewer than twelve thousand of us survived the crash at First Haven.
+fewer than twelve thousand of us survived the First Hush at First Haven.
 Thousands more still sleep inside our lead-clad Echo Ark, waiting until the Stillness is halted and we can
 open the domes to real starlight again.
 
@@ -227,11 +226,10 @@ Stay shielded, Archivist Vance. I'll be back.
 Keep your static loud and your channels tight, Captain.
 
 #(MUST_ACT)	syreen-071.ogg
-The lab confirmed it, Captain. That deep-crust casing matches First Haven's wreckage 100%.
-We spent forty years hiding in lead bunkers thinking silence would keep us safe --
-and silence nearly got us murdered in our sleep!
-No more hiding. You want the Androsynth Echoes in your Lantern Accord? You've got us --
-help us unseal the Iron Penitent Stabilizer Vault and launch our Echo fleet!
+Our Faraday analyzer confirmed it, Captain: those black-box shear curves match First Haven's final
+telemetry one hundred percent. Three centuries hiding inside lead domes taught us one bitter lesson --
+locking the hatch alone will not stop Below! You want the Androsynth Echoes in your Lantern Accord?
+Unseal the Penitent Stabilizer Vault at Beta Sailsong and our Faraday wing flies with you!
 
 #(whats_next_step)
 Tell me the exact plan, Vance -- how do we unseal the Stabilizer Vault?
@@ -289,7 +287,7 @@ our ambush coming until twin plasma stilettos cut their hulls in half!
 We have two cross-checked Black Boxes and a dimensional phase key -- unseal Faraday Chamber Zero!
 
 #(HERES_REWARD)	syreen-035.ogg
-Cleanest detective work I've seen in forty years underground, Captain!
+Cleanest detective work I've seen in three centuries of Echo Vault logs, Captain!
 With those conflicting flight logs reconciled, the Siphon pressure math finally balances: Laleel's guilty
 silence, Krag's hidden coolant runs, and Null-Nine's three-century lullaby all point straight beneath
 QuasiSpace. Step into Faraday Chamber Zero -- we're braiding your phase key into the Abyssal Siphon!

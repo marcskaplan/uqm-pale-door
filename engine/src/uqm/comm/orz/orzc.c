@@ -579,7 +579,10 @@ OrzNeutral (RESPONSE_REF R)
 		pStr[0] = who_you;
 	else if (GET_GAME_STATE (ORZ_ANDRO_STATE) == 1)
 		pStr[0] = why_here;
-	else if (PHRASE_ENABLED (where_androsyn) && GET_GAME_STATE (ORZ_ANDRO_STATE) == 2)
+	else if (PHRASE_ENABLED (where_androsyn)
+			&& GET_GAME_STATE (ORZ_ANDRO_STATE) == 2
+			&& (PD15_HasKnowledge (PD15_KNOW_SYREEN)
+				|| GET_GAME_STATE (SYREEN_HOME_VISITS)))
 		pStr[0] = where_androsyn;
 	if (GET_GAME_STATE (REFUSED_ORZ_ALLIANCE))
 	{
@@ -681,7 +684,9 @@ Intro (void)
 		return;
 	}
 
-	PD8_SET (PD8_ORZ_DOUBLE_CAMPER);
+	Manner = GET_GAME_STATE (ORZ_MANNER);
+	if (Manner != 2)
+		PD8_SET (PD8_ORZ_DOUBLE_CAMPER);
 	if (!GET_GAME_STATE (MET_ORZ_BEFORE))
 		NPCPhrase (INIT_HELLO);
 

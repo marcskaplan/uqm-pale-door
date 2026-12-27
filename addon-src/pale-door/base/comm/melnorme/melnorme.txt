@@ -440,7 +440,7 @@ Your ship's log indicates that you discovered the whereabouts of
 In exchange, we will give you 
 
 #(SOLD_RAINBOW_LOCATIONS3)	melnorme-204.ogg
-Bridge Credits settled -- plus a generous Lantern drydock credit for every Rainbow Beacon charted!
+ in Bridge Credits -- plus a generous Lantern drydock credit for every Rainbow Beacon charted!
 
 #(sell_precursor_find)
 Wait, Krell -- rumors say you're fencing salvage pulled from the Amber Graveyard.
@@ -890,8 +890,7 @@ reactors will sing like a cathedral bell -- and your Starmap will light up every
 #(CHARITY)	melnorme-157.ogg
 My scanners show your hull is stripped bare -- nothing left even worth salvaging.
 Very well: I am pumping emergency fuel gratis. Do NOT insult me by calling it charity!
-Consider it a long-term venture investment in keeping the one human who can reopen
-my trade route to Sol alive.
+Consider it a long-term venture investment in keeping our sharpest deep-rim customer alive.
 
 #(NEW_TECH_ALL_GONE)	melnorme-158.ogg
 That empties my entire Precursor and Guild blueprint vault, Captain!

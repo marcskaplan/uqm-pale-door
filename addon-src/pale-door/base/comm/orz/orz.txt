@@ -39,9 +39,8 @@ Do you want to *squirt* bright static into the Pale Drift?
 It makes the *Quiet Neighbor* itch so nicely!
 
 #(ALLIED_SPACE_HELLO_1)	orz-007.ogg
-Oh! Hello *shiny camper*! Did you bring *pretty bells* or *grumpy Vance* today?
-Always *grumpy Vance* asking about old *Androsynth parties*!
-Why can humans never enjoy a simple *folding game* without checking the *guest list*?
+Oh! Hello *shiny camper*! Back for more *dancing* in *heavy space*?
+Keep your *hat* straight and watch out for cold *puddles* from *Below*!
 
 #(ALLIED_SPACE_HELLO_2)	orz-008.ogg
 Haha! We waved at *Trader Krell* yesterday! Very funny *merchant-stack*!
@@ -61,12 +60,12 @@ just to watch the *fancy hats* wobble!
 Uh... hello again, Orz. Still keeping an eye on the Stillness from the Smiling Reef?
 
 #(GENERAL_INFO_ALLY_1)	orz-011.ogg
-Hold onto the *Orz Phase Key* we tucked into your *pocket*, *double camper*!
-Grumpy Vance at Echo Vault needs a *slippery key* like ours --
+Hold onto the *Orz Phase Key* we tucked into your *Devices* pocket, *double camper*!
+Echo Vault's *Faraday projector* needs a *slippery key* like ours --
 or old *Taalo singing stone* from Eta Ephemeris -- to open a *purple door* into *Below* without squishing!
 
 #(GENERAL_INFO_ALLY_2)	orz-012.ogg
-Over near <% comm.getPoint("372.1, 261.9", "taalo protector") %> at Eta Ephemeris, *clanking bronze Ur-Quan* guard a *sleeping stone song* from
+Over near <% comm.getPoint("174.0, 042.3", "taalo protector") %> at Eta Ephemeris, *clanking bronze Ur-Quan* guard a *sleeping stone song* from
 twenty thousand *pieces* ago -- AND listen, *folded camper*: Trader Krell has been fishing shiny trash out
 of the *amber museum* from an old *Vindicator* bridge!
 
@@ -217,9 +216,10 @@ Let us be *loud allies* and send happy Orz *fingers* right onto your Lantern Way
 We've reconsidered -- let's ally against the Stillness.
 
 #(OK_TALK_ALLIANCE)	orz-037.ogg
-Splendid *combinations*!! Orz have been *wiggling* for *alliance* time! Here --
-catch our *slippery purple Phase Key* for grumpy Vance's *Siphon*, and let our Nemesis *fingers* dance
-beside *<% state.sis.getShipName() %>* against the *Quiet Neighbor*!
+Splendid *combinations*!! Orz have been *wiggling* for *alliance* time!
+Our Nemesis *fingers* will dance beside *<% state.sis.getShipName() %>* --
+and catch our slippery purple *Orz Phase Key* whenever you need to unlock the *downstairs* door into
+*Below*!
 
 #(yes_alliance)
 Alright, Orz -- we've got a deal. Welcome to the Pale Drift coalition.
@@ -385,7 +385,7 @@ before we *pinch* your hull!
 Would you mind if we sent a lander down to survey the anomalies on this world?
 
 #(SURE_LAND)	orz-065.ogg
-YES YES, take our *Orz Phase Key* to grumpy Vance's *Siphon*, dive into *Under-Space*, and please
+YES YES, carry our *Orz Phase Key* to Echo Vault's *Siphon*, dive into *Under-Space*, and please
 *un-double* your *folded camper* before the *Quiet Neighbor* files a noise complaint downstairs!
 
 #(ALLIES_CAN_VISIT)	orz-066.ogg

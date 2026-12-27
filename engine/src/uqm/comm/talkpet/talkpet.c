@@ -607,7 +607,7 @@ Intro (void)
 		SET_GAME_STATE (SHIP_TO_COMPEL, 0);
 		setSegue (Segue_hostile);
 		NPCPhrase (HUMAN_PEP_TALK);
-		if (silence <= 3 && (PD13_GetRequiemsRecorded () > 0 || PD14_IsMycelidFreed ()))
+		if (silence <= 3 && PD13_GetRequiemsRecorded () > 0 && PD14_IsMycelidFreed ())
 		{
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd19_heart_merciful.ogg",
 					"We watched your wake across the upper sky, Captain. You freed frozen Cunning, carried the Requiems of darkened worlds so their names would not vanish, and walked softer than the builders of old. Tell us honestly: when every bright star burns toward grief, why refuse painless rest?");

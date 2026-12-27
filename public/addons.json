@@ -13,9 +13,9 @@
     "id": "pale-door",
     "name": "Beyond the Pale Door v0.31 \u2014 Full Story Coherence, Stillness Heart Parley & 3-Page Prose Epilogues",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=50",
-    "packVersion": 50,
-    "sizeBytes": 16281682,
+    "url": "/assets/pale-door.uqm?v=51",
+    "packVersion": 51,
+    "sizeBytes": 16281159,
     "required": true
   },
   "hdBasePack": {
@@ -29,20 +29,20 @@
   },
   "paleDoorHdPack": {
     "id": "pale-door-hd",
-    "name": "Beyond the Pale Door v0.27 \u2014 4\u00d7 HD Art, Ships, Captains, Portraits & Cutscenes",
+    "name": "Beyond the Pale Door v0.31 \u2014 4\u00d7 HD Art, Ships, Captains, Portraits & Cutscenes",
     "filename": "pale-door-hd.uqm",
-    "url": "/assets/pale-door-hd.uqm?v=2",
-    "packVersion": 2,
+    "url": "/assets/pale-door-hd.uqm?v=3",
+    "packVersion": 3,
     "sizeBytes": 70946335,
     "required": false
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.31 \u2014 100% Voiced 19-Race Neural AI Pack (1,733 Clips)",
+    "name": "Beyond the Pale Door v0.31 \u2014 100% Voiced 19-Race Neural AI Pack (1,735 Clips)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=31",
-    "packVersion": 31,
-    "sizeBytes": 62731879,
+    "url": "/assets/pale-door-voices.uqm?v=32",
+    "packVersion": 32,
+    "sizeBytes": 62493499,
     "required": false
   },
   "addons": [

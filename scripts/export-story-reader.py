@@ -18,8 +18,56 @@ TAG_RE = re.compile(r"^#\(([^)]*)\)([^\n]*)\n(.*?)(?=^#\(|\Z)", re.M | re.S)
 TFI_RE = re.compile(r"^TFI (.*?)(?=^#\(|^WAIT |^TFO|\Z)", re.M | re.S)
 
 
+def _load_seed_plot_maps():
+    star_map = {}
+    point_map = {}
+    const_map = {}
+    try:
+        gh_path = ROOT / "engine" / "src" / "uqm" / "gendef.h"
+        sc_path = ROOT / "engine" / "src" / "uqm" / "starmap.c"
+        at_path = ROOT / "public" / "atlas-data.json"
+        if gh_path.exists() and sc_path.exists() and at_path.exists():
+            gh = gh_path.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r"SOL_DEFINED.*?NUM_PLOTS", gh, re.S)
+            if m:
+                enums = {}
+                val = 1
+                for line in m.group(0).splitlines():
+                    line = re.sub(r"//.*", "", line).strip().rstrip(",")
+                    if not line or line.startswith("/*") or line.startswith("*"):
+                        continue
+                    if "=" in line:
+                        k, v = [x.strip() for x in line.split("=", 1)]
+                        if v.isdigit():
+                            val = int(v)
+                        enums[k] = val
+                    elif re.match(r"^[A-Z0-9_]+$", line):
+                        enums[line] = val
+                    else:
+                        continue
+                    val += 1
+                atlas = json.loads(at_path.read_text(encoding="utf-8"))
+                by_plot = {s["plot"]: s for s in atlas["stars"] if s.get("plot", 0) > 0}
+                sc = sc_path.read_text(encoding="utf-8", errors="replace")
+                for m2 in re.finditer(r'\{"([^"]+)",\s*([A-Z0-9_]+)\}', sc):
+                    pname, ename = m2.group(1), m2.group(2)
+                    pid = enums.get(ename, -1)
+                    if pid in by_plot:
+                        s = by_plot[pid]
+                        sname = s["name"]
+                        star_map[pname] = sname
+                        const_map[pname] = sname.split()[-1]
+                        point_map[pname] = f"{s['x'] / 10.0:05.1f}, {s['y'] / 10.0:05.1f}"
+    except Exception:
+        pass
+    return star_map, const_map, point_map
+
+
+SEED_STAR_MAP, SEED_CONST_MAP, SEED_POINT_MAP = _load_seed_plot_maps()
+
+
 def prettify_lua(text: str) -> str:
-    """Turn UQM <% ... %> Lua calls into human-readable preview text for the web reader."""
+    """Turn UQM <% ... %> Lua calls into accurate Seed 215908 preview text for the web reader."""
     def repl(m):
         expr = m.group(1).strip()
         if "getCaptainName" in expr:
@@ -28,82 +76,89 @@ def prettify_lua(text: str) -> str:
             return "Vindicator"
         if "NEW_ALLIANCE_NAME" in expr:
             return "Lantern Accord"
-        # Extract first quoted arg if present (e.g. comm.getStarName("Alpha Pavonis", ...))
-        q = re.search(r'"([^"]+)"', expr)
-        if q:
-            return q.group(1)
+        qs = re.findall(r'"([^"]+)"', expr)
+        if "swapIfSeeded" in expr and len(qs) >= 2:
+            return qs[1]
+        if "getPoint" in expr and len(qs) >= 2 and qs[1] in SEED_POINT_MAP:
+            return SEED_POINT_MAP[qs[1]]
+        if "getConstellation" in expr and len(qs) >= 2 and qs[1] in SEED_CONST_MAP:
+            return SEED_CONST_MAP[qs[1]]
+        if "getStarName" in expr and len(qs) >= 2 and qs[1] in SEED_STAR_MAP:
+            return SEED_STAR_MAP[qs[1]]
+        if qs:
+            return qs[0]
         return "Dynamic"
     return re.sub(r"<%(.*?)%>", repl, text, flags=re.S).strip()
 
 
 FACTION_META = [
-    ("commander",  "Caretaker Laleel (Opening)",  "/img/laleel.jpg",          "Wave 1", "Lantern (503.9 : 37.3)",              "Opening Lantern briefing & Drift coalition naming",
+    ("commander",  "Caretaker Laleel (Opening)",  "/img/laleel.jpg",          "Act I", "Lantern (503.9 : 37.3)",              "Opening Lantern briefing, cracked Precursor bays & Drift coalition naming",
      ["ARE_YOU_SUPPLY_SHIP", "HAPPENED_TO_EARTH", "URQUAN_LEFT", "THIS_MAY_SEEM_SILLY"]),
-    ("starbase",   "The Lantern Waystation Hub",  "/img/lantern-station.jpg", "Wave 3", "Lantern (503.9 : 37.3)",              "100% bespoke station operations, artifact analysis & Drift briefings",
+    ("starbase",   "The Lantern Waystation Hub",  "/img/lantern-station.jpg", "Act I", "Lantern (503.9 : 37.3)",              "100% bespoke station operations, artifact analysis & Drift briefings",
      ["STARBASE_IS_READY", "ABOUT_ALIENS", "MUST_DEFEAT", "ABOUT_ARILOU", "ABOUT_DESTRUCT"]),
     ("spathi",     "Scout Clench (Quiet Rim)",    "/img/clench.jpg",          "Pale Drift", "Quiet Rim (Lantern VI)",          "Nervous Spathi Retreat lookout in his classic Spathi Eluder",
      ["SORRY_ABOUT_THAT", "I_FWIFFO", "WHEN_URQUAN_ARRIVED", "ENEMY_IS", "WILL_JOIN"]),
-    ("melnorme",   "Trader Krell (Bridge-Ship)",  "/img/krell.jpg",           "Pale Drift", "Alpha Braidstar (486.1 : 26.2)",  "Deep-Rim Melnorme Directorate trade, 13 tech tiers & Drift dossiers",
-     ["HELLO_NOW_DOWN_TO_BUSINESS_1", "OK_BUY_HISTORY_5", "OK_BUY_HISTORY_6", "OK_BUY_HISTORY_7", "OK_BUY_HISTORY_8", "OK_BUY_ALIEN_RACE_10"]),
+    ("melnorme",   "Trader Krell (Bridge-Ship)",  "/img/krell.jpg",           "Pale Drift", "Alpha Braidstar (486.1 : 26.2)",  "Deep-Rim Melnorme Directorate trade, 13 tech tiers, rumors & Drift dossiers",
+     ["HELLO_NOW_DOWN_TO_BUSINESS_1", "OK_BUY_HISTORY_5", "OK_BUY_HISTORY_6", "OK_BUY_HISTORY_7", "OK_BUY_HISTORY_8", "OK_BUY_ALIEN_RACE_13"]),
     ("arilou",     "The Arilou Watchers",         "/img/arilou.jpg",          "Pale Drift", "Falayalaralfali (QS 613.4 : 590.0)",  "100% bespoke Arilou Schism, First Hush & Under-Space lore",
      ["INIT_HELLO", "ABOUT_PORTAL", "IDF_PARASITES", "BAD_NEWS_ABOUT_TPET", "GIVE_PORTAL"]),
-    ("orz",        "Orz Unmasked",                "/img/orz.jpg",             "Pale Drift", "Alpha Ephemeris (200.4 : 44.1)",      "100% bespoke Smiling Reef *parties*, Below lore & Orz Phase Key",
-     ["INIT_HELLO", "HERE_BECAUSE", "ABOUT_US_3", "GENERAL_INFO_ALLY_2", "KNOW_TOO_MUCH"]),
+    ("orz",        "The Orz",                     "/img/orz.jpg",             "Pale Drift", "Alpha Ephemeris (200.4 : 044.1)",     "100% bespoke *double camper* encounters, Below lore & Orz Phase Key",
+     ["INIT_HELLO", "HERE_BECAUSE", "ABOUT_US_3", "GENERAL_INFO_ALLY_2", "OK_TALK_ALLIANCE"]),
     ("syreen",     "Chief Vance (Echoes)",        "/img/androsynth.jpg",      "Pale Drift", "Threshold Key (74.2 : 226.8)",        "Androsynth First-Hush investigation, Fatigue Black Boxes & Abyssal Siphon",
-     ["HELLO_BEFORE_AMBUSH_1", "ABOUT_WAR", "MORE_COMFORTABLE", "SOMETHING_LIKE_THIS", "LIGHTS_OFF_BECAUSE", "SEX_GOODBYE"]),
-    ("supox",      "The Mycelid Chorus",          "/img/mycelid.jpg",         "Pale Drift", "Cunning (570.8 : 460.4)",             "100% bespoke rhyming memory-forest & Cracked Great Chime",
-     ["NEUTRAL_HOMEWORLD_HELLO_1", "BROKE_ULTRON", "TAKE_ULTRON", "ANCIENT_RHYME", "GOOD_GIVE_TO_UTWIG", "SAMATRA"]),
-    ("druuge",     "The Korrak Syndicate",        "/img/korrak.jpg",          "Pale Drift", "Beta Smiling Reef (364.1 : 251.2)",   "100% bespoke roaring scrap-lords & clean 2,500 RU Chime Sphere trade",
-     ["INITIAL_TRADE_WORLD_HELLO", "TRADE_FOR_SPHERE", "WE_SELL_FOR_CREW", "GENERAL_INFO_IN_SPACE_1", "GEN_INFO_AT_TRADE_WORLD_4"]),
-    ("utwig",      "The Veshari Bell-Makers",     "/img/veshari.jpg",         "Pale Drift", "Eta Longreach (620.8 : 422.9)",       "100% bespoke Crystal Great Chime, Resonance Masks & Harmonic Core",
+     ["HELLO_BEFORE_AMBUSH_1", "WHAT_ABOUT_DEEP_CHILDREN", "HORRIBLE_TRUTH", "MORE_COMFORTABLE", "THEN_LET_ME_TEACH"]),
+    ("supox",      "The Mycelid Chorus",          "/img/mycelid.jpg",         "Pale Drift", "Cunning (570.8 : 460.4)",             "100% bespoke rhyming memory-forest, Frost-Veil liberation & Requiems",
+     ["NEUTRAL_HOMEWORLD_HELLO_1", "WE_ARE_SUPOX", "OUR_SHIP", "YEAH_SORRY", "HAVE_4_SHIPS"]),
+    ("druuge",     "The Korrak Syndicate",        "/img/korrak.jpg",          "Pale Drift", "Beta Smiling Reef (364.1 : 251.2)",   "100% bespoke roaring scrap-lords, Section 4 audit & clean 2,500 RU Matrix trade",
+     ["INITIAL_TRADE_WORLD_HELLO", "TRADE_FOR_SPHERE", "GENERAL_INFO_IN_SPACE_1", "GEN_INFO_AT_TRADE_WORLD_4"]),
+    ("utwig",      "The Veshari Bell-Makers",     "/img/veshari.jpg",         "Pale Drift", "Eta Longreach (620.8 : 422.9)",       "100% bespoke Veshari Tuning Matrix, Grieving Elders & Harmonic Core",
      ["NEUTRAL_HOMEWORLD_HELLO_1", "ABOUT_US_1", "GLORIOUS_ULTRON", "HAPPY_DAYS", "OK_ATTACK_KOHRAH", "SAMATRA"]),
-    ("chmmr",      "The Lattice Architects",      "/img/architect.jpg",       "Pale Drift", "Delta Lattice (725.0 : 458.3)",       "100% bespoke Precursor forge, Rainbow Beacons & Tuning Matrix",
-     ["HYBRID_PROCESS", "WE_ARE_FREE", "SCARY_BUT_USEFUL", "WE_WILL_IMPROVE_BOMB", "TAKE_2_WEEKS"]),
-    ("urquan",     "The Iron Penitents",         "/img/penitent.jpg",        "Pale Drift", "Eta Ephemeris (372.1 : 261.9)",       "20,000-year Path of the Anchor cordon & Taalo absolution",
-     ["INIT_HELLO", "INIT_URQUAN_WAKE_UP", "URQUAN_STORY", "FLEE_BECAUSE", "ABOUT_US"]),
-    ("kohrah",     "The Stillness (Below)",       "/img/stillness.jpg",       "Wave 1", "Alpha Plumbline (142.5 : 540.4)",     "Voice of Below, Void-Shards & 3/6/9-star transmissions",
+    ("chmmr",      "The Lattice Architects",      "/img/architect.jpg",       "Pale Drift", "Delta Lattice (725.0 : 458.3)",       "100% bespoke Precursor forge, Twin Rainbow Beacons & non-destructive Core Fusion",
+     ["HYBRID_PROCESS", "WE_ARE_FREE", "SCARY_BUT_USEFUL", "WE_WILL_IMPROVE_BOMB", "ABOUT_SAMATRA"]),
+    ("urquan",     "The Iron Penitents",         "/img/penitent.jpg",        "Pale Drift", "Eta Ephemeris (174.0 : 042.3)",       "20,000-year Path of the Anchor cordon, Taalo absolution & Mirror Parley",
+     ["INIT_HELLO", "INIT_URQUAN_WAKE_UP", "URQUAN_STORY", "HAPPENS_NOW", "ABOUT_US"]),
+    ("kohrah",     "The Stillness (Below)",       "/img/stillness.jpg",       "Below",  "Alpha Plumbline (142.5 : 540.4)",     "Calm Voice of Below, Void-Shards & 3/6/9-star transmissions",
      ["HELLO_AND_DIE_1", "RESPONSE_TO_KEY_PHRASE", "YOU_DIE", "THEN_DIE", "BONE_PILE", "HELLO_SAMATRA"]),
-    ("talkingpet", "True Threshold Heart",        "/img/stillness.jpg",       "Climax", "Under-Space True Heart (250.0 : 880.0)", "Face-to-face philosophical parley with Below & all 4 earned endings",
+    ("talkingpet", "True Threshold Heart",        "/img/stillness.jpg",       "Climax", "True Threshold Heart (US 500.0 : 615.0)", "Face-to-face philosophical parley with Below & all 4 earned endings",
      ["HUMAN_PEP_TALK", "CYBORG_PEP_TALK", "HERE_WE_GO", "SAVING_MY_POWER", "STUPID_FOP"]),
-    ("umgah",      "Arch-Scrambler Null-Nine",    "/img/static-cultist.jpg",  "Pale Drift", "Static Cult Tower (Beta Shoalstar)", "300-year First-Hush White-Noise Lullaby & peaceful Jammer decode",
-     ["HWLD_PRE_ZOMBIE_HELLO_1", "UNKNOWN_ZOMBIE_HELLO_1", "GIVE_LIFEDATA", "TRICK_URQUAN", "FUNNY_IDEA"]),
-    ("probe",      "Corrupted Relay Drones",      "/img/relay-drone.jpg",     "Pale Drift", "Roaming HyperSpace (Pale Drift)",     "Runaway survey drones leaking Drift black-box fragments",
+    ("umgah",      "Arch-Scrambler Null-Nine",    "/img/static-cultist.jpg",  "Pale Drift", "Beta Shoalstar (879.1 : 354.1)",      "300-year First-Hush White-Noise Lullaby & peaceful Jammer decode",
+     ["HWLD_PRE_ZOMBIE_HELLO_1", "UNKNOWN_ZOMBIE_HELLO_1", "WHAT_TPET", "THEN_DIE", "GIVE_LIFEDATA", "TRICK_URQUAN"]),
+    ("probe",      "Tally-Keeper 09 (The Tally)", "/img/relay-drone.jpg",     "Pale Drift", "Five-Lamp Lanes & Epsilon Motesong",  "5,000-year Concord of Five Lamps acoustic decibel auditors & census obelisks",
      ["WE_COME_IN_PEACE_7", "NOMINAL_FUNCTION_2", "THIS_IS_PROBE_1", "PEACEFUL_MISSION_1", "HOSTILE"]),
-    ("safeones",   "Spathi Refuge Council",       "/img/clench.jpg",          "Pale Drift", "Delta Threshold (Spathi Refuge)",     "Retreat Flotilla moon bunkers, classic Spathi Eluder scouts & Stillness warning buoys",
-     ["YES_GOOD_PASSWORD", "ABOUT_HISTORY", "GENERAL_INFO_3", "HELLO_ALLIES_1", "ABOUT_PRECURSORS"]),
-    ("slylandro",  "Stone-Speaker Korrath (Taalo)", "/img/taalo-korrath.jpg", "Pale Drift", "Eta Ephemeris (372.1 : 261.9)",       "Living Taalo Enclave behind the crystal shield -> Taalo Resonance Stone (-2 Echo) & Ur-Quan Reunion",
-     ["HELLO_1", "WE_ARE_SLY", "PERSONALITY_CHANGE", "ABOUT_PRECURSORS", "ABOUT_BIOLOGY"]),
+    ("safeones",   "Spathi Refuge Council",       "/img/clench.jpg",          "Pale Drift", "Delta Threshold (620.0 : 593.5)",     "Retreat Flotilla moon bunkers, classic Spathi Eluder scouts & Stillness warning buoys",
+     ["YES_GOOD_PASSWORD", "ABOUT_HISTORY", "GENERAL_INFO_1", "HELLO_ALLIES_1", "ABOUT_PRECURSORS"]),
+    ("slylandro",  "Stone-Speaker Korrath (Taalo)", "/img/taalo-korrath.jpg", "Pale Drift", "Eta Ephemeris (174.0 : 042.3)",       "Living Taalo Enclave behind the crystal shield -> Taalo Resonance Stone (-2 Echo) & Ur-Quan Reunion",
+     ["HELLO_1", "WE_ARE_SLY", "PERSONALITY_CHANGE", "ABOUT_PRECURSORS", "ABOUT_HISTORY"]),
     ("pkunk",      "Archon Vael-Orr (Precursor)", "/img/precursor-vaelorr.jpg", "Under-Space", "Amber Sanctuary (US 500.0 : 540.0)", "The Last Living Precursor -> reveals the 250,000-year secret & unlocks THE PRECURSOR ACCORD",
      ["NEUTRAL_HOMEWORLD_HELLO_1", "ABOUT_HISTORY", "WHY_YOU_HERE", "ABOUT_FUTURE", "GIVE_HELP"]),
 ]
 
 WARP_GUIDE = [
     {"step": "Arrival",     "name": "The Lantern & Quiet Rim",         "star": "Lantern",              "coords": "503.9 : 37.3",    "qs": "456.0 : 456.0", "wave": "Lantern Core",
-     "note": "Dock at The Lantern (Planet I Moon) for Caretaker Laleel's briefing and the Arilou Drift Refinery, then visit Quiet Rim (Planet VI) for Scout Clench (Mirror Clue #1)."},
-    {"step": "Footprints",  "name": "Crashed Mirror Lander",           "star": "Beta Blueflash",       "coords": "570.4 : 97.9",    "qs": "Mirror Trail",  "wave": "Mirror Mystery",
-     "note": "Land on the stripped waystation at Beta Blueflash to find your own future Drift Lander (Mirror Clue #4) warning of the Living Taalo at Eta Ephemeris!"},
-    {"step": "Relay",       "name": "Dead Relay (Witness Log B)",      "star": "Gamma Tidepool",       "coords": "500.6 : 501.1",   "qs": "Northern Still", "wave": "Siphon Trail",
-     "note": "Recover Factor Krag's Carrier Audit Log and Witness Log B exposing the 2155 Arilou panic and Section 4 of the Rift Maintenance Accord."},
+     "note": "Dock at The Lantern (Planet I Moon) to sync your clock to AY 51725, hear Caretaker Laleel's briefing, and equip the Arilou Drift Refinery, then visit Quiet Rim (Planet VI) for Scout Clench (Mirror Clue #1)."},
+    {"step": "Footprints",  "name": "Crashed Mirror Lander",           "star": "Beta Blueflash",       "coords": "450.0 : 200.0",   "qs": "Mirror Trail",  "wave": "Mirror Mystery",
+     "note": "Land on the stripped waystation at Beta Blueflash to find your own future Drift Lander (Mirror Clue #4) pointing toward the Living Taalo at Eta Ephemeris!"},
+    {"step": "Relay",       "name": "Dead Relay (Fatigue Black Box 2)", "star": "Gamma Tidepool",      "coords": "500.6 : 501.1",   "qs": "Northern Still", "wave": "Siphon Trail",
+     "note": "Recover the dual-feed Fatigue Black Box exposing the post-Sa-Matra Arilou panic alongside Factor Krag's Section 4 Rift Maintenance Accord."},
     {"step": "Foundry",     "name": "Factor Krag (Korrak Furnace)",    "star": "Beta Smiling Reef",    "coords": "364.1 : 251.2",   "qs": "530.0 : 528.0", "wave": "Siphon Trail",
-     "note": "Confront Krag (Mirror Clue #2: future repair invoice!) — choose the Peace Path (decode or disable the Beta Shoalstar Jammer) or strike a 2,500 RU deal."},
-    {"step": "Jammer",      "name": "Static Cultist Hijack Jammer",    "star": "Beta Shoalstar",       "coords": "879.1 : 354.1",   "qs": "Peace Path",    "wave": "Siphon Trail",
-     "note": "Peacefully decode the jammer carrier to uncover the Static Cult's century-old lullaby, or clear their Relay Drones to recover the Veshari Tuning Matrix."},
+     "note": "Confront Krag (Mirror Clue #2: future repair invoice!) — choose the Peace Path (decode or disable the Beta Shoalstar Jammer) or buy the Veshari Tuning Matrix for 2,500 RU."},
+    {"step": "Jammer",      "name": "Arch-Scrambler Null-Nine's Abbey", "star": "Beta Shoalstar",      "coords": "879.1 : 354.1",   "qs": "Peace Path",    "wave": "Siphon Trail",
+     "note": "Peacefully decode Null-Nine's jammer carrier to uncover the Static Cult's three-century First-Hush White-Noise Lullaby and recover the Veshari Tuning Matrix intact."},
     {"step": "Bell-Spire",  "name": "Veshari Bell-Spire (Harmonic Core)", "star": "Eta Longreach",     "coords": "620.8 : 422.9",   "qs": "472.0 : 506.0", "wave": "Siphon Trail",
-     "note": "Deliver the intact Veshari Tuning Matrix to Cantor Sola (Mirror Clue #3: future harmonic echo) -> immediate Harmonic Core transfer aboard Vanguard Mk II!"},
-    {"step": "Living Taalo", "name": "Stone-Speaker Korrath & Orz Door", "star": "Eta & Alpha Ephemeris", "coords": "174.0:42.3 · 200.4:44.1", "qs": "450.0 : 520.0", "wave": "Taalo Enclave",
-     "note": "Orbit Eta Ephemeris main planet to hail Stone-Speaker Korrath of the Living Taalo Enclave -> Taalo Resonance Stone (-2 Echo, +1,500 RU), Ur-Quan Reunion key, and Under-Space coords 500.0 : 540.0!"},
+     "note": "Deliver the intact Veshari Tuning Matrix to Cantor Sola (Mirror Clue #3: out-of-phase bell chord) -> immediate Harmonic Core transfer aboard your flagship!"},
+    {"step": "Living Taalo", "name": "Stone-Speaker Korrath & Orz Key", "star": "Eta & Alpha Ephemeris", "coords": "174.0:042.3 · 200.4:044.1", "qs": "450.0 : 520.0", "wave": "Taalo & Orz",
+     "note": "Orbit Eta Ephemeris I to hail Stone-Speaker Korrath -> Taalo Resonance Stone (-2 Echo, +1,500 RU) & Phase Lens on Moon II-c; ally the Orz at Alpha Ephemeris for the Orz Phase Key!"},
     {"step": "Reunion",     "name": "20,000-Year Taalo-Ur-Quan Reunion", "star": "Epsilon Stingveil",  "coords": "629.1 : 220.8",   "qs": "Optional Peace", "wave": "Iron Penitents",
-     "note": "Show the Taalo Resonance Stone to Warden Kael -> ends 20,000 years of penance peacefully, lifts cordon, allies Ur-Quan, awards +3,000 RU & 2 Anchorite escorts!"},
-    {"step": "Echo Vault",  "name": "Archivist Vance (Abyssal Siphon)", "star": "Threshold Key",       "coords": "74.2 : 226.8",    "qs": "488.0 : 482.0", "wave": "The Abyss",
-     "note": "Bring 2+ Fatigue Black Boxes + Orz Phase Membrane -> forge the ABYSSAL SIPHON (Portal Spawner 2)!"},
+     "note": "Show the Taalo Resonance Stone to Warden Kael -> ends 20,000 Earth years of penance peacefully, lifts cordon, allies Ur-Quan, awards +3,000 RU & 2 Anchorite escorts!"},
+    {"step": "Echo Vault",  "name": "Chief Vance (Abyssal Siphon)",    "star": "Threshold Key",        "coords": "74.2 : 226.8",    "qs": "488.0 : 482.0", "wave": "The Abyss",
+     "note": "Bring 2+ conflicting Fatigue Black Boxes + Orz Phase Key, Taalo Stone, or Phase Lens -> forge the ABYSSAL SIPHON in Faraday Chamber Zero!"},
     {"step": "Lattice",     "name": "Twin Beacons -> Lattice Forge",   "star": "Delta Lattice",        "coords": "725.0 : 458.3",   "qs": "476.0 : 468.0", "wave": "Lattice Forge",
-     "note": "Orbit ANY 2 Precursor Rainbow Beacon Worlds -> Lattice Architects awaken automatically at Delta Lattice and fuse your Harmonic Core!"},
-    {"step": "Mirage",      "name": "Mirror Vanguard Paradox",         "star": "Alpha Plumbline",      "coords": "142.5 : 540.4",   "qs": "508.0 : 454.0", "wave": "Shadow Mirage",
-     "note": "Approach with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone -> calm parley with your rejected timeline and synchronize timelines to recruit Mirror Vanguard (+2,500 RU & Wingman)!"},
+     "note": "Orbit ANY 2 Precursor Rainbow Beacon Worlds -> Lattice Architects awaken automatically at Delta Lattice and fuse the Harmonic Core non-destructively into your forward spine!"},
+    {"step": "Mirage",      "name": "Mirror Flagship Paradox",         "star": "Alpha Plumbline",      "coords": "142.5 : 540.4",   "qs": "508.0 : 454.0", "wave": "Shadow Mirage",
+     "note": "Approach with Echo <= 3, >= 1 Mirror Clue, or the Taalo Stone -> calm parley with your future self, fix the Under-Space bearing (500.0 : 540.0), and recruit your Phase-Silver Mirror Wingman!"},
     {"step": "Precursor",   "name": "Archon Vael-Orr (Last Precursor)", "star": "Amber Sanctuary (US)", "coords": "US 500.0 : 540.0", "qs": "Under-Space",  "wave": "Last Builder",
-     "note": "Inside Under-Space: visit Node 7 Amber Sanctuary to meet the Last Living Precursor (+4,000 RU, full crew & fuel) and unlock the 4th Secret Finale!"},
+     "note": "Inside Under-Space: visit Node 7 Amber Sanctuary to meet the Last Living Precursor (+25% fuel, +15 crew, +1,500 RU), shape the Final Stillness Chord, and unlock THE PRECURSOR ACCORD!"},
     {"step": "Finale",      "name": "THE TRUE THRESHOLD HEART",        "star": "Under-Space Core",     "coords": "US 500.0 : 615.0", "qs": "Needs 3/3 Tethers", "wave": "4 Endings",
-     "note": "Shatter Abyssal Tethers Alpha, Beta, and Gamma, then choose Laleel's Seal, Krag's Bleed-Off, Static Lullaby, or THE PRECURSOR ACCORD!"},
+     "note": "Shatter Abyssal Tethers Alpha, Beta, and Gamma, parley face-to-face with The Voice of the Stillness, and choose Laleel's Seal, Krag's Bleed-Off, Static Lullaby, or THE PRECURSOR ACCORD!"},
 ]
 
 
@@ -159,6 +214,7 @@ def build_reader_json():
         wave16_echoes,
         wave17_cryptic_voices,
         wave18_v029_polish,
+        wave19_v031_story_coherence,
     )
 
     dict_lookup = {
@@ -201,6 +257,7 @@ def build_reader_json():
         "probe": "PROBE_OVERRIDES",
         "slylandro": "SLYLANDRO_OVERRIDES",
         "pkunk": "PKUNK_OVERRIDES",
+        "safeones": "SAFEONES_OVERRIDES",
     }
 
     factions = []
@@ -220,6 +277,7 @@ def build_reader_json():
                 wave16_echoes.WAVE16_DIALOGUE_OVERLAYS,
                 wave17_cryptic_voices.WAVE17_DIALOGUE_OVERLAYS,
                 wave18_v029_polish.WAVE18_DIALOGUE_OVERLAYS,
+                wave19_v031_story_coherence.WAVE19_DIALOGUE_OVERLAYS,
             ):
                 if ov_key in ov_dict:
                     bkeys |= set(ov_dict[ov_key].keys())
@@ -262,14 +320,14 @@ def build_reader_json():
             })
 
     cutscene_specs = [
-        ("intro",            "Opening — The Pale Door & the Crateris Rift (~42s)",   "base/cutscene/intro/intro.txt",              "Opening",        "/img/cutscene-intro-samatra.jpg"),
-        ("interlude1",       "Telepathic Whisper — Caretaker Laleel's Farewell",     "base/cutscene/interludes/interlude1.txt",    "Departure",      "/img/cutscene-stillness.jpg"),
-        ("interlude2",       "The Dead Relay — Krag's Audit & The Cutout",           "base/cutscene/interludes/interlude2.txt",    "Siphon Trail",   "/img/cutscene-anchors.jpg"),
+        ("intro",            "Opening — The Pale Door & the Crateris Rift (~76s)",   "base/cutscene/intro/intro.txt",              "Opening",        "/img/cutscene-intro-samatra.jpg"),
+        ("interlude1",       "First Jump — Caretaker Laleel's Telepathic Whisper",   "base/cutscene/interludes/interlude1.txt",    "Departure",      "/img/cutscene-stillness.jpg"),
+        ("interlude2",       "The Siphon Dispute — Krag's Pressure & Cult Static",   "base/cutscene/interludes/interlude2.txt",    "Siphon Trail",   "/img/cutscene-anchors.jpg"),
         ("interlude3",       "The Amber Graveyard — Below QuasiSpace",               "base/cutscene/interludes/interlude3.txt",    "Deep Reveal",    "/img/cutscene-intro-realms.jpg"),
-        ("interlude4",       "The Shadow Mirage — Your Mirror Flagship",             "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
-        ("interlude5",       "Descent into Under-Space — Silence the Core",          "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
+        ("interlude4",       "Alpha Plumbline — Your Mirror Flagship",               "base/cutscene/interludes/interlude4.txt",    "Late Twist",     "/img/cutscene-threshold.jpg"),
+        ("interlude5",       "Descent into Under-Space — Toward the True Heart",     "base/cutscene/interludes/interlude5.txt",    "Finale Intro",   "/img/cutscene-underspace.jpg"),
         ("ending_laleel",    "Ending — Laleel's Seal (Safe, Trapped)",               "base/cutscene/ending/ending_laleel.txt",     "Ending A",       "/img/ending-laleel.jpg"),
-        ("ending_krag",      "Ending — Krag's Bleed-Off (Open Trade Route)",         "base/cutscene/ending/ending_krag.txt",       "Ending B",       "/img/ending-krag.jpg"),
+        ("ending_krag",      "Ending — Krag's Bleed-Off (Open Trade Bridge)",        "base/cutscene/ending/ending_krag.txt",       "Ending B",       "/img/ending-krag.jpg"),
         ("ending_static",    "Ending — Static Cult's Lullaby (Quiet Truce)",         "base/cutscene/ending/ending_static.txt",     "Ending C",       "/img/ending-static.jpg"),
         ("ending_precursor", "Secret Ending — The Precursor Accord (Two Realms Healed)", "base/cutscene/ending/ending_precursor.txt", "Ending D (Secret)", "/img/ending-precursor.jpg"),
         ("final",            "Victory — Default Chronicle Slide Show",               "base/cutscene/ending/final.txt",             "Chronicle",      "/img/cutscene-ending.jpg"),

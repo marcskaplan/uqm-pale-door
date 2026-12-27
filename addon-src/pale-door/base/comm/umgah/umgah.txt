@@ -44,9 +44,9 @@ and you are broadcasting coherent grammar twelve decibels over legal snow!
 Submit three blank forms, misfile a verb, and lower your reactor voice!
 
 #(UNKNOWN_ZOMBIE_HELLO_2)	umgah-009.ogg
-SHHH--! Earth, Arilou, Chmmr -- all of you chatter like starving crows
-over an open cellar grate! Meaning is a parasite, Captain. That is why
-our holy dishes flood the Pale Drift with blessed, un-indexed snow.
+SHHH--! Earth, Arilou, Lattice Architects -- all of you chatter like starving crows over an open cellar
+grate! Meaning is a parasite, Captain. That is why our holy dishes flood the Pale Drift with blessed,
+un-indexed snow.
 
 #(UNKNOWN_ZOMBIE_HELLO_3)	umgah-010.ogg
 KZZZT-- STOP TRANSMITTING CLEAN SYNTAX! Every crisp sentence beamed across HyperSpace rings like brass
@@ -112,17 +112,12 @@ Zoom! Zoom! Full thrusters to <% comm.getStarName("Beta Shoalstar", "talking pet
 Your heroic Static Cult reward is waiting at the tower!
 
 #(POST_ZOMBIE_HWLD_HELLO)	umgah-026.ogg
-KZZZ--! OUR LULLABY DISH JUST BLEW WIDE OPEN! Fine, loud hero -- the
-intact Veshari Tuning Matrix just ejected into your tractor beam, and
-Krag's foundry is off our line! Just remember what our last tape showed
-before it snapped: our static worked for a hundred years... until
-<% state.sis.getShipName() %> rang through the Pale Door. Bring that
-Matrix to Cantor Sola -- and pray your loud hull doesn't wake the amber
-graveyard!
-Trader Krell tells half the Drift we are a Korrak shell company; Cantor Sola calls us vandals.
-Let them talk -- so long as they talk softly.
-You chose to decode our Lullaby instead of shattering our tower, Captain.
-Perhaps one Orion-Arm crew finally hears the fear beneath our static.
+KZZZ--! Hear our carrier clearly now, Captain: the Veshari Tuning Matrix is yours, and Factor Krag's
+foundry pressure stays balanced on our sub-band!
+Remember what our oldest tape recorded three centuries ago when the First Hush dimmed fourteen suns: soft
+snow kept this rim alive long before <% state.sis.getShipName() %> crossed the Pale Door.
+Trader Krell calls us a tax front and Cantor Sola calls us vandals --
+let them talk, so long as they talk softly!
 
 #(owe_me_big_time)
 You bet you owe me -- your brainwashed drones nearly peeled my paint!
@@ -313,10 +308,9 @@ address straight down into the amber graveyard!
 We came to fix the Pale Door, not pick a fight with radio monks.
 
 #(GOOD_FOR_YOU_2)	umgah-050.ogg
-Every 'peaceful' Arilou, Chmmr, and human talks too loudly! You think
-you're rescuing the Drift, yet <% state.sis.getShipName() %> is the loudest
-lighthouse bell on this side of the galaxy! Listen to our Jammer carrier
-closely before you fire a single shot!
+Every 'peaceful' Arilou, Lattice Architect, and human talks too loudly!
+You think you are rescuing the Drift, yet <% state.sis.getShipName() %> is the loudest lighthouse bell on this side of the
+galaxy! Listen to our Jammer carrier closely before you fire!
 
 #(know_any_jokes)
 Wait -- why are you broadcasting badly mistranslated poems and blank forms?

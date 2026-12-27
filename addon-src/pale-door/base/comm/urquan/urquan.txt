@@ -9,8 +9,8 @@ Hold fire... my carapace rings clear... speak, Precursor heir!
 
 #(INIT_URQUAN_WAKE_UP)	urquan-002.ogg
 Stand down all lances! Look at <% state.sis.getShipName() %> 's thruster wake --
-your bridge just snapped out of a deep-band static trance right across our bow!
-For twenty thousand Earth years we have guarded Eta Ephemeris against every snare of Below.
+your bridge just snapped out of a deep-band frost trance right across our bow!
+For twenty thousand Earth years we have guarded Eta Ephemeris against every undertow of Below.
 Report your mind's condition at once, Captain!
 
 #(where_am_i)
@@ -43,30 +43,30 @@ one of my own juniors broke ranks to tow three Choir-Refugee barges out of the l
 his court-martial beneath basalt surveys.
 
 #(compulsion)
-Wait... I think my mind was hijacked by some kind of psychic compulsion!
+Wait... an eerie sub-harmonic whisper pulled our helm straight through the frost!
 
 #(WHAT_COMPULSION)	urquan-006.ogg
-Psychic compulsion?! Do not use that word lightly before an Ur-Quan bridge, human!
+Sub-harmonic frost-pull?! Do not speak lightly of mind-undertows before an Ur-Quan bridge, human!
 The Veshari Cantors already slander our dreadnoughts as melted Five-Lamp bell-towers, and Factor Krag's
-Korrak tugs reek of old Druuge profiteers -- yet if an active mind- snare is broadcasting from the outer
-ruins alongside the Stillness, every sentinel on this cordon must know what touched your helm!
+Korrak tugs reek of old Druuge profiteers -- yet if Below is projecting active sleep-currents across the
+outer lanes, every sentinel on this cordon must know what brushed your helm!
 
 #(wascally_little_guy)
-It was a creepy little creature hiding out in the static-cult ruins!
+It felt like a cold amber current leaking up from beneath QuasiSpace itself!
 
 #(WHAT_IT_LOOK_LIKE)	urquan-007.ogg
-DESCRIBE THE THING! EVERY DETAIL!
+DESCRIBE THE SIGNAL! EVERY HARMONIC!
 
 #(terran_amphibian)
-Like a bloated, whispering amphibian with eyes full of old static.
+Like mirror-flat glass humming a painless lullaby across every dead channel.
 
 #(talking_pet_on_steroids)
-Like an Ur-Quan Talking Pet -- except its mind-voice hit like a sledgehammer!
+Like an undertow promising all grief stops the moment we cut our engines.
 
 #(BAD_NEWS)	urquan-008.ogg
-A waking psychic predator broadcasting through the outer static while the Stillness rises Below?!
-That is the blackest omen in twenty thousand years! Human --
-you have done the Iron Penitents a grave service by reporting this snare.
+An active Stillness sleep-current rising across the outer lanes while our cordon stands watch?!
+That is the coldest omen since the First Hush! Human --
+you have done the Iron Penitents a grave service by reporting this undertow.
 Clear our perimeter at once while we double the bronze watch!
 
 #(turd_and_toad)
@@ -79,19 +79,18 @@ Your human metaphors are gibberish! Give me tactical facts!
 Something took over my bridge -- pure alien mind control!
 
 #(WHAT_FELT_LIKE)	urquan-010.ogg
-Alien mind-lock overriding your own hands... I press a sliver of Eta Ephemeris basalt inside my gauntlet
+An alien hush tugging at your own hands... I press a sliver of Eta Ephemeris basalt inside my gauntlet
 whenever that memory stirs. Remembering Dnyarri compulsion is why we refused both Kzer-Za chains and
-Kohr-Ah slaughter to stand this twenty-thousand-year watch.
-Tell me exactly how that presence seized your crew!
+Kohr-Ah slaughter to stand this twenty-thousand-year watch. Tell me how that undertow touched your crew!
 
 #(possessed_by_devil)
 Like being possessed by a demon wearing my own voice.
 
 #(STUPID_DEVIL)	urquan-011.ogg
-A voice wearing your own command tone is no superstition --
+A current wearing your own command tone is no superstition --
 even Scout Clench at Quiet Rim, who transmits ten pages of panicked excuses whenever our running lamps
-blink, knows the difference between fear and hijacked thrusters.
-Speak plainly: what did that compulsion feel like inside your bridge?
+blink, knows the difference between fear and phase-lagged thrusters.
+Speak plainly: what did that frost-undertow feel like inside your bridge?
 
 #(falling_asleep)
 Like sliding into a cold, numb sleep while someone else steered my hands.
@@ -136,7 +135,7 @@ greatest sin. Present the Taalo Resonance Stone, withdraw on silent engines -- o
 Uh oh. Wrong cordon again.
 
 #(NO_UH_OH)	urquan-017.ogg
-Save the Sheepish routine for Caretaker Laleel at The Lantern, Captain.
+Save the sheepish routine for Caretaker Laleel at The Lantern, Captain.
 We watched Arilou skiffs slipping through QuasiSpace seams millennia before the Concord of Five Lamps lit
 its first tower, yet Laleel never warned our cordon when the outer Pale Door hinge cracked.
 Turn your prow clear of our perimeter unless you carry living Taalo proof!
@@ -288,20 +287,21 @@ they are cold vessels shaped by the Stillness Below to hush every loud mind into
 Wait -- listen to me! We're allies against the Voice of Below!
 
 #(GENERAL_INFO_2)	urquan-040.ogg
-Guard the Harmonic Core well, Captain. Only the Lattice Architects can fuse it into your Precursor hull.
+Hold low reactor harmonics along our perimeter, Captain. Loud Precursor drives draw cold eyes from Below.
 
 #(whats_up_3)
 Hello?! Warden?! Stop quoting doctrine and scan our Precursor hull!
 
 #(GENERAL_INFO_3)	urquan-041.ogg
-Our fallen sister-ship left an intact Anchor Core in the Drift --
-deliver it through QuasiSpace to the Arilou Watchers!
+One of our sister dreadnoughts fell fighting a Void-Shard out near Epsilon Stingveil --
+tread respectfully if your surveys cross her hull.
 
 #(whats_up_4)
 You're as stubborn as the Ur-Quan back in Orion, aren't you?
 
 #(GENERAL_INFO_4)	urquan-042.ogg
-Should you break the Threshold, human, our long vigil will end -- and the Iron Penitents will know peace.
+Twenty thousand Earth years we have stood this bronze watch over Eta Ephemeris.
+Only living Taalo harmony can lift our quarantine.
 
 #(OUT_TAKES) urquan-043.ogg
 Twenty thousand Earth years of iron penance have ended at last, Captain of

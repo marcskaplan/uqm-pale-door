@@ -92,7 +92,7 @@ We have the Precursor Harmonic Core from the Veshari! Can it seal the Threshold?
 #(ABOUT_BOMB)	chmmr-011.ogg
 Bring us the Veshari Harmonic Core from Bell-Spire.
 Once our stasis shell opens, our forge will weld the Fused Harmonic Core directly into <% state.sis.getShipName() %> 's
-forward spine -- and re-knit your hull's Precursor conduits for Under-Space pressure!
+forward spine -- preserving your landers, cargo bays, and aft Precursor modules intact!
 
 #(what_about_sun_device)
 We synced Twin Precursor Rainbow Beacons! Ready to awaken your forge?

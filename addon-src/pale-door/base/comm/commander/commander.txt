@@ -59,7 +59,7 @@ The Lantern Accord. A welcoming name for travelers lost on this side of the rift
 The Resonance Fleet. Let's hope the neighbors appreciate a bold tune when you hail them!
 
 #(OK_THE_NAME_IS_EMPIRE) commander-015.ogg
-The Drift <% state.sis.getShipName() %>! Bold, noisy, and impossible to forget. That will certainly turn heads out here.
+The Drift Armada! Bold, *noisy*, and impossible to forget. That will certainly turn heads out here.
 
 #(FUEL_UP0) commander-016.ogg
 Drawing your isotope canisters into The Lantern's siphon coils now... easy, easy...

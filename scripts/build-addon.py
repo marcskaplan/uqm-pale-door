@@ -90,7 +90,7 @@ FALLBACK_REPLACEMENTS = [
     (r"\bSUPOX\b", "MYCELID"),
     (r"\bSyreen\b", "Androsynth Echoes"),
     (r"\bSYREEN\b", "ANDROSYNTH ECHOES"),
-    (r"\bTalana\b", "Archivist Vance"),
+    (r"\bTalana\b", "Chief Vance"),
     (r"\bSyra\b", "Echo Vault"),
     (r"\bKohr-Ah\b", "Stillness"),
     (r"\bKOHR-AH\b", "STILLNESS"),
@@ -113,7 +113,7 @@ FALLBACK_REPLACEMENTS = [
     (r"\bClear Spindle\b", "Crystal Spindle"),
     (r"\bAqua Helix\b", "Resonance Helix"),
     (r"\bUtwig Bomb\b", "Harmonic Core"),
-    (r"\bTaalo Shield\b", "Orz Phase Membrane"),
+    (r"\bTaalo Shield\b", "Orz Phase Key"),
     (r"\bPortal Spawner\b", "Pale Door Key"),
     (r"\bWarp Pod\b", "Anchor Core"),
     (r"\bTalking Pet\b", "Echo Translator"),
@@ -693,6 +693,8 @@ def build_dialogues(z: zipfile.ZipFile):
                 ("base/comm/syreen/syreen.txt", "HELLO_AFTER_AMBUSH_1"),
                 ("base/comm/syreen/syreen.txt", "OK_REPEAT_PLAN"),
                 ("base/comm/chmmr/chmmr.txt", "DANGER_TO_US"),
+                ("base/comm/utwig/utwig.txt", "ABOUT_URQUAN_1"),
+                ("base/comm/safeones/safeones.txt", "ABOUT_HIERARCHY"),
             }
             if (
                 rel_path != "base/comm/melnorme/melnorme.txt"

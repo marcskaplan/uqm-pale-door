@@ -86,7 +86,7 @@ WAVE19_INTERLUDES = [
                 "heading": "THE SIPHON DISPUTE:\nPRESSURE AND STATIC",
                 "beats": [
                     ("No simple villain runs this rim.\nFactor Krag's frantic Section 4\nledgers tell a starker truth:", 3800),
-                    ("Shutting the Abyssal Siphon cold\nwould crush forty frontier stars\nunder raw dimensional shear...", 3800),
+                    ("Shutting Krag's pressure siphon\ncold would crush forty frontier\nstars under dimensional shear...", 3800),
                 ],
             },
             {
@@ -177,8 +177,8 @@ WAVE19_INTERLUDES = [
                 "frame": 8,
                 "tfc": "FCA030",
                 "beats": [
-                    ("Seek Archon Vael-Orr's sanctuary,\nsever the three Abyssal Tethers,\nand face the Voice in the Heart:", 3800),
-                    ("Lock Laleel's Seal, vent Krag's\nBridge, sing the Cult's Lullaby --\nor forge the Precursor Accord.", 4000),
+                    ("Seek the sanctuary deep in amber,\nsever the three Abyssal Tethers,\nand face the Voice in the Heart --", 3800),
+                    ("where every bond, song, and mercy\nyou carried across the Pale Drift\nwill shape how both skies heal.", 4000),
                 ],
             },
         ],
@@ -220,15 +220,15 @@ WAVE19_LANDER_OVERLAYS: dict[str, list[str]] = {
         "FROM OUR HULL. THEIR LULLABY ACTUALLY WORKS.'",
         "ANCHOR CORE & RECORDER SECURED:\n"
         "Your lander hoists both the intact Precursor-forged Anchor Core and the\n"
-        "neutronium flight recorder aboard. Neither warden, broker, nor monk holds\n"
-        "the whole truth alone -- Echo Vault and Falayalaralfali will want both.",
+        "neutronium flight recorder aboard. Chief Vance at Echo Vault will want to\n"
+        "cross-check this flight recorder, while Falayalaralfali seeks the Core.",
     ],
     "base/lander/energy/taalodevice.txt": [
         "TAALO-PRECURSOR PHASE LENS:\n"
-        "Beneath the cleared Iron Penitent watch-moon rests afaceted basalt-crystal\n"
+        "Beneath the cleared Iron Penitent watch-moon rests a faceted basalt-crystal\n"
         "Phase Lens left behind twenty millennia ago when the Living Taalo Ark\n"
-        "slipped into Eta Ephemeris. Its calm harmonic lattice steadies dimensional\n"
-        "shear, giving Chief Vance the exact phase anchor needed for Under-Space.",
+        "slipped into Eta Ephemeris. Serving alongside Korrath's Resonance Stone\n"
+        "or the Orz Phase Key, it gives Chief Vance a clean phase anchor for Below.",
     ],
     "base/lander/energy/sundevice.txt": [
         "ABYSSAL SIPHON PROJECTOR:\n"
@@ -325,6 +325,10 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "on the doorstep, Captain. Gather a little radioactive ore from the inner worlds "
             "of Lantern and bring your cracked hull home to the dock."
         ),
+        "OK_THE_NAME_IS_EMPIRE": (
+            "The Drift Armada! Bold, *noisy*, and impossible to forget. That will certainly turn "
+            "heads out here."
+        ),
     },
 
     # =========================================================================
@@ -392,6 +396,20 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     # 3. ARILOU WATCHERS — QUASISPACE (arilou.txt)
     # =========================================================================
     "ARILOU_OVERRIDES": {
+        "UMGAH_UNDER_COMPULSION": (
+            "Our scouts hear curtains of *white snow* hissing near "
+            "<% comm.getStarName(\"Beta Shoalstar\", \"talking pet\") %>. "
+            "Frightened mortals hide beneath that *hiss* so the *downstairs* cannot count their heartbeats."
+        ),
+        "CLEVER_HUMAN": (
+            "Magnificent! Un-dimmed *Precursor* alloy -- still humming with old *hinge* memory! "
+            "Our *eddy* steadies already, bright spark. Hold still while our looms attune your coils "
+            "to the *between*..."
+        ),
+        "GOT_PART_YET_1": (
+            "Have you recovered an intact *Precursor* drive core from the outer rim wreckage, Captain? "
+            "Bring it here through *QuasiSpace* and our looms can steady our eddy and tune your *key*."
+        ),
         "tell_arilou_about_tpet": (
             "We visited Beta Shoalstar -- Arch-Scrambler Null-Nine's Static Cultists are blanketing whole sectors in white noise!"
         ),
@@ -458,7 +476,7 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "ABOUT_BOMB": (
             "Bring us the Veshari Harmonic Core from Bell-Spire. Once our stasis shell opens, our "
             "forge will weld the Fused Harmonic Core directly into <% state.sis.getShipName() %>'s "
-            "forward spine -- and re-knit your hull's Precursor conduits for Under-Space pressure!"
+            "forward spine -- preserving your landers, cargo bays, and aft Precursor modules intact!"
         ),
         "ABOUT_SAMATRA": (
             "Heed our deepest crystal reading, Captain: the dark spire orbiting Alpha Plumbline is "
@@ -491,8 +509,8 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         ),
         "INIT_URQUAN_WAKE_UP": (
             "Stand down all lances! Look at <% state.sis.getShipName() %>'s thruster wake -- "
-            "your bridge just snapped out of a deep-band static trance right across our bow! "
-            "For twenty thousand Earth years we have guarded Eta Ephemeris against every snare "
+            "your bridge just snapped out of a deep-band frost trance right across our bow! "
+            "For twenty thousand Earth years we have guarded Eta Ephemeris against every undertow "
             "of Below. Report your mind's condition at once, Captain!"
         ),
         "YOU_ARE_HERE": (
@@ -515,27 +533,32 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "temporal chill -- one of my own juniors broke ranks to tow three Choir-Refugee barges "
             "out of the lag, and I quietly buried his court-martial beneath basalt surveys."
         ),
+        "compulsion": "Wait... an eerie sub-harmonic whisper pulled our helm straight through the frost!",
         "WHAT_COMPULSION": (
-            "Psychic compulsion?! Do not use that word lightly before an Ur-Quan bridge, human! "
-            "The Veshari Cantors already slander our dreadnoughts as melted Five-Lamp bell-towers, "
-            "and Factor Krag's Korrak tugs reek of old Druuge profiteers -- yet if an active "
-            "mind- snare is broadcasting from the outer ruins alongside the Stillness, every "
-            "sentinel on this cordon must know what touched your helm!"
+            "Sub-harmonic frost-pull?! Do not speak lightly of mind-undertows before an Ur-Quan "
+            "bridge, human! The Veshari Cantors already slander our dreadnoughts as melted Five-Lamp "
+            "bell-towers, and Factor Krag's Korrak tugs reek of old Druuge profiteers -- yet if "
+            "Below is projecting active sleep-currents across the outer lanes, every sentinel on "
+            "this cordon must know what brushed your helm!"
         ),
+        "wascally_little_guy": "It felt like a cold amber current leaking up from beneath QuasiSpace itself!",
+        "WHAT_IT_LOOK_LIKE": "DESCRIBE THE SIGNAL! EVERY HARMONIC!",
+        "terran_amphibian": "Like mirror-flat glass humming a painless lullaby across every dead channel.",
+        "talking_pet_on_steroids": "Like an undertow promising all grief stops the moment we cut our engines.",
         "WHAT_FELT_LIKE": (
-            "Alien mind-lock overriding your own hands... I press a sliver of Eta Ephemeris basalt "
+            "An alien hush tugging at your own hands... I press a sliver of Eta Ephemeris basalt "
             "inside my gauntlet whenever that memory stirs. Remembering Dnyarri compulsion is why "
             "we refused both Kzer-Za chains and Kohr-Ah slaughter to stand this twenty-thousand-year "
-            "watch. Tell me exactly how that presence seized your crew!"
+            "watch. Tell me how that undertow touched your crew!"
         ),
         "STUPID_DEVIL": (
-            "A voice wearing your own command tone is no superstition -- even Scout Clench at "
+            "A current wearing your own command tone is no superstition -- even Scout Clench at "
             "Quiet Rim, who transmits ten pages of panicked excuses whenever our running lamps "
-            "blink, knows the difference between fear and hijacked thrusters. Speak plainly: "
-            "what did that compulsion feel like inside your bridge?"
+            "blink, knows the difference between fear and phase-lagged thrusters. Speak plainly: "
+            "what did that frost-undertow feel like inside your bridge?"
         ),
         "NO_UH_OH": (
-            "Save the Sheepish routine for Caretaker Laleel at The Lantern, Captain. We watched "
+            "Save the sheepish routine for Caretaker Laleel at The Lantern, Captain. We watched "
             "Arilou skiffs slipping through QuasiSpace seams millennia before the Concord of Five "
             "Lamps lit its first tower, yet Laleel never warned our cordon when the outer Pale Door "
             "hinge cracked. Turn your prow clear of our perimeter unless you carry living Taalo proof!"
@@ -546,10 +569,10 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "not a supergiant bazaar. Withdraw unless you bear the Taalo Resonance Stone!"
         ),
         "BAD_NEWS": (
-            "A waking psychic predator broadcasting through the outer static while the Stillness "
-            "rises Below?! That is the blackest omen in twenty thousand years! Human -- you have "
-            "done the Iron Penitents a grave service by reporting this snare. Clear our perimeter "
-            "at once while we double the bronze watch!"
+            "An active Stillness sleep-current rising across the outer lanes while our cordon stands "
+            "watch?! That is the coldest omen since the First Hush! Human -- you have done the Iron "
+            "Penitents a grave service by reporting this undertow. Clear our perimeter at once while "
+            "we double the bronze watch!"
         ),
         "CAUGHT_YA": (
             "SO -- WE TRACED YOUR HYPERWAVE WAKE BACK TO THIS OUTER RELAY! "
@@ -569,6 +592,18 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "GENERAL_INFO_1": (
             "The obsidian Void-Shards are no kin to our Third Doctrine -- they are cold vessels "
             "shaped by the Stillness Below to hush every loud mind into glass."
+        ),
+        "GENERAL_INFO_2": (
+            "Hold low reactor harmonics along our perimeter, Captain. Loud Precursor drives draw "
+            "cold eyes from Below."
+        ),
+        "GENERAL_INFO_3": (
+            "One of our sister dreadnoughts fell fighting a Void-Shard out near Epsilon Stingveil "
+            "-- tread respectfully if your surveys cross her hull."
+        ),
+        "GENERAL_INFO_4": (
+            "Twenty thousand Earth years we have stood this bronze watch over Eta Ephemeris. "
+            "Only living Taalo harmony can lift our quarantine."
         ),
         "HAPPENS_NOW": (
             "Alpha Plumbline sits directly above the Pale Door's upper hinge -- that's why my failed "
@@ -604,13 +639,27 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         "WHAT_ABOUT_DEEP_CHILDREN": (
             "More than Caretaker Laleel ever printed in her Lantern welcome notes, Captain. During "
             "the First Hush three centuries ago, our crews salvaged a black box from a crashed "
-            "Arilou watch-skiff near Brightdoor. Its logs proved the Watchers knew about Under-Space "
-            "and Archon Vael-Orr all along -- and proved they detected the First-Hush surge weeks "
+            "Arilou watch-skiff near Brightdoor. Its logs proved the Watchers knew what slept "
+            "beneath QuasiSpace all along -- and proved they detected the First-Hush surge weeks "
             "early yet chose NOT to warn fourteen frontier stars, terrified a noisy evacuation "
             "would wake even more of Below."
         ),
+        "DONT_KNOW_HOW": (
+            "We called our first colony First Haven -- a temperate ocean world three jumps out. "
+            "For twelve years our exiled Androsynth researchers rebuilt under an open sky and "
+            "believed we had finally outrun our ghosts. Then the First Hush rolled up from beneath "
+            "QuasiSpace: the sun dimmed to dull ash in an afternoon, the oceans flash-froze around "
+            "our piers, and only our orbital survey crews and lead-clad sleeper Ark escaped to Echo Vault."
+        ),
+        "MUST_ACT": (
+            "Our Faraday analyzer confirmed it, Captain: those black-box shear curves match First "
+            "Haven's final telemetry one hundred percent. Three centuries hiding inside lead domes "
+            "taught us one bitter lesson -- locking the hatch alone will not stop Below! You want "
+            "the Androsynth Echoes in your Lantern Accord? Unseal the Penitent Stabilizer Vault at "
+            "Beta Sailsong and our Faraday wing flies with you!"
+        ),
         "mycons_involved": (
-            "If the Watchers hid the First Hush, who is actually keeping the Abyssal Siphon stable now?"
+            "If the Watchers hid the First Hush, who is actually keeping the outer pressure stable now?"
         ),
         "WHAT_PROOF": (
             "Hold on -- carefully with that question, Captain. Every faction on this rim spins its "
@@ -626,8 +675,8 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "Pull at least two conflicting Fatigue Black Boxes from the old rim wrecks -- the Dead "
             "Relay at Gamma Tidepool, the Penitent Wreck at Epsilon Stingveil, or our old outer "
             "bunker logs -- so we can cross-examine every faction's lie. Pair those with a living "
-            "dimensional phase-anchor: either an Orz Phase Key from Alpha Ephemeris or the Taalo "
-            "Resonance Stone from Eta Ephemeris. Bring them here and Faraday Chamber Zero opens!"
+            "dimensional phase-anchor: either an Orz Phase Key from Alpha Ephemeris, the Taalo "
+            "Resonance Stone, or the Phase Lens at Eta Ephemeris. Bring them here and Chamber Zero opens!"
         ),
         "have_proof": (
             "Chief Vance -- I recovered conflicting Fatigue Black Boxes from the frontier wrecks."
@@ -647,9 +696,9 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         ),
         "MATES_KILLED": (
             "Twenty-four Androsynth ships made the blind jump when the Orz poured into our Orion "
-            "colonies; fewer than twelve thousand of us survived the crash at First Haven. Thousands "
-            "more still sleep inside our lead-clad Echo Ark, waiting until the Stillness is halted "
-            "and we can open the domes to real starlight again."
+            "colonies; fewer than twelve thousand of us survived the First Hush at First Haven. "
+            "Thousands more still sleep inside our lead-clad Echo Ark, waiting until the Stillness "
+            "is halted and we can open the domes to real starlight again."
         ),
         "OPEN_VAULT": (
             "The Iron Penitents sealed a reserve stabilizer wing inside a subterranean hangar at "
@@ -660,11 +709,11 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "We have two cross-checked Black Boxes and a dimensional phase key -- unseal Faraday Chamber Zero!"
         ),
         "HERES_REWARD": (
-            "Cleanest detective work I've seen in forty years underground, Captain! With those "
-            "conflicting flight logs reconciled, the Siphon pressure math finally balances: Laleel's "
-            "guilty silence, Krag's hidden coolant runs, and Null-Nine's three-century lullaby all "
-            "point straight beneath QuasiSpace. Step into Faraday Chamber Zero -- we're braiding "
-            "your phase key into the Abyssal Siphon!"
+            "Cleanest detective work I've seen in three centuries of Echo Vault logs, Captain! With "
+            "those conflicting flight logs reconciled, the Siphon pressure math finally balances: "
+            "Laleel's guilty silence, Krag's hidden coolant runs, and Null-Nine's three-century "
+            "lullaby all point straight beneath QuasiSpace. Step into Faraday Chamber Zero -- we're "
+            "braiding your phase key into the Abyssal Siphon!"
         ),
         "MORE_COMFORTABLE": (
             "Lead shutters locked. Acoustic baffles green. Stand clear of the primary ring -- I am "
@@ -705,17 +754,21 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "So much *bright static*! Let's play *happy games* before the *Quiet Neighbor* shushes the room!"
         ),
         "OK_TALK_ALLIANCE": (
-            "Splendid *combinations*!! Orz have been *wiggling* for *alliance* time! Here -- catch "
-            "our *slippery purple Phase Key* for grumpy Vance's *Siphon*, and let our Nemesis "
-            "*fingers* dance beside *<% state.sis.getShipName() %>* against the *Quiet Neighbor*!"
+            "Splendid *combinations*!! Orz have been *wiggling* for *alliance* time! Our Nemesis "
+            "*fingers* will dance beside *<% state.sis.getShipName() %>* -- and catch our slippery "
+            "purple *Orz Phase Key* whenever you need to unlock the *downstairs* door into *Below*!"
+        ),
+        "ALLIED_SPACE_HELLO_1": (
+            "Oh! Hello *shiny camper*! Back for more *dancing* in *heavy space*? Keep your *hat* "
+            "straight and watch out for cold *puddles* from *Below*!"
         ),
         "GENERAL_INFO_ALLY_1": (
-            "Hold onto the *Orz Phase Key* we tucked into your *pocket*, *double camper*! Grumpy "
-            "Vance at Echo Vault needs a *slippery key* like ours -- or old *Taalo singing stone* "
-            "from Eta Ephemeris -- to open a *purple door* into *Below* without squishing!"
+            "Hold onto the *Orz Phase Key* we tucked into your *Devices* pocket, *double camper*! "
+            "Echo Vault's *Faraday projector* needs a *slippery key* like ours -- or old *Taalo "
+            "singing stone* from Eta Ephemeris -- to open a *purple door* into *Below* without squishing!"
         ),
         "GENERAL_INFO_ALLY_2": (
-            "Over near <% comm.getPoint(\"372.1, 261.9\", \"taalo protector\") %> at Eta Ephemeris, "
+            "Over near <% comm.getPoint(\"174.0, 042.3\", \"taalo protector\") %> at Eta Ephemeris, "
             "*clanking bronze Ur-Quan* guard a *sleeping stone song* from twenty thousand *pieces* "
             "ago -- AND listen, *folded camper*: Trader Krell has been fishing shiny trash out of "
             "the *amber museum* from an old *Vindicator* bridge!"
@@ -731,7 +784,7 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "*deep spire* -- loud *campers* only scare themselves into *loops*!"
         ),
         "SURE_LAND": (
-            "YES YES, take our *Orz Phase Key* to grumpy Vance's *Siphon*, dive into *Under-Space*, "
+            "YES YES, carry our *Orz Phase Key* to Echo Vault's *Siphon*, dive into *Under-Space*, "
             "and please *un-double* your *folded camper* before the *Quiet Neighbor* files a noise "
             "complaint downstairs!"
         ),
@@ -741,6 +794,14 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     # 8. TRADER KRELL — UNIFIED ETA EPHEMERIS & TALLY DOSSIERS (melnorme.txt)
     # =========================================================================
     "MELNORME_OVERRIDES": {
+        "CHARITY": (
+            "My scanners show your hull is stripped bare -- nothing left even worth salvaging. "
+            "Very well: I am pumping emergency fuel gratis. Do NOT insult me by calling it charity! "
+            "Consider it a long-term venture investment in keeping our sharpest deep-rim customer alive."
+        ),
+        "SOLD_RAINBOW_LOCATIONS3": (
+            " in Bridge Credits -- plus a generous Lantern drydock credit for every Rainbow Beacon charted!"
+        ),
         "OK_BUY_EVENT_2": (
             "UPPER HINGE INTEL -- ALPHA PLUMBLINE: Deep-rim phase scopes place the upper anchor-head "
             "of the Pale Door hinge at <% comm.getStarName(\"Alpha Plumbline\", \"samatra\") %> inside "
@@ -806,10 +867,28 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "Shoalstar Jammer Abbey, and you are broadcasting coherent grammar twelve decibels over "
             "legal snow! Submit three blank forms, misfile a verb, and lower your reactor voice!"
         ),
+        "UNKNOWN_ZOMBIE_HELLO_2": (
+            "SHHH--! Earth, Arilou, Lattice Architects -- all of you chatter like starving crows "
+            "over an open cellar grate! Meaning is a parasite, Captain. That is why our holy dishes "
+            "flood the Pale Drift with blessed, un-indexed snow."
+        ),
         "UNKNOWN_ZOMBIE_HELLO_3": (
             "KZZZT-- STOP TRANSMITTING CLEAN SYNTAX! Every crisp sentence beamed across HyperSpace "
             "rings like brass chimes on the ceiling of Below! Muffle that salvaged Precursor hull "
             "or taste our squelch cones!"
+        ),
+        "GOOD_FOR_YOU_2": (
+            "Every 'peaceful' Arilou, Lattice Architect, and human talks too loudly! You think you "
+            "are rescuing the Drift, yet <% state.sis.getShipName() %> is the loudest lighthouse "
+            "bell on this side of the galaxy! Listen to our Jammer carrier closely before you fire!"
+        ),
+        "POST_ZOMBIE_HWLD_HELLO": (
+            "KZZZ--! Hear our carrier clearly now, Captain: the Veshari Tuning Matrix is yours, and "
+            "Factor Krag's foundry pressure stays balanced on our sub-band! Remember what our oldest "
+            "tape recorded three centuries ago when the First Hush dimmed fourteen suns: soft snow "
+            "kept this rim alive long before <% state.sis.getShipName() %> crossed the Pale Door. "
+            "Trader Krell calls us a tax front and Cantor Sola calls us vandals -- let them talk, "
+            "so long as they talk softly!"
         ),
         "DESTROY_INTERFERER_2": (
             "STOP SHOOTING THE NOISE BLANKET, LOUD HUMAN! YOUR SA-MATRA ECHO IS SHATTERING THREE "
@@ -883,15 +962,18 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     },
 
     # =========================================================================
-    # 10. STONE-SPEAKER KORRATH — NATURAL IN-CHARACTER MIRROR HINT (slylandro.txt)
+    # 10. STONE-SPEAKER KORRATH, ARCHON VAEL-ORR & MYCELID RHYMES (slylandro, pkunk, supox, spathi)
     # =========================================================================
     "SLYLANDRO_OVERRIDES": {
+        "what_about_history": (
+            "How has your Enclave endured the Stillness -- and the Orz next door at Alpha Ephemeris?"
+        ),
         "ABOUT_HISTORY": (
-            "The Orz call us *heavy dancers* and politely leave our basalt cavern untouched -- "
-            "they know our deep hum steadies the local seam. As for the upper hinge: we have felt "
-            "a troubled, out-of-phase shadow matching <% state.sis.getShipName() %>'s own keel "
-            "circling Alpha Plumbline. With our Resonance Stone aboard, whatever haunts that spire "
-            "will feel our calm and pause to listen."
+            "Over at Alpha Ephemeris the Orz call us *heavy dancers* and politely leave our basalt "
+            "cavern untouched -- they know our deep hum steadies the local seam. As for the upper "
+            "hinge: we have felt a troubled, out-of-phase shadow matching <% state.sis.getShipName() %>'s "
+            "own keel circling Alpha Plumbline. With our Resonance Stone aboard, whatever haunts "
+            "that spire will feel our calm and pause to listen."
         ),
         "ABOUT_BIOLOGY": (
             "Our thoughts move through crystalline silicon rather than wet nerves, so psychic "
@@ -900,10 +982,69 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
             "geometry -- muffling your wake against hunters Below and steadying any fractured "
             "echo you meet along the hinge."
         ),
+        "ABOUT_REP": (
+            "Because the Five-Lamp founders still remembered the ancient Precursor hinge-warnings "
+            "-- and three centuries ago, the First Hush proved them right. Loud pride wakes the "
+            "cold from below."
+        ),
+        "bye": (
+            "Thank you, Stone-Speaker Korrath. We will carry your living chime to Warden Kael and guard the hinge."
+        ),
+        "GOODBYE_1": (
+            "Go softly through the dark, friend of stone and starlight. Tell the Iron Penitents "
+            "their Taalo brothers forgave them long before the first tear fell -- and carry warm "
+            "basalt wherever your road leads down."
+        ),
+        "GOODBYE_2": (
+            "Our crystal harmony hums in your wake, Captain. Carry our peace to the Ur-Quan "
+            "overhead and hold steady against the frost."
+        ),
+    },
+    "PKUNK_OVERRIDES": {
+        "ABOUT_CULTURE": (
+            "The Taalo were our dearest pupils -- their silicon minds helped us calibrate the "
+            "first harmonic shields, and if any spark of their enclave still dreams beneath Eta "
+            "Ephemeris, that warms a heart that has waited quarter of a million years. The Arilou "
+            "found our outer QuasiSpace nurseries over fifty thousand Earth years ago and appointed "
+            "themselves wardens at The Lantern without reading the lower blueprints. As for the "
+            "Orz? Joyful fingers poking up from somewhere even older than us!"
+        ),
+        "elaborate_culture": (
+            "How did you endure two hundred and fifty thousand years alone in this Amber Sanctuary?"
+        ),
+    },
+    "SUPOX_OVERRIDES": {
+        "OUR_SHIP": (
+            "Our Spore-Pods are grown, never riveted cold -- which baffles each clerk Factor Krag's ledgers hold!\n"
+            "Yet whisper this low, do not tell Smiling Reef: our root-archive shelters an old tale of grief --\n"
+            "when the Tariff Schism broke Five Lamps apart, two Korrak tugs carried warm sap in their heart,\n"
+            "and quietly towed three young seed-ships from doom! Neither Krag nor our elders admit that in bloom."
+        ),
+        "HIDEOUS_MONSTERS": (
+            "Gasp! Salad-crunching hull-beasts, bold and rude! Nobody jokes that the Chorus is food!\n"
+            "Thorns to the fore where our wild tendrils swing -- taste bitter bark from our Mycelid wing!"
+        ),
+        "HELLO_BEFORE_KOHRAH_SPACE_1": (
+            "Hail, faithful friend, where the star-currents run! Our Spore-Pods unfurl till the long watch is done!"
+        ),
+        "HELLO_AFTER_KOHRAH_SPACE_2": (
+            "Bright greetings again to <% state.sis.getShipName() %>'s crew! Where cold embers faded, fresh blossoms break through!"
+        ),
+        "HAVE_4_SHIPS": (
+            "Our canopy answers in rhyming accord -- four living green Spore-Pods now muster aboard!"
+        ),
+    },
+    "SPATHI_OVERRIDES": {
+        "ABOUT_OTHER_RACES": (
+            "I'm hiding under three meters of regolith, Captain -- I don't go knocking on strange "
+            "airlocks! All my long-range receivers catch are creepy white-noise bursts across the "
+            "rim, deep bronze chimes way off in the dark, and Melnorme trade beacons winking around "
+            "supergiant stars. Beyond that? Stay under a blanket!"
+        ),
     },
 
     # =========================================================================
-    # 11. REMAINING 'THE BLEED' TERMINOLOGY SWEEPS (druuge, utwig, kohrah, probe, safeones)
+    # 11. REMAINING 'THE BLEED' & GHOST-PLOT SWEEPS (druuge, utwig, kohrah, probe, safeones)
     # =========================================================================
     "DRUUGE_OVERRIDES": {
         "whats_up_in_space": "Tell me about the Korrak Syndicate -- how do you stay profitable out past the Stillness?",
@@ -911,6 +1052,16 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     "UTWIG_OVERRIDES": {
         "may_we_have_bomb": "We need the Harmonic Core to heal the Pale Door hinge Below!",
         "GOODBYE_NEUTRAL": "May your hull hold its true pitch against the creeping frost, Captain. Farewell.",
+        "bye_neutral": "We will leave Bell-Spire in peace for now -- and search for your lost Tuning Matrix.",
+        "SICK_TRICK_2": (
+            "AAAHHH!! Spare us! Without our Veshari Tuning Matrix restored from the outer static, "
+            "our bell-towers ring flat against the frost! Recover the intact Tuning Matrix first!"
+        ),
+        "ABOUT_URQUAN_1": (
+            "Grim, bronze-armored wardens who took up watch over Eta Ephemeris twenty millennia ago. "
+            "They follow the Path of the Anchor -- they do not hate us, yet they let no loud vessel "
+            "cross their quarantine cordon."
+        ),
         "BATTLE_HAPPENS_1": (
             "Right this moment, Veshari Resonators and Mycelid Spore-Pods are trading chords with "
             "the Void-Shards! The Stillness is pressing the outer perimeter back toward the inner "
@@ -924,6 +1075,30 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
         ),
     },
     "KOHRAH_OVERRIDES": {
+        "SENSE_EVIL": (
+            "You carry an old acoustic shard upon your bridge, Captain. Put it down gently -- there "
+            "is no separate mind left here for any relic to bend."
+        ),
+        "HELLO_AND_DIE_1": (
+            "We hear the salvaged Precursor keel. Three centuries of soft winter, split wide by the "
+            "Sa-Matra spark. No Arilou porch-lamp can muffle how brightly "
+            "<% state.sis.getShipName() %> rings across our ceiling."
+        ),
+        "HELLO_AND_DIE_2": (
+            "Every heavy weapon bolted to that hull sings your bearing straight down through the "
+            "glass. Look closely at the old Arilou skiffs resting in the amber below -- soon "
+            "<% state.sis.getShipName() %> will rest beside them."
+        ),
+        "HELLO_SAMATRA": (
+            "All three Abyssal Tethers have parted. Stand before the True Threshold Heart and "
+            "choose your final chord, Captain of <% state.sis.getShipName() %> -- mend the hinge "
+            "above our sleep, or sink into the quiet with us."
+        ),
+        "WE_WERE_SLAVES": (
+            "We do not destroy, Captain -- we soothe. Consciousness is a bright fever burning "
+            "across the dark, full of war, fear, and longing. When Below drinks that noise, every "
+            "troubled sky becomes glass-calm."
+        ),
         "please_dont_kill_3": "Halt your Void-Shards! Pull back Below before every star goes dark!",
         "WILL_KILL_4": (
             "Only one peace exists: extinguish every porch-lamp, mute every bronze bell, lay down "
@@ -936,6 +1111,10 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     },
     "SAFEONES_OVERRIDES": {
         "YOURE_NOT": "Wake up from your heroic daydream, Captain! One scorched ship versus the creeping Stillness?!",
+        "ABOUT_HIERARCHY": (
+            "The Iron Penitents out at Eta Ephemeris are huge and terrifying, though weirdly polite "
+            "compared to the old Orion Ur-Quan. Still, we prefer admiring them from three sectors away!"
+        ),
         "GENERAL_INFO_1": (
             "Well, Captain, our deep-bunker antennas picked up wild static bursts from Beta Shoalstar! "
             "Arch-Scrambler Null-Nine's monks have been cranking their White-Noise Lullaby dishes to "
@@ -1035,10 +1214,7 @@ WAVE19_DIALOGUE_OVERLAYS: dict[str, dict[str, str]] = {
     },
 }
 
-# Remove obsolete SLYLANDRO key if not present in base slylandro.txt — verify exact tag name below!
-# Note: Stone-Speaker Korrath's bespoke tags in slylandro.txt use standard base slylandro tag names.
-
-# Bespoke Neural AI interactive C voice clips for v0.31 Climax & Alpha Ephemeris Phase Key!
+# Bespoke Neural AI interactive C voice clips for v0.31 Climax, Phase Key & Audit Re-Sync!
 PD19_INTERACTIVE_CLIPS: list[tuple[str, str, str]] = [
     (
         "kohrah",
@@ -1069,5 +1245,25 @@ PD19_INTERACTIVE_CLIPS: list[tuple[str, str, str]] = [
         "pkunk",
         "pd19_vaelorr_mirror_hint.ogg",
         "One gentle warning before you approach the True Heart, Captain: my amber astrolabe still feels a phase-locked echo of your own keel circling Alpha Plumbline up in TrueSpace. Until you reconcile with that reflection above the hinge, no living hand can take my Anchor watch for the Precursor Accord.",
+    ),
+    (
+        "starbase",
+        "trail5_laleel_44null.ogg",
+        "Oh... you found all four watchman logs, even young Scout Lira's fresh note inside that three-century skiff at Brightdoor. Yes -- Order 44-Null was *mine*. Five Earth years ago, when your Sa-Matra blast cracked the outer *hinge*, I sealed the warning instead of waking Earth, terrified a loud evacuation would draw what sleeps *below* straight through both skies. Lira was braver than her old warden. Let my private stores ease your hull, bright one -- our porch-light stays *honest* from here on.",
+    ),
+    (
+        "urquan",
+        "pd18_kael_taalo_reunion.ogg",
+        "Living... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they survived behind the Frozen Ark! Our quarantine ends today. Two Anchorite dreadnoughts join your fleet, and our vault tribute is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!",
+    ),
+    (
+        "urquan",
+        "pd18_kael_blockade_hostile.ogg",
+        "Foolish human -- your flagship roars across our scopes! Without living proof that the Taalo endure, or a hushed low-Echo hull, none pass our cordon alive!",
+    ),
+    (
+        "urquan",
+        "pd19_kael_allied_hello.ogg",
+        "Living Taalo harmony still rings across our bronze decks, Captain! Our Anchorite dreadnoughts stand beside your flagship whenever you call.",
     ),
 ]

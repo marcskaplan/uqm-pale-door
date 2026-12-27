@@ -245,9 +245,9 @@ their roots remember the songs our bells ring! And our sacred Harmonic Core rest
 What do you know about the Iron Penitents?
 
 #(ABOUT_URQUAN_1)	utwig-034.ogg
-Grim, armored wardens who arrived from afar and took up watch near <% comm.getConstellation("Tidepool", "burvixese") %> .
-They follow the Path of the Anchor --
-they do not hate us, yet they trust no one until the Threshold is sealed.
+Grim, bronze-armored wardens who took up watch over Eta Ephemeris twenty millennia ago.
+They follow the Path of the Anchor -- they do not hate us, yet they let no loud vessel cross their
+quarantine cordon.
 
 #(what_about_urquan_2)
 What do you know about the Stillness and the Threshold?
@@ -270,12 +270,11 @@ Its dead static cuts worse than any Void-Shard blade! Please... take it
 out of our sight until our intact Tuning Matrix is returned!
 
 #(SICK_TRICK_2)	utwig-038.ogg
-AAAHHH!! Spare us! To gaze on the unmended Chime is agony --
-I would sooner shatter my own Resonance Mask than endure another second of its flat hum!
-Find its missing Sphere, Spindle, and Helix first!
+AAAHHH!! Spare us! Without our Veshari Tuning Matrix restored from the outer static, our bell-towers ring
+flat against the frost! Recover the intact Tuning Matrix first!
 
 #(bye_neutral)
-We'll leave you in peace for now -- and we'll look for the missing Chime pieces.
+We will leave Bell-Spire in peace for now -- and search for your lost Tuning Matrix.
 
 #(GOODBYE_NEUTRAL)	utwig-039.ogg
 May your hull hold its true pitch against the creeping frost, Captain. Farewell.

@@ -340,6 +340,8 @@ InvokeDevice (BYTE which_device)
 			 * Tears open a blood-violet rift directly into Under-Space ("Below") from HyperSpace
 			 * or QuasiSpace, or opens a return rift back out of Under-Space. */
 			DWORD abyssFuelCost = 2 * FUEL_TANK_SCALE;
+			if (!PD5_HAS (PD5_ABYSSAL_SIPHON))
+				break;
 			if (inHQSpace () && (optInfiniteFuel || GLOBAL_SIS (FuelOnBoard) >= abyssFuelCost))
 			{
 				if (!optInfiniteFuel)
@@ -437,7 +439,11 @@ InvokeDevice (BYTE which_device)
 				return DEVICE_SUCCESS;
 			break;
 		case TAALO_PROTECTOR_DEVICE:
-			break;
+			if (PD5_HAS (PD5_ABYSSAL_SIPHON))
+				DrawSISMessage ("PHASE LENS: SIPHON ANCHORED");
+			else
+				DrawSISMessage ("PHASE LENS: BRING TO VANCE");
+			return DEVICE_SUCCESS;
 		case EGG_CASING0_DEVICE:
 		case EGG_CASING1_DEVICE:
 		case EGG_CASING2_DEVICE:
@@ -448,13 +454,19 @@ InvokeDevice (BYTE which_device)
 			break;
 		case DATA_PLATE_1_DEVICE:
 			if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
-				DrawSISMessage ("TAALO STONE: OATH HEALED");
+				DrawSISMessage ("TAALO STONE: OATH HEALED (-2 ECHO)");
 			else
-				DrawSISMessage ("TAALO STONE: SHOW PENITENTS");
+				DrawSISMessage ("TAALO STONE: SHOW PENITENTS / VANCE");
 			return DEVICE_SUCCESS;
 		case DATA_PLATE_2_DEVICE:
 			PD9_ShowBlueprintViewer (PD9_GetActiveChassis ());
 			return DEVICE_SUCCESS_NO_SOUND;
+		case DATA_PLATE_3_DEVICE:
+			if (PD5_HAS (PD5_ABYSSAL_SIPHON))
+				DrawSISMessage ("ORZ PHASE KEY: SIPHON BRAIDED");
+			else
+				DrawSISMessage ("ORZ PHASE KEY: BRING TO VANCE");
+			return DEVICE_SUCCESS;
 		case DESTRUCT_CODE_DEVICE:
 			if (PD8_HAS (PD8_LALEEL_RELIC_SHOWN))
 				DrawSISMessage ("VINDICATOR SIGNET: WARDEN 04");
@@ -609,7 +621,8 @@ InventoryDevices (BYTE *pDeviceMap, COUNT Size)
 				DeviceState = GET_GAME_STATE (GLOWING_ROD_ON_SHIP);
 				break;
 			case SUN_EFFICIENCY_DEVICE:
-				DeviceState = GET_GAME_STATE (SUN_DEVICE_ON_SHIP);
+				DeviceState = (GET_GAME_STATE (SUN_DEVICE_ON_SHIP)
+						&& PD5_HAS (PD5_ABYSSAL_SIPHON)) ? 1 : 0;
 				break;
 			case UTWIG_BOMB_DEVICE:
 				DeviceState = GET_GAME_STATE (UTWIG_BOMB_ON_SHIP);
@@ -664,6 +677,9 @@ InventoryDevices (BYTE *pDeviceMap, COUNT Size)
 				break;
 			case DATA_PLATE_2_DEVICE:
 				DeviceState = (PD9_GetUnlockedChassisCount () > 1) ? 1 : 0;
+				break;
+			case DATA_PLATE_3_DEVICE:
+				DeviceState = PD5_HAS (PD5_PHASE_MEMBRANE) ? 1 : 0;
 				break;
 			case DESTRUCT_CODE_DEVICE:
 				DeviceState = PD8_HAS (PD8_KRELL_RELIC) ? 1 : 0;

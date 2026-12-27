@@ -153,8 +153,8 @@ Stay awake, Watchers. Farewell.
 Keep your spark unruly, clever child... and do not listen too long to the *quiet*.
 
 #(GOT_PART_YET_1)	arilou-024.ogg
-Have you recovered an intact Precursor drive core from the outer rim wreckage, Captain?
-Bring it here through QuasiSpace and our looms can steady our eddy and tune your key.
+Have you recovered an intact *Precursor* drive core from the outer rim wreckage, Captain?
+Bring it here through *QuasiSpace* and our looms can steady our eddy and tune your *key*.
 
 #(GOT_PART_YET_2)	arilou-025.ogg
 Our Watchers have the QuasiSpace looms ready, Captain. Have you found an intact core yet?
@@ -276,8 +276,8 @@ Our listening skiffs have not surfaced from the Cultists' static cloud.
 Give them a few more days to slip clear of the tower's beam.
 
 #(UMGAH_UNDER_COMPULSION)	arilou-041.ogg
-Our scouts detected an eerie psychic resonance echoing near <% comm.getStarName("Beta Shoalstar", "talking pet") %>.
-Something old is riding that static carrier.
+Our scouts hear curtains of *white snow* hissing near <% comm.getStarName("Beta Shoalstar", "talking pet") %> .
+Frightened mortals hide beneath that *hiss* so the *downstairs* cannot count their heartbeats.
 
 #(what_do_now)
 So how do we break the psychic hold over the Static Cultists?
@@ -329,8 +329,9 @@ With that old *key* in hand, our eddy will steady and your coils will learn the 
 We salvaged the intact Anchor Core from the Penitent dreadnought wreck!
 
 #(CLEVER_HUMAN)	arilou-048.ogg
-Magnificent! Look at that un-dimmed Precursor alloy -- still thrumming with Anchor resonance!
-The Sleepers are waking up already! Hold steady while we anchor Falayalaralfali and tune your coils...
+Magnificent! Un-dimmed *Precursor* alloy -- still humming with old *hinge* memory!
+Our *eddy* steadies already, bright spark. Hold still while our looms attune your coils to the
+*between*...
 
 #(GIVE_PORTAL)	arilou-049.ogg
 Take this silver spawner, clever ward -- and step *softly*.

@@ -13,8 +13,8 @@ from __future__ import annotations
 # =============================================================================
 FACTION_GOSSIP_OPENERS: dict[str, str] = {
     "arilou": (
-        "Fifty thousand years at this window teaches you how every neighbor walks down the hall, "
-        "Captain. Pour yourself a cup if you wish, and ask whom you need to understand."
+        "Fifty thousand Earth revolutions above the *between* teaches our Council how every younger "
+        "spark walks the *hallway*, Captain. Ask which neighbor troubles your wake."
     ),
     "melnorme": (
         "A wise captain prices the neighbors before plotting a route. Ask freely, Captain -- "
@@ -62,7 +62,7 @@ FACTION_GOSSIP_OPENERS: dict[str, str] = {
     ),
     "slylandro": (
         "Stone listens for ages without hurrying, Captain. Ask of any people walking beneath these "
-        "stars, and I will tell you how their footsteps feel through the basalt."
+        "stars, and I will tell how their footsteps feel through the basalt."
     ),
     "pkunk": (
         "Two hundred and fifty thousand years in amber leaves one curious about the living sky "
@@ -79,8 +79,8 @@ REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
      "WHOA! *DOUBLE CAMPER* right outside the window! Two shiny hats on one head! "
      "Please park your *folded twin* outside before the *party* pinches!"),
     (1, "arilou",
-     "Two identical silhouettes on my docking radar. Tell your phase-silver twin they are welcome "
-     "at The Lantern too, Captain, though I am not brewing a second pot of tea for a paradox."),
+     "Two identical *silhouettes* shimmer across our QuasiSpace *eddy*, bright spark. "
+     "Two threads pulled through one needle rarely hum in *harmony* -- walk lightly."),
     (2, "kohrah",
      "You brought your own echo beside you on your wing. Two lanterns singing in unison. "
      "We will turn both of them down together when the time comes."),
@@ -97,8 +97,8 @@ REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
      "Our northern spires caught the resonance the instant Cunning's ice cracked. The Mycelid "
      "bass-line has returned to our evening hymns, Captain. Our choir is in your debt."),
     (7, "arilou",
-     "Cunning's green sun just flared back across my watch-board, Captain. I had forgotten how "
-     "much warmer the Drift looks when a dark star remembers how to burn."),
+     "Cunning's green *spark* burns across our looms once more, Captain. Even our oldest "
+     "Quiet-Keepers leaned closer when that frozen sky remembered how to *sing*."),
     (8, "syreen",
      "My telemetry techs just popped the emergency coolant cider -- Cunning's thermal signature "
      "jumped two hundred Kelvin in ten seconds. Nice work thawing out the neighbors, Captain."),
@@ -109,8 +109,8 @@ REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
      "Half my outer coolant barges are dodging Veshari picket bells because nobody has settled "
      "their Tuning Matrix mess yet. Do you have any idea what that does to my hull premiums?"),
     (11, "arilou",
-     "Three more outer-rim beacons went cold on my watch-board overnight, Captain. The "
-     "Choir-Refugee Convoy is docking wherever they can find a warm port. We are running out of hallway."),
+     "Three more outer *lamps* slipped beneath the *frost* across TrueSpace, bright one. "
+     "The Choir-Refugee Convoy crowds inward toward The Lantern; the *hallway* narrows."),
     (12, "melnorme",
      "Grave ledger updates from the rim, Captain: three more outer colonies ceased broadcasting "
      "overnight, and Choir-Refugee freighters are jamming every supergiant lane."),
@@ -118,8 +118,8 @@ REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
      "Three more outer lanterns faded into frost tonight, and refugee ships crowd inward seeking warmth and light. "
      "Their crews clutch half-remembered songs beside our greening dome, so winter cannot steal their names before they find a home."),
     (14, "arilou",
-     "The Choir-Refugee Convoy just crossed our inner patrol line ahead of the spreading frost. "
-     "I opened our spare berths, though The Lantern was never built to shelter a whole frontier."),
+     "The Choir-Refugee Convoy just crossed Caretaker Laleel's inner *lamp-line* ahead of the "
+     "frost. Our Watchers yield spare berths, though no single *porch* can shelter an entire arm."),
     (15, "druuge",
      "Choir-Refugee barges are piling into every inner lane ahead of the frost, Captain. Half of "
      "them have no docking permits -- and for once I told my clerks to waive the harbor fee."),
@@ -152,34 +152,33 @@ REACTIVE_GREETINGS: list[tuple[int, str, str]] = [
 #    Topics per docs/WORLD.md: 0=Ally, 1=Rival, 2=Unreliable Misconception, 3=Ancient/Frontier Rumor
 # =============================================================================
 FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
-    # 0: LALEEL / ARILOU (arilou) — weary guilt & quiet keeper register (zero Clench-style "!")
+    # 0: FALAYALARALFALI WATCHERS (arilou) — plural cryptic QuasiSpace Watcher register with *emphasis*
     ("arilou", 0, "", "SUPOX", "SUPOX|KOHRAH",
-     "Who out here in the Drift do you actually trust?",
-     "What do you think of the Mycelid Chorus?",
-     "The gentlest neighbors in forty thousand light-years, Captain. The Mycelid Chorus wipe their "
-     "spores at the airlock mat, hum in tune with The Lantern's old heating pipes, and never try "
-     "to annex a star just to lift a quarterly yield. When Cunning froze beneath the Stillness "
-     "veil, half our Watchers lost sleep."),
+     "Which peoples in the Drift walk gently above the seam?",
+     "How do the Watchers regard the Mycelid Chorus?",
+     "The gentlest *gardeners* in forty thousand light-years, Captain. The Mycelid Chorus hum in "
+     "*harmony* with Caretaker Laleel's Lantern conduits and never bruise a star for coin. "
+     "When Cunning froze beneath the *below-frost*, half our Quiet-Keepers lost their calm."),
     ("arilou", 1, "", "DRUUGE", "DRUUGE|CONCORD",
-     "Who gives The Lantern the most trouble out here?",
-     "What is your grievance with Factor Krag?",
-     "Factor Krag. Last century that tireless Korrak broker actually sent a notarized tugboat to "
-     "invoice The Lantern for fifty thousand years of unpaid lighthouse zoning tariffs under the "
-     "dead Concord of Five Lamps -- never mind that the Concord only existed for six centuries; "
-     "Krag bills retroactively. I poured his bailiff chamomile until he forgot which millennium he worked in."),
+     "Who disturbs the Watchers' peace along the TrueSpace lanes?",
+     "What is your Council's grievance with Factor Krag?",
+     "Factor Krag. Last century that loud *furnace-broker* dispatched a tugboat to invoice "
+     "Caretaker Laleel for fifty thousand years of unpaid lighthouse tariffs under the dead "
+     "Concord of Five Lamps -- though that Concord stood only six centuries. Laleel poured his "
+     "bailiff *chamomile* until he forgot which millennium he served."),
     ("arilou", 2, "", "MELNORME", "MELNORME",
-     "Are there any traders or brokers worth meeting in this arm?",
-     "What do you make of Trader Krell and his Directorate?",
-     "Trader Krell? A polite little travelling peddler who must have slipped through a loose "
-     "QuasiSpace seam with a satchel of glossy charts. Harmless fellow, truly -- though I do wonder "
-     "how a lone shopkeeper keeps finding bridge relics that never crossed our customs desk."),
+     "Are there any traders or brokers worth meeting in TrueSpace?",
+     "What does your Council make of Trader Krell?",
+     "Trader Krell? A polite little *peddler* who must have slipped through a loose QuasiSpace "
+     "*seam* with a satchel of bright charts. Harmless enough -- though even our elders wonder "
+     "how a lone shopkeeper collects *bridge* relics that never crossed The Lantern."),
     ("arilou", 3, "", "FIRST_HUSH", "FIRST_HUSH|ARILOU",
-     "Are there older secrets in the Drift than The Lantern's charts show?",
-     "What off-ledger notes did your scouts hide after the First Hush?",
-     "Keep your voice down -- the Quiet-Keepers hate when I admit this. Younger Arilou scouts hid "
-     "off-ledger notes on unmarked moons starting at Epsilon Braidstar (487.2, 40.8). And if you ever "
-     "feel QuasiSpace eddies tugging your hull, blame the Undertow Court: prickly eddy-aristocrats who "
-     "have resented Arilou foot-traffic since the First Hush."),
+     "Are there older secrets in the Drift than official charts show?",
+     "What off-ledger notes did young Watch scouts hide after the First Hush?",
+     "Speak *softly* -- our Quiet-Keepers frown upon loose threads. Younger Arilou scouts hid "
+     "off-ledger notes on unmarked moons beginning at Epsilon Braidstar (487.2, 40.8). And when "
+     "QuasiSpace *currents* tug your keel, blame the Undertow Court: proud *eddy-lords* who have "
+     "resented our shortcuts since the First Hush."),
 
     # 1: TRADER KRELL (melnorme)
     ("melnorme", 0, "", "CHMMR", "CHMMR",
@@ -348,8 +347,8 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "How do you rate Trader Krell and his Directorate?",
      "Trader Krell of the Melnorme Directorate maintains balanced books across nine supergiants -- "
      "a rare mathematical virtue, even if his rumor ledger contains forty-two percent theatrical "
-     "fiction. We also honor the ancient memory of Archon Vael-Orr, whose Precursor hinge proofs "
-     "still anchor our deepest crystal strata."),
+     "fiction. Beyond the Directorate, only the ancient Precursor hinge-proofs etched into our "
+     "deepest crystal strata achieve zero rounding error."),
     ("chmmr", 1, "ORZ", "ORZ", "ORZ",
      "Why do the Orz provoke such alarm in your crystal array?",
      "Why do the Orz provoke such alarm in your crystal array?",
@@ -361,12 +360,12 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "What did your analysts conclude about Scout Clench at Quiet Rim?",
      "Fascinating anomaly. After forty modeling cycles, our Pure Geometers concluded that 'Scout "
      "Clench' must be an elite Spathi counter-intelligence mastermind feigning hysterical cowardice "
-     "to map Lattice blind spots. How else could a terrified stowaway spot a temporal Mirror hull?"),
+     "to map Lattice blind spots. How else could a terrified scout log an out-of-phase Mirror hull?"),
     ("chmmr", 3, "", "PRECURSOR|TALLY", "PRECURSOR|TALLY|CONCORD",
      "Have your strata detected older Precursor records on the frontier?",
-     "What do your strata say about Vael-Orr's beacons and The Tally?",
+     "What do your strata say about the Precursor survey beacons and The Tally?",
      "Affirmative. Four buried Precursor survey beacons -- beginning right near The Lantern at "
-     "Gamma Aegis (516.0, 28.0) -- preserve field notes from Archon Vael-Orr's original crew two "
+     "Gamma Aegis (516.0, 28.0) -- preserve field notes from the original hinge builders two "
      "hundred and fifty thousand years ago. Also beware the Tally's primitive Concord census obelisks: "
      "their crude abacus math keeps out-predicting our prisms, which is statistically unacceptable."),
 
@@ -376,8 +375,8 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "How do you tolerate partnering with Factor Krag?",
      "Because Factor Krag is the only broker in this arm whose fuel gaskets actually hold vacuum. "
      "Sure, he serves battery-acid coffee and bills us for oxygen breathed during meetings, yet when "
-     "the Abyssal Siphon spiked during the First Hush, Krag's barges showed up with coolant while "
-     "everyone else sent prayers."),
+     "the outer pressure siphon spiked during the First Hush, Krag's barges showed up with coolant "
+     "while everyone else sent prayers."),
     ("syreen", 1, "ORZ", "ORZ", "ORZ",
      "Why do you warn every captain away from the Orz?",
      "Why do you warn every captain away from the Orz?",
@@ -438,11 +437,11 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "burns longer than a screaming forge."),
     ("kohrah", 1, "", "UTWIG|PRECURSOR", "UTWIG|PRECURSOR",
      "Why do the noisy peoples of this Drift provoke your wrath?",
-     "Why do the Veshari and Archon Vael-Orr provoke your wrath?",
+     "Why do the Veshari and the Precursor builders provoke your wrath?",
      "Imagine trying to rest while upstairs landlords drop scalding QuasiSpace sparks onto your roof "
-     "for two hundred and fifty thousand years. That was Vael-Orr's Precursor traffic. Now the "
-     "Veshari hammer bronze bells over Eta Longreach without pause. Even an abyss eventually rises "
-     "to turn off the noise."),
+     "for two hundred and fifty thousand years. That was the Precursor traffic. Now the Veshari "
+     "hammer bronze bells over Eta Longreach without pause. Even an abyss eventually rises to "
+     "turn off the noise."),
     ("kohrah", 2, "", "", "",
      "Why do you blame Earth for the rift that opened here?",
      "Why do you blame Earth for the rift that opened here?",
@@ -512,12 +511,12 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
      "our sleeping chord without ever knowing a living mountain was humming beneath their feet."),
 
     # 13: ARCHON VAEL-ORR / LAST PRECURSOR (pkunk) — austere, gentle, quarter-million-year cadence
-    ("pkunk", 0, "", "TAALO|MIRROR", "TAALO|MIRROR",
-     "Who up in TrueSpace still remembers the old Precursor song?",
-     "Who up in TrueSpace still remembers the old Precursor song?",
-     "The Living Taalo beneath Eta Ephemeris -- old stone-singers who kept our cadence long after "
-     "our cities turned to starlight. And your Mirror self, Captain, who walked down into this amber "
-     "darkness willing to mend a mistake they did not even start."),
+    ("pkunk", 0, "TAALO|MIRROR", "TAALO|MIRROR", "TAALO|MIRROR",
+     "Who up in TrueSpace still carries the old Precursor harmony?",
+     "Who up in TrueSpace still carries the old Precursor harmony?",
+     "Old Taalo stone-singers beneath Eta Ephemeris kept our bass-note long after our cities turned "
+     "to starlight -- and any fractured Mirror along the upper hinge that chooses harmony over force "
+     "carries the exact chord needed to finish our watch."),
     ("pkunk", 1, "", "KOHRAH", "KOHRAH",
      "Do you hate the Stillness after 250,000 years in amber?",
      "Do you hate the Stillness after 250,000 years in amber?",
@@ -527,7 +526,7 @@ FACTION_GOSSIP: list[tuple[str, int, str, str, str, str, str, str]] = [
     ("pkunk", 2, "MELNORME", "MELNORME", "MELNORME",
      "What did you think when you saw Trader Krell's Melnorme beacons?",
      "What did you think when you saw Trader Krell's Melnorme beacons?",
-     "I actually laughed out loud for the first time since your Taalo friends fell asleep. Look at "
+     "I actually laughed out loud for the first time since our Taalo pupils fell asleep. Look at "
      "their double-entry star-charts and supergiant depots -- I remain half-convinced the Melnorme "
      "Directorate evolved from our own runaway Precursor quartermaster guild."),
     ("pkunk", 3, "", "PRECURSOR", "PRECURSOR",
@@ -553,11 +552,11 @@ KRELL_RUMORS: list[tuple[int, str, int, str, str, str]] = [
      "rumor drawer pays dividends! Follow its next coordinate to Chimeheart (685.8, 57.7) to finish the trail."),
 
     (1, "An Ancient Survey Beacon", 1, "PRECURSOR|CHMMR",
-     "HOT ARCHAEOLOGY TIP: Long before the Lantern ever blinked on, Archon Vael-Orr's Precursor "
+     "HOT ARCHAEOLOGY TIP: Long before The Lantern ever blinked on, an ancient Precursor "
      "survey team buried field diaries on four rim moons. Beacon One still pings softly at Gamma Aegis "
      "(516.0, 28.0, Planet I) -- practically in Caretaker Laleel's front yard!",
      "You found the Gamma Aegis Precursor diary! Incredible! Wait until you tell the Lattice "
-     "Architects that Vael-Orr's crew complained about burnt lunch rations in the middle of building the Pale Door!"),
+     "Architects that Survey Corps 7 complained about burnt lunch rations in the middle of building the Pale Door!"),
 
     (2, "The Empty Festival Station", 3, "CONCORD",
      "CURIOUS FREIGHT REPORT: Three trading barges swerved away from Alpha Aegis (501.4, 58.4, "
@@ -620,12 +619,14 @@ KRELL_RUMORS: list[tuple[int, str, int, str, str, str]] = [
      "You saw the Silent Wedding Procession at Tailwake! Proof that even on the edge of the abyss, "
      "people still find time to fall in love and argue over seating charts."),
 
-    (11, "Pre-Schism Dark Roast", -1, "CONCORD|KESH",
+    (11, "Pre-Schism Dark Roast", 55, "CONCORD|KESH",
      "DIRECTORATE GRIEVANCE: Five hundred and two stars, nineteen talking species, ancient Precursor "
      "locks -- and NOT ONE decent coffee roaster since the Concord of Five Lamps fell! Rumor says "
      "a sealed barrel of pre-Schism dark roast sits in the Kesh depot at Zeta Scrapreach (946.9, 280.6). "
-     "If you find it, I will pay you in solid platinum!",
-     ""),
+     "If you find it, I will pay you a Directorate finder's bonus!",
+     "WAIT -- IS THAT A GENUINE CONCORD DARK-ROAST STAMP FROM ZETA SCRAPREACH?! Even if five thousand "
+     "years turned the beans to fossil dust, a Melnorme honors his ledger: accept this finder's bonus "
+     "with my deepest caffeinated gratitude!"),
 ]
 
 # =============================================================================

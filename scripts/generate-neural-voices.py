@@ -105,7 +105,7 @@ VOICE_CAST = {
         "af": "bass=g=3:f=180,chorus=0.7:0.85:42|72:0.38|0.28:0.25|0.35:1.8|1.4,aecho=0.85:0.7:50:0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
     },
     "syreen": {
-        "label": "Archivist Vance (Androsynth Echoes)",
+        "label": "Chief Vance (Androsynth Echoes)",
         "voice": "en-US-AriaNeural",
         "rate": "+2%",
         "pitch": "-4Hz",
@@ -133,28 +133,28 @@ VOICE_CAST = {
         "af": "asetrate=22050*0.90,aresample=22050,bass=g=6:f=100,chorus=0.65:0.88:55|90:0.42|0.34:0.25|0.30:1.9|2.4,aecho=0.85:0.85:88|176:0.36|0.20,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.95",
     },
     "orz": {
-        "label": "Orz Unmasked (Smiling Reef)",
+        "label": "The Orz (Alpha Ephemeris)",
         "voice": "en-NZ-MitchellNeural",
         "rate": "+6%",
         "pitch": "+8Hz",
         "af": "vibrato=f=6.2:d=0.30,chorus=0.72:0.85:24|42:0.36|0.28:0.55|0.75:1.5|1.9,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
     },
     "talkingpet": {
-        "label": "Echo Translator (Psychic Relic)",
+        "label": "Voice of the Stillness (True Heart)",
         "voice": "en-SG-LunaNeural",
         "rate": "-5%",
         "pitch": "+10Hz",
         "af": "flanger=delay=5.5:depth=2.2:regen=26:speed=0.85,aecho=0.82:0.82:78|156:0.34|0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.92",
     },
     "umgah": {
-        "label": "The Static Cultists",
+        "label": "Arch-Scrambler Null-Nine (Static Cult)",
         "voice": "en-PH-JamesNeural",
         "rate": "+10%",
         "pitch": "+14Hz",
         "af": "highpass=f=300,lowpass=f=3600,acrusher=bits=8:mix=0.28,tremolo=f=13:d=0.22,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
     },
     "probe": {
-        "label": "Corrupted Relay Drones",
+        "label": "Tally-Keeper 09 (The Tally)",
         "voice": "en-US-SteffanNeural",
         "rate": "+8%",
         "pitch": "-8Hz",
@@ -538,10 +538,10 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         ))
         supox_hush = {
             "supox_hush_free.ogg": "Green light, green light across our sky! You broke the ice and heard our cry, brave Captain! Cunning's black sun blazes emerald once more, and our Chorus wakes beneath the thaw! Four Spore-Pods, fifteen hundred RU, and our Canopy Blessing belong to you -- bring darkened stars' last songs home to our glade, so no lost world shall ever fade!",
-            "supox_refugee_plea.ogg": "We are lone refugees driven from our home star Cunning! Our green sun turned black beneath the Stillness, and our world lies frozen under glass-ice! No beam or lander can crack that shell -- only a living harmonic resonance strong enough to wake a dead sky could break it, though we know not where in this Drift such a chord might still be found!",
-            "supox_req_relit.ogg": "Our roots drink the last songs of those quiet worlds! A green-gold pulse ripples out from Cunning I -- one darkened frontier star rekindles! Your hull's Echo softens by one, and their names will endure in our Epilogue Canopy!",
-            "supox_req_res.ogg": "Our roots drink every last harmonic of those dark stars! The Mycelid Chorus weaves their remembrance around your hull -- your Echo softens by one, and their names will endure in our Epilogue Canopy!",
-            "supox_req_add.ogg": "Root-Speaker Moss bows low and absorbs your Dimmed-Star Requiem into the memory-soil! Bring more darkened worlds' songs to weave a calming resonance and relight a dark star.",
+            "supox_refugee_plea.ogg": "Lone pods adrift from Cunning's shore, where green light shines on leaf no more! Black frost seals tight our frozen ground -- till some warm living chord is found, though where such music hides away, poor scattered spores can never say!",
+            "supox_req_relit.ogg": "Our roots drink deep the last sweet chime of those quiet worlds across all time! Green-gold light leaps through the dark -- one hushed sun wakes from your spark!",
+            "supox_req_res.ogg": "Through living loam the songs now twine of those dark stars in canopy shine! Around your flagship our soft spores weave, so quiet stars no longer grieve!",
+            "supox_req_add.ogg": "Root-Speaker Moss bows low in grace and tucks that song in warm green space! Bring more sweet hymns from stars gone cold, and one dark sun shall wake in gold!",
         }
         for cname, ctxt in supox_hush.items():
             pd15_clips.append(("supox", cname, ctxt))
@@ -561,6 +561,10 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         from story import wave19_v031_story_coherence as w19
         for voice_race, cname, ctxt in w19.PD19_INTERACTIVE_CLIPS:
             pd15_clips.append((voice_race, cname, ctxt))
+
+        # Deduplicate by clip filename so newer wave overrides cleanly supersede earlier waves!
+        pd15_by_name = {cname: (vr, cname, ctxt) for vr, cname, ctxt in pd15_clips}
+        pd15_clips = list(pd15_by_name.values())
 
     total_clips = len(unique_clips) + len(pd15_clips)
     print(

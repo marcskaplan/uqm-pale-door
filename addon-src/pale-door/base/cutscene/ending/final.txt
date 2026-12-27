@@ -364,7 +364,7 @@ FTC 1200
 
 #(Text fade-in)
 TFI With the Twin Beacon Lattice and
-Archivist Vance's Abyssal Siphon
+Chief Vance's Abyssal Siphon
 balancing Krag's controlled bleed,
 #(Wait)
 WAIT 4500
@@ -532,9 +532,9 @@ CLS
 WAIT 500
 
 #(Text fade-in)
-TFI ...and Archivist Vance unlocked
-Faraday Chamber Zero to sunlight
-for the first time in fifty years.
+TFI ...and Chief Vance unlocked
+Faraday Chamber Zero to starlight
+for the first time since First Haven.
 #(Wait)
 WAIT 2500
 #(Text fade-out)

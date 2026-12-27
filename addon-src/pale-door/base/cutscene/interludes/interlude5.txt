@@ -131,9 +131,9 @@ FONT 1
 TVA T
 
 #(Beat 1)
-TFI Seek Archon Vael-Orr's sanctuary,
+TFI Seek the sanctuary deep in amber,
 sever the three Abyssal Tethers,
-and face the Voice in the Heart:
+and face the Voice in the Heart --
 
 #(Wait)
 WAIT 3800
@@ -148,9 +148,9 @@ DRAW 8
 WAIT 300
 
 #(Beat 2)
-TFI Lock Laleel's Seal, vent Krag's
-Bridge, sing the Cult's Lullaby --
-or forge the Precursor Accord.
+TFI where every bond, song, and mercy
+you carried across the Pale Drift
+will shape how both skies heal.
 
 #(Wait)
 WAIT 4000

@@ -1548,9 +1548,11 @@ PD12_GetUnlockedEndingsMask (void)
 			&& PD5_GetSilenceCount () <= 6)
 		mask |= PD12_END_BIT_ACCORD;
 
-	/* Caretaker Laleel's Seal: earned by confronting Laleel with the Vindicator Signet,
-	 * OR always available as the fallback baseline if zero other endings were unlocked. */
-	if (PD8_HAS (PD8_LALEEL_RELIC_SHOWN) || mask == 0)
+	/* Caretaker Laleel's Seal: earned by confronting Laleel with the Vindicator Signet
+	 * or completing Lore Trail 5's Order 44-Null confession (or fallback if mask == 0). */
+	if (PD8_HAS (PD8_LALEEL_RELIC_SHOWN)
+			|| PD16_HAS (PD16_TRAIL5_LALEEL)
+			|| mask == 0)
 		mask |= PD12_END_BIT_LALEEL;
 
 	return mask;

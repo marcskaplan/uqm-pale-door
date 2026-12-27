@@ -147,9 +147,8 @@ CombatIsInevitable (RESPONSE_REF R)
 				NPCPhrase (PLEADING_IS_USELESS_2);
 				break;
 			case 2:
-				// This response disabled due to lack of a speech file.
-				// NPCPhrase (PLEADING_IS_USELESS_3);
-				// break;
+				NPCPhrase (PLEADING_IS_USELESS_3);
+				break;
 			case 3:
 				NPCPhrase (PLEADING_IS_USELESS_4);
 				--NumVisits;
@@ -373,9 +372,8 @@ DieHuman (RESPONSE_REF R)
 			Response (plead_2, CombatIsInevitable);
 			break;
 		case 2:
-			// This response disabled due to lack of a speech file.
-			// Response (plead_3, CombatIsInevitable);
-			// break;
+			Response (plead_3, CombatIsInevitable);
+			break;
 		case 3:
 			Response (plead_4, CombatIsInevitable);
 			break;
@@ -451,6 +449,7 @@ Intro (void)
 		}
 		else
 		{
+			static BYTE s_extra_stillness_greet = 0;
 			switch (NumVisits++)
 			{
 				case 0:
@@ -463,7 +462,7 @@ Intro (void)
 					NPCPhrase (HELLO_AND_DIE_3);
 					break;
 				case 3:
-					NPCPhrase (HELLO_AND_DIE_4);
+					NPCPhrase (HELLO_AND_DIE_4 + (s_extra_stillness_greet++ % 5));
 					--NumVisits;
 					break;
 			}
@@ -477,7 +476,7 @@ Intro (void)
 			if (bark && bark[0] != '\0')
 			{
 				UNICODE line[220];
-				snprintf (line, sizeof line, "\n[WINGMAN COMMS] %s", bark);
+				snprintf (line, sizeof line, "\nWingman channel -- %s", bark);
 				PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_mirror_wingman.ogg", line);
 			}
 		}
