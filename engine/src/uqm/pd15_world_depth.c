@@ -120,6 +120,7 @@ static BOOLEAN g_pd15_leads_rebuilt = FALSE;
 static PD15FactionId g_pd15_active_fac = PD15_FAC_ARILOU;
 static RESPONSE_FUNC g_pd15_return_func = NULL;
 static RESPONSE_FUNC g_pd15_rumor_return = NULL;
+static BOOLEAN (*g_pd15_rumor_spend_credits) (int cost) = NULL;
 static int g_pd15_rumor_page = 0;
 
 void
@@ -846,11 +847,13 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 
 /* ==================== 3. TRADER KRELL'S 12-ITEM RUMOR MARKET ==================== */
 
+#define PD15_RUMOR_COST_CR 50
+
 static void
 pd15_krell_rumor_cb (RESPONSE_REF R)
 {
 	int base, slot, rIdx;
-	static char lbl[4][88];
+	static char lbl[4][96];
 	static char moreLbl[64];
 	static char trackBuf[96];
 	static char backLbl[] = "Enough rumors -- back to Directorate trading.";
@@ -876,21 +879,31 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 		{
 			const PD15RumorEntry *re = &g_pd15_rumors[rIdx];
 			DWORD flags = GET_GAME_STATE (PD15_FLAGS);
-			SET_GAME_STATE (PD15_FLAGS, flags | (1u << (unsigned)rIdx));
-			PD15_GrantKnowledge (re->grantsMask);
-			if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
+			BOOLEAN alreadyOwned = ((flags & (1u << (unsigned)rIdx)) != 0u);
+			BOOLEAN paid = TRUE;
+
+			if (!alreadyOwned && g_pd15_rumor_spend_credits)
+				paid = (*g_pd15_rumor_spend_credits) (PD15_RUMOR_COST_CR);
+
+			if (paid)
 			{
-				PD15_ScanAndPinLeads (re->payoffText, "TRADER KRELL");
-				snprintf (trackBuf, sizeof trackBuf,
-						"addons/pale-door-voices/base/comm/pd15/payoff_%02d.ogg", re->id);
-				PD15_SpeakTrack (trackBuf, re->payoffText);
-			}
-			else
-			{
-				PD15_ScanAndPinLeads (re->rumorText, "TRADER KRELL");
-				snprintf (trackBuf, sizeof trackBuf,
-						"addons/pale-door-voices/base/comm/pd15/rumor_%02d.ogg", re->id);
-				PD15_SpeakTrack (trackBuf, re->rumorText);
+				if (!alreadyOwned)
+					SET_GAME_STATE (PD15_FLAGS, flags | (1u << (unsigned)rIdx));
+				PD15_GrantKnowledge (re->grantsMask);
+				if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
+				{
+					PD15_ScanAndPinLeads (re->payoffText, "TRADER KRELL");
+					snprintf (trackBuf, sizeof trackBuf,
+							"addons/pale-door-voices/base/comm/pd15/payoff_%02d.ogg", re->id);
+					PD15_SpeakTrack (trackBuf, re->payoffText);
+				}
+				else
+				{
+					PD15_ScanAndPinLeads (re->rumorText, "TRADER KRELL");
+					snprintf (trackBuf, sizeof trackBuf,
+							"addons/pale-door-voices/base/comm/pd15/rumor_%02d.ogg", re->id);
+					PD15_SpeakTrack (trackBuf, re->rumorText);
+				}
 			}
 		}
 	}
@@ -907,9 +920,14 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 		if (rIdx < PD15_RUMOR_COUNT)
 		{
 			const PD15RumorEntry *re = &g_pd15_rumors[rIdx];
+			BOOLEAN owned = ((GET_GAME_STATE (PD15_FLAGS) & (1u << (unsigned)rIdx)) != 0u);
 			BOOLEAN visited = (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId));
-			snprintf (lbl[slot], sizeof lbl[slot], "%s%s",
-					re->title, visited ? " (visited)" : "");
+			if (owned)
+				snprintf (lbl[slot], sizeof lbl[slot], "%s%s",
+						re->title, visited ? " (visited)" : " (owned)");
+			else
+				snprintf (lbl[slot], sizeof lbl[slot], "[%d Cr] %s%s",
+						PD15_RUMOR_COST_CR, re->title, visited ? " (visited)" : "");
 			DoResponsePhrase ((RESPONSE_REF)(PD15_R_RUMOR_ITEM0 + slot),
 					pd15_krell_rumor_cb, lbl[slot]);
 		}
@@ -921,13 +939,15 @@ pd15_krell_rumor_cb (RESPONSE_REF R)
 }
 
 void
-PD15_OfferKrellRumorMarket (RESPONSE_FUNC returnFunc)
+PD15_OfferKrellRumorMarket (RESPONSE_FUNC returnFunc,
+		BOOLEAN (*spendCreditsFn) (int cost))
 {
-	static char openLbl[] = "Browse Krell's Drift Rumor Market (12 Frontier Whispers)";
+	static char openLbl[] = "Browse Krell's Drift Rumor Market (12 Whispers, 50 Cr each)";
 	if (!returnFunc)
 		return;
 	PD15_MarkFactionMet (PD15_FAC_MELNORME);
 	g_pd15_rumor_return = returnFunc;
+	g_pd15_rumor_spend_credits = spendCreditsFn;
 	DoResponsePhrase (PD15_R_RUMOR_OPEN, pd15_krell_rumor_cb, openLbl);
 }
 

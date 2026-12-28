@@ -993,6 +993,14 @@ DeltaCredit (SIZE delta_credit)
 	return false;
 }
 
+static BOOLEAN
+pd15_melnorme_spend_credits (int cost)
+{
+	if (cost <= 0 || optInfiniteCredits)
+		return TRUE;
+	return DeltaCredit (-cost) ? TRUE : FALSE;
+}
+
 
 // Extract methods to process the giving of various bits of information to the
 // player.  Ideally, we'd want to merge these three into a single parameterized
@@ -1922,7 +1930,7 @@ NatureOfConversation (RESPONSE_REF R)
 			DoResponsePhrase (PD9_R_OPEN_HULLBAY, DoChassisBay, pd9_lbl_hullbay);
 		}
 		PD21_OfferBarterMenu (PD21_HUB_KRELL, NatureOfConversation);
-		PD15_OfferKrellRumorMarket (NatureOfConversation);
+		PD15_OfferKrellRumorMarket (NatureOfConversation, pd15_melnorme_spend_credits);
 		PD15_OfferGossip (PD15_FAC_MELNORME, NatureOfConversation);
 		Response (goodbye, ExitConversation);
 	}
