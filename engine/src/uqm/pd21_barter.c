@@ -4,15 +4,23 @@
 
 #include "pd21_barter.h"
 
+#include "colors.h"
+#include "controls.h"
 #include "gendef.h"
 #include "globdata.h"
+#include "options.h"
 #include "pd8_modules.h"
 #include "pd15_world_depth.h"
 #include "setup.h"
 #include "sis.h"
 #include "sounds.h"
+#include "starmap.h"
 #include "units.h"
 #include "planets/planets.h"
+#include "planets/scan.h"
+#include "libs/graphics/gfx_common.h"
+#include "libs/inplib.h"
+#include "libs/timelib.h"
 #include "libs/log.h"
 
 #include <stddef.h>
@@ -1072,147 +1080,897 @@ pd21_add_melnorme_credits (int deltaCredits)
 
 #define PD21_R_BARTER_DIR ((RESPONSE_REF)0x791E)
 
-static void
-pd21_barter_menu_cb (RESPONSE_REF R)
+static BOOLEAN g_pd21_in_barter_screen = FALSE;
+static BOOLEAN g_pd21_in_price_ledger = FALSE;
+
+BOOLEAN
+PD21_IsInBarterScreen (void)
 {
-	static char s_deal_lbls[6][160];
-	static char s_dir_lbl[140];
-	static char s_back_lbl[] = "Finished bartering -- return to other topics.";
-	const PD21_HubDef *hd;
-	int i, shown = 0;
+	return g_pd21_in_barter_screen;
+}
 
-	if ((int)g_pd21_active_hub < 0 || g_pd21_active_hub >= PD21_HUB_COUNT)
+BOOLEAN
+PD21_IsInPriceLedger (void)
+{
+	return g_pd21_in_price_ledger;
+}
+
+static const char *const g_pd21_elem_names[NUM_ELEMENT_CATEGORIES] =
+{
+	"Common", "Corrosive", "Base Metal", "Noble Gas",
+	"Rare Earth", "Precious", "Radioactive", "Exotic"
+};
+
+static const char *const g_pd21_elem_short[NUM_ELEMENT_CATEGORIES] =
+{
+	"CMN", "COR", "BAS", "NBL", "RAR", "PRC", "RAD", "EXO"
+};
+
+static const char *const g_pd21_hub_titles[PD21_HUB_COUNT] =
+{
+	"CARETAKER LALEEL — THE LANTERN",
+	"FACTOR KRAG — KORRAK FURNACE",
+	"CAPT. RASK — KESH SALVAGE CLANS",
+	"MYCELID CHORUS — CUNNING",
+	"ELDER MARA — THE HOLLOWED",
+	"CANTOR SOLA — CHIMEHEART SPIRE",
+	"EXILE MASTER VEX — BELLWRIGHTS",
+	"NULL-NINE — STATIC CULT",
+	"CHIEF VANCE — ECHO VAULT",
+	"THE ORZ — ALPHA EPHEMERIS",
+	"LATTICE ARCHITECTS — ALPHA PAVONIS",
+	"MAGISTRATE VERO — UNDERTOW COURT",
+	"ARCHON VAEL-ORR — AMBER SANCTUARY",
+	"TRADER KRELL — MELNORME GUILD"
+};
+
+static const char *const g_pd21_hub_short[PD21_HUB_COUNT] =
+{
+	"Caretaker Laleel (The Lantern)",
+	"Factor Krag (Korrak Furnace)",
+	"Capt. Rask (Epsilon Shifting)",
+	"Mycelid Chorus (Cunning)",
+	"Elder Mara (Theta Lanthorn)",
+	"Cantor Sola (Eta Longreach)",
+	"Master Vex (Eps. Silverwing)",
+	"Null-Nine (Beta Shoalstar)",
+	"Chief Vance (Echo Vault)",
+	"The Orz (Alpha Ephemeris)",
+	"Architects (Alpha Pavonis)",
+	"Magistrate Vero (Undertow)",
+	"Archon Vael-Orr (Under-Space)",
+	"Trader Krell (Melnorme Guild)"
+};
+
+static const int g_pd21_hub_plot[PD21_HUB_COUNT] =
+{
+	SOL_DEFINED, DRUUGE_DEFINED, THRADD_DEFINED, SUPOX_DEFINED,
+	ZOQFOT_DEFINED, UTWIG_DEFINED, ILWRATH_DEFINED, UMGAH_DEFINED,
+	SYREEN_DEFINED, ORZ_DEFINED, CHMMR_DEFINED, YEHAT_DEFINED,
+	-1, MELNORME1_DEFINED
+};
+
+static BYTE
+pd21_commodity_icon_idx (PD21_CommodityId id)
+{
+	switch (id)
+	{
+		case PD21_COM_VOID_GLASS:       return GLOWING_ROD_DEVICE;
+		case PD21_COM_SPORE_AMBER:      return ROSY_SPHERE_DEVICE;
+		case PD21_COM_BELL_BRONZE:      return AQUA_HELIX_DEVICE;
+		case PD21_COM_LATTICE_FILAMENT: return CLEAR_SPINDLE_DEVICE;
+		case PD21_COM_HULL_PATCH:       return TAALO_PROTECTOR_DEVICE;
+		default:                        return GLOWING_ROD_DEVICE;
+	}
+}
+
+static void
+pd21_draw_outline (const RECT *r, Color c)
+{
+	RECT edge;
+	if (!r || r->extent.width <= 0 || r->extent.height <= 0)
 		return;
-	hd = &g_pd21_hubs[g_pd21_active_hub];
+	SetContextForeGroundColor (c);
+	/* Top */
+	edge.corner.x = r->corner.x;
+	edge.corner.y = r->corner.y;
+	edge.extent.width = r->extent.width;
+	edge.extent.height = RES_SCALE (1);
+	DrawFilledRectangle (&edge);
+	/* Bottom */
+	edge.corner.y = r->corner.y + r->extent.height - RES_SCALE (1);
+	DrawFilledRectangle (&edge);
+	/* Left */
+	edge.corner.y = r->corner.y;
+	edge.extent.width = RES_SCALE (1);
+	edge.extent.height = r->extent.height;
+	DrawFilledRectangle (&edge);
+	/* Right */
+	edge.corner.x = r->corner.x + r->extent.width - RES_SCALE (1);
+	DrawFilledRectangle (&edge);
+}
 
-	if (R == PD21_R_BARTER_BACK)
-	{
-		if (g_pd21_return_func)
-			g_pd21_return_func (PD21_R_BARTER_BACK);
+static void
+pd21_format_deal_give (const PD21_DealDef *d, char *buf, size_t sz)
+{
+	char tmp[96] = "";
+	size_t len = 0;
+
+	if (!d || !buf || sz == 0)
 		return;
+
+	if (d->costComA >= 0 && d->costComAmtA > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%d %s",
+				d->costComAmtA, PD21_GetCommodityShortName ((PD21_CommodityId)d->costComA));
+	}
+	if (d->costComB >= 0 && d->costComAmtB > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s%d %s",
+				len > 0 ? " + " : "",
+				d->costComAmtB, PD21_GetCommodityShortName ((PD21_CommodityId)d->costComB));
+	}
+	if (d->costElemA >= 0 && d->costAmtA > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s%d %s",
+				len > 0 ? " + " : "",
+				d->costAmtA, g_pd21_elem_names[d->costElemA]);
+	}
+	if (d->costElemB >= 0 && d->costAmtB > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s%d %s",
+				len > 0 ? " + " : "",
+				d->costAmtB, g_pd21_elem_names[d->costElemB]);
+	}
+	snprintf (buf, sz, "%s", len > 0 ? tmp : "Free Charter");
+}
+
+static void
+pd21_format_deal_get (const PD21_DealDef *d, char *buf, size_t sz)
+{
+	char tmp[112] = "";
+	size_t len = 0;
+
+	if (!d || !buf || sz == 0)
+		return;
+
+	if (d->unlockModA != 0)
+	{
+		const char *nm = PD8_GetModuleName (d->unlockModA);
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s",
+				nm ? nm : "Alien Tech");
+	}
+	if (d->unlockModB != 0)
+	{
+		const char *nm = PD8_GetModuleName (d->unlockModB);
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s%s",
+				len > 0 ? " + " : "", nm ? nm : "Tech");
+	}
+	if (d->repairBays > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%sMend %d Bay%s",
+				len > 0 ? " + " : "", d->repairBays, d->repairBays == 1 ? "" : "s");
+	}
+	if (d->rewardCom >= 0 && d->rewardComAmt > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s+%d %s",
+				len > 0 ? " + " : "",
+				d->rewardComAmt, PD21_GetCommodityShortName ((PD21_CommodityId)d->rewardCom));
+	}
+	if (d->rewardElem >= 0 && d->rewardElemAmt > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s+%d %s",
+				len > 0 ? " + " : "",
+				d->rewardElemAmt, g_pd21_elem_names[d->rewardElem]);
+	}
+	if (d->rewardFuel > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s+%d Fuel",
+				len > 0 ? " + " : "", d->rewardFuel);
+	}
+	if (d->rewardRU > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s+%d RU",
+				len > 0 ? " + " : "", d->rewardRU);
+	}
+	if (d->rewardCredits > 0)
+	{
+		len += (size_t)snprintf (tmp + len, sizeof tmp - len, "%s+%d Cr",
+				len > 0 ? " + " : "", d->rewardCredits);
+	}
+	snprintf (buf, sz, "%s", len > 0 ? tmp : "Trade Offer");
+}
+
+static void
+pd21_format_deal_title (const PD21_DealDef *d, char *buf, size_t sz)
+{
+	if (!d || !buf || sz == 0)
+		return;
+	if (d->unlockModA != 0 && d->unlockModB != 0)
+		snprintf (buf, sz, "UNLOCK: LULLABY GUN + COIL");
+	else if (d->unlockModA != 0)
+		snprintf (buf, sz, "TECH: %.24s", PD8_GetModuleName (d->unlockModA));
+	else if (d->repairBays > 0)
+		snprintf (buf, sz, "MEND %d CRACKED HULL BAYS", d->repairBays);
+	else if (d->rewardCredits > 0 && d->costComA >= 0)
+		snprintf (buf, sz, "SELL %s",
+				PD21_GetCommodityName ((PD21_CommodityId)d->costComA));
+	else if (d->rewardCom >= 0)
+		snprintf (buf, sz, "FORGE +%d %s",
+				d->rewardComAmt, PD21_GetCommodityName ((PD21_CommodityId)d->rewardCom));
+	else if (d->rewardElem >= 0)
+		snprintf (buf, sz, "EXCHANGE +%d %s",
+				d->rewardElemAmt, g_pd21_elem_names[d->rewardElem]);
+	else
+		snprintf (buf, sz, "FUEL & SUPPLY BARTER");
+}
+
+static BOOLEAN
+pd21_execute_deal (const PD21_DealDef *picked)
+{
+	if (!picked || !pd21_is_deal_visible (picked) || !pd21_can_afford_deal (picked))
+		return FALSE;
+
+	PD21_SpendElements2 (picked->costElemA, picked->costAmtA,
+			picked->costElemB, picked->costAmtB);
+	if (picked->costComA >= 0)
+		PD21_AddCommodity ((PD21_CommodityId)picked->costComA, -picked->costComAmtA);
+	if (picked->costComB >= 0)
+		PD21_AddCommodity ((PD21_CommodityId)picked->costComB, -picked->costComAmtB);
+
+	if (picked->rewardCom >= 0 && picked->rewardComAmt > 0)
+		PD21_AddCommodity ((PD21_CommodityId)picked->rewardCom, picked->rewardComAmt);
+	if (picked->rewardElem >= 0 && picked->rewardElemAmt > 0)
+		PD21_AddElements (picked->rewardElem, picked->rewardElemAmt);
+	if (picked->rewardFuel > 0)
+		PD21_AddFuelUnits (picked->rewardFuel);
+	if (picked->rewardRU > 0)
+	{
+		if (FlagStatFrame)
+			DeltaSISGauges (0, 0, picked->rewardRU);
+		else
+			GLOBAL_SIS (ResUnits) += (DWORD)picked->rewardRU;
+	}
+	if (picked->rewardCredits > 0)
+		pd21_add_melnorme_credits (picked->rewardCredits);
+	if (picked->repairBays > 0)
+		PD21_RepairDamagedBays (picked->repairBays);
+	if (picked->unlockModA != 0)
+		PD21_UnlockFactionTech (picked->unlockModA);
+	if (picked->unlockModB != 0)
+		PD21_UnlockFactionTech (picked->unlockModB);
+
+	return TRUE;
+}
+
+typedef struct PD21BarterUIState
+{
+	BOOLEAN (*InputFunc) (struct PD21BarterUIState *pBS);
+	PD21_HubId hub;
+	int selIdx;
+	int itemCount;
+	/* itemDealIdx[k] == -1 means Broker Charter row; >=0 is index into g_pd21_deals[] */
+	int itemDealIdx[8];
+	char statusBanner[96];
+	BOOLEAN statusOk;
+	const char *lastVoiceClip;
+	const char *lastVoiceText;
+	BOOLEAN didAction;
+} PD21BarterUIState;
+
+static void
+pd21_barter_rebuild_list (PD21BarterUIState *pBS)
+{
+	int i;
+	pBS->itemCount = 0;
+
+	if (pBS->hub == PD21_HUB_LALEEL || pBS->hub == PD21_HUB_KRELL)
+		pBS->itemDealIdx[pBS->itemCount++] = -1; /* Broker Charter row */
+
+	for (i = 0; i < PD21_DEAL_COUNT && pBS->itemCount < 8; ++i)
+	{
+		if (g_pd21_deals[i].hub == pBS->hub && pd21_is_deal_visible (&g_pd21_deals[i]))
+			pBS->itemDealIdx[pBS->itemCount++] = i;
 	}
 
-	if (R == PD21_R_BARTER_OPEN)
-	{
-		if (hd->knowGrant != 0u)
-			PD15_GrantKnowledge (hd->knowGrant);
-		PD15_SpeakTrack (hd->openClip, hd->openText);
-	}
-	else if (R == PD21_R_BARTER_DIR)
-	{
-		if (g_pd21_active_hub == PD21_HUB_LALEEL)
-		{
-			PD15_GrantKnowledge (PD15_KNOW_ARILOU | PD15_KNOW_MELNORME);
-			PD15_ScanAndPinLeads ("Alpha Braidstar (486.1, 26.2)", "Caretaker Laleel");
-			PlayMenuSound (MENU_SOUND_SUCCESS);
-			DrawSISMessage ("MELNORME BROKER LOGGED -> F:5:TRADE");
-			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd21/laleel_directory.ogg",
-					"Our *Lantern* looms weave *Lattice Filaments* and *Void-Glass*, Captain, while eleven *Precursor* and frontier schematics rest in *stubborn* alien hands. Hail the *Melnorme* broker near *Alpha Braidstar* for his trade charter -- and open your map's *Trade* ledger as each power answers.");
-		}
-		else if (g_pd21_active_hub == PD21_HUB_KRELL)
-		{
-			PD15_GrantKnowledge (PD15_KNOW_MELNORME
-					| PD15_KNOW_DRUUGE
-					| PD15_KNOW_SYREEN
-					| PD15_KNOW_UTWIG
-					| PD15_KNOW_KESH
-					| PD15_KNOW_UMGAH
-					| PD15_KNOW_CHMMR
-					| PD15_KNOW_ORZ);
-			PlayMenuSound (MENU_SOUND_SUCCESS);
-			DrawSISMessage ("7 TRADE HUBS LOGGED -> STAR MAP (F:5:TRADE)");
-			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd21/krell_directory.ogg",
-					"Ah, the holdouts hoarding schematics outside my Directorate! Factor Krag smelts Base Metals and Radioactives; Chief Vance wires Base Metals and Rare Earths into Faraday Baffles; Cantor Sola casts Precious metals into Bell-Bronze; Captain Rask trades Corrosives for Void-Glass; Null-Nine feeds Radioactives into Lullaby Coils; the Lattice Architects draw Exotics into Prism Rays; and the Orz fold Spore-Amber! I have logged all seven hubs into your Trade Journal.");
-		}
-	}
-	else if (R >= PD21_R_BARTER_DEAL0 && R < PD21_R_BARTER_DEAL0 + 8)
-	{
-		int wantSlot = (int)(R - PD21_R_BARTER_DEAL0);
-		const PD21_DealDef *picked = NULL;
+	if (pBS->itemCount <= 0)
+		pBS->selIdx = 0;
+	else if (pBS->selIdx >= pBS->itemCount)
+		pBS->selIdx = pBS->itemCount - 1;
+	else if (pBS->selIdx < 0)
+		pBS->selIdx = 0;
+}
 
-		for (i = 0; i < PD21_DEAL_COUNT; ++i)
+static void
+pd21_barter_render (PD21BarterUIState *pBS)
+{
+	RECT box;
+	TEXT t;
+	STAMP s;
+	char buf[96];
+	int i, maxVis = 4, startIdx = 0;
+	const PD21_DealDef *selDeal = NULL;
+	DWORD melCr = (DWORD)MAKE_WORD (
+			GET_GAME_STATE (MELNORME_CREDIT0),
+			GET_GAME_STATE (MELNORME_CREDIT1));
+	DWORD fuelWhole = GLOBAL_SIS (FuelOnBoard) / FUEL_TANK_SCALE;
+	DWORD fuelCap = GetFuelTankCapacity () / FUEL_TANK_SCALE;
+
+	if (pBS->itemCount > 0 && pBS->itemDealIdx[pBS->selIdx] >= 0)
+		selDeal = &g_pd21_deals[pBS->itemDealIdx[pBS->selIdx]];
+
+	SetContext (ScreenContext);
+	BatchGraphics ();
+
+	/* Full-screen dark slate backdrop */
+	box.corner.x = 0; box.corner.y = 0;
+	box.extent.width = SCREEN_WIDTH;
+	box.extent.height = SCREEN_HEIGHT;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x04, 0x09, 0x15, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x2A, 0x7A, 0x9C, 0xFF));
+
+	/* Header Bar */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (4);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = RES_SCALE (24);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x16, 0x2B, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x38, 0x98, 0xB8, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (10);
+	t.baseline.y = RES_SCALE (13);
+	t.CharCount = (COUNT)~0;
+	t.pStr = g_pd21_hub_titles[pBS->hub];
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_RIGHT;
+	t.baseline.x = SCREEN_WIDTH - RES_SCALE (10);
+	snprintf (buf, sizeof buf, "ALIEN TECH: %d/%d",
+			PD21_GetUnlockedFactionTechCount (), PD21_FTECH_TOTAL);
+	t.pStr = buf;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	/* Sub-header Telemetry Strip */
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (10);
+	t.baseline.y = RES_SCALE (23);
+	if (pBS->hub == PD21_HUB_KRELL)
+		snprintf (buf, sizeof buf, "DRIFT EXCHANGE  |  CREDITS: %u Cr  |  RU: %u  |  FUEL: %u/%u",
+				(unsigned)melCr, (unsigned)GLOBAL_SIS (ResUnits),
+				(unsigned)fuelWhole, (unsigned)fuelCap);
+	else
+		snprintf (buf, sizeof buf, "DRIFT EXCHANGE  |  RU: %u  |  FUEL: %u/%u  |  CRACKED BAYS: %d",
+				(unsigned)GLOBAL_SIS (ResUnits),
+				(unsigned)fuelWhole, (unsigned)fuelCap,
+				PD16_GetDamagedSlotCount ());
+	t.pStr = buf;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	/* ---- LEFT COLUMN: AVAILABLE BARTER CONTRACTS ---- */
+	if (pBS->selIdx >= maxVis)
+		startIdx = pBS->selIdx - maxVis + 1;
+
+	for (i = 0; i < maxVis && (startIdx + i) < pBS->itemCount; ++i)
+	{
+		int idx = startIdx + i;
+		int dIdx = pBS->itemDealIdx[idx];
+		BOOLEAN isSel = (idx == pBS->selIdx);
+		COORD cy = RES_SCALE (32 + i * 36);
+
+		box.corner.x = RES_SCALE (5);
+		box.corner.y = cy;
+		box.extent.width = RES_SCALE (182);
+		box.extent.height = RES_SCALE (34);
+		SetContextForeGroundColor (isSel
+				? BUILD_COLOR_RGBA (0x12, 0x26, 0x40, 0xFF)
+				: BUILD_COLOR_RGBA (0x08, 0x12, 0x24, 0xFF));
+		DrawFilledRectangle (&box);
+		pd21_draw_outline (&box, isSel
+				? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+				: BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5C, 0xFF));
+
+		if (dIdx < 0)
 		{
-			if (g_pd21_deals[i].hub == g_pd21_active_hub
-					&& g_pd21_deals[i].slotIdx == wantSlot)
+			/* Broker Charter Row */
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (10);
+			t.baseline.y = cy + RES_SCALE (9);
+			t.pStr = (pBS->hub == PD21_HUB_KRELL)
+					? (isSel ? "> 7-HUB BARTER CHARTER" : "  7-HUB BARTER CHARTER")
+					: (isSel ? "> ASK WHO BARTERS TECH" : "  ASK WHO BARTERS TECH");
+			SetContextForeGroundColor (isSel
+					? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+					: BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.align = ALIGN_RIGHT;
+			t.baseline.x = RES_SCALE (183);
+			t.pStr = "INFO";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x38, 0xBD, 0xF8, 0xFF));
+			font_DrawText (&t);
+
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (10);
+			t.baseline.y = cy + RES_SCALE (20);
+			t.pStr = (pBS->hub == PD21_HUB_KRELL)
+					? "Logs 7 surface trade hubs into your"
+					: "Points to Alpha Braidstar Melnorme";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = cy + RES_SCALE (29);
+			t.pStr = (pBS->hub == PD21_HUB_KRELL)
+					? "Barter Price Ledger (Free, Voiced)"
+					: "broker & logs Lantern in Ledger";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+			font_DrawText (&t);
+		}
+		else
+		{
+			const PD21_DealDef *d = &g_pd21_deals[dIdx];
+			BOOLEAN ready = pd21_can_afford_deal (d);
+			char titleBuf[44], giveBuf[64], getBuf[64];
+
+			pd21_format_deal_title (d, titleBuf, sizeof titleBuf);
+			pd21_format_deal_give (d, giveBuf, sizeof giveBuf);
+			pd21_format_deal_get (d, getBuf, sizeof getBuf);
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (10);
+			t.baseline.y = cy + RES_SCALE (9);
+			snprintf (buf, sizeof buf, "%s%.23s", isSel ? "> " : "  ", titleBuf);
+			t.pStr = buf;
+			SetContextForeGroundColor (isSel
+					? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+					: (ready
+							? BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF)
+							: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF)));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.align = ALIGN_RIGHT;
+			t.baseline.x = RES_SCALE (183);
+			t.pStr = ready ? "READY" : "SHORT";
+			SetContextForeGroundColor (ready
+					? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+					: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+			font_DrawText (&t);
+
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (10);
+			t.baseline.y = cy + RES_SCALE (20);
+			snprintf (buf, sizeof buf, "GIVE: %.33s", giveBuf);
+			t.pStr = buf;
+			SetContextForeGroundColor (ready
+					? BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF)
+					: BUILD_COLOR_RGBA (0xF8, 0x71, 0x71, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = cy + RES_SCALE (29);
+			snprintf (buf, sizeof buf, "GET:  %.33s", getBuf);
+			t.pStr = buf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+			font_DrawText (&t);
+		}
+	}
+
+	if (pBS->itemCount == 0)
+	{
+		SetContextFont (TinyFont);
+		t.align = ALIGN_CENTER;
+		t.baseline.x = RES_SCALE (96);
+		t.baseline.y = RES_SCALE (96);
+		t.pStr = "ALL SCHEMATICS UNLOCKED HERE!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+		font_DrawText (&t);
+	}
+
+	/* ---- RIGHT COLUMN TOP: LIVE CARGO HOLD & COMMODITIES (WITH REAL ICONS) ---- */
+	box.corner.x = RES_SCALE (191);
+	box.corner.y = RES_SCALE (32);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (196);
+	box.extent.height = RES_SCALE (92);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (196);
+	t.baseline.y = RES_SCALE (41);
+	t.pStr = "CARGO & DRIFT HOLD";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+	font_DrawText (&t);
+
+	/* 8 Mineral Elements in a crisp 2-col x 4-row icon grid */
+	SetContextFont (TinyFont);
+	for (i = 0; i < NUM_ELEMENT_CATEGORIES; ++i)
+	{
+		int col = i / 4;
+		int row = i % 4;
+		COORD ix = RES_SCALE (197 + col * 60);
+		COORD iy = RES_SCALE (46 + row * 12);
+		BOOLEAN needed = (selDeal && (selDeal->costElemA == i || selDeal->costElemB == i));
+		int needAmt = 0;
+		int haveAmt = (int)GLOBAL_SIS (ElementAmounts[i]);
+
+		if (selDeal && selDeal->costElemA == i) needAmt += selDeal->costAmtA;
+		if (selDeal && selDeal->costElemB == i) needAmt += selDeal->costAmtB;
+
+		if (MiscDataFrame)
+		{
+			s.origin.x = ix + RES_SCALE (4);
+			s.origin.y = iy + RES_SCALE (4);
+			s.frame = SetAbsFrameIndex (MiscDataFrame,
+					(NUM_SCANDOT_TRANSITIONS * 2) + 3 + i * 5);
+			DrawStamp (&s);
+		}
+
+		t.align = ALIGN_LEFT;
+		t.baseline.x = ix + RES_SCALE (11);
+		t.baseline.y = iy + RES_SCALE (7);
+		if (needed)
+			snprintf (buf, sizeof buf, "%s %d/%d", g_pd21_elem_short[i], haveAmt, needAmt);
+		else
+			snprintf (buf, sizeof buf, "%s %d", g_pd21_elem_short[i], haveAmt);
+		t.pStr = buf;
+		SetContextForeGroundColor (needed
+				? (haveAmt >= needAmt
+						? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+						: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF))
+				: (haveAmt > 0
+						? BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF)
+						: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF)));
+		font_DrawText (&t);
+	}
+
+	/* Divider line between Minerals & Drift Commodities */
+	box.corner.x = RES_SCALE (195);
+	box.corner.y = RES_SCALE (95);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (204);
+	box.extent.height = RES_SCALE (1);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+	DrawFilledRectangle (&box);
+
+	/* 5 Drift Commodities & Hull-Patch Kits (2 rows) */
+	for (i = 0; i < PD21_COM_COUNT; ++i)
+	{
+		static const char *const cTag[PD21_COM_COUNT] = { "GLS", "AMB", "BRZ", "FIL", "KIT" };
+		int col = i % 3;
+		int row = i / 3;
+		COORD cx = RES_SCALE (196 + col * 40);
+		COORD cy = RES_SCALE (100 + row * 12);
+		int qty = PD21_GetCommodity ((PD21_CommodityId)i);
+		BOOLEAN needed = (selDeal && (selDeal->costComA == i || selDeal->costComB == i));
+
+		t.align = ALIGN_LEFT;
+		t.baseline.x = cx;
+		t.baseline.y = cy + RES_SCALE (7);
+		snprintf (buf, sizeof buf, "%s:%d", cTag[i], qty);
+		t.pStr = buf;
+		SetContextForeGroundColor (needed
+				? (qty > 0
+						? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+						: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF))
+				: (qty > 0
+						? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+						: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF)));
+		font_DrawText (&t);
+	}
+
+	/* ---- RIGHT COLUMN BOTTOM: DEAL INSPECTOR ---- */
+	box.corner.x = RES_SCALE (191);
+	box.corner.y = RES_SCALE (128);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (196);
+	box.extent.height = RES_SCALE (46);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x13, 0x26, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (196);
+	t.baseline.y = RES_SCALE (137);
+	t.pStr = "CONTRACT DETAILS";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	t.baseline.y = RES_SCALE (148);
+	if (selDeal && selDeal->unlockModA != 0)
+	{
+		t.pStr = "Exclusive Alien Schematic!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (158);
+		t.pStr = "Not sold by Melnorme Guild.";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (168);
+		t.pStr = "Mount at Lantern Outfit Dock.";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+	}
+	else if (selDeal && selDeal->repairBays > 0)
+	{
+		t.pStr = "Mends cracked Precursor bays";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (158);
+		t.pStr = "immediately for 0 RU!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+	}
+	else if (selDeal)
+	{
+		t.pStr = "Direct hull-to-hull barter.";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (158);
+		t.pStr = "Commodities appear in";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (168);
+		t.pStr = "Manifest -> Devices.";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+	}
+	else
+	{
+		t.pStr = "Logs active Drift trade hubs";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (158);
+		t.pStr = "into your Barter Ledger so";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (168);
+		t.pStr = "you know who buys what!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+	}
+
+	/* ---- BOTTOM STATUS BANNER ---- */
+	box.corner.x = RES_SCALE (5);
+	box.corner.y = RES_SCALE (178);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (10);
+	box.extent.height = RES_SCALE (20);
+	SetContextForeGroundColor (pBS->statusOk
+			? BUILD_COLOR_RGBA (0x0A, 0x24, 0x1E, 0xFF)
+			: BUILD_COLOR_RGBA (0x0A, 0x14, 0x26, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, pBS->statusOk
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (191);
+	t.pStr = pBS->statusBanner[0] ? pBS->statusBanner : "SELECT A BARTER CONTRACT AND PRESS ENTER";
+	SetContextForeGroundColor (pBS->statusOk
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+	font_DrawText (&t);
+
+	/* ---- BOTTOM CONTROLS FOOTER ---- */
+	box.corner.x = RES_SCALE (5);
+	box.corner.y = RES_SCALE (202);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (10);
+	box.extent.height = RES_SCALE (32);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (214);
+	t.pStr = "UP / DOWN: SELECT DEAL   |   ENTER / SPACE: EXECUTE TRADE";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	t.baseline.y = RES_SCALE (226);
+	t.pStr = "L: OPEN BARTER PRICE LEDGER   |   ESC: RETURN TO COMM";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+}
+
+static BOOLEAN
+pd21_barter_do_input (PD21BarterUIState *pBS)
+{
+	UniChar ch;
+	BOOLEAN dirty = FALSE;
+	BOOLEAN doExec = FALSE;
+	BOOLEAN doLedger = FALSE;
+
+	if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+		return FALSE;
+
+	if (PulsedInputState.menu[KEY_MENU_CANCEL])
+	{
+		PlayMenuSound (MENU_SOUND_CANCEL);
+		return FALSE;
+	}
+
+	if (pBS->itemCount > 0 && PulsedInputState.menu[KEY_MENU_UP])
+	{
+		pBS->selIdx = (pBS->selIdx + pBS->itemCount - 1) % pBS->itemCount;
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+	else if (pBS->itemCount > 0 && PulsedInputState.menu[KEY_MENU_DOWN])
+	{
+		pBS->selIdx = (pBS->selIdx + 1) % pBS->itemCount;
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+
+	if (PulsedInputState.menu[KEY_MENU_SELECT])
+		doExec = TRUE;
+
+	while ((ch = GetNextCharacter ()) != 0)
+	{
+		if (ch == 'l' || ch == 'L' || ch == 'b' || ch == 'B')
+			doLedger = TRUE;
+		else if (ch == 27)
+		{
+			PlayMenuSound (MENU_SOUND_CANCEL);
+			return FALSE;
+		}
+		else if (ch == '\r' || ch == '\n' || ch == ' ')
+			doExec = TRUE;
+	}
+
+	if (doLedger)
+	{
+		PD21_ShowPriceLedgerScreen (FALSE, NULL, NULL);
+		dirty = TRUE;
+	}
+	else if (doExec && pBS->itemCount > 0)
+	{
+		int dIdx = pBS->itemDealIdx[pBS->selIdx];
+		if (dIdx < 0)
+		{
+			if (pBS->hub == PD21_HUB_LALEEL)
 			{
-				picked = &g_pd21_deals[i];
-				break;
+				PD15_GrantKnowledge (PD15_KNOW_ARILOU | PD15_KNOW_MELNORME);
+				PD15_ScanAndPinLeads ("Alpha Braidstar (486.1, 26.2)", "Caretaker Laleel");
+				PlayMenuSound (MENU_SOUND_SUCCESS);
+				snprintf (pBS->statusBanner, sizeof pBS->statusBanner,
+						"ALPHA BRAIDSTAR BROKER LOGGED! PRESS [L] FOR LEDGER");
+				pBS->statusOk = TRUE;
+				pBS->lastVoiceClip = "addons/pale-door-voices/base/comm/pd21/laleel_directory.ogg";
+				pBS->lastVoiceText = "Our *Lantern* looms weave *Lattice Filaments* and *Void-Glass*, Captain, while eleven *Precursor* and frontier schematics rest in *stubborn* alien hands. Hail the *Melnorme* broker near *Alpha Braidstar* for his trade charter -- and open your *Barter Ledger* as each power answers.";
+				pBS->didAction = TRUE;
 			}
-		}
-
-		if (picked && pd21_is_deal_visible (picked))
-		{
-			if (!pd21_can_afford_deal (picked))
+			else if (pBS->hub == PD21_HUB_KRELL)
 			{
-				PlayMenuSound (MENU_SOUND_FAILURE);
-				DrawSISMessage ("INSUFFICIENT CARGO OR COMMODITIES");
-				PD15_SpeakTrack (hd->shortClip, hd->shortText);
+				PD15_GrantKnowledge (PD15_KNOW_MELNORME
+						| PD15_KNOW_DRUUGE
+						| PD15_KNOW_SYREEN
+						| PD15_KNOW_UTWIG
+						| PD15_KNOW_KESH
+						| PD15_KNOW_UMGAH
+						| PD15_KNOW_CHMMR
+						| PD15_KNOW_ORZ);
+				PlayMenuSound (MENU_SOUND_SUCCESS);
+				snprintf (pBS->statusBanner, sizeof pBS->statusBanner,
+						"7 TRADE HUBS LOGGED! PRESS [L] OR STARMAP [B] FOR LEDGER");
+				pBS->statusOk = TRUE;
+				pBS->lastVoiceClip = "addons/pale-door-voices/base/comm/pd21/krell_directory.ogg";
+				pBS->lastVoiceText = "Ah, the holdouts hoarding schematics outside my Directorate! Factor Krag smelts Base Metals and Radioactives; Chief Vance wires Base Metals and Rare Earths into Faraday Baffles; Cantor Sola casts Precious metals into Bell-Bronze; Captain Rask trades Corrosives for Void-Glass; Null-Nine feeds Radioactives into Lullaby Coils; the Lattice Architects draw Exotics into Prism Rays; and the Orz fold Spore-Amber! I have logged all seven hubs into your Barter Ledger.";
+				pBS->didAction = TRUE;
+			}
+			dirty = TRUE;
+		}
+		else
+		{
+			const PD21_DealDef *picked = &g_pd21_deals[dIdx];
+			if (pd21_execute_deal (picked))
+			{
+				PlayMenuSound (MENU_SOUND_SUCCESS);
+				snprintf (pBS->statusBanner, sizeof pBS->statusBanner,
+						"DONE: %.50s", picked->sisBanner ? picked->sisBanner : "TRADE COMPLETE!");
+				if (picked->sisBanner)
+					DrawSISMessage (picked->sisBanner);
+				pBS->statusOk = TRUE;
+				pBS->lastVoiceClip = picked->doneClip;
+				pBS->lastVoiceText = picked->doneText;
+				pBS->didAction = TRUE;
+				pd21_barter_rebuild_list (pBS);
 			}
 			else
 			{
-				PD21_SpendElements2 (picked->costElemA, picked->costAmtA,
-						picked->costElemB, picked->costAmtB);
-				if (picked->costComA >= 0)
-					PD21_AddCommodity ((PD21_CommodityId)picked->costComA, -picked->costComAmtA);
-				if (picked->costComB >= 0)
-					PD21_AddCommodity ((PD21_CommodityId)picked->costComB, -picked->costComAmtB);
-
-				if (picked->rewardCom >= 0 && picked->rewardComAmt > 0)
-					PD21_AddCommodity ((PD21_CommodityId)picked->rewardCom, picked->rewardComAmt);
-				if (picked->rewardElem >= 0 && picked->rewardElemAmt > 0)
-					PD21_AddElements (picked->rewardElem, picked->rewardElemAmt);
-				if (picked->rewardFuel > 0)
-					PD21_AddFuelUnits (picked->rewardFuel);
-				if (picked->rewardRU > 0)
-				{
-					if (FlagStatFrame)
-						DeltaSISGauges (0, 0, picked->rewardRU);
-					else
-						GLOBAL_SIS (ResUnits) += (DWORD)picked->rewardRU;
-				}
-				if (picked->rewardCredits > 0)
-					pd21_add_melnorme_credits (picked->rewardCredits);
-				if (picked->repairBays > 0)
-					PD21_RepairDamagedBays (picked->repairBays);
-				if (picked->unlockModA != 0)
-					PD21_UnlockFactionTech (picked->unlockModA);
-				if (picked->unlockModB != 0)
-					PD21_UnlockFactionTech (picked->unlockModB);
-
-				PlayMenuSound (MENU_SOUND_SUCCESS);
-				if (picked->sisBanner)
-					DrawSISMessage (picked->sisBanner);
-				PD15_SpeakTrack (picked->doneClip, picked->doneText);
+				PlayMenuSound (MENU_SOUND_FAILURE);
+				snprintf (pBS->statusBanner, sizeof pBS->statusBanner,
+						"INSUFFICIENT CARGO OR COMMODITIES FOR THIS DEAL");
+				pBS->statusOk = FALSE;
 			}
+			dirty = TRUE;
 		}
 	}
 
-	if (g_pd21_active_hub == PD21_HUB_LALEEL)
+	if (dirty)
+		pd21_barter_render (pBS);
+
+	SleepThread (ONE_SECOND / 30);
+	return TRUE;
+}
+
+void
+PD21_ShowBarterScreen (PD21_HubId hub)
+{
+	CONTEXT OldContext;
+	RECT old_r;
+	PD21BarterUIState bs;
+	const PD21_HubDef *hd;
+
+	if ((int)hub < 0 || hub >= PD21_HUB_COUNT)
+		return;
+
+	hd = &g_pd21_hubs[hub];
+	if (hd->knowGrant != 0u)
+		PD15_GrantKnowledge (hd->knowGrant);
+
+	memset (&bs, 0, sizeof bs);
+	bs.InputFunc = pd21_barter_do_input;
+	bs.hub = hub;
+	bs.lastVoiceClip = hd->openClip;
+	bs.lastVoiceText = hd->openText;
+	pd21_barter_rebuild_list (&bs);
+
+	OldContext = SetContext (ScreenContext);
+	GetContextClipRect (&old_r);
+	SetContextClipRect (NULL);
+	LoadIntoExtraScreen (NULL);
+
+	g_pd21_in_barter_screen = TRUE;
+	EnterCharacterMode ();
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+	pd21_barter_render (&bs);
+	SetMenuSounds (MENU_SOUND_NONE, MENU_SOUND_NONE);
+	DoInput (&bs, TRUE);
+	ExitCharacterMode ();
+	g_pd21_in_barter_screen = FALSE;
+
+	DrawFromExtraScreen (NULL);
+	SetContextClipRect (&old_r);
+	SetContext (OldContext);
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+
+	/* Speak the voiced reaction back on the alien comm screen cleanly! */
+	if (bs.lastVoiceClip && bs.lastVoiceText)
+		PD15_SpeakTrack (bs.lastVoiceClip, bs.lastVoiceText);
+}
+
+static void
+pd21_barter_menu_cb (RESPONSE_REF R)
+{
+	if ((int)g_pd21_active_hub < 0 || g_pd21_active_hub >= PD21_HUB_COUNT)
+		return;
+
+	if (R == PD21_R_BARTER_OPEN)
 	{
-		snprintf (s_dir_lbl, sizeof s_dir_lbl,
-				"Ask who across the Drift barters raw elements & *Precursor* schematics...");
-		DoResponsePhrase (PD21_R_BARTER_DIR, pd21_barter_menu_cb, s_dir_lbl);
-	}
-	else if (g_pd21_active_hub == PD21_HUB_KRELL)
-	{
-		snprintf (s_dir_lbl, sizeof s_dir_lbl,
-				"Ask Krell who barters elements & holds alien Precursor schematics (Logs 7 Hubs).");
-		DoResponsePhrase (PD21_R_BARTER_DIR, pd21_barter_menu_cb, s_dir_lbl);
+		PD21_ShowBarterScreen (g_pd21_active_hub);
 	}
 
-	for (i = 0; i < PD21_DEAL_COUNT && shown < 5; ++i)
-	{
-		const PD21_DealDef *d = &g_pd21_deals[i];
-		if (d->hub != g_pd21_active_hub || !pd21_is_deal_visible (d))
-			continue;
-		snprintf (s_deal_lbls[shown], sizeof s_deal_lbls[shown], "%s%s",
-				pd21_can_afford_deal (d) ? "[READY] " : "",
-				d->optionLabel);
-		DoResponsePhrase ((RESPONSE_REF)(PD21_R_BARTER_DEAL0 + d->slotIdx),
-				pd21_barter_menu_cb, s_deal_lbls[shown]);
-		++shown;
-	}
-	DoResponsePhrase (PD21_R_BARTER_BACK, pd21_barter_menu_cb, s_back_lbl);
+	if (g_pd21_return_func)
+		g_pd21_return_func (PD21_R_BARTER_BACK);
 }
 
 void
@@ -1243,6 +2001,602 @@ PD21_OfferBarterMenu (PD21_HubId hub, RESPONSE_FUNC returnFunc)
 	g_pd21_return_func = returnFunc;
 	snprintf (s_open_lbl, sizeof s_open_lbl, "%s", g_pd21_hubs[hub].entryPrompt);
 	DoResponsePhrase (PD21_R_BARTER_OPEN, pd21_barter_menu_cb, s_open_lbl);
+}
+
+/* ==================== DEDICATED SEPARATE DRIFT BARTER PRICE LEDGER SCREEN ==================== */
+
+typedef struct PD21LedgerUIState
+{
+	BOOLEAN (*InputFunc) (struct PD21LedgerUIState *pLS);
+	int tab;       /* 0 = Minerals & Commodities (12 items), 1 = 11 Alien Schematics */
+	int itemSel;   /* 0..11 on tab 0 (0..7 minerals, 8..11 commodities); 0..10 on tab 1 */
+	int buyerSel;  /* selected buyer card on right side for tab 0 */
+	BOOLEAN allowPlot;
+	BOOLEAN plotted;
+	int plotUx10;
+	int plotUy10;
+} PD21LedgerUIState;
+
+static int
+pd21_ledger_collect_deals_for_item (int itemIdx, int *outDeals, int maxOut)
+{
+	int i, n = 0;
+	BOOLEAN isCom = (itemIdx >= NUM_ELEMENT_CATEGORIES);
+	int targetId = isCom ? (itemIdx - NUM_ELEMENT_CATEGORIES) : itemIdx;
+
+	for (i = 0; i < PD21_DEAL_COUNT && n < maxOut; ++i)
+	{
+		const PD21_DealDef *d = &g_pd21_deals[i];
+		const PD21_HubDef *hd = &g_pd21_hubs[d->hub];
+		BOOLEAN matches = FALSE;
+
+		if (hd->knowGrant != 0u && !PD15_HasKnowledge (hd->knowGrant))
+			continue;
+		if (d->reqKnow != 0u && !PD15_HasKnowledge (d->reqKnow))
+			continue;
+
+		if (isCom)
+			matches = (d->costComA == targetId || d->costComB == targetId);
+		else
+			matches = (d->costElemA == targetId || d->costElemB == targetId);
+
+		if (matches)
+			outDeals[n++] = i;
+	}
+	return n;
+}
+
+static void
+pd21_ledger_render (PD21LedgerUIState *pLS)
+{
+	RECT box;
+	TEXT t;
+	STAMP s;
+	char buf[96];
+	int i;
+
+	SetContext (ScreenContext);
+	BatchGraphics ();
+
+	box.corner.x = 0; box.corner.y = 0;
+	box.extent.width = SCREEN_WIDTH;
+	box.extent.height = SCREEN_HEIGHT;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x04, 0x09, 0x15, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x2A, 0x7A, 0x9C, 0xFF));
+
+	/* Header */
+	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (4);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (8);
+	box.extent.height = RES_SCALE (24);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x09, 0x16, 0x2B, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x38, 0x98, 0xB8, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (10);
+	t.baseline.y = RES_SCALE (13);
+	t.CharCount = (COUNT)~0;
+	t.pStr = "DRIFT BARTER PRICE LEDGER";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_RIGHT;
+	t.baseline.x = SCREEN_WIDTH - RES_SCALE (10);
+	snprintf (buf, sizeof buf, "ALIEN TECH: %d/%d",
+			PD21_GetUnlockedFactionTechCount (), PD21_FTECH_TOTAL);
+	t.pStr = buf;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	/* Tabs inside header */
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (10);
+	t.baseline.y = RES_SCALE (23);
+	t.pStr = "[1] MINERALS & COMMODITIES (PRICES BY RACE)";
+	SetContextForeGroundColor (pLS->tab == 0
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	font_DrawText (&t);
+
+	t.align = ALIGN_RIGHT;
+	t.baseline.x = SCREEN_WIDTH - RES_SCALE (10);
+	t.pStr = "[2] 11 ALIEN TECH";
+	SetContextForeGroundColor (pLS->tab == 1
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	font_DrawText (&t);
+
+	if (pLS->tab == 0)
+	{
+		/* TAB 0: Left list of 8 Minerals + 4 Commodities; Right panel shows every discovered race's exact barter price! */
+		int deals[16];
+		int dealCount = pd21_ledger_collect_deals_for_item (pLS->itemSel, deals, 16);
+		BOOLEAN isCom = (pLS->itemSel >= NUM_ELEMENT_CATEGORIES);
+		int subId = isCom ? (pLS->itemSel - NUM_ELEMENT_CATEGORIES) : pLS->itemSel;
+
+		if (pLS->buyerSel >= dealCount)
+			pLS->buyerSel = (dealCount > 0) ? (dealCount - 1) : 0;
+		if (pLS->buyerSel < 0)
+			pLS->buyerSel = 0;
+
+		/* Left List Box */
+		box.corner.x = RES_SCALE (5); box.corner.y = RES_SCALE (32);
+		box.extent.width = RES_SCALE (118);
+		box.extent.height = RES_SCALE (172);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+		DrawFilledRectangle (&box);
+		pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+		for (i = 0; i < 12; ++i)
+		{
+			BOOLEAN sel = (i == pLS->itemSel);
+			COORD ry = RES_SCALE (35 + i * 14);
+
+			if (sel)
+			{
+				box.corner.x = RES_SCALE (7); box.corner.y = ry;
+				box.extent.width = RES_SCALE (114);
+				box.extent.height = RES_SCALE (13);
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x14, 0x2B, 0x46, 0xFF));
+				DrawFilledRectangle (&box);
+			}
+
+			if (MiscDataFrame)
+			{
+				s.origin.x = RES_SCALE (13);
+				s.origin.y = ry + RES_SCALE (6);
+				if (i < NUM_ELEMENT_CATEGORIES)
+					s.frame = SetAbsFrameIndex (MiscDataFrame,
+							(NUM_SCANDOT_TRANSITIONS * 2) + 3 + i * 5);
+				else
+					s.frame = SetAbsFrameIndex (MiscDataFrame,
+							pd21_commodity_icon_idx ((PD21_CommodityId)(i - NUM_ELEMENT_CATEGORIES)));
+				DrawStamp (&s);
+			}
+
+			SetContextFont (sel ? TinyFontBold : TinyFont);
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (20);
+			t.baseline.y = ry + RES_SCALE (9);
+			if (i < NUM_ELEMENT_CATEGORIES)
+				t.pStr = g_pd21_elem_names[i];
+			else
+				t.pStr = PD21_GetCommodityShortName ((PD21_CommodityId)(i - NUM_ELEMENT_CATEGORIES));
+			SetContextForeGroundColor (sel
+					? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+					: (i < NUM_ELEMENT_CATEGORIES
+							? BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF)
+							: BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF)));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.align = ALIGN_RIGHT;
+			t.baseline.x = RES_SCALE (119);
+			if (i < NUM_ELEMENT_CATEGORIES)
+				snprintf (buf, sizeof buf, "%u", (unsigned)GLOBAL_SIS (ElementAmounts[i]));
+			else
+				snprintf (buf, sizeof buf, "x%d", PD21_GetCommodity ((PD21_CommodityId)(i - NUM_ELEMENT_CATEGORIES)));
+			t.pStr = buf;
+			SetContextForeGroundColor (sel
+					? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+					: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+		}
+
+		/* Right Detail Panel */
+		box.corner.x = RES_SCALE (127); box.corner.y = RES_SCALE (32);
+		box.extent.width = SCREEN_WIDTH - RES_SCALE (132);
+		box.extent.height = RES_SCALE (26);
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x16, 0x26, 0xFF));
+		DrawFilledRectangle (&box);
+		pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT;
+		t.baseline.x = RES_SCALE (132);
+		t.baseline.y = RES_SCALE (41);
+		t.pStr = isCom
+				? PD21_GetCommodityName ((PD21_CommodityId)subId)
+				: g_pd21_elem_names[subId];
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.align = ALIGN_RIGHT;
+		t.baseline.x = SCREEN_WIDTH - RES_SCALE (10);
+		if (isCom)
+			snprintf (buf, sizeof buf, "HOLD: x%d", PD21_GetCommodity ((PD21_CommodityId)subId));
+		else
+			snprintf (buf, sizeof buf, "HOLD: %u kt  |  LANTERN: %u RU",
+					(unsigned)GLOBAL_SIS (ElementAmounts[subId]),
+					(unsigned)GLOBAL (ElementWorth[subId]));
+		t.pStr = buf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT;
+		t.baseline.x = RES_SCALE (132);
+		t.baseline.y = RES_SCALE (53);
+		snprintf (buf, sizeof buf, "KNOWN ALIEN BARTER OFFERS (%d FOUND)", dealCount);
+		t.pStr = buf;
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+		font_DrawText (&t);
+
+		if (dealCount == 0)
+		{
+			box.corner.x = RES_SCALE (127); box.corner.y = RES_SCALE (62);
+			box.extent.width = SCREEN_WIDTH - RES_SCALE (132);
+			box.extent.height = RES_SCALE (142);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+			DrawFilledRectangle (&box);
+			pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5C, 0xFF));
+
+			SetContextFont (TinyFont);
+			t.align = ALIGN_CENTER;
+			t.baseline.x = RES_SCALE (127) + (SCREEN_WIDTH - RES_SCALE (132)) / 2;
+			t.baseline.y = RES_SCALE (112);
+			t.pStr = "No discovered buyers logged yet.";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = RES_SCALE (126);
+			t.pStr = "Hail Trader Krell for his 7-Hub Charter";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = RES_SCALE (138);
+			t.pStr = "or meet frontier races to log prices.";
+			font_DrawText (&t);
+		}
+		else
+		{
+			int maxCards = 4;
+			int startCard = (pLS->buyerSel >= maxCards) ? (pLS->buyerSel - maxCards + 1) : 0;
+			for (i = 0; i < maxCards && (startCard + i) < dealCount; ++i)
+			{
+				int bIdx = startCard + i;
+				const PD21_DealDef *d = &g_pd21_deals[deals[bIdx]];
+				BOOLEAN selB = (bIdx == pLS->buyerSel);
+				BOOLEAN ready = pd21_can_afford_deal (d);
+				BOOLEAN unlocked = (d->unlockModA != 0 && PD21_IsFactionTechUnlocked (d->unlockModA));
+				char giveBuf[64], getBuf[64];
+				COORD cy = RES_SCALE (62 + i * 36);
+
+				pd21_format_deal_give (d, giveBuf, sizeof giveBuf);
+				pd21_format_deal_get (d, getBuf, sizeof getBuf);
+
+				box.corner.x = RES_SCALE (127); box.corner.y = cy;
+				box.extent.width = SCREEN_WIDTH - RES_SCALE (132);
+				box.extent.height = RES_SCALE (34);
+				SetContextForeGroundColor (selB
+						? BUILD_COLOR_RGBA (0x12, 0x26, 0x40, 0xFF)
+						: BUILD_COLOR_RGBA (0x08, 0x12, 0x24, 0xFF));
+				DrawFilledRectangle (&box);
+				pd21_draw_outline (&box, selB
+						? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+						: BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5C, 0xFF));
+
+				SetContextFont (TinyFontBold);
+				t.align = ALIGN_LEFT;
+				t.baseline.x = RES_SCALE (132);
+				t.baseline.y = cy + RES_SCALE (9);
+				snprintf (buf, sizeof buf, "%s%.21s", selB ? "> " : "  ", g_pd21_hub_short[d->hub]);
+				t.pStr = buf;
+				SetContextForeGroundColor (selB
+						? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+						: BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+				font_DrawText (&t);
+
+				SetContextFont (TinyFont);
+				t.align = ALIGN_RIGHT;
+				t.baseline.x = SCREEN_WIDTH - RES_SCALE (10);
+				t.pStr = unlocked ? "OWNED" : (ready ? "READY" : "NEED");
+				SetContextForeGroundColor (unlocked || ready
+						? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+						: BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+				font_DrawText (&t);
+
+				t.align = ALIGN_LEFT;
+				t.baseline.x = RES_SCALE (132);
+				t.baseline.y = cy + RES_SCALE (20);
+				snprintf (buf, sizeof buf, "PAY: %.30s", giveBuf);
+				t.pStr = buf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+				font_DrawText (&t);
+
+				t.baseline.y = cy + RES_SCALE (29);
+				snprintf (buf, sizeof buf, "GET: %.30s", getBuf);
+				t.pStr = buf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+				font_DrawText (&t);
+			}
+		}
+	}
+	else
+	{
+		/* TAB 1: Full-screen 11 Alien & Precursor Schematics Directory (5 visible cards) */
+		int catCount = PD21_GetSchematicCatalogCount ();
+		int maxVis = 4;
+		int startIdx = (pLS->itemSel >= maxVis) ? (pLS->itemSel - maxVis + 1) : 0;
+
+		for (i = 0; i < maxVis && (startIdx + i) < catCount; ++i)
+		{
+			int cIdx = startIdx + i;
+			const PD21_SchematicCatalogRow *cr = PD21_GetSchematicCatalogRow (cIdx);
+			BOOLEAN sel = (cIdx == pLS->itemSel);
+			BOOLEAN owned = cr ? PD21_IsFactionTechUnlocked (cr->modId) : FALSE;
+			BOOLEAN knowPri = (cr && cr->knowPrimary != 0u && PD15_HasKnowledge (cr->knowPrimary));
+			BOOLEAN knowFb = (cr && cr->knowFallback != 0u && PD15_HasKnowledge (cr->knowFallback));
+			BOOLEAN revealed = (owned || knowPri || knowFb);
+			COORD cy = RES_SCALE (34 + i * 42);
+
+			if (!cr)
+				continue;
+
+			box.corner.x = RES_SCALE (6); box.corner.y = cy;
+			box.extent.width = SCREEN_WIDTH - RES_SCALE (12);
+			box.extent.height = RES_SCALE (39);
+			SetContextForeGroundColor (sel
+					? BUILD_COLOR_RGBA (0x12, 0x26, 0x40, 0xFF)
+					: BUILD_COLOR_RGBA (0x08, 0x12, 0x24, 0xFF));
+			DrawFilledRectangle (&box);
+			pd21_draw_outline (&box, sel
+					? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+					: BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5C, 0xFF));
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (12);
+			t.baseline.y = cy + RES_SCALE (10);
+			if (revealed)
+				snprintf (buf, sizeof buf, "%s%02d. %s", sel ? "> " : "  ", cIdx + 1, cr->modName);
+			else
+				snprintf (buf, sizeof buf, "%s%02d. SEALED ALIEN SCHEMATIC", sel ? "> " : "  ", cIdx + 1);
+			t.pStr = buf;
+			SetContextForeGroundColor (sel
+					? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+					: (revealed
+							? BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF)
+							: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF)));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			t.align = ALIGN_RIGHT;
+			t.baseline.x = SCREEN_WIDTH - RES_SCALE (12);
+			t.pStr = owned ? "OWNED" : (revealed ? "KNOWN" : "SEALED");
+			SetContextForeGroundColor (owned
+					? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+					: (revealed
+							? BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF)
+							: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF)));
+			font_DrawText (&t);
+
+			t.align = ALIGN_LEFT;
+			t.baseline.x = RES_SCALE (12);
+			t.baseline.y = cy + RES_SCALE (22);
+			snprintf (buf, sizeof buf, "%s: %s",
+					revealed ? "SPEC" : "CLASS",
+					revealed ? cr->effectSummary : cr->sealedCategory);
+			t.pStr = buf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+			font_DrawText (&t);
+
+			t.baseline.y = cy + RES_SCALE (33);
+			if (knowPri || owned)
+				snprintf (buf, sizeof buf, "SELLER: %s", cr->primarySellerSummary);
+			else if (knowFb && cr->fallbackSellerSummary)
+				snprintf (buf, sizeof buf, "SELLER: %s", cr->fallbackSellerSummary);
+			else
+				snprintf (buf, sizeof buf, "LEAD:   Ask Trader Krell for his 7-Hub Barter Charter");
+			t.pStr = buf;
+			SetContextForeGroundColor (revealed
+					? BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF)
+					: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+			font_DrawText (&t);
+		}
+	}
+
+	/* Footer Controls */
+	box.corner.x = RES_SCALE (5); box.corner.y = RES_SCALE (208);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (10);
+	box.extent.height = RES_SCALE (26);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+	DrawFilledRectangle (&box);
+	pd21_draw_outline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (218);
+	t.pStr = (pLS->tab == 0)
+			? "UP/DOWN: MINERAL  |  LEFT/RIGHT: BUYER  |  TAB/1/2: 11 TECH"
+			: "UP/DOWN: SCHEMATIC   |   TAB / 1 / 2: MINERAL PRICES";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	t.baseline.y = RES_SCALE (229);
+	t.pStr = pLS->allowPlot
+			? "ENTER / SPACE: PLOT AUTOPILOT TO SELLER   |   ESC / B: CLOSE"
+			: "ESC / B / L: RETURN TO BARTER EXCHANGE";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+}
+
+static BOOLEAN
+pd21_ledger_do_input (PD21LedgerUIState *pLS)
+{
+	UniChar ch;
+	BOOLEAN dirty = FALSE;
+	BOOLEAN doPlot = FALSE;
+	int maxItems = (pLS->tab == 0) ? 12 : PD21_GetSchematicCatalogCount ();
+
+	if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+		return FALSE;
+
+	if (PulsedInputState.menu[KEY_MENU_CANCEL])
+	{
+		PlayMenuSound (MENU_SOUND_CANCEL);
+		return FALSE;
+	}
+
+	if (PulsedInputState.menu[KEY_MENU_UP])
+	{
+		pLS->itemSel = (pLS->itemSel + maxItems - 1) % maxItems;
+		pLS->buyerSel = 0;
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+	else if (PulsedInputState.menu[KEY_MENU_DOWN])
+	{
+		pLS->itemSel = (pLS->itemSel + 1) % maxItems;
+		pLS->buyerSel = 0;
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+	else if (pLS->tab == 0 && PulsedInputState.menu[KEY_MENU_LEFT])
+	{
+		int deals[16];
+		int n = pd21_ledger_collect_deals_for_item (pLS->itemSel, deals, 16);
+		if (n > 0)
+		{
+			pLS->buyerSel = (pLS->buyerSel + n - 1) % n;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			dirty = TRUE;
+		}
+	}
+	else if (pLS->tab == 0 && PulsedInputState.menu[KEY_MENU_RIGHT])
+	{
+		int deals[16];
+		int n = pd21_ledger_collect_deals_for_item (pLS->itemSel, deals, 16);
+		if (n > 0)
+		{
+			pLS->buyerSel = (pLS->buyerSel + 1) % n;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			dirty = TRUE;
+		}
+	}
+
+	if (PulsedInputState.menu[KEY_MENU_SELECT])
+		doPlot = TRUE;
+
+	while ((ch = GetNextCharacter ()) != 0)
+	{
+		if (ch == '\t')
+		{
+			pLS->tab = 1 - pLS->tab;
+			pLS->itemSel = 0;
+			pLS->buyerSel = 0;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			dirty = TRUE;
+		}
+		else if (ch == '1')
+		{
+			pLS->tab = 0; pLS->itemSel = 0; pLS->buyerSel = 0;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			dirty = TRUE;
+		}
+		else if (ch == '2')
+		{
+			pLS->tab = 1; pLS->itemSel = 0; pLS->buyerSel = 0;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			dirty = TRUE;
+		}
+		else if (ch == 'b' || ch == 'B' || ch == 'l' || ch == 'L' || ch == 27)
+		{
+			PlayMenuSound (MENU_SOUND_CANCEL);
+			return FALSE;
+		}
+		else if (ch == '\r' || ch == '\n' || ch == ' ')
+			doPlot = TRUE;
+	}
+
+	if (doPlot && pLS->allowPlot)
+	{
+		int targetPlot = -1;
+		if (pLS->tab == 0)
+		{
+			int deals[16];
+			int n = pd21_ledger_collect_deals_for_item (pLS->itemSel, deals, 16);
+			if (n > 0 && pLS->buyerSel < n)
+				targetPlot = g_pd21_hub_plot[g_pd21_deals[deals[pLS->buyerSel]].hub];
+		}
+		else
+		{
+			const PD21_SchematicCatalogRow *cr = PD21_GetSchematicCatalogRow (pLS->itemSel);
+			if (cr)
+			{
+				if (cr->knowPrimary != 0u && PD15_HasKnowledge (cr->knowPrimary) && cr->plotPrimary >= 0)
+					targetPlot = cr->plotPrimary;
+				else if (cr->knowFallback != 0u && PD15_HasKnowledge (cr->knowFallback) && cr->plotFallback >= 0)
+					targetPlot = cr->plotFallback;
+			}
+		}
+		if (targetPlot >= 0)
+		{
+			POINT pt = plot_map[targetPlot].star_pt;
+			pLS->plotted = TRUE;
+			pLS->plotUx10 = pt.x;
+			pLS->plotUy10 = pt.y;
+			PlayMenuSound (MENU_SOUND_SUCCESS);
+			return FALSE;
+		}
+		else
+		{
+			PlayMenuSound (MENU_SOUND_FAILURE);
+		}
+	}
+
+	if (dirty)
+		pd21_ledger_render (pLS);
+
+	SleepThread (ONE_SECOND / 30);
+	return TRUE;
+}
+
+BOOLEAN
+PD21_ShowPriceLedgerScreen (BOOLEAN allowPlot, int *outPlotUx10, int *outPlotUy10)
+{
+	CONTEXT OldContext;
+	RECT old_r;
+	PD21LedgerUIState ls;
+
+	memset (&ls, 0, sizeof ls);
+	ls.InputFunc = pd21_ledger_do_input;
+	ls.allowPlot = allowPlot;
+
+	OldContext = SetContext (ScreenContext);
+	GetContextClipRect (&old_r);
+	SetContextClipRect (NULL);
+	if (!g_pd21_in_barter_screen)
+		LoadIntoExtraScreen (NULL);
+
+	g_pd21_in_price_ledger = TRUE;
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+	pd21_ledger_render (&ls);
+	SetMenuSounds (MENU_SOUND_NONE, MENU_SOUND_NONE);
+	DoInput (&ls, TRUE);
+	g_pd21_in_price_ledger = FALSE;
+
+	if (!g_pd21_in_barter_screen)
+		DrawFromExtraScreen (NULL);
+	SetContextClipRect (&old_r);
+	SetContext (OldContext);
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+
+	if (ls.plotted)
+	{
+		if (outPlotUx10) *outPlotUx10 = ls.plotUx10;
+		if (outPlotUy10) *outPlotUy10 = ls.plotUy10;
+		return TRUE;
+	}
+	return FALSE;
 }
 
 /* ==================== 5:TRADE CAPTAIN'S JOURNAL DIRECTORY & 11-SCHEMATIC CATALOG ==================== */
@@ -1513,77 +2867,6 @@ pd21_append_known_buyer (char *dst, size_t dstSz, int *count,
 }
 
 void
-PD21_FormatElementCargoBanner (int elemCategory, unsigned int refineYield,
-		unsigned int fuelNow, unsigned int fuelCap, char *outBuf, size_t outSz)
-{
-	char buyers[40] = "";
-	int n = 0;
-
-	if (!outBuf || outSz == 0)
-		return;
-
-	switch (elemCategory)
-	{
-		case COMMON:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_KESH, "RASK");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SUPOX, "MYCELID");
-			break;
-		case CORROSIVE:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_KESH, "RASK");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UMGAH, "NULL-9");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_EXILES, "VEX");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SUPOX, "MYCELID");
-			break;
-		case BASE_METAL:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_DRUUGE, "KRAG");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SYREEN, "VANCE");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_KESH, "RASK");
-			break;
-		case NOBLE:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SUPOX, "MYCELID");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_HOLLOWED, "MARA");
-			break;
-		case RARE_EARTH:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ARILOU, "LALEEL");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SYREEN, "VANCE");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UTWIG, "SOLA");
-			break;
-		case PRECIOUS:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UTWIG, "SOLA");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_EXILES, "VEX");
-			break;
-		case RADIOACTIVE:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_DRUUGE, "KRAG");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UMGAH, "NULL-9");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
-			break;
-		case EXOTIC:
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
-			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ORZ, "ORZ");
-			break;
-		default:
-			break;
-	}
-
-	if (refineYield > 0)
-	{
-		if (n > 0)
-			snprintf (outBuf, outSz, "REF +%u.%02uF | BARTER: %.20s",
-					refineYield / 100u, refineYield % 100u, buyers);
-		else
-			snprintf (outBuf, outSz, "REFINE +%u.%02uF | F:%u/%u (F:5:TRADE)",
-					refineYield / 100u, refineYield % 100u, fuelNow, fuelCap);
-	}
-	else
-	{
-		if (n > 0)
-			snprintf (outBuf, outSz, "BARTER: %.24s (F:5:TRADE)", buyers);
-		else
-			snprintf (outBuf, outSz, "BARTER ORE (ASK KRELL / F:5:TRADE)");
-	}
-}
-
-void
 PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz)
 {
 	char buyers[40] = "";
@@ -1601,9 +2884,9 @@ PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz)
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UNDERTOW, "VERO");
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
 			if (n > 0)
-				snprintf (outBuf, outSz, "VOID-GLASS: %.23s (F:5:TRADE)", buyers);
+				snprintf (outBuf, outSz, "VOID-GLASS: %.23s (MAP:B)", buyers);
 			else
-				snprintf (outBuf, outSz, "VOID-GLASS: BARTER (F->5:TRADE)");
+				snprintf (outBuf, outSz, "VOID-GLASS: BARTER (STARMAP:B)");
 			break;
 		case PD21_COM_SPORE_AMBER:
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ORZ, "ORZ");
@@ -1611,18 +2894,18 @@ PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz)
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
 			if (n > 0)
-				snprintf (outBuf, outSz, "SPORE-AMBER: %.22s (F:5:TRADE)", buyers);
+				snprintf (outBuf, outSz, "SPORE-AMBER: %.22s (MAP:B)", buyers);
 			else
-				snprintf (outBuf, outSz, "SPORE-AMBER: BARTER (F->5:TRADE)");
+				snprintf (outBuf, outSz, "SPORE-AMBER: BARTER (STARMAP:B)");
 			break;
 		case PD21_COM_BELL_BRONZE:
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_EXILES, "VEX");
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UNDERTOW, "VERO");
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
 			if (n > 0)
-				snprintf (outBuf, outSz, "BELL-BRONZE: %.22s (F:5:TRADE)", buyers);
+				snprintf (outBuf, outSz, "BELL-BRONZE: %.22s (MAP:B)", buyers);
 			else
-				snprintf (outBuf, outSz, "BELL-BRONZE: BARTER (F->5:TRADE)");
+				snprintf (outBuf, outSz, "BELL-BRONZE: BARTER (STARMAP:B)");
 			break;
 		case PD21_COM_LATTICE_FILAMENT:
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ARILOU, "LALEEL(2 BAYS)");
@@ -1630,12 +2913,12 @@ PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz)
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_PRECURSOR, "VAEL-ORR");
 			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
 			if (n > 0)
-				snprintf (outBuf, outSz, "FILAMENT: %.25s (F:5:TRADE)", buyers);
+				snprintf (outBuf, outSz, "FILAMENT: %.25s (MAP:B)", buyers);
 			else
-				snprintf (outBuf, outSz, "FILAMENT: LALEEL / BARTER (F:5:TRADE)");
+				snprintf (outBuf, outSz, "FILAMENT: LALEEL / BARTER (MAP:B)");
 			break;
 		default:
-			snprintf (outBuf, outSz, "DRIFT COMMODITY (CHECK F->5:TRADE)");
+			snprintf (outBuf, outSz, "DRIFT COMMODITY (STARMAP:B LEDGER)");
 			break;
 	}
 }

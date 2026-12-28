@@ -286,7 +286,6 @@ DrawCargoStrings (BYTE OldElement, BYTE NewElement)
  * System, or Shiva Furnace unlocks full-spectrum refining across ALL 8 mineral
  * categories plus a +50% yield boost! */
 #include "../pd8_modules.h"
-#include "../pd21_barter.h"
 
 static BOOLEAN
 HasMineralRefinery (void)
@@ -333,8 +332,18 @@ DrawCargoRefineryBanner (COUNT element, const UNICODE *overrideMsg)
 	{
 		BOOLEAN hasRef = HasMineralRefinery ();
 		DWORD yield = GetMineralFuelYield (element, hasRef);
-		PD21_FormatElementCargoBanner ((int)element, (unsigned int)yield,
-				(unsigned int)fuelNow, (unsigned int)fuelCap, buf, sizeof buf);
+		if (yield > 0)
+		{
+			snprintf (buf, sizeof buf, "REFINE +%u.%02uF REF | F:%u/%u",
+					(unsigned)(yield / FUEL_TANK_SCALE),
+					(unsigned)(yield % FUEL_TANK_SCALE),
+					(unsigned)fuelNow, (unsigned)fuelCap);
+		}
+		else
+		{
+			snprintf (buf, sizeof buf, "NEED DRIFT REFINERY | F:%u/%u",
+					(unsigned)fuelNow, (unsigned)fuelCap);
+		}
 		DrawSISMessage (buf);
 	}
 }

@@ -115,8 +115,17 @@ extern BOOLEAN PD21_TryHarvestBlackWorld (int blackSlot);
 extern BOOLEAN PD21_TryHarvestDimmedStarGlass (void);
 extern BOOLEAN PD21_TryHarvestUnderSpaceArchive (int archiveIdx); /* 0 = Drowned Fifth Lamp, 1 = Amber Graveyard */
 
-/* Voiced Faction Barter & Exclusive Precursor Tech Comm Submenu */
+/* Voiced Faction Barter & Exclusive Precursor Tech Comm Entry (opens visual Barter Screen) */
 extern void PD21_OfferBarterMenu (PD21_HubId hub, RESPONSE_FUNC returnFunc);
+
+/* Shared Visual Drift Barter Exchange Screen (used across all 14 comm hubs) */
+extern void PD21_ShowBarterScreen (PD21_HubId hub);
+extern BOOLEAN PD21_IsInBarterScreen (void);
+
+/* Dedicated Separate Drift Barter Price Ledger (Minerals, Commodities & 11 Alien Schematics) */
+extern BOOLEAN PD21_ShowPriceLedgerScreen (BOOLEAN allowPlot,
+		int *outPlotUx10, int *outPlotUy10);
+extern BOOLEAN PD21_IsInPriceLedger (void);
 
 /* 5:TRADE Captain's Journal Directory Query API */
 extern int PD21_GetJournalTradeRowCount (void);
@@ -139,9 +148,7 @@ typedef struct
 extern int PD21_GetSchematicCatalogCount (void);
 extern const PD21_SchematicCatalogRow *PD21_GetSchematicCatalogRow (int idx);
 
-/* Spoiler-clean live buyer demand hints for Manifest -> Cargo & Manifest -> Devices */
-extern void PD21_FormatElementCargoBanner (int elemCategory, unsigned int refineYield,
-		unsigned int fuelNow, unsigned int fuelCap, char *outBuf, size_t outSz);
+/* Spoiler-clean live buyer demand hint for Manifest -> Devices */
 extern void PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz);
 
 #if defined(__cplusplus)

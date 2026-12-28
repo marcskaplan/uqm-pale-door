@@ -393,7 +393,7 @@ refresh_json_snapshot (void)
 			"\"inStarMap\":%s,\"starmapZoom\":%d,\"starmapMode\":%d,"
 			"\"starmapDeclutter\":%s,\"starmapLrsOpen\":%s,\"starmapLrsStarIdx\":%d,"
 			"\"autopilotX\":%d,\"autopilotY\":%d,"
-			"\"inBlueprintViewer\":%s,\"deviceCount\":%d,"
+			"\"inBlueprintViewer\":%s,\"inBarterScreen\":%s,\"inPriceLedger\":%s,\"deviceCount\":%d,"
 			"\"hasSignetDevice\":%s,\"hasBlueprintDevice\":%s,\"hasTaaloDevice\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
@@ -437,6 +437,8 @@ refresh_json_snapshot (void)
 			(GLOBAL (autopilot.x) == ~0) ? -1 : (int)GLOBAL (autopilot.x),
 			(GLOBAL (autopilot.y) == ~0) ? -1 : (int)GLOBAL (autopilot.y),
 			PD9_IsInBlueprintViewer () ? "true" : "false",
+			PD21_IsInBarterScreen () ? "true" : "false",
+			PD21_IsInPriceLedger () ? "true" : "false",
 			deviceCount,
 			hasSignetDevice ? "true" : "false",
 			hasBlueprintDevice ? "true" : "false",

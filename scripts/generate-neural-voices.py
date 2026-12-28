@@ -106,9 +106,9 @@ VOICE_CAST = {
     },
     "syreen": {
         "label": "Chief Vance (Androsynth Echoes)",
-        "voice": "en-US-AriaNeural",
-        "rate": "+2%",
-        "pitch": "-4Hz",
+        "voice": "en-US-EricNeural",
+        "rate": "+0%",
+        "pitch": "-6Hz",
         "af": "highpass=f=160,lowpass=f=5000,aecho=0.88:0.5:20:0.14,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
     },
     "chmmr": {

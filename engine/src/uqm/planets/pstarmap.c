@@ -2015,7 +2015,7 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 		bt.align = ALIGN_RIGHT;
 		bt.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (4);
-		bt.pStr = "L:SCAN N:LEADS F:LOG/TRD ?:HELP";
+		bt.pStr = "L:SCAN B:LEDGER F:LOG ?:HELP";
 		bt.CharCount = (COUNT)~0;
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		font_DrawText (&bt);
@@ -4457,17 +4457,17 @@ PD15_RenderStarMapLegend (void)
 	};
 	static const char *const keyNames[6] = {
 		"L / S",
-		"N",
+		"B",
 		"F",
-		"P",
+		"N / P",
 		"+ / -",
 		"M / C"
 	};
 	static const char *const keyDesc[6] = {
 		"Long-Range Scanner (planets, life, fuel)",
-		"Jump cursor to next Alien Coordinate Lead",
-		"Journal & Trade/Tech Ledger (5:TRADE, T)",
-		"Pin or unpin your bookmark on a star",
+		"Drift Barter Price Ledger (Minerals & Tech)",
+		"Captain's Journal (Story, Clues, Trade Hubs)",
+		"Jump to Alien Lead / Pin Star Bookmark",
 		"Zoom map in / out (0 resets full view)",
 		"Switch map layers / toggle sector grid"
 	};
@@ -5908,6 +5908,22 @@ DoMoveCursor (MENU_STATE *pMS)
 				UpdateFuelRequirement ();
 				PD12_SyncStarMapState (TRUE);
 			}
+			else if (testAct == 12)
+			{
+				int ux = -1, uy = -1;
+				char jumpMsg[64] = "";
+				BOOLEAN plotted = PD21_ShowPriceLedgerScreen (TRUE, &ux, &uy);
+				BOOLEAN jumped = (plotted && ux >= 0 && uy >= 0)
+						? pd14_plot_and_jump_to_coords (ux, uy, jumpMsg, sizeof jumpMsg)
+						: FALSE;
+				DrawStarMap (0, NULL);
+				last_buf[0] = '\0';
+				UpdateCursorInfo (last_buf);
+				UpdateFuelRequirement ();
+				if (jumped && jumpMsg[0])
+					DrawSISMessage (jumpMsg);
+				PD12_SyncStarMapState (TRUE);
+			}
 		}
 
 		ZoomIn = ZoomOut = 0;
@@ -5916,7 +5932,7 @@ DoMoveCursor (MENU_STATE *pMS)
 		else if (PulsedInputState.menu[KEY_MENU_ZOOM_OUT])
 			ZoomOut = 1;
 
-		/* Friendly single-key StarMap shortcuts (+/-/0 zoom, L/S scan, F journal, H/? legend, N leads, C grid, M layers, P pin) */
+		/* Friendly single-key StarMap shortcuts (+/-/0 zoom, L/S scan, B barter ledger, F journal, H/? legend, N leads, C grid, M layers, P pin) */
 		while ((ch = GetNextCharacter ()) != 0)
 		{
 			if (ch == '+' || ch == '=')
@@ -5941,6 +5957,23 @@ DoMoveCursor (MENU_STATE *pMS)
 				last_buf[0] = '\0';
 				UpdateCursorInfo (last_buf);
 				UpdateFuelRequirement ();
+				PD12_SyncStarMapState (TRUE);
+				break;
+			}
+			else if (ch == 'b' || ch == 'B')
+			{
+				int ux = -1, uy = -1;
+				char jumpMsg[64] = "";
+				BOOLEAN plotted = PD21_ShowPriceLedgerScreen (TRUE, &ux, &uy);
+				BOOLEAN jumped = (plotted && ux >= 0 && uy >= 0)
+						? pd14_plot_and_jump_to_coords (ux, uy, jumpMsg, sizeof jumpMsg)
+						: FALSE;
+				DrawStarMap (0, NULL);
+				last_buf[0] = '\0';
+				UpdateCursorInfo (last_buf);
+				UpdateFuelRequirement ();
+				if (jumped && jumpMsg[0])
+					DrawSISMessage (jumpMsg);
 				PD12_SyncStarMapState (TRUE);
 				break;
 			}
