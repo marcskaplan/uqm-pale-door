@@ -595,10 +595,11 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 
 			if (dmgLeft > 0)
 				snprintf (bannerBuf, sizeof bannerBuf,
-						"INTACT BAY (%d DAMAGED LEFT)", dmgLeft);
+						"INTACT BAY (%d CRK | ALIEN:%d/11 F:5:TRADE)",
+						dmgLeft, PD21_GetUnlockedFactionTechCount ());
 			else
 				snprintf (bannerBuf, sizeof bannerBuf,
-						"Empty Bay (Krell:%d/13 Alien:%d/11)",
+						"Empty Bay (Krell:%d/13 Alien:%d/11 F:5:TRADE)",
 						PD8_GetUnlockedKrellTechCount (),
 						PD21_GetUnlockedFactionTechCount ());
 			DrawSISMessage (bannerBuf);

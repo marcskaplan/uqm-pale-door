@@ -30,12 +30,12 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
-WORK_DIR = Path("/tmp/pd_series_v032")
+WORK_DIR = Path("/tmp/pd_series_v033")
 SCENES_DIR = WORK_DIR / "scenes"
 QA_DIR = WORK_DIR / "qa"
 SLATES_DIR = WORK_DIR / "slates"
 DISPLAY = ":97"
-DEFAULT_PORT = 8096
+DEFAULT_PORT = 8097
 DATE_STAMP = "2026-12-28"
 
 # Persistent flag bit constants (from engine/src/uqm/globdata.h)
@@ -815,28 +815,30 @@ def ep1_s1_intro(page, port, rec):
 
 
 def ep1_s2_lantern(page, port, rec):
-    """Day-1 StarMap, LRS, Blank 4-Page Journal, Sapphire Lantern Prime, Cryptic Laleel (AY 51725) & Cracked Bays."""
-    log("=== EP1 S2: StarMap, 4-Page Journal, Sapphire Lantern Prime, Laleel & Cracked Bays ===")
+    """Day-1 StarMap, LRS, Blank 5-Page Journal (incl. 5:TRADE), Sapphire Lantern Prime, Cryptic Laleel (AY 51725), Cracked Bays & Laleel Trade Lead."""
+    log("=== EP1 S2: StarMap, Blank 5-Page Journal, Sapphire Lantern Prime, Laleel & Cracked Bays ===")
     layout = boot_engine(page, port, chapter=1, skip_intro=True, enter_ip=False)
     rec.start(page, layout)
     time.sleep(1.4)
 
-    # Open Day-1 StarMap -> show clean names + Hushed Cunning, zoom, LRS, and Blank 4-Page Journal (1:LOG..4:ARCHIVES)
+    # Open Day-1 StarMap -> show clean names + F:LOG/TRD, zoom, LRS, and Blank 5-Page Journal (4:ARCHIVES & 5:TRADE)
     pulse(page, "SELECT", 1, 240)
-    time.sleep(2.8)
-    page.keyboard.press("=")
-    time.sleep(1.8)
-    page.keyboard.press("0")
-    time.sleep(1.5)
-    page.keyboard.press("l")
-    time.sleep(3.0)
-    page.keyboard.press("ArrowRight")
-    time.sleep(2.0)
-    page.keyboard.press("Escape")
-    time.sleep(1.0)
-    page.keyboard.press("f")
     time.sleep(2.6)
+    page.keyboard.press("=")
+    time.sleep(1.6)
+    page.keyboard.press("0")
+    time.sleep(1.3)
+    page.keyboard.press("l")
+    time.sleep(2.8)
+    page.keyboard.press("ArrowRight")
+    time.sleep(1.8)
+    page.keyboard.press("Escape")
+    time.sleep(0.9)
+    page.keyboard.press("f")
+    time.sleep(2.2)
     page.evaluate("() => window.__uqmTest.starmapAction(9, 3)")  # Blank Page 4 (4:ARCHIVES)
+    time.sleep(2.0)
+    page.evaluate("() => window.__uqmTest.starmapAction(9, 4)")  # Blank Page 5 (5:TRADE — spoiler-free on Day 1!)
     time.sleep(2.6)
     page.keyboard.press("Escape")
     time.sleep(0.7)
@@ -846,7 +848,7 @@ def ep1_s2_lantern(page, port, rec):
     # Briefly orbit Lantern Prime (Sapphire World matching outer-system globe 1:1 — zero Earth!)
     page.evaluate("() => window.__uqmTest.orbitWorld(2, -1)")
     wait_for(page, "s => s.inOrbit === true", 12000)
-    time.sleep(3.2)
+    time.sleep(3.0)
     exit_orbit_to_ip(page)
     time.sleep(0.8)
 
@@ -868,7 +870,7 @@ def ep1_s2_lantern(page, port, rec):
     wait_for(page, "s => s.inStarbase === true && !s.inComm", 25000)
     time.sleep(1.4)
 
-    # Peek at Outfit Flagship (DOWN x1 + SELECT) to showcase cracked Precursor bays & 1,500 RU repair!
+    # Peek at Outfit Flagship (DOWN x1 + SELECT) to showcase cracked Precursor bays & ALIEN:0/11 F:5:TRADE!
     pulse(page, "DOWN", 1, 200)
     pulse(page, "SELECT", 1, 260)
     time.sleep(3.6)
@@ -877,10 +879,14 @@ def ep1_s2_lantern(page, port, rec):
     pulse(page, "UP", 1, 200)
     time.sleep(0.5)
 
-    # Inside Lantern Waystation menu -> TALK TO COMMANDER (Caretaker Laleel Hub + Gossip!)
+    # Inside Lantern Waystation menu -> TALK TO COMMANDER (Caretaker Laleel Hub + Barter Broker Lead + Gossip!)
     pulse(page, "SELECT", 1, 240)
     st = wait_comm_full(page, read_pause_s=2.2)
     pick_matching(page, ["refinery", "fuel", "lantern", "mineral", "what happened"], fallback_idx=0)
+    ok_lb, _ = pick_matching(page, ["lattice filament", "ask who barters"], fallback_idx=None, read_pause_s=2.2)
+    if ok_lb:
+        pick_matching(page, ["ask who across the drift"], fallback_idx=0, read_pause_s=2.4)
+        pick_matching(page, ["finished bartering"], fallback_idx=None, read_pause_s=1.6)
     ask_gossip_topics(page, count=2)
     exit_comm_naturally(page)
     time.sleep(2.0)
@@ -908,10 +914,12 @@ def ep1_s3_clench(page, port, rec):
 
 
 def ep1_s4_krell(page, port, rec):
-    """Alpha Braidstar -> Trader Krell (Directorate Intro, 360° Ship Blueprints, Rumor Market & Gossip)."""
-    log("=== EP1 S4: Trader Krell, 360° Blueprints & Rumor Market ===")
+    """Alpha Braidstar -> Trader Krell (Directorate Intro, 360° Blueprints, 7-Hub Frontier Barter Charter, Commodity Sale & Rumor Market)."""
+    log("=== EP1 S4: Trader Krell, 360° Blueprints, 7-Hub Barter Charter & Commodity Sale ===")
     layout = boot_engine(page, port, chapter=1, skip_intro=True, enter_ip=True)
     page.evaluate("() => window.__uqmTest.setResources(4000, 12000)")
+    page.evaluate("() => window.__uqmTest.setCommodity(1, 1)")  # 1 Spore-Amber to sell to Krell
+    page.evaluate("() => window.__uqmTest.setCommodity(0, 1)")  # 1 Void-Glass to sell to Krell
     rec.start(page, layout)
     time.sleep(0.8)
 
@@ -919,7 +927,7 @@ def ep1_s4_krell(page, port, rec):
     page.evaluate("() => { window.__uqmTest.orbitWorld(-99, 0).catch(() => {}); }")
     st = wait_comm_full(page, read_pause_s=2.2)
     # Advance through Krell's first-meet Directorate intro into his main trade menu!
-    for _ in range(5):
+    for _ in range(6):
         resps = st.get("responses") or []
         if any("rumor market" in r.lower() for r in resps):
             break
@@ -929,20 +937,26 @@ def ep1_s4_krell(page, port, rec):
         )
         st = choose_full(page, hit, read_pause_s=2.0)
 
-    # 1. Open 360° Ship Blueprint Viewer!
+    # 1. Open Krell's Drift Commodity & Frontier Barter Charter Menu -> Ask Who Barters Alien Schematics (Logs 7 Hubs!) & Sell Spore-Amber!
+    ok_b, _ = pick_matching(page, ["sell drift commodities"], fallback_idx=None, read_pause_s=2.2)
+    if ok_b:
+        pick_matching(page, ["ask krell who barters elements"], fallback_idx=0, read_pause_s=2.6)
+        pick_matching(page, ["sell 1 spore-amber"], fallback_idx=None, read_pause_s=2.2)
+        pick_matching(page, ["finished bartering"], fallback_idx=None, read_pause_s=1.8)
+
+    # 2. Open 360° Ship Blueprint Viewer!
     ok, st = pick_matching(page, ["blueprint"], fallback_idx=None, read_pause_s=2.0)
     if ok:
         ok2, st2 = pick_matching(page, ["wraith", "prism", "preview", "inspect", "view"], fallback_idx=0, read_pause_s=1.8)
         if get_st(page).get("inBlueprintViewer"):
-            time.sleep(7.0)
+            time.sleep(6.0)
             page.keyboard.press("Escape")
             time.sleep(1.2)
             st = wait_comm_full(page, read_pause_s=1.8)
-        # Return from Blueprint submenu to Krell main trade menu
         if not any("rumor market" in r.lower() for r in (get_st(page).get("responses") or [])):
             pick_matching(page, ["return", "back", "done", "never mind"], fallback_idx=-1, read_pause_s=1.8)
 
-    # 2. Browse Krell's v0.27.2 Drift Rumor Market (Five-Lamp Ledger + Downed Watch-Skiff)!
+    # 3. Browse Krell's Drift Rumor Market (Five-Lamp Ledger + Downed Watch-Skiff)!
     ok, st = pick_matching(page, ["rumor market"], fallback_idx=None, read_pause_s=2.2)
     if ok:
         pick_matching(page, ["five-lamp ledger"], fallback_idx=0, read_pause_s=2.2)
@@ -951,10 +965,186 @@ def ep1_s4_krell(page, port, rec):
         pick_matching(page, ["downed watch-skiff"], fallback_idx=0, read_pause_s=2.2)
         pick_matching(page, ["enough rumors"], fallback_idx=None, read_pause_s=2.0)
 
-    # 3. Krell's per-faction Gossip!
-    ask_gossip_topics(page, count=2)
     exit_comm_naturally(page)
     time.sleep(1.5)
+
+
+def ep1_s5_barter(page, port, rec):
+    """v0.33 Showcase: Prism-Diamond Filament Harvest -> Cargo Buyer Hints -> 5:TRADE & [T] 11 Schematics Autopilot -> Chief Vance Exclusive Lead-Mesh Baffle Barter -> Field Hull-Patch Kit Repair!"""
+    log("=== EP1 S5: Drift Barter Network, 5:TRADE [T] 11-Schematics & Exclusive Precursor Tech ===")
+    layout = boot_engine(page, port, chapter=1, skip_intro=True, enter_ip=True)
+    # Seed the 7 Trade Hubs Krell just logged in S4 + mined Base Metals & Rare Earths + 1 Void-Glass
+    page.evaluate("() => window.__uqmTest.setResources(4800, 1200)")
+    page.evaluate("() => window.__uqmTest.setCargo(1, 12)")  # Corrosives
+    page.evaluate("() => window.__uqmTest.setCargo(2, 20)")  # Base Metals
+    page.evaluate("() => window.__uqmTest.setCargo(4, 15)")  # Rare Earths
+    page.evaluate("() => window.__uqmTest.setCargo(5, 14)")  # Precious
+    page.evaluate("() => window.__uqmTest.setCargo(6, 12)")  # Radioactives
+    page.evaluate("() => window.__uqmTest.setCommodity(0, 1)")  # 1 Void-Glass
+    # Quick silent Krell Charter sync before recording starts so S5 picks up seamlessly from S4!
+    warp_plot(page, 8, watch_auto_interlude=False)
+    page.evaluate("() => { window.__uqmTest.orbitWorld(-99, 0).catch(() => {}); }")
+    t0 = time.time()
+    while time.time() - t0 < 15.0:
+        st_tmp = get_st(page)
+        if st_tmp.get("inComm") and st_tmp.get("responses"):
+            break
+        if st_tmp.get("inComm"):
+            pulse(page, "CANCEL", 1, 180)
+        time.sleep(0.18)
+    for _ in range(6):
+        st_tmp = get_st(page)
+        resps = st_tmp.get("responses") or []
+        if any("sell drift commodities" in r.lower() for r in resps):
+            break
+        idx = next((i for i, r in enumerate(resps) if "bridge ledger" in r.lower() or "let's trade" in r.lower()), 0)
+        page.evaluate("(i) => window.__uqmTest.chooseResponse(i)", idx)
+        time.sleep(0.35)
+        for _ in range(25):
+            st2 = get_st(page)
+            if st2.get("responses") and st2.get("responses") != resps:
+                break
+            pulse(page, "CANCEL", 1, 160)
+            time.sleep(0.15)
+    page.evaluate("() => window.__uqmTest.chooseResponse('Sell Drift Commodities')")
+    time.sleep(0.35)
+    for _ in range(20):
+        st2 = get_st(page)
+        if any("ask krell who barters" in r.lower() for r in (st2.get("responses") or [])):
+            break
+        pulse(page, "CANCEL", 1, 160)
+        time.sleep(0.15)
+    page.evaluate("() => window.__uqmTest.chooseResponse('Ask Krell who barters elements')")
+    time.sleep(0.35)
+    pulse(page, "CANCEL", 1, 180)
+    time.sleep(0.25)
+    page.evaluate("() => window.__uqmTest.chooseResponse('Finished bartering')")
+    time.sleep(0.35)
+    pulse(page, "CANCEL", 1, 180)
+    time.sleep(0.25)
+    page.evaluate("() => window.__uqmTest.chooseResponse('Fair skies')")
+    time.sleep(0.4)
+    pulse(page, "CANCEL", 1, 200)
+    wait_for(page, "s => !s.inComm", 15000)
+    time.sleep(2.6)
+
+    # Warp onto Prism-Diamond World #0 (Theta Braidstar) right before starting camera!
+    page.evaluate("() => window.__uqmTest.warpDiamondStar(0)")
+    wait_for(page, "s => s.inIpFlight && s.planetCount > 0 && !s.inOrbit", 20000)
+    time.sleep(1.0)
+
+    rec.start(page, layout)
+    time.sleep(1.2)
+
+    # 1. Orbit & touch down on Theta Braidstar (Prism-Diamond World #0) -> harvest +1 Lattice Filament!
+    page.evaluate("() => window.__uqmTest.orbitWorld(0, -1)")
+    wait_for(page, "s => s.inOrbit === true", 15000)
+    time.sleep(2.2)
+    pulse(page, "SELECT", 1, 240)
+    time.sleep(0.9)
+    pulse(page, "SELECT", 1, 240)
+    time.sleep(3.8)
+    for _ in range(8):
+        if get_st(page).get("inLander"):
+            break
+        pulse(page, "SELECT", 1, 260)
+        time.sleep(0.5)
+    wait_for(page, "s => s.inLander === true", 15000)
+    time.sleep(4.2)  # Show Prism-Diamond refraction storm & +1 LATTICE FILAMENT banner!
+    page.evaluate("() => window.__uqmTest.landerTakeoff()")
+    wait_for(page, "s => !s.inLander", 15000)
+    time.sleep(1.0)
+    exit_orbit_to_ip(page)
+    time.sleep(0.9)
+
+    # 2. Open Manifest -> Cargo to showcase live Mineral Buyer Demand Banners (KRAG/VANCE/RASK, SOLA, ARCH/ORZ)!
+    pulse(page, "CANCEL", 1, 250)  # Open SolarSysMenu (STARMAP=0)
+    time.sleep(0.6)
+    pulse(page, "DOWN", 1, 200)    # MANIFEST(1)
+    pulse(page, "SELECT", 1, 250)  # Enter MANIFEST (CARGO=0)
+    time.sleep(0.5)
+    pulse(page, "SELECT", 1, 250)  # Enter CARGO
+    wait_for(page, "s => s.inCargo === true", 8000)
+    time.sleep(1.4)
+    for _ in range(6):
+        pulse(page, "DOWN", 1, 220)
+        time.sleep(1.3)
+    pulse(page, "CANCEL", 1, 240)  # Exit CARGO back to MANIFEST(CARGO=0)
+    wait_for(page, "s => !s.inCargo", 6000)
+    time.sleep(0.5)
+    pulse(page, "UP", 1, 200)      # Wrap to EXIT MANIFEST
+    pulse(page, "SELECT", 1, 240)  # Back to SolarSysMenu (MANIFEST=1)
+    time.sleep(0.5)
+
+    # 3. Open StarMap -> F -> 5:TRADE (scroll Faction Trade Cards, press T for 11 Alien Schematics Catalog, plot Autopilot to Chief Vance!)
+    pulse(page, "UP", 1, 200)      # STARMAP(0)
+    pulse(page, "SELECT", 1, 260)
+    wait_for(page, "s => s.inStarMap === true", 12000)
+    time.sleep(1.8)
+    page.keyboard.press("f")
+    time.sleep(1.6)
+    page.evaluate("() => window.__uqmTest.starmapAction(9, 4)")  # 5:TRADE (TRADERS view)
+    time.sleep(3.2)
+    pulse(page, "DOWN", 1, 220)
+    time.sleep(2.2)
+    pulse(page, "DOWN", 1, 220)
+    time.sleep(2.2)
+    # Toggle [T] to 11 ALIEN & PRECURSOR TECH Catalog!
+    page.evaluate("() => window.__uqmTest.starmapAction(11, 1)")
+    time.sleep(3.2)
+    pulse(page, "DOWN", 1, 220)
+    time.sleep(2.2)
+    pulse(page, "DOWN", 1, 220)  # Show spoiler-shielded SEALED SCHEMATIC #03!
+    time.sleep(2.4)
+    pulse(page, "UP", 2, 220)    # Back to #1 LEAD-MESH BAFFLE (Chief Vance)
+    time.sleep(2.0)
+    pulse(page, "SELECT", 1, 260)  # Plot Autopilot straight to Threshold Key!
+    time.sleep(2.2)
+    pulse(page, "CANCEL", 1, 240)  # Exit StarMap
+    wait_for(page, "s => !s.inStarMap", 10000)
+    time.sleep(0.8)
+
+    # 4. Arrive at Threshold Key (Echo Vault) -> Barter 15 Base Metals + 10 Rare Earths with Chief Vance to unlock Lead-Mesh Baffle + 1 Hull-Patch Kit!
+    st_ev = warp_plot(page, 18, watch_auto_interlude=False)
+    page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ev.get('plotPlanet', 0)}, {st_ev.get('plotMoon', -1)})")
+    st_v = wait_comm_full(page, read_pause_s=2.2)
+    for _ in range(4):
+        if any("barter base metals" in r.lower() for r in (st_v.get("responses") or [])):
+            break
+        st_v = choose_full(page, 0, read_pause_s=2.0)
+    ok_vb, _ = pick_matching(page, ["barter base metals"], fallback_idx=None, read_pause_s=2.2)
+    if ok_vb:
+        pick_matching(page, ["lead-mesh baffle"], fallback_idx=1, read_pause_s=2.8)
+        pick_matching(page, ["finished bartering"], fallback_idx=None, read_pause_s=1.8)
+    exit_comm_naturally(page)
+    exit_orbit_to_ip(page)
+    time.sleep(1.0)
+
+    # 5. Open Manifest -> Devices in space -> inspect Void-Glass & Lattice Filament -> use Hull-Patch Kit to mend 1 cracked bay for 0 RU!
+    pulse(page, "CANCEL", 1, 250)  # Open SolarSysMenu (STARMAP=0)
+    time.sleep(0.5)
+    pulse(page, "DOWN", 1, 200)    # MANIFEST(1)
+    pulse(page, "SELECT", 1, 250)  # Enter MANIFEST (CARGO=0)
+    time.sleep(0.4)
+    pulse(page, "DOWN", 1, 200)    # DEVICES(1)
+    pulse(page, "SELECT", 1, 260)  # Enter DevicesMenu
+    time.sleep(2.4)
+    pulse(page, "DOWN", 12, 110)   # Clamp to Hull-Patch x1 Kit at bottom
+    time.sleep(2.2)
+    pulse(page, "SELECT", 1, 280)  # Apply Field Hull-Patch Kit -> 11 -> 10 cracked bays (0 RU)!
+    time.sleep(3.2)
+    pulse(page, "DOWN", 2, 200)    # EXIT MANIFEST
+    pulse(page, "SELECT", 1, 240)
+    time.sleep(0.5)
+    # Final 4-second peek at F -> 5:TRADE -> [T] showing UNLOCKED: 1/11 (LEAD-MESH BAFFLE: OWNED)!
+    pulse(page, "UP", 1, 200)
+    pulse(page, "SELECT", 1, 260)
+    wait_for(page, "s => s.inStarMap === true", 12000)
+    time.sleep(0.9)
+    page.keyboard.press("f")
+    time.sleep(0.9)
+    page.evaluate("() => window.__uqmTest.starmapAction(11, 1)")
+    time.sleep(4.2)
 
 
 # =============================================================================
@@ -1771,9 +1961,10 @@ def ep5_s5_ending_static(page, port, rec):
 SCENES: dict[str, tuple[str, str, callable]] = {
     # Episode 1
     "ep1_s1_intro": ("PROLOGUE — THE CRATERIS TWIN RIFT", "Five Earth Years After the Sa-Matra · Opening Intro Cutscene & Original Score", ep1_s1_intro),
-    "ep1_s2_lantern": ("THE LANTERN WAYSTATION", "Sapphire Lantern Prime · Blank 4-Page Journal · Cryptic Laleel (AY 51725) · Cracked Bays", ep1_s2_lantern),
+    "ep1_s2_lantern": ("THE LANTERN WAYSTATION", "Sapphire Lantern Prime · Blank 5-Page Journal · Cryptic Laleel (AY 51725) · Cracked Bays & Trade Lead", ep1_s2_lantern),
     "ep1_s3_clench": ("INTERLUDE I & QUIET RIM", "Into the Pale Drift · Scout Clench's Stowaway Pod · Mirror Clue #1 & Gossip", ep1_s3_clench),
-    "ep1_s4_krell": ("TRADER KRELL & THE DEEP RIM", "Melnorme Directorate · Sealed Ship Blueprints · Drift Rumor Market & Gossip", ep1_s4_krell),
+    "ep1_s4_krell": ("TRADER KRELL & BARTER CHARTER", "Melnorme Directorate · 7-Hub Frontier Barter Charter · Commodity Sale · Blueprints & Rumors", ep1_s4_krell),
+    "ep1_s5_barter": ("DRIFT BARTER & ALIEN PRECURSOR TECH", "Diamond Filament Harvest · Cargo Buyer Banners · 5:TRADE [T] 11 Schematics · Vance Barter & Hull-Patch", ep1_s5_barter),
     # Episode 2
     "ep2_s1_krag": ("INTERLUDE II & FACTOR KRAG", "The Siphon Dispute · Korrak Prime Docks · Mineral Barter & Audit Truth", ep2_s1_krag),
     "ep2_s2_static": ("ARCH-SCRAMBLER NULL-NINE", "Peacefully Decoding the White-Noise Jammer · Three Centuries Since the First Hush", ep2_s2_static),
@@ -1806,8 +1997,8 @@ EPISODES: dict[int, dict] = {
     1: {
         "slug": "Ep1_Through_the_Pale_Door",
         "title": "EPISODE 1 — THROUGH THE PALE DOOR",
-        "subtitle": "Opening Cutscene · Sapphire Lantern Prime · Laleel's Act I Compass · Clench · Trader Krell",
-        "scenes": ["ep1_s1_intro", "ep1_s2_lantern", "ep1_s3_clench", "ep1_s4_krell"],
+        "subtitle": "Opening Cutscene · Lantern & Laleel · Clench · Krell's 7-Hub Barter Charter · 5:TRADE & Vance Tech",
+        "scenes": ["ep1_s1_intro", "ep1_s2_lantern", "ep1_s3_clench", "ep1_s4_krell", "ep1_s5_barter"],
     },
     2: {
         "slug": "Ep2_The_Siphon_and_the_Frontier",
@@ -1876,7 +2067,7 @@ def make_slate_mp4(tag_id: str, header: str, title: str, subtitle: str, out_path
 
 def episode_output_path(ep_num: int) -> Path:
     slug = EPISODES[ep_num]["slug"]
-    return Path(f"/tmp/Pale_Door_v0_32_{slug}_{DATE_STAMP}.mp4")
+    return Path(f"/tmp/Pale_Door_v0_33_{slug}_{DATE_STAMP}.mp4")
 
 
 def stitch_episode(ep_num: int) -> tuple[Path, dict]:
@@ -1885,7 +2076,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
     ep_slate = SLATES_DIR / f"ep_{ep_num}_title.mp4"
     make_slate_mp4(
         f"ep_{ep_num}_title",
-        f"UQM: BEYOND THE PALE DOOR  ·  V0.32  ·  FULL-STORY SERIES ({ep_num}/5)",
+        f"UQM: BEYOND THE PALE DOOR  ·  V0.33  ·  FULL-STORY SERIES ({ep_num}/5)",
         ep["title"],
         ep["subtitle"],
         ep_slate,
@@ -1898,7 +2089,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
         sc_slate = SLATES_DIR / f"scene_{sid}.mp4"
         make_slate_mp4(
             f"scene_{sid}",
-            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.32  ·  MEGAMOD HD",
+            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.33  ·  MEGAMOD HD",
             title,
             sub,
             sc_slate,
@@ -1940,7 +2131,7 @@ def stitch_full_movie() -> tuple[Path, dict]:
     with concat_txt.open("w") as f:
         for p in parts:
             f.write(f"file '{p}'\n")
-    out_mp4 = Path(f"/tmp/Pale_Door_v0_32_Complete_Full_Story_Movie_{DATE_STAMP}.mp4")
+    out_mp4 = Path(f"/tmp/Pale_Door_v0_33_Complete_Full_Story_Movie_{DATE_STAMP}.mp4")
     log(f"Stitching all 5 episodes -> {out_mp4} ...")
     subprocess.run(
         [

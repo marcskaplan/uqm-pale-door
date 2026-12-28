@@ -38,11 +38,11 @@
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.33 \u2014 100% Voiced 24-Role Neural AI Pack (1,871 Clips)",
+    "name": "Beyond the Pale Door v0.33 \u2014 100% Voiced 24-Role Neural AI Pack (1,873 Clips)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=34",
-    "packVersion": 34,
-    "sizeBytes": 67500500,
+    "url": "/assets/pale-door-voices.uqm?v=35",
+    "packVersion": 35,
+    "sizeBytes": 67625438,
     "required": false
   },
   "addons": [

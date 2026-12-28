@@ -122,6 +122,28 @@ extern void PD21_OfferBarterMenu (PD21_HubId hub, RESPONSE_FUNC returnFunc);
 extern int PD21_GetJournalTradeRowCount (void);
 extern const PD21_JournalTradeRow *PD21_GetJournalTradeRow (int idx);
 
+typedef struct
+{
+	BYTE modId;
+	const char *modName;
+	const char *sealedCategory;
+	const char *effectSummary;
+	unsigned int knowPrimary;
+	int plotPrimary;
+	const char *primarySellerSummary;
+	unsigned int knowFallback;
+	int plotFallback;
+	const char *fallbackSellerSummary;
+} PD21_SchematicCatalogRow;
+
+extern int PD21_GetSchematicCatalogCount (void);
+extern const PD21_SchematicCatalogRow *PD21_GetSchematicCatalogRow (int idx);
+
+/* Spoiler-clean live buyer demand hints for Manifest -> Cargo & Manifest -> Devices */
+extern void PD21_FormatElementCargoBanner (int elemCategory, unsigned int refineYield,
+		unsigned int fuelNow, unsigned int fuelCap, char *outBuf, size_t outSz);
+extern void PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz);
+
 #if defined(__cplusplus)
 }
 #endif

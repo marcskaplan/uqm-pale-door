@@ -595,17 +595,17 @@ InvokeDevice (BYTE which_device)
 			}
 			break;
 		case PD21_DEV_VOID_GLASS:
-			DrawSISMessage ("VOID-GLASS: BARTER @ KRAG/VANCE/VERO/KRELL");
-			return DEVICE_SUCCESS;
 		case PD21_DEV_SPORE_AMBER:
-			DrawSISMessage ("SPORE-AMBER: BARTER @ MARA/ORZ/KRELL");
-			return DEVICE_SUCCESS;
 		case PD21_DEV_BELL_BRONZE:
-			DrawSISMessage ("BELL-BRONZE: BARTER @ VEX/SOLA/VERO/KRELL");
-			return DEVICE_SUCCESS;
 		case PD21_DEV_LATTICE_FILAMENT:
-			DrawSISMessage ("FILAMENT: LALEEL (2 BAYS) / ARCHITECTS");
+		{
+			char hint[64];
+			PD21_FormatCommodityBuyers (
+					(PD21_CommodityId)(which_device - PD21_DEV_VOID_GLASS),
+					hint, sizeof hint);
+			DrawSISMessage (hint);
 			return DEVICE_SUCCESS;
+		}
 		case PD21_DEV_HULL_PATCH:
 		{
 			char msg[64];

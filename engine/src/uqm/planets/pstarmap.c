@@ -2015,7 +2015,7 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 
 		bt.align = ALIGN_RIGHT;
 		bt.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (4);
-		bt.pStr = "L:SCAN N:LEADS F:LOG ?:HELP";
+		bt.pStr = "L:SCAN N:LEADS F:LOG/TRD ?:HELP";
 		bt.CharCount = (COUNT)~0;
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		font_DrawText (&bt);
@@ -3260,6 +3260,8 @@ pd21_collect_discovered_trade_rows (int *outIndices, int maxOut)
 	return n;
 }
 
+static int s_pd21_trade_submode = 0; /* 0 = Discovered Traders, 1 = 11 Alien Schematics Catalog */
+
 static void
 PD14_RenderJournalPage (int page, int leadSel)
 {
@@ -3863,53 +3865,48 @@ PD14_RenderJournalPage (int page, int leadSel)
 			DrawFilledRectangle (&box);
 			PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
 
-			SetContextFont (TinyFontBold);
-			t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (38);
-			t.pStr = "DRIFT COMMODITIES & KITS";
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
-			font_DrawText (&t);
-
-			SetContextFont (TinyFont);
-			snprintf (lineBuf, sizeof lineBuf, "ALIEN TECH: %d/%d",
-					ftechCount, PD21_FTECH_TOTAL);
-			t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
-			t.pStr = lineBuf;
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
-			font_DrawText (&t);
-
-			snprintf (lineBuf, sizeof lineBuf,
-					"GLASS:%d  AMBER:%d  BRONZE:%d  PRISM:%d  PATCH:%d",
-					PD21_GetCommodity (PD21_COM_VOID_GLASS),
-					PD21_GetCommodity (PD21_COM_SPORE_AMBER),
-					PD21_GetCommodity (PD21_COM_BELL_BRONZE),
-					PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT),
-					PD21_GetCommodity (PD21_COM_HULL_PATCH));
-			t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (49);
-			t.pStr = lineBuf;
-			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
-			font_DrawText (&t);
-
-			if (tradeRowCount > 0)
+			if (s_pd21_trade_submode == 1)
 			{
-				if (leadSel >= tradeRowCount)
-					leadSel = tradeRowCount - 1;
+				int catCount = PD21_GetSchematicCatalogCount ();
+				SetContextFont (TinyFontBold);
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (38);
+				t.pStr = "11 ALIEN & PRECURSOR TECH";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+				font_DrawText (&t);
+
+				SetContextFont (TinyFont);
+				t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
+				t.pStr = "[T] TRADERS";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+				font_DrawText (&t);
+
+				snprintf (lineBuf, sizeof lineBuf,
+						"UNLOCKED: %d/%d  (ENTER: PLOT TO SELLER)",
+						ftechCount, catCount);
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (49);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+				font_DrawText (&t);
+
+				if (leadSel >= catCount)
+					leadSel = catCount - 1;
 				if (leadSel < 0)
 					leadSel = 0;
 				if (leadSel >= maxVis)
 					startIdx = leadSel - maxVis + 1;
 
-				for (i = 0; i < maxVis && (startIdx + i) < tradeRowCount; ++i)
+				for (i = 0; i < maxVis && (startIdx + i) < catCount; ++i)
 				{
-					int rIdx = startIdx + i;
-					const PD21_JournalTradeRow *tr = PD21_GetJournalTradeRow (tradeRows[rIdx]);
-					BOOLEAN sel = (rIdx == leadSel);
-					BOOLEAN hasTech = (tr && tr->techModA != 0);
-					BOOLEAN techReady = hasTech
-							&& PD21_IsFactionTechUnlocked (tr->techModA)
-							&& (tr->techModB == 0 || PD21_IsFactionTechUnlocked (tr->techModB));
+					int cIdx = startIdx + i;
+					const PD21_SchematicCatalogRow *cr = PD21_GetSchematicCatalogRow (cIdx);
+					BOOLEAN sel = (cIdx == leadSel);
+					BOOLEAN owned = cr ? PD21_IsFactionTechUnlocked (cr->modId) : FALSE;
+					BOOLEAN knowPri = (cr && cr->knowPrimary != 0u && PD15_HasKnowledge (cr->knowPrimary));
+					BOOLEAN knowFb = (cr && cr->knowFallback != 0u && PD15_HasKnowledge (cr->knowFallback));
+					BOOLEAN revealed = (owned || knowPri || knowFb);
 					COORD ry = RES_SCALE (57 + i * 36);
 
-					if (!tr)
+					if (!cr)
 						continue;
 
 					box.corner.x = RES_SCALE (4);
@@ -3926,44 +3923,166 @@ PD14_RenderJournalPage (int page, int leadSel)
 
 					SetContextFont (TinyFontBold);
 					t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (8);
-					snprintf (lineBuf, sizeof lineBuf, "%s%.29s",
-							sel ? "> " : "  ", tr->factionTitle);
+					if (revealed)
+						snprintf (lineBuf, sizeof lineBuf, "%s%.29s",
+								sel ? "> " : "  ", cr->modName);
+					else
+						snprintf (lineBuf, sizeof lineBuf, "%sSEALED SCHEMATIC #%02d",
+								sel ? "> " : "  ", cIdx + 1);
 					t.pStr = lineBuf;
 					SetContextForeGroundColor (sel
 							? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
-							: BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+							: (revealed
+									? BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF)
+									: BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF)));
 					font_DrawText (&t);
 
 					SetContextFont (TinyFont);
 					t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
-					if (!hasTech)
+					if (owned)
 					{
-						t.pStr = "BARTER";
-						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
-					}
-					else if (techReady)
-					{
-						t.pStr = "TECH OK";
+						t.pStr = "OWNED";
 						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+					}
+					else if (revealed)
+					{
+						t.pStr = "KNOWN";
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 					}
 					else
 					{
-						t.pStr = "LOCKED";
-						SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+						t.pStr = "RUMOR";
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
 					}
 					font_DrawText (&t);
 
 					t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (19);
-					snprintf (lineBuf, sizeof lineBuf, "WANTS: %.41s", tr->wantsSummary);
+					if (revealed)
+						snprintf (lineBuf, sizeof lineBuf, "SPEC:   %.40s", cr->effectSummary);
+					else
+						snprintf (lineBuf, sizeof lineBuf, "CLASS:  %.40s", cr->sealedCategory);
 					t.pStr = lineBuf;
 					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 					font_DrawText (&t);
 
 					t.baseline.y = ry + RES_SCALE (29);
-					snprintf (lineBuf, sizeof lineBuf, "GETS:  %.41s", tr->offersSummary);
+					if (knowPri || owned)
+						snprintf (lineBuf, sizeof lineBuf, "SELLER: %.40s", cr->primarySellerSummary);
+					else if (knowFb && cr->fallbackSellerSummary)
+						snprintf (lineBuf, sizeof lineBuf, "SELLER: %.40s", cr->fallbackSellerSummary);
+					else
+						snprintf (lineBuf, sizeof lineBuf, "LEAD:   Ask Trader Krell / Frontier Rumors");
 					t.pStr = lineBuf;
-					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+					SetContextForeGroundColor (revealed
+							? BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF)
+							: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
 					font_DrawText (&t);
+				}
+			}
+			else
+			{
+				SetContextFont (TinyFontBold);
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (38);
+				t.pStr = "DRIFT COMMODITIES & KITS";
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+				font_DrawText (&t);
+
+				SetContextFont (TinyFont);
+				snprintf (lineBuf, sizeof lineBuf, "[T] TECH: %d/%d",
+						ftechCount, PD21_FTECH_TOTAL);
+				t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+				font_DrawText (&t);
+
+				snprintf (lineBuf, sizeof lineBuf,
+						"GLASS:%d  AMBER:%d  BRONZE:%d  PRISM:%d  PATCH:%d",
+						PD21_GetCommodity (PD21_COM_VOID_GLASS),
+						PD21_GetCommodity (PD21_COM_SPORE_AMBER),
+						PD21_GetCommodity (PD21_COM_BELL_BRONZE),
+						PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT),
+						PD21_GetCommodity (PD21_COM_HULL_PATCH));
+				t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (49);
+				t.pStr = lineBuf;
+				SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+				font_DrawText (&t);
+
+				if (tradeRowCount > 0)
+				{
+					if (leadSel >= tradeRowCount)
+						leadSel = tradeRowCount - 1;
+					if (leadSel < 0)
+						leadSel = 0;
+					if (leadSel >= maxVis)
+						startIdx = leadSel - maxVis + 1;
+
+					for (i = 0; i < maxVis && (startIdx + i) < tradeRowCount; ++i)
+					{
+						int rIdx = startIdx + i;
+						const PD21_JournalTradeRow *tr = PD21_GetJournalTradeRow (tradeRows[rIdx]);
+						BOOLEAN sel = (rIdx == leadSel);
+						BOOLEAN hasTech = (tr && tr->techModA != 0);
+						BOOLEAN techReady = hasTech
+								&& PD21_IsFactionTechUnlocked (tr->techModA)
+								&& (tr->techModB == 0 || PD21_IsFactionTechUnlocked (tr->techModB));
+						COORD ry = RES_SCALE (57 + i * 36);
+
+						if (!tr)
+							continue;
+
+						box.corner.x = RES_SCALE (4);
+						box.corner.y = ry;
+						box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+						box.extent.height = RES_SCALE (34);
+						SetContextForeGroundColor (sel
+								? BUILD_COLOR_RGBA (0x14, 0x24, 0x3A, 0xFF)
+								: BUILD_COLOR_RGBA (0x08, 0x11, 0x22, 0xFF));
+						DrawFilledRectangle (&box);
+						PD12_DrawRectOutline (&box, sel
+								? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+								: BUILD_COLOR_RGBA (0x24, 0x3B, 0x5A, 0xFF));
+
+						SetContextFont (TinyFontBold);
+						t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (8);
+						snprintf (lineBuf, sizeof lineBuf, "%s%.29s",
+								sel ? "> " : "  ", tr->factionTitle);
+						t.pStr = lineBuf;
+						SetContextForeGroundColor (sel
+								? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+								: BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+						font_DrawText (&t);
+
+						SetContextFont (TinyFont);
+						t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
+						if (!hasTech)
+						{
+							t.pStr = "BARTER";
+							SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+						}
+						else if (techReady)
+						{
+							t.pStr = "TECH OK";
+							SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+						}
+						else
+						{
+							t.pStr = "LOCKED";
+							SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+						}
+						font_DrawText (&t);
+
+						t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (19);
+						snprintf (lineBuf, sizeof lineBuf, "WANTS: %.41s", tr->wantsSummary);
+						t.pStr = lineBuf;
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+						font_DrawText (&t);
+
+						t.baseline.y = ry + RES_SCALE (29);
+						snprintf (lineBuf, sizeof lineBuf, "GETS:  %.41s", tr->offersSummary);
+						t.pStr = lineBuf;
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+						font_DrawText (&t);
+					}
 				}
 			}
 		}
@@ -3981,8 +4100,9 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.align = ALIGN_CENTER;
 	t.baseline.x = SIS_SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (178);
-	if ((page == 2 && leadCount > 0) || (page == 3 && archCount > 0)
-			|| (page == 4 && tradeRowCount > 0))
+	if (page == 4 && (tradeRowCount > 0 || PD21_GetTotalCommoditiesHeld () > 0 || ftechCount > 0))
+		t.pStr = "UP/DOWN: PICK | ENTER: PLOT | T: TECH/TRD";
+	else if ((page == 2 && leadCount > 0) || (page == 3 && archCount > 0))
 		t.pStr = "UP/DOWN: PICK  |  ENTER/SPACE: PLOT & GO";
 	else if (page == 1 && foundCount > 0)
 		t.pStr = "UP/DOWN: PICK  |  ENTER: PLOT  |  </>: PAGE";
@@ -4046,8 +4166,10 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 	int clueSel = 0;
 	int archSel = 0;
 	int tradeSel = 0;
+	int techSel = 0;
 	BOOLEAN jumped = FALSE;
 
+	s_pd21_trade_submode = 0;
 	if (outJumpMsg && outJumpSz > 0)
 		outJumpMsg[0] = '\0';
 
@@ -4064,6 +4186,7 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 		int archCount = PD15_GetDiscoveredArchiveCount ();
 		int tradeRows[16];
 		int tradeRowCount = pd21_collect_discovered_trade_rows (tradeRows, 16);
+		int techCatCount = PD21_GetSchematicCatalogCount ();
 		int foundClues[5];
 		int foundCount = pd14_collect_discovered_clues (foundClues);
 		BOOLEAN redraw = FALSE;
@@ -4081,6 +4204,10 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			tradeSel = tradeRowCount - 1;
 		else if (tradeRowCount == 0)
 			tradeSel = 0;
+		if (techSel >= techCatCount)
+			techSel = techCatCount - 1;
+		else if (techSel < 0)
+			techSel = 0;
 
 		UpdateInputState ();
 
@@ -4089,6 +4216,13 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			if (testAct == 9) /* switch journal page in autotest */
 			{
 				page = (testArg >= 0 && testArg < 5) ? testArg : ((page + 1) % 5);
+				redraw = TRUE;
+			}
+			else if (testAct == 11) /* toggle 5:TRADE submode (0=TRADERS, 1=11 SCHEMATICS) */
+			{
+				page = 4;
+				s_pd21_trade_submode = (testArg == 0 || testArg == 1)
+						? testArg : (1 - s_pd21_trade_submode);
 				redraw = TRUE;
 			}
 			else if (testAct == 10) /* jump & plot autopilot to lead index in autotest */
@@ -4146,14 +4280,28 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
-		else if (ticks >= 4 && page == 4 && tradeRowCount > 0
+		else if (ticks >= 4 && page == 4 && s_pd21_trade_submode == 1
+				&& PulsedInputState.menu[KEY_MENU_UP])
+		{
+			techSel = (techSel + techCatCount - 1) % techCatCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 4 && s_pd21_trade_submode == 1
+				&& PulsedInputState.menu[KEY_MENU_DOWN])
+		{
+			techSel = (techSel + 1) % techCatCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 4 && s_pd21_trade_submode == 0 && tradeRowCount > 0
 				&& PulsedInputState.menu[KEY_MENU_UP])
 		{
 			tradeSel = (tradeSel + tradeRowCount - 1) % tradeRowCount;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
-		else if (ticks >= 4 && page == 4 && tradeRowCount > 0
+		else if (ticks >= 4 && page == 4 && s_pd21_trade_submode == 0 && tradeRowCount > 0
 				&& PulsedInputState.menu[KEY_MENU_DOWN])
 		{
 			tradeSel = (tradeSel + 1) % tradeRowCount;
@@ -4183,6 +4331,12 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			else if (ch == '3') { page = 2; redraw = TRUE; }
 			else if (ch == '4') { page = 3; redraw = TRUE; }
 			else if (ch == '5') { page = 4; redraw = TRUE; }
+			else if ((ch == 't' || ch == 'T') && page == 4)
+			{
+				s_pd21_trade_submode = 1 - s_pd21_trade_submode;
+				PlayMenuSound (MENU_SOUND_MOVE);
+				redraw = TRUE;
+			}
 			else if (ch == '\t') { page = (page + 1) % 5; redraw = TRUE; }
 			else if (ticks >= 4 && (ch == '\r' || ch == '\n' || ch == ' '))
 				doSelect = TRUE;
@@ -4192,7 +4346,32 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 
 		if (doSelect)
 		{
-			if (page == 4 && tradeRowCount > 0)
+			if (page == 4 && s_pd21_trade_submode == 1)
+			{
+				const PD21_SchematicCatalogRow *cr = PD21_GetSchematicCatalogRow (techSel);
+				BOOLEAN knowPri = (cr && cr->knowPrimary != 0u && PD15_HasKnowledge (cr->knowPrimary));
+				BOOLEAN knowFb = (cr && cr->knowFallback != 0u && PD15_HasKnowledge (cr->knowFallback));
+				int targetPlot = -1;
+				if (knowPri && cr->plotPrimary >= 0)
+					targetPlot = cr->plotPrimary;
+				else if (knowFb && cr->plotFallback >= 0)
+					targetPlot = cr->plotFallback;
+
+				if (targetPlot >= 0)
+				{
+					POINT cp = plot_map[targetPlot].star_pt;
+					jumped = pd14_plot_and_jump_to_coords (cp.x, cp.y, outJumpMsg, outJumpSz);
+					break;
+				}
+				else
+				{
+					PlayMenuSound (MENU_SOUND_FAILURE);
+					DrawSISMessage (knowPri || knowFb
+							? "IN UNDER-SPACE (USE ABYSSAL SIPHON)"
+							: "SELLER UNKNOWN (ASK KRELL / RUMORS)");
+				}
+			}
+			else if (page == 4 && tradeRowCount > 0)
 			{
 				const PD21_JournalTradeRow *tr = PD21_GetJournalTradeRow (tradeRows[tradeSel]);
 				if (tr && tr->plotId >= 0)
@@ -4247,7 +4426,8 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 		{
 			int sel = (page == 1) ? clueSel
 					: ((page == 3) ? archSel
-					: ((page == 4) ? tradeSel : leadSel));
+					: ((page == 4) ? (s_pd21_trade_submode == 1 ? techSel : tradeSel)
+					: leadSel));
 			PD14_RenderJournalPage (page, sel);
 		}
 
@@ -4286,7 +4466,7 @@ PD15_RenderStarMapLegend (void)
 	static const char *const keyDesc[6] = {
 		"Long-Range Scanner (planets, life, fuel)",
 		"Jump cursor to next Alien Coordinate Lead",
-		"Captain's Journal (Status, Clues, Leads)",
+		"Journal & Trade/Tech Ledger (5:TRADE, T)",
 		"Pin or unpin your bookmark on a star",
 		"Zoom map in / out (0 resets full view)",
 		"Switch map layers / toggle sector grid"

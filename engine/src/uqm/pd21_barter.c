@@ -472,7 +472,7 @@ static const PD21_HubDef g_pd21_hubs[PD21_HUB_COUNT] =
 {
 	{
 		PD21_HUB_LALEEL, PD15_KNOW_ARILOU,
-		"Present Lattice Filament or Void-Glass to mend cracked flagship bays...",
+		"Present Lattice Filament / Void-Glass or ask who barters *Precursor* tech...",
 		"addons/pale-door-voices/base/comm/pd21/laleel_open.ogg",
 		"*Lattice Filament* remembers the *shape* of unbroken ribs, Captain, and *Void-Glass* binds clean when woven with rare earths. Show me what you gleaned beyond our *lamp*.",
 		"addons/pale-door-voices/base/comm/pd21/laleel_short.ogg",
@@ -576,7 +576,7 @@ static const PD21_HubDef g_pd21_hubs[PD21_HUB_COUNT] =
 	},
 	{
 		PD21_HUB_KRELL, PD15_KNOW_MELNORME,
-		"Sell Drift Commodities (Void-Glass, Amber, Bronze, Filament) for Guild Credits...",
+		"Sell Drift Commodities & Ask Krell Who Barters Alien Schematics...",
 		"addons/pale-door-voices/base/comm/pd21/krell_open.ogg",
 		"Ah, exotic Drift commodities! While certain stubborn frontier factions hoard their bespoke hull schematics for private barter, the Melnorme Directorate pays generous Guild Credits for every unit of Void-Glass, Spore-Amber, Bell-Bronze, or Lattice Filament you care to part with!",
 		"addons/pale-door-voices/base/comm/pd21/krell_short.ogg",
@@ -1070,10 +1070,13 @@ pd21_add_melnorme_credits (int deltaCredits)
 	DrawStatusMessage (NULL);
 }
 
+#define PD21_R_BARTER_DIR ((RESPONSE_REF)0x791E)
+
 static void
 pd21_barter_menu_cb (RESPONSE_REF R)
 {
 	static char s_deal_lbls[6][160];
+	static char s_dir_lbl[140];
 	static char s_back_lbl[] = "Finished bartering -- return to other topics.";
 	const PD21_HubDef *hd;
 	int i, shown = 0;
@@ -1094,6 +1097,33 @@ pd21_barter_menu_cb (RESPONSE_REF R)
 		if (hd->knowGrant != 0u)
 			PD15_GrantKnowledge (hd->knowGrant);
 		PD15_SpeakTrack (hd->openClip, hd->openText);
+	}
+	else if (R == PD21_R_BARTER_DIR)
+	{
+		if (g_pd21_active_hub == PD21_HUB_LALEEL)
+		{
+			PD15_GrantKnowledge (PD15_KNOW_ARILOU | PD15_KNOW_MELNORME);
+			PD15_ScanAndPinLeads ("Alpha Braidstar (486.1, 26.2)", "Caretaker Laleel");
+			PlayMenuSound (MENU_SOUND_SUCCESS);
+			DrawSISMessage ("MELNORME BROKER LOGGED -> F:5:TRADE");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd21/laleel_directory.ogg",
+					"Our *Lantern* looms weave *Lattice Filaments* and *Void-Glass*, Captain, while eleven *Precursor* and frontier schematics rest in *stubborn* alien hands. Hail the *Melnorme* broker near *Alpha Braidstar* for his trade charter -- and open your map's *Trade* ledger as each power answers.");
+		}
+		else if (g_pd21_active_hub == PD21_HUB_KRELL)
+		{
+			PD15_GrantKnowledge (PD15_KNOW_MELNORME
+					| PD15_KNOW_DRUUGE
+					| PD15_KNOW_SYREEN
+					| PD15_KNOW_UTWIG
+					| PD15_KNOW_KESH
+					| PD15_KNOW_UMGAH
+					| PD15_KNOW_CHMMR
+					| PD15_KNOW_ORZ);
+			PlayMenuSound (MENU_SOUND_SUCCESS);
+			DrawSISMessage ("7 TRADE HUBS LOGGED -> STAR MAP (F:5:TRADE)");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd21/krell_directory.ogg",
+					"Ah, the holdouts hoarding schematics outside my Directorate! Factor Krag smelts Base Metals and Radioactives; Chief Vance wires Base Metals and Rare Earths into Faraday Baffles; Cantor Sola casts Precious metals into Bell-Bronze; Captain Rask trades Corrosives for Void-Glass; Null-Nine feeds Radioactives into Lullaby Coils; the Lattice Architects draw Exotics into Prism Rays; and the Orz fold Spore-Amber! I have logged all seven hubs into your Trade Journal.");
+		}
 	}
 	else if (R >= PD21_R_BARTER_DEAL0 && R < PD21_R_BARTER_DEAL0 + 8)
 	{
@@ -1157,7 +1187,20 @@ pd21_barter_menu_cb (RESPONSE_REF R)
 		}
 	}
 
-	for (i = 0; i < PD21_DEAL_COUNT && shown < 6; ++i)
+	if (g_pd21_active_hub == PD21_HUB_LALEEL)
+	{
+		snprintf (s_dir_lbl, sizeof s_dir_lbl,
+				"Ask who across the Drift barters raw elements & *Precursor* schematics...");
+		DoResponsePhrase (PD21_R_BARTER_DIR, pd21_barter_menu_cb, s_dir_lbl);
+	}
+	else if (g_pd21_active_hub == PD21_HUB_KRELL)
+	{
+		snprintf (s_dir_lbl, sizeof s_dir_lbl,
+				"Ask Krell who barters elements & holds alien Precursor schematics (Logs 7 Hubs).");
+		DoResponsePhrase (PD21_R_BARTER_DIR, pd21_barter_menu_cb, s_dir_lbl);
+	}
+
+	for (i = 0; i < PD21_DEAL_COUNT && shown < 5; ++i)
 	{
 		const PD21_DealDef *d = &g_pd21_deals[i];
 		if (d->hub != g_pd21_active_hub || !pd21_is_deal_visible (d))
@@ -1182,15 +1225,6 @@ PD21_OfferBarterMenu (PD21_HubId hub, RESPONSE_FUNC returnFunc)
 	if ((int)hub < 0 || hub >= PD21_HUB_COUNT || !returnFunc)
 		return;
 
-	/* Caretaker Laleel only offers bay-mending barter when bays are cracked or player holds Void-Glass / Filament */
-	if (hub == PD21_HUB_LALEEL
-			&& PD16_GetDamagedSlotCount () <= 0
-			&& PD21_GetCommodity (PD21_COM_VOID_GLASS) <= 0
-			&& PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT) <= 0)
-	{
-		return;
-	}
-
 	for (i = 0; i < PD21_DEAL_COUNT; ++i)
 	{
 		if (g_pd21_deals[i].hub == hub && pd21_is_deal_visible (&g_pd21_deals[i]))
@@ -1199,7 +1233,7 @@ PD21_OfferBarterMenu (PD21_HubId hub, RESPONSE_FUNC returnFunc)
 			break;
 		}
 	}
-	if (!anyVisible)
+	if (!anyVisible && hub != PD21_HUB_LALEEL && hub != PD21_HUB_KRELL)
 		return;
 
 	if (g_pd21_hubs[hub].knowGrant != 0u)
@@ -1211,7 +1245,7 @@ PD21_OfferBarterMenu (PD21_HubId hub, RESPONSE_FUNC returnFunc)
 	DoResponsePhrase (PD21_R_BARTER_OPEN, pd21_barter_menu_cb, s_open_lbl);
 }
 
-/* ==================== 5:TRADE CAPTAIN'S JOURNAL DIRECTORY ==================== */
+/* ==================== 5:TRADE CAPTAIN'S JOURNAL DIRECTORY & 11-SCHEMATIC CATALOG ==================== */
 
 static const PD21_JournalTradeRow g_pd21_journal_rows[] =
 {
@@ -1315,6 +1349,116 @@ static const PD21_JournalTradeRow g_pd21_journal_rows[] =
 	}
 };
 
+static const PD21_SchematicCatalogRow g_pd21_schematic_catalog[PD21_FTECH_TOTAL] =
+{
+	{
+		PD8_STEALTH_BAFFLE,
+		"LEAD-MESH BAFFLE",
+		"Stealth & Acoustic Dampening Bay",
+		"-2 Hull Echo + Faraday Sensor Shield",
+		PD15_KNOW_SYREEN, SYREEN_DEFINED,
+		"Chief Vance: 15 Base + 10 Rare Earths",
+		0u, -1, NULL
+	},
+	{
+		PD8_UTIL_ORE_COMPRESS,
+		"BULK COMPRESS HOLD",
+		"Heavy Cargo & Inline Refinery Bay",
+		"+1000 kT Hold + Inline Mineral Refinery",
+		PD15_KNOW_KESH, THRADD_DEFINED,
+		"Capt. Rask: 30 Base / Salvage Pact",
+		PD15_KNOW_DRUUGE, DRUUGE_DEFINED,
+		"Factor Krag: 25 Base + 15 Radioactives"
+	},
+	{
+		PD8_UTIL_BIO_CRYO,
+		"XENOBIOLOGY CRYO-POD",
+		"Crew & Bio-Preservation Module",
+		"+75 Crew Pod + Bio Hazard Protection",
+		PD15_KNOW_SUPOX, SUPOX_DEFINED,
+		"Mycelids (Cunning): 15 Noble + 15 Corr.",
+		PD15_KNOW_HOLLOWED, ZOQFOT_DEFINED,
+		"Elder Mara: 15 Noble + 10 Radioactives"
+	},
+	{
+		PD8_WEAP_STATIC_WEB,
+		"STATIC LULLABY GUN",
+		"Acoustic Suppression Weapon Bay",
+		"Low-Echo Arc Cannon (-1 Echo)",
+		PD15_KNOW_UMGAH, UMGAH_DEFINED,
+		"Null-Nine: 12 Rad. + 12 Corr. / Jammer",
+		PD15_KNOW_EXILES, ILWRATH_DEFINED,
+		"Master Vex: 1 Bell-Bronze + 10 Rare"
+	},
+	{
+		PD8_STEALTH_LULLABY,
+		"STATIC LULLABY COIL",
+		"Deep-Hush Acoustic Stealth Bay",
+		"-3 Hull Echo White-Noise Emitter",
+		PD15_KNOW_UMGAH, UMGAH_DEFINED,
+		"Null-Nine: 15 Rad. + 15 Corrosives",
+		PD15_KNOW_EXILES, ILWRATH_DEFINED,
+		"Master Vex: 1 Bell-Bronze + 10 Rare"
+	},
+	{
+		PD8_SPEC_PHASE_CLOAK,
+		"LULLABY CLOAK FIELD",
+		"Phase-Inverted Cloaking Module",
+		"-2 Hull Echo + Active Phase Cloak",
+		PD15_KNOW_EXILES, ILWRATH_DEFINED,
+		"Master Vex: 1 Bell-Bronze + 10 Precious",
+		PD15_KNOW_UTWIG, UTWIG_DEFINED,
+		"Cantor Sola: Reconcile Two-Bells Wave"
+	},
+	{
+		PD8_WEAP_ECHO_BEAM,
+		"RIFT HARMONIC BEAM",
+		"Harmonic Lance Weapon Module",
+		"Long-Range Counter-Phase Hitscan Beam",
+		PD15_KNOW_UTWIG, UTWIG_DEFINED,
+		"Cantor Sola: 20 Precious + 15 Rare",
+		0u, -1, NULL
+	},
+	{
+		PD8_STEALTH_NULL_SKIN,
+		"ORZ FOLD-SKIN HULL",
+		"Heavy-Space Folding Armor Bay",
+		"-3 Hull Echo + Lateral Thruster Boost",
+		PD15_KNOW_ORZ, ORZ_DEFINED,
+		"The Orz: 1 Spore-Amber + 10 Exotics",
+		0u, -1, NULL
+	},
+	{
+		PD8_WEAP_CHMMR_LANCE,
+		"LATTICE PRISM RAY",
+		"Precursor Crystal Lance Weapon",
+		"High-Output Prismatic Heavy Laser",
+		PD15_KNOW_CHMMR, CHMMR_DEFINED,
+		"Architects: 1 Lattice Fil. + 12 Exotics",
+		0u, -1, NULL
+	},
+	{
+		PD8_UTIL_AMBER_CORE,
+		"AMBER ZERO-POINT CORE",
+		"Precursor Reactor & Refinery Core",
+		"2x Battery Regen + Full Drift Refinery",
+		PD15_KNOW_PRECURSOR, -1,
+		"Archon Vael-Orr (Under-Space Parley)",
+		PD15_KNOW_CHMMR, CHMMR_DEFINED,
+		"Architects: 1 Filament + 1 Spore-Amber"
+	},
+	{
+		PD8_WEAP_ABYSSAL_MAW,
+		"ABYSSAL RIFT CANNON",
+		"Heavy Under-Space Superweapon",
+		"8-Way Abyssal Plasma Burst Ordnance",
+		PD15_KNOW_UNDERTOW, YEHAT_DEFINED,
+		"Magistrate Vero: 1 Bronze + 1 Void-Glass",
+		PD15_KNOW_DRUUGE, DRUUGE_DEFINED,
+		"Factor Krag: 2 Void-Glass + 15 Rad."
+	}
+};
+
 int
 PD21_GetJournalTradeRowCount (void)
 {
@@ -1327,4 +1471,171 @@ PD21_GetJournalTradeRow (int idx)
 	if (idx < 0 || idx >= PD21_GetJournalTradeRowCount ())
 		return NULL;
 	return &g_pd21_journal_rows[idx];
+}
+
+int
+PD21_GetSchematicCatalogCount (void)
+{
+	return PD21_FTECH_TOTAL;
+}
+
+const PD21_SchematicCatalogRow *
+PD21_GetSchematicCatalogRow (int idx)
+{
+	if (idx < 0 || idx >= PD21_FTECH_TOTAL)
+		return NULL;
+	return &g_pd21_schematic_catalog[idx];
+}
+
+static void
+pd21_append_known_buyer (char *dst, size_t dstSz, int *count,
+		unsigned int knowBit, const char *shortTag)
+{
+	size_t curLen;
+	if (!dst || dstSz == 0 || !shortTag)
+		return;
+	if (knowBit != 0u && !PD15_HasKnowledge (knowBit))
+		return;
+	curLen = strlen (dst);
+	if (*count > 0)
+	{
+		if (curLen + 1 + strlen (shortTag) + 1 >= dstSz)
+			return;
+		snprintf (dst + curLen, dstSz - curLen, "/%s", shortTag);
+	}
+	else
+	{
+		if (curLen + strlen (shortTag) + 1 >= dstSz)
+			return;
+		snprintf (dst + curLen, dstSz - curLen, "%s", shortTag);
+	}
+	++(*count);
+}
+
+void
+PD21_FormatElementCargoBanner (int elemCategory, unsigned int refineYield,
+		unsigned int fuelNow, unsigned int fuelCap, char *outBuf, size_t outSz)
+{
+	char buyers[40] = "";
+	int n = 0;
+
+	if (!outBuf || outSz == 0)
+		return;
+
+	switch (elemCategory)
+	{
+		case COMMON:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_KESH, "RASK");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SUPOX, "MYCELID");
+			break;
+		case CORROSIVE:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_KESH, "RASK");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UMGAH, "NULL-9");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_EXILES, "VEX");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SUPOX, "MYCELID");
+			break;
+		case BASE_METAL:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_DRUUGE, "KRAG");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SYREEN, "VANCE");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_KESH, "RASK");
+			break;
+		case NOBLE:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SUPOX, "MYCELID");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_HOLLOWED, "MARA");
+			break;
+		case RARE_EARTH:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ARILOU, "LALEEL");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SYREEN, "VANCE");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UTWIG, "SOLA");
+			break;
+		case PRECIOUS:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UTWIG, "SOLA");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_EXILES, "VEX");
+			break;
+		case RADIOACTIVE:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_DRUUGE, "KRAG");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UMGAH, "NULL-9");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
+			break;
+		case EXOTIC:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ORZ, "ORZ");
+			break;
+		default:
+			break;
+	}
+
+	if (refineYield > 0)
+	{
+		if (n > 0)
+			snprintf (outBuf, outSz, "REF +%u.%02uF | BARTER: %.20s",
+					refineYield / 100u, refineYield % 100u, buyers);
+		else
+			snprintf (outBuf, outSz, "REFINE +%u.%02uF | F:%u/%u (F:5:TRADE)",
+					refineYield / 100u, refineYield % 100u, fuelNow, fuelCap);
+	}
+	else
+	{
+		if (n > 0)
+			snprintf (outBuf, outSz, "BARTER: %.24s (F:5:TRADE)", buyers);
+		else
+			snprintf (outBuf, outSz, "BARTER ORE (ASK KRELL / F:5:TRADE)");
+	}
+}
+
+void
+PD21_FormatCommodityBuyers (PD21_CommodityId com, char *outBuf, size_t outSz)
+{
+	char buyers[40] = "";
+	int n = 0;
+
+	if (!outBuf || outSz == 0)
+		return;
+
+	switch (com)
+	{
+		case PD21_COM_VOID_GLASS:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ARILOU, "LALEEL");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_SYREEN, "VANCE");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_DRUUGE, "KRAG");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UNDERTOW, "VERO");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
+			if (n > 0)
+				snprintf (outBuf, outSz, "VOID-GLASS: %.23s (F:5:TRADE)", buyers);
+			else
+				snprintf (outBuf, outSz, "VOID-GLASS: BARTER (F->5:TRADE)");
+			break;
+		case PD21_COM_SPORE_AMBER:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ORZ, "ORZ");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_HOLLOWED, "MARA");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
+			if (n > 0)
+				snprintf (outBuf, outSz, "SPORE-AMBER: %.22s (F:5:TRADE)", buyers);
+			else
+				snprintf (outBuf, outSz, "SPORE-AMBER: BARTER (F->5:TRADE)");
+			break;
+		case PD21_COM_BELL_BRONZE:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_EXILES, "VEX");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_UNDERTOW, "VERO");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
+			if (n > 0)
+				snprintf (outBuf, outSz, "BELL-BRONZE: %.22s (F:5:TRADE)", buyers);
+			else
+				snprintf (outBuf, outSz, "BELL-BRONZE: BARTER (F->5:TRADE)");
+			break;
+		case PD21_COM_LATTICE_FILAMENT:
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_ARILOU, "LALEEL(2 BAYS)");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_CHMMR, "ARCH");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_PRECURSOR, "VAEL-ORR");
+			pd21_append_known_buyer (buyers, sizeof buyers, &n, PD15_KNOW_MELNORME, "KRELL");
+			if (n > 0)
+				snprintf (outBuf, outSz, "FILAMENT: %.25s (F:5:TRADE)", buyers);
+			else
+				snprintf (outBuf, outSz, "FILAMENT: LALEEL / BARTER (F:5:TRADE)");
+			break;
+		default:
+			snprintf (outBuf, outSz, "DRIFT COMMODITY (CHECK F->5:TRADE)");
+			break;
+	}
 }

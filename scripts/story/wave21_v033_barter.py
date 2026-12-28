@@ -354,4 +354,14 @@ PD21_INTERACTIVE_CLIPS = [
         "krell_filament.ogg",
         "Genuine Precursor Lattice Filament -- exquisite! Two hundred and forty Melnorme Guild Credits deposited onto your ledger.",
     ),
+    (
+        "starbase",
+        "laleel_directory.ogg",
+        "Our *Lantern* looms weave *Lattice Filaments* and *Void-Glass*, Captain, while eleven *Precursor* and frontier schematics rest in *stubborn* alien hands. Hail the *Melnorme* broker near *Alpha Braidstar* for his trade charter -- and open your map's *Trade* ledger as each power answers.",
+    ),
+    (
+        "melnorme",
+        "krell_directory.ogg",
+        "Ah, the holdouts hoarding schematics outside my Directorate! Factor Krag smelts Base Metals and Radioactives; Chief Vance wires Base Metals and Rare Earths into Faraday Baffles; Cantor Sola casts Precious metals into Bell-Bronze; Captain Rask trades Corrosives for Void-Glass; Null-Nine feeds Radioactives into Lullaby Coils; the Lattice Architects draw Exotics into Prism Rays; and the Orz fold Spore-Amber! I have logged all seven hubs into your Trade Journal.",
+    ),
 ]
