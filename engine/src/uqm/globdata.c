@@ -612,19 +612,19 @@ InitGameStructures (void)
 	
 	GLOBAL (ElementWorth[COMMON]) = 1;
 	GLOBAL_SIS (ElementAmounts[COMMON]) = 0;
-	GLOBAL (ElementWorth[CORROSIVE]) = 2;
+	GLOBAL (ElementWorth[CORROSIVE]) = 1;
 	GLOBAL_SIS (ElementAmounts[CORROSIVE]) = 0;
-	GLOBAL (ElementWorth[BASE_METAL]) = 3;
+	GLOBAL (ElementWorth[BASE_METAL]) = 2;
 	GLOBAL_SIS (ElementAmounts[BASE_METAL]) = 0;
-	GLOBAL (ElementWorth[NOBLE]) = 4;
+	GLOBAL (ElementWorth[NOBLE]) = 2;
 	GLOBAL_SIS (ElementAmounts[NOBLE]) = 0;
-	GLOBAL (ElementWorth[RARE_EARTH]) = 5;
+	GLOBAL (ElementWorth[RARE_EARTH]) = 3;
 	GLOBAL_SIS (ElementAmounts[RARE_EARTH]) = 0;
-	GLOBAL (ElementWorth[PRECIOUS]) = 6;
+	GLOBAL (ElementWorth[PRECIOUS]) = 4;
 	GLOBAL_SIS (ElementAmounts[PRECIOUS]) = 0;
-	GLOBAL (ElementWorth[RADIOACTIVE]) = 8;
+	GLOBAL (ElementWorth[RADIOACTIVE]) = 5;
 	GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 0;
-	GLOBAL (ElementWorth[EXOTIC]) = 25;
+	GLOBAL (ElementWorth[EXOTIC]) = 10;
 	GLOBAL_SIS (ElementAmounts[EXOTIC]) = 0;
 
 	switch (DIFFICULTY)
@@ -632,11 +632,11 @@ InitGameStructures (void)
 		int i;
 		case EASY:
 			for (i = 0; i < NUM_ELEMENT_CATEGORIES; i++) {
-				GLOBAL (ElementWorth[i]) *= 2;
+				GLOBAL (ElementWorth[i]) = (GLOBAL (ElementWorth[i]) * 3 + 1) / 2;
 			}
 			break;
 		case HARD:
-			GLOBAL (ElementWorth[EXOTIC]) = 16;
+			GLOBAL (ElementWorth[EXOTIC]) = 8;
 			SET_GAME_STATE (CREW_PURCHASED0, LOBYTE (100));
 			SET_GAME_STATE (CREW_PURCHASED1, HIBYTE (100));
 			break;
@@ -701,7 +701,7 @@ InitGameStructures (void)
 
 	GLOBAL (CurrentActivity) = IN_INTERPLANETARY | START_INTERPLANETARY;
 
-	GLOBAL_SIS (ResUnits) = IF_EASY(4000, 6000);
+	GLOBAL_SIS (ResUnits) = IF_EASY(500, 800);
 	GLOBAL (CrewCost) = 3;
 	GLOBAL (FuelCost) = FUEL_COST_RU;
 	GLOBAL (ModuleCost[PLANET_LANDER]) = 500 / MODULE_COST_SCALE;

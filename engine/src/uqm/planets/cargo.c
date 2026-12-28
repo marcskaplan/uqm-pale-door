@@ -299,13 +299,20 @@ HasMineralRefinery (void)
 static DWORD
 GetMineralFuelYield (COUNT element, BOOLEAN hasRefinery)
 {
+	static const DWORD fuel_yield_table[NUM_ELEMENT_CATEGORIES] =
+	{
+		6,   /* COMMON:      +0.06F */
+		12,  /* CORROSIVE:   +0.12F */
+		18,  /* BASE_METAL:  +0.18F */
+		24,  /* NOBLE:       +0.24F */
+		30,  /* RARE_EARTH:  +0.30F */
+		36,  /* PRECIOUS:    +0.36F */
+		90,  /* RADIOACTIVE: +0.90F */
+		270, /* EXOTIC:      +2.70F */
+	};
 	if (!hasRefinery || element >= NUM_ELEMENT_CATEGORIES)
 		return 0;
-	if (element == RADIOACTIVE)
-		return 90;   /* +0.90F with Drift Refinery equipped */
-	if (element == EXOTIC)
-		return 270;  /* +2.70F with Drift Refinery equipped */
-	return (DWORD)GLOBAL (ElementWorth[element]) * 6; /* +0.06F..+0.36F */
+	return fuel_yield_table[element];
 }
 
 static void

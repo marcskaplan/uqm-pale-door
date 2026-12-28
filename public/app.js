@@ -1101,7 +1101,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v65';
+const WASM_BUILD_TAG = 'v66';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {

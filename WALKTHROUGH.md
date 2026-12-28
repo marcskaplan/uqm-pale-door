@@ -100,10 +100,10 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 
 | Survey World Tier | Count | Visual Signature & Surface Ore | Krell Payout (Each) | Total Potential |
 | :--- | :---: | :--- | :---: | :---: |
-| **Rainbow World (*Precursor-Beacon*)** | 10 | Iridescent prismatic globe; heavy isotopes & Ozone | **+500 Cr & +2,500 RU** | 5,000 Cr · 25,000 RU |
-| **Diamond World (*Prism-Diamond World*)** | 8 | Faceted ice-white & prism-cyan crystal peaks; huge *Harmonic Helices* | **+750 Cr & +4,000 RU** | 6,000 Cr · 32,000 RU |
-| **Black World (*Obsidian Black World*)** | 8 | Light-drinking pitch-black obsidian laced with violet-gold Under-Space cracks | **+1,000 Cr & +5,500 RU** | 8,000 Cr · 44,000 RU |
-| **All 26 Wonders Combined** | **26** | Detected as **"Planetary Anomaly Detected"** on LRS until visited! | — | **19,000 Cr + 101,000 RU** |
+| **Rainbow World (*Precursor-Beacon*)** | 10 | Iridescent prismatic globe; heavy isotopes & Ozone | **+500 Cr & +500 RU** | 5,000 Cr · 5,000 RU |
+| **Diamond World (*Prism-Diamond World*)** | 8 | Faceted ice-white & prism-cyan crystal peaks; huge *Harmonic Helices* | **+750 Cr & +800 RU** | 6,000 Cr · 6,400 RU |
+| **Black World (*Obsidian Black World*)** | 8 | Light-drinking pitch-black obsidian laced with violet-gold Under-Space cracks | **+1,000 Cr & +1,200 RU** | 8,000 Cr · 9,600 RU |
+| **All 26 Wonders Combined** | **26** | Detected as **"Planetary Anomaly Detected"** on LRS until visited! | — | **19,000 Cr + 21,000 RU** |
 
 - **Sealed Ship Blueprints & Lantern Drydock Fabrication (`v0.28.1–v0.29`):** Unpurchased hull designs stay **encrypted/sealed** in the Blueprint Viewer until you acquire or discover them. Once decoded, inspect their rotating 360° schematic and fabricate them at **Caretaker Laleel's Flagship Hull Bay** at The Lantern — commissioning any fresh Precursor chassis automatically **clears all remaining rift-damaged hull bays**:
   - ***Vindicator-Class*** (Starter · `Echo 0`): Balanced salvaged Precursor flagship carrying your custom name.
@@ -135,43 +135,62 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
      - **Factor Krag's Controlled Bleed-Off** *(Requires reading the Dead Relay audit or dealing with Krag)* — Loud, messy, tariff-laden toll highway home to Sol.
      - **The Static Cult's Lullaby** *(Requires peacefully decoding the Beta Shoalstar Jammer — locked if you blew it up!)* — Gentle counter-phase truce with Below; whisper-quiet hulls cross home.
      - **The Precursor Accord** *(Secret 4th Ending — Requires ALL FOUR: meeting Archon Vael-Orr + healing the 20,000-yr Taalo–Ur-Quan wound + synchronizing your Mirror Wingman + Moral Clock `<= 6` dimmed stars!)* — Your **Mirror self** takes Vael-Orr's eternal vigil in the Amber Sanctuary as the new Living Anchor, freeing the Last Precursor after 250,000 Earth years so YOUR flagship, the Living Taalo Ark, and the healed Ur-Quan sail home to Sol!
-     - **3-Page Dynamic Epilogue (2 Narrative Prose Pages + Voyage Ledger) & Shareable Voyage Card (PNG):** Immediately after your ending slides, a 3-page native epilogue renders two personalized narrative prose chapters plus your full Voyage Ledger — displaying your custom **ship name**, **Arilou Year (`AY51725+`)**, **active hull chassis**, exact **Moral Clock dimmed-star toll**, the **exact names of the worlds whose Requiems you recorded**, **Mirror's fate**, **Taalo–Ur-Quan & Vael-Orr outcomes**, **Lore Trail & Hollowed/Kesh fates**, and **Drift Coalition allies** — and lets you click **`Voyage Card (PNG)`** to download a crisp 1200×675 chronicle card!
+     - **Mid-Game Second Hush Surge & Open-Lantern Coalition Summit (`v0.32`):** Crossing mid-campaign triggers a frontier surge from Below. Without coalition defenses, the Stillness visibly dims outer frontier stars; deploying **Warden Kael's Penitent-Taalo Alpha Plumbline Cordon** and/or striking **Cantor Sola & Master Vex's Two-Bells Standing Wave** (`-1` Echo) blunts or halts the surge! Once the surge fires and you have `2+` allies, dock at **The Lantern** (`503.9 : 37.3`) to convene Caretaker Laleel's **Open-Lantern Coalition Summit** — unsealing `Order 44-Null`, pushing back the Stillness, and **mending 2 cracked Precursor hull bays free of charge**!
+     - **3-Page Dynamic Epilogue (2 Narrative Prose Pages + Voyage Ledger) & Shareable Voyage Card (PNG):** Immediately after your ending slides, a 3-page native epilogue renders two personalized narrative prose chapters plus your full Voyage Ledger — displaying your custom **ship name**, **Arilou Year (`AY51725+`)**, **active hull chassis**, exact **Moral Clock dimmed-star toll**, the **exact names of the worlds whose Requiems you recorded**, **Mirror's fate & pre-Heart farewell**, **Taalo–Ur-Quan & Vael-Orr outcomes**, **Two-Bells Standing Wave, Drowned Fifth Lamp & Open-Lantern Summit fates**, **Lore Trail & Hollowed/Kesh fates**, and **Drift Coalition allies** — and lets you click **`Voyage Card (PNG)`** to download a crisp 1200×675 chronicle card!
 
 ---
 
-## 6. MegaMod HD (`1280×960`), Spoiler-Free LRS, 4-Page Journal & Star Atlas (`v0.31` · Seed `215908`)
+## 6. MegaMod HD (`1280×960`), Spoiler-Free LRS, 4-Page Journal & Star Atlas (`v0.32` · Seed `215908`)
 
-- **1-Click MegaMod HD Mode:** Toggle **MegaMod HD Mode (`1280×960 · 4× Graphics`)** on the launcher (or append `?hd=1`) for crisp 4× fonts, 4× ships, 4× combat captains, 4× portraits, and 1280×800 cutscenes cached in chunked browser IndexedDB.
+- **1-Click MegaMod HD Mode:** Toggle **MegaMod HD Mode (`1280×960 · 4× Graphics`)** on the launcher (or append `?hd=1`) for crisp 4× fonts, 4× ships (all 14 custom ships), 4× combat captains, 4× portraits (all 24 voiced roles), and 1280×800 cutscenes cached in chunked browser IndexedDB.
 - **Spoiler-Free Planetary Anomaly LRS & Bio Sweeps:** Press **`L`** on the in-game StarMap (or open the LRS Deck in `/atlas.html`) to sweep systems within `120 / 180 / 240 LY`. Unvisited Prism-Diamond, Obsidian Black, Rainbow, Precursor-Relic, and Plot worlds report **`PLANETARY ANOMALY DETECTED`** (amber orbital rings, zero spoilers) until visited, while live biological lifeform sweeps display **`BIO: N WRLDS (M SIG)`** and `[BIO]` / `[MIN]` orbit tags!
 - **4-Page Blank-Until-Discovered Captain's Journal (`F` Key):** Press **`F`** on the StarMap anytime to inspect discovered Mirror Footprints (`1:LOG`), Field Notes (`2:NOTES`), Alien Leads (`3:LEADS`), and your scrollable Lore Trail / POI Field Log Reader (`4:ARCHIVES`), with **`ENTER`/`SPACE` Autopilot plotting** straight onto the clean StarMap.
 - **Live Expedition HUD, Soundtrack Jukebox & 2-Way Live-Synced Star Atlas:** Click **`Expedition HUD`**, **`Jukebox`**, or **`Star Atlas`** in the top bar anytime while flying (or open **https://uqm-web-new.web.app/atlas.html** and **https://uqm-web-new.web.app/watch.html**) to monitor live Echo, Moral Clock, Rift Strain, Milestones, and Fog-of-War navigation.
 - **Printable High-Res Poster:** Download the 2400×1800 chart at **https://uqm-web-new.web.app/img/stillness-frontier-atlas.png**.
 
-### Main Campaign Hubs & Key Systems
+### Main Campaign Hubs & Living Frontier Faction Systems
 
 | Role / Objective | Star Name | Exact Coords (Seed `215908`) | Sector |
 | :--- | :--- | :---: | :--- |
-| **Home — The Lantern Shipyard** | **Lantern** | **`503.9 : 37.3`** | Lantern Twilight Core |
+| **Home — The Lantern Shipyard & Summit** | **Lantern** | **`503.9 : 37.3`** | Lantern Twilight Core |
 | **★ Crashed Mirror Lander (Clue #4)** | **Beta Blueflash** | **`450.0 : 200.0`** | Lantern Twilight Core |
 | **★ Diamond #0 (Prism Sovereign Hull!)** | **Theta Braidstar** | **`452.9 : 16.9`** | Lantern Twilight Core |
 | **★ Black #0 (Aegis Bastion Hull!)** | **Gamma Redwhisper** | **`433.3 : 156.2`** | Lantern Twilight Core |
 | **Closest Trader Krell Haunt (Clue #5)** | **Alpha Braidstar** | **`486.1 : 26.2`** | Lantern Twilight Core |
+| **★ Hearth-Elder Mara & The Hollowed (`v0.32`)** | **Theta Lanthorn** | **`201.1 : 304.3`** | Western Echo Frontier |
+| **★ Exile Master Vex — Silent Bell (`v0.32`)** | **Epsilon Silverwing** | **`025.0 : 458.3`** | Western Echo Frontier |
+| **★ Captain Rask — Kesh Salvage Yards (`v0.32`)** | **Epsilon Shifting** | **`487.9 : 720.1`** | Northern Still Zone |
+| **Frozen Mycelid Chorus (Day-1 Frost-Veil)** | **Cunning** | **`570.8 : 460.4`** | Eastern Chime Reaches |
 | **Spathi Refuge (Classic Eluders)** | **Delta Threshold** | **`620.0 : 593.5`** | Northern Still Zone |
 | **Dead Relay (Witness Log B)** | **Gamma Tidepool** | **`500.6 : 501.1`** | Northern Still Zone |
 | **Foundry — Factor Krag (Clue #2)** | **Beta Smiling Reef** | **`364.1 : 251.2`** | Central Foundry Rim |
-| **Static Cult Hijack Jammer** | **Beta Shoalstar** | **`879.1 : 354.1`** | Eastern Chime Reaches |
-| **Veshari Bell-Spire (Clue #3 / Core)** | **Eta Longreach** | **`620.8 : 422.9`** | Eastern Chime Reaches |
+| **Static Cult Hijack Jammer (Null-Nine)** | **Beta Shoalstar** | **`879.1 : 354.1`** | Eastern Chime Reaches |
+| **Veshari Bell-Spire (Core & Two-Bells Wave)** | **Eta Longreach** | **`620.8 : 422.9`** | Eastern Chime Reaches |
 | **★ Living Taalo Enclave & Phase Lens** | **Eta Ephemeris** | **`174.0 : 042.3`** | Central Foundry Rim |
 | **Orz Under-Space Phase Key** | **Alpha Ephemeris** | **`200.4 : 044.1`** | Smiling Reefs (Orz) |
 | **Penitent Wreck (Log C / Reunion)** | **Epsilon Stingveil** | **`629.1 : 220.8`** | Lantern Twilight Core |
-| **Echo Vault (Chief Vance)** | **Threshold Key** | **`74.2 : 226.8`** | Western Echo Frontier |
+| **Echo Vault (Chief Vance — Abyssal Siphon)** | **Threshold Key** | **`74.2 : 226.8`** | Western Echo Frontier |
 | **Iron Penitent Stabilizer Vault** | **Beta Sailsong** | **`92.6 : 397.2`** | Western Echo Frontier |
 | **Lattice Forge (Architects)** | **Delta Lattice** | **`725.0 : 458.3`** | Eastern Chime Reaches |
-| **Shadow Spire (Mirror Paradox)** | **Alpha Plumbline** | **`142.5 : 540.4`** | Northern Still Zone |
-| **★ Archon Vael-Orr (Last Precursor)** | **Amber Sanctuary (US)** | **`US 500.0 : 540.0`** | Under-Space ("Below") |
-| **Under-Space Finale (4 Endings)** | **3 Tethers → True Heart** | **`576:442 · 424:448 · 500:390 → 500.0:615.0`** | Under-Space ("Below") |
+| **Shadow Spire (Mirror Paradox & `Mirror Link`)** | **Alpha Plumbline** | **`142.5 : 540.4`** | Northern Still Zone |
 
-### All 8 Prism-Diamond Worlds (`+750 Cr` & `+4,000 RU` each)
+### All 11 Under-Space ("Below") Nodes (`v0.32`)
+
+| Under-Space Node | Exact Coords (`US`) | Key Encounter / Payoff |
+| :--- | :---: | :--- |
+| **Abyssal Tether Gamma** | **`US 500.0 : 390.0`** | Southern Silence Tether (+ Mirror Wingman radio bark) |
+| **Abyssal Tether Alpha** | **`US 576.0 : 442.0`** | Eastern Silence Tether (+ Mirror Wingman radio bark) |
+| **Abyssal Tether Beta** | **`US 424.0 : 448.0`** | Western Silence Tether (3rd Tether triggers pre-Heart Mirror farewell!) |
+| **★ Undertow Toll-Court (`v0.32`)** | **`US 368.0 : 492.0`** | **Magistrate Vero** (*Arbiter Galleon*) — Concord precedent, `1,600 RU`, or battle for **Subpoenaed Watch-Ledger** |
+| **★ Drowned Fifth Lamp (`v0.32`)** | **`US 628.0 : 496.0`** | Recover the chiselled Fifth Lamp (`+1,200 RU`) → return to **Hearth-Elder Mara** to relight a dimmed star! |
+| **Under-Space Entry** | **`US 500.0 : 500.0`** | Abyssal Siphon descent arrival beacon |
+| **★ Amber Sanctuary** | **`US 500.0 : 540.0`** | **Archon Vael-Orr** (Last Living Precursor) — Final Chord & **The Precursor Accord** |
+| **Sunken Archive West** | **`US 412.0 : 548.0`** | Precursor Resonance Vault salvage |
+| **Sunken Archive East** | **`US 588.0 : 558.0`** | Precursor Resonance Vault salvage |
+| **★ The Amber Graveyard (`v0.32`)** | **`US 384.0 : 576.0`** | Frozen Precursor anchors, lost Arilou skiffs & failed-loop wrecks (`+900 RU`) + **Mirror Bridge Reflection** |
+| **★ True Threshold Heart** | **`US 500.0 : 615.0`** | Face-to-face philosophical parley with **The Voice of the Stillness** & all **4 Earned Endings** |
+
+### All 8 Prism-Diamond Worlds (`+750 Cr` & `+800 RU` each)
 
 | Slot | Star Name | Coords | Special |
 | :---: | :--- | :---: | :--- |
@@ -184,7 +203,7 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 | #6 | Gamma Twinwake | `489.5 : 745.8` | Northern Still Zone |
 | #7 | Gamma Pendulum | `720.8 : 700.0` | Northern Still Zone |
 
-### All 8 Obsidian Black Worlds (`+1,000 Cr` & `+5,500 RU` each)
+### All 8 Obsidian Black Worlds (`+1,000 Cr` & `+1,200 RU` each)
 
 | Slot | Star Name | Coords | Special |
 | :---: | :--- | :---: | :--- |
@@ -197,7 +216,7 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 | #6 | Alpha Riverglass | `587.5 : 772.9` | Northern Still Zone |
 | #7 | Eta Lanthorn | `220.8 : 285.4` | Western Echo Frontier |
 
-### All 10 Rainbow Worlds (`+500 Cr` & `+2,500 RU` each)
+### All 10 Rainbow Worlds (`+500 Cr` & `+500 RU` each)
 
 | Slot | Star Name | Coords | Slot | Star Name | Coords |
 | :---: | :--- | :---: | :---: | :--- | :---: |

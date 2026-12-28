@@ -1599,7 +1599,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 					sold, cr, ru,
 					gotPrism ? "\nBonus: Prism Sovereign hull blueprint unlocked!" : "");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_diamond_sold.ogg", detail);
-			DrawSISMessage ("DIAMOND SOLD: +4K RU EACH!");
+			DrawSISMessage ("DIAMOND SOLD: +750 CR +800 RU!");
 		}
 	}
 	else if (R == PD9_R_SELL_BLACK)
@@ -1618,7 +1618,7 @@ DoWondersAndExchange (RESPONSE_REF R)
 					sold, cr, ru,
 					gotPrism ? "\nBonus: Prism Sovereign hull blueprint unlocked!" : "");
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_black_sold.ogg", detail);
-			DrawSISMessage ("BLACK WORLD SOLD: +5.5K RU!");
+			DrawSISMessage ("BLACK SOLD: +1K CR +1.2K RU!");
 		}
 	}
 	else if (R == PD9_R_CASH_500)
@@ -1627,14 +1627,14 @@ DoWondersAndExchange (RESPONSE_REF R)
 		{
 			if (!optInfiniteCredits)
 				DeltaCredit (-500);
-			GLOBAL_SIS (ResUnits) += 5000;
+			GLOBAL_SIS (ResUnits) += 2000;
 			Credit = GetAvailableCredits ();
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\nConverted 500 Guild Credits into +5,000 Lantern RU.\nCurrent balance: %u RU.",
+					"\nConverted 500 Guild Credits into +2,000 Lantern RU.\nCurrent balance: %u RU.",
 					(unsigned)GLOBAL_SIS (ResUnits));
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_exchange_500.ogg", detail);
-			DrawSISMessage ("EXCHANGED: +5,000 RU!");
+			DrawSISMessage ("EXCHANGED: +2,000 RU!");
 		}
 	}
 	else if (R == PD9_R_CASH_100)
@@ -1643,14 +1643,14 @@ DoWondersAndExchange (RESPONSE_REF R)
 		{
 			if (!optInfiniteCredits)
 				DeltaCredit (-100);
-			GLOBAL_SIS (ResUnits) += 1000;
+			GLOBAL_SIS (ResUnits) += 400;
 			Credit = GetAvailableCredits ();
 			NPCPhrase (OK_BUY_INFO);
 			snprintf (detail, sizeof detail,
-					"\nConverted 100 Guild Credits into +1,000 Lantern RU.\nCurrent balance: %u RU.",
+					"\nConverted 100 Guild Credits into +400 Lantern RU.\nCurrent balance: %u RU.",
 					(unsigned)GLOBAL_SIS (ResUnits));
 			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_krell_exchange_100.ogg", detail);
-			DrawSISMessage ("EXCHANGED: +1,000 RU!");
+			DrawSISMessage ("EXCHANGED: +400 RU!");
 		}
 	}
 	else
@@ -1686,13 +1686,13 @@ DoWondersAndExchange (RESPONSE_REF R)
 	if (Credit >= 500 || optInfiniteCredits)
 	{
 		snprintf (pd9_lbl_cash500, sizeof pd9_lbl_cash500,
-				"Convert 500 Credits into +5,000 Lantern RU.");
+				"Convert 500 Credits into +2,000 Lantern RU.");
 		DoResponsePhrase (PD9_R_CASH_500, DoWondersAndExchange, pd9_lbl_cash500);
 	}
 	if (Credit >= 100 || optInfiniteCredits)
 	{
 		snprintf (pd9_lbl_cash100, sizeof pd9_lbl_cash100,
-				"Convert 100 Credits into +1,000 Lantern RU.");
+				"Convert 100 Credits into +400 Lantern RU.");
 		DoResponsePhrase (PD9_R_CASH_100, DoWondersAndExchange, pd9_lbl_cash100);
 	}
 	snprintf (pd9_lbl_back, sizeof pd9_lbl_back, "Return to Krell's Trade Menu.");

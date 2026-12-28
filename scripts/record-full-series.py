@@ -30,13 +30,13 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
-WORK_DIR = Path("/tmp/pd_series_v031")
+WORK_DIR = Path("/tmp/pd_series_v032")
 SCENES_DIR = WORK_DIR / "scenes"
 QA_DIR = WORK_DIR / "qa"
 SLATES_DIR = WORK_DIR / "slates"
 DISPLAY = ":97"
 DEFAULT_PORT = 8096
-DATE_STAMP = "2026-12-26"
+DATE_STAMP = "2026-12-28"
 
 # Persistent flag bit constants (from engine/src/uqm/globdata.h)
 PD5_CLUE_RELAY_LOG = 1 << 2
@@ -274,7 +274,11 @@ def exit_comm_naturally(page, max_s: float = 35.0):
             return st
         resps = st.get("responses") or []
         if resps:
-            hostile_words = ("barter", "power up weapons", "through your hull", "attack", "fight", "destroy", "battle", "hostile", "open fire", "shoot")
+            hostile_words = (
+                "barter", "power up weapons", "through your hull", "attack", "fight",
+                "destroy", "battle", "hostile", "open fire", "shoot",
+                "eat plasma", "clear our bow", "heretic",
+            )
             safe_idxs = [
                 i for i, r in enumerate(resps)
                 if not any(b in r.lower() for b in hostile_words)
@@ -285,7 +289,15 @@ def exit_comm_naturally(page, max_s: float = 35.0):
                     if any(
                         k in resps[i].lower()
                         for k in (
+                            "clearing orbit",
+                            "clearing your claim",
+                            "resuming transit",
+                            "closing private bridge",
                             "return to other",
+                            "return to our parley",
+                            "return to the tribunal",
+                            "enough talk",
+                            "let us discuss",
                             "enough rumors",
                             "fair skies",
                             "farewell",
@@ -1177,6 +1189,64 @@ def ep2_s6_wonders(page, port, rec):
     time.sleep(2.0)
 
 
+def ep2_s7_living_frontier(page, port, rec):
+    """v0.32 The Living Frontier: Hearth-Elder Mara (Theta Lanthorn), Captain Rask (Epsilon Shifting), and Master Vex -> Cantor Sola Two-Bells Standing Wave!"""
+    log("=== EP2 S7: The Living Frontier (Mara, Rask & Two-Bells Standing Wave) ===")
+    layout = boot_engine(page, port, chapter=3, skip_intro=True, enter_ip=True)
+    page.evaluate("() => window.__uqmTest.setResources(5000, 15000)")
+    page.evaluate("() => window.__uqmTest.equipStealthKit()")
+    time.sleep(0.4)
+    rec.start(page, layout)
+    time.sleep(0.8)
+
+    # 1. Theta Lanthorn (ZOQFOT_DEFINED = 6) — Hearth-Elder Mara & The Hollowed
+    log("  Visiting Theta Lanthorn I (Hearth-Elder Mara & The Hollowed)...")
+    st_m = warp_plot(page, 6, watch_auto_interlude=False)
+    page.evaluate(f"() => window.__uqmTest.orbitWorld({st_m.get('plotPlanet', 0)}, -1)")
+    wait_comm_full(page, read_pause_s=2.2)
+    pick_matching(page, ["ask hearth-elder mara"], fallback_idx=0)
+    pick_matching(page, ["first hush", "chiselled", "survive"], fallback_idx=0)
+    pick_matching(page, ["let us discuss"], fallback_idx=-1)
+    pick_matching(page, ["board our shuttle", "lantern", "transfer 15 fuel"], fallback_idx=0)
+    exit_comm_naturally(page)
+    exit_orbit_to_ip(page)
+
+    # 2. Epsilon Shifting (THRADD_DEFINED = 41) — Salvage Captain Rask & Kesh Salvage Clans
+    log("  Visiting Epsilon Shifting I (Salvage Captain Rask & Kesh Salvage Clans)...")
+    st_r = warp_plot(page, 41, watch_auto_interlude=False)
+    page.evaluate(f"() => window.__uqmTest.orbitWorld({st_r.get('plotPlanet', 0)}, -1)")
+    wait_comm_full(page, read_pause_s=2.2)
+    pick_matching(page, ["ask captain rask"], fallback_idx=0)
+    pick_matching(page, ["hollowed", "who are the kesh"], fallback_idx=0)
+    pick_matching(page, ["enough talk"], fallback_idx=-1)
+    pick_matching(page, ["frontier salvage pact"], fallback_idx=0)
+    exit_comm_naturally(page)
+    exit_orbit_to_ip(page)
+
+    # 3. Epsilon Silverwing (ILWRATH_DEFINED = 52) — Exile Master Vex -> Dampening Clapper
+    log("  Visiting Epsilon Silverwing I (Exile Master Vex & Bellwrights' Exiles)...")
+    st_x = warp_plot(page, 52, watch_auto_interlude=False)
+    page.evaluate(f"() => window.__uqmTest.orbitWorld({st_x.get('plotPlanet', 0)}, -1)")
+    wait_comm_full(page, read_pause_s=2.2)
+    pick_matching(page, ["question exile master vex"], fallback_idx=0)
+    pick_matching(page, ["who are the bellwrights"], fallback_idx=0)
+    pick_matching(page, ["cantor sola"], fallback_idx=0)
+    pick_matching(page, ["return to our parley"], fallback_idx=-1)
+    pick_matching(page, ["dampening clapper"], fallback_idx=0)
+    exit_comm_naturally(page)
+    exit_orbit_to_ip(page)
+
+    # 4. Eta Longreach (UTWIG_DEFINED = 36) — Reunite Master Vex's Clapper with Cantor Sola (-1 Echo Standing Wave!)
+    log("  Returning to Eta Longreach (Cantor Sola -> Two-Bells Standing Wave)...")
+    st_s = warp_plot(page, 36, watch_auto_interlude=False)
+    page.evaluate(f"() => window.__uqmTest.orbitWorld({st_s.get('plotPlanet', 0)}, -1)")
+    wait_comm_full(page, read_pause_s=2.2)
+    pick_matching(page, ["dampening clapper", "exile master vex"], fallback_idx=0)
+    exit_comm_naturally(page)
+    exit_orbit_to_ip(page)
+    time.sleep(1.2)
+
+
 # =============================================================================
 # EPISODE 3 — ABOVE & BETWEEN (QuasiSpace/Arilou, Lattice, Orz, Taalo/Penitents, Cunning, Combat)
 # =============================================================================
@@ -1312,41 +1382,43 @@ def ep3_s4_cunning(page, port, rec):
 
 
 def ep3_s5_combat(page, port, rec):
-    """Live 30fps HD Exotic Flagship Space Combat: vs. Stillness Void-Shard & vs. Tally Auditor!"""
-    log("=== EP3 S5: Live 30fps HD Exotic Flagship Combat Showcase ===")
+    """Live 30fps HD Exotic Flagship Space Combat: vs. Undertow Arbiter Galleon (NEW v0.32) & Stillness Void-Shard!"""
+    log("=== EP3 S5: Live 30fps HD Frontier Fleet & Void-Shard Combat Showcase ===")
     layout = boot_engine(page, port, chapter=3, skip_intro=True, enter_ip=True)
+    page.evaluate("() => window.__uqmTest.unlockAllTech()")
+    page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
+    time.sleep(0.3)
+    # Battle 1: Undertow Arbiter Galleon (YEHAT_SHIP = 11, brand-new v0.32 4x HD ship & captain!)
+    page.evaluate("() => { window.__uqmTest.startSkirmish(11, 1).catch(() => {}); }")
+    wait_for(page, "s => s.inBattle === true", 15000)
+    rec.start(page, layout)
+    t0 = time.time()
+    while time.time() - t0 < 35.0:
+        if not get_st(page).get("inBattle"):
+            break
+        time.sleep(0.35)
+    time.sleep(0.8)
+
+    # Battle 2: Stillness Void-Shard (BLACK_URQUAN_SHIP = 21)
     page.evaluate("() => window.__uqmTest.equipExoticArsenal()")
     time.sleep(0.3)
     page.evaluate("() => { window.__uqmTest.startSkirmish(21, 1).catch(() => {}); }")
-    time.sleep(1.8)
-    rec.start(page, layout)
-    # 28 seconds of dynamic HD combat with Exotic Weapons + Special!
-    page.keyboard.down("ArrowUp")
-    page.keyboard.down("Space")
-    time.sleep(5.0)
-    page.keyboard.down("ArrowLeft")
-    time.sleep(4.5)
-    page.keyboard.up("ArrowLeft")
-    page.keyboard.press("Shift")
-    time.sleep(1.0)
-    page.keyboard.down("ArrowRight")
-    time.sleep(5.5)
-    page.keyboard.up("ArrowRight")
-    time.sleep(5.0)
-    page.keyboard.press("Shift")
-    time.sleep(4.0)
-    page.keyboard.up("Space")
-    page.keyboard.up("ArrowUp")
+    wait_for(page, "s => s.inBattle === true", 15000)
+    t1 = time.time()
+    while time.time() - t1 < 35.0:
+        if not get_st(page).get("inBattle"):
+            break
+        time.sleep(0.35)
     time.sleep(1.0)
 
 
 # =============================================================================
-# EPISODE 4 — THE MIRROR & UNDER-SPACE (Requiems, Mirror Paradox, Vael-Orr, Tethers)
+# EPISODE 4 — THE MIRROR & UNDER-SPACE (Requiems, Mirror Paradox, Vael-Orr, Undertow/Graveyard, Tethers)
 # =============================================================================
 
 def ep4_s1_requiems(page, port, rec):
-    """Dimmed [STATIC] Star Phantom Hail -> Glitched Orbital Scan -> Recording a Black-Box Requiem."""
-    log("=== EP4 S1: Dimmed [STATIC] Star & Recording Black-Box Requiem ===")
+    """Dimmed [STATIC] Star -> Hearth-Elder Mara Dimmed-Star Hail -> Glitched Orbital Scan -> Recording a Black-Box Requiem."""
+    log("=== EP4 S1: Dimmed [STATIC] Star, Elder Mara Ice-Shelf Hail & Recording Black-Box Requiem ===")
     layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
     # Suppress auto-Interlude IV/V here (they play cleanly in S2 and S3)
     page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_INTERLUDE_4 | PD5_INTERLUDE_5}, 1)")
@@ -1355,8 +1427,15 @@ def ep4_s1_requiems(page, port, rec):
     time.sleep(0.4)
     rec.start(page, layout)
 
-    log("  Warping to Dimmed [STATIC] Frontier Star (Phantom Vindicator Hail)...")
+    log("  Warping to Dimmed [STATIC] Frontier Star...")
     page.evaluate("() => { window.__uqmTest.warpStaticStar(0).catch(() => {}); }")
+    time.sleep(1.8)
+    # In v0.32, entering your first dimmed star triggers Hearth-Elder Mara's voiced ice-shelf hail!
+    if get_st(page).get("inComm") or get_st(page).get("inEncounter"):
+        log("  Hearth-Elder Mara dimmed-star hail active — sharing supplies & receiving First-Hush Requiem...")
+        wait_comm_full(page, read_pause_s=2.0)
+        pick_matching(page, ["transfer 15 fuel", "scrub", "board our shuttle"], fallback_idx=0)
+        exit_comm_naturally(page)
     st_s = wait_for(page, "s => s.inStaticStar && s.inIpFlight && s.planetCount > 0", 20000)
     log(f"  Arrived at Dimmed Star: {st_s.get('starName')} (planets={st_s.get('planetCount')}, hail={st_s.get('lastPhantomHail')!r})")
     time.sleep(4.8)  # Let viewer read the eerie phantom Vindicator hail & see the black star!
@@ -1468,9 +1547,71 @@ def ep4_s3_vaelorr(page, port, rec):
     time.sleep(1.5)
 
 
-def ep4_s4_tethers(page, port, rec):
+def ep4_s4_undertow_mirror(page, port, rec):
+    """v0.32 11-Node Under-Space: Undertow Toll-Court (Magistrate Vero & Concord Precedent), Drowned Fifth Lamp & The Amber Graveyard Mirror Vigil!"""
+    log("=== EP4 S4: Undertow Toll-Court (Magistrate Vero), Drowned Fifth Lamp & Amber Graveyard Mirror Vigil ===")
+    all_interludes = (1 << 21) | (1 << 22) | (1 << 23) | PD5_INTERLUDE_4 | PD5_INTERLUDE_5
+    layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
+    page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_CLUE_RELAY_LOG | PD5_JAMMER_DECODED | all_interludes}, 1)")
+    page.evaluate(f"() => window.__uqmTest.setPd8Flag({FULL_ACCORD_PD8}, 1)")
+    page.evaluate("() => window.__uqmTest.completeAllTrails(1)")  # Unlocks Concord Five-Lamp Charter Precedent!
+    page.evaluate("() => window.__uqmTest.setResources(5000, 15000)")
+    time.sleep(0.4)
+    rec.start(page, layout)
+    time.sleep(0.8)
+
+    # 1. Fly north in live Under-Space into Undertow Toll-Court (US 368.0 : 492.0) -> Magistrate Vero!
+    log("  Flying into Undertow Toll-Court (US 368.0 : 492.0 -> Magistrate Vero)...")
+    page.evaluate("() => { window.__uqmTest.warpStar(3680, 4904, 2).catch(() => {}); }")
+    wait_for(page, "s => s.inUnderSpace === true", 20000)
+    time.sleep(1.4)
+    page.keyboard.down("ArrowUp")
+    try:
+        wait_for(page, "s => s.inEncounter || s.inComm", 15000)
+    except Exception:
+        page.evaluate("() => { window.__uqmTest.startSkirmish(7, 99).catch(() => {}); }")
+    finally:
+        page.keyboard.up("ArrowUp")
+    wait_comm_full(page, read_pause_s=2.2)
+    pick_matching(page, ["address magistrate vero"], fallback_idx=0)
+    pick_matching(page, ["caretaker laleel", "what is the undertow"], fallback_idx=0)
+    pick_matching(page, ["return to the tribunal"], fallback_idx=-1)
+    pick_matching(page, ["concord five-lamp charter precedent", "dimensional easement"], fallback_idx=0)
+    exit_comm_naturally(page)
+    time.sleep(1.0)
+
+    # 2. Fly north in live Under-Space into Drowned Fifth Lamp (US 628.0 : 496.0)!
+    log("  Recovering Drowned Fifth Lamp (US 628.0 : 496.0)...")
+    page.evaluate("() => { window.__uqmTest.warpStar(6280, 4944, 2).catch(() => {}); }")
+    wait_for(page, "s => s.inUnderSpace === true", 15000)
+    time.sleep(1.0)
+    page.keyboard.down("ArrowUp")
+    time.sleep(2.4)
+    page.keyboard.up("ArrowUp")
+    time.sleep(2.6)
+
+    # 3. Fly north in live Under-Space into The Amber Graveyard (US 384.0 : 576.0) -> Mirror Bridge Vigil!
+    log("  Entering The Amber Graveyard (US 384.0 : 576.0 -> Mirror Captain Vigil)...")
+    page.evaluate("() => { window.__uqmTest.warpStar(3840, 5744, 2).catch(() => {}); }")
+    wait_for(page, "s => s.inUnderSpace === true", 15000)
+    time.sleep(1.0)
+    page.keyboard.down("ArrowUp")
+    try:
+        wait_for(page, "s => s.inComm || s.inEncounter", 12000)
+    except Exception:
+        page.evaluate("() => { window.__uqmTest.startSkirmish(8, 99).catch(() => {}); }")
+    finally:
+        page.keyboard.up("ArrowUp")
+    wait_comm_full(page, read_pause_s=2.4)
+    pick_matching(page, ["first timeline", "what really broke"], fallback_idx=0)
+    pick_matching(page, ["anchor math", "vael-orr", "laleel"], fallback_idx=0)
+    exit_comm_naturally(page)
+    time.sleep(1.2)
+
+
+def ep4_s5_tethers(page, port, rec):
     """Under-Space StarMap & 5/5 F Footprints Log -> Abyssal Tether Encounter with Live Mirror Wingman Radio Bark!"""
-    log("=== EP4 S4: Under-Space StarMap, 5/5 F Log & Abyssal Tether + Mirror Wingman ===")
+    log("=== EP4 S5: Under-Space StarMap, 5/5 F Log & Abyssal Tether + Mirror Wingman ===")
     layout = boot_engine(page, port, chapter=5, skip_intro=True, enter_ip=False)
     page.evaluate(f"() => window.__uqmTest.setPd8Flag({FULL_ACCORD_PD8}, 1)")
     page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_CLUE_RELAY_LOG | PD5_JAMMER_DECODED}, 1)")
@@ -1534,6 +1675,7 @@ def ep5_s1_heart(page, port, rec):
     layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
     page.evaluate(f"() => window.__uqmTest.setPd8Flag({FULL_ACCORD_PD8}, 1)")
     page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_CLUE_RELAY_LOG | PD5_JAMMER_DECODED | all_interludes}, 1)")
+    page.evaluate("() => window.__uqmTest.completeAllTrails(0)")
     page.evaluate("() => window.__uqmTest.advanceSilence(-2)")  # Moral Clock = 2 (<= 6 so Accord is unlocked!)
     page.evaluate("() => window.__uqmTest.setEnding(4)")
     time.sleep(0.4)
@@ -1571,6 +1713,7 @@ def _record_ending_cutscene(page, port, rec, ending_id: int, label: str):
     layout = boot_engine(page, port, chapter=4, skip_intro=True, enter_ip=True)
     page.evaluate(f"() => window.__uqmTest.setPd8Flag({FULL_ACCORD_PD8}, 1)")
     page.evaluate(f"() => window.__uqmTest.setPd5Flag({PD5_CLUE_RELAY_LOG | PD5_JAMMER_DECODED | all_interludes}, 1)")
+    page.evaluate("() => window.__uqmTest.completeAllTrails(0)")
     page.evaluate("() => window.__uqmTest.advanceSilence(-2)")
     page.evaluate(f"() => window.__uqmTest.setEnding({ending_id})")
     time.sleep(0.4)
@@ -1597,7 +1740,7 @@ def _record_ending_cutscene(page, port, rec, ending_id: int, label: str):
             log(f"    [slide progress] +{elapsed:.1f}s ai={ai} act={st.get('activity')}")
         time.sleep(0.5)
 
-    # Flip across all 3 pages of the v0.31 Narrative Prose & Ledger Dynamic Epilogue!
+    # Flip across all 3 pages of the v0.32 Narrative Prose & Ledger Dynamic Epilogue!
     time.sleep(8.5)
     page.evaluate("() => { window.__uqmTest.pulseMenu('RIGHT', 1, 200).catch(() => {}); }")
     time.sleep(8.5)
@@ -1638,17 +1781,19 @@ SCENES: dict[str, tuple[str, str, callable]] = {
     "ep2_s4_vance": ("CHIEF VANCE & ANDROSYNTH ECHOES", "First-Hush Black-Box Detective Arc · Faraday Chamber Zero & Abyssal Siphon", ep2_s4_vance),
     "ep2_s5_trails": ("FRONTIER LORE TRAILS", "Gamma Braidstar (Fifth Lamp) · Brightdoor (Crashed Skiff + Scout Lira) · Beta Blueflash (Clue #4)", ep2_s5_trails),
     "ep2_s6_wonders": ("RARE WONDERS & ARCHIVES READER", "Page 4 Archives Log Reader · Prism-Diamond & Obsidian Black Storms · Fresh Chassis Spine", ep2_s6_wonders),
+    "ep2_s7_living_frontier": ("THE LIVING FRONTIER & TWO BELLS", "Hearth-Elder Mara · Captain Rask · Exile Master Vex & The Two-Bells Standing Wave", ep2_s7_living_frontier),
     # Episode 3
     "ep3_s1_quasispace": ("INTERLUDE III & FALAYALARALFALI", "Below QuasiSpace · Live Emerald QuasiSpace Flight · The Arilou Watchers", ep3_s1_quasispace),
     "ep3_s2_lattice_orz": ("LATTICE ARCHITECTS & ORZ PHASE KEY", "Delta Lattice Forge · Alpha Ephemeris 'Double Camper' & Orz Phase Key", ep3_s2_lattice_orz),
-    "ep3_s3_taalo_penitents": ("ETA EPHEMERIS — TAALO & PENITENTS", "Stone-Speaker Korrath · Taalo Resonance Stone · Healing 20,000 Years of Ur-Quan Guilt", ep3_s3_taalo_penitents),
+    "ep3_s3_taalo_penitents": ("ETA EPHEMERIS — TAALO & PENITENTS", "Stone-Speaker Korrath · Taalo Resonance Stone · Alpha Plumbline Cordon", ep3_s3_taalo_penitents),
     "ep3_s4_cunning": ("LIBERATING HUSHED CUNNING", "Shattering the Frost-Veil · Rekindling the Green Sun · Rhyming Mycelid Chorus", ep3_s4_cunning),
-    "ep3_s5_combat": ("EXOTIC ARSENAL SPACE COMBAT", "30 FPS MegaMod HD Live Battle · Precursor Flagship vs. Stillness Void-Shard", ep3_s5_combat),
+    "ep3_s5_combat": ("FRONTIER FLEETS & HD SPACE COMBAT", "30 FPS MegaMod HD Live Battles · Undertow Arbiter Galleon & Stillness Void-Shard", ep3_s5_combat),
     # Episode 4
-    "ep4_s1_requiems": ("DIMMED-STAR REQUIEMS", "Phantom Vindicator Hail · Glitched Orbital Scan · Preserving a Darkened World's Song", ep4_s1_requiems),
-    "ep4_s2_mirror": ("ALPHA PLUMBLINE & INTERLUDE IV", "Stealth-Hull Parley with Your Future Mirror Self · Under-Space Bearing 500.0 : 540.0", ep4_s2_mirror),
+    "ep4_s1_requiems": ("DIMMED-STAR REQUIEMS & ELDER MARA", "Dimmed-Star Ice-Shelf Hail · Glitched Orbital Scan · Preserving a Darkened World's Song", ep4_s1_requiems),
+    "ep4_s2_mirror": ("ALPHA PLUMBLINE & INTERLUDE IV", "Stealth-Hull Parley with Your Future Mirror Self · Mirror Link & Bearing 500.0 : 540.0", ep4_s2_mirror),
     "ep4_s3_vaelorr": ("INTERLUDE V & ARCHON VAEL-ORR", "Descent into Under-Space · The Last Living Precursor & The 250,000-Year Hinge", ep4_s3_vaelorr),
-    "ep4_s4_tethers": ("UNDER-SPACE & ABYSSAL TETHERS", "Under-Space StarMap · 5/5 F Footprints Log · Mirror Wingman Radio Bark", ep4_s4_tethers),
+    "ep4_s4_undertow_mirror": ("UNDERTOW COURT & AMBER GRAVEYARD", "Magistrate Vero · Drowned Fifth Lamp · Mirror Captain Vigil Over Loop-One Wrecks", ep4_s4_undertow_mirror),
+    "ep4_s5_tethers": ("11-NODE UNDER-SPACE & TETHERS", "11-Node Under-Space StarMap · 5/5 F Footprints Log · Mirror Wingman Radio Bark", ep4_s5_tethers),
     # Episode 5
     "ep5_s1_heart": ("THE TRUE THRESHOLD HEART", "Face-to-Face Parley with The Voice of the Stillness · All Four Earned Philosophies", ep5_s1_heart),
     "ep5_s2_ending_accord": ("TRUE ENDING — THE PRECURSOR ACCORD", "3-Page Narrative Prose & Ledger Epilogue · Mirror Anchor · Vael-Orr Freed", ep5_s2_ending_accord),
@@ -1666,21 +1811,21 @@ EPISODES: dict[int, dict] = {
     },
     2: {
         "slug": "Ep2_The_Siphon_and_the_Frontier",
-        "title": "EPISODE 2 — THE SIPHON & THE FRONTIER",
-        "subtitle": "Factor Krag · Arch-Scrambler Null-Nine · Cantor Sola · Chief Vance · Lore Trails · Wonder Storms",
-        "scenes": ["ep2_s1_krag", "ep2_s2_static", "ep2_s3_veshari", "ep2_s4_vance", "ep2_s5_trails", "ep2_s6_wonders"],
+        "title": "EPISODE 2 — THE SIPHON & THE LIVING FRONTIER",
+        "subtitle": "Krag · Null-Nine · Cantor Sola · Vance · Lore Trails · Wonders · Mara, Rask & Two Bells",
+        "scenes": ["ep2_s1_krag", "ep2_s2_static", "ep2_s3_veshari", "ep2_s4_vance", "ep2_s5_trails", "ep2_s6_wonders", "ep2_s7_living_frontier"],
     },
     3: {
         "slug": "Ep3_Above_and_Between",
         "title": "EPISODE 3 — ABOVE & BETWEEN",
-        "subtitle": "QuasiSpace · Lattice & Orz Phase Key · Unified Eta Ephemeris Taalo & Penitents · Freeing Cunning · HD Combat",
+        "subtitle": "QuasiSpace · Lattice & Orz Phase Key · Taalo & Penitent Cordon · Freeing Cunning · Arbiter HD Combat",
         "scenes": ["ep3_s1_quasispace", "ep3_s2_lattice_orz", "ep3_s3_taalo_penitents", "ep3_s4_cunning", "ep3_s5_combat"],
     },
     4: {
         "slug": "Ep4_The_Mirror_and_Under_Space",
-        "title": "EPISODE 4 — THE MIRROR & UNDER-SPACE",
-        "subtitle": "Dimmed-Star Requiems · Alpha Plumbline Mirror Parley & Interlude IV · Archon Vael-Orr · Abyssal Tethers",
-        "scenes": ["ep4_s1_requiems", "ep4_s2_mirror", "ep4_s3_vaelorr", "ep4_s4_tethers"],
+        "title": "EPISODE 4 — THE MIRROR & 11-NODE UNDER-SPACE",
+        "subtitle": "Dimmed-Star Mara & Requiems · Mirror Parley · Vael-Orr · Undertow Court & Amber Graveyard · Tethers",
+        "scenes": ["ep4_s1_requiems", "ep4_s2_mirror", "ep4_s3_vaelorr", "ep4_s4_undertow_mirror", "ep4_s5_tethers"],
     },
     5: {
         "slug": "Ep5_The_True_Heart_and_All_4_Endings",
@@ -1707,12 +1852,12 @@ def make_slate_mp4(tag_id: str, header: str, title: str, subtitle: str, out_path
     d.rectangle([48, 48, W - 48, H - 48], outline=(34, 86, 112), width=1)
     f_tag = lf("DejaVuSansMono-Bold.ttf", 21)
     f_t = lf("DejaVuSans-Bold.ttf", 44)
-    f_s = lf("DejaVuSans.ttf", 23)
+    f_s = lf("DejaVuSans.ttf", 22)
     f_f = lf("DejaVuSansMono.ttf", 17)
     d.text((W // 2, 305), header, font=f_tag, fill=(98, 223, 208), anchor="mm")
     d.text((W // 2, 430), title, font=f_t, fill=(255, 255, 255), anchor="mm")
     d.text((W // 2, 520), subtitle, font=f_s, fill=(244, 198, 92), anchor="mm")
-    d.text((W // 2, 690), "FULL-STORY LIVE GAMEPLAY · 30 FPS MEGAMOD HD · ORIGINAL SCORE & 100% VOICED 19-RACE AI PACK", font=f_f, fill=(148, 163, 184), anchor="mm")
+    d.text((W // 2, 690), "FULL-STORY LIVE GAMEPLAY · 30 FPS MEGAMOD HD · ORIGINAL SCORE & 100% VOICED 24-ROLE AI PACK", font=f_f, fill=(148, 163, 184), anchor="mm")
     png_p = SLATES_DIR / f"{tag_id}.png"
     im.save(png_p)
     subprocess.run(
@@ -1731,7 +1876,7 @@ def make_slate_mp4(tag_id: str, header: str, title: str, subtitle: str, out_path
 
 def episode_output_path(ep_num: int) -> Path:
     slug = EPISODES[ep_num]["slug"]
-    return Path(f"/tmp/Pale_Door_v0_31_{slug}_{DATE_STAMP}.mp4")
+    return Path(f"/tmp/Pale_Door_v0_32_{slug}_{DATE_STAMP}.mp4")
 
 
 def stitch_episode(ep_num: int) -> tuple[Path, dict]:
@@ -1740,7 +1885,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
     ep_slate = SLATES_DIR / f"ep_{ep_num}_title.mp4"
     make_slate_mp4(
         f"ep_{ep_num}_title",
-        f"UQM: BEYOND THE PALE DOOR  ·  V0.31  ·  FULL-STORY SERIES ({ep_num}/5)",
+        f"UQM: BEYOND THE PALE DOOR  ·  V0.32  ·  FULL-STORY SERIES ({ep_num}/5)",
         ep["title"],
         ep["subtitle"],
         ep_slate,
@@ -1753,7 +1898,7 @@ def stitch_episode(ep_num: int) -> tuple[Path, dict]:
         sc_slate = SLATES_DIR / f"scene_{sid}.mp4"
         make_slate_mp4(
             f"scene_{sid}",
-            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.31  ·  MEGAMOD HD",
+            f"EPISODE {ep_num}  ·  BEYOND THE PALE DOOR V0.32  ·  MEGAMOD HD",
             title,
             sub,
             sc_slate,
@@ -1795,7 +1940,7 @@ def stitch_full_movie() -> tuple[Path, dict]:
     with concat_txt.open("w") as f:
         for p in parts:
             f.write(f"file '{p}'\n")
-    out_mp4 = Path(f"/tmp/Pale_Door_v0_31_Complete_Full_Story_Movie_{DATE_STAMP}.mp4")
+    out_mp4 = Path(f"/tmp/Pale_Door_v0_32_Complete_Full_Story_Movie_{DATE_STAMP}.mp4")
     log(f"Stitching all 5 episodes -> {out_mp4} ...")
     subprocess.run(
         [
