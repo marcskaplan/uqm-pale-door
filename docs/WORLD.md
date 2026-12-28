@@ -297,3 +297,24 @@ Legend: `ALLY` (trusted partner) · `TRADE` (pragmatic commerce) · `RIVAL` (act
 3. **Penitent Deserter's Confession** (~20,000 ya & ~300 ya — 4 chapters): A bronze-shield sentinel's hidden account of the Living Taalo Ark and smuggling refugees during the First Hush.
 4. **A Hollowed Child's Letters** (~300 ya — 4 chapters): Unsent transmissions from a frontier family choosing partial Stillness to survive the First Hush.
 5. **Watchman's Off-Ledger Notes** (Arilou Watch — 4 chapters): Unofficial Lantern scout logs foreshadowing Order `44-Null`, the Undertow Court, and the seam at Alpha Plumbline.
+
+---
+
+## 5. The Drift Barter Network & 11 Faction-Exclusive Precursor Schematics (`v0.33`)
+
+Across the Stillness Frontier, raw mineral elements (`Common`, `Corrosive`, `Base Metal`, `Noble Gas`, `Rare Earth`, `Precious`, `Radioactive`, `Exotic`) and **4 signature Drift Commodities** (`Void-Glass`, `Spore-Amber`, `Bell-Bronze`, `Lattice Filament`) circulate between 14 voiced comm hubs alongside field **`Hull-Patch Kits`** (`0 RU` single-bay Precursor hull repair in **Manifest → Devices** or **Outfit**). **Trader Krell** buys surplus Drift commodities for `+140..+240` Melnorme Guild Credits as a pure curiosity consumer, while **11 Faction-Exclusive Hull Schematics** can only be earned directly from the Drift's civilizations (tracked spoiler-free on the `5:TRADE` page of the `F`-key Captain's Journal):
+
+| Exclusive Schematic | Primary Faction & Barter / Alliance Route | Non-Softlock Fallback Route |
+| :--- | :--- | :--- |
+| **`Lead-Mesh Baffle`** | **Chief Researcher Vance** (`Echo Vault`) — `15 Base + 10 Rare Earths` (or Siphon Black-Box alliance) | — |
+| **`Bulk Compress Hold`** | **Salvage Captain Rask** (`Epsilon Shifting`) — `25 Base + 10 Corrosives` (or Frontier Salvage Pact) | **Factor Krag** (`25 Base + 15 Common`) |
+| **`Xenobiology Cryo-Pod`** | **Mycelid Chorus** (`Cunning`, post-thaw) — `12 Corrosives + 10 Common` | **Hearth-Elder Mara** (`Theta Lanthorn`, `12 Common + 8 Noble Gas`) |
+| **`Static Lullaby Gun`** | **Arch-Scrambler Null-Nine** (`Beta Shoalstar`) — `10 Radioactives + 1 Void-Glass` (or peaceful Jammer decode) | **Exile Master Vex** (`2 Void-Glass + 10 Rare Earths`) |
+| **`Static Lullaby Coil`** | **Arch-Scrambler Null-Nine** (`Beta Shoalstar`) — `10 Rare Earths + 1 Spore-Amber` | **Exile Master Vex** (`2 Void-Glass + 10 Rare Earths`) |
+| **`Lullaby Cloak Field`** | **Exile Master Vex** (`Epsilon Silverwing`) — `10 Precious + 1 Void-Glass` | Reconciling the **Two-Bells Standing Wave** (`utwigc.c`) |
+| **`Rift Harmonic Beam`** | **Cantor Sola** (`Eta Longreach`) — `15 Precious + 1 Spore-Amber` | Reconciling the **Two-Bells Standing Wave** (`utwigc.c`) |
+| **`Orz Fold-Skin Hull`** | **The Orz** (`Alpha Ephemeris`) — `12 Noble Gas + 1 Spore-Amber` | — |
+| **`Lattice Prism Ray`** | **Lattice Architects** (`Alpha Pavonis`) — `12 Exotics + 1 Bell-Bronze` | — |
+| **`Amber Zero-Point Core`** | **Archon Vael-Orr** (`US 500.0 : 540.0`) — `1 Bell-Bronze + 1 Spore-Amber` (or Final Chord alliance) | **Lattice Architects** (`2 Lattice Filaments + 2 Void-Glass + 10 Exotics`) |
+| **`Abyssal Rift Cannon`** | **Magistrate Vero** (`US 368.0 : 492.0`) — `2 Bell-Bronze + 1 Lattice Filament` | **Factor Krag** (`2 Void-Glass + 15 Radioactives`) |
+

@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -263,6 +264,7 @@ AlliedHome (RESPONSE_REF R)
 		Response (give_info, AlliedHome);
 	if (EXTENDED && ShipsReady (SUPOX_SHIP))
 		Response (can_you_help, ExitConversation);
+	PD21_OfferBarterMenu (PD21_HUB_MYCELID, AlliedHome);
 	PD15_OfferGossip (PD15_FAC_SUPOX, AlliedHome);
 	Response (bye_allied_homeworld, ExitConversation);
 }
@@ -590,6 +592,7 @@ NeutralSupox (RESPONSE_REF R)
 	}
 	if (EXTENDED && NumVisits && PHRASE_ENABLED (give_info))
 		Response (give_info, NeutralSupox);
+	PD21_OfferBarterMenu (PD21_HUB_MYCELID, NeutralSupox);
 	PD15_OfferGossip (PD15_FAC_SUPOX, NeutralSupox);
 	Response (bye_neutral, ExitConversation);
 }

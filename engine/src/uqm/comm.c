@@ -50,6 +50,7 @@
 #include "cons_res.h"
 #include "pd5_testbridge.h"
 #include "pd15_world_depth.h"
+#include "pd21_barter.h"
 
 #include <ctype.h>
 
@@ -2481,6 +2482,7 @@ RaceCommunication (void)
 			else if (usNode == 9)
 			{
 				/* DROWNED FIFTH LAMP (US 628.0 : 496.0) — Sunken Concord Lighthouse */
+				PD21_TryHarvestUnderSpaceArchive (0);
 				if (!PD16_HAS (PD20_FIFTH_LAMP_CLAIM))
 				{
 					DWORD f13 = GET_GAME_STATE (PD13_FLAGS);
@@ -2496,7 +2498,7 @@ RaceCommunication (void)
 					PD15_AddStarLead (2011, 3043, "THETA LANTHORN REFUGE", "FIFTH LAMP");
 					DeltaSISGauges (0, 0, 1800);
 					PushBackStillness (65);
-					DrawSISMessage ("DROWNED FIFTH LAMP CLAIMED! +1800 RU");
+					DrawSISMessage ("DROWNED FIFTH LAMP! +1800 RU +1 FILAMENT");
 				}
 				else
 				{
@@ -2507,6 +2509,9 @@ RaceCommunication (void)
 			else if (usNode == 10)
 			{
 				/* THE AMBER GRAVEYARD (US 384.0 : 576.0) — Loop-One Wreck & Mirror Vigil */
+				BOOLEAN gotRelics = PD21_TryHarvestUnderSpaceArchive (1);
+				if (gotRelics)
+					PD21_AddCommodity (PD21_COM_VOID_GLASS, 1);
 				if (PD11_HasMirrorWingman ())
 				{
 					SET_GAME_STATE (BATTLE_SEGUE, 0);
@@ -2515,7 +2520,9 @@ RaceCommunication (void)
 				else
 				{
 					PD15_GrantKnowledge (PD15_KNOW_MIRROR | PD15_KNOW_PRECURSOR);
-					DrawSISMessage ("AMBER GRAVEYARD: LOOP-ONE HULL RIBS");
+					DrawSISMessage (gotRelics
+							? "AMBER GRAVEYARD: +1 FILAMENT +1 VOID-GLASS"
+							: "AMBER GRAVEYARD: LOOP-ONE HULL RIBS");
 				}
 				return;
 			}

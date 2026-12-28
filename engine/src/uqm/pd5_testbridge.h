@@ -52,6 +52,7 @@ enum
 	PD5_TCMD_HOLLOWED_ENC = 35,          /* launch voiced The Hollowed living encounter modal */
 	PD5_TCMD_KESH_ENC = 36,              /* launch voiced Kesh Salvage Clans living encounter modal */
 	PD5_TCMD_COMPLETE_TRAILS = 37,       /* a1 = 0 all 5 Lore Trails or 1..5 specific trail */
+	PD5_TCMD_SET_COMMODITY = 38,         /* a1 = PD21_CommodityId 0..4, a2 = count 0..31 */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);

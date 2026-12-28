@@ -30,6 +30,7 @@
 #include "../pd9_wonders.h"
 #include "../pd5_testbridge.h"
 #include "../pd15_world_depth.h"
+#include "../pd21_barter.h"
 #include "../shipcont.h"
 #include "../units.h"
 #include "../hyper.h"
@@ -3245,6 +3246,20 @@ pd14_draw_wrapped_excerpt (const char *text, COORD x, COORD y, int maxChars, int
 	}
 }
 
+static int
+pd21_collect_discovered_trade_rows (int *outIndices, int maxOut)
+{
+	int i, n = 0;
+	int total = PD21_GetJournalTradeRowCount ();
+	for (i = 0; i < total && n < maxOut; ++i)
+	{
+		const PD21_JournalTradeRow *r = PD21_GetJournalTradeRow (i);
+		if (r && PD15_HasKnowledge (r->knowReq))
+			outIndices[n++] = i;
+	}
+	return n;
+}
+
 static void
 PD14_RenderJournalPage (int page, int leadSel)
 {
@@ -3260,6 +3275,9 @@ PD14_RenderJournalPage (int page, int leadSel)
 	int poisFound = PD15_GetPoisFound ();
 	int reqRecorded = PD13_GetRequiemsRecorded ();
 	int archCount = PD15_GetDiscoveredArchiveCount ();
+	int tradeRows[16];
+	int tradeRowCount = pd21_collect_discovered_trade_rows (tradeRows, 16);
+	int ftechCount = PD21_GetUnlockedFactionTechCount ();
 	BOOLEAN cunningKnown = pd14_is_cunning_discovered ();
 	BOOLEAN echoKnown = (echo >= 3 || PD16_HAS (PD16_ECHO_HUNTER_SEEN));
 	int foundClues[5];
@@ -3295,22 +3313,24 @@ PD14_RenderJournalPage (int page, int leadSel)
 		t.pStr = "CAPTAIN'S JOURNAL - NOTES";
 	else if (page == 2)
 		t.pStr = "CAPTAIN'S JOURNAL - LEADS";
-	else
+	else if (page == 3)
 		t.pStr = "CAPTAIN'S JOURNAL - ARCHIVES";
+	else
+		t.pStr = "CAPTAIN'S JOURNAL - TRADE";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
 	font_DrawText (&t);
 
 	SetContextFont (TinyFont);
-	snprintf (lineBuf, sizeof lineBuf, "PAGE %d OF 4", page + 1);
+	snprintf (lineBuf, sizeof lineBuf, "PAGE %d OF 5", page + 1);
 	t.align = ALIGN_RIGHT;
 	t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (9);
 	t.pStr = lineBuf;
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
 	font_DrawText (&t);
 
-	/* 4-Tab strip inside header */
+	/* 5-Tab strip inside header */
 	t.align = ALIGN_LEFT;
-	t.baseline.x = RES_SCALE (8);
+	t.baseline.x = RES_SCALE (7);
 	t.baseline.y = RES_SCALE (22);
 	SetContextForeGroundColor (page == 0
 			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
@@ -3318,7 +3338,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.pStr = "1:LOG";
 	font_DrawText (&t);
 
-	t.baseline.x = RES_SCALE (44);
+	t.baseline.x = RES_SCALE (37);
 	if (foundCount > 0)
 		snprintf (lineBuf, sizeof lineBuf, "2:NOTES(%d)", foundCount);
 	else
@@ -3329,7 +3349,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.pStr = lineBuf;
 	font_DrawText (&t);
 
-	t.baseline.x = RES_SCALE (104);
+	t.baseline.x = RES_SCALE (90);
 	if (leadCount > 0)
 		snprintf (lineBuf, sizeof lineBuf, "3:LEADS(%d)", leadCount);
 	else
@@ -3340,12 +3360,23 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.pStr = lineBuf;
 	font_DrawText (&t);
 
-	t.baseline.x = RES_SCALE (166);
+	t.baseline.x = RES_SCALE (145);
 	if (archCount > 0)
 		snprintf (lineBuf, sizeof lineBuf, "4:ARCH(%d)", archCount);
 	else
-		snprintf (lineBuf, sizeof lineBuf, "4:ARCHIVES");
+		snprintf (lineBuf, sizeof lineBuf, "4:ARCH");
 	SetContextForeGroundColor (page == 3
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+	t.pStr = lineBuf;
+	font_DrawText (&t);
+
+	t.baseline.x = RES_SCALE (193);
+	if (ftechCount > 0)
+		snprintf (lineBuf, sizeof lineBuf, "5:TRD(%d)", ftechCount);
+	else
+		snprintf (lineBuf, sizeof lineBuf, "5:TRADE");
+	SetContextForeGroundColor (page == 4
 			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
 			: BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
 	t.pStr = lineBuf;
@@ -3699,7 +3730,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 			}
 		}
 	}
-	else
+	else if (page == 3)
 	{
 		/* PAGE 4: Recovered Lore Trails & Frontier POI Archives (blank until found) */
 		if (archCount <= 0)
@@ -3808,6 +3839,135 @@ PD14_RenderJournalPage (int page, int leadSel)
 			pd14_draw_wrapped_excerpt (selReport, RES_SCALE (8), RES_SCALE (111), 40, 6, 9);
 		}
 	}
+	else
+	{
+		/* PAGE 5: Drift Barter Commodities, Hull-Patch Kits & Faction-Exclusive Precursor Tech */
+		int heldTotal = PD21_GetTotalCommoditiesHeld ();
+		if (tradeRowCount <= 0 && heldTotal <= 0 && ftechCount <= 0)
+		{
+			pd14_draw_blank_journal_page (
+					"BLANK TRADE & TECH PAGE",
+					"No Drift commodities or trading powers logged yet.",
+					"Explore Rare Worlds and hail frontier factions.");
+		}
+		else
+		{
+			int maxVis = 3;
+			int startIdx = 0;
+
+			/* Top Commodity & Alien Schematic Summary Strip */
+			box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (30);
+			box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+			box.extent.height = RES_SCALE (24);
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x08, 0x16, 0x26, 0xFF));
+			DrawFilledRectangle (&box);
+			PD12_DrawRectOutline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
+
+			SetContextFont (TinyFontBold);
+			t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (38);
+			t.pStr = "DRIFT COMMODITIES & KITS";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+			font_DrawText (&t);
+
+			SetContextFont (TinyFont);
+			snprintf (lineBuf, sizeof lineBuf, "ALIEN TECH: %d/%d",
+					ftechCount, PD21_FTECH_TOTAL);
+			t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
+			t.pStr = lineBuf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+			font_DrawText (&t);
+
+			snprintf (lineBuf, sizeof lineBuf,
+					"GLASS:%d  AMBER:%d  BRONZE:%d  PRISM:%d  PATCH:%d",
+					PD21_GetCommodity (PD21_COM_VOID_GLASS),
+					PD21_GetCommodity (PD21_COM_SPORE_AMBER),
+					PD21_GetCommodity (PD21_COM_BELL_BRONZE),
+					PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT),
+					PD21_GetCommodity (PD21_COM_HULL_PATCH));
+			t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = RES_SCALE (49);
+			t.pStr = lineBuf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+			font_DrawText (&t);
+
+			if (tradeRowCount > 0)
+			{
+				if (leadSel >= tradeRowCount)
+					leadSel = tradeRowCount - 1;
+				if (leadSel < 0)
+					leadSel = 0;
+				if (leadSel >= maxVis)
+					startIdx = leadSel - maxVis + 1;
+
+				for (i = 0; i < maxVis && (startIdx + i) < tradeRowCount; ++i)
+				{
+					int rIdx = startIdx + i;
+					const PD21_JournalTradeRow *tr = PD21_GetJournalTradeRow (tradeRows[rIdx]);
+					BOOLEAN sel = (rIdx == leadSel);
+					BOOLEAN hasTech = (tr && tr->techModA != 0);
+					BOOLEAN techReady = hasTech
+							&& PD21_IsFactionTechUnlocked (tr->techModA)
+							&& (tr->techModB == 0 || PD21_IsFactionTechUnlocked (tr->techModB));
+					COORD ry = RES_SCALE (57 + i * 36);
+
+					if (!tr)
+						continue;
+
+					box.corner.x = RES_SCALE (4);
+					box.corner.y = ry;
+					box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (8);
+					box.extent.height = RES_SCALE (34);
+					SetContextForeGroundColor (sel
+							? BUILD_COLOR_RGBA (0x14, 0x24, 0x3A, 0xFF)
+							: BUILD_COLOR_RGBA (0x08, 0x11, 0x22, 0xFF));
+					DrawFilledRectangle (&box);
+					PD12_DrawRectOutline (&box, sel
+							? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+							: BUILD_COLOR_RGBA (0x24, 0x3B, 0x5A, 0xFF));
+
+					SetContextFont (TinyFontBold);
+					t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (8);
+					snprintf (lineBuf, sizeof lineBuf, "%s%.29s",
+							sel ? "> " : "  ", tr->factionTitle);
+					t.pStr = lineBuf;
+					SetContextForeGroundColor (sel
+							? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+							: BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF));
+					font_DrawText (&t);
+
+					SetContextFont (TinyFont);
+					t.align = ALIGN_RIGHT; t.baseline.x = SIS_SCREEN_WIDTH - RES_SCALE (8);
+					if (!hasTech)
+					{
+						t.pStr = "BARTER";
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+					}
+					else if (techReady)
+					{
+						t.pStr = "TECH OK";
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+					}
+					else
+					{
+						t.pStr = "LOCKED";
+						SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFB, 0xBF, 0x24, 0xFF));
+					}
+					font_DrawText (&t);
+
+					t.align = ALIGN_LEFT; t.baseline.x = RES_SCALE (8); t.baseline.y = ry + RES_SCALE (19);
+					snprintf (lineBuf, sizeof lineBuf, "WANTS: %.41s", tr->wantsSummary);
+					t.pStr = lineBuf;
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+					font_DrawText (&t);
+
+					t.baseline.y = ry + RES_SCALE (29);
+					snprintf (lineBuf, sizeof lineBuf, "GETS:  %.41s", tr->offersSummary);
+					t.pStr = lineBuf;
+					SetContextForeGroundColor (BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+					font_DrawText (&t);
+				}
+			}
+		}
+	}
 
 	/* Footer Controls Bar */
 	box.corner.x = RES_SCALE (4); box.corner.y = RES_SCALE (168);
@@ -3821,7 +3981,8 @@ PD14_RenderJournalPage (int page, int leadSel)
 	t.align = ALIGN_CENTER;
 	t.baseline.x = SIS_SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (178);
-	if ((page == 2 && leadCount > 0) || (page == 3 && archCount > 0))
+	if ((page == 2 && leadCount > 0) || (page == 3 && archCount > 0)
+			|| (page == 4 && tradeRowCount > 0))
 		t.pStr = "UP/DOWN: PICK  |  ENTER/SPACE: PLOT & GO";
 	else if (page == 1 && foundCount > 0)
 		t.pStr = "UP/DOWN: PICK  |  ENTER: PLOT  |  </>: PAGE";
@@ -3833,7 +3994,7 @@ PD14_RenderJournalPage (int page, int leadSel)
 	font_DrawText (&t);
 
 	t.baseline.y = RES_SCALE (188);
-	t.pStr = "1-4: PAGES     |   ESC / F: BACK TO MAP";
+	t.pStr = "1-5: PAGES     |   ESC / F: BACK TO MAP";
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 	font_DrawText (&t);
 
@@ -3884,6 +4045,7 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 	int leadSel = 0;
 	int clueSel = 0;
 	int archSel = 0;
+	int tradeSel = 0;
 	BOOLEAN jumped = FALSE;
 
 	if (outJumpMsg && outJumpSz > 0)
@@ -3893,13 +4055,15 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 	while (GetNextCharacter () != 0) {}
 
 	PD14_RenderJournalPage (page, 0);
-	DrawSISMessage ("CAPTAIN'S JOURNAL (1-4 PAGES)");
+	DrawSISMessage ("CAPTAIN'S JOURNAL (1-5 PAGES)");
 
 	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT))
 	{
 		UniChar ch;
 		int leadCount = PD15_GetStarLeadCount ();
 		int archCount = PD15_GetDiscoveredArchiveCount ();
+		int tradeRows[16];
+		int tradeRowCount = pd21_collect_discovered_trade_rows (tradeRows, 16);
 		int foundClues[5];
 		int foundCount = pd14_collect_discovered_clues (foundClues);
 		BOOLEAN redraw = FALSE;
@@ -3913,6 +4077,10 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			archSel = archCount - 1;
 		else if (archCount == 0)
 			archSel = 0;
+		if (tradeRowCount > 0 && tradeSel >= tradeRowCount)
+			tradeSel = tradeRowCount - 1;
+		else if (tradeRowCount == 0)
+			tradeSel = 0;
 
 		UpdateInputState ();
 
@@ -3920,7 +4088,7 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 		{
 			if (testAct == 9) /* switch journal page in autotest */
 			{
-				page = (testArg >= 0 && testArg < 4) ? testArg : ((page + 1) % 4);
+				page = (testArg >= 0 && testArg < 5) ? testArg : ((page + 1) % 5);
 				redraw = TRUE;
 			}
 			else if (testAct == 10) /* jump & plot autopilot to lead index in autotest */
@@ -3940,13 +4108,13 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 
 		if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_LEFT])
 		{
-			page = (page + 3) % 4;
+			page = (page + 4) % 5;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
 		else if (ticks >= 4 && PulsedInputState.menu[KEY_MENU_RIGHT])
 		{
-			page = (page + 1) % 4;
+			page = (page + 1) % 5;
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
@@ -3978,6 +4146,20 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			PlayMenuSound (MENU_SOUND_MOVE);
 			redraw = TRUE;
 		}
+		else if (ticks >= 4 && page == 4 && tradeRowCount > 0
+				&& PulsedInputState.menu[KEY_MENU_UP])
+		{
+			tradeSel = (tradeSel + tradeRowCount - 1) % tradeRowCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
+		else if (ticks >= 4 && page == 4 && tradeRowCount > 0
+				&& PulsedInputState.menu[KEY_MENU_DOWN])
+		{
+			tradeSel = (tradeSel + 1) % tradeRowCount;
+			PlayMenuSound (MENU_SOUND_MOVE);
+			redraw = TRUE;
+		}
 		else if (ticks >= 4 && page == 1 && foundCount > 0
 				&& PulsedInputState.menu[KEY_MENU_UP])
 		{
@@ -4000,7 +4182,8 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 			else if (ch == '2') { page = 1; redraw = TRUE; }
 			else if (ch == '3') { page = 2; redraw = TRUE; }
 			else if (ch == '4') { page = 3; redraw = TRUE; }
-			else if (ch == '\t') { page = (page + 1) % 4; redraw = TRUE; }
+			else if (ch == '5') { page = 4; redraw = TRUE; }
+			else if (ch == '\t') { page = (page + 1) % 5; redraw = TRUE; }
 			else if (ticks >= 4 && (ch == '\r' || ch == '\n' || ch == ' '))
 				doSelect = TRUE;
 			else if (ch == 'f' || ch == 'F' || ch == 27)
@@ -4009,7 +4192,27 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 
 		if (doSelect)
 		{
-			if (page == 3 && archCount > 0)
+			if (page == 4 && tradeRowCount > 0)
+			{
+				const PD21_JournalTradeRow *tr = PD21_GetJournalTradeRow (tradeRows[tradeSel]);
+				if (tr && tr->plotId >= 0)
+				{
+					POINT cp = plot_map[tr->plotId].star_pt;
+					jumped = pd14_plot_and_jump_to_coords (cp.x, cp.y, outJumpMsg, outJumpSz);
+					break;
+				}
+				else if (tr && tr->fixedUx10 > 0)
+				{
+					jumped = pd14_plot_and_jump_to_coords (tr->fixedUx10, tr->fixedUy10, outJumpMsg, outJumpSz);
+					break;
+				}
+				else
+				{
+					PlayMenuSound (MENU_SOUND_FAILURE);
+					DrawSISMessage ("IN UNDER-SPACE (USE ABYSSAL SIPHON)");
+				}
+			}
+			else if (page == 3 && archCount > 0)
 			{
 				int ux = 0, uy = 0;
 				if (PD15_GetDiscoveredArchiveByIndex (archSel, NULL, NULL, NULL,
@@ -4042,7 +4245,9 @@ PD14_ShowFootprintsLog (char *outJumpMsg, size_t outJumpSz)
 
 		if (redraw)
 		{
-			int sel = (page == 1) ? clueSel : ((page == 3) ? archSel : leadSel);
+			int sel = (page == 1) ? clueSel
+					: ((page == 3) ? archSel
+					: ((page == 4) ? tradeSel : leadSel));
 			PD14_RenderJournalPage (page, sel);
 		}
 

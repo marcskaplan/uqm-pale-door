@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -309,6 +310,7 @@ Zombies (RESPONSE_REF R)
 		if (PHRASE_ENABLED (whats_up_zombies) && !PHRASE_ENABLED (how_goes_tpet))
 			Response (whats_up_zombies, Zombies);
 		Response (give_up_or_die, Zombies);
+		PD21_OfferBarterMenu (PD21_HUB_NULLNINE, Zombies);
 		PD15_OfferGossip (PD15_FAC_UMGAH, Zombies);
 		Response (bye_unknown, CombatIsInevitable);
 	}
@@ -433,6 +435,7 @@ Zombies (RESPONSE_REF R)
 			if (i != LastStack && pStr[i])
 				Response (pStr[i], Zombies);
 		}
+		PD21_OfferBarterMenu (PD21_HUB_NULLNINE, Zombies);
 		Response (bye_zombie, CombatIsInevitable);
 	}
 }
@@ -467,6 +470,7 @@ NormalUmgah (RESPONSE_REF R)
 			Response (can_we_be_friends, CombatIsInevitable);
 			break;
 	}
+	PD21_OfferBarterMenu (PD21_HUB_NULLNINE, NormalUmgah);
 	PD15_OfferGossip (PD15_FAC_UMGAH, NormalUmgah);
 	Response (bye_pre_zombie, CombatIsInevitable);
 }
@@ -539,6 +543,7 @@ UmgahReward (RESPONSE_REF R)
 		Response (any_jokes, UmgahReward);
 	if (PHRASE_ENABLED (so_what_for_now))
 		Response (so_what_for_now, UmgahReward);
+	PD21_OfferBarterMenu (PD21_HUB_NULLNINE, UmgahReward);
 	PD15_OfferGossip (PD15_FAC_UMGAH, UmgahReward);
 	Response (bye_post_zombie, CombatIsInevitable);
 }

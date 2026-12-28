@@ -18,6 +18,7 @@
 #include "uqm/sis.h"
 #include "uqm/starmap.h"
 #include "uqm/pd15_world_depth.h"
+#include "uqm/pd21_barter.h"
 
 #define MARA_R_HIDE        ((RESPONSE_REF)0x7501)
 #define MARA_R_SUPPLY      ((RESPONSE_REF)0x7502)
@@ -258,6 +259,7 @@ MaraMainMenu (RESPONSE_REF R)
 	}
 	if (PD16_HAS (PD20_FIFTH_LAMP_CLAIM) && !PD14_HAS (PD20_FIFTH_LAMP_RETURNED))
 		DoResponsePhrase (MARA_R_FIFTH_GIFT, MaraMainMenu, optFifth);
+	PD21_OfferBarterMenu (PD21_HUB_MARA, MaraMainMenu);
 	DoResponsePhrase (MARA_R_ASK_MENU, MaraMainMenu, optAsk);
 	DoResponsePhrase (MARA_R_BYE, MaraBye, optBye);
 }

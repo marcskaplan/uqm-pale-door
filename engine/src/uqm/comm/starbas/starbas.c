@@ -30,6 +30,7 @@
 #include "libs/mathlib.h"
 #include "libs/inplib.h"
 #include "uqm/oscill.h"
+#include "uqm/pd21_barter.h"
 #include "uqm/nameref.h"
 #include "uqm/controls.h"
 #include "uqm/pd9_wonders.h"
@@ -1817,6 +1818,7 @@ NormalStarbase (RESPONSE_REF R)
 				PD9_GetUnlockedChassisCount ());
 		DoResponsePhrase (0x7200, DoLanternChassisBay, pd9_sb_hull);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_LALEEL, NormalStarbase);
 	Response (need_info, NeedInfo);
 	Response (goodbye_commander, ByeBye);
 }

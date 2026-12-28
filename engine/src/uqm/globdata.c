@@ -47,6 +47,7 @@
 #include "pd5_testbridge.h"
 #include "pd8_modules.h"
 #include "pd15_world_depth.h"
+#include "pd21_barter.h"
 
 #include <time.h>//required to use 'srand(time(NULL))'
 
@@ -768,6 +769,7 @@ InitGameStructures (void)
 			if (chap >= 4)
 			{
 				PD8_UnlockAllKrellTech ();
+				PD21_UnlockAllFactionTech ();
 			}
 
 			if (chap == 2)
@@ -1767,6 +1769,7 @@ PD13_RecordRequiem (int slot)
 		++rec;
 	SET_GAME_STATE (PD13_FLAGS,
 			(cur & ~PD13_REQUIEMS_MASK) | (((DWORD)rec & 0xFu) << PD13_REQUIEMS_SHIFT));
+	PD21_TryHarvestDimmedStarGlass ();
 	log_add (log_Info, "Pale Drift v0.26: Recorded Dimmed-Star Requiem #%d (slot=%d)", rec, slot);
 	return TRUE;
 }
@@ -1785,6 +1788,7 @@ PD13_StripMineStaticStar (int slot)
 		++stp;
 	SET_GAME_STATE (PD13_FLAGS,
 			(cur & ~PD13_STRIPPED_MASK) | (((DWORD)stp & 0xFu) << PD13_STRIPPED_SHIFT));
+	PD21_TryHarvestDimmedStarGlass ();
 	log_add (log_Info, "Pale Drift v0.23: Strip-Mined Dimmed Star #%d (slot=%d, echo=%d)",
 			stp, slot, PD5_GetEchoLevel ());
 	return TRUE;

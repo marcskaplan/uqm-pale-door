@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/lua/luacomm.h"
@@ -1007,6 +1008,7 @@ PrecursorDialogue (RESPONSE_REF R)
 		Response (we_here_to_help, PrecursorDialogue);
 	if (PHRASE_ENABLED (we_need_help))
 		Response (we_need_help, PrecursorDialogue);
+	PD21_OfferBarterMenu (PD21_HUB_VAELORR, PrecursorDialogue);
 	PD15_OfferGossip (PD15_FAC_PKUNK, PrecursorDialogue);
 	Response (bye_friendly, PrecursorExit);
 }

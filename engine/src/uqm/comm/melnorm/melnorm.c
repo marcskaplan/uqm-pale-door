@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -1920,6 +1921,7 @@ NatureOfConversation (RESPONSE_REF R)
 					PD9_GetUnlockedChassisCount ());
 			DoResponsePhrase (PD9_R_OPEN_HULLBAY, DoChassisBay, pd9_lbl_hullbay);
 		}
+		PD21_OfferBarterMenu (PD21_HUB_KRELL, NatureOfConversation);
 		PD15_OfferKrellRumorMarket (NatureOfConversation);
 		PD15_OfferGossip (PD15_FAC_MELNORME, NatureOfConversation);
 		Response (goodbye, ExitConversation);

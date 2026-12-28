@@ -18,6 +18,7 @@
 #include "uqm/sis.h"
 #include "uqm/starmap.h"
 #include "uqm/pd15_world_depth.h"
+#include "uqm/pd21_barter.h"
 
 #define VERO_R_PRECEDENT  ((RESPONSE_REF)0x7561)
 #define VERO_R_PAY_TOLL   ((RESPONSE_REF)0x7562)
@@ -159,6 +160,7 @@ static void
 VeroMainMenu (RESPONSE_REF R)
 {
 	static char optPrec[]   = "Cite Concord Five-Lamp Charter Precedent for diplomatic immunity & claim the Watch-Ledger.";
+	static char optBronze[] = "Tender 1 Counter-Phase Bell-Bronze Ingot for Easement Writ & Watch-Ledger (0 RU).";
 	static char optPay[]    = "Pay the Dimensional Easement Assessment (-1,600 RU) & claim the Subpoenaed Watch-Ledger.";
 	static char optEscort[] = "Requisition an Undertow Arbiter Galleon bailiff wing.";
 	static char optAsk[]    = "Address Magistrate Vero on Undertow law and intercepted records...";
@@ -191,6 +193,22 @@ VeroMainMenu (RESPONSE_REF R)
 		DrawSISMessage ("WRIT GRANTED! +SUBPOENA +2 ARBITERS");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_precedent.ogg",
 				"Well, bless my crystalline scales -- a genuine Concord of Five Lamps treaty citation! Under Article Nine of the Five-Lamp Easement Compact, your flagship holds sovereign diplomatic immunity across every eddy in Below! Take our notarized Subpoenaed Watch-Ledger on Warden Laleel's Order Forty-Four-Null, along with two Arbiter Galleons as judicial escort!");
+	}
+	else if (R == (RESPONSE_REF)0x7567 && PD21_GetCommodity (PD21_COM_BELL_BRONZE) > 0)
+	{
+		PD21_AddCommodity (PD21_COM_BELL_BRONZE, -1);
+		PD16_SET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK, PD20_UNDERTOW_PAID);
+		PD16_SET (PD20_UNDERTOW_SUBPOENA);
+		PD8_SET (PD8_KRELL_RELIC);
+		SetRaceAllied (YEHAT_SHIP, TRUE);
+		if (EscortFeasibilityStudy (YEHAT_SHIP) > 0)
+			AddEscortShips (YEHAT_SHIP, 1);
+		setSegue (Segue_peace);
+		cleared = TRUE;
+		uState = PD20_UNDERTOW_PAID;
+		DrawSISMessage ("BELL-BRONZE WRIT! +SUBPOENA +ARBITER");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_paid.ogg",
+				"Easement assessment balanced and sealed in gold wax! If only Caretaker Laleel possessed half your fiscal decorum. Here is your perpetual Under-Space Writ, our notarized Watch-Ledger on Order Forty-Four-Null, and an Arbiter Galleon to escort your helm.");
 	}
 	else if (R == VERO_R_PAY_TOLL)
 	{
@@ -236,10 +254,14 @@ VeroMainMenu (RESPONSE_REF R)
 
 	if (!cleared && hasCharter)
 		DoResponsePhrase (VERO_R_PRECEDENT, VeroMainMenu, optPrec);
+	if (!cleared && PD21_GetCommodity (PD21_COM_BELL_BRONZE) > 0)
+		DoResponsePhrase ((RESPONSE_REF)0x7567, VeroMainMenu, optBronze);
 	if (!cleared)
 		DoResponsePhrase (VERO_R_PAY_TOLL, VeroMainMenu, optPay);
 	if (cleared && uState >= PD20_UNDERTOW_PAID && EscortFeasibilityStudy (YEHAT_SHIP) > 0)
 		DoResponsePhrase (VERO_R_ESCORT, VeroMainMenu, optEscort);
+	if (cleared)
+		PD21_OfferBarterMenu (PD21_HUB_VERO, VeroMainMenu);
 	DoResponsePhrase (VERO_R_ASK_MENU, VeroMainMenu, optAsk);
 	if (cleared)
 		DoResponsePhrase (VERO_R_PEACE, VeroExit, optPeace);

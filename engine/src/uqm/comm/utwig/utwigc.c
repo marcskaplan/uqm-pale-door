@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -406,6 +407,7 @@ AlliedHome (RESPONSE_REF R)
 		Response (how_is_ultron, AlliedHome);
 	if (EXTENDED && ShipsReady (UTWIG_SHIP))
 		Response (can_you_help, ExitConversation);
+	PD21_OfferBarterMenu (PD21_HUB_SOLA, AlliedHome);
 	PD15_OfferGossip (PD15_FAC_UTWIG, AlliedHome);
 	Response (bye_allied_homeworld, ExitConversation);
 }
@@ -656,6 +658,7 @@ NeutralUtwig (RESPONSE_REF R)
 	}
 	if (GET_GAME_STATE (ULTRON_CONDITION))
 		Response (got_ultron, ExitConversation);
+	PD21_OfferBarterMenu (PD21_HUB_SOLA, NeutralUtwig);
 	PD15_OfferGossip (PD15_FAC_UTWIG, NeutralUtwig);
 	Response (bye_neutral, ExitConversation);
 }

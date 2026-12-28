@@ -18,6 +18,7 @@
 #include "uqm/sis.h"
 #include "uqm/starmap.h"
 #include "uqm/pd15_world_depth.h"
+#include "uqm/pd21_barter.h"
 
 #define RASK_R_BUY_REQUIEM ((RESPONSE_REF)0x7521)
 #define RASK_R_PACT        ((RESPONSE_REF)0x7522)
@@ -256,6 +257,7 @@ RaskMainMenu (RESPONSE_REF R)
 		DoResponsePhrase (RASK_R_PACT, RaskMainMenu, optPact);
 	if (allied && EscortFeasibilityStudy (THRADDASH_SHIP) > 0)
 		DoResponsePhrase (RASK_R_HIRE_WING, RaskMainMenu, optHire);
+	PD21_OfferBarterMenu (PD21_HUB_RASK, RaskMainMenu);
 	DoResponsePhrase (RASK_R_ASK_MENU, RaskMainMenu, optAsk);
 	if (allied || kState == PD16_KESH_BOUGHT)
 		DoResponsePhrase (RASK_R_LEAVE_PEACE, RaskExit, optPeace);

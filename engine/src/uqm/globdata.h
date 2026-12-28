@@ -998,6 +998,9 @@ START_GAME_STATE
 	ADD_GAME_STATE (PD16_FLAGS, 32)
 	/* Pale Drift v0.28.1 Rift-Damaged Flagship Module Bays bitmask (16 bays, rev 13) */
 	ADD_GAME_STATE (PD16_DAMAGED_SLOTS, 16)
+	/* Pale Drift v0.33 Drift Barter Commodities & 11 Faction-Exclusive Precursor Schematics (rev 14) */
+	ADD_GAME_STATE (PD21_TRADE_INV, 32)
+	ADD_GAME_STATE (PD21_FACTION_TECH, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 

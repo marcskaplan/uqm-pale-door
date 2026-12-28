@@ -36,6 +36,7 @@
 #include "../hyper.h"
 		// for SaveSisHyperState()
 #include "../pd9_wonders.h"
+#include "../pd21_barter.h"
 #include "planets.h"
 		// for SaveSolarSysLocation() and tests
 #include "libs/strlib.h"
@@ -48,6 +49,14 @@
 // include the pictures of all devices defined, regardless of which
 // devices the player actually possesses.
 //#define DEBUG_DEVICES
+
+#define PD21_DEV_FIRST            NUM_DEVICES
+#define PD21_DEV_VOID_GLASS       (PD21_DEV_FIRST + PD21_COM_VOID_GLASS)
+#define PD21_DEV_SPORE_AMBER      (PD21_DEV_FIRST + PD21_COM_SPORE_AMBER)
+#define PD21_DEV_BELL_BRONZE      (PD21_DEV_FIRST + PD21_COM_BELL_BRONZE)
+#define PD21_DEV_LATTICE_FILAMENT (PD21_DEV_FIRST + PD21_COM_LATTICE_FILAMENT)
+#define PD21_DEV_HULL_PATCH       (PD21_DEV_FIRST + PD21_COM_HULL_PATCH)
+#define PD21_MAX_DEVICE_LIST      (NUM_DEVICES + PD21_COM_COUNT)
 
 #define DEVICE_ICON_WIDTH  RES_SCALE (16)
 #define DEVICE_ICON_HEIGHT RES_SCALE (16)
@@ -78,13 +87,27 @@ typedef enum
 
 typedef struct
 {
-	BYTE list[NUM_DEVICES];
-			// List of all devices player has
+	BYTE list[PD21_MAX_DEVICE_LIST];
+			// List of all devices + Drift commodities player has
 	COUNT count;
 			// Number of devices in the list
 	COUNT topIndex;
 			// Index of the top device displayed
 } DEVICES_STATE;
+
+static BYTE
+PD21_GetDeviceIconSprite (COUNT device)
+{
+	switch (device)
+	{
+		case PD21_DEV_VOID_GLASS:       return GLOWING_ROD_DEVICE;
+		case PD21_DEV_SPORE_AMBER:      return ROSY_SPHERE_DEVICE;
+		case PD21_DEV_BELL_BRONZE:      return AQUA_HELIX_DEVICE;
+		case PD21_DEV_LATTICE_FILAMENT: return CLEAR_SPINDLE_DEVICE;
+		case PD21_DEV_HULL_PATCH:       return TAALO_PROTECTOR_DEVICE;
+		default:                        return (BYTE)device;
+	}
+}
 
 
 #if 0
@@ -107,6 +130,7 @@ DrawDevice (COUNT device, COUNT pos, bool selected)
 {
 	RECT r;
 	TEXT t;
+	char line2[24];
 
 	t.align = ALIGN_CENTER;
 	t.baseline.x = DEVICE_COL_1;
@@ -130,6 +154,49 @@ DrawDevice (COUNT device, COUNT pos, bool selected)
 	SetContextForeGroundColor (selected ?
 			DEVICES_SELECTED_NAME_COLOR : DEVICES_NAME_COLOR);
 	t.baseline.y = r.corner.y + TEXT_BASELINE;
+
+	if (device >= PD21_DEV_FIRST && device < PD21_MAX_DEVICE_LIST)
+	{
+		PD21_CommodityId cid = (PD21_CommodityId)(device - PD21_DEV_FIRST);
+		int qty = PD21_GetCommodity (cid);
+		const char *line1 = "Trade Good";
+		const char *unit = "Unit";
+		switch (cid)
+		{
+			case PD21_COM_VOID_GLASS:
+				line1 = "Void-Glass";
+				unit = "Slag";
+				break;
+			case PD21_COM_SPORE_AMBER:
+				line1 = "Spore-Amber";
+				unit = "Resin";
+				break;
+			case PD21_COM_BELL_BRONZE:
+				line1 = "Bell-Bronze";
+				unit = "Alloy";
+				break;
+			case PD21_COM_LATTICE_FILAMENT:
+				line1 = "Lattice";
+				unit = "Prism";
+				break;
+			case PD21_COM_HULL_PATCH:
+				line1 = "Hull-Patch";
+				unit = "Kit";
+				break;
+			default:
+				break;
+		}
+		snprintf (line2, sizeof line2, "x%d %s", qty, unit);
+		t.pStr = line1;
+		t.CharCount = (COUNT)~0;
+		font_DrawText (&t);
+		t.baseline.y += TEXT_SPACING_Y;
+		t.pStr = line2;
+		t.CharCount = (COUNT)~0;
+		font_DrawText (&t);
+		return;
+	}
+
 	t.pStr = GAME_STRING (device + DEVICE_STRING_BASE + 1);
 	t.CharCount = utf8StringPos (t.pStr, ' ');
 	font_DrawText (&t);
@@ -186,7 +253,7 @@ DrawDevicesDisplay (DEVICES_STATE *devState)
 		// draw device icon
 		s.origin.y = cy + ICON_OFS_Y;
 		s.frame = SetAbsFrameIndex (MiscDataFrame,
-				77 + devState->list[devIndex]);
+				77 + PD21_GetDeviceIconSprite (devState->list[devIndex]));
 		
 		DrawStamp (&s);
 
@@ -201,7 +268,7 @@ DrawDevices (DEVICES_STATE *devState, COUNT OldDevice, COUNT NewDevice)
 
 	SetContext (StatusContext);
 
-	if (OldDevice > NUM_DEVICES)
+	if (OldDevice >= PD21_MAX_DEVICE_LIST)
 	{	// Asked for the initial display or refresh
 		DrawDevicesDisplay (devState);
 
@@ -209,13 +276,13 @@ DrawDevices (DEVICES_STATE *devState, COUNT OldDevice, COUNT NewDevice)
 		OldDevice = NewDevice;
 	}
 
-	if (OldDevice != NewDevice)
+	if (OldDevice != NewDevice && OldDevice < devState->count)
 	{	// unselect the previous element
 		DrawDevice (devState->list[OldDevice], OldDevice - devState->topIndex,
 				false);
 	}
 
-	if (NewDevice < NUM_DEVICES)
+	if (NewDevice < devState->count)
 	{	// select the new element
 		DrawDevice (devState->list[NewDevice], NewDevice - devState->topIndex,
 				true);
@@ -527,6 +594,35 @@ InvokeDevice (BYTE which_device)
 				}
 			}
 			break;
+		case PD21_DEV_VOID_GLASS:
+			DrawSISMessage ("VOID-GLASS: BARTER @ KRAG/VANCE/VERO/KRELL");
+			return DEVICE_SUCCESS;
+		case PD21_DEV_SPORE_AMBER:
+			DrawSISMessage ("SPORE-AMBER: BARTER @ MARA/ORZ/KRELL");
+			return DEVICE_SUCCESS;
+		case PD21_DEV_BELL_BRONZE:
+			DrawSISMessage ("BELL-BRONZE: BARTER @ VEX/SOLA/VERO/KRELL");
+			return DEVICE_SUCCESS;
+		case PD21_DEV_LATTICE_FILAMENT:
+			DrawSISMessage ("FILAMENT: LALEEL (2 BAYS) / ARCHITECTS");
+			return DEVICE_SUCCESS;
+		case PD21_DEV_HULL_PATCH:
+		{
+			char msg[64];
+			if (PD21_GetCommodity (PD21_COM_HULL_PATCH) <= 0)
+				return DEVICE_FAILURE;
+			if (PD16_GetDamagedSlotCount () <= 0)
+			{
+				DrawSISMessage ("ALL HULL BAYS INTACT - KIT SAVED");
+				return DEVICE_FAILURE;
+			}
+			PD21_AddCommodity (PD21_COM_HULL_PATCH, -1);
+			PD21_RepairDamagedBays (1);
+			snprintf (msg, sizeof msg, "FIELD PATCHED 1 BAY! (%d CRACKED LEFT)",
+					PD16_GetDamagedSlotCount ());
+			DrawSISMessage (msg);
+			return DEVICE_SUCCESS;
+		}
 	}
 
 	return DEVICE_FAILURE;
@@ -741,6 +837,7 @@ DevicesMenu (void)
 {
 	MENU_STATE MenuState;
 	DEVICES_STATE DevicesState;
+	int cid;
 
 	memset (&MenuState, 0, sizeof MenuState);
 	MenuState.privData = &DevicesState;
@@ -748,6 +845,11 @@ DevicesMenu (void)
 	memset (&DevicesState, 0, sizeof DevicesState);
 
 	DevicesState.count = InventoryDevices (DevicesState.list, NUM_DEVICES);
+	for (cid = 0; cid < (int)PD21_COM_COUNT && DevicesState.count < PD21_MAX_DEVICE_LIST; ++cid)
+	{
+		if (PD21_GetCommodity ((PD21_CommodityId)cid) > 0)
+			DevicesState.list[DevicesState.count++] = (BYTE)(PD21_DEV_FIRST + cid);
+	}
 	if (!DevicesState.count)
 		return FALSE;
 

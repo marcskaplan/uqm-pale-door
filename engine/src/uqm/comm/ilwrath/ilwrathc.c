@@ -19,6 +19,7 @@
 #include "uqm/sis.h"
 #include "uqm/starmap.h"
 #include "uqm/pd15_world_depth.h"
+#include "uqm/pd21_barter.h"
 
 #define VEX_R_CLAPPER     ((RESPONSE_REF)0x7541)
 #define VEX_R_ESCORT      ((RESPONSE_REF)0x7542)
@@ -216,6 +217,7 @@ VexMainMenu (RESPONSE_REF R)
 		DoResponsePhrase (VEX_R_CLAPPER, VexMainMenu, optClapper);
 	if (PD14_HAS (PD20_TWO_BELLS_CHORD) && EscortFeasibilityStudy (ILWRATH_SHIP) > 0)
 		DoResponsePhrase (VEX_R_ESCORT, VexMainMenu, optEscort);
+	PD21_OfferBarterMenu (PD21_HUB_VEX, VexMainMenu);
 	DoResponsePhrase (VEX_R_ASK_MENU, VexMainMenu, optAsk);
 	if (allied || echo <= 3 || s_q_who)
 		DoResponsePhrase (VEX_R_PEACE, VexExit, optPeace);

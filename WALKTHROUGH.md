@@ -225,3 +225,13 @@ Explore the Stillness Frontier for **26 Rare Worlds** across **3 tiers** and sel
 | R2 | Gamma Falayward | `72.9 : 620.8` | R7 | Gamma Longreach | `612.5 : 393.7` |
 | R3 | Delta Cinderfall | `290.8 : 26.9` | R8 | Beta Scalebright | `822.9 : 804.1` |
 | R4 | Zeta Herdsman | `16.7 : 287.5` | R9 | Zeta Cranewing | `258.3 : 375.0` |
+
+---
+
+## 7. The Drift Barter Network & 11 Faction-Exclusive Precursor Schematics (`v0.33`)
+
+Press **`F`** on the Star Map and select **`5:TRADE`** to inspect your live Drift Commodities (`Void-Glass`, `Spore-Amber`, `Bell-Bronze`, `Lattice Filament`), field **`Hull-Patch Kits`** (use in **Manifest → Devices** anywhere in space or on any cracked bay in **Outfit** for `0 RU` instead of `1,500 RU`), and discovered faction trade routes (`ENTER` / `SPACE` plots Autopilot).
+
+- **Natural Commodity Harvests:** First surface touchdown on any **Prism-Diamond World** awards `+1 Lattice Filament`; first touchdown on any **Obsidian Black World** awards `+1 Void-Glass`; your first 6 dimmed `[STATIC]` star Requiem/Salvage surveys award `+1 Void-Glass`; **Drowned Fifth Lamp (`US 628.0 : 496.0`)** awards `+1 Lattice Filament`; and **The Amber Graveyard (`US 384.0 : 576.0`)** awards `+1 Lattice Filament` + `+1 Void-Glass`.
+- **Trader Krell (`Melnorme`):** Buys surplus `Spore-Amber` (`+140 Cr`), `Bell-Bronze` (`+160 Cr`), `Void-Glass` (`+180 Cr`), and `Lattice Filament` (`+240 Cr`) for Melnorme Guild Credits, and sells his 13 Directorate Tech Tiers — while the **11 Faction-Exclusive Hull Schematics** (`Lead-Mesh Baffle`, `Bulk Compress Hold`, `Xenobiology Cryo-Pod`, `Static Lullaby Gun`, `Static Lullaby Coil`, `Lullaby Cloak Field`, `Rift Harmonic Beam`, `Orz Fold-Skin Hull`, `Lattice Prism Ray`, `Amber Zero-Point Core`, and `Abyssal Rift Cannon`) must be earned directly via alien barter or alliances!
+

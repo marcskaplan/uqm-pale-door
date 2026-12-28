@@ -605,14 +605,20 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
             pd15_clips.append((voice_race, cname, ctxt))
         pd20_clips = list(w20.PD20_INTERACTIVE_CLIPS)
 
+        # Pale Drift v0.33: 14-Hub Drift Barter Network & 11 Faction-Exclusive Precursor Schematics!
+        from story import wave21_v033_barter as w21
+        pd21_clips = list(w21.PD21_INTERACTIVE_CLIPS)
+
         # Deduplicate by clip filename so newer wave overrides cleanly supersede earlier waves!
         pd15_by_name = {cname: (vr, cname, ctxt) for vr, cname, ctxt in pd15_clips}
         pd15_clips = list(pd15_by_name.values())
+    else:
+        pd21_clips = []
 
-    total_clips = len(unique_clips) + len(pd15_clips) + len(pd20_clips)
+    total_clips = len(unique_clips) + len(pd15_clips) + len(pd20_clips) + len(pd21_clips)
     print(
         f"Synthesizing Neural AI Voices for {len(VOICE_CAST)} Pale Drift voices "
-        f"({len(unique_clips)} comm + {len(pd15_clips)} pd15 + {len(pd20_clips)} pd20 = {total_clips} clips, concurrency={concurrency})...",
+        f"({len(unique_clips)} comm + {len(pd15_clips)} pd15 + {len(pd20_clips)} pd20 + {len(pd21_clips)} pd21 = {total_clips} clips, concurrency={concurrency})...",
         flush=True,
     )
     sem = asyncio.Semaphore(concurrency)
@@ -642,12 +648,21 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         meta_path = CACHE_DIR / "pd20" / f"{clip}.json"
         await synth_one_clip(sem, f"pd20/{voice_race}", clip, spoken, spec, out_ogg, meta_path, stats)
 
+    async def run_pd21_clip(voice_race, clip, body):
+        spec = VOICE_CAST[voice_race]
+        spoken = clean_text_for_tts(body, voice_race)
+        out_ogg = CACHE_DIR / "pd21" / clip
+        meta_path = CACHE_DIR / "pd21" / f"{clip}.json"
+        await synth_one_clip(sem, f"pd21/{voice_race}", clip, spoken, spec, out_ogg, meta_path, stats)
+
     for race, tag, clip, body in unique_clips:
         tasks.append(asyncio.create_task(run_clip(race, tag, clip, body)))
     for voice_race, clip, body in pd15_clips:
         tasks.append(asyncio.create_task(run_pd15_clip(voice_race, clip, body)))
     for voice_race, clip, body in pd20_clips:
         tasks.append(asyncio.create_task(run_pd20_clip(voice_race, clip, body)))
+    for voice_race, clip, body in pd21_clips:
+        tasks.append(asyncio.create_task(run_pd21_clip(voice_race, clip, body)))
 
     await asyncio.gather(*tasks)
 
@@ -660,7 +675,7 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
 
     # Generate exact .ts subtitle sync files + pale-door-voices.rmp + pack .uqm!
     rmp_lines = [
-        "# Beyond the Pale Door v0.32 — Neural AI Spoken Voice Pack (22 Voice Actors + PD15/PD20 Interactive)",
+        "# Beyond the Pale Door v0.33 — Neural AI Spoken Voice Pack (22 Voice Actors + PD15/PD20/PD21 Interactive)",
         "# Maps every Pale Drift dialogue tree to its bespoke neural OGG voice clips & .ts timestamps",
         "",
     ]
@@ -732,6 +747,15 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
             ogg_path = CACHE_DIR / "pd20" / clip
             assert ogg_path.exists(), f"Missing synthesized PD20 OGG: {ogg_path}"
             ogg_arc = f"pale-door-voices/base/comm/pd20/{clip}"
+            zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
+            ogg_count += 1
+            ogg_bytes += ogg_path.stat().st_size
+
+        # Pack all PD21 (v0.33 Drift Barter Network & Faction-Exclusive Tech) interactive voice clips
+        for _vr, clip, _body in pd21_clips:
+            ogg_path = CACHE_DIR / "pd21" / clip
+            assert ogg_path.exists(), f"Missing synthesized PD21 OGG: {ogg_path}"
+            ogg_arc = f"pale-door-voices/base/comm/pd21/{clip}"
             zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
             ogg_count += 1
             ogg_bytes += ogg_path.stat().st_size
