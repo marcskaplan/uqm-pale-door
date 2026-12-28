@@ -49,6 +49,7 @@
 // for free_gravity_well() & load_gravity_well()
 #include "cons_res.h"
 #include "pd5_testbridge.h"
+#include "pd15_world_depth.h"
 
 #include <ctype.h>
 
@@ -2431,13 +2432,18 @@ RaceCommunication (void)
 
 		ec = GET_GAME_STATE (ESCAPE_COUNTER);
 
-		if (GET_GAME_STATE (FOUND_PLUTO_SPATHI) == 1)
+		if (g_pd20_mirror_device_hail)
+		{
+			g_pd20_mirror_device_hail = FALSE;
+			InitCommunication (SHOFIXTI_CONVERSATION);
+		}
+		else if (GET_GAME_STATE (FOUND_PLUTO_SPATHI) == 1)
 			InitCommunication (SPATHI_CONVERSATION);
 		else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) == 0)
 			InitCommunication (TALKING_PET_CONVERSATION);
 		else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) &
 				((1 << 4) | (1 << 5)))
-			// Communicate with the Ilwrath using a Hyperwave Broadcaster.
+			// Communicate with the Bellwrights' Exiles using a Broadcaster.
 			InitCommunication (ILWRATH_CONVERSATION);
 		else
 			InitCommunication (CHMMR_CONVERSATION);
@@ -2458,6 +2464,62 @@ RaceCommunication (void)
 		if (inUnderSpace ())
 		{
 			COUNT tether = PD5_GET_PENDING_TETHER ();
+			int usNode = g_pd20_pending_underspace_node;
+			g_pd20_pending_underspace_node = 0;
+
+			if (usNode == 8)
+			{
+				/* UNDERTOW TOLL-COURT (US 368.0 : 492.0) — Magistrate Vero & 2 Arbiter Galleons */
+				CloneShipFragment (YEHAT_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				CloneShipFragment (YEHAT_SHIP, &GLOBAL (npc_built_ship_q), 0);
+				SET_GAME_STATE (BATTLE_SEGUE,
+						(PD16_GET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK) == PD20_UNDERTOW_UNMET
+						 && CheckAlliance (YEHAT_SHIP) != GOOD_GUY) ? 1 : 0);
+				InitCommunication (YEHAT_CONVERSATION);
+				return;
+			}
+			else if (usNode == 9)
+			{
+				/* DROWNED FIFTH LAMP (US 628.0 : 496.0) — Sunken Concord Lighthouse */
+				if (!PD16_HAS (PD20_FIFTH_LAMP_CLAIM))
+				{
+					DWORD f13 = GET_GAME_STATE (PD13_FLAGS);
+					int strain = (int)((f13 & PD13_RIFT_STRAIN_MASK) >> PD13_RIFT_STRAIN_SHIFT);
+					if (strain > 0)
+						--strain;
+					f13 = (f13 & ~PD13_RIFT_STRAIN_MASK)
+							| (((DWORD)strain << PD13_RIFT_STRAIN_SHIFT) & PD13_RIFT_STRAIN_MASK);
+					SET_GAME_STATE (PD13_FLAGS, f13);
+					PD16_SET (PD20_FIFTH_LAMP_CLAIM);
+					PD14_SET (PD20_HOLLOWED_FIFTH_LAMP);
+					PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_HOLLOWED);
+					PD15_AddStarLead (2011, 3043, "THETA LANTHORN REFUGE", "FIFTH LAMP");
+					DeltaSISGauges (0, 0, 1800);
+					PushBackStillness (65);
+					DrawSISMessage ("DROWNED FIFTH LAMP CLAIMED! +1800 RU");
+				}
+				else
+				{
+					DrawSISMessage ("FIFTH LAMP CORE ALREADY RECOVERED");
+				}
+				return;
+			}
+			else if (usNode == 10)
+			{
+				/* THE AMBER GRAVEYARD (US 384.0 : 576.0) — Loop-One Wreck & Mirror Vigil */
+				if (PD11_HasMirrorWingman ())
+				{
+					SET_GAME_STATE (BATTLE_SEGUE, 0);
+					InitCommunication (SHOFIXTI_CONVERSATION);
+				}
+				else
+				{
+					PD15_GrantKnowledge (PD15_KNOW_MIRROR | PD15_KNOW_PRECURSOR);
+					DrawSISMessage ("AMBER GRAVEYARD: LOOP-ONE HULL RIBS");
+				}
+				return;
+			}
+
 			if (tether >= 1 && tether <= 3)
 			{
 				const char *mirrorBark = NULL;
@@ -2493,6 +2555,15 @@ RaceCommunication (void)
 					log_add (log_Info,
 							"Pale Door 5.0: Shattered Under-Space Abyssal Tether %u (%d/3)!",
 							tether, (int)PD5_TETHERS_COUNT ());
+					/* v0.32: Once all 3 Abyssal Tethers fall, your Mirror Wingman hails you
+					 * bridge-to-bridge for one quiet pre-Heart farewell before the climax! */
+					if (PD5_TETHERS_COUNT () >= 3
+							&& PD11_HasMirrorWingman ()
+							&& !PD16_HAS (PD20_MIRROR_TALK_HEART))
+					{
+						SET_GAME_STATE (BATTLE_SEGUE, 0);
+						InitCommunication (SHOFIXTI_CONVERSATION);
+					}
 				}
 				return;
 			}

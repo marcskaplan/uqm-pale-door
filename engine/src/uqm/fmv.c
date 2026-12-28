@@ -414,7 +414,17 @@ ep_render_frame (const PD12EpilogueState *pES)
 			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colMuted) + RES_SCALE (5);
 		}
 
-		if (PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA))
+		if (PD14_HAS (PD20_TWO_BELLS_CHORD))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"At Eta Longreach and Epsilon Silverwing, Cantor Sola and Exile Master Vex rang the Two-Bells Standing Wave together%s%s.",
+					(PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA))
+							? " under a renewed Concord border truce with Factor Krag" : "",
+					PD16_HAS (PD20_LANTERN_SUMMIT_HELD)
+							? ", while Caretaker Laleel's Open-Lantern Summit kept Watch charts open to all" : "");
+			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGreen) + RES_SCALE (5);
+		}
+		else if (PD16_HAS (PD16_TRAIL1_KRAG) && PD16_HAS (PD16_TRAIL1_SOLA))
 		{
 			snprintf (paraBuf, sizeof paraBuf,
 					"Chief Vance unsealed Echo Vault's lead shutters to open sky, Cantor Sola and Factor Krag ratified a rare border truce under the Concord of Five Lamps, and Scout Clench survived to boast about all of it.");
@@ -427,7 +437,18 @@ ep_render_frame (const PD12EpilogueState *pES)
 			y = ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colWhite) + RES_SCALE (5);
 		}
 
-		if (nNamed > 0)
+		if (PD14_HAS (PD20_FIFTH_LAMP_RETURNED))
+		{
+			snprintf (paraBuf, sizeof paraBuf,
+					"At Theta Lanthorn, Hearth-Elder Mara relit the recovered Fifth Lamp in gentle amber warmth%s, while %s",
+					(PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK) == PD16_KESH_TRUCE)
+							? " beside Captain Rask's allied Kesh Torch-Cutters" : "",
+					(nNamed > 0)
+							? "recorded Requiems kept every hushed world's memory alive."
+							: "the Fifth Signatory's name shone unashamed again.");
+			ep_draw_wrapped_text (x, y, maxW, lineH, maxY, paraBuf, colGold);
+		}
+		else if (nNamed > 0)
 		{
 			snprintf (paraBuf, sizeof paraBuf,
 					"In %s's memory banks live the recorded Requiems of %s -- %s",
@@ -456,9 +477,7 @@ ep_render_frame (const PD12EpilogueState *pES)
 	{
 		/* Page 3: Compact Voyage Ledger & Completion Telemetry */
 		int allies = 0;
-		UNICODE allyBuf[128] = "";
-		int hol = PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK);
-		int kesh = PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK);
+		UNICODE allyBuf[160] = "";
 
 		if (silence == 0)
 			ep_draw_row (66, "MORAL CLOCK (DRIFTING SILENCE):",
@@ -490,16 +509,17 @@ ep_render_frame (const PD12EpilogueState *pES)
 		else
 		{
 			snprintf (lineBuf, sizeof lineBuf,
-					"Mirror: %s  |  Vael-Orr: %s",
+					"Mirror: %s%s  |  Vael-Orr: %s",
 					PD8_HAS (PD11_MIRROR_ALLIED) ? "Allied"
 					: PD8_HAS (PD8_MIRROR_CALM_TALK) ? "Parleyed" : "Fought",
+					PD16_HAS (PD20_MIRROR_TALK_HEART) ? " (Vigil)" : "",
 					PD8_HAS (PD11_PRECURSOR_MET) ? "Met Below" : "Unmet");
 			ep_draw_row (94, "MIRROR & ARCHON VAEL-ORR:", lineBuf, colCyan, colWhite);
 		}
 
 		snprintf (lineBuf, sizeof lineBuf,
 				"Taalo-Ur-Quan: %s  |  Cunning: %s",
-				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "20,000-yr Peace"
+				PD8_HAS (PD11_TAALO_URQUAN_HEALED) ? "Cordon Allied"
 				: PD8_HAS (PD11_TAALO_MET) ? "Met" : "Unvisited",
 				PD14_IsMycelidFreed ()
 				? PD14_GetMycelidRescueLabel (PD14_GetMycelidFreedMethod ())
@@ -508,21 +528,26 @@ ep_render_frame (const PD12EpilogueState *pES)
 				(PD8_HAS (PD11_TAALO_URQUAN_HEALED) && PD14_IsMycelidFreed ()) ? colGreen : colAmber);
 
 		if (CheckAlliance (UTWIG_SHIP) == GOOD_GUY)
-			strncat (allyBuf, allies++ ? ", Veshari" : "Veshari", sizeof (allyBuf) - strlen (allyBuf) - 1);
+			strncat (allyBuf, allies++ ? (PD14_HAS (PD20_TWO_BELLS_CHORD) ? ", Two-Bells" : ", Veshari")
+					: (PD14_HAS (PD20_TWO_BELLS_CHORD) ? "Two-Bells" : "Veshari"),
+					sizeof (allyBuf) - strlen (allyBuf) - 1);
+		else if (CheckAlliance (ILWRATH_SHIP) == GOOD_GUY)
+			strncat (allyBuf, allies++ ? ", Exiles" : "Exiles", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		if (CheckAlliance (SUPOX_SHIP) == GOOD_GUY)
 			strncat (allyBuf, allies++ ? ", Mycelids" : "Mycelids", sizeof (allyBuf) - strlen (allyBuf) - 1);
+		if (CheckAlliance (ZOQFOTPIK_SHIP) == GOOD_GUY
+				&& PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) != PD16_HOLLOWED_UNMET)
+			strncat (allyBuf, allies++ ? ", Hollowed" : "Hollowed", sizeof (allyBuf) - strlen (allyBuf) - 1);
+		if (CheckAlliance (THRADDASH_SHIP) == GOOD_GUY)
+			strncat (allyBuf, allies++ ? ", Kesh" : "Kesh", sizeof (allyBuf) - strlen (allyBuf) - 1);
+		if (CheckAlliance (YEHAT_SHIP) == GOOD_GUY)
+			strncat (allyBuf, allies++ ? ", Undertow" : "Undertow", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		if (PD5_HAS (PD5_ABYSSAL_SIPHON) || CheckAlliance (SYREEN_SHIP) == GOOD_GUY)
 			strncat (allyBuf, allies++ ? ", Echoes" : "Echoes", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		if (CheckAlliance (ORZ_SHIP) == GOOD_GUY)
-			strncat (allyBuf, allies++ ? ", Orz" : "Orz", sizeof (allyBuf) - strlen (allyBuf) - 1);
-		if (CheckAlliance (SPATHI_SHIP) == GOOD_GUY)
-			strncat (allyBuf, allies++ ? ", Spathi" : "Spathi", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		if (CheckAlliance (CHMMR_SHIP) == GOOD_GUY)
 			strncat (allyBuf, allies++ ? ", Architects" : "Architects", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		if (allies == 0)
 			snprintf (allyBuf, sizeof allyBuf, "Solo flight -- %s held the line alone.", shipName);
-		else if (hol != PD16_HOLLOWED_UNMET || kesh != PD16_KESH_UNMET)
-			strncat (allyBuf, " (+Frontier)", sizeof (allyBuf) - strlen (allyBuf) - 1);
 		ep_draw_row (150, "COALITION & NEIGHBORS:", allyBuf, colCyan, colGreen);
 
 		snprintf (lineBuf, sizeof lineBuf,
@@ -1010,6 +1035,11 @@ CheckPaleDoorInterludes (void)
 		if (toPlay >= 2)
 			PD5_AdvanceSilence (1, "story_interlude");
 		PlayPaleDoorInterlude (toPlay, FALSE);
+	}
+	else if (enteringHyper && !PD5_HAS (PD5_IN_UNDERSPACE)
+			&& GET_GAME_STATE (ARILOU_SPACE_SIDE) <= 1)
+	{
+		PD20_CheckMidgameSurgeAndMirrorBeats ();
 	}
 }
 

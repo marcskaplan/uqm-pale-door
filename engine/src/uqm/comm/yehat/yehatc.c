@@ -1,32 +1,36 @@
 //Copyright Paul Reiche, Fred Ford. 1992-2002
-
 /*
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * Beyond the Pale Door v0.32 — MAGISTRATE VERO & THE UNDERTOW COURT
+ * Full animated & voiced communications screen (YEHAT_CONVERSATION)
+ * encountered at the Undertow Toll-Court (US 368.0 : 492.0) in Under-Space
+ * and across dimensional boundary patrols.
  */
 
 #include "../commall.h"
 #include "resinst.h"
 #include "strings.h"
 
+#include <stdio.h>
 #include "uqm/lua/luacomm.h"
 #include "uqm/build.h"
 #include "uqm/gameev.h"
-#include "libs/mathlib.h"
+#include "uqm/setup.h"
+#include "uqm/sis.h"
+#include "uqm/starmap.h"
+#include "uqm/pd15_world_depth.h"
 
-#include "uqm/planets/generate/gendefault.h"
+#define VERO_R_PRECEDENT  ((RESPONSE_REF)0x7561)
+#define VERO_R_PAY_TOLL   ((RESPONSE_REF)0x7562)
+#define VERO_R_ESCORT     ((RESPONSE_REF)0x7563)
+#define VERO_R_ASK_MENU   ((RESPONSE_REF)0x7564)
+#define VERO_R_PEACE      ((RESPONSE_REF)0x7565)
+#define VERO_R_FIGHT      ((RESPONSE_REF)0x7566)
 
+#define VERO_R_Q_WHO      ((RESPONSE_REF)0x7570)
+#define VERO_R_Q_LALEEL   ((RESPONSE_REF)0x7571)
+#define VERO_R_Q_ORZ      ((RESPONSE_REF)0x7572)
+#define VERO_R_Q_MIRROR   ((RESPONSE_REF)0x7573)
+#define VERO_R_Q_BACK     ((RESPONSE_REF)0x757F)
 
 static LOCDATA yehat_desc =
 {
@@ -39,10 +43,10 @@ static LOCDATA yehat_desc =
 	WHITE_COLOR_INIT, /* AlienTextFColor */
 	BLACK_COLOR_INIT, /* AlienTextBColor */
 	{0, 0}, /* AlienTextBaseline */
-	0, /* (SIS_TEXT_WIDTH - 16) * 2 / 3, */ /* AlienTextWidth */
+	0, /* AlienTextWidth */
 	ALIGN_CENTER, /* AlienTextAlign */
-	VALIGN_MIDDLE, /* AlienTextValign */
-	YEHAT_COLOR_MAP, /* AlienColorMap */
+	VALIGN_TOP, /* AlienTextValign */
+	NULL_RESOURCE, /* AlienColorMap */
 	YEHAT_MUSIC, /* AlienSong */
 	{
 		NULL_RESOURCE, /* AlienAltFrame */
@@ -50,140 +54,12 @@ static LOCDATA yehat_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	YEHAT_CONVERSATION_PHRASES, /* PlayerPhrases */
-	15, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
-		{ /* right hand-wing tapping keyboard; front guy */
-			4, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 10, ONE_SECOND / 10, /* FrameRate */
-			ONE_SECOND / 4, ONE_SECOND / 2,/* RestartRate */
-			(1 << 6) | (1 << 7),
-		},
-		{ /* left hand-wing tapping keyboard; front guy */
-			7, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 10, ONE_SECOND / 10, /* FrameRate */
-			ONE_SECOND / 4, ONE_SECOND / 2,/* RestartRate */
-			(1 << 6) | (1 << 7),
-		},
-		{
-			10, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 4) | (1 << 14),
-		},
-		{
-			13, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 5),
-		},
-		{
-			16, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND * 6, ONE_SECOND * 3,/* RestartRate */
-			(1 << 2) | (1 << 14),
-		},
-		{
-			21, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND * 6, ONE_SECOND * 3,/* RestartRate */
-			(1 << 3),
-		},
-		{ /* right arm-wing rising; front guy */
-			26, /* StartIndex */
-			2, /* NumFrames */
-			YOYO_ANIM | WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND * 6, ONE_SECOND * 3,/* RestartRate */
-			(1 << 0) | (1 << 1),
-		},
-		{ /* left arm-wing rising; front guy */
-			28, /* StartIndex */
-			2, /* NumFrames */
-			YOYO_ANIM | WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND * 6, ONE_SECOND * 3,/* RestartRate */
-			(1 << 0) | (1 << 1),
-		},
-		{
-			30, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			33, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			36, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			39, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			42, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			45, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 30, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			48, /* StartIndex */
-			4, /* NumFrames */
-			YOYO_ANIM | WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 30, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 2) | (1 << 4),
-		},
+	0, /* NumAnimations (custom 4-frame 243x107 Magistrate Vero portrait) */
+	{
+		{ 0, 0, 0, 0, 0, 0, 0, 0 },
 	},
-	{ /* AlienTransitionDesc - empty */
-		0, /* StartIndex */
-		0, /* NumFrames */
-		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
-		0, /* BlockMask */
-	},
-	{ /* AlienTalkDesc */
+	{ 0, 0, 0, 0, 0, 0, 0, 0 },
+	{ /* AlienTalkDesc - 4-frame crystalline crest & eddy scroll shimmer */
 		1, /* StartIndex */
 		3, /* NumFrames */
 		0, /* AnimFlags */
@@ -191,482 +67,264 @@ static LOCDATA yehat_desc =
 		ONE_SECOND / 12, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	NULL, /* AlienNumberSpeech - none */
-	/* Filler for loaded resources */
+	NULL, /* AlienNumberSpeech */
 	NULL, NULL, NULL,
 	NULL,
 	NULL,
 };
 
-static void
-ExitConversation (RESPONSE_REF R)
-{
-	setSegue (Segue_hostile);
+static BOOLEAN s_q_who = FALSE;
+static BOOLEAN s_q_laleel = FALSE;
+static BOOLEAN s_q_orz = FALSE;
+static BOOLEAN s_q_mirror = FALSE;
 
-	if (PLAYER_SAID (R, bye_homeworld))
-		NPCPhrase (GOODBYE_AND_DIE_HOMEWORLD);
-	else if (PLAYER_SAID (R, bye_royalist))
-		NPCPhrase (GOODBYE_AND_DIE_ROYALIST);
-	else if (PLAYER_SAID (R, i_demand_you_ally_homeworld))
-	{
-		NPCPhrase (ENEMY_MUST_DIE);
-
-		SET_GAME_STATE (NO_YEHAT_ALLY_HOME, 1);
-	}
-	else if (PLAYER_SAID (R, bye_space))
-	{
-		if ((BYTE)TFB_Random () & 1)
-			NPCPhrase (GOODBYE_AND_DIE_SPACE);
-		else
-		{
-			NPCPhrase (GO_IN_PEACE);
-
-			setSegue (Segue_peace);
-		}
-	}
-	else if (PLAYER_SAID (R, not_here)
-			|| PLAYER_SAID (R, not_send))
-	{
-		switch (GET_GAME_STATE (YEHAT_REBEL_VISITS))
-		{
-			case 0:
-				NPCPhrase (JUST_A_TRICK_1);
-				break;
-			case 1:
-				NPCPhrase (JUST_A_TRICK_2);
-				break;
-		}
-		SET_GAME_STATE (YEHAT_REBEL_VISITS, 1);
-	}
-	else if (PLAYER_SAID (R, ok_send))
-	{
-		NPCPhrase (WE_REVOLT);
-
-		setSegue (Segue_peace);
-		SET_GAME_STATE (YEHAT_CIVIL_WAR, 1);
-		SET_GAME_STATE (YEHAT_VISITS, 0);
-		SET_GAME_STATE (YEHAT_HOME_VISITS, 0);
-		SET_GAME_STATE (YEHAT_REBEL_VISITS, 0);
-		SET_GAME_STATE (YEHAT_REBEL_INFO, 0);
-		SET_GAME_STATE (YEHAT_REBEL_TOLD_PKUNK, 0);
-		SET_GAME_STATE (NO_YEHAT_INFO, 0);
-
-		if (GET_GAME_STATE (YEHAT_ABSORBED_PKUNK) && DIF_HARD)
-		{	// absorbed before revolution
-			UWORD state;
-
-			state = GET_GAME_STATE (HM_ENCOUNTERS);
-
-			state |= 1 << NO_HELP_FROM_PKUNK;
-
-			SET_GAME_STATE (HM_ENCOUNTERS, state);
-		}
-
-		AddEvent (RELATIVE_EVENT, 0, 0, 0, YEHAT_REBEL_EVENT);
-	}
-}
+static void VeroMainMenu (RESPONSE_REF R);
 
 static void
-Royalists (RESPONSE_REF R)
+VeroExit (RESPONSE_REF R)
 {
-	if (PLAYER_SAID (R, how_is_rebellion))
+	if (R == VERO_R_FIGHT)
 	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (YEHAT_ROYALIST_INFO);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (ROYALIST_REBELLION_1);
-				break;
-			case 1:
-				NPCPhrase (ROYALIST_REBELLION_2);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (YEHAT_ROYALIST_INFO, NumVisits);
-
-		DISABLE_PHRASE (how_is_rebellion);
-	}
-	else if (PLAYER_SAID (R, what_about_pkunk_royalist))
-	{
-		if (GET_GAME_STATE (YEHAT_ABSORBED_PKUNK))
-			NPCPhrase (PKUNK_ABSORBED_ROYALIST);
-		else
-			NPCPhrase (HATE_PKUNK_ROYALIST);
-
-		SET_GAME_STATE (YEHAT_ROYALIST_TOLD_PKUNK, 1);
-	}
-	else if (PLAYER_SAID (R, sorry_about_revolution))
-	{
-		NPCPhrase (ALL_YOUR_FAULT);
-
-		SET_GAME_STATE (NO_YEHAT_INFO, 1);
-	}
-
-	if (PHRASE_ENABLED (how_is_rebellion))
-		Response (how_is_rebellion, Royalists);
-	if (!GET_GAME_STATE (YEHAT_ROYALIST_TOLD_PKUNK)
-			&& GET_GAME_STATE (PKUNK_VISITS)
-			&& GET_GAME_STATE (PKUNK_HOME_VISITS))
-		Response (what_about_pkunk_royalist, Royalists);
-	if (!GET_GAME_STATE (NO_YEHAT_INFO))
-		Response (sorry_about_revolution, Royalists);
-	Response (bye_royalist, ExitConversation);
-}
-
-static void
-StartRevolt (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, shofixti_alive_1))
-	{
-		NPCPhrase (SEND_HIM_OVER_1);
-
-		SET_GAME_STATE (YEHAT_REBEL_TOLD_PKUNK, 1);
-	}
-	else if (PLAYER_SAID (R, shofixti_alive_2))
-		NPCPhrase (SEND_HIM_OVER_2);
-
-	if (HaveEscortShip (SHOFIXTI_SHIP))
-		Response (ok_send, ExitConversation);
-	else
-		Response (not_here, ExitConversation);
-	Response (not_send, ExitConversation);
-}
-
-static void
-YehatHome (RESPONSE_REF R)
-{
-
-	SetHomeworldKnown (YEHAT_HOME);
-
-	if (PLAYER_SAID (R, whats_up_homeworld))
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (YEHAT_ROYALIST_INFO);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (GENERAL_INFO_HOMEWORLD_1);
-				break;
-			case 1:
-				NPCPhrase (GENERAL_INFO_HOMEWORLD_2);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (YEHAT_ROYALIST_INFO, NumVisits);
-
-		DISABLE_PHRASE (whats_up_homeworld);
-	}
-	else if (PLAYER_SAID (R, at_least_help_us_homeworld))
-	{
-		NPCPhrase (NO_HELP_ENEMY);
-
-		SET_GAME_STATE (NO_YEHAT_HELP_HOME, 1);
-	}
-	else if (PLAYER_SAID (R, give_info))
-	{
-		NPCPhrase (NO_INFO_FOR_ENEMY);
-
-		SET_GAME_STATE (NO_YEHAT_INFO, 1);
-	}
-	else if (PLAYER_SAID (R, what_about_pkunk_royalist))
-	{
-		if (GET_GAME_STATE (YEHAT_ABSORBED_PKUNK))
-			NPCPhrase (PKUNK_ABSORBED_ROYALIST);
-		else
-			NPCPhrase (HATE_PKUNK_ROYALIST);
-
-		SET_GAME_STATE (YEHAT_ROYALIST_TOLD_PKUNK, 1);
-	}
-
-	if (PHRASE_ENABLED (whats_up_homeworld))
-		Response (whats_up_homeworld, YehatHome);
-	if (!GET_GAME_STATE (YEHAT_ROYALIST_TOLD_PKUNK)
-			&& GET_GAME_STATE (PKUNK_VISITS)
-			&& GET_GAME_STATE (PKUNK_HOME_VISITS))
-		Response (what_about_pkunk_royalist, YehatHome);
-	if (!GET_GAME_STATE (NO_YEHAT_HELP_HOME))
-		Response (at_least_help_us_homeworld, YehatHome);
-	if (!GET_GAME_STATE (NO_YEHAT_INFO))
-		Response (give_info, YehatHome);
-	if (!GET_GAME_STATE (NO_YEHAT_ALLY_HOME))
-		Response (i_demand_you_ally_homeworld, ExitConversation);
-	Response (bye_homeworld, ExitConversation);
-}
-
-static void
-YehatSpace (RESPONSE_REF R)
-{
-	BYTE i, LastStack;
-	RESPONSE_REF pStr[3];
-
-	LastStack = 0;
-	pStr[0] = pStr[1] = pStr[2] = 0;
-	if (PLAYER_SAID (R, whats_up_space_1)
-			|| PLAYER_SAID (R, whats_up_space_2)
-			|| PLAYER_SAID (R, whats_up_space_3)
-			|| PLAYER_SAID (R, whats_up_space_4))
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (YEHAT_REBEL_INFO);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (GENERAL_INFO_SPACE_1);
-				break;
-			case 1:
-				NPCPhrase (GENERAL_INFO_SPACE_2);
-				SetHomeworldKnown (YEHAT_HOME);
-				break;
-			case 2:
-				NPCPhrase (GENERAL_INFO_SPACE_3);
-				break;
-			case 3:
-				NPCPhrase (GENERAL_INFO_SPACE_4);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (YEHAT_REBEL_INFO, NumVisits);
-
-		DISABLE_PHRASE (whats_up_space_1);
-	}
-	else if (PLAYER_SAID (R, i_demand_you_ally_space))
-	{
-		NPCPhrase (WE_CANNOT_1);
-
-		LastStack = 2;
-		SET_GAME_STATE (NO_YEHAT_ALLY_SPACE, 1);
-	}
-	else if (PLAYER_SAID (R, obligation))
-	{
-		NPCPhrase (WE_CANNOT_2);
-
-		setSegue (Segue_peace);
-		SET_GAME_STATE (NO_YEHAT_ALLY_SPACE, 2);
-
+		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_fight.ogg",
+				"Contempt of the Undertow Bench! Bailiffs, unseal the Arbiter Galleons, raise judicial wards, and impound that unlicensed Precursor keel for dimensional trespassing!");
 		return;
 	}
-	else if (PLAYER_SAID (R, at_least_help_us_space))
-	{
-		NPCPhrase (SORRY_CANNOT);
+	setSegue (Segue_peace);
+	PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_peace.ogg",
+			"This tribunal stands adjourned. Keep your writ stamped and your wake tidy across our eddies, Captain.");
+}
 
-		LastStack = 1;
-		SET_GAME_STATE (NO_YEHAT_HELP_SPACE, 1);
-	}
-	else if (PLAYER_SAID (R, dishonor))
-	{
-		NPCPhrase (HERES_A_HINT);
+static void
+VeroQuestionMenu (RESPONSE_REF R)
+{
+	static char qWho[]    = "What is the Undertow Court, and how do you hold court inside Under-Space?";
+	static char qLaleel[] = "What grievance does your bench hold against Caretaker Laleel and The Lantern?";
+	static char qOrz[]    = "The Orz claim they steer Arilou skiffs straight into your eddies as a joke.";
+	static char qMirror[] = "Did a phase-silver twin of our flagship pass through your toll-gates before us?";
+	static char qBack[]   = "Return to the tribunal docket.";
 
-		SET_GAME_STATE (NO_YEHAT_HELP_SPACE, 2);
-	}
-	else if (PLAYER_SAID (R, what_about_pkunk_royalist))
+	if (R == VERO_R_Q_BACK)
 	{
-		if (GET_GAME_STATE (YEHAT_ABSORBED_PKUNK))
-			NPCPhrase (PKUNK_ABSORBED_ROYALIST);
+		VeroMainMenu (R);
+		return;
+	}
+
+	if (R == VERO_R_Q_WHO)
+	{
+		s_q_who = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_UNDERTOW | PD15_KNOW_PRECURSOR);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_q_who.ogg",
+				"While younger species squabble over rocky planets upstairs, the Undertow Court has adjudicated boundary easements along the dimensional seams between QuasiSpace and Below for eighty millennia. Every rift-jump bends our currents -- and unlike the Arilou, we actually keep proper receipts.");
+	}
+	else if (R == VERO_R_Q_LALEEL)
+	{
+		s_q_laleel = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_ARILOU | PD15_KNOW_UNDERTOW);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_q_laleel.ogg",
+				"Docket Forty-Four-Null! Not only has Warden Laleel parked her glowing nightlight above our ceiling for fifty thousand years without paying a single eddy-easement fee, our clerks intercepted and notarized the sealed dispatch she buried five Earth years ago when your Sa-Matra blast cracked the hinge! Settle your standing with this bench and we will gladly release the Subpoenaed Watch-Ledger into your custody.");
+	}
+	else if (R == VERO_R_Q_ORZ)
+	{
+		s_q_orz = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_ORZ | PD15_KNOW_UNDERTOW);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_q_orz.ogg",
+				"Ugh, do not mention those boisterous multi-fingered puddle-splashers in our courtroom! Every century they fold straight corridors into paper cranes and flick bewildered Arilou scouts across our bench like spitballs. Utterly devoid of jurisprudence.");
+	}
+	else if (R == VERO_R_Q_MIRROR)
+	{
+		s_q_mirror = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_MIRROR | PD15_KNOW_UNDERTOW);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_q_mirror.ogg",
+				"Exhibit M-Prime! A battered silver duplicate of your very keel tore backward against the temporal current through Toll-Gate Seven, shedding chronometric ash toward the Amber Graveyard to the southwest. We tried to serve a summons, naturally, only to discover the respondent had not arrived in the Drift yet -- namely you.");
+	}
+	else
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_q_open.ogg",
+				"Approach the bench with brevity, Captain. Dimensional eddies wait for no mortal windbag.");
+	}
+
+	if (!s_q_who)
+		DoResponsePhrase (VERO_R_Q_WHO, VeroQuestionMenu, qWho);
+	if (!s_q_laleel && PD15_HasKnowledge (PD15_KNOW_ARILOU))
+		DoResponsePhrase (VERO_R_Q_LALEEL, VeroQuestionMenu, qLaleel);
+	if (!s_q_orz && PD15_HasKnowledge (PD15_KNOW_ORZ))
+		DoResponsePhrase (VERO_R_Q_ORZ, VeroQuestionMenu, qOrz);
+	if (!s_q_mirror && PD15_HasKnowledge (PD15_KNOW_MIRROR))
+		DoResponsePhrase (VERO_R_Q_MIRROR, VeroQuestionMenu, qMirror);
+	DoResponsePhrase (VERO_R_Q_BACK, VeroQuestionMenu, qBack);
+}
+
+static void
+VeroMainMenu (RESPONSE_REF R)
+{
+	static char optPrec[]   = "Cite Concord Five-Lamp Charter Precedent for diplomatic immunity & claim the Watch-Ledger.";
+	static char optPay[]    = "Pay the Dimensional Easement Assessment (-1,600 RU) & claim the Subpoenaed Watch-Ledger.";
+	static char optEscort[] = "Requisition an Undertow Arbiter Galleon bailiff wing.";
+	static char optAsk[]    = "Address Magistrate Vero on Undertow law and intercepted records...";
+	static char optPeace[]  = "With respect to the Bench, resuming transit across Under-Space.";
+	static char optFight[]  = "We recognize no toll-court in the abyss -- clear our bow!";
+
+	int uState = PD16_GET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK);
+	BOOLEAN hasCharter = (GET_GAME_STATE (DESTRUCT_CODE_ON_SHIP) != 0)
+			|| (PD15_GetLoreTrailsFound () > 0)
+			|| PD14_HAS (PD20_HOLLOWED_FIFTH_LAMP);
+	BOOLEAN cleared = (uState != PD20_UNDERTOW_UNMET)
+			|| (CheckAlliance (YEHAT_SHIP) == GOOD_GUY);
+
+	if (R == VERO_R_ASK_MENU)
+	{
+		VeroQuestionMenu ((RESPONSE_REF)0);
+		return;
+	}
+	else if (R == VERO_R_PRECEDENT)
+	{
+		PD16_SET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK, PD20_UNDERTOW_PRECEDENT);
+		PD16_SET (PD20_UNDERTOW_SUBPOENA);
+		PD8_SET (PD8_KRELL_RELIC);
+		SetRaceAllied (YEHAT_SHIP, TRUE);
+		if (EscortFeasibilityStudy (YEHAT_SHIP) > 0)
+			AddEscortShips (YEHAT_SHIP, (EscortFeasibilityStudy (YEHAT_SHIP) >= 2) ? 2 : 1);
+		setSegue (Segue_peace);
+		cleared = TRUE;
+		uState = PD20_UNDERTOW_PRECEDENT;
+		DrawSISMessage ("WRIT GRANTED! +SUBPOENA +2 ARBITERS");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_precedent.ogg",
+				"Well, bless my crystalline scales -- a genuine Concord of Five Lamps treaty citation! Under Article Nine of the Five-Lamp Easement Compact, your flagship holds sovereign diplomatic immunity across every eddy in Below! Take our notarized Subpoenaed Watch-Ledger on Warden Laleel's Order Forty-Four-Null, along with two Arbiter Galleons as judicial escort!");
+	}
+	else if (R == VERO_R_PAY_TOLL)
+	{
+		if (GLOBAL_SIS (ResUnits) < 1600)
+		{
+			DrawSISMessage ("NEED 1600 RU FOR EASEMENT WRIT");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_low_ru.ogg",
+					"A charming gesture, Captain, except your treasury holds fewer credits than an Arilou apology. Return with proper tender or cite a valid Concord treaty.");
+		}
 		else
-			NPCPhrase (HATE_PKUNK_ROYALIST);
-
-		SET_GAME_STATE (YEHAT_ROYALIST_TOLD_PKUNK, 1);
-	}
-
-// SET_FUNCPTR (&PtrDesc, YehatSpace);
-	if (PHRASE_ENABLED (whats_up_space_1))
-	{
-		switch (GET_GAME_STATE (YEHAT_REBEL_INFO))
 		{
-			case 0:
-				pStr[0] = whats_up_space_1;
-				break;
-			case 1:
-				pStr[0] = whats_up_space_2;
-				break;
-			case 2:
-				pStr[0] = whats_up_space_3;
-				break;
-			case 3:
-				pStr[0] = whats_up_space_4;
-				break;
+			DeltaSISGauges (0, 0, -1600);
+			PD16_SET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK, PD20_UNDERTOW_PAID);
+			PD16_SET (PD20_UNDERTOW_SUBPOENA);
+			PD8_SET (PD8_KRELL_RELIC);
+			SetRaceAllied (YEHAT_SHIP, TRUE);
+			if (EscortFeasibilityStudy (YEHAT_SHIP) > 0)
+				AddEscortShips (YEHAT_SHIP, 1);
+			setSegue (Segue_peace);
+			cleared = TRUE;
+			uState = PD20_UNDERTOW_PAID;
+			DrawSISMessage ("EASEMENT PAID! +SUBPOENA +ARBITER");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_paid.ogg",
+					"Easement assessment balanced and sealed in gold wax! If only Caretaker Laleel possessed half your fiscal decorum. Here is your perpetual Under-Space Writ, our notarized Watch-Ledger on Order Forty-Four-Null, and an Arbiter Galleon to escort your helm.");
 		}
 	}
-	switch (GET_GAME_STATE (NO_YEHAT_HELP_SPACE))
+	else if (R == VERO_R_ESCORT)
 	{
-		case 0:
-			pStr[1] = at_least_help_us_space;
-			break;
-		case 1:
-			pStr[1] = dishonor;
-			break;
-	}
-	switch (GET_GAME_STATE (NO_YEHAT_ALLY_SPACE))
-	{
-		case 0:
+		if (EscortFeasibilityStudy (YEHAT_SHIP) == 0)
 		{
-			pStr[2] = i_demand_you_ally_space;
-			break;
+			DrawSISMessage ("ESCORT FLEET FULL");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_fleet_full.ogg",
+					"Your fleet formation is already packed to the statutory limit, Captain. Return when a berth vacates.");
 		}
-		case 1:
-			pStr[2] = obligation;
-			break;
+		else
+		{
+			AddEscortShips (YEHAT_SHIP, 1);
+			DrawSISMessage ("+1 UNDERTOW ARBITER GALLEON");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_escort.ogg",
+					"Dispatching an Arbiter Galleon to uphold your right-of-way across Below. Let the Void-Shards argue with twin edict cannons!");
+		}
 	}
 
-	if (pStr[LastStack])
-		Response (pStr[LastStack], YehatSpace);
-	for (i = 0; i < 3; ++i)
-	{
-		if (i != LastStack && pStr[i])
-			Response (pStr[i], YehatSpace);
-	}
-	if (!GET_GAME_STATE (YEHAT_ROYALIST_TOLD_PKUNK)
-			&& GET_GAME_STATE (PKUNK_VISITS)
-			&& GET_GAME_STATE (PKUNK_HOME_VISITS))
-		Response (what_about_pkunk_royalist, YehatSpace);
-	if (GET_GAME_STATE (SHOFIXTI_VISITS))
-	{
-		switch (GET_GAME_STATE (YEHAT_REBEL_TOLD_PKUNK))
-		{
-			case 0:
-				Response (shofixti_alive_1, StartRevolt);
-				break;
-			case 1:
-				Response (shofixti_alive_2, StartRevolt);
-				break;
-		}
-	}
-	Response (bye_space, ExitConversation);
+	if (!cleared && hasCharter)
+		DoResponsePhrase (VERO_R_PRECEDENT, VeroMainMenu, optPrec);
+	if (!cleared)
+		DoResponsePhrase (VERO_R_PAY_TOLL, VeroMainMenu, optPay);
+	if (cleared && uState >= PD20_UNDERTOW_PAID && EscortFeasibilityStudy (YEHAT_SHIP) > 0)
+		DoResponsePhrase (VERO_R_ESCORT, VeroMainMenu, optEscort);
+	DoResponsePhrase (VERO_R_ASK_MENU, VeroMainMenu, optAsk);
+	if (cleared)
+		DoResponsePhrase (VERO_R_PEACE, VeroExit, optPeace);
+	if (!cleared)
+		DoResponsePhrase (VERO_R_FIGHT, VeroExit, optFight);
 }
 
 static void
 Intro (void)
 {
-	BYTE NumVisits;
+	int uState = PD16_GET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK);
+	BYTE visits = GET_GAME_STATE (YEHAT_VISITS);
 
-	if (LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
+	s_q_who = FALSE;
+	s_q_laleel = FALSE;
+	s_q_orz = FALSE;
+	s_q_mirror = FALSE;
+
+	if (visits < 250)
+		SET_GAME_STATE (YEHAT_VISITS, visits + 1);
+	PD15_GrantKnowledge (PD15_KNOW_UNDERTOW);
+
+	if (uState >= PD20_UNDERTOW_PAID || CheckAlliance (YEHAT_SHIP) == GOOD_GUY)
 	{
-		NPCPhrase (OUT_TAKES);
-
 		setSegue (Segue_peace);
-		return;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_intro_cleared.ogg",
+				"The Undertow Court recognizes our licensed treaty-holder! Magistrate Vero presiding -- your writ remains in exemplary standing across all abyssal currents, Captain.");
 	}
-
-	if (GET_GAME_STATE (YEHAT_CIVIL_WAR))
+	else if (uState == PD20_UNDERTOW_FOUGHT_WON)
 	{
-		if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-		{
-			NumVisits = GET_GAME_STATE (YEHAT_HOME_VISITS);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (ROYALIST_HOMEWORLD_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (ROYALIST_HOMEWORLD_HELLO_2);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (YEHAT_HOME_VISITS, NumVisits);
-		}
-		else
-		{
-			NumVisits = GET_GAME_STATE (YEHAT_VISITS);
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (ROYALIST_SPACE_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (ROYALIST_SPACE_HELLO_2);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (YEHAT_VISITS, NumVisits);
-		}
-
-		Royalists ((RESPONSE_REF)0);
-	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-	{
-		NumVisits = GET_GAME_STATE (YEHAT_HOME_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (HOMEWORLD_HELLO_1);
-				break;
-			case 1:
-				NPCPhrase (HOMEWORLD_HELLO_2);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (YEHAT_HOME_VISITS, NumVisits);
-
-		YehatHome ((RESPONSE_REF)0);
+		setSegue (Segue_peace);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_intro_fought.ogg",
+				"Order, order in the eddy! Having demonstrated... persuasive ballistic precedent against our bailiffs, this bench grants your keel provisional right-of-way and releases our Subpoenaed Watch-Ledger into the record.");
 	}
 	else
 	{
-		NumVisits = GET_GAME_STATE (YEHAT_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (SPACE_HELLO_1);
-				break;
-			case 1:
-				NPCPhrase (SPACE_HELLO_2);
-				break;
-			case 2:
-				NPCPhrase (SPACE_HELLO_3);
-				break;
-			case 3:
-				NPCPhrase (SPACE_HELLO_4);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (YEHAT_VISITS, NumVisits);
-
-		YehatSpace ((RESPONSE_REF)0);
+		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vero_intro_first.ogg",
+				"Halt in the name of the Undertow Bench! Magistrate Vero presiding over Eddy District Seven! You are piloting an unbonded Precursor-ribbed hull across sovereign dimensional currents -- present Concord treaty immunity, settle your easement assessment, or answer to our Arbiter Galleons!");
 	}
+
+	VeroMainMenu ((RESPONSE_REF)0);
 }
 
 static COUNT
 uninit_yehat (void)
 {
-	luaUqm_comm_uninit();
+	luaUqm_comm_uninit ();
 	return (0);
 }
 
 static void
 post_yehat_enc (void)
 {
-	// nothing defined so far
+	if (PD16_GET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK) == PD20_UNDERTOW_UNMET
+			&& !(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+			&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0
+			&& GetHeadLink (&GLOBAL (npc_built_ship_q)) == 0)
+	{
+		PD16_SET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK, PD20_UNDERTOW_FOUGHT_WON);
+		PD16_SET (PD20_UNDERTOW_SUBPOENA);
+		PD8_SET (PD8_KRELL_RELIC);
+		DeltaSISGauges (0, 0, 1200);
+		DrawSISMessage ("ARBITERS DEFEATED! +SUBPOENA +1200 RU");
+	}
 }
 
 LOCDATA*
 init_yehat_comm (void)
 {
- 	LOCDATA *retval;
-
 	yehat_desc.init_encounter_func = Intro;
 	yehat_desc.post_encounter_func = post_yehat_enc;
 	yehat_desc.uninit_encounter_func = uninit_yehat;
 
-	luaUqm_comm_init(NULL, NULL_RESOURCE);
-			// Initialise Lua for string interpolation. This will be
-			// generalised in the future.
+	luaUqm_comm_init (NULL, NULL_RESOURCE);
 
-	yehat_desc.AlienTextBaseline.x = SIS_SCREEN_WIDTH * 2 / 3;
-	yehat_desc.AlienTextBaseline.y = RES_SCALE (107 * 2 / 3);
-	yehat_desc.AlienTextWidth = (SIS_TEXT_WIDTH - RES_SCALE (16)) * 2 / 3;
+	yehat_desc.AlienTextBaseline.x = TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
+	yehat_desc.AlienTextBaseline.y = 0;
+	yehat_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
-	if (LOBYTE (GLOBAL (CurrentActivity)) != WON_LAST_BATTLE)
-	{
-		setSegue (Segue_hostile);
-	}
-	else
-	{
+	if (PD16_GET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK) != PD20_UNDERTOW_UNMET
+			|| CheckAlliance (YEHAT_SHIP) == GOOD_GUY)
 		setSegue (Segue_peace);
-	}
-	retval = &yehat_desc;
+	else
+		setSegue (Segue_hostile);
 
-	return (retval);
+	return (&yehat_desc);
 }

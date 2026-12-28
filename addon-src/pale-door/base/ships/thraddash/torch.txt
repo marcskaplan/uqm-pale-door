@@ -1,0 +1,49 @@
+#(Thraddash)
+Kesh Clans
+#(Thraddash)
+Kesh Clans
+#(Thradd.)
+Kesh
+#(Torch)
+Torch-Cutter
+#(Torch)
+Cutter
+#(Dthunk)
+Rask
+#(Bardat)
+Spanner
+#(Znonk)
+Weld
+#(Mnump)
+Slag-4
+#(Bronk)
+Goggles
+#(Smup)
+Prybar
+#(Grulk)
+Rivet
+#(Hornk)
+Arc-9
+#(Knarg)
+Bellows
+#(Drulg)
+Cutter
+#(Dgako)
+Tongs
+#(Znork)
+Spark
+#(Kwamp)
+Scrap
+#(Fkank)
+Gasket
+#(Pdump)
+Nozzle
+#(Whumps)
+Clamp
+#(THRADDASH)
+|-1|KESH CLAN
+#(TORCH)
+|-1|CUTTER
+#(Desc)
+Nimble salvage runner.
+Plasma bolt & torch afterburner.

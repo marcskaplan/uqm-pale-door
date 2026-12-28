@@ -1,30 +1,36 @@
 //Copyright Paul Reiche, Fred Ford. 1992-2002
-
 /*
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * Beyond the Pale Door v0.32 — EXILE MASTER VEX & THE BELLWRIGHTS' EXILES
+ * Full animated & voiced communications screen (ILWRATH_CONVERSATION)
+ * encountered across the cloaked Western Echo Frontier sphere and at the
+ * Silent Chapel of Epsilon Silverwing I (025.0 : 458.3).
  */
 
 #include "../commall.h"
 #include "resinst.h"
 #include "strings.h"
 
+#include <stdio.h>
 #include "uqm/gameev.h"
 #include "uqm/build.h"
 #include "uqm/races.h"
 #include "uqm/lua/luacomm.h"
+#include "uqm/setup.h"
+#include "uqm/sis.h"
+#include "uqm/starmap.h"
+#include "uqm/pd15_world_depth.h"
 
+#define VEX_R_CLAPPER     ((RESPONSE_REF)0x7541)
+#define VEX_R_ESCORT      ((RESPONSE_REF)0x7542)
+#define VEX_R_ASK_MENU    ((RESPONSE_REF)0x7543)
+#define VEX_R_PEACE       ((RESPONSE_REF)0x7544)
+#define VEX_R_FIGHT       ((RESPONSE_REF)0x7545)
+
+#define VEX_R_Q_WHO       ((RESPONSE_REF)0x7550)
+#define VEX_R_Q_SOLA      ((RESPONSE_REF)0x7551)
+#define VEX_R_Q_CULT      ((RESPONSE_REF)0x7552)
+#define VEX_R_Q_HUSH      ((RESPONSE_REF)0x7553)
+#define VEX_R_Q_BACK      ((RESPONSE_REF)0x755F)
 
 static LOCDATA ilwrath_desc =
 {
@@ -37,10 +43,10 @@ static LOCDATA ilwrath_desc =
 	WHITE_COLOR_INIT, /* AlienTextFColor */
 	BLACK_COLOR_INIT, /* AlienTextBColor */
 	{0, 0}, /* AlienTextBaseline */
-	0, /* SIS_TEXT_WIDTH - 16, */ /* AlienTextWidth */
+	0, /* AlienTextWidth */
 	ALIGN_CENTER, /* AlienTextAlign */
-	VALIGN_MIDDLE, /* AlienTextValign */
-	ILWRATH_COLOR_MAP, /* AlienColorMap */
+	VALIGN_TOP, /* AlienTextValign */
+	NULL_RESOURCE, /* AlienColorMap */
 	ILWRATH_MUSIC, /* AlienSong */
 	{
 		NULL_RESOURCE, /* AlienAltFrame */
@@ -48,617 +54,220 @@ static LOCDATA ilwrath_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	ILWRATH_CONVERSATION_PHRASES, /* PlayerPhrases */
-	4, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
-		{
-			6, /* StartIndex */
-			5, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			11, /* StartIndex */
-			5, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			16, /* StartIndex */
-			5, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			21, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
+	0, /* NumAnimations (custom 4-frame 243x107 Exile Master Vex portrait) */
+	{
+		{ 0, 0, 0, 0, 0, 0, 0, 0 },
 	},
-	{ /* AlienTransitionDesc */
-		0, /* StartIndex */
-		0, /* NumFrames */
-		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
-		0, /* BlockMask */
-	},
-	{ /* AlienTalkDesc */
+	{ 0, 0, 0, 0, 0, 0, 0, 0 },
+	{ /* AlienTalkDesc - 4-frame violet counter-phase bell ripple */
 		1, /* StartIndex */
-		5, /* NumFrames */
+		3, /* NumFrames */
 		0, /* AnimFlags */
-		ONE_SECOND / 15, 0, /* FrameRate */
-		ONE_SECOND / 12, 0, /* RestartRate */
+		ONE_SECOND / 14, 0, /* FrameRate */
+		ONE_SECOND / 11, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	NULL, /* AlienNumberSpeech - none */
-	/* Filler for loaded resources */
+	NULL, /* AlienNumberSpeech */
 	NULL, NULL, NULL,
 	NULL,
 	NULL,
 };
 
+static BOOLEAN s_q_who = FALSE;
+static BOOLEAN s_q_sola = FALSE;
+static BOOLEAN s_q_cult = FALSE;
+static BOOLEAN s_q_hush = FALSE;
+static BOOLEAN s_sola_bridged = FALSE;
+
+static void VexMainMenu (RESPONSE_REF R);
+
 static void
-CombatIsInevitable (RESPONSE_REF R)
+VexExit (RESPONSE_REF R)
 {
-	BOOLEAN isGTFO = PLAYER_SAID (R, gtfo);
-	setSegue (Segue_hostile);
-
-	if (PLAYER_SAID (R, you_are_weak))
-		NPCPhrase (STRENGTH_NOT_ALL);
-	else if (PLAYER_SAID (R, slay_by_thousands))
-		NPCPhrase (NO_SLAY_BY_THOUSANDS);
-	else if (PLAYER_SAID (R, ease_up))
-		NPCPhrase (NO_EASE_UP);
-	else if (PLAYER_SAID (R, bye_space))
-		NPCPhrase (GOODBYE_AND_DIE_SPACE);
-	else if (PLAYER_SAID (R, bye_homeworld))
-		NPCPhrase (GOODBYE_AND_DIE_HOMEWORLD);
-	else if (PLAYER_SAID (R, want_peace))
-		NPCPhrase (NO_PEACE);
-	else if (PLAYER_SAID (R, want_alliance))
-		NPCPhrase (NO_ALLIANCE);
-	else if (PLAYER_SAID (R, but_evil_is_defined))
-		NPCPhrase (DONT_CONFUSE_US);
-	else if (PLAYER_SAID (R, bye_gods) || isGTFO)
+	if (R == VEX_R_FIGHT)
 	{
-		NPCPhrase (GOODBYE_GODS);
+		if (PD16_GET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK) == PD20_EXILE_UNMET)
+			PD16_SET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK, PD20_EXILE_FOUGHT);
+		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_fight.ogg",
+				"So be it, proud bell-ringer. Engaging phase-shrouds -- if you refuse to dampen your wake willingly, our Null-Chime Skiffs will quench your resonators before Below hears us both!");
+		return;
+	}
+	setSegue (Segue_peace);
+	PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_peace.ogg",
+			"Slip softly between the stars, Captain. Remember the paradox of bronze: a bell that only shouts cracks in the frost, while a bell paired with silence endures forever.");
+}
 
-		GTFO = isGTFO;
+static void
+VexQuestionMenu (RESPONSE_REF R)
+{
+	static char qWho[]  = "Who are the Bellwrights' Exiles, and why is that black bell split in two?";
+	static char qSola[] = "Cantor Sola still tends Eta Longreach -- and fears her choir stands alone.";
+	static char qCult[] = "How is your silent bell any different from the Static Cult's white-noise jammer?";
+	static char qHush[] = "What did your cloaked patrols witness along the Western Echo Frontier?";
+	static char qBack[] = "Return to our parley.";
 
+	if (R == VEX_R_Q_BACK)
+	{
+		VexMainMenu (R);
+		return;
+	}
+
+	if (R == VEX_R_Q_WHO)
+	{
+		s_q_who = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_EXILES | PD15_KNOW_UTWIG);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_q_who.ogg",
+				"Before the elders banished my order to Epsilon Silverwing, I stood as First Bellwright of Eta Longreach. Studying the First Hush records, I proved that unshielded high-bronze peals leak downward through QuasiSpace like hammer blows on a sleeper's ceiling. So I cast this split black Dampening Clapper to drink the downward echo -- and the High Choir cast us out as heretics.");
+	}
+	else if (R == VEX_R_Q_SOLA)
+	{
+		s_q_sola = TRUE;
+		s_sola_bridged = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_UTWIG | PD15_KNOW_EXILES);
+		PD15_AddStarLead (6208, 4229, "ETA LONGREACH BELL-SPIRE", "MASTER VEX");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_q_sola.ogg",
+				"Little Sola... she was my finest apprentice, even when she practiced past midnight trying to hide a quarter-tone tremor in her fork. Listen closely, Captain: neither her loud carrier chime nor my silent damper can hold the frost alone. Wedded together, high bronze and dark counter-phase lock into a standing wave that shields living stars without leaking a whisper Below! Carry my Dampening Clapper back to Sola.");
+	}
+	else if (R == VEX_R_Q_CULT)
+	{
+		s_q_cult = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_UMGAH | PD15_KNOW_EXILES);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_q_cult.ogg",
+				"Do not mistake us for Null-Nine's gravel-throats at Beta Shoalstar! The Static Cult pours ugly white hiss over every poem and prayer until nobody can think straight. Our split bell cancels only the downward sub-harmonic while leaving every living melody crystal clear in TrueSpace.");
+	}
+	else if (R == VEX_R_Q_HUSH)
+	{
+		s_q_hush = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_SYREEN | PD15_KNOW_MIRROR | PD15_KNOW_EXILES);
+		PD15_AddStarLead (742, 2268, "THRESHOLD KEY VAULT", "MASTER VEX");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_q_hush.ogg",
+				"From under our phase-cloaks we watched two ghosts cross the Western Rim: Chief Vance's researchers hauling First-Hush black boxes into Threshold Key, and a silver twin of your own flagship running dark toward Alpha Plumbline without making a ripple on our dampers.");
+	}
+	else
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_q_open.ogg",
+				"Within our bell-shroud even Precursor engines fall still. Ask what you seek, traveler.");
+	}
+
+	if (!s_q_who)
+		DoResponsePhrase (VEX_R_Q_WHO, VexQuestionMenu, qWho);
+	if (!s_q_sola && PD15_HasKnowledge (PD15_KNOW_UTWIG))
+		DoResponsePhrase (VEX_R_Q_SOLA, VexQuestionMenu, qSola);
+	if (!s_q_cult && PD15_HasKnowledge (PD15_KNOW_UMGAH))
+		DoResponsePhrase (VEX_R_Q_CULT, VexQuestionMenu, qCult);
+	if (!s_q_hush)
+		DoResponsePhrase (VEX_R_Q_HUSH, VexQuestionMenu, qHush);
+	DoResponsePhrase (VEX_R_Q_BACK, VexQuestionMenu, qBack);
+}
+
+static void
+VexMainMenu (RESPONSE_REF R)
+{
+	static char optClapper[] = "Entrust me with the Dampening Clapper -- I will unite your counter-bell with Cantor Sola's choir.";
+	static char optEscort[]  = "Request cloaked Null-Chime Skiff outriders for the push ahead.";
+	static char optAsk[]     = "Question Exile Master Vex about the silent-bell schism...";
+	static char optPeace[]   = "We will bank our wake through your sector, Master Vex. Farewell.";
+	static char optFight[]   = "Uncloak your skiffs and clear our bow, heretic -- we bow to no blockade!";
+
+	int eState = PD16_GET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK);
+	int echo = PD5_GetEchoLevel ();
+	BOOLEAN allied = (CheckAlliance (ILWRATH_SHIP) == GOOD_GUY)
+			|| (eState >= PD20_EXILE_CLAPPER);
+
+	if (R == VEX_R_ASK_MENU)
+	{
+		VexQuestionMenu ((RESPONSE_REF)0);
+		return;
+	}
+	else if (R == VEX_R_CLAPPER)
+	{
+		PD16_SET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK, PD20_EXILE_CLAPPER);
+		SetRaceAllied (ILWRATH_SHIP, TRUE);
+		StartSphereTracking (ILWRATH_SHIP);
+		if (EscortFeasibilityStudy (ILWRATH_SHIP) > 0)
+			AddEscortShips (ILWRATH_SHIP, 1);
+		PD15_AddStarLead (6208, 4229, "ETA LONGREACH BELL-SPIRE", "MASTER VEX");
 		setSegue (Segue_peace);
+		allied = TRUE;
+		eState = PD20_EXILE_CLAPPER;
+		DrawSISMessage ("DAMPENING CLAPPER ACQUIRED! -> CANTOR SOLA");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_give_clapper.ogg",
+				"Take the split bronze Dampening Clapper into your hold, Captain, and let one of our cloaked Null-Chime Skiffs shadow your wake. Place it beside Cantor Sola's restored Tuning Matrix at Eta Longreach -- tell her old teacher still remembers the duet we left unfinished.");
 	}
-	if (PLAYER_SAID (R, whats_up))
+	else if (R == VEX_R_ESCORT)
 	{
-		NPCPhrase (GENERAL_INFO);
-		Response (bye, CombatIsInevitable);
-	}
-	else if (PLAYER_SAID (R, whats_up_space_1)
-			|| PLAYER_SAID (R, whats_up_space_2)
-			|| PLAYER_SAID (R, whats_up_space_3)
-			|| PLAYER_SAID (R, whats_up_space_4)
-			|| PLAYER_SAID (R, whats_up_space_5))
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (ILWRATH_INFO);
-		switch (NumVisits++)
+		if (EscortFeasibilityStudy (ILWRATH_SHIP) == 0)
 		{
-			case 0:
-				NPCPhrase (GENERAL_INFO_SPACE_1);
-				break;
-			case 1:
-				NPCPhrase (GENERAL_INFO_SPACE_2);
-				break;
-			case 2:
-				NPCPhrase (GENERAL_INFO_SPACE_3);
-				SetHomeworldKnown (ILWRATH_HOME);
-				break;
-			case 3:
-				NPCPhrase (GENERAL_INFO_SPACE_4);
-				break;
-			case 4:
-				NPCPhrase (GENERAL_INFO_SPACE_5);
-				--NumVisits;
-				break;
+			DrawSISMessage ("ESCORT FLEET FULL");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_fleet_full.ogg",
+					"Your escort formation has no quiet berth to spare, Captain. Return whenever a wing-slot opens.");
 		}
-		SET_GAME_STATE (ILWRATH_INFO, NumVisits);
-	}
-	else
-	{
-		if (PLAYER_SAID (R, bye))
-			NPCPhrase (GOODBYE_AND_DIE);
-		else if (PLAYER_SAID (R, where_you_come_from))
-			NPCPhrase (CAME_FROM);
-		if (PLAYER_SAID (R, it_will_be_a_pleasure))
-			NPCPhrase (WHO_BLASTS_WHO);
-		if (PLAYER_SAID (R, surrender))
-			NPCPhrase (NO_SURRENDER);
-		if (PLAYER_SAID (R, be_reasonable))
-			NPCPhrase (NOT_REASONABLE);
-	}
-}
-
-static void IlwrathHome (RESPONSE_REF R);
-
-static void
-IlwrathGods (RESPONSE_REF R)
-{
-	BYTE GodsLeft;
-
-	GodsLeft = FALSE;
-	if (PLAYER_SAID (R, want_info_on_gods))
-		NPCPhrase (SO_MUCH_TO_KNOW);
-	else if (PLAYER_SAID (R, when_start_worship))
-	{
-		NPCPhrase (LONG_AGO);
-
-		DISABLE_PHRASE (when_start_worship);
-	}
-	else if (PLAYER_SAID (R, any_good_gods))
-	{
-		NPCPhrase (KILLED_GOOD_GODS);
-
-		DISABLE_PHRASE (any_good_gods);
-	}
-	else if (PLAYER_SAID (R, how_talk_with_gods))
-	{
-		NPCPhrase (CHANNEL_44);
-
-		DISABLE_PHRASE (how_talk_with_gods);
-	}
-	else if (PLAYER_SAID (R, why_44))
-	{
-		NPCPhrase (BECAUSE_44);
-
-		DISABLE_PHRASE (why_44);
-	}
-
-	if (PHRASE_ENABLED (when_start_worship))
-	{
-		Response (when_start_worship, IlwrathGods);
-		GodsLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (any_good_gods))
-	{
-		Response (any_good_gods, IlwrathGods);
-		GodsLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (how_talk_with_gods))
-	{
-		Response (how_talk_with_gods, IlwrathGods);
-		GodsLeft = TRUE;
-	}
-	else if (PHRASE_ENABLED (why_44))
-	{
-		Response (why_44, IlwrathGods);
-		GodsLeft = TRUE;
-	}
-	Response (enough_gods, IlwrathHome);
-
-	if (!GodsLeft)
-		DISABLE_PHRASE (want_info_on_gods);
-}
-
-static void
-IlwrathInfo (RESPONSE_REF R)
-{
-	BYTE InfoLeft;
-
-	InfoLeft = FALSE;
-	if (PLAYER_SAID (R, want_info_on_ilwrath))
-		NPCPhrase (WHAT_ABOUT_ILWRATH);
-	else if (PLAYER_SAID (R, what_about_physio))
-	{
-		NPCPhrase (ABOUT_PHYSIO);
-
-		DISABLE_PHRASE (what_about_physio);
-	}
-	else if (PLAYER_SAID (R, what_about_history))
-	{
-		NPCPhrase (ABOUT_HISTORY);
-
-		DISABLE_PHRASE (what_about_history);
-	}
-	else if (PLAYER_SAID (R, what_about_culture))
-	{
-		NPCPhrase (ABOUT_CULTURE);
-
-		DISABLE_PHRASE (what_about_culture);
-	}
-	else if (PLAYER_SAID (R, what_about_urquan))
-	{
-		NPCPhrase (URQUAN_TOO_NICE);
-
-		DISABLE_PHRASE (what_about_urquan);
-	}
-	else if (PLAYER_SAID (R, are_you_evil))
-	{
-		NPCPhrase (OF_COURSE_WERE_EVIL);
-
-		DISABLE_PHRASE (are_you_evil);
-	}
-
-	if (PHRASE_ENABLED (what_about_physio))
-	{
-		Response (what_about_physio, IlwrathInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_history))
-	{
-		Response (what_about_history, IlwrathInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_culture))
-	{
-		Response (what_about_culture, IlwrathInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_urquan))
-	{
-		Response (what_about_urquan, IlwrathInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (are_you_evil))
-	{
-		Response (are_you_evil, IlwrathInfo);
-		InfoLeft = TRUE;
-	}
-	else
-	{
-		Response (but_evil_is_defined, CombatIsInevitable);
-		InfoLeft = TRUE;
-	}
-	Response (enough_ilwrath, IlwrathHome);
-
-	if (!InfoLeft)
-		DISABLE_PHRASE (want_info_on_ilwrath);
-}
-
-static void
-IlwrathHome (RESPONSE_REF R)
-{
-	if (R == 0)
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (ILWRATH_HOME_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (INIT_HOME_HELLO);
-				break;
-			case 1:
-				NPCPhrase (SUBSEQUENT_HOME_HELLO);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (ILWRATH_HOME_VISITS, NumVisits);
-	}
-	else if (PLAYER_SAID (R, enough_gods))
-		NPCPhrase (OK_ENOUGH_GODS);
-	else if (PLAYER_SAID (R, enough_ilwrath))
-		NPCPhrase (OK_ENOUGH_ILWRATH);
-
-	if (PHRASE_ENABLED (want_info_on_gods))
-	{
-		Response (want_info_on_gods, IlwrathGods);
-	}
-	if (PHRASE_ENABLED (want_info_on_ilwrath))
-	{
-		Response (want_info_on_ilwrath, IlwrathInfo);
-	}
-	Response (want_peace, CombatIsInevitable);
-	Response (want_alliance, CombatIsInevitable);
-	Response (bye_homeworld, CombatIsInevitable);
-}
-
-static void GodsSpeak (RESPONSE_REF R);
-
-static void
-GodsOrder (RESPONSE_REF R)
-{
-	BYTE OrdersLeft;
-
-	OrdersLeft = FALSE;
-	if (PLAYER_SAID (R, other_divine_orders))
-		NPCPhrase (WHAT_ORDERS);
-	else if (PLAYER_SAID (R, say_warship))
-	{
-		NPCPhrase (OK_WARSHIP);
-
-		DISABLE_PHRASE (say_warship);
-	}
-	else if (PLAYER_SAID (R, say_dwe))
-	{
-		NPCPhrase (OK_DWE);
-
-		DISABLE_PHRASE (say_dwe);
-	}
-	else if (PLAYER_SAID (R, say_youboo))
-	{
-		NPCPhrase (OK_YOUBOO);
-
-		DISABLE_PHRASE (say_youboo);
-	}
-	else if (PLAYER_SAID (R, say_dillrat))
-	{
-		NPCPhrase (OK_DILRAT);
-
-		DISABLE_PHRASE (say_dillrat);
-	}
-
-	if (PHRASE_ENABLED (say_warship))
-	{
-		Response (say_warship, GodsOrder);
-		OrdersLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (say_dwe))
-	{
-		Response (say_dwe, GodsOrder);
-		OrdersLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (say_youboo))
-	{
-		Response (say_youboo, GodsOrder);
-		OrdersLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (say_dillrat))
-	{
-		Response (say_dillrat, GodsOrder);
-		OrdersLeft = TRUE;
-	}
-	Response (enough_orders, GodsSpeak);
-
-	if (!OrdersLeft)
-		DISABLE_PHRASE (other_divine_orders);
-}
-
-static void
-GodsSpeak (RESPONSE_REF R)
-{
-	BYTE NumVisits;
-
-	if (R == 0)
-	{
-		if (GET_GAME_STATE (ILWRATH_FIGHT_THRADDASH))
-			NPCPhrase (GLORIOUS_WORSHIP);
-		else if (GET_GAME_STATE (ILWRATH_DECEIVED))
-			NPCPhrase (ON_WAY);
 		else
 		{
-			NumVisits = GET_GAME_STATE (ILWRATH_GODS_SPOKEN);
-
-			if (NumVisits > 3)
-				NumVisits = 0;
-
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (ILWRATH_BELIEVE);
-					break;
-				case 1:
-					NPCPhrase (GODS_RETURN_1);
-					break;
-				case 2:
-					NPCPhrase (GODS_RETURN_2);
-					break;
-				case 3:
-					NPCPhrase (GODS_RETURN_3);
-					--NumVisits;
-					break;
-			}
-			SET_GAME_STATE (ILWRATH_GODS_SPOKEN, NumVisits);
+			AddEscortShips (ILWRATH_SHIP, 1);
+			DrawSISMessage ("+1 CLOAKED NULL-CHIME SKIFF");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_escort.ogg",
+					"A Null-Chime Skiff is already phasing invisible off your port wing. Strike swiftly from under cloak whenever Void-Shards block the dark.");
 		}
 	}
-	else if (PLAYER_SAID (R, go_kill_thraddash))
-	{
-		NPCPhrase (OK_KILL_THRADDASH);
 
-		SET_GAME_STATE (ILWRATH_DECEIVED, 1);
-		AddEvent (RELATIVE_EVENT, 0, 0, 0, ADVANCE_ILWRATH_MISSION);
-	}
-	else if (PLAYER_SAID (R, worship_us))
-	{
-		NumVisits = GET_GAME_STATE (ILWRATH_WORSHIP);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (WE_WORSHIP_1);
-				break;
-			case 1:
-				NPCPhrase (WE_WORSHIP_2);
-				break;
-			case 2:
-				NPCPhrase (WE_WORSHIP_3);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (ILWRATH_WORSHIP, NumVisits);
-
-		DISABLE_PHRASE (worship_us);
-	}
-	else if (PLAYER_SAID (R, enough_orders))
-		NPCPhrase (NEVER_ENOUGH);
-
-	if (!GET_GAME_STATE (ILWRATH_DECEIVED))
-		Response (go_kill_thraddash, GodsSpeak);
-	if (PHRASE_ENABLED (worship_us))
-		Response (worship_us, GodsSpeak);
-	if (PHRASE_ENABLED (other_divine_orders))
-	{
-		Response (other_divine_orders, GodsOrder);
-	}
-	Response (bye_gods, CombatIsInevitable);
-}
-
-static void
-IlwrathSpace (RESPONSE_REF R)
-{
-	BYTE NumVisits;
-
-	if (R == 0)
-	{
-		NumVisits = GET_GAME_STATE (ILWRATH_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (INIT_HELLO_SPACE);
-				break;
-			case 1:
-				NPCPhrase (SUBSEQUENT_HELLO_SPACE_1);
-				break;
-			case 2:
-				NPCPhrase (SUBSEQUENT_HELLO_SPACE_2);
-				break;
-			case 3:
-				NPCPhrase (SUBSEQUENT_HELLO_SPACE_3);
-				break;
-			case 4:
-				NPCPhrase (SUBSEQUENT_HELLO_SPACE_4);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (ILWRATH_VISITS, NumVisits);
-	}
-
-	NumVisits = GET_GAME_STATE (ILWRATH_INFO);
-	switch (NumVisits)
-	{
-		case 0:
-			Response (whats_up_space_1, CombatIsInevitable);
-			break;
-		case 1:
-			Response (whats_up_space_2, CombatIsInevitable);
-			break;
-		case 2:
-			Response (whats_up_space_3, CombatIsInevitable);
-			break;
-		case 3:
-			Response (whats_up_space_4, CombatIsInevitable);
-			break;
-		case 4:
-			Response (whats_up_space_5, CombatIsInevitable);
-			break;
-	}
-	Response (you_are_weak, CombatIsInevitable);
-	Response (slay_by_thousands, CombatIsInevitable);
-	Response (ease_up, CombatIsInevitable);
-	Response (bye_space, CombatIsInevitable);
+	if (eState < PD20_EXILE_CLAPPER && (s_sola_bridged || echo <= 3 || PD14_HAS (PD14_MYCELID_FREED)))
+		DoResponsePhrase (VEX_R_CLAPPER, VexMainMenu, optClapper);
+	if (PD14_HAS (PD20_TWO_BELLS_CHORD) && EscortFeasibilityStudy (ILWRATH_SHIP) > 0)
+		DoResponsePhrase (VEX_R_ESCORT, VexMainMenu, optEscort);
+	DoResponsePhrase (VEX_R_ASK_MENU, VexMainMenu, optAsk);
+	if (allied || echo <= 3 || s_q_who)
+		DoResponsePhrase (VEX_R_PEACE, VexExit, optPeace);
+	if (!allied)
+		DoResponsePhrase (VEX_R_FIGHT, VexExit, optFight);
 }
 
 static void
 Intro (void)
 {
-	BYTE NumVisits;
+	int eState = PD16_GET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK);
+	int echo = PD5_GetEchoLevel ();
+	BYTE visits = GET_GAME_STATE (ILWRATH_VISITS);
 
-	if (GET_GAME_STATE (PROBE_ILWRATH_ENCOUNTER))
+	s_q_who = FALSE;
+	s_q_sola = FALSE;
+	s_q_cult = FALSE;
+	s_q_hush = FALSE;
+	s_sola_bridged = FALSE;
+
+	if (visits < 250)
+		SET_GAME_STATE (ILWRATH_VISITS, visits + 1);
+	StartSphereTracking (ILWRATH_SHIP);
+	PD15_GrantKnowledge (PD15_KNOW_EXILES);
+	PD15_AddStarLead (250, 4583, "EPSILON SILVERWING CHAPEL", "MASTER VEX");
+
+	if (PD14_HAS (PD20_TWO_BELLS_CHORD))
 	{
-		NPCPhrase (SEND_MESSAGE);
-
-		Response (where_you_come_from, CombatIsInevitable);
-		Response (it_will_be_a_pleasure, CombatIsInevitable);
-		Response (surrender, CombatIsInevitable);
-		Response (be_reasonable, CombatIsInevitable);
+		setSegue (Segue_peace);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_intro_reconciled.ogg",
+				"Hear how the Western Rim hums in balance, Captain! Since you wedded our Dampening Clapper to Cantor Sola's High Choir, the Two-Bells standing wave holds firm across every dark lane. Our cloaked skiffs answer your hail!");
 	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
+	else if (eState == PD20_EXILE_CLAPPER || CheckAlliance (ILWRATH_SHIP) == GOOD_GUY)
 	{
-		IlwrathHome ((RESPONSE_REF)0);
+		setSegue (Segue_peace);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_intro_allied.ogg",
+				"Peace within the shroud, bearer of the Dampening Clapper. Carry our counter-bell to Cantor Sola at Eta Longreach whenever her spire is ready to sing in harmony.");
 	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
+	else if (echo <= 3)
 	{
-		NumVisits = GET_GAME_STATE (ILWRATH_CHMMR_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (INIT_CHMMR_HELLO);
-				break;
-			case 1:
-				NPCPhrase (SUBSEQUENT_CHMMR_HELLO);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (ILWRATH_CHMMR_VISITS, NumVisits);
-
-		Response(whats_up, CombatIsInevitable);
-		Response(bye, CombatIsInevitable);
-	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 5))
-	{
-		// Communicating with an Ilwrath ship using a HyperWave Broadcaster.
-		if (GET_GAME_STATE (ILWRATH_FIGHT_THRADDASH))
-			NPCPhrase (BIG_FUN);
-		else if (GET_GAME_STATE (ILWRATH_DECEIVED))
-			NPCPhrase (FAST_AS_CAN);
-		else
-		{
-			if (EXTENDED)
-			{
-				NumVisits = GET_GAME_STATE (ILWRATH_GODS_SPOKEN);
-
-				if (NumVisits < 5)
-				{
-					Response (gtfo, CombatIsInevitable);
-					Response (bye_gods, CombatIsInevitable);
-				}
-
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase (JUST_GRUNTS);
-						break;
-					case 1:
-						NPCPhrase (ILWRATH_BELIEVE);
-						break;
-					case 2:
-						NPCPhrase (GODS_RETURN_1);
-						break;
-					case 3:
-						NPCPhrase (GODS_RETURN_2);
-						break;
-					case 4:
-						NPCPhrase (GODS_RETURN_3);
-						break;
-					case 5:
-						NPCPhrase (DECEIVERS);
-						GTFO = 2;
-						--NumVisits;
-						break;
-				}
-				SET_GAME_STATE (ILWRATH_GODS_SPOKEN, NumVisits);
-			}
-			else
-				NPCPhrase (JUST_GRUNTS);
-
-			setSegue (Segue_peace);
-		}
-
-	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 4))
-	{
-		// Communicating with the Ilwrath homeworld using a
-		// Hyperwave Broadcaster.
-		GodsSpeak ((RESPONSE_REF)0);
+		setSegue (Segue_peace);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_intro_quiet.ogg",
+				"A Precursor-ribbed hull gliding gentler than falling ash... Our Null-Chime Skiffs drop their phase-cloaks in salute. I am Exile Master Vex of the Bellwrights' Exiles -- few captains cross Epsilon Silverwing without hammering on the roof of Below.");
 	}
 	else
 	{
-		setSegue (Segue_peace);
-
-		if (GET_GAME_STATE (ILWRATH_FIGHT_THRADDASH))
-			NPCPhrase (HAPPY_FIGHTING_THRADDASH);
-		else if (GET_GAME_STATE (ILWRATH_DECEIVED))
-			NPCPhrase (ON_WAY_TO_THRADDASH);
-		else
-			IlwrathSpace ((RESPONSE_REF)0);
+		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/vex_intro_loud.ogg",
+				"Halt your roaring wake, bright vessel! Cloaked Null-Chime Skiffs surround your bow! I am Exile Master Vex -- your unmuffled Precursor harmonics ring downward like an iron gong over a waking abyss. Speak quickly and still your coils, or we will dampen them by force!");
 	}
+
+	VexMainMenu ((RESPONSE_REF)0);
 }
 
 static COUNT
@@ -671,14 +280,11 @@ uninit_ilwrath (void)
 static void
 post_ilwrath_enc (void)
 {
-	// nothing defined so far
 }
 
 LOCDATA*
 init_ilwrath_comm (void)
 {
-	LOCDATA *retval;
-
 	ilwrath_desc.init_encounter_func = Intro;
 	ilwrath_desc.post_encounter_func = post_ilwrath_enc;
 	ilwrath_desc.uninit_encounter_func = uninit_ilwrath;
@@ -686,21 +292,13 @@ init_ilwrath_comm (void)
 	luaUqm_comm_init (NULL, NULL_RESOURCE);
 
 	ilwrath_desc.AlienTextBaseline.x = TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
-	ilwrath_desc.AlienTextBaseline.y = RES_SCALE (64);
+	ilwrath_desc.AlienTextBaseline.y = 0;
 	ilwrath_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
-	if (GET_GAME_STATE (PROBE_ILWRATH_ENCOUNTER)
-			|| (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA)
-			& ((1 << 4) | (1 << 5)))
-			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
-	{
+	if (CheckAlliance (ILWRATH_SHIP) == GOOD_GUY || PD5_GetEchoLevel () <= 3)
 		setSegue (Segue_peace);
-	}
 	else
-	{
 		setSegue (Segue_hostile);
-	}
-	retval = &ilwrath_desc;
 
-	return (retval);
+	return (&ilwrath_desc);
 }

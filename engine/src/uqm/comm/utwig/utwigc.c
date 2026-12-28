@@ -351,8 +351,31 @@ AlliedHome (RESPONSE_REF R)
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/trail1_sola_truce.ogg",
 				"All four chimes of the Concord of Five Lamps, restored in one breath -- AND Factor Krag's red wax seal on a mutual border truce? For five thousand years we blamed the Syndicate for the Tariff Schism while forgetting the nights our barges sheltered one another from the dark. The Bell-Spire ratifies the Concord Truce! Accept our treasury's gift and our harmonized gratitude -- the border stands at peace.");
 	}
+	else if (R == (RESPONSE_REF)0x7591)
+	{
+		PD14_SET (PD20_TWO_BELLS_CHORD);
+		PD16_SET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK, PD20_EXILE_RECONCILED);
+		SetRaceAllied (ILWRATH_SHIP, TRUE);
+		StartSphereTracking (ILWRATH_SHIP);
+		PushBackStillness (85);
+		DeltaSISGauges (0, 0, 1500);
+		if (EscortFeasibilityStudy (ILWRATH_SHIP) > 0)
+			AddEscortShips (ILWRATH_SHIP, 1);
+		if (EscortFeasibilityStudy (UTWIG_SHIP) > 0)
+			AddEscortShips (UTWIG_SHIP, 1);
+		DrawSISMessage ("TWO-BELLS STANDING WAVE! -1 ECHO +1500 RU");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/sola_two_bells.ogg",
+				"Master Vex's split bronze Dampening Clapper... he remembered my midnight quarter-tone after all these years! Listen as we seat his counter-bell beside our restored Tuning Matrix: the downward roar vanishes while the living chord rings twice as pure across TrueSpace! The High Choir and the Silent Exiles are one order again -- our standing wave now dampens your flagship's wake and holds the Western Rim!");
+	}
 	SET_GAME_STATE (UTWIG_WAR_NEWS, News);
 
+	if (PD16_GET_FIELD (PD20_EXILE_SHIFT, PD20_EXILE_MASK) == PD20_EXILE_CLAPPER
+			&& !PD14_HAS (PD20_TWO_BELLS_CHORD))
+	{
+		static UNICODE pd20_lbl_two_bells[] =
+				"Present Exile Master Vex's Dampening Clapper to unite the High Choir and Silent Exiles.";
+		DoResponsePhrase ((RESPONSE_REF)0x7591, AlliedHome, pd20_lbl_two_bells);
+	}
 	if (PD15_IsTrailComplete (1) && !PD16_HAS (PD16_TRAIL1_SOLA))
 	{
 		static UNICODE pd16_lbl_t1_sola[] =

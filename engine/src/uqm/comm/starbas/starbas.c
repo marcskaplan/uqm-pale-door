@@ -1690,6 +1690,27 @@ NormalStarbase (RESPONSE_REF R)
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/laleel_hollowed_ack.ogg",
 				"Goodness gracious -- forty-two Hollowed families stepping off your boarding ramp with copper kettles and frost-pressed wildflower jars! We have already opened Bay Four, warmed the tea boilers, and turned the nursery lamps all the way up. Let our dockyard settle your fuel and kindness in full -- The Lantern feels like a real home again!");
 	}
+	else if (R == (RESPONSE_REF)0x7592)
+	{
+		int k, mended = 0;
+		for (k = 0; k < NUM_MODULE_SLOTS && mended < 2; ++k)
+		{
+			if (PD16_IS_SLOT_DAMAGED (k))
+			{
+				PD16_REPAIR_SLOT (k);
+				++mended;
+			}
+		}
+		PD16_SET (PD20_LANTERN_SUMMIT_HELD | PD16_TRAIL5_LALEEL);
+		PD8_SET (PD8_LALEEL_RELIC_SHOWN);
+		PushBackStillness (110);
+		DeltaSISGauges (0, 0, 2000);
+		PD15_AddStarLead (742, 2268, "THRESHOLD KEY VAULT", "LANTERN SUMMIT");
+		PD15_AddStarLead (1425, 5404, "ALPHA PLUMBLINE RIFT", "LANTERN SUMMIT");
+		DrawSISMessage ("OPEN-LANTERN SUMMIT! +2 BAYS MENDED +2000 RU");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/laleel_summit.ogg",
+				"No more sealed drawers, Captain... *none*. I have broadcast the unredacted Order Forty-Four-Null ledger and fifty millennia of Watch depth-charts to every free spire, refuge, and beacon across the Drift. Our drydock cradles have mended your scorched Precursor bays, and our Lantern dampers are holding the southern seam steady while you push north!");
+	}
 	else if (PLAYER_SAID (R, new_devices))
 		DiscussDevices (TRUE);
 	else if (PLAYER_SAID (R, repeat_bulletins))
@@ -1753,6 +1774,20 @@ NormalStarbase (RESPONSE_REF R)
 		}
 	}
 
+	{
+		int evCount = (PD8_HAS (PD8_KRELL_RELIC) ? 1 : 0)
+				+ (PD16_HAS (PD20_UNDERTOW_SUBPOENA) ? 1 : 0)
+				+ (PD8_HAS (PD8_DETECTIVE_SYNTHESIS) ? 1 : 0)
+				+ (PD15_IsTrailComplete (5) ? 1 : 0)
+				+ (GET_GAME_STATE (ZOQFOT_VISITS) > 0 ? 1 : 0);
+		if (!PD16_HAS (PD20_LANTERN_SUMMIT_HELD)
+				&& (PD16_HAS (PD20_MIDGAME_SURGE_SEEN) || evCount >= 2))
+		{
+			static UNICODE pd20_lbl_summit[] =
+					"Convene the Open-Lantern Summit: unseal Order 44-Null & share Watch charts across the Drift!";
+			DoResponsePhrase ((RESPONSE_REF)0x7592, NormalStarbase, pd20_lbl_summit);
+		}
+	}
 	if (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) == PD16_HOLLOWED_EVACUATED
 			&& !PD16_HAS (PD16_HOLLOWED_LANTERN_ACK))
 	{

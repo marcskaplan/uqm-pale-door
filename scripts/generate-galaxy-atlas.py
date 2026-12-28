@@ -53,9 +53,9 @@ PLOT_META = {
     5:  ("faction", "Spathi Refuge",         "Delta Threshold Safe-Shells",
          "Older Spathi Retreat Flotilla who slipped through an ancient shimmer years ago and dug bunkers here.",
          "Faction Dialogue & Classic Spathi Eluders"),
-    6:  ("faction", "Frontier Scouts",       "Drift Scout Enclave",
-         "Multi-species frontier scouts charting quiet lanes across the Stillness.",
-         "Faction Dialogue & Fleet Ally"),
+    6:  ("faction", "Hollowed Sanctuary (Mara)", "Theta Lanthorn — Hearth-Elder Mara & The Hollowed",
+         "First-Hush border nomads & descendants of the Concord's chiselled Fifth Lamp. Share supplies, open Lantern Bay Four sanctuary, or return the Drowned Fifth Lamp from Under-Space (US 628.0 : 496.0)!",
+         "Voiced Diplomacy · Drowned Fifth Lamp · Whisper-Skiff Escort"),
     16: ("plot",    "Static Cult Jammer",    "Static Cult Hijack Jammer",
          "Broadcast spire radiating white noise — decode their Jammer peacefully to discover their century-old lullaby keeping Below asleep, or fight their drones.",
          "Main Objective · Decode Peacefully OR Assault"),
@@ -68,9 +68,9 @@ PLOT_META = {
     19: ("plot",    "Dead Relay (Log B)",    "Dead Relay — Witness Log B",
          "Derelict relay moon holding Witness Log B, exposing the Sa-Matra blast Arilou panic AND Factor Krag's Section 4 Rift Maintenance Accord.",
          "Detective Site · Black Box Witness Log B"),
-    20: ("faction", "Gas-Mind Relay",        "Drift Storm-Mind",
-         "Gas-giant philosophers analyzing atmospheric harmonics from the widening gap.",
-         "Faction Dialogue & Rift Lore"),
+    20: ("faction", "Bellwrights' Exiles (Vex)", "Epsilon Silverwing — Exile Master Vex's Silent Chapel",
+         "Cantor Sola's banished mentor tending a phase-inverted black Dampening Bell. Claim the Dampening Clapper peacefully to reunite the Two Bells at Eta Longreach (-1 Echo Standing Wave)!",
+         "Voiced Diplomacy · Dampening Clapper · Null-Chime Skiff Escort"),
     21: ("plot",    "Foundry (Factor Krag)", "Factor Krag — Korrak Furnace",
          "Bureaucratic Korrak salvage broker hoarding fuel to bleed off the Abyssal Siphon safely — resolve by Peace Path, Audit, or Trade.",
          "Main Objective · Factor Krag Siphon Accord"),
@@ -96,8 +96,8 @@ PLOT_META = {
          "Rare biological reserve teeming with high-value bio-data for Trader Krell.",
          "High Bio-Data Payout at Trader Krell"),
     29: ("plot",    "Mirror Flagship",       "Alpha Plumbline — Mirror Paradox",
-         "A future echo of your own Vindicator-class flagship reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
-         "Main Objective · Calm Parley & Mirror Wingman"),
+         "A future echo of your own Vindicator-class flagship reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU) & the Mirror Link transceiver!",
+         "Main Objective · Calm Parley, Mirror Wingman & Mirror Link"),
     30: ("plot",    "Scout Beacon",          "Frontier Patrol Beacon",
          "Listening post near the Lantern Twilight Core.",
          "Early Exploration Marker"),
@@ -117,8 +117,8 @@ PLOT_META = {
          "Free-spirited mystics hearing melodies carried across QuasiSpace.",
          "Faction Dialogue & Fleet Ally"),
     36: ("plot",    "Veshari Bell-Spire",    "Veshari Conclave — Harmonic Core",
-         "Home of the crystalline Veshari bell-makers guarding the Harmonic Core.",
-         "Main Objective · Harmonic Core"),
+         "Home of the crystalline Veshari bell-makers guarding the Harmonic Core — and where Exile Master Vex's Dampening Clapper strikes the Two-Bells Standing Wave.",
+         "Main Objective · Harmonic Core & Two-Bells Wave"),
     37: ("faction", "Mycelid Homeworld (Frozen)", "Mycelid Chorus — Frozen by Stillness",
          "Starts visibly dimmed beneath a Stillness frost-veil! Break the hush from orbit with any living resonance (Taalo Stone, Veshari Harmonic Chord, Inverted Static Lullaby, or 2+ Requiems) to rekindle Cunning's green sun.",
          "Rescue Quest · Fleet Ally & -1 Echo"),
@@ -131,9 +131,9 @@ PLOT_META = {
     40: ("plot",    "Orz Under-Space Door",  "Orz Reefs — Forbidden 'Double Camper'",
          "The Orz react in hilarious cosmic dread to your Sa-Matra echo and point the way to the Under-Space ('Below') Phase Membrane.",
          "Main Objective · Under-Space Key"),
-    41: ("faction", "Torch-Clan Raiders",    "Frontier Torch-Clans",
-         "Aggressive frontier raiders testing every passing flagship.",
-         "Faction Dialogue & Combat"),
+    41: ("faction", "Kesh Salvage Yards (Rask)", "Epsilon Shifting — Captain Rask & Kesh Salvage Clans",
+         "Four-armed outer-rim scavengers with 47 Tally brass citations welded to their hull! Buy back looted Black-Box Requiems, sign the Frontier Salvage Pact, hire a Torch-Cutter escort, or fight their raiders.",
+         "Voiced Diplomacy · Requiem Trade · Torch-Cutter Escort"),
     52: ("plot",    "Static Relay Outpost",  "Static Cult Broadcast Relay",
          "Outer signal relay echoing white-noise hymns across the Lantern Twilight Core.",
          "Frontier Signal Relay & Lore"),
@@ -401,15 +401,28 @@ def enrich_atlas(raw):
         })
 
     return {
-        "edition": "Beyond the Pale Door v0.31 — Full Story Coherence, Gossip Network & 56 Authored Frontier Sites",
+        "edition": "Beyond the Pale Door v0.32 — The Living Frontier & The Undertow (24 Voiced Roles, 14 Custom Ships & 11-Node Under-Space)",
         "seed": 215908,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "counts": counts,
         "underspace": {
             "tethers": [
+                {"name": "Abyssal Tether Gamma", "x": 5000, "y": 3900},
                 {"name": "Abyssal Tether Alpha", "x": 5760, "y": 4420},
                 {"name": "Abyssal Tether Beta",  "x": 4240, "y": 4480},
-                {"name": "Abyssal Tether Gamma", "x": 5000, "y": 3900},
+            ],
+            "nodes": [
+                {"name": "Abyssal Tether Gamma", "x": 5000, "y": 3900, "role": "Southern Silence Tether"},
+                {"name": "Abyssal Tether Alpha", "x": 5760, "y": 4420, "role": "Eastern Silence Tether"},
+                {"name": "Abyssal Tether Beta",  "x": 4240, "y": 4480, "role": "Western Silence Tether"},
+                {"name": "Undertow Toll-Court",  "x": 3680, "y": 4920, "role": "Magistrate Vero — Dimensional Easement Tribunal & Subpoenaed Watch-Ledger"},
+                {"name": "Drowned Fifth Lamp",   "x": 6280, "y": 4960, "role": "Chiselled Fifth Lamp of the Hollowed Ancestors"},
+                {"name": "Under-Space Entry",    "x": 5000, "y": 5000, "role": "Abyssal Siphon Descent Entry"},
+                {"name": "Amber Sanctuary",      "x": 5000, "y": 5400, "role": "Archon Vael-Orr — The Last Living Precursor"},
+                {"name": "Sunken Archive West",  "x": 4120, "y": 5480, "role": "Sunken Precursor Resonance Vault"},
+                {"name": "Sunken Archive East",  "x": 5880, "y": 5580, "role": "Sunken Precursor Resonance Vault"},
+                {"name": "The Amber Graveyard",  "x": 3840, "y": 5760, "role": "Frozen Failed-Loop Flagships & Mirror Bridge Parley"},
+                {"name": "True Threshold Heart", "x": 5000, "y": 6150, "role": "Face-to-Face Parley with The Voice of the Stillness & 4 Endings"},
             ],
             "heart": {"name": "True Threshold Heart", "x": 5000, "y": 6150},
         },
@@ -455,8 +468,8 @@ def render_poster_png(atlas):
     # Top Title Bar
     draw.rectangle([0, 0, W, 94], fill=(8, 14, 34, 255))
     draw.line([0, 94, W, 94], fill=(56, 189, 248, 95), width=2)
-    draw.text((34, 18), "STILLNESS FRONTIER STAR ATLAS  ·  UQM: BEYOND THE PALE DOOR v0.22", fill=(248, 250, 252, 255), font=f_title)
-    draw.text((36, 60), "Canonical Live Seed 215908  ·  All 502 Star Systems · 10 Rainbow, 8 Prism-Diamond & 8 Obsidian Black Worlds · 15 QuasiSpace Portals · 12 Static Frontier Stars", fill=(148, 163, 184, 255), font=f_sub)
+    draw.text((34, 18), "STILLNESS FRONTIER STAR ATLAS  ·  UQM: BEYOND THE PALE DOOR v0.32", fill=(248, 250, 252, 255), font=f_title)
+    draw.text((36, 60), "Canonical Live Seed 215908  ·  All 502 Star Systems · 24 Voiced Roles · 11 Under-Space Nodes · 26 Rare Worlds · 15 QuasiSpace Portals", fill=(148, 163, 184, 255), font=f_sub)
 
     # Map Frame (Left 1720px wide, 1640px tall)
     mx0, my0 = 56, 124

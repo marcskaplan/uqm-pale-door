@@ -155,55 +155,26 @@ GenerateZoqFotPik_generateOrbital (SOLARSYS_STATE *solarSys,
 	if (CurStarDescPtr->Index == ZOQFOT_DEFINED
 			&& matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
 	{
-		if (StartSphereTracking (ZOQFOTPIK_SHIP))
+		PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+		ReinitQueue (&GLOBAL (ip_group_q));
+		assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
+
+		StartSphereTracking (ZOQFOTPIK_SHIP);
+		CloneShipFragment (ZOQFOTPIK_SHIP,
+				&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
+
+		GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
+		SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
+		InitCommunication (ZOQFOTPIK_CONVERSATION);
+
+		if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
 		{
-			PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
-			ReinitQueue (&GLOBAL (ip_group_q));
-			assert (CountLinks (&GLOBAL (npc_built_ship_q)) == 0);
-
-			if (GET_GAME_STATE (ZOQFOT_DISTRESS))
-			{
-				CloneShipFragment (BLACK_URQUAN_SHIP,
-					&GLOBAL (npc_built_ship_q), 0);
-
-				GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
-				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
-				InitCommunication (BLACKURQ_CONVERSATION);
-
-				if (GLOBAL(CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
-					return true;
-
-				if (GetHeadLink(&GLOBAL(npc_built_ship_q)))
-				{
-					GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
-					ReinitQueue (&GLOBAL (npc_built_ship_q));
-					GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
-					return true;
-				}
-			}
-
-			CloneShipFragment (ZOQFOTPIK_SHIP,
-					&GLOBAL (npc_built_ship_q), INFINITE_FLEET);
-
-			GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
-			SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
-			InitCommunication (ZOQFOTPIK_CONVERSATION);
-
-			if (!(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD)))
-			{
-				GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
-				ReinitQueue (&GLOBAL (npc_built_ship_q));
-				GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
-			}
-
-			return true;
+			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
+			ReinitQueue (&GLOBAL (npc_built_ship_q));
+			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
 		}
 
-		LoadStdLanderFont (&solarSys->SysInfo.PlanetInfo);
-		solarSys->PlanetSideFrame[1] =
-			CaptureDrawable (LoadGraphic (RUINS_MASK_PMAP_ANIM));
-		solarSys->SysInfo.PlanetInfo.DiscoveryString =
-			CaptureStringTable (LoadStringTable(RUINS_STRTAB));
+		return true;
 	}
 
 	if (((CurStarDescPtr->Index == ZOQ_COLONY0_DEFINED

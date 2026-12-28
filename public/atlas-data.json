@@ -1,7 +1,7 @@
 {
-  "edition": "Beyond the Pale Door v0.31 \u2014 Full Story Coherence, Gossip Network & 56 Authored Frontier Sites",
+  "edition": "Beyond the Pale Door v0.32 \u2014 The Living Frontier & The Undertow (24 Voiced Roles, 14 Custom Ships & 11-Node Under-Space)",
   "seed": 215908,
-  "generatedAt": "2026-12-23T22:03:50Z",
+  "generatedAt": "2026-12-28T01:40:35Z",
   "counts": {
     "total": 502,
     "diamond": 8,
@@ -17,6 +17,11 @@
   "underspace": {
     "tethers": [
       {
+        "name": "Abyssal Tether Gamma",
+        "x": 5000,
+        "y": 3900
+      },
+      {
         "name": "Abyssal Tether Alpha",
         "x": 5760,
         "y": 4420
@@ -25,11 +30,74 @@
         "name": "Abyssal Tether Beta",
         "x": 4240,
         "y": 4480
-      },
+      }
+    ],
+    "nodes": [
       {
         "name": "Abyssal Tether Gamma",
         "x": 5000,
-        "y": 3900
+        "y": 3900,
+        "role": "Southern Silence Tether"
+      },
+      {
+        "name": "Abyssal Tether Alpha",
+        "x": 5760,
+        "y": 4420,
+        "role": "Eastern Silence Tether"
+      },
+      {
+        "name": "Abyssal Tether Beta",
+        "x": 4240,
+        "y": 4480,
+        "role": "Western Silence Tether"
+      },
+      {
+        "name": "Undertow Toll-Court",
+        "x": 3680,
+        "y": 4920,
+        "role": "Magistrate Vero \u2014 Dimensional Easement Tribunal & Subpoenaed Watch-Ledger"
+      },
+      {
+        "name": "Drowned Fifth Lamp",
+        "x": 6280,
+        "y": 4960,
+        "role": "Chiselled Fifth Lamp of the Hollowed Ancestors"
+      },
+      {
+        "name": "Under-Space Entry",
+        "x": 5000,
+        "y": 5000,
+        "role": "Abyssal Siphon Descent Entry"
+      },
+      {
+        "name": "Amber Sanctuary",
+        "x": 5000,
+        "y": 5400,
+        "role": "Archon Vael-Orr \u2014 The Last Living Precursor"
+      },
+      {
+        "name": "Sunken Archive West",
+        "x": 4120,
+        "y": 5480,
+        "role": "Sunken Precursor Resonance Vault"
+      },
+      {
+        "name": "Sunken Archive East",
+        "x": 5880,
+        "y": 5580,
+        "role": "Sunken Precursor Resonance Vault"
+      },
+      {
+        "name": "The Amber Graveyard",
+        "x": 3840,
+        "y": 5760,
+        "role": "Frozen Failed-Loop Flagships & Mirror Bridge Parley"
+      },
+      {
+        "name": "True Threshold Heart",
+        "x": 5000,
+        "y": 6150,
+        "role": "Face-to-Face Parley with The Voice of the Stillness & 4 Endings"
       }
     ],
     "heart": {
@@ -5099,7 +5167,7 @@
     {
       "idx": 189,
       "name": "Theta Lanthorn",
-      "shortLabel": "Frontier Scouts",
+      "shortLabel": "Hollowed Sanctuary (Mara)",
       "x": 2011,
       "y": 3043,
       "plot": 6,
@@ -5110,9 +5178,9 @@
       "silence": -1,
       "category": "faction",
       "region": "Western Echo Frontier",
-      "role": "Drift Scout Enclave",
-      "notes": "Multi-species frontier scouts charting quiet lanes across the Stillness.",
-      "reward": "Faction Dialogue & Fleet Ally",
+      "role": "Theta Lanthorn \u2014 Hearth-Elder Mara & The Hollowed",
+      "notes": "First-Hush border nomads & descendants of the Concord's chiselled Fifth Lamp. Share supplies, open Lantern Bay Four sanctuary, or return the Drowned Fifth Lamp from Under-Space (US 628.0 : 496.0)!",
+      "reward": "Voiced Diplomacy \u00b7 Drowned Fifth Lamp \u00b7 Whisper-Skiff Escort",
       "hasRichWorld": false,
       "planets": [
         "Flux-Dynamo",
@@ -6784,8 +6852,8 @@
       "category": "plot",
       "region": "Eastern Chime Reaches",
       "role": "Veshari Conclave \u2014 Harmonic Core",
-      "notes": "Home of the crystalline Veshari bell-makers guarding the Harmonic Core.",
-      "reward": "Main Objective \u00b7 Harmonic Core",
+      "notes": "Home of the crystalline Veshari bell-makers guarding the Harmonic Core \u2014 and where Exile Master Vex's Dampening Clapper strikes the Two-Bells Standing Wave.",
+      "reward": "Main Objective \u00b7 Harmonic Core & Two-Bells Wave",
       "hasRichWorld": false,
       "planets": [
         "Spore-Cloud Giant",
@@ -6896,7 +6964,7 @@
     {
       "idx": 258,
       "name": "Epsilon Silverwing",
-      "shortLabel": "Gas-Mind Relay",
+      "shortLabel": "Bellwrights' Exiles (Vex)",
       "x": 250,
       "y": 4583,
       "plot": 20,
@@ -6907,9 +6975,9 @@
       "silence": -1,
       "category": "faction",
       "region": "Western Echo Frontier",
-      "role": "Drift Storm-Mind",
-      "notes": "Gas-giant philosophers analyzing atmospheric harmonics from the widening gap.",
-      "reward": "Faction Dialogue & Rift Lore",
+      "role": "Epsilon Silverwing \u2014 Exile Master Vex's Silent Chapel",
+      "notes": "Cantor Sola's banished mentor tending a phase-inverted black Dampening Bell. Claim the Dampening Clapper peacefully to reunite the Two Bells at Eta Longreach (-1 Echo Standing Wave)!",
+      "reward": "Voiced Diplomacy \u00b7 Dampening Clapper \u00b7 Null-Chime Skiff Escort",
       "hasRichWorld": true,
       "planets": [
         "Teal Drift-Giant",
@@ -6989,7 +7057,7 @@
       "silence": -1,
       "category": "faction",
       "region": "Eastern Chime Reaches",
-      "role": "Mycelid Chorus \u2014 Hushed by Stillness",
+      "role": "Mycelid Chorus \u2014 Frozen by Stillness",
       "notes": "Starts visibly dimmed beneath a Stillness frost-veil! Break the hush from orbit with any living resonance (Taalo Stone, Veshari Harmonic Chord, Inverted Static Lullaby, or 2+ Requiems) to rekindle Cunning's green sun.",
       "reward": "Rescue Quest \u00b7 Fleet Ally & -1 Echo",
       "hasRichWorld": true,
@@ -7737,8 +7805,8 @@
       "category": "plot",
       "region": "Northern Still Zone",
       "role": "Alpha Plumbline \u2014 Mirror Paradox",
-      "notes": "A future echo of your own Vindicator-class flagship reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU)!",
-      "reward": "Main Objective \u00b7 Calm Parley & Mirror Wingman",
+      "notes": "A future echo of your own Vindicator-class flagship reflecting the timeline you rejected. Arrive with Echo <= 3, >= 2 Mirror Clues, or the Taalo Stone to parley and synchronize timelines for a Wingman (+2,500 RU) & the Mirror Link transceiver!",
+      "reward": "Main Objective \u00b7 Calm Parley, Mirror Wingman & Mirror Link",
       "hasRichWorld": true,
       "planets": [
         "Isotope-Scar",
@@ -9955,7 +10023,7 @@
     {
       "idx": 374,
       "name": "Epsilon Shifting",
-      "shortLabel": "Torch-Clan Raiders",
+      "shortLabel": "Kesh Salvage Yards (Rask)",
       "x": 4879,
       "y": 7201,
       "plot": 41,
@@ -9966,9 +10034,9 @@
       "silence": -1,
       "category": "faction",
       "region": "Northern Still Zone",
-      "role": "Frontier Torch-Clans",
-      "notes": "Aggressive frontier raiders testing every passing flagship.",
-      "reward": "Faction Dialogue & Combat",
+      "role": "Epsilon Shifting \u2014 Captain Rask & Kesh Salvage Clans",
+      "notes": "Four-armed outer-rim scavengers with 47 Tally brass citations welded to their hull! Buy back looted Black-Box Requiems, sign the Frontier Salvage Pact, hire a Torch-Cutter escort, or fight their raiders.",
+      "reward": "Voiced Diplomacy \u00b7 Requiem Trade \u00b7 Torch-Cutter Escort",
       "hasRichWorld": false,
       "planets": [
         "Resin-Haze",

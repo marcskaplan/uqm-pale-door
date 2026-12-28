@@ -243,13 +243,25 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 
 ---
 
-### Frontier Neighbours (Seeded in Lore Trails, POIs & Rumors — Ready for v0.30/v0.32)
-1. **The Hollowed** — Border nomads from the First Hush (~300 ya) who chose partial Stillness to survive inside dimmed `[STATIC]` stars; whisper their letters across frost-glass worlds (*A Hollowed Child's Letters* Lore Trail) — and their ancestors were the chiselled-off fifth signatory of the Concord of Five Lamps.
-2. **Kesh Salvage Clans** — Small, quick, many-handed outer-rim scavengers who strip-mine dimmed stars and fence Black-Box Requiems to Krag's rogue captains; foils to the Mycelid Chorus.
-3. **The Bellwrights' Exiles** — Veshari heretics banished from Eta Longreach for casting *silent* dampening bells that soothe rather than challenge Below.
-4. **The Tally Census Obelisks** — Stationary sister obelisks to the roaming **Tally Acoustic Auditors** (now a full playable diplomacy/audit faction in `probe`!), tallying every living and dimmed sun since ~5,000 ya.
-5. **Choir-Refugee Convoy** — Displaced frontier colonists fleeing ahead of the expanding Moral Clock (sighted on long-range hails at Moral Clock Tier II+).
-6. **The Undertow Court** — Aristocratic toll-keepers living inside QuasiSpace eddies who resent Arilou traffic and tax every careless portal jump.
+### 17. Hearth-Elder Mara & The Hollowed (`zoqfotpik` — Full Animated/Voiced Comm & *Whisper-Skiff* in v0.32)
+- **Origin:** Descendants of the **chiselled-off fifth signatory of the Concord of Five Lamps**, pushed to the rim during the Tariff Schism (~5,000 ya) and driven into partial Stillness survival during the **First Hush (~300 ya)** at **Theta Lanthorn (`201.1 : 304.3`)** and dimmed `[STATIC]` stars.
+- **What They Want:** Recover their ancestors' **Drowned Fifth Lamp** from Under-Space (`US 628.0 : 496.0`), keep their children's embers warm without waking Below, and either hold their rim sanctuary or evacuate 42 families to The Lantern's Bay Four.
+- **Secret:** Mara's grandmother watched an Arilou survey skiff fold its wings and slip away six days before the First Hush without sounding a single alarm.
+
+### 18. Salvage Captain Rask & The Kesh Salvage Clans (`thraddash` — Full Animated/Voiced Comm & *Torch-Cutter* in v0.32)
+- **Origin:** Small, quick, four-armed outer-rim scavengers headquartered at **Epsilon Shifting (`487.9 : 720.1`)** who patrol a Raider Sphere and strip-mine darkened `[STATIC]` systems with plasma cutters.
+- **What They Want:** Paid salvage contracts (`1,000 RU` Frontier Salvage Pact), crisp RU for recovered Black-Box Requiems (`400 RU`), and mercenary escort bounties (`800 RU` for a *Torch-Cutter*).
+- **Quirk / Dry Humor:** Welds all 47 unpaid **Tally** acoustic-violation brass plaques directly onto his bridge bulkhead as free armor plating.
+
+### 19. Exile Master Vex & The Bellwrights' Exiles (`ilwrath` — Full Animated/Voiced Comm & *Null-Chime Skiff* in v0.32)
+- **Origin:** Cantor Sola's banished mentor and silent-bell artisans exiled from Eta Longreach after the First Hush to **Epsilon Silverwing (`025.0 : 458.3`)** in the Western Echo Frontier.
+- **What They Want:** Reunite their black phase-inverted **Dampening Clapper** with Cantor Sola's bright bronze carillon (`utwigc.c`) to strike the **Two-Bells Standing Wave** (`-1` Echo permanently & blunts the Second Hush Surge).
+
+### 20. Magistrate Vero & The Undertow Court (`yehat` — Full Animated/Voiced Comm & *Arbiter Galleon* in v0.32)
+- **Origin:** Aristocratic dimensional toll-keepers presiding over the **Undertow Toll-Court (`US 368.0 : 492.0`)** in Under-Space along the sheared QuasiSpace border.
+- **What They Want:** Enforce 50,000 years of unpaid Arilou transit easements — or recognize an older **Concord of Five Lamps Charter** precedent — and release the notarized **Subpoenaed Watch-Ledger** proving Caretaker Laleel's `Order 44-Null`.
+
+*(Note: Once allied at Alpha Plumbline, **The Mirror Captain** also gains a dedicated bridge-to-bridge comm channel (`shofixti` + **`Mirror Link`** device), hailable anywhere in space, at **The Amber Graveyard (`US 384.0 : 576.0`)**, and automatically before entering the True Threshold Heart.)*
 
 ---
 

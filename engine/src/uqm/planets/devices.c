@@ -501,6 +501,31 @@ InvokeDevice (BYTE which_device)
 		case URQUAN_WARP_DEVICE:
 			break;
 		case LUNAR_BASE_DEVICE:
+			/* v0.32: Mirror Phase Link — hail your phase-silver Mirror Captain bridge-to-bridge! */
+			if (PD8_HAS (PD11_MIRROR_ALLIED))
+			{
+				if (inHQSpace ())
+				{
+					SaveSisHyperState ();
+					NextActivity |= CHECK_LOAD;
+					GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+					g_pd20_mirror_device_hail = TRUE;
+					return DEVICE_SUCCESS;
+				}
+				else if (LOBYTE (GLOBAL (CurrentActivity)) == IN_INTERPLANETARY
+						&& playerInSolarSystem ())
+				{
+					NextActivity |= CHECK_LOAD;
+					GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+					EncounterGroup = 0;
+					PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
+					ReinitQueue (&GLOBAL (ip_group_q));
+					if (playerInPlanetOrbit ())
+						SaveSolarSysLocation ();
+					g_pd20_mirror_device_hail = TRUE;
+					return DEVICE_SUCCESS;
+				}
+			}
 			break;
 	}
 
@@ -694,7 +719,7 @@ InventoryDevices (BYTE *pDeviceMap, COUNT Size)
 				DeviceState = GET_GAME_STATE (BURV_BROADCASTERS_ON_SHIP);
 				break;
 			case LUNAR_BASE_DEVICE:
-				DeviceState = GET_GAME_STATE (MOONBASE_ON_SHIP);
+				DeviceState = PD8_HAS (PD11_MIRROR_ALLIED) ? 1 : 0;
 				break;
 		}
 

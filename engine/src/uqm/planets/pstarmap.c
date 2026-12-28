@@ -1762,6 +1762,15 @@ DrawStarMap (COUNT race_update, RECT *pClipRect)
 			else if (nid == 7)
 				s.frame = SetRelFrameIndex (star_frame,
 						GIANT_STAR * NUM_STAR_COLORS + YELLOW_BODY);
+			else if (nid == 8)
+				s.frame = SetRelFrameIndex (star_frame,
+						GIANT_STAR * NUM_STAR_COLORS + BLUE_BODY);
+			else if (nid == 9)
+				s.frame = SetRelFrameIndex (star_frame,
+						GIANT_STAR * NUM_STAR_COLORS + GREEN_BODY);
+			else if (nid == 10)
+				s.frame = SetRelFrameIndex (star_frame,
+						DWARF_STAR * NUM_STAR_COLORS + ORANGE_BODY);
 			else
 			{
 				DWORD bit = (nid == 1) ? PD5_TETHER_ALPHA_BROKEN
@@ -4443,6 +4452,24 @@ UpdateCursorInfo (UNICODE *prevbuf)
 							PD8_HAS (PD11_PRECURSOR_MET)
 							? "AMBER SANCTUARY - ARCHON BLESSED"
 							: "AMBER SANCTUARY (PRECURSOR ARCHON)");
+					break;
+				case 8:
+					utf8StringCopy (buf, sizeof (buf),
+							(PD16_GET_FIELD (PD20_UNDERTOW_SHIFT, PD20_UNDERTOW_MASK) != PD20_UNDERTOW_UNMET)
+							? "UNDERTOW TOLL-COURT - WRIT GRANTED"
+							: "UNDERTOW TOLL-COURT (MAGISTRATE VERO)");
+					break;
+				case 9:
+					utf8StringCopy (buf, sizeof (buf),
+							PD16_HAS (PD20_FIFTH_LAMP_CLAIM)
+							? "DROWNED FIFTH LAMP - RECOVERED"
+							: "DROWNED FIFTH LAMP (CONCORD RELIC)");
+					break;
+				case 10:
+					utf8StringCopy (buf, sizeof (buf),
+							PD16_HAS (PD20_GRAVEYARD_VISITED)
+							? "THE AMBER GRAVEYARD - LOOP-ONE VIGIL"
+							: "THE AMBER GRAVEYARD (LOOP-ONE WRECK)");
 					break;
 				default:
 					utf8StringCopy (buf, sizeof (buf), "UNDER-SPACE ANOMALY");

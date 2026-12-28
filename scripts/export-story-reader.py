@@ -296,6 +296,60 @@ def build_reader_json():
             "entries": entries,
         })
 
+    # Export v0.32 Wave 20 C-driven voiced comm roles (24 voiced roles total)
+    from story import wave20_v032_living_frontier as w20
+    pd20_by_race = {}
+    for vr, clip, text in w20.PD20_INTERACTIVE_CLIPS:
+        tag = clip.replace(".ogg", "").upper()
+        pd20_by_race.setdefault(vr, []).append({
+            "tag": tag,
+            "kind": "npc",
+            "bespoke": True,
+            "text": text,
+        })
+    PD20_FACTION_META = [
+        ("zoqfotpik", "Hearth-Elder Mara (The Hollowed)", "/img/race-hollowed.jpg", "Living Frontier", "Theta Lanthorn (201.1 : 304.3) & Dimmed Stars",
+         "First-Hush border nomads & descendants of the chiselled Fifth Lamp — recover the Drowned Fifth Lamp from Under-Space!",
+         "engine/src/uqm/comm/zoqfot/zoqfotc.c"),
+        ("thraddash", "Captain Rask (Kesh Salvage Clans)", "/img/race-kesh.jpg", "Living Frontier", "Epsilon Shifting (487.9 : 720.1) & Raider Sphere",
+         "Four-armed outer-rim scavengers trading looted Requiems, 47 welded Tally plaques, Frontier Salvage Pacts & Torch-Cutter escorts",
+         "engine/src/uqm/comm/thradd/thraddc.c"),
+        ("ilwrath",   "Exile Master Vex (Bellwrights' Exiles)", "/img/race-exiles.jpg", "Living Frontier", "Epsilon Silverwing (025.0 : 458.3)",
+         "Cantor Sola's banished mentor tending the black Dampening Clapper — unlocks the Two-Bells Standing Wave (-1 Echo)",
+         "engine/src/uqm/comm/ilwrath/ilwrathc.c"),
+        ("yehat",     "Magistrate Vero (The Undertow Court)", "/img/race-undertow.jpg", "Under-Space", "Undertow Toll-Court (US 368.0 : 492.0)",
+         "Dimensional easement tribunal holding the notarized Subpoenaed Watch-Ledger on Caretaker Laleel's Order 44-Null",
+         "engine/src/uqm/comm/yehat/yehatc.c"),
+        ("shofixti",  "The Mirror Captain (Bridge Link)", "/img/race-mirror-bridge.jpg", "Mirror Link", "Mirror Link Device · Amber Graveyard (US 384.0 : 576.0)",
+         "Phase-silver future version of you — hailable anytime via Mirror Link, at The Amber Graveyard, and before the True Heart",
+         "engine/src/uqm/comm/shofixt/shofixt.c"),
+    ]
+    resp_re = re.compile(r'static\s+char\s+([A-Za-z0-9_]+)\s*\[\]\s*=\s*"((?:[^"\\]|\\.)*)"')
+    for fid, name, portrait, wave, star, summary, c_rel in PD20_FACTION_META:
+        entries = list(pd20_by_race.get(fid, []))
+        c_path = ROOT / c_rel
+        if c_path.exists():
+            seen_p = set()
+            for m in resp_re.finditer(c_path.read_text(encoding="utf-8")):
+                ptag = f"prompt_{m.group(1).lower()}"
+                ptxt = m.group(2).replace('\\"', '"').strip()
+                if ptxt and ptxt not in seen_p:
+                    seen_p.add(ptxt)
+                    entries.append({"tag": ptag, "kind": "player", "bespoke": True, "text": ptxt})
+        hi = [e["tag"] for e in entries if e["kind"] == "npc"][:5]
+        factions.append({
+            "id": fid,
+            "name": name,
+            "portrait": portrait,
+            "wave": wave,
+            "star": star,
+            "summary": summary,
+            "highlights": hi,
+            "bespokeCount": len(entries),
+            "totalCount": len(entries),
+            "entries": entries,
+        })
+
     landers = []
     for cat in ("energy", "bio"):
         cdir = ADDON_DIR / "base" / "lander" / cat

@@ -1,29 +1,32 @@
 //Copyright Paul Reiche, Fred Ford. 1992-2002
-
 /*
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * Beyond the Pale Door v0.32 — THE MIRROR CAPTAIN (BRIDGE-TO-BRIDGE CHANNEL)
+ * Intimate face-to-face animated & voiced bridge conversations with your
+ * phase-silver Mirror self (SHOFIXTI_CONVERSATION):
+ *   - Hailable anytime via the Mirror Phase Transceiver once allied at Alpha Plumbline
+ *   - Triggered at The Amber Graveyard wreck in Under-Space (US 384.0 : 576.0)
+ *   - Triggered automatically once all 3 Abyssal Tethers fall before entering the Heart
  */
 
 #include "../commall.h"
 #include "resinst.h"
 #include "strings.h"
 
+#include <stdio.h>
 #include "uqm/lua/luacomm.h"
+#include "uqm/build.h"
 #include "uqm/gameev.h"
-#include "uqm/races.h"
+#include "uqm/setup.h"
+#include "uqm/sis.h"
+#include "uqm/starmap.h"
+#include "uqm/pd15_world_depth.h"
 
+#define MIR_R_Q_LOOP1     ((RESPONSE_REF)0x7581)
+#define MIR_R_Q_LALEEL    ((RESPONSE_REF)0x7582)
+#define MIR_R_Q_ANCHOR    ((RESPONSE_REF)0x7583)
+#define MIR_R_Q_CHANGED   ((RESPONSE_REF)0x7584)
+#define MIR_R_REJOIN      ((RESPONSE_REF)0x7585)
+#define MIR_R_BYE         ((RESPONSE_REF)0x7586)
 
 static LOCDATA shofixti_desc =
 {
@@ -36,624 +39,188 @@ static LOCDATA shofixti_desc =
 	WHITE_COLOR_INIT, /* AlienTextFColor */
 	BLACK_COLOR_INIT, /* AlienTextBColor */
 	{0, 0}, /* AlienTextBaseline */
-	0, /* SIS_TEXT_WIDTH, */ /* AlienTextWidth */
+	0, /* AlienTextWidth */
 	ALIGN_CENTER, /* AlienTextAlign */
 	VALIGN_TOP, /* AlienTextValign */
-	SHOFIXTI_COLOR_MAP, /* AlienColorMap */
+	NULL_RESOURCE, /* AlienColorMap */
 	SHOFIXTI_MUSIC, /* AlienSong */
 	{
-		SHOFIXTI_ALT_PMAP_ANIM, /* AlienAltFrame */
+		NULL_RESOURCE, /* AlienAltFrame */
 		NULL_RESOURCE, /* AlienAltColorMap */
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	SHOFIXTI_CONVERSATION_PHRASES, /* PlayerPhrases */
-	11, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
-		{
-			5, /* StartIndex */
-			15, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, 0, /* FrameRate */
-			ONE_SECOND / 30, 0, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			20, /* StartIndex */
-			3, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			(ONE_SECOND >> 1), (ONE_SECOND >> 1) * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			23, /* StartIndex */
-			3, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, 0, /* FrameRate */
-			(ONE_SECOND >> 1), (ONE_SECOND >> 1) * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			26, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 30, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			29, /* StartIndex */
-			4, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-
-		{
-			33, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			39, /* StartIndex */
-			7, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* RestartRate */
-			(1 << 7), /* BlockMask */
-		},
-		{
-			46, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* RestartRate */
-			(1 << 6), /* BlockMask */
-		},
-		{
-			52, /* StartIndex */
-			4, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			56, /* StartIndex */
-			7, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* RestartRate */
-			(1 << 10), /* BlockMask */
-		},
-		{
-			63, /* StartIndex */
-			6, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND / 20, ONE_SECOND / 30, /* RestartRate */
-			(1 << 9), /* BlockMask */
-		},
+	0, /* NumAnimations (custom 4-frame 243x107 Mirror Captain phase-visor portrait) */
+	{
+		{ 0, 0, 0, 0, 0, 0, 0, 0 },
 	},
-	{ /* AlienTransitionDesc */
-		0, /* StartIndex */
-		0, /* NumFrames */
-		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
-		0, /* BlockMask */
-	},
-	{ /* AlienTalkDesc */
+	{ 0, 0, 0, 0, 0, 0, 0, 0 },
+	{ /* AlienTalkDesc - 4-frame phase-silver visor & temporal scanline pulse */
 		1, /* StartIndex */
-		4, /* NumFrames */
+		3, /* NumFrames */
 		0, /* AnimFlags */
-		ONE_SECOND / 20, 0, /* FrameRate */
-		ONE_SECOND / 15, 0, /* RestartRate */
+		ONE_SECOND / 14, 0, /* FrameRate */
+		ONE_SECOND / 11, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	NULL, /* AlienNumberSpeech - none */
-	/* Filler for loaded resources */
+	NULL, /* AlienNumberSpeech */
 	NULL, NULL, NULL,
 	NULL,
 	NULL,
 };
 
-static RESPONSE_REF shofixti_name;
+static BOOLEAN s_q_loop1 = FALSE;
+static BOOLEAN s_q_laleel = FALSE;
+static BOOLEAN s_q_anchor = FALSE;
+static BOOLEAN s_q_changed = FALSE;
 
 static void
-GetShofixtiName (void)
+MirrorBye (RESPONSE_REF R)
 {
-	if (GET_GAME_STATE (SHOFIXTI_KIA))
-		shofixti_name = katana;
+	(void)R;
+	setSegue (Segue_peace);
+	if (PD5_TETHERS_COUNT () >= 3)
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_bye_heart.ogg",
+				"I am locked tight on your starboard wing, Captain. Whatever waits inside the True Threshold Heart, you won't walk into that room alone this time. Take us in when you're ready.");
+	}
 	else
-		shofixti_name = tanaka;
+	{
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_bye_wing.ogg",
+				"Phase-link standing by on our private band. Keep your helm steady -- I have your six across every light-year left.");
+	}
 }
 
 static void
-ExitConversation (RESPONSE_REF R)
+MirrorMenu (RESPONSE_REF R)
 {
-	setSegue (Segue_hostile);
+	static char qLoop1[]   = "Tell me everything: what really broke us in your first timeline?";
+	static char qLaleel[]  = "In your loop, did you ever forgive Caretaker Laleel for Order 44-Null?";
+	static char qAnchor[]  = "What did Archon Vael-Orr's anchor math tell you that you're holding back?";
+	static char qChanged[] = "Look at the allies flying with us now -- we already broke your old loop, didn't we?";
+	static char qRejoin[]  = "Phase your silver hull back onto our active escort wing.";
+	static char qBye[]     = "Hold formation on my wing, Mirror. Closing private bridge channel.";
 
-	if (PLAYER_SAID (R, bye0))
+	BOOLEAN hasCoalition = PD14_HAS (PD14_MYCELID_FREED)
+			|| PD8_HAS (PD11_TAALO_URQUAN_HEALED)
+			|| PD14_HAS (PD20_TWO_BELLS_CHORD)
+			|| (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) != PD16_HOLLOWED_UNMET);
+
+	if (R == MIR_R_Q_LOOP1)
 	{
-		NPCPhrase (GOODBYE);
-
-		setSegue (Segue_peace);
+		s_q_loop1 = TRUE;
+		PD16_SET (PD20_MIRROR_TALK_LOOP1);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_q_loop1.ogg",
+				"I fought the Drift like it was a second Ur-Quan war. I bolted on the loudest Precursor cannons I could buy, blew past Cunning's frozen sky because I thought we didn't have time, treated Factor Krag like a common pirate, and reached the Heart completely alone while nine frontier suns went dark behind me. When I tried to blast the hinge shut by force, the shockwave tore the Crateris rift twice as wide -- so I spent our core's last pulse diving backward through the tear to pull your keel across and scatter five footprints where I knew we'd look.");
 	}
-	else if (PLAYER_SAID (R, go_ahead))
+	else if (R == MIR_R_Q_LALEEL)
 	{
-		NPCPhrase (ON_SECOND_THOUGHT);
-
-		setSegue (Segue_peace);
+		s_q_laleel = TRUE;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_q_laleel.ogg",
+				"No... and I regretted it every quiet watch afterward. When I found our old bridge signet with Order Forty-Four-Null stamped across it, I stormed out of The Lantern and never hailed her again. Only down in the Amber Graveyard did I understand what fifty thousand years of sitting alone over a cracked cellar door does to someone. Next time you dock at The Lantern, tell her the tea isn't nearly as bad as we pretended.");
 	}
-	else if (PLAYER_SAID (R, need_you_for_duty))
+	else if (R == MIR_R_Q_ANCHOR)
 	{
-		NPCPhrase (OK_WILL_BE_SENTRY);
-
-		SetHomeworldKnown (SHOFIXTI_HOME);
-
-		setSegue (Segue_peace);
+		s_q_anchor = TRUE;
+		PD16_SET (PD20_MIRROR_TALK_LOOP1);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_q_anchor.ogg",
+				"You always could read our own pauses... Listen: Archon Vael-Orr held the Pale Door hinge for a quarter-million years because a living mind has to balance the seam from Below. Dead machinery cracks; unguided silence leaks. If you unite Vael-Orr's chord with the Taalo song and keep the frontier stars alive, one of us can fly back through a healed door to blue Orion skies -- because the other one of us is already out of a timeline to go home to. Don't argue with me yet. Just get us to the Heart.");
 	}
-	else if (PLAYER_SAID (R, females)
-			|| PLAYER_SAID (R, nubiles)
-			|| PLAYER_SAID (R, rat_babes))
+	else if (R == MIR_R_Q_CHANGED)
 	{
-		NPCPhrase (LEAPING_HAPPINESS);
-
-		SET_GAME_STATE (SHOFIXTI_RECRUITED, 1);
-		SET_GAME_STATE (MAIDENS_ON_SHIP, 0);
-		setSegue (Segue_peace);
-
-		AddEvent (RELATIVE_EVENT, 2, 0, 0, SHOFIXTI_RETURN_EVENT);
+		s_q_changed = TRUE;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_q_changed.ogg",
+				"You didn't just bend my loop, Captain -- you shattered it wide open. In my run, Cunning stayed a black grave, the Penitents died guarding stone in the dark, and nobody even listened on the Hollowed whisper-band. Hearing living voices answer our hail across this sector... for the first time since the hinge snapped, I actually believe you are going to make it home.");
 	}
-	else if (PLAYER_SAID (R, dont_attack))
+	else if (R == MIR_R_REJOIN)
 	{
-		NPCPhrase (TYPICAL_PLOY);
-
-		SET_GAME_STATE (SHOFIXTI_STACK1, 1);
-	}
-	else if (PLAYER_SAID (R, hey_stop))
-	{
-		NPCPhrase (ONLY_STOP);
-
-		SET_GAME_STATE (SHOFIXTI_STACK1, 2);
-	}
-	else if (PLAYER_SAID (R, look_you_are))
-	{
-		NPCPhrase (TOO_BAD);
-
-		SET_GAME_STATE (SHOFIXTI_STACK1, 3);
-	}
-	else if (PLAYER_SAID (R, no_one_insults))
-	{
-		NPCPhrase (YOU_LIMP);
-
-		SET_GAME_STATE (SHOFIXTI_STACK2, 1);
-	}
-	else if (PLAYER_SAID (R, mighty_words))
-	{
-		NPCPhrase (HANG_YOUR);
-
-		SET_GAME_STATE (SHOFIXTI_STACK2, 2);
-	}
-	else if (PLAYER_SAID (R, dont_know))
-	{
-		NPCPhrase (NEVER);
-
-		SET_GAME_STATE (SHOFIXTI_STACK3, 1);
-	}
-	else if (PLAYER_SAID (R, look0))
-	{
-		NPCPhrase (FOR_YOU);
-
-		SET_GAME_STATE (SHOFIXTI_STACK3, 2);
-	}
-	else if (PLAYER_SAID (R, no_bloodshed))
-	{
-		NPCPhrase (YES_BLOODSHED);
-
-		SET_GAME_STATE (SHOFIXTI_STACK3, 3);
-	}
-	else if (PLAYER_SAID (R, dont_want_to_fight))
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (SHOFIXTI_STACK4);
-		switch (NumVisits++)
+		if (CountEscortShips (HUMAN_SHIP) == 0 && EscortFeasibilityStudy (HUMAN_SHIP) > 0)
 		{
-			case 0:
-				NPCPhrase (MUST_FIGHT_YOU_URQUAN_1);
-				break;
-			case 1:
-				NPCPhrase (MUST_FIGHT_YOU_URQUAN_2);
-				break;
-			case 2:
-				NPCPhrase (MUST_FIGHT_YOU_URQUAN_3);
-				break;
-			case 3:
-				NPCPhrase (MUST_FIGHT_YOU_URQUAN_4);
-				--NumVisits;
-				break;
+			AddEscortShips (HUMAN_SHIP, 1);
+			DrawSISMessage ("MIRROR WINGMAN LOCKED ON FORMATION");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_rejoin.ogg",
+					"Phase-capacitors recharged and silver hull locked tight on your wing! Let's show Below what two iterations of the same stubborn captain look like in formation.");
 		}
-		SET_GAME_STATE (SHOFIXTI_STACK4, NumVisits);
-	}
-}
-
-static void
-GiveMaidens (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, important_duty))
-	{
-		NPCPhrase (WHAT_DUTY);
-
-		Response (procreating_wildly, GiveMaidens);
-		Response (replenishing_your_species, GiveMaidens);
-		Response (hope_you_have, GiveMaidens);
-	}
-	else
-	{
-		NPCPhrase (SOUNDS_GREAT_BUT_HOW);
-
-		Response (females, ExitConversation);
-		Response (nubiles, ExitConversation);
-		Response (rat_babes, ExitConversation);
-	}
-}
-
-static void
-ConsoleShofixti (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, dont_do_it))
-	{
-		NPCPhrase (YES_I_DO_IT);
-		DISABLE_PHRASE (dont_do_it);
-	}
-	else
-		NPCPhrase (VERY_SAD_KILL_SELF);
-
-	if (GET_GAME_STATE (MAIDENS_ON_SHIP))
-	{
-		Response (important_duty, GiveMaidens);
-	}
-	if (PHRASE_ENABLED (dont_do_it))
-	{
-		Response (dont_do_it, ConsoleShofixti);
-	}
-	Response (need_you_for_duty, ExitConversation);
-	Response (go_ahead, ExitConversation);
-}
-
-static void
-ExplainDefeat (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, i_am_nice))
-		NPCPhrase (MUST_UNDERSTAND);
-	else if (PLAYER_SAID (R, i_am_guy))
-		NPCPhrase (NICE_BUT_WHAT_IS_DONKEY);
-	else /* if (PLAYER_SAID (R, i_am_captain)) */
-		NPCPhrase (SO_SORRY);
-	NPCPhrase (IS_DEFEAT_TRUE);
-
-	Response (yes_and_no, ConsoleShofixti);
-	Response (clobbered, ConsoleShofixti);
-	Response (butt_blasted, ConsoleShofixti);
-}
-
-static void
-RealizeMistake (RESPONSE_REF R)
-{
-	(void) R;  // ignored
-	NPCPhrase (DGRUNTI);
-	SET_GAME_STATE (SHOFIXTI_STACK1, 0);
-	SET_GAME_STATE (SHOFIXTI_STACK3, 0);
-	SET_GAME_STATE (SHOFIXTI_STACK2, 3);
-
-	Response (i_am_captain, ExplainDefeat);
-	Response (i_am_nice, ExplainDefeat);
-	Response (i_am_guy, ExplainDefeat);
-}
-
-static void
-Hostile (RESPONSE_REF R)
-{
-	(void) R;  // ignored
-	switch (GET_GAME_STATE (SHOFIXTI_STACK1))
-	{
-		case 0:
-			Response (dont_attack, ExitConversation);
-			break;
-		case 1:
-			Response (hey_stop, ExitConversation);
-			break;
-		case 2:
-			Response (look_you_are, ExitConversation);
-			break;
-	}
-	switch (GET_GAME_STATE (SHOFIXTI_STACK2))
-	{
-		case 0:
-			Response (no_one_insults, (
-					NOMAD_DIF (OPTVAL_NOM_NORM)
-					? RealizeMistake : ExitConversation));
-			break;
-		case 1:
-			Response (mighty_words, ExitConversation);
-			break;
-		case 2:
-			Response (donkey_breath, RealizeMistake);
-			break;
-	}
-	switch (GET_GAME_STATE (SHOFIXTI_STACK3))
-	{
-		case 0:
-			Response (dont_know, ExitConversation);
-			break;
-		case 1:
+		else
 		{
-			construct_response (
-					shared_phrase_buf,
-					look0,
-					"",
-					shofixti_name,
-					"",
-					look1,
-					(UNICODE*)NULL);
-			DoResponsePhrase (look0, ExitConversation, shared_phrase_buf);
-			break;
+			DrawSISMessage ("ESCORT BERTHS FULL");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_wing_ready.ogg",
+					"I am pacing right beside you on phase-standby -- clear a wingman slot whenever you want my silver hull directly in the battle line.");
 		}
-		case 2:
-			Response (look_you_are, ExitConversation);
-			break;
-	}
-	Response (dont_want_to_fight, ExitConversation);
-}
-
-static void
-Friendly (RESPONSE_REF R)
-{
-	BYTE i, LastStack;
-	struct
-	{
-		RESPONSE_REF pStr;
-		UNICODE *c_buf;
-	} Resp[3];
-	static UNICODE buf0[80], buf1[80];
-	
-	LastStack = 0;
-	memset (Resp, 0, sizeof (Resp));
-	if (PLAYER_SAID (R, report0))
-	{
-		NPCPhrase (NOTHING_NEW);
-
-		DISABLE_PHRASE (report0);
-	}
-	else if (PLAYER_SAID (R, why_here0))
-	{
-		NPCPhrase (I_GUARD);
-
-		SetHomeworldKnown (SHOFIXTI_HOME);
-
-		LastStack = 1;
-		SET_GAME_STATE (SHOFIXTI_STACK1, 1);
-	}
-	else if (PLAYER_SAID (R, what_happened))
-	{
-		NPCPhrase (MET_VUX);
-
-		LastStack = 1;
-		SET_GAME_STATE (SHOFIXTI_STACK1, 2);
-	}
-	else if (PLAYER_SAID (R, glory_device))
-	{
-		NPCPhrase (SWITCH_BROKE);
-
-		SET_GAME_STATE (SHOFIXTI_STACK1, 3);
-	}
-	else if (PLAYER_SAID (R, where_world))
-	{
-		NPCPhrase (BLEW_IT_UP);
-
-		SetHomeworldKnown (SHOFIXTI_HOME);
-
-		LastStack = 2;
-		SET_GAME_STATE (SHOFIXTI_STACK3, 1);
-	}
-	else if (PLAYER_SAID (R, how_survive))
-	{
-		NPCPhrase (NOT_HERE);
-
-		SET_GAME_STATE (SHOFIXTI_STACK3, 2);
 	}
 
-	if (PHRASE_ENABLED (report0))
-	{
-		construct_response (
-				buf0,
-				report0,
-				"",
-				shofixti_name,
-				"",
-				report1,
-				(UNICODE*)NULL);
-		Resp[0].pStr = report0;
-		Resp[0].c_buf = buf0;
-	}
-
-	switch (GET_GAME_STATE (SHOFIXTI_STACK1))
-	{
-		case 0:
-			construct_response (
-					buf1,
-					why_here0,
-					"",
-					shofixti_name,
-					"",
-					why_here1,
-					(UNICODE*)NULL);
-			Resp[1].pStr = why_here0;
-			Resp[1].c_buf = buf1;
-			break;
-		case 1:
-			Resp[1].pStr = what_happened;
-			break;
-		case 2:
-			Resp[1].pStr = glory_device;
-			break;
-	}
-
-	switch (GET_GAME_STATE (SHOFIXTI_STACK3))
-	{
-		case 0:
-				Resp[2].pStr = where_world;
-			break;
-		case 1:
-				Resp[2].pStr = how_survive;
-			break;
-	}
-
-	if (Resp[LastStack].pStr)
-		DoResponsePhrase (Resp[LastStack].pStr, Friendly, Resp[LastStack].c_buf);
-	for (i = 0; i < 3; ++i)
-	{
-		if (i != LastStack && Resp[i].pStr)
-			DoResponsePhrase (Resp[i].pStr, Friendly, Resp[i].c_buf);
-	}
-	if (GET_GAME_STATE (MAIDENS_ON_SHIP))
-	{
-		Response (important_duty, GiveMaidens);
-	}
-
-	construct_response (
-			shared_phrase_buf,
-			bye0,
-			"",
-			shofixti_name,
-			"",
-			bye1,
-			(UNICODE*)NULL);
-	DoResponsePhrase (bye0, ExitConversation, shared_phrase_buf);
+	if (!s_q_loop1)
+		DoResponsePhrase (MIR_R_Q_LOOP1, MirrorMenu, qLoop1);
+	if (!s_q_laleel && PD15_HasKnowledge (PD15_KNOW_ARILOU))
+		DoResponsePhrase (MIR_R_Q_LALEEL, MirrorMenu, qLaleel);
+	if (!s_q_anchor && (PD15_HasKnowledge (PD15_KNOW_PRECURSOR) || inUnderSpace () || PD5_TETHERS_COUNT () >= 1))
+		DoResponsePhrase (MIR_R_Q_ANCHOR, MirrorMenu, qAnchor);
+	if (!s_q_changed && hasCoalition)
+		DoResponsePhrase (MIR_R_Q_CHANGED, MirrorMenu, qChanged);
+	if (PD11_HasMirrorWingman () && CountEscortShips (HUMAN_SHIP) == 0)
+		DoResponsePhrase (MIR_R_REJOIN, MirrorMenu, qRejoin);
+	DoResponsePhrase (MIR_R_BYE, MirrorBye, qBye);
 }
 
 static void
 Intro (void)
 {
-	if (LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
-	{
-		NPCPhrase (OUT_TAKES);
+	s_q_loop1 = FALSE;
+	s_q_laleel = FALSE;
+	s_q_anchor = FALSE;
+	s_q_changed = FALSE;
 
-		setSegue (Segue_peace);
-		return;
+	setSegue (Segue_peace);
+	PD15_GrantKnowledge (PD15_KNOW_MIRROR);
+
+	if (inUnderSpace () && PD5_TETHERS_COUNT () >= 3 && !PD16_HAS (PD20_MIRROR_TALK_HEART))
+	{
+		PD16_SET (PD20_MIRROR_TALK_HEART | PD20_MIRROR_TALK_LOOP1);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_intro_preheart.ogg",
+				"Hold throttle for thirty seconds before we dive into the Heart, Captain... All three Abyssal Tethers are down, and the lock ahead is finally open. Before we face the Voice of the Stillness, look across the phase-glass at me -- there are a few things I never got to say when I walked into that chamber alone.");
 	}
-
-	GetShofixtiName ();
-
-	if (GET_GAME_STATE (SHOFIXTI_STACK2) > 2)
+	else if (inUnderSpace () && PD16_HAS (PD20_GRAVEYARD_VISITED) && !PD16_HAS (PD20_MIRROR_TALK_LOOP1))
 	{
-		NPCPhrase (FRIENDLY_HELLO);
-
-		Friendly ((RESPONSE_REF)0);
+		PD16_SET (PD20_MIRROR_TALK_LOOP1);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_intro_graveyard.ogg",
+				"See those amber-crusted ribs drifting off our port bow? That is what's left of my tender crew from Loop One -- frozen where we tried to force the lower seam without allies or a counter-chord. I didn't bring you down to the Amber Graveyard to frighten you; I wanted you to see why your choices upstairs matter.");
 	}
 	else
 	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (SHOFIXTI_VISITS);
-		if (GET_GAME_STATE (SHOFIXTI_KIA))
-		{
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (HOSTILE_KATANA_1);
-					break;
-				case 1:
-					NPCPhrase (HOSTILE_KATANA_2);
-					break;
-				case 2:
-					NPCPhrase (HOSTILE_KATANA_3);
-					break;
-				case 3:
-					NPCPhrase (HOSTILE_KATANA_4);
-					--NumVisits;
-					break;
-			}
-		}
-		else
-		{
-			switch (NumVisits++)
-			{
-				case 0:
-					NPCPhrase (HOSTILE_TANAKA_1);
-					break;
-				case 1:
-					NPCPhrase (HOSTILE_TANAKA_2);
-					break;
-				case 2:
-					NPCPhrase (HOSTILE_TANAKA_3);
-					break;
-				case 3:
-					NPCPhrase (HOSTILE_TANAKA_4);
-					break;
-				case 4:
-					NPCPhrase (HOSTILE_TANAKA_5);
-					break;
-				case 5:
-					NPCPhrase (HOSTILE_TANAKA_6);
-					break;
-				case 6:
-					NPCPhrase (HOSTILE_TANAKA_7);
-					break;
-				case 7:
-					NPCPhrase (HOSTILE_TANAKA_8);
-					--NumVisits;
-					break;
-			}
-		}
-		SET_GAME_STATE (SHOFIXTI_VISITS, NumVisits);
-
-		Hostile ((RESPONSE_REF)0);
+		PD16_SET (PD20_MIRROR_TALK_LOOP1);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mirror_intro_bridge.ogg",
+				"Private phase-band locked, bridge to bridge. Still tapping your thumb twice on the helm console whenever the stars go quiet, I see -- funny how forty thousand light-years and a broken timeline don't cure old habits. What's on your mind, Captain?");
 	}
+
+	MirrorMenu ((RESPONSE_REF)0);
 }
 
 static COUNT
 uninit_shofixti (void)
 {
 	luaUqm_comm_uninit ();
-	return(0);
+	return (0);
 }
 
 static void
 post_shofixti_enc (void)
 {
-	// nothing defined so far
 }
 
 LOCDATA*
 init_shofixti_comm (void)
 {
- 	LOCDATA *retval;
-
 	shofixti_desc.init_encounter_func = Intro;
 	shofixti_desc.post_encounter_func = post_shofixti_enc;
 	shofixti_desc.uninit_encounter_func = uninit_shofixti;
 
 	luaUqm_comm_init (NULL, NULL_RESOURCE);
-			// Initialise Lua for string interpolation. This will be
-			// generalised in the future.
-	if (EXTENDED)
-		altResFlags |= USE_ALT_FRAME;
+	altResFlags &= ~USE_ALT_FRAME;
 
-	shofixti_desc.AlienTextBaseline.x =
-			TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
+	shofixti_desc.AlienTextBaseline.x = TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
 	shofixti_desc.AlienTextBaseline.y = 0;
-	shofixti_desc.AlienTextWidth = SIS_TEXT_WIDTH;
+	shofixti_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
 	setSegue (Segue_peace);
-
-	retval = &shofixti_desc;
-
-	return (retval);
+	return (&shofixti_desc);
 }

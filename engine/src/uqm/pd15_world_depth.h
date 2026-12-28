@@ -88,6 +88,9 @@ extern BOOLEAN PD15_FormatBiomeReport (const char *planetTypeName, char *buf, si
 #define PD15_KNOW_FIRST_HUSH  (1u << 16)
 #define PD15_KNOW_KESH        (1u << 17)
 #define PD15_KNOW_TALLY       (1u << 18)
+#define PD15_KNOW_HOLLOWED    (1u << 19)
+#define PD15_KNOW_EXILES      (1u << 20)
+#define PD15_KNOW_UNDERTOW    (1u << 21)
 
 extern unsigned int PD15_GetKnowledgeMask (void);
 extern void PD15_GrantKnowledge (unsigned int mask);
