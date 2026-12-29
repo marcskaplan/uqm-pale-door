@@ -937,12 +937,26 @@ def ep1_s4_krell(page, port, rec):
         )
         st = choose_full(page, hit, read_pause_s=2.0)
 
-    # 1. Open Krell's Drift Commodity & Frontier Barter Charter Menu -> Ask Who Barters Alien Schematics (Logs 7 Hubs!) & Sell Spore-Amber!
-    ok_b, _ = pick_matching(page, ["sell drift commodities"], fallback_idx=None, read_pause_s=2.2)
-    if ok_b:
-        pick_matching(page, ["ask krell who barters elements"], fallback_idx=0, read_pause_s=2.6)
-        pick_matching(page, ["sell 1 spore-amber"], fallback_idx=None, read_pause_s=2.2)
-        pick_matching(page, ["finished bartering"], fallback_idx=None, read_pause_s=1.8)
+    # 1. Open Krell's Visual Drift Barter Exchange -> 7-Hub Barter Charter, Sell Spore-Amber (+140 Cr) & Nested [L] Price Ledger!
+    if any("sell drift commodities" in r.lower() for r in (get_st(page).get("responses") or [])):
+        page.evaluate("() => window.__uqmTest.chooseResponse('Sell Drift Commodities')")
+        wait_for(page, "s => s.inBarterScreen === true", 12000)
+        time.sleep(2.4)
+        pulse(page, "SELECT", 1, 240)  # Row 0: 7-Hub Barter Charter
+        time.sleep(2.4)
+        pulse(page, "DOWN", 2, 220)    # Row 2: SELL Spore-Amber (+140 Cr)
+        time.sleep(1.8)
+        pulse(page, "SELECT", 1, 240)
+        time.sleep(2.2)
+        page.keyboard.press("l")       # Open nested Drift Barter Price Ledger!
+        wait_for(page, "s => s.inPriceLedger === true", 8000)
+        time.sleep(2.4)
+        pulse(page, "CANCEL", 1, 240)  # Back to Visual Barter Screen
+        wait_for(page, "s => !s.inPriceLedger && s.inBarterScreen", 8000)
+        time.sleep(0.8)
+        pulse(page, "CANCEL", 1, 240)  # Return to Krell comm (voiced reaction!)
+        wait_for(page, "s => !s.inBarterScreen && s.inComm", 10000)
+        st = wait_comm_full(page, read_pause_s=2.0)
 
     # 2. Open 360° Ship Blueprint Viewer!
     ok, st = pick_matching(page, ["blueprint"], fallback_idx=None, read_pause_s=2.0)
@@ -956,22 +970,28 @@ def ep1_s4_krell(page, port, rec):
         if not any("rumor market" in r.lower() for r in (get_st(page).get("responses") or [])):
             pick_matching(page, ["return", "back", "done", "never mind"], fallback_idx=-1, read_pause_s=1.8)
 
-    # 3. Browse Krell's Drift Rumor Market (Five-Lamp Ledger + Downed Watch-Skiff)!
-    ok, st = pick_matching(page, ["rumor market"], fallback_idx=None, read_pause_s=2.2)
-    if ok:
-        pick_matching(page, ["five-lamp ledger"], fallback_idx=0, read_pause_s=2.2)
-        pick_matching(page, ["next rumor"], fallback_idx=None, read_pause_s=1.8)
-        pick_matching(page, ["next rumor"], fallback_idx=None, read_pause_s=1.8)
-        pick_matching(page, ["downed watch-skiff"], fallback_idx=0, read_pause_s=2.2)
-        pick_matching(page, ["enough rumors"], fallback_idx=None, read_pause_s=2.0)
+    # 3. Open Krell's Visual Drift Rumor Market -> Purchase Whisper #01 (-50 Cr -> unsealed Whisper Dossier + voiced exit)!
+    if any("rumor market" in r.lower() for r in (get_st(page).get("responses") or [])):
+        page.evaluate("() => window.__uqmTest.chooseResponse('Drift Rumor Market')")
+        wait_for(page, "s => s.inRumorMarket === true", 10000)
+        time.sleep(2.4)
+        pulse(page, "SELECT", 1, 240)  # Buy Whisper #01 (-50 Cr -> 90 Cr!)
+        time.sleep(3.5)
+        pulse(page, "DOWN", 1, 220)
+        time.sleep(1.6)
+        pulse(page, "UP", 1, 220)
+        time.sleep(1.2)
+        pulse(page, "CANCEL", 1, 240)  # Exit back to Krell comm -> speaks rumor_00.ogg!
+        wait_for(page, "s => !s.inRumorMarket && s.inComm", 10000)
+        st = wait_comm_full(page, read_pause_s=2.2)
 
     exit_comm_naturally(page)
     time.sleep(1.5)
 
 
 def ep1_s5_barter(page, port, rec):
-    """v0.33 Showcase: Prism-Diamond Filament Harvest -> Cargo Buyer Hints -> 5:TRADE & [T] 11 Schematics Autopilot -> Chief Vance Exclusive Lead-Mesh Baffle Barter -> Field Hull-Patch Kit Repair!"""
-    log("=== EP1 S5: Drift Barter Network, 5:TRADE [T] 11-Schematics & Exclusive Precursor Tech ===")
+    """v0.34 Showcase: Prism-Diamond Filament Harvest -> StarMap B:LEDGER Price Ledger -> Chief Vance (Male Voice) Visual Barter Screen & Lead-Mesh Baffle Unlock -> Field Hull-Patch Kit Repair!"""
+    log("=== EP1 S5: Drift Barter Exchange, StarMap B:LEDGER Price Ledger & Chief Vance Exclusive Tech ===")
     layout = boot_engine(page, port, chapter=1, skip_intro=True, enter_ip=True)
     # Seed the 7 Trade Hubs Krell just logged in S4 + mined Base Metals & Rare Earths + 1 Void-Glass
     page.evaluate("() => window.__uqmTest.setResources(4800, 1200)")
@@ -981,7 +1001,7 @@ def ep1_s5_barter(page, port, rec):
     page.evaluate("() => window.__uqmTest.setCargo(5, 14)")  # Precious
     page.evaluate("() => window.__uqmTest.setCargo(6, 12)")  # Radioactives
     page.evaluate("() => window.__uqmTest.setCommodity(0, 1)")  # 1 Void-Glass
-    # Quick silent Krell Charter sync before recording starts so S5 picks up seamlessly from S4!
+    # Quick silent Krell Charter sync via Visual Barter Screen before recording starts!
     warp_plot(page, 8, watch_auto_interlude=False)
     page.evaluate("() => { window.__uqmTest.orbitWorld(-99, 0).catch(() => {}); }")
     t0 = time.time()
@@ -1007,21 +1027,16 @@ def ep1_s5_barter(page, port, rec):
             pulse(page, "CANCEL", 1, 160)
             time.sleep(0.15)
     page.evaluate("() => window.__uqmTest.chooseResponse('Sell Drift Commodities')")
-    time.sleep(0.35)
+    wait_for(page, "s => s.inBarterScreen === true", 12000)
+    pulse(page, "SELECT", 1, 240)  # Log 7-Hub Barter Charter
+    wait_for(page, "s => (s.knowledgeMask & 8) !== 0 && (s.knowledgeMask & 128) !== 0", 10000)
+    pulse(page, "CANCEL", 1, 240)
+    wait_for(page, "s => !s.inBarterScreen && s.inComm", 10000)
     for _ in range(20):
-        st2 = get_st(page)
-        if any("ask krell who barters" in r.lower() for r in (st2.get("responses") or [])):
+        if get_st(page).get("responses"):
             break
-        pulse(page, "CANCEL", 1, 160)
+        pulse(page, "CANCEL", 1, 180)
         time.sleep(0.15)
-    page.evaluate("() => window.__uqmTest.chooseResponse('Ask Krell who barters elements')")
-    time.sleep(0.35)
-    pulse(page, "CANCEL", 1, 180)
-    time.sleep(0.25)
-    page.evaluate("() => window.__uqmTest.chooseResponse('Finished bartering')")
-    time.sleep(0.35)
-    pulse(page, "CANCEL", 1, 180)
-    time.sleep(0.25)
     page.evaluate("() => window.__uqmTest.chooseResponse('Fair skies')")
     time.sleep(0.4)
     pulse(page, "CANCEL", 1, 200)
@@ -1055,56 +1070,43 @@ def ep1_s5_barter(page, port, rec):
     wait_for(page, "s => !s.inLander", 15000)
     time.sleep(1.0)
     exit_orbit_to_ip(page)
-    time.sleep(0.9)
+    time.sleep(0.2)
+    if get_st(page).get("inComm"):
+        exit_comm_naturally(page)
+        time.sleep(0.3)
 
-    # 2. Open Manifest -> Cargo to showcase live Mineral Buyer Demand Banners (KRAG/VANCE/RASK, SOLA, ARCH/ORZ)!
+    # 2. Open StarMap -> B:LEDGER dedicated Drift Barter Price Ledger (Minerals by Race + [2] 11 Alien Tech + Autopilot plot to Chief Vance)!
     pulse(page, "CANCEL", 1, 250)  # Open SolarSysMenu (STARMAP=0)
-    time.sleep(0.6)
-    pulse(page, "DOWN", 1, 200)    # MANIFEST(1)
-    pulse(page, "SELECT", 1, 250)  # Enter MANIFEST (CARGO=0)
     time.sleep(0.5)
-    pulse(page, "SELECT", 1, 250)  # Enter CARGO
-    wait_for(page, "s => s.inCargo === true", 8000)
-    time.sleep(1.4)
-    for _ in range(6):
-        pulse(page, "DOWN", 1, 220)
-        time.sleep(1.3)
-    pulse(page, "CANCEL", 1, 240)  # Exit CARGO back to MANIFEST(CARGO=0)
-    wait_for(page, "s => !s.inCargo", 6000)
-    time.sleep(0.5)
-    pulse(page, "UP", 1, 200)      # Wrap to EXIT MANIFEST
-    pulse(page, "SELECT", 1, 240)  # Back to SolarSysMenu (MANIFEST=1)
-    time.sleep(0.5)
-
-    # 3. Open StarMap -> F -> 5:TRADE (scroll Faction Trade Cards, press T for 11 Alien Schematics Catalog, plot Autopilot to Chief Vance!)
-    pulse(page, "UP", 1, 200)      # STARMAP(0)
-    pulse(page, "SELECT", 1, 260)
+    if get_st(page).get("inComm"):
+        exit_comm_naturally(page)
+        time.sleep(0.3)
+        pulse(page, "CANCEL", 1, 250)
+        time.sleep(0.5)
+    pulse(page, "SELECT", 1, 260)  # Enter STARMAP
     wait_for(page, "s => s.inStarMap === true", 12000)
     time.sleep(1.8)
-    page.keyboard.press("f")
-    time.sleep(1.6)
-    page.evaluate("() => window.__uqmTest.starmapAction(9, 4)")  # 5:TRADE (TRADERS view)
-    time.sleep(3.2)
-    pulse(page, "DOWN", 1, 220)
-    time.sleep(2.2)
-    pulse(page, "DOWN", 1, 220)
-    time.sleep(2.2)
-    # Toggle [T] to 11 ALIEN & PRECURSOR TECH Catalog!
-    page.evaluate("() => window.__uqmTest.starmapAction(11, 1)")
-    time.sleep(3.2)
-    pulse(page, "DOWN", 1, 220)
-    time.sleep(2.2)
-    pulse(page, "DOWN", 1, 220)  # Show spoiler-shielded SEALED SCHEMATIC #03!
+    page.evaluate("() => window.__uqmTest.starmapAction(12, 0)")  # Dedicated B:LEDGER Price Ledger!
+    wait_for(page, "s => s.inPriceLedger === true", 8000)
     time.sleep(2.4)
-    pulse(page, "UP", 2, 220)    # Back to #1 LEAD-MESH BAFFLE (Chief Vance)
+    pulse(page, "DOWN", 2, 220)    # Highlight Base Metal -> compare Krag, Vance, Rask offers!
+    time.sleep(3.0)
+    page.keyboard.press("2")       # Switch to [2] 11 ALIEN TECH!
+    time.sleep(3.0)
+    pulse(page, "DOWN", 1, 220)    # Bulk Compress Hold
     time.sleep(2.0)
+    pulse(page, "DOWN", 1, 220)    # Spoiler-shielded SEALED SCHEMATIC #03!
+    time.sleep(2.2)
+    pulse(page, "UP", 2, 220)      # Back to #01 LEAD-MESH BAFFLE (Chief Vance)
+    time.sleep(1.8)
     pulse(page, "SELECT", 1, 260)  # Plot Autopilot straight to Threshold Key!
+    wait_for(page, "s => !s.inPriceLedger", 8000)
     time.sleep(2.2)
     pulse(page, "CANCEL", 1, 240)  # Exit StarMap
     wait_for(page, "s => !s.inStarMap", 10000)
     time.sleep(0.8)
 
-    # 4. Arrive at Threshold Key (Echo Vault) -> Barter 15 Base Metals + 10 Rare Earths with Chief Vance to unlock Lead-Mesh Baffle + 1 Hull-Patch Kit!
+    # 3. Arrive at Threshold Key (Echo Vault) -> Hail Chief Vance (Male Voice!) -> Visual Barter Screen -> Unlock Lead-Mesh Baffle + 1 Hull-Patch Kit!
     st_ev = warp_plot(page, 18, watch_auto_interlude=False)
     page.evaluate(f"() => window.__uqmTest.orbitWorld({st_ev.get('plotPlanet', 0)}, {st_ev.get('plotMoon', -1)})")
     st_v = wait_comm_full(page, read_pause_s=2.2)
@@ -1112,15 +1114,23 @@ def ep1_s5_barter(page, port, rec):
         if any("barter base metals" in r.lower() for r in (st_v.get("responses") or [])):
             break
         st_v = choose_full(page, 0, read_pause_s=2.0)
-    ok_vb, _ = pick_matching(page, ["barter base metals"], fallback_idx=None, read_pause_s=2.2)
-    if ok_vb:
-        pick_matching(page, ["lead-mesh baffle"], fallback_idx=1, read_pause_s=2.8)
-        pick_matching(page, ["finished bartering"], fallback_idx=None, read_pause_s=1.8)
+    if any("barter base metals" in r.lower() for r in (get_st(page).get("responses") or [])):
+        page.evaluate("() => window.__uqmTest.chooseResponse('Barter Base Metals')")
+        wait_for(page, "s => s.inBarterScreen === true", 12000)
+        time.sleep(2.4)
+        pulse(page, "DOWN", 1, 220)    # TECH: Lead-Mesh Baffle (+1 Patch Kit)
+        time.sleep(2.0)
+        pulse(page, "SELECT", 1, 260)  # Execute visual barter!
+        wait_for(page, "s => s.factionTechCount >= 1", 10000)
+        time.sleep(2.6)
+        pulse(page, "CANCEL", 1, 240)  # Exit back to Vance comm -> plays male vance_baffle.ogg!
+        wait_for(page, "s => !s.inBarterScreen && s.inComm", 10000)
+        wait_comm_full(page, read_pause_s=2.2)
     exit_comm_naturally(page)
     exit_orbit_to_ip(page)
     time.sleep(1.0)
 
-    # 5. Open Manifest -> Devices in space -> inspect Void-Glass & Lattice Filament -> use Hull-Patch Kit to mend 1 cracked bay for 0 RU!
+    # 4. Open Manifest -> Devices in space -> use Hull-Patch Kit to mend 1 cracked bay for 0 RU!
     pulse(page, "CANCEL", 1, 250)  # Open SolarSysMenu (STARMAP=0)
     time.sleep(0.5)
     pulse(page, "DOWN", 1, 200)    # MANIFEST(1)
@@ -1136,14 +1146,14 @@ def ep1_s5_barter(page, port, rec):
     pulse(page, "DOWN", 2, 200)    # EXIT MANIFEST
     pulse(page, "SELECT", 1, 240)
     time.sleep(0.5)
-    # Final 4-second peek at F -> 5:TRADE -> [T] showing UNLOCKED: 1/11 (LEAD-MESH BAFFLE: OWNED)!
+    # Final 4-second peek at StarMap B:LEDGER -> [2] 11 ALIEN TECH showing 01. LEAD-MESH BAFFLE: OWNED!
     pulse(page, "UP", 1, 200)
     pulse(page, "SELECT", 1, 260)
     wait_for(page, "s => s.inStarMap === true", 12000)
     time.sleep(0.9)
-    page.keyboard.press("f")
-    time.sleep(0.9)
-    page.evaluate("() => window.__uqmTest.starmapAction(11, 1)")
+    page.evaluate("() => window.__uqmTest.starmapAction(12, 0)")
+    wait_for(page, "s => s.inPriceLedger === true", 8000)
+    page.keyboard.press("2")
     time.sleep(4.2)
 
 

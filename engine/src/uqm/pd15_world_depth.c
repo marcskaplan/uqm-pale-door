@@ -8,6 +8,7 @@
 #include "colors.h"
 #include "controls.h"
 #include "globdata.h"
+#include "options.h"
 #include "setup.h"
 #include "sis.h"
 #include "sounds.h"
@@ -845,104 +846,510 @@ PD15_AppendReactiveGreeting (PD15FactionId fac)
 	}
 }
 
-/* ==================== 3. TRADER KRELL'S 12-ITEM RUMOR MARKET ==================== */
+/* ==================== 3. TRADER KRELL'S 12-ITEM VISUAL RUMOR MARKET ==================== */
 
 #define PD15_RUMOR_COST_CR 50
 
-static void
-pd15_krell_rumor_cb (RESPONSE_REF R)
+static BOOLEAN g_pd15_in_rumor_market = FALSE;
+
+BOOLEAN
+PD15_IsInRumorMarket (void)
 {
-	int base, slot, rIdx;
-	static char lbl[4][96];
-	static char moreLbl[64];
-	static char trackBuf[96];
-	static char backLbl[] = "Enough rumors -- back to Directorate trading.";
+	return g_pd15_in_rumor_market;
+}
 
-	if (R == PD15_R_RUMOR_BACK)
-	{
-		if (g_pd15_rumor_return)
-			(*g_pd15_rumor_return) (R);
+typedef struct {
+	BOOLEAN (*InputFunc) (void *pInputState);
+	int selIdx;
+	char statusBanner[96];
+	BOOLEAN statusOk;
+	char lastVoiceClip[128];
+	const char *lastVoiceText;
+} PD15RumorUIState;
+
+static void
+pd15_rumor_draw_outline (const RECT *r, Color c)
+{
+	RECT e;
+	SetContextForeGroundColor (c);
+	e.corner = r->corner;
+	e.extent.width = r->extent.width; e.extent.height = RES_SCALE (1);
+	DrawFilledRectangle (&e);
+	e.corner.y = r->corner.y + r->extent.height - RES_SCALE (1);
+	DrawFilledRectangle (&e);
+	e.corner = r->corner;
+	e.extent.width = RES_SCALE (1); e.extent.height = r->extent.height;
+	DrawFilledRectangle (&e);
+	e.corner.x = r->corner.x + r->extent.width - RES_SCALE (1);
+	DrawFilledRectangle (&e);
+}
+
+static void
+pd15_rumor_draw_wrapped (const char *src, COORD x, COORD y, int maxCols,
+		int maxLines, COORD lineStep, Color col)
+{
+	const char *p = src;
+	int line = 0;
+	char lineBuf[64];
+	TEXT t;
+
+	if (!src)
 		return;
-	}
+	if (maxCols > 56)
+		maxCols = 56;
+	SetContextFont (TinyFont);
+	SetContextForeGroundColor (col);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = x;
+	t.CharCount = (COUNT)~0;
 
-	if (R == PD15_R_RUMOR_MORE)
+	while (*p && line < maxLines)
 	{
-		g_pd15_rumor_page = (g_pd15_rumor_page + 1) % 3;
-		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/rumor_more.ogg",
-				"Turning the page of the off-ledger rumor drawer... fresh whispers from across the five hundred stars!");
-	}
-	else if (R >= PD15_R_RUMOR_ITEM0 && R <= PD15_R_RUMOR_ITEM3)
-	{
-		slot = (int)(R - PD15_R_RUMOR_ITEM0);
-		rIdx = g_pd15_rumor_page * 4 + slot;
-		if (rIdx >= 0 && rIdx < PD15_RUMOR_COUNT)
+		int len = 0;
+		int lastSpace = -1;
+		while (*p == ' ')
+			++p;
+		if (!*p)
+			break;
+		while (p[len] && p[len] != '\n' && len < maxCols)
 		{
-			const PD15RumorEntry *re = &g_pd15_rumors[rIdx];
-			DWORD flags = GET_GAME_STATE (PD15_FLAGS);
-			BOOLEAN alreadyOwned = ((flags & (1u << (unsigned)rIdx)) != 0u);
-			BOOLEAN paid = TRUE;
+			if (p[len] == ' ')
+				lastSpace = len;
+			++len;
+		}
+		if (p[len] && p[len] != '\n' && p[len] != ' ' && lastSpace > 0)
+			len = lastSpace;
+		if (len <= 0)
+			break;
+		memcpy (lineBuf, p, (size_t)len);
+		lineBuf[len] = '\0';
+		t.baseline.y = y + line * lineStep;
+		t.pStr = lineBuf;
+		font_DrawText (&t);
+		p += len;
+		if (*p == '\n')
+			++p;
+		++line;
+	}
+}
 
+static void
+pd15_rumor_render (const PD15RumorUIState *pRS)
+{
+	RECT box;
+	TEXT t;
+	char buf[128];
+	DWORD flags = GET_GAME_STATE (PD15_FLAGS);
+	COUNT melCr = MAKE_WORD (
+			GET_GAME_STATE (MELNORME_CREDIT0),
+			GET_GAME_STATE (MELNORME_CREDIT1));
+	int ownedCount = 0;
+	int i, maxVis = 4, startIdx = 0;
+	const PD15RumorEntry *selRe = &g_pd15_rumors[pRS->selIdx];
+	BOOLEAN selOwned = ((flags & (1u << (unsigned)pRS->selIdx)) != 0u);
+	BOOLEAN selVisited = (selRe->poiId >= 0 && PD15_IsSiteDiscovered (selRe->poiId));
+
+	for (i = 0; i < PD15_RUMOR_COUNT; ++i)
+	{
+		if ((flags & (1u << (unsigned)i)) != 0u)
+			++ownedCount;
+	}
+
+	BatchGraphics ();
+
+	/* Full-screen dark Melnorme navy backdrop */
+	box.corner.x = 0; box.corner.y = 0;
+	box.extent.width = SCREEN_WIDTH;
+	box.extent.height = SCREEN_HEIGHT;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x04, 0x08, 0x15, 0xFF));
+	DrawFilledRectangle (&box);
+	pd15_rumor_draw_outline (&box, BUILD_COLOR_RGBA (0x38, 0x98, 0xB8, 0xFF));
+
+	/* ---- TOP HEADER BAR ---- */
+	box.corner.x = RES_SCALE (5); box.corner.y = RES_SCALE (4);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (10);
+	box.extent.height = RES_SCALE (24);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0A, 0x14, 0x28, 0xFF));
+	DrawFilledRectangle (&box);
+	pd15_rumor_draw_outline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (10);
+	t.baseline.y = RES_SCALE (13);
+	t.CharCount = (COUNT)~0;
+	t.pStr = "TRADER KRELL  -  DRIFT RUMOR MARKET";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_RIGHT;
+	t.baseline.x = SCREEN_WIDTH - RES_SCALE (10);
+	snprintf (buf, sizeof buf, "OWNED: %d/%d  |  %u Cr",
+			ownedCount, PD15_RUMOR_COUNT, (unsigned)melCr);
+	t.pStr = buf;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (10);
+	t.baseline.y = RES_SCALE (23);
+	t.pStr = "12 DEEP-RIM WHISPERS  |  50 Cr ONE-TIME  |  FREE REPLAY ONCE OWNED";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	/* ---- LEFT COLUMN: 12 SCROLLABLE WHISPER CARDS (4 VISIBLE) ---- */
+	if (pRS->selIdx >= maxVis)
+		startIdx = pRS->selIdx - maxVis + 1;
+
+	for (i = 0; i < maxVis && (startIdx + i) < PD15_RUMOR_COUNT; ++i)
+	{
+		int idx = startIdx + i;
+		const PD15RumorEntry *re = &g_pd15_rumors[idx];
+		BOOLEAN isSel = (idx == pRS->selIdx);
+		BOOLEAN owned = ((flags & (1u << (unsigned)idx)) != 0u);
+		BOOLEAN visited = (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId));
+		BOOLEAN canBuy = (melCr >= PD15_RUMOR_COST_CR || optInfiniteCredits);
+		COORD cy = RES_SCALE (32 + i * 36);
+
+		box.corner.x = RES_SCALE (5); box.corner.y = cy;
+		box.extent.width = RES_SCALE (164);
+		box.extent.height = RES_SCALE (34);
+		SetContextForeGroundColor (isSel
+				? BUILD_COLOR_RGBA (0x16, 0x20, 0x42, 0xFF)
+				: BUILD_COLOR_RGBA (0x08, 0x11, 0x24, 0xFF));
+		DrawFilledRectangle (&box);
+		pd15_rumor_draw_outline (&box, isSel
+				? BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF)
+				: BUILD_COLOR_RGBA (0x1E, 0x3A, 0x5C, 0xFF));
+
+		SetContextFont (TinyFontBold);
+		t.align = ALIGN_LEFT;
+		t.baseline.x = RES_SCALE (10);
+		t.baseline.y = cy + RES_SCALE (9);
+		snprintf (buf, sizeof buf, "%s%02d. %.15s", isSel ? "> " : "  ", idx + 1, re->title);
+		t.pStr = buf;
+		SetContextForeGroundColor (isSel
+				? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+				: (owned
+						? BUILD_COLOR_RGBA (0x67, 0xE8, 0xF9, 0xFF)
+						: BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF)));
+		font_DrawText (&t);
+
+		SetContextFont (TinyFont);
+		t.align = ALIGN_RIGHT;
+		t.baseline.x = RES_SCALE (165);
+		if (owned && visited)
+		{
+			t.pStr = "VISITED";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+		}
+		else if (owned)
+		{
+			t.pStr = "OWNED";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF));
+		}
+		else
+		{
+			t.pStr = "50 Cr";
+			SetContextForeGroundColor (canBuy
+					? BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF)
+					: BUILD_COLOR_RGBA (0xFB, 0x71, 0x85, 0xFF));
+		}
+		font_DrawText (&t);
+
+		t.align = ALIGN_LEFT;
+		t.baseline.x = RES_SCALE (10);
+		t.baseline.y = cy + RES_SCALE (20);
+		if (owned && visited && re->payoffText[0])
+			t.pStr = "Site visited! Payoff unlocked.";
+		else if (owned)
+			t.pStr = "Purchased - free replay.";
+		else if (canBuy)
+			t.pStr = "Sealed - ENTER to buy (50 Cr)";
+		else
+			t.pStr = "Need 50 Melnorme Credits";
+		SetContextForeGroundColor (owned
+				? BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF)
+				: (canBuy
+						? BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF)
+						: BUILD_COLOR_RGBA (0xF8, 0x71, 0x71, 0xFF)));
+		font_DrawText (&t);
+
+		t.baseline.y = cy + RES_SCALE (29);
+		if (owned && re->poiId >= 0 && re->poiId < PD15_SITE_COUNT)
+		{
+			snprintf (buf, sizeof buf, "LEAD: %.22s", g_pd15_sites[re->poiId].starName);
+			t.pStr = buf;
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF));
+		}
+		else if (owned)
+		{
+			t.pStr = "DEEP-RIM FOLKLORE / RUMOR";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+		}
+		else
+		{
+			t.pStr = "MELNORME SEALED LEDGER";
+			SetContextForeGroundColor (BUILD_COLOR_RGBA (0x64, 0x74, 0x8B, 0xFF));
+		}
+		font_DrawText (&t);
+	}
+
+	/* ---- RIGHT COLUMN: WHISPER DOSSIER ---- */
+	box.corner.x = RES_SCALE (173); box.corner.y = RES_SCALE (32);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (178);
+	box.extent.height = RES_SCALE (142);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+	DrawFilledRectangle (&box);
+	pd15_rumor_draw_outline (&box, BUILD_COLOR_RGBA (0x2A, 0x6F, 0x8F, 0xFF));
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_LEFT;
+	t.baseline.x = RES_SCALE (178);
+	t.baseline.y = RES_SCALE (41);
+	t.pStr = selOwned ? "WHISPER DOSSIER" : "SEALED WHISPER";
+	SetContextForeGroundColor (selOwned
+			? BUILD_COLOR_RGBA (0x5E, 0xEA, 0xD4, 0xFF)
+			: BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	t.baseline.y = RES_SCALE (52);
+	snprintf (buf, sizeof buf, "%.24s", selRe->title);
+	t.pStr = buf;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xC0, 0x84, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	if (selOwned)
+	{
+		const char *body = (selVisited && selRe->payoffText[0])
+				? selRe->payoffText
+				: selRe->rumorText;
+		pd15_rumor_draw_wrapped (body, RES_SCALE (178), RES_SCALE (65),
+				26, 10, RES_SCALE (10), BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+	}
+	else
+	{
+		pd15_rumor_draw_wrapped (
+				"Sealed in Trader Krell's off-ledger drawer. Pay 50 Melnorme Credits to unseal this whisper, pin any verified star coordinates to your StarMap, and hear Krell's voiced account.",
+				RES_SCALE (178), RES_SCALE (68),
+				26, 9, RES_SCALE (10), BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	}
+
+	/* ---- BOTTOM STATUS BANNER ---- */
+	box.corner.x = RES_SCALE (5); box.corner.y = RES_SCALE (178);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (10);
+	box.extent.height = RES_SCALE (20);
+	SetContextForeGroundColor (pRS->statusOk
+			? BUILD_COLOR_RGBA (0x0A, 0x24, 0x1E, 0xFF)
+			: BUILD_COLOR_RGBA (0x0A, 0x14, 0x26, 0xFF));
+	DrawFilledRectangle (&box);
+	pd15_rumor_draw_outline (&box, pRS->statusOk
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (191);
+	t.pStr = pRS->statusBanner[0]
+			? pRS->statusBanner
+			: "SELECT A WHISPER AND PRESS ENTER TO PURCHASE (50 Cr) OR REPLAY";
+	SetContextForeGroundColor (pRS->statusOk
+			? BUILD_COLOR_RGBA (0x34, 0xD3, 0x99, 0xFF)
+			: BUILD_COLOR_RGBA (0xE2, 0xE8, 0xF0, 0xFF));
+	font_DrawText (&t);
+
+	/* ---- BOTTOM CONTROLS FOOTER ---- */
+	box.corner.x = RES_SCALE (5); box.corner.y = RES_SCALE (202);
+	box.extent.width = SCREEN_WIDTH - RES_SCALE (10);
+	box.extent.height = RES_SCALE (32);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x07, 0x10, 0x20, 0xFF));
+	DrawFilledRectangle (&box);
+	pd15_rumor_draw_outline (&box, BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
+
+	SetContextFont (TinyFont);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (214);
+	{
+		const char *hint = (startIdx + maxVis < PD15_RUMOR_COUNT)
+				? "MORE BELOW"
+				: "MORE ABOVE";
+		snprintf (buf, sizeof buf, "WHISPER %d/%d (%s)  |  UP/DN: SCROLL  |  ENTER: BUY/HEAR",
+				pRS->selIdx + 1, PD15_RUMOR_COUNT, hint);
+		t.pStr = buf;
+	}
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	t.baseline.y = RES_SCALE (226);
+	t.pStr = "ESC: RETURN TO TRADER KRELL (SPEAKS SELECTED WHISPER)";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+}
+
+static BOOLEAN
+pd15_rumor_do_input (void *pInputState)
+{
+	PD15RumorUIState *pRS = (PD15RumorUIState *)pInputState;
+	UniChar ch;
+	BOOLEAN dirty = FALSE;
+	BOOLEAN doBuy = FALSE;
+
+	if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+		return FALSE;
+
+	if (PulsedInputState.menu[KEY_MENU_CANCEL])
+	{
+		PlayMenuSound (MENU_SOUND_CANCEL);
+		return FALSE;
+	}
+
+	if (PulsedInputState.menu[KEY_MENU_UP])
+	{
+		pRS->selIdx = (pRS->selIdx + PD15_RUMOR_COUNT - 1) % PD15_RUMOR_COUNT;
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+	else if (PulsedInputState.menu[KEY_MENU_DOWN])
+	{
+		pRS->selIdx = (pRS->selIdx + 1) % PD15_RUMOR_COUNT;
+		PlayMenuSound (MENU_SOUND_MOVE);
+		dirty = TRUE;
+	}
+
+	if (PulsedInputState.menu[KEY_MENU_SELECT])
+		doBuy = TRUE;
+
+	while ((ch = GetNextCharacter ()) != 0)
+	{
+		if (ch == 27)
+		{
+			PlayMenuSound (MENU_SOUND_CANCEL);
+			return FALSE;
+		}
+		else if (ch == '\r' || ch == '\n' || ch == ' ')
+			doBuy = TRUE;
+	}
+
+	if (doBuy)
+	{
+		const PD15RumorEntry *re = &g_pd15_rumors[pRS->selIdx];
+		DWORD flags = GET_GAME_STATE (PD15_FLAGS);
+		BOOLEAN alreadyOwned = ((flags & (1u << (unsigned)pRS->selIdx)) != 0u);
+		COUNT melCr = MAKE_WORD (
+				GET_GAME_STATE (MELNORME_CREDIT0),
+				GET_GAME_STATE (MELNORME_CREDIT1));
+
+		if (!alreadyOwned && melCr < PD15_RUMOR_COST_CR && !optInfiniteCredits)
+		{
+			PlayMenuSound (MENU_SOUND_FAILURE);
+			snprintf (pRS->statusBanner, sizeof pRS->statusBanner,
+					"NEED 50 Cr (%u Cr HELD) - SELL BIO OR COMMODITIES TO KRELL",
+					(unsigned)melCr);
+			pRS->statusOk = FALSE;
+		}
+		else
+		{
+			BOOLEAN paid = TRUE;
 			if (!alreadyOwned && g_pd15_rumor_spend_credits)
 				paid = (*g_pd15_rumor_spend_credits) (PD15_RUMOR_COST_CR);
-
 			if (paid)
 			{
 				if (!alreadyOwned)
-					SET_GAME_STATE (PD15_FLAGS, flags | (1u << (unsigned)rIdx));
+					SET_GAME_STATE (PD15_FLAGS, flags | (1u << (unsigned)pRS->selIdx));
 				PD15_GrantKnowledge (re->grantsMask);
+				PlayMenuSound (MENU_SOUND_SUCCESS);
 				if (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId) && re->payoffText[0])
 				{
 					PD15_ScanAndPinLeads (re->payoffText, "TRADER KRELL");
-					snprintf (trackBuf, sizeof trackBuf,
+					snprintf (pRS->lastVoiceClip, sizeof pRS->lastVoiceClip,
 							"addons/pale-door-voices/base/comm/pd15/payoff_%02d.ogg", re->id);
-					PD15_SpeakTrack (trackBuf, re->payoffText);
+					pRS->lastVoiceText = re->payoffText;
+					snprintf (pRS->statusBanner, sizeof pRS->statusBanner,
+							"POST-VISIT PAYOFF UNLOCKED! PRESS ESC FOR VOICED REPLY");
 				}
 				else
 				{
 					PD15_ScanAndPinLeads (re->rumorText, "TRADER KRELL");
-					snprintf (trackBuf, sizeof trackBuf,
+					snprintf (pRS->lastVoiceClip, sizeof pRS->lastVoiceClip,
 							"addons/pale-door-voices/base/comm/pd15/rumor_%02d.ogg", re->id);
-					PD15_SpeakTrack (trackBuf, re->rumorText);
+					pRS->lastVoiceText = re->rumorText;
+					snprintf (pRS->statusBanner, sizeof pRS->statusBanner,
+							alreadyOwned
+									? "WHISPER #%02d QUEUED - PRESS ESC TO HEAR KRELL SPEAK IT"
+									: "UNSEALED WHISPER #%02d (-50 Cr) - LEADS PINNED TO STARMAP!",
+							pRS->selIdx + 1);
 				}
+				pRS->statusOk = TRUE;
 			}
 		}
-	}
-	else if (R == PD15_R_RUMOR_OPEN)
-	{
-		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/rumor_open.ogg",
-				"Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers from across the Drift -- some dead accurate with star coordinates, some gloriously unreliable, and a few worth revisiting after you see the site for yourself!");
+		dirty = TRUE;
 	}
 
-	base = g_pd15_rumor_page * 4;
-	for (slot = 0; slot < 4; ++slot)
-	{
-		rIdx = base + slot;
-		if (rIdx < PD15_RUMOR_COUNT)
-		{
-			const PD15RumorEntry *re = &g_pd15_rumors[rIdx];
-			BOOLEAN owned = ((GET_GAME_STATE (PD15_FLAGS) & (1u << (unsigned)rIdx)) != 0u);
-			BOOLEAN visited = (re->poiId >= 0 && PD15_IsSiteDiscovered (re->poiId));
-			if (owned)
-				snprintf (lbl[slot], sizeof lbl[slot], "%s%s",
-						re->title, visited ? " (visited)" : " (owned)");
-			else
-				snprintf (lbl[slot], sizeof lbl[slot], "[%d Cr] %s%s",
-						PD15_RUMOR_COST_CR, re->title, visited ? " (visited)" : "");
-			DoResponsePhrase ((RESPONSE_REF)(PD15_R_RUMOR_ITEM0 + slot),
-					pd15_krell_rumor_cb, lbl[slot]);
-		}
-	}
-	snprintf (moreLbl, sizeof moreLbl, "Next rumor ledger page (%d/3)...",
-			((g_pd15_rumor_page + 1) % 3) + 1);
-	DoResponsePhrase (PD15_R_RUMOR_MORE, pd15_krell_rumor_cb, moreLbl);
-	DoResponsePhrase (PD15_R_RUMOR_BACK, pd15_krell_rumor_cb, backLbl);
+	if (dirty)
+		pd15_rumor_render (pRS);
+
+	SleepThread (ONE_SECOND / 30);
+	return TRUE;
+}
+
+void
+PD15_ShowRumorMarketScreen (void)
+{
+	CONTEXT OldContext;
+	RECT old_r;
+	PD15RumorUIState rs;
+
+	memset (&rs, 0, sizeof rs);
+	rs.InputFunc = pd15_rumor_do_input;
+	snprintf (rs.lastVoiceClip, sizeof rs.lastVoiceClip,
+			"addons/pale-door-voices/base/comm/pd15/rumor_open.ogg");
+	rs.lastVoiceText = "Welcome to the Deep-Rim Rumor Market, Captain! Twelve choice whispers from across the Drift -- some dead accurate with star coordinates, some gloriously unreliable, and a few worth revisiting after you see the site for yourself!";
+
+	OldContext = SetContext (ScreenContext);
+	GetContextClipRect (&old_r);
+	SetContextClipRect (NULL);
+	LoadIntoExtraScreen (NULL);
+
+	g_pd15_in_rumor_market = TRUE;
+	EnterCharacterMode ();
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+	pd15_rumor_render (&rs);
+	SetMenuSounds (MENU_SOUND_NONE, MENU_SOUND_NONE);
+	DoInput (&rs, TRUE);
+	ExitCharacterMode ();
+	g_pd15_in_rumor_market = FALSE;
+
+	DrawFromExtraScreen (NULL);
+	SetContextClipRect (&old_r);
+	SetContext (OldContext);
+	FlushInput ();
+	while (GetNextCharacter () != 0) {}
+
+	if (rs.lastVoiceClip[0] && rs.lastVoiceText)
+		PD15_SpeakTrack (rs.lastVoiceClip, rs.lastVoiceText);
+}
+
+static void
+pd15_krell_rumor_cb (RESPONSE_REF R)
+{
+	(void)R;
+	PD15_ShowRumorMarketScreen ();
+	if (g_pd15_rumor_return)
+		(*g_pd15_rumor_return) (PD15_R_RUMOR_BACK);
 }
 
 void
 PD15_OfferKrellRumorMarket (RESPONSE_FUNC returnFunc,
 		BOOLEAN (*spendCreditsFn) (int cost))
 {
-	static char openLbl[] = "Browse Krell's Drift Rumor Market (12 Whispers, 50 Cr each)";
+	static char openLbl[] = "Open Krell's Drift Rumor Market (12 Whispers, 50 Cr each)...";
 	if (!returnFunc)
 		return;
 	PD15_MarkFactionMet (PD15_FAC_MELNORME);

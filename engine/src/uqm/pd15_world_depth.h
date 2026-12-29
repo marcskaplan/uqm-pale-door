@@ -49,9 +49,11 @@ extern void PD15_OfferGossip (PD15FactionId fac, RESPONSE_FUNC returnFunc);
 /* Reactive Escort / Mirror / Echo / Cunning / Moral-Clock Greeting Addendum */
 extern void PD15_AppendReactiveGreeting (PD15FactionId fac);
 
-/* Trader Krell's 12-Item Rumor Market (call in melnorm.c main menu) */
+/* Trader Krell's 12-Item Visual Rumor Market (call in melnorm.c main menu) */
 extern void PD15_OfferKrellRumorMarket (RESPONSE_FUNC returnFunc,
 		BOOLEAN (*spendCreditsFn) (int cost));
+extern void PD15_ShowRumorMarketScreen (void);
+extern BOOLEAN PD15_IsInRumorMarket (void);
 
 /* 56 Authored Frontier Sites (5 Lore Trails + 36 One-Off POIs) & 14 Biome Reports */
 extern BOOLEAN PD15_HasFrontierSiteAtStar (int ux10, int uy10);

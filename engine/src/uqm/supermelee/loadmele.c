@@ -532,7 +532,7 @@ InitPreBuilt (MELEE_STATE *pMS)
 {
 	MeleeTeam **list;
 
-#define PREBUILT_COUNT 15
+#define PREBUILT_COUNT 19
 	pMS->load.preBuiltList =
 			HMalloc (PREBUILT_COUNT * sizeof (MeleeTeam *));
 	pMS->load.preBuiltCount = PREBUILT_COUNT;
@@ -546,6 +546,72 @@ InitPreBuilt (MELEE_STATE *pMS)
 	}
 
 	list = pMS->load.preBuiltList;
+
+	{
+		/* Pale Drift Default Team 1: Pale Drift Coalition */
+		FleetShipIndex i = 0;
+		MeleeTeam_setName (*list, "Pale Drift Coalition");
+		MeleeTeam_setShip (*list, i++, MELEE_ZOQFOTPIK);
+		MeleeTeam_setShip (*list, i++, MELEE_UTWIG);
+		MeleeTeam_setShip (*list, i++, MELEE_SYREEN);
+		MeleeTeam_setShip (*list, i++, MELEE_SUPOX);
+		MeleeTeam_setShip (*list, i++, MELEE_ARILOU);
+		MeleeTeam_setShip (*list, i++, MELEE_CHMMR);
+		MeleeTeam_setShip (*list, i++, MELEE_URQUAN);
+		MeleeTeam_setShip (*list, i++, MELEE_SPATHI);
+		list++;
+	}
+
+	{
+		/* Pale Drift Default Team 2: Stillness & Undertow */
+		FleetShipIndex i = 0;
+		MeleeTeam_setName (*list, "Stillness & Undertow");
+		MeleeTeam_setShip (*list, i++, MELEE_THRADDASH);
+		MeleeTeam_setShip (*list, i++, MELEE_ILWRATH);
+		MeleeTeam_setShip (*list, i++, MELEE_YEHAT);
+		MeleeTeam_setShip (*list, i++, MELEE_KOHR_AH);
+		MeleeTeam_setShip (*list, i++, MELEE_DRUUGE);
+		MeleeTeam_setShip (*list, i++, MELEE_UMGAH);
+		MeleeTeam_setShip (*list, i++, MELEE_ORZ);
+		MeleeTeam_setShip (*list, i++, MELEE_SHOFIXTI);
+		list++;
+	}
+
+	{
+		/* Pale Drift Preset 3: Living Frontier (4 New v0.32 Ships) */
+		FleetShipIndex i = 0;
+		MeleeTeam_setName (*list, "Living Frontier (4 New)");
+		MeleeTeam_setShip (*list, i++, MELEE_ZOQFOTPIK);
+		MeleeTeam_setShip (*list, i++, MELEE_ZOQFOTPIK);
+		MeleeTeam_setShip (*list, i++, MELEE_THRADDASH);
+		MeleeTeam_setShip (*list, i++, MELEE_THRADDASH);
+		MeleeTeam_setShip (*list, i++, MELEE_ILWRATH);
+		MeleeTeam_setShip (*list, i++, MELEE_ILWRATH);
+		MeleeTeam_setShip (*list, i++, MELEE_YEHAT);
+		MeleeTeam_setShip (*list, i++, MELEE_YEHAT);
+		list++;
+	}
+
+	{
+		/* Pale Drift Preset 4: All 14 Custom Pale Drift Ships */
+		FleetShipIndex i = 0;
+		MeleeTeam_setName (*list, "All 14 Pale Drift Ships");
+		MeleeTeam_setShip (*list, i++, MELEE_ARILOU);
+		MeleeTeam_setShip (*list, i++, MELEE_UTWIG);
+		MeleeTeam_setShip (*list, i++, MELEE_DRUUGE);
+		MeleeTeam_setShip (*list, i++, MELEE_SUPOX);
+		MeleeTeam_setShip (*list, i++, MELEE_SYREEN);
+		MeleeTeam_setShip (*list, i++, MELEE_CHMMR);
+		MeleeTeam_setShip (*list, i++, MELEE_URQUAN);
+		MeleeTeam_setShip (*list, i++, MELEE_KOHR_AH);
+		MeleeTeam_setShip (*list, i++, MELEE_UMGAH);
+		MeleeTeam_setShip (*list, i++, MELEE_SPATHI);
+		MeleeTeam_setShip (*list, i++, MELEE_ZOQFOTPIK);
+		MeleeTeam_setShip (*list, i++, MELEE_THRADDASH);
+		MeleeTeam_setShip (*list, i++, MELEE_ILWRATH);
+		MeleeTeam_setShip (*list, i++, MELEE_YEHAT);
+		list++;
+	}
 
 	{
 		/* "Balanced Team 1" */
