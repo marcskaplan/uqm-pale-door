@@ -295,18 +295,30 @@ NormalUrquan (RESPONSE_REF R)
 	if (R == PD11_R_TAALO_STONE)
 	{
 		UNICODE detail[384];
+		HFLEETINFO hUrq;
 		PD8_SET (PD11_TAALO_URQUAN_HEALED);
+		PD14_SET (PD20_PENITENT_CORDON);
 		SetRaceAllied (URQUAN_SHIP, TRUE);
+		StartSphereTracking (URQUAN_SHIP);
+		hUrq = GetStarShipFromIndex (&GLOBAL (avail_race_q), URQUAN_SHIP);
+		if (hUrq)
+		{
+			FLEET_INFO *UrqPtr = LockFleetInfo (&GLOBAL (avail_race_q), hUrq);
+			UrqPtr->loc.x = 2100;
+			UrqPtr->loc.y = 4850;
+			UrqPtr->known_loc = UrqPtr->loc;
+			UnlockFleetInfo (&GLOBAL (avail_race_q), hUrq);
+		}
 		SET_GAME_STATE (URQUAN_MESSED_UP, 1);
 		SET_GAME_STATE (KNOW_URQUAN_STORY, 2);
 		SET_GAME_STATE (TAALO_UNPROTECTED, 1);
-		PushBackStillness (60);
+		PushBackStillness (90);
 		DeltaSISGauges (0, 0, 3000);
 		AddEscortShips (URQUAN_SHIP, 2);
-		DrawSISMessage ("TAALO-UR-QUAN REUNITED! +3000 RU");
+		DrawSISMessage ("TAALO-UR-QUAN CORDON DEPLOYED! +3000 RU");
 		NPCPhrase (URQUAN_STORY);
 		snprintf (detail, sizeof detail,
-				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Two Anchorite dreadnoughts join your fleet, and our vault tribute is yours. Tell Stone-Speaker Korrath the Ur-Quan remember their songs!");
+				"\nLiving... Taalo?! Twenty thousand years of penance for slaying our only friends -- and they SURVIVED behind the Frozen Ark!\nOur quarantine ends today. Our bronze fleet moves south to hold the Alpha Plumbline cordon against the Stillness, and two Anchorite dreadnoughts join your wing!");
 		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd15/pd18_kael_taalo_reunion.ogg", detail);
 		setSegue (Segue_peace);
 		return;

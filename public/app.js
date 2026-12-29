@@ -1101,7 +1101,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v64';
+const WASM_BUILD_TAG = 'v71';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -1897,7 +1897,7 @@ function buildVoyageTextSummary(navOverride = null) {
   const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
   const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
   return [
-    `UQM: Beyond the Pale Door (v0.31 · Seed 215908) — Voyage Ledger`,
+    `UQM: Beyond the Pale Door (v0.33 · Seed 215908) — Voyage Ledger`,
     `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
     `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
     `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.mycelidFreed ? ' [Cunning Freed -1]' : ''}${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
@@ -3310,6 +3310,7 @@ function setupAutotestBridge(mod) {
     HOLLOWED_ENC: 35,
     KESH_ENC: 36,
     COMPLETE_TRAILS: 37,
+    SET_COMMODITY: 38,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -3377,7 +3378,8 @@ function setupAutotestBridge(mod) {
     setCargo: (elemIdx = -1, amount = 0) => exec(TCMD.SET_CARGO, elemIdx, amount),
     installModule: (slot, modType) => exec(TCMD.INSTALL_MODULE, slot, modType),
     toggleDynamo: () => exec(TCMD.TOGGLE_DYNAMO),
-    unlockAllTech: () => exec(TCMD.UNLOCK_ALL_TECH),
+    unlockAllTech: (krellOnly = 0) => exec(TCMD.UNLOCK_ALL_TECH, krellOnly),
+    unlockKrellTechOnly: () => exec(TCMD.UNLOCK_ALL_TECH, 1),
     warpStar: (ux10, uy10, realm = 0) => exec(TCMD.WARP_STAR, ux10, uy10, realm),
     playInterlude: (num) => exec(TCMD.PLAY_INTERLUDE, num),
     enterPlotStar: (plotIdx) => exec(TCMD.ENTER_PLOT_STAR, plotIdx),
@@ -3407,6 +3409,7 @@ function setupAutotestBridge(mod) {
     startHollowedEncounter: () => exec(TCMD.HOLLOWED_ENC),
     startKeshEncounter: (cyborg = 1) => exec(TCMD.KESH_ENC, cyborg),
     completeAllTrails: (trailId = 0) => exec(TCMD.COMPLETE_TRAILS, trailId),
+    setCommodity: (type = 0, qty = 0) => exec(TCMD.SET_COMMODITY, type, qty),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;

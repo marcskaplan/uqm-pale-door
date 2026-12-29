@@ -17,6 +17,7 @@
 #include "pd9_wonders.h"
 #include "pd10_music.h"
 #include "pd15_world_depth.h"
+#include "pd21_barter.h"
 #include "starmap.h"
 #include "planets/lander.h"
 #include "planets/planets.h"
@@ -392,7 +393,7 @@ refresh_json_snapshot (void)
 			"\"inStarMap\":%s,\"starmapZoom\":%d,\"starmapMode\":%d,"
 			"\"starmapDeclutter\":%s,\"starmapLrsOpen\":%s,\"starmapLrsStarIdx\":%d,"
 			"\"autopilotX\":%d,\"autopilotY\":%d,"
-			"\"inBlueprintViewer\":%s,\"deviceCount\":%d,"
+			"\"inBlueprintViewer\":%s,\"inBarterScreen\":%s,\"inPriceLedger\":%s,\"deviceCount\":%d,"
 			"\"hasSignetDevice\":%s,\"hasBlueprintDevice\":%s,\"hasTaaloDevice\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
@@ -436,6 +437,8 @@ refresh_json_snapshot (void)
 			(GLOBAL (autopilot.x) == ~0) ? -1 : (int)GLOBAL (autopilot.x),
 			(GLOBAL (autopilot.y) == ~0) ? -1 : (int)GLOBAL (autopilot.y),
 			PD9_IsInBlueprintViewer () ? "true" : "false",
+			PD21_IsInBarterScreen () ? "true" : "false",
+			PD21_IsInPriceLedger () ? "true" : "false",
 			deviceCount,
 			hasSignetDevice ? "true" : "false",
 			hasBlueprintDevice ? "true" : "false",
@@ -581,7 +584,9 @@ refresh_json_snapshot (void)
 			",\"loreTrailsFound\":%d,\"poisFound\":%d,\"gossipHeard\":%d,\"rumorsHeard\":%d,"
 			"\"knowledgeMask\":%u,\"leadCount\":%d,\"pd15SiteMaskLo\":%u,\"pd15SiteMaskHi\":%u,"
 			"\"pd15GossipMaskLo\":%u,\"pd15GossipMaskHi\":%u,"
-			"\"pd15RumorMask\":%u,\"pd15ReactMask\":%u,\"lastSaveOk\":%d,\"lastLoadOk\":%d,\"lastMirrorBark\":",
+			"\"pd15RumorMask\":%u,\"pd15ReactMask\":%u,\"lastSaveOk\":%d,\"lastLoadOk\":%d,"
+			"\"voidGlass\":%d,\"sporeAmber\":%d,\"bellBronze\":%d,\"latticeFilament\":%d,\"hullPatchKits\":%d,"
+			"\"factionTechMask\":%u,\"factionTechCount\":%d,\"lastMirrorBark\":",
 			PD15_GetLoreTrailsFound (),
 			PD15_GetPoisFound (),
 			PD15_GetGossipHeardCount (),
@@ -595,7 +600,14 @@ refresh_json_snapshot (void)
 			(unsigned)PD15_GetRumorMask (),
 			(unsigned)PD15_GetReactMask (),
 			g_last_save_ok,
-			g_last_load_ok);
+			g_last_load_ok,
+			PD21_GetCommodity (PD21_COM_VOID_GLASS),
+			PD21_GetCommodity (PD21_COM_SPORE_AMBER),
+			PD21_GetCommodity (PD21_COM_BELL_BRONZE),
+			PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT),
+			PD21_GetCommodity (PD21_COM_HULL_PATCH),
+			(unsigned)PD21_GetEffectiveFactionTechMask (),
+			PD21_GetUnlockedFactionTechCount ());
 	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
 
 	pos += (size_t)snprintf (buf + pos, cap - pos, ",\"dimmedStars\":[");
@@ -1079,6 +1091,14 @@ pd5_test_on_input_frame (void)
 
 			case PD5_TCMD_UNLOCK_ALL_TECH:
 				PD8_UnlockAllKrellTech ();
+				if (g_cmd_a1 != 1)
+					PD21_UnlockAllFactionTech ();
+				pd5_test_complete_command ();
+				break;
+
+			case PD5_TCMD_SET_COMMODITY:
+				if (g_cmd_a1 >= 0 && g_cmd_a1 < (int)PD21_COM_COUNT)
+					PD21_SetCommodity ((PD21_CommodityId)g_cmd_a1, g_cmd_a2);
 				pd5_test_complete_command ();
 				break;
 

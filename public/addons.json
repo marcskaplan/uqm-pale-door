@@ -11,11 +11,11 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.31 \u2014 Full Story Coherence, Stillness Heart Parley & 3-Page Prose Epilogues",
+    "name": "Beyond the Pale Door v0.33 \u2014 The Drift Barter Network & Faction-Exclusive Precursor Tech (24 Voiced Roles & 14 Custom Ships)",
     "filename": "pale-door.uqm",
-    "url": "/assets/pale-door.uqm?v=51",
-    "packVersion": 51,
-    "sizeBytes": 16281159,
+    "url": "/assets/pale-door.uqm?v=52",
+    "packVersion": 52,
+    "sizeBytes": 17859485,
     "required": true
   },
   "hdBasePack": {
@@ -29,20 +29,20 @@
   },
   "paleDoorHdPack": {
     "id": "pale-door-hd",
-    "name": "Beyond the Pale Door v0.31 \u2014 4\u00d7 HD Art, Ships, Captains, Portraits & Cutscenes",
+    "name": "Beyond the Pale Door v0.33 \u2014 4\u00d7 HD Art, 14 Ships, Captains, 24 Portraits & Cutscenes",
     "filename": "pale-door-hd.uqm",
-    "url": "/assets/pale-door-hd.uqm?v=3",
-    "packVersion": 3,
-    "sizeBytes": 70946335,
+    "url": "/assets/pale-door-hd.uqm?v=4",
+    "packVersion": 4,
+    "sizeBytes": 80059249,
     "required": false
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.31 \u2014 100% Voiced 19-Race Neural AI Pack (1,735 Clips)",
+    "name": "Beyond the Pale Door v0.33 \u2014 100% Voiced 24-Role Neural AI Pack (1,873 Clips)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=32",
-    "packVersion": 32,
-    "sizeBytes": 62493499,
+    "url": "/assets/pale-door-voices.uqm?v=36",
+    "packVersion": 36,
+    "sizeBytes": 67487919,
     "required": false
   },
   "addons": [

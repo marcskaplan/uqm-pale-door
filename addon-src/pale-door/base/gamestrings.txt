@@ -530,7 +530,7 @@ Rift Tuning
 Rift Coil
 
 #(Moon Base)
-Rift Relay
+Mirror Link
 
 #(cargo) -- CARGO_STRING_BASE
 cargo

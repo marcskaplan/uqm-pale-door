@@ -794,6 +794,28 @@ InterplanetaryTransition (ELEMENT *ElementPtr)
 			GLOBAL (CurrentActivity) |= START_ENCOUNTER;
 			GLOBAL_SIS (log_y) = UNIVERSE_TO_LOGY (5220);
 		}
+		else if (node_id == 8)
+		{
+			/* Pale Drift v0.32: UNDERTOW TOLL-COURT — Magistrate Vero & The Undertow Court! */
+			g_pd20_pending_underspace_node = 8;
+			GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (3860);
+		}
+		else if (node_id == 9)
+		{
+			/* Pale Drift v0.32: DROWNED FIFTH LAMP — Sunken Concord Lighthouse! */
+			g_pd20_pending_underspace_node = 9;
+			GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (6100);
+		}
+		else if (node_id == 10)
+		{
+			/* Pale Drift v0.32: THE AMBER GRAVEYARD — Loop-One Wreck & Mirror Captain Vigil! */
+			PD16_SET (PD20_GRAVEYARD_VISITED);
+			g_pd20_pending_underspace_node = 10;
+			GLOBAL (CurrentActivity) |= START_ENCOUNTER;
+			GLOBAL_SIS (log_x) = UNIVERSE_TO_LOGX (4020);
+		}
 		else if (node_id == 6)
 		{
 			/* THE TRUE THRESHOLD HEART — FINAL BOSS ENDGAME INSIDE UNDER-SPACE! */

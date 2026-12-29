@@ -46,28 +46,37 @@ POINT *constel_array;
 RandomContext *StarGenRNG;
 PORTAL_LOCATION portal_map[NUM_HYPER_VORTICES + 1] = {0};
 
-/* Beyond the Pale Door 5.0: Under-Space ("Below") 7-node portal & endgame constellation.
+/* Beyond the Pale Door v0.32: Expanded 11-node Under-Space ("Below") realm.
  * MUST remain strictly sorted by star_pt.y ascending for FindStar()'s binary search!
  * Index meanings:
- *   0 = Return Rift (back to HyperSpace)
- *   1 = Abyssal Tether Alpha
- *   2 = Abyssal Tether Beta
- *   3 = Abyssal Tether Gamma
- *   4 = Orz Smiling Gate (exits to Orz Smiling Reef)
- *   5 = Stillness Hunting Gate (exits to Alpha Plumbline)
- *   6 = THE TRUE THRESHOLD HEART (Final Boss Endgame!)
- *   7 = AMBER SANCTUARY (Archon Vael-Orr — The Last Living Precursor!)
+ *   0  = Return Rift (back to HyperSpace)
+ *   1  = Abyssal Tether Alpha
+ *   2  = Abyssal Tether Beta
+ *   3  = Abyssal Tether Gamma
+ *   4  = Orz Smiling Gate (exits to Orz Smiling Reef)
+ *   5  = Stillness Hunting Gate (exits to Alpha Plumbline)
+ *   6  = THE TRUE THRESHOLD HEART (Final Climax!)
+ *   7  = AMBER SANCTUARY (Archon Vael-Orr — The Last Living Precursor!)
+ *   8  = UNDERTOW TOLL-COURT (Magistrate Vero & The Undertow Court!)
+ *   9  = DROWNED FIFTH LAMP (Sunken Concord Lighthouse!)
+ *   10 = THE AMBER GRAVEYARD (Loop-One Wreck & Mirror Captain Vigil!)
  */
+BOOLEAN g_pd20_mirror_device_hail = FALSE;
+int g_pd20_pending_underspace_node = 0;
+
 STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1] = {
-	{{5000, 3900}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 3, 0, 0}, /* Tether Gamma */
-	{{5760, 4420}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 1, 0, 0}, /* Tether Alpha */
-	{{4240, 4480}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 2, 0, 0}, /* Tether Beta */
-	{{5000, 5000}, MAKE_STAR (DWARF_STAR,       WHITE_BODY,  -1), 0, 0, 0}, /* Return Rift */
-	{{5000, 5400}, MAKE_STAR (GIANT_STAR,       YELLOW_BODY, -1), 7, 0, 0}, /* Amber Sanctuary (Precursor Archon) */
-	{{5620, 5480}, MAKE_STAR (GIANT_STAR,       ORANGE_BODY, -1), 4, 0, 0}, /* Orz Smiling Gate */
-	{{4320, 5580}, MAKE_STAR (GIANT_STAR,       BLUE_BODY,   -1), 5, 0, 0}, /* Stillness Hunting Gate */
-	{{5000, 6150}, MAKE_STAR (SUPER_GIANT_STAR, RED_BODY,    -1), 6, 0, 0}, /* True Threshold Heart */
-	{{MAX_X_UNIVERSE + 1, MAX_Y_UNIVERSE + 1}, 0, 0, 0, 0},                 /* Sentinel */
+	{{5000, 3900}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 3,  0, 0}, /* Tether Gamma */
+	{{5760, 4420}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 1,  0, 0}, /* Tether Alpha */
+	{{4240, 4480}, MAKE_STAR (GIANT_STAR,       RED_BODY,    -1), 2,  0, 0}, /* Tether Beta */
+	{{3680, 4920}, MAKE_STAR (GIANT_STAR,       BLUE_BODY,   -1), 8,  0, 0}, /* Undertow Toll-Court */
+	{{6280, 4960}, MAKE_STAR (GIANT_STAR,       GREEN_BODY,  -1), 9,  0, 0}, /* Drowned Fifth Lamp */
+	{{5000, 5000}, MAKE_STAR (DWARF_STAR,       WHITE_BODY,  -1), 0,  0, 0}, /* Return Rift */
+	{{5000, 5400}, MAKE_STAR (GIANT_STAR,       YELLOW_BODY, -1), 7,  0, 0}, /* Amber Sanctuary (Precursor Archon) */
+	{{5620, 5480}, MAKE_STAR (GIANT_STAR,       ORANGE_BODY, -1), 4,  0, 0}, /* Orz Smiling Gate */
+	{{4320, 5580}, MAKE_STAR (GIANT_STAR,       BLUE_BODY,   -1), 5,  0, 0}, /* Stillness Hunting Gate */
+	{{3840, 5760}, MAKE_STAR (DWARF_STAR,       ORANGE_BODY, -1), 10, 0, 0}, /* The Amber Graveyard */
+	{{5000, 6150}, MAKE_STAR (SUPER_GIANT_STAR, RED_BODY,    -1), 6,  0, 0}, /* True Threshold Heart */
+	{{MAX_X_UNIVERSE + 1, MAX_Y_UNIVERSE + 1}, 0, 0, 0, 0},                  /* Sentinel */
 };
 
 STAR_DESC*

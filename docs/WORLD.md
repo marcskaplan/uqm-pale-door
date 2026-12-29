@@ -243,13 +243,25 @@ Enforced automatically by `scripts/dump-merged-dialogue.py --strict` (which veri
 
 ---
 
-### Frontier Neighbours (Seeded in Lore Trails, POIs & Rumors — Ready for v0.30/v0.32)
-1. **The Hollowed** — Border nomads from the First Hush (~300 ya) who chose partial Stillness to survive inside dimmed `[STATIC]` stars; whisper their letters across frost-glass worlds (*A Hollowed Child's Letters* Lore Trail) — and their ancestors were the chiselled-off fifth signatory of the Concord of Five Lamps.
-2. **Kesh Salvage Clans** — Small, quick, many-handed outer-rim scavengers who strip-mine dimmed stars and fence Black-Box Requiems to Krag's rogue captains; foils to the Mycelid Chorus.
-3. **The Bellwrights' Exiles** — Veshari heretics banished from Eta Longreach for casting *silent* dampening bells that soothe rather than challenge Below.
-4. **The Tally Census Obelisks** — Stationary sister obelisks to the roaming **Tally Acoustic Auditors** (now a full playable diplomacy/audit faction in `probe`!), tallying every living and dimmed sun since ~5,000 ya.
-5. **Choir-Refugee Convoy** — Displaced frontier colonists fleeing ahead of the expanding Moral Clock (sighted on long-range hails at Moral Clock Tier II+).
-6. **The Undertow Court** — Aristocratic toll-keepers living inside QuasiSpace eddies who resent Arilou traffic and tax every careless portal jump.
+### 17. Hearth-Elder Mara & The Hollowed (`zoqfotpik` — Full Animated/Voiced Comm & *Whisper-Skiff* in v0.32)
+- **Origin:** Descendants of the **chiselled-off fifth signatory of the Concord of Five Lamps**, pushed to the rim during the Tariff Schism (~5,000 ya) and driven into partial Stillness survival during the **First Hush (~300 ya)** at **Theta Lanthorn (`201.1 : 304.3`)** and dimmed `[STATIC]` stars.
+- **What They Want:** Recover their ancestors' **Drowned Fifth Lamp** from Under-Space (`US 628.0 : 496.0`), keep their children's embers warm without waking Below, and either hold their rim sanctuary or evacuate 42 families to The Lantern's Bay Four.
+- **Secret:** Mara's grandmother watched an Arilou survey skiff fold its wings and slip away six days before the First Hush without sounding a single alarm.
+
+### 18. Salvage Captain Rask & The Kesh Salvage Clans (`thraddash` — Full Animated/Voiced Comm & *Torch-Cutter* in v0.32)
+- **Origin:** Small, quick, four-armed outer-rim scavengers headquartered at **Epsilon Shifting (`487.9 : 720.1`)** who patrol a Raider Sphere and strip-mine darkened `[STATIC]` systems with plasma cutters.
+- **What They Want:** Paid salvage contracts (`1,000 RU` Frontier Salvage Pact), crisp RU for recovered Black-Box Requiems (`400 RU`), and mercenary escort bounties (`800 RU` for a *Torch-Cutter*).
+- **Quirk / Dry Humor:** Welds all 47 unpaid **Tally** acoustic-violation brass plaques directly onto his bridge bulkhead as free armor plating.
+
+### 19. Exile Master Vex & The Bellwrights' Exiles (`ilwrath` — Full Animated/Voiced Comm & *Null-Chime Skiff* in v0.32)
+- **Origin:** Cantor Sola's banished mentor and silent-bell artisans exiled from Eta Longreach after the First Hush to **Epsilon Silverwing (`025.0 : 458.3`)** in the Western Echo Frontier.
+- **What They Want:** Reunite their black phase-inverted **Dampening Clapper** with Cantor Sola's bright bronze carillon (`utwigc.c`) to strike the **Two-Bells Standing Wave** (`-1` Echo permanently & blunts the Second Hush Surge).
+
+### 20. Magistrate Vero & The Undertow Court (`yehat` — Full Animated/Voiced Comm & *Arbiter Galleon* in v0.32)
+- **Origin:** Aristocratic dimensional toll-keepers presiding over the **Undertow Toll-Court (`US 368.0 : 492.0`)** in Under-Space along the sheared QuasiSpace border.
+- **What They Want:** Enforce 50,000 years of unpaid Arilou transit easements — or recognize an older **Concord of Five Lamps Charter** precedent — and release the notarized **Subpoenaed Watch-Ledger** proving Caretaker Laleel's `Order 44-Null`.
+
+*(Note: Once allied at Alpha Plumbline, **The Mirror Captain** also gains a dedicated bridge-to-bridge comm channel (`shofixti` + **`Mirror Link`** device), hailable anywhere in space, at **The Amber Graveyard (`US 384.0 : 576.0`)**, and automatically before entering the True Threshold Heart.)*
 
 ---
 
@@ -285,3 +297,24 @@ Legend: `ALLY` (trusted partner) · `TRADE` (pragmatic commerce) · `RIVAL` (act
 3. **Penitent Deserter's Confession** (~20,000 ya & ~300 ya — 4 chapters): A bronze-shield sentinel's hidden account of the Living Taalo Ark and smuggling refugees during the First Hush.
 4. **A Hollowed Child's Letters** (~300 ya — 4 chapters): Unsent transmissions from a frontier family choosing partial Stillness to survive the First Hush.
 5. **Watchman's Off-Ledger Notes** (Arilou Watch — 4 chapters): Unofficial Lantern scout logs foreshadowing Order `44-Null`, the Undertow Court, and the seam at Alpha Plumbline.
+
+---
+
+## 5. The Drift Barter Network & 11 Faction-Exclusive Precursor Schematics (`v0.33`)
+
+Across the Stillness Frontier, raw mineral elements (`Common`, `Corrosive`, `Base Metal`, `Noble Gas`, `Rare Earth`, `Precious`, `Radioactive`, `Exotic`) and **4 signature Drift Commodities** (`Void-Glass`, `Spore-Amber`, `Bell-Bronze`, `Lattice Filament`) circulate between 14 voiced comm hubs alongside field **`Hull-Patch Kits`** (`0 RU` single-bay Precursor hull repair in **Manifest → Devices** or **Outfit**). **Trader Krell** buys surplus Drift commodities for `+140..+240` Melnorme Guild Credits as a pure curiosity consumer, while **11 Faction-Exclusive Hull Schematics** can only be earned directly from the Drift's civilizations (tracked spoiler-free on the `5:TRADE` page of the `F`-key Captain's Journal):
+
+| Exclusive Schematic | Primary Faction & Barter / Alliance Route | Non-Softlock Fallback Route |
+| :--- | :--- | :--- |
+| **`Lead-Mesh Baffle`** | **Chief Researcher Vance** (`Echo Vault`) — `15 Base + 10 Rare Earths` (or Siphon Black-Box alliance) | — |
+| **`Bulk Compress Hold`** | **Salvage Captain Rask** (`Epsilon Shifting`) — `25 Base + 10 Corrosives` (or Frontier Salvage Pact) | **Factor Krag** (`25 Base + 15 Common`) |
+| **`Xenobiology Cryo-Pod`** | **Mycelid Chorus** (`Cunning`, post-thaw) — `12 Corrosives + 10 Common` | **Hearth-Elder Mara** (`Theta Lanthorn`, `12 Common + 8 Noble Gas`) |
+| **`Static Lullaby Gun`** | **Arch-Scrambler Null-Nine** (`Beta Shoalstar`) — `10 Radioactives + 1 Void-Glass` (or peaceful Jammer decode) | **Exile Master Vex** (`2 Void-Glass + 10 Rare Earths`) |
+| **`Static Lullaby Coil`** | **Arch-Scrambler Null-Nine** (`Beta Shoalstar`) — `10 Rare Earths + 1 Spore-Amber` | **Exile Master Vex** (`2 Void-Glass + 10 Rare Earths`) |
+| **`Lullaby Cloak Field`** | **Exile Master Vex** (`Epsilon Silverwing`) — `10 Precious + 1 Void-Glass` | Reconciling the **Two-Bells Standing Wave** (`utwigc.c`) |
+| **`Rift Harmonic Beam`** | **Cantor Sola** (`Eta Longreach`) — `15 Precious + 1 Spore-Amber` | Reconciling the **Two-Bells Standing Wave** (`utwigc.c`) |
+| **`Orz Fold-Skin Hull`** | **The Orz** (`Alpha Ephemeris`) — `12 Noble Gas + 1 Spore-Amber` | — |
+| **`Lattice Prism Ray`** | **Lattice Architects** (`Alpha Pavonis`) — `12 Exotics + 1 Bell-Bronze` | — |
+| **`Amber Zero-Point Core`** | **Archon Vael-Orr** (`US 500.0 : 540.0`) — `1 Bell-Bronze + 1 Spore-Amber` (or Final Chord alliance) | **Lattice Architects** (`2 Lattice Filaments + 2 Void-Glass + 10 Exotics`) |
+| **`Abyssal Rift Cannon`** | **Magistrate Vero** (`US 368.0 : 492.0`) — `2 Bell-Bronze + 1 Lattice Filament` | **Factor Krag** (`2 Void-Glass + 15 Radioactives`) |
+

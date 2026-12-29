@@ -1,29 +1,37 @@
 //Copyright Paul Reiche, Fred Ford. 1992-2002
-
 /*
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * Beyond the Pale Door v0.32 — SALVAGE CAPTAIN RASK & THE KESH SALVAGE CLANS
+ * Full animated & voiced communications screen (THRADD_CONVERSATION)
+ * encountered across the Kesh Raider Sphere (Epsilon Shifting, 487.9 : 720.1)
+ * and at dimmed [STATIC] frontier salvage claims.
  */
 
 #include "../commall.h"
 #include "resinst.h"
 #include "strings.h"
-#include "../../../options.h"
+
+#include <stdio.h>
 #include "uqm/lua/luacomm.h"
 #include "uqm/build.h"
 #include "uqm/gameev.h"
+#include "uqm/setup.h"
+#include "uqm/sis.h"
+#include "uqm/starmap.h"
+#include "uqm/pd15_world_depth.h"
+#include "uqm/pd21_barter.h"
 
+#define RASK_R_BUY_REQUIEM ((RESPONSE_REF)0x7521)
+#define RASK_R_PACT        ((RESPONSE_REF)0x7522)
+#define RASK_R_HIRE_WING   ((RESPONSE_REF)0x7523)
+#define RASK_R_ASK_MENU    ((RESPONSE_REF)0x7524)
+#define RASK_R_LEAVE_PEACE ((RESPONSE_REF)0x7525)
+#define RASK_R_FIGHT       ((RESPONSE_REF)0x7526)
+
+#define RASK_R_Q_WHO       ((RESPONSE_REF)0x7530)
+#define RASK_R_Q_TALLY     ((RESPONSE_REF)0x7531)
+#define RASK_R_Q_KRAG      ((RESPONSE_REF)0x7532)
+#define RASK_R_Q_HOLLOWED  ((RESPONSE_REF)0x7533)
+#define RASK_R_Q_BACK      ((RESPONSE_REF)0x753F)
 
 static LOCDATA thradd_desc =
 {
@@ -36,10 +44,10 @@ static LOCDATA thradd_desc =
 	WHITE_COLOR_INIT, /* AlienTextFColor */
 	BLACK_COLOR_INIT, /* AlienTextBColor */
 	{0, 0}, /* AlienTextBaseline */
-	0, /* SIS_TEXT_WIDTH - 16, */ /* AlienTextWidth */
+	0, /* AlienTextWidth */
 	ALIGN_CENTER, /* AlienTextAlign */
 	VALIGN_TOP, /* AlienTextValign */
-	THRADD_COLOR_MAP, /* AlienColorMap */
+	NULL_RESOURCE, /* AlienColorMap */
 	THRADD_MUSIC, /* AlienSong */
 	{
 		NULL_RESOURCE, /* AlienAltFrame */
@@ -47,912 +55,253 @@ static LOCDATA thradd_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	THRADD_CONVERSATION_PHRASES, /* PlayerPhrases */
-	8, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
-		{
-			8, /* StartIndex */
-			4, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* FrameRate */
-			ONE_SECOND / 15, ONE_SECOND / 15, /* RestartRate */
-			(1 << 4), /* BlockMask */
-		},
-		{
-			12, /* StartIndex */
-			9, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			21, /* StartIndex */
-			6, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{
-			27, /* StartIndex */
-			3, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 4), /* BlockMask */
-		},
-		{
-			30, /* StartIndex */
-			12, /* NumFrames */
-			CIRCULAR_ANIM
-					| WAIT_TALKING, /* AnimFlags */
-			ONE_SECOND / 12, 0, /* FrameRate */
-			ONE_SECOND, ONE_SECOND, /* RestartRate */
-			(1 << 0) | (1 << 3) | (1 << 5),
-		},
-		{
-			42, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 4) | (1 << 6), /* BlockMask */
-		},
-		{
-			47, /* StartIndex */
-			5, /* NumFrames */
-			YOYO_ANIM, /* AnimFlags */
-			ONE_SECOND / 10, ONE_SECOND / 30, /* FrameRate */
-			ONE_SECOND, ONE_SECOND * 3, /* RestartRate */
-			(1 << 5), /* BlockMask */
-		},
-		{
-			52, /* StartIndex */
-			4, /* NumFrames */
-			RANDOM_ANIM, /* AnimFlags */
-			ONE_SECOND / 20, 0, /* FrameRate */
-			ONE_SECOND / 20, 0, /* RestartRate */
-			0, /* BlockMask */
-		},
+	0, /* NumAnimations (custom 4-frame 243x107 Salvage Captain Rask portrait) */
+	{
+		{ 0, 0, 0, 0, 0, 0, 0, 0 },
 	},
-	{ /* AlienTransitionDesc */
-		0, /* StartIndex */
-		0, /* NumFrames */
-		0, /* AnimFlags */
-		0, 0, /* FrameRate */
-		0, 0, /* RestartRate */
-		0, /* BlockMask */
-	},
-	{ /* AlienTalkDesc */
+	{ 0, 0, 0, 0, 0, 0, 0, 0 },
+	{ /* AlienTalkDesc - 4-frame Requiem cylinder pulse */
 		1, /* StartIndex */
-		7, /* NumFrames */
+		3, /* NumFrames */
 		0, /* AnimFlags */
 		ONE_SECOND / 15, 0, /* FrameRate */
 		ONE_SECOND / 12, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	NULL, /* AlienNumberSpeech - none */
-	/* Filler for loaded resources */
+	NULL, /* AlienNumberSpeech */
 	NULL, NULL, NULL,
 	NULL,
 	NULL,
 };
 
-static int
-GetCultureName (void)
-{
-	int culture = 0;
+static BOOLEAN s_q_who = FALSE;
+static BOOLEAN s_q_tally = FALSE;
+static BOOLEAN s_q_krag = FALSE;
+static BOOLEAN s_q_hollow = FALSE;
 
-	switch (GET_GAME_STATE (THRADD_CULTURE))
-	{
-		case 1:
-			culture = CULTURE;
-			break;
-		case 2:
-			culture = FAT_JERKS;
-			break;
-		case 3:
-			culture = SLAVE_EMPIRE;
-			break;
-		default:
-			assert (0 && "Unknown culture");
-	}
-	
-	return (culture);
-}
+static void RaskMainMenu (RESPONSE_REF R);
 
 static void
-PolitePhrase (BYTE which_phrase)
+rask_record_bonus_requiem (void)
 {
-	switch (which_phrase)
+	int s;
+	for (s = 0; s < 12; ++s)
 	{
-		case 0:
-			NPCPhrase (HELLO_POLITE_1);
-			break;
-		case 1:
-			NPCPhrase (HELLO_POLITE_2);
-			break;
-		case 2:
-			NPCPhrase (HELLO_POLITE_3);
-			break;
-		case 3:
-			NPCPhrase (HELLO_POLITE_4);
-			break;
-	}
-}
-
-static void
-RhymePhrase (BYTE which_phrase)
-{
-	switch (which_phrase)
-	{
-		case 0:
-			NPCPhrase (HELLO_RHYME_1);
-			break;
-		case 1:
-			NPCPhrase (HELLO_RHYME_2);
-			break;
-		case 2:
-			NPCPhrase (HELLO_RHYME_3);
-			break;
-		case 3:
-			NPCPhrase (HELLO_RHYME_4);
-			break;
-	}
-}
-
-static void
-PigLatinPhrase (BYTE which_phrase)
-{
-	switch (which_phrase)
-	{
-		case 0:
-			NPCPhrase (HELLO_PIG_LATIN_1);
-			break;
-		case 1:
-			NPCPhrase (HELLO_PIG_LATIN_2);
-			break;
-		case 2:
-			NPCPhrase (HELLO_PIG_LATIN_3);
-			break;
-		case 3:
-			NPCPhrase (HELLO_PIG_LATIN_4);
-			break;
-	}
-}
-
-static void
-LikeYouPhrase (BYTE which_phrase)
-{
-	switch (which_phrase)
-	{
-		case 0:
-			NPCPhrase (HELLO_LIKE_YOU_1);
-			break;
-		case 1:
-			NPCPhrase (HELLO_LIKE_YOU_2);
-			break;
-		case 2:
-			NPCPhrase (HELLO_LIKE_YOU_3);
-			break;
-		case 3:
-			NPCPhrase (HELLO_LIKE_YOU_4);
-			break;
-	}
-}
-
-static void
-ExitConversation (RESPONSE_REF R)
-{
-	setSegue (Segue_hostile);
-
-	if (PLAYER_SAID (R, bye_hostile_2))
-		NPCPhrase (GOODBYE_HOSTILE_2);
-	else if (PLAYER_SAID (R, bye_hostile_1))
-	{
-		NPCPhrase (GOODBYE_HOSTILE_1);
-
-		SET_GAME_STATE (THRADD_HOSTILE_STACK_5, 1);
-	}
-	else if (PLAYER_SAID (R, submit_1))
-	{
-		NPCPhrase (NO_SUBMIT_1);
-
-		SET_GAME_STATE (THRADD_HOSTILE_STACK_2, 1);
-	}
-	else if (PLAYER_SAID (R, submit_2))
-		NPCPhrase (NO_SUBMIT_2);
-	else if (PLAYER_SAID (R, got_idea))
-	{
-		NPCPhrase (GOOD_IDEA);
-
-		setSegue (Segue_peace);
-		AddEvent (RELATIVE_EVENT, 0, 0, 0, ADVANCE_THRADD_MISSION);
-		SET_GAME_STATE (THRADD_STACK_1, 5);
-	}
-	else if (PLAYER_SAID (R, bye_hostile_helix))
-		NPCPhrase (GOODBYE_HOSTILE_HELIX);
-	else if (PLAYER_SAID (R, bye_ally))
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (THRADD_STACK_1);
-		switch (NumVisits++)
+		if (!(GET_GAME_STATE (PD14_FLAGS) & (1u << (unsigned)s)))
 		{
-			case 0:
-				NPCPhrase (GOODBYE_ALLY_1);
-				break;
-			case 1:
-				NPCPhrase (GOODBYE_ALLY_2);
-				break;
-			case 2:
-				NPCPhrase (GOODBYE_ALLY_3);
-				break;
-			case 3:
-				NPCPhrase (GOODBYE_ALLY_4);
-				--NumVisits;
-				break;
+			PD13_RecordRequiem (s);
+			return;
 		}
-		SET_GAME_STATE (THRADD_STACK_1, NumVisits);
-		setSegue (Segue_peace);
 	}
-	else if (PLAYER_SAID (R, may_i_land))
-	{
-		NPCPhrase (SURE_LAND);
+}
 
-		SET_GAME_STATE (HELIX_UNPROTECTED, 1);
-		setSegue (Segue_peace);
+static void
+RaskExit (RESPONSE_REF R)
+{
+	if (R == RASK_R_FIGHT)
+	{
+		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_fight.ogg",
+				"Big talk from a tourist wearing Precursor trim! All Kesh Torch-Cutters, kick in the afterburners, lay plasma across their bow, and peel that hull down to bare ribs!");
+		return;
 	}
-	else if (PLAYER_SAID (R, demand_to_land))
-		NPCPhrase (NO_DEMAND);
-	else if (PLAYER_SAID (R, i_need_to_land_lie))
-		NPCPhrase (CAUGHT_LIE);
+	setSegue (Segue_peace);
+	PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_peace.ogg",
+			"Clear skies and fat scrap-hauls, Captain! Keep your sensors sharp around the dark rim -- if a sun flickers out, our torches will see you on the salvage line.");
+}
+
+static void
+RaskQuestionMenu (RESPONSE_REF R)
+{
+	static char qWho[]    = "Who are the Kesh Salvage Clans, and why prowl darkened stars?";
+	static char qTally[]  = "The Tally says you welded their brass cease-and-desist plaques onto your bridge.";
+	static char qKrag[]   = "Do your cutters haul scrap for Factor Krag's Korrak Syndicate?";
+	static char qHollow[] = "The Mycelids and Hollowed say strip-miners steal living memories from sleeping worlds.";
+	static char qBack[]   = "Enough talk -- let's settle this salvage claim.";
+
+	if (R == RASK_R_Q_BACK)
+	{
+		RaskMainMenu (R);
+		return;
+	}
+
+	if (R == RASK_R_Q_WHO)
+	{
+		s_q_who = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_KESH | PD15_KNOW_CONCORD);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_q_who.ogg",
+				"Five thousand years ago our ancestors bolted the outer Concord harbours together with four hands and a torch-spanner. When the Tariff Schism and the First Hush killed the lamps, nobody sent rescue barges for the dockyards! So we strapped oversized plasma afterburners onto our work-cutters and made a living pulling black boxes out of frozen skies before the Void-Shards chew them up.");
+	}
+	else if (R == RASK_R_Q_TALLY)
+	{
+		s_q_tally = TRUE;
+		PD14_SET (PD20_KESH_CITATIONS_ASKED);
+		PD15_GrantKnowledge (PD15_KNOW_TALLY | PD15_KNOW_KESH);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_q_tally.ogg",
+				"Ha! Look right behind my shoulder, Captain! Finest high-tensile Concord brass in the Drift! Every time one of those clicking abacus drones mails me a harbour citation, my welder bolts it over a hull leak -- three more tickets and my bridge will be completely laser-proof!");
+	}
+	else if (R == RASK_R_Q_KRAG)
+	{
+		s_q_krag = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_DRUUGE | PD15_KNOW_KESH);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_q_krag.ogg",
+				"Factor Krag?! That ledger-puff sits beside a warm furnace at Beta Smiling Reef buying our frost-burned gaskets for pennies while lecturing us about 'syndicate compliance'. The Kesh bow to no desk-factor -- we trade with whoever pays honest metal on the barrelhead.");
+	}
+	else if (R == RASK_R_Q_HOLLOWED)
+	{
+		s_q_hollow = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_HOLLOWED | PD15_KNOW_FIRST_HUSH);
+		PD15_AddStarLead (2011, 3043, "THETA LANTHORN REFUGE", "CAPT. RASK");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_q_hollowed.ogg",
+				"Look, I have rules on my bridge: if an infrared sweep shows warm breath beneath a frosted dome, my crew leaves the roof alone -- like Elder Mara's quiet refuge out near Theta Lanthorn. Some wilder cousin-clans got greedy prizing Requiem cylinders off active relays, and if you want an alliance that keeps every clan off Hollowed roofs, put an honest salvage charter on the table.");
+	}
 	else
 	{
-		if (PLAYER_SAID (R, contemplative))
-		{
-			NPCPhrase (OK_CONTEMPLATIVE);
-
-			SET_GAME_STATE (THRADD_DEMEANOR, 0);
-		}
-		else if (PLAYER_SAID (R, friendly))
-		{
-			NPCPhrase (OK_FRIENDLY);
-
-			SET_GAME_STATE (THRADD_DEMEANOR, 1);
-		}
-		else if (PLAYER_SAID (R, wacky))
-		{
-			NPCPhrase (OK_WACKY);
-
-			SET_GAME_STATE (THRADD_DEMEANOR, 2);
-		}
-		else if (PLAYER_SAID (R, just_like_us))
-		{
-			NPCPhrase (OK_JUST_LIKE_YOU);
-
-			SET_GAME_STATE (THRADD_DEMEANOR, 3);
-		}
-		NPCPhrase (WORK_TO_DO);
-
-		setSegue (Segue_peace);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_q_open.ogg",
+				"Make it quick, shiny keel -- my afterburner coils cool fast in dead space, and time is salvage.");
 	}
+
+	if (!s_q_who)
+		DoResponsePhrase (RASK_R_Q_WHO, RaskQuestionMenu, qWho);
+	if (!s_q_tally && PD15_HasKnowledge (PD15_KNOW_TALLY))
+		DoResponsePhrase (RASK_R_Q_TALLY, RaskQuestionMenu, qTally);
+	if (!s_q_krag && PD15_HasKnowledge (PD15_KNOW_DRUUGE))
+		DoResponsePhrase (RASK_R_Q_KRAG, RaskQuestionMenu, qKrag);
+	if (!s_q_hollow && PD15_HasKnowledge (PD15_KNOW_SUPOX | PD15_KNOW_HOLLOWED | PD15_KNOW_FIRST_HUSH))
+		DoResponsePhrase (RASK_R_Q_HOLLOWED, RaskQuestionMenu, qHollow);
+	DoResponsePhrase (RASK_R_Q_BACK, RaskQuestionMenu, qBack);
 }
 
 static void
-ThraddAllies (RESPONSE_REF R)
+RaskMainMenu (RESPONSE_REF R)
 {
-	BYTE NumVisits;
+	static char optBuy[]   = "Buy your salvaged First-Hush Black-Box Requiem (-1,200 RU, +Requiem).";
+	static char optPact[]  = "Sign a Frontier Salvage Pact: spare all Hollowed domes & ally the Kesh Clans (+600 RU, +2 Cutters).";
+	static char optHire[]  = "Hire two Kesh Torch-Cutter outriders for our fleet (-900 RU).";
+	static char optAsk[]   = "Ask Captain Rask about Kesh salvage lanes and frontier rivals...";
+	static char optPeace[] = "Fair salvage, Captain Rask. Clearing your claim peacefully.";
+	static char optFight[] = "Drop that stolen Requiem or eat plasma, scavenger!";
 
-	if (PLAYER_SAID (R, why_you_here_ally))
+	int kState = PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK);
+	BOOLEAN allied = (CheckAlliance (THRADDASH_SHIP) == GOOD_GUY) || (kState == PD16_KESH_TRUCE);
+
+	if (R == RASK_R_ASK_MENU)
 	{
-		NPCPhrase (GUARDING_HELIX_ALLY);
-
-		DISABLE_PHRASE (why_you_here_ally);
+		RaskQuestionMenu ((RESPONSE_REF)0);
+		return;
 	}
-	else if (PLAYER_SAID (R, whats_helix_ally))
+	else if (R == RASK_R_BUY_REQUIEM)
 	{
-		NPCPhrase (HELIX_IS_ALLY);
-
-		DISABLE_PHRASE (whats_helix_ally);
-	}
-	else if (PLAYER_SAID (R, whats_up_ally))
-	{
-		NumVisits = GET_GAME_STATE (THRADD_INFO);
-		switch (NumVisits++)
+		if (GLOBAL_SIS (ResUnits) < 1200)
 		{
-			case 0:
-				NPCPhrase (GENERAL_INFO_ALLY_1);
-				break;
-			case 1:
-				NPCPhrase (GENERAL_INFO_ALLY_2);
-				break;
-			case 2:
-				NPCPhrase (GENERAL_INFO_ALLY_3);
-				break;
-			case 3:
-				NPCPhrase (GENERAL_INFO_ALLY_4);
-				--NumVisits;
-				break;
+			DrawSISMessage ("NEED 1200 RU TO BUY REQUIEM");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_low_ru.ogg",
+					"Easy there, Captain -- your credit hopper is rattling dry! Come back with proper salvage scrip, or strike a lane charter with us instead.");
 		}
-		SET_GAME_STATE (THRADD_INFO, NumVisits);
-
-		DISABLE_PHRASE (whats_up_ally);
-	}
-	else if (PLAYER_SAID (R, how_goes_culture))
-	{
-		NumVisits = GET_GAME_STATE (THRADD_DEMEANOR);
-		switch (NumVisits & ((1 << 2) - 1))
-		{
-			case 0:
-				if (!(NumVisits & ~((1 << 2) - 1)))
-					NPCPhrase (CONTEMP_GOES_1);
-				else
-					NPCPhrase (CONTEMP_GOES_2);
-				break;
-			case 1:
-				if (!(NumVisits & ~((1 << 2) - 1)))
-					NPCPhrase (FRIENDLY_GOES_1);
-				else
-					NPCPhrase (FRIENDLY_GOES_2);
-				break;
-			case 2:
-				if (!(NumVisits & ~((1 << 2) - 1)))
-					NPCPhrase (WACKY_GOES_1);
-				else
-					NPCPhrase (WACKY_GOES_2);
-				break;
-			case 3:
-				if (!(NumVisits & ~((1 << 2) - 1)))
-					NPCPhrase (LIKE_YOU_GOES_1);
-				else
-					NPCPhrase (LIKE_YOU_GOES_2);
-				break;
-		}
-		NumVisits |= 1 << 2;
-		SET_GAME_STATE (THRADD_DEMEANOR, NumVisits);
-
-		DISABLE_PHRASE (how_goes_culture);
-	}
-
-	if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
-	{
-		if (PHRASE_ENABLED (why_you_here_ally))
-			Response (why_you_here_ally, ThraddAllies);
 		else
 		{
-			if (PHRASE_ENABLED (whats_helix_ally))
-				Response (whats_helix_ally, ThraddAllies);
-			Response (may_i_land, ExitConversation);
+			DeltaSISGauges (0, 0, -1200);
+			rask_record_bonus_requiem ();
+			PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_BOUGHT);
+			setSegue (Segue_peace);
+			DrawSISMessage ("BOUGHT REQUIEM FROM KESH (-1200 RU)");
+			kState = PD16_KESH_BOUGHT;
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_buy.ogg",
+					"Clean metal counted square! Tossing the uncracked First-Hush Black-Box Requiem straight into your cargo cradle --Root-Speaker Moss will weep happy spores when he hears how clean the recording stayed.");
 		}
 	}
-	if (PHRASE_ENABLED (whats_up_ally))
-		Response (whats_up_ally, ThraddAllies);
-	if (PHRASE_ENABLED (how_goes_culture))
-		Response (how_goes_culture, ThraddAllies);
-	Response (bye_ally, ExitConversation);
-}
-
-static void
-ThraddDemeanor (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, you_decide))
+	else if (R == RASK_R_PACT)
 	{
-		NPCPhrase (OK_CULTURE_20);
-
-		SET_GAME_STATE (THRADD_CULTURE, 1);
+		PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_TRUCE);
+		SetRaceAllied (THRADDASH_SHIP, TRUE);
+		StartSphereTracking (THRADDASH_SHIP);
+		if (EscortFeasibilityStudy (THRADDASH_SHIP) > 0)
+			AddEscortShips (THRADDASH_SHIP, (EscortFeasibilityStudy (THRADDASH_SHIP) >= 2) ? 2 : 1);
+		DeltaSISGauges (0, 0, 600);
+		PD15_AddStarLead (2011, 3043, "THETA LANTHORN REFUGE", "CAPT. RASK");
+		setSegue (Segue_peace);
+		allied = TRUE;
+		kState = PD16_KESH_TRUCE;
+		DrawSISMessage ("KESH SALVAGE PACT! +2 TORCH-CUTTERS +600 RU");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_pact.ogg",
+				"Spit on all four palms and stamp it! By my torch, every Kesh clan across Epsilon Shifting will leave Hollowed shelters and Mycelid Requiem beacons untouched. Take your share of our border haul and two fast Torch-Cutters to scorch any Void-Shard tailing your stern!");
 	}
-	else if (PLAYER_SAID (R, fat))
+	else if (R == RASK_R_HIRE_WING)
 	{
-		NPCPhrase (OK_FAT);
-
-		SET_GAME_STATE (THRADD_CULTURE, 2);
-	}
-	else if (PLAYER_SAID (R, the_slave_empire))
-	{
-		SET_GAME_STATE (THRADD_CULTURE, 3);
-
-		NPCPhrase (OK_SLAVE);
-	}
-
-	NPCPhrase (HOW_SHOULD_WE_ACT);
-	Response (contemplative, ExitConversation);
-	Response (friendly, ExitConversation);
-	Response (wacky, ExitConversation);
-	Response (just_like_us, ExitConversation);
-}
-
-static void
-ThraddCulture (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, be_polite))
-	{
-		NPCPhrase (OK_POLITE);
-
-		SET_GAME_STATE (THRADD_INTRO, 0);
-	}
-	else if (PLAYER_SAID (R, use_rhymes))
-	{
-		NPCPhrase (OK_RHYMES);
-
-		SET_GAME_STATE (THRADD_INTRO, 1);
-	}
-	else if (PLAYER_SAID (R, speak_pig_latin))
-	{
-		NPCPhrase (OK_PIG_LATIN);
-
-		SET_GAME_STATE (THRADD_INTRO, 2);
-	}
-	else if (PLAYER_SAID (R, just_the_way_we_do))
-	{
-		NPCPhrase (OK_WAY_YOU_DO);
-
-		SET_GAME_STATE (THRADD_INTRO, 3);
-	}
-	NPCPhrase (WHAT_NAME_FOR_CULTURE);
-
-	Response (you_decide, ThraddDemeanor);
-	Response (fat, ThraddDemeanor);
-	Response (the_slave_empire, ThraddDemeanor);
-}
-
-static void
-ThraddWorship (RESPONSE_REF R)
-{
-	(void) R;  // ignored
-	SET_GAME_STATE (THRADD_VISITS, 0);
-	SET_GAME_STATE (THRADD_MANNER, 1);
-	SET_GAME_STATE (THRADD_STACK_1, 0);
-	SetRaceAllied (THRADDASH_SHIP, TRUE);
-
-	Response (be_polite, ThraddCulture);
-	Response (speak_pig_latin, ThraddCulture);
-	Response (use_rhymes, ThraddCulture);
-	Response (just_the_way_we_do, ThraddCulture);
-}
-
-static void
-HelixWorld (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, why_you_here_hostile))
-	{
-		NPCPhrase (NONE_OF_YOUR_CONCERN);
-
-		SET_GAME_STATE (THRADD_CULTURE, 1);
-	}
-	else if (PLAYER_SAID (R, what_about_this_world))
-	{
-		NPCPhrase (BLUE_HELIX);
-
-		SET_GAME_STATE (THRADD_INTRO, 1);
-	}
-	else if (PLAYER_SAID (R, whats_helix_hostile))
-	{
-		NPCPhrase (HELIX_IS_HOSTILE);
-
-		SET_GAME_STATE (THRADD_INTRO, 2);
-	}
-	else if (PLAYER_SAID (R, i_need_to_land_lie))
-	{
-		NPCPhrase (CAUGHT_LIE);
-
-		SET_GAME_STATE (THRADD_DEMEANOR, 1);
-	}
-
-	if (!GET_GAME_STATE (THRADD_CULTURE))
-		Response (why_you_here_hostile, HelixWorld);
-	else
-	{
-		Response (demand_to_land, ExitConversation);
-	}
-	switch (GET_GAME_STATE (THRADD_INTRO))
-	{
-		case 0:
-			Response (what_about_this_world, HelixWorld);
-			break;
-		case 1:
-			Response (whats_helix_hostile, HelixWorld);
-			break;
-	}
-	if (!GET_GAME_STATE (THRADD_DEMEANOR))
-	{
-		Response (i_need_to_land_lie, ExitConversation);
-	}
-	Response (bye_hostile_helix, ExitConversation);
-}
-
-static void
-ThraddHostile (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, whats_up_hostile_1))
-	{
-		NPCPhrase (GENERAL_INFO_HOSTILE_1);
-
-		SET_GAME_STATE (THRADD_INFO, 1);
-		DISABLE_PHRASE (whats_up_hostile_2);
-	}
-	else if (PLAYER_SAID (R, whats_up_hostile_2))
-	{
-		BYTE NumVisits;
-
-		NumVisits = GET_GAME_STATE (THRADD_INFO);
-		switch (NumVisits++)
+		if (GLOBAL_SIS (ResUnits) < 900)
 		{
-			case 1:
-				NPCPhrase (GENERAL_INFO_HOSTILE_2);
-				break;
-			case 2:
-				NPCPhrase (GENERAL_INFO_HOSTILE_3);
-				break;
-			case 3:
-				NPCPhrase (GENERAL_INFO_HOSTILE_4);
-				--NumVisits;
-				break;
+			DrawSISMessage ("NEED 900 RU FOR KESH WING");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_low_ru.ogg",
+					"Easy there, Captain -- your credit hopper is rattling dry! Come back with proper salvage scrip, or strike a lane charter with us instead.");
 		}
-		SET_GAME_STATE (THRADD_INFO, NumVisits);
-
-		DISABLE_PHRASE (whats_up_hostile_2);
-	}
-	else if (PLAYER_SAID (R, what_about_you_1))
-	{
-		NPCPhrase (ABOUT_US_1);
-
-		SET_GAME_STATE (THRADD_STACK_1, 1);
-	}
-	else if (PLAYER_SAID (R, what_about_you_2))
-	{
-		NPCPhrase (ABOUT_US_2);
-
-		SET_GAME_STATE (THRADD_STACK_1, 2);
-	}
-	else if (PLAYER_SAID (R, what_about_urquan_1))
-	{
-		NPCPhrase (ABOUT_URQUAN_1);
-
-		SET_GAME_STATE (THRADD_STACK_1, 3);
-	}
-	else if (PLAYER_SAID (R, what_about_urquan_2))
-	{
-		NPCPhrase (ABOUT_URQUAN_2);
-
-		SET_GAME_STATE (THRADD_STACK_1, 4);
-	}
-	else if (PLAYER_SAID (R, be_friends_1))
-	{
-		NPCPhrase (NO_FRIENDS_1);
-
-		SET_GAME_STATE (THRADD_HOSTILE_STACK_3, 1);
-	}
-	else if (PLAYER_SAID (R, be_friends_2))
-	{
-		NPCPhrase (NO_FRIENDS_2);
-		DISABLE_PHRASE (be_friends_2);
-	}
-	else if (PLAYER_SAID (R, how_impressed_urquan_1))
-	{
-		NPCPhrase (IMPRESSED_LIKE_SO_1);
-
-		SET_GAME_STATE (THRADD_HOSTILE_STACK_4, 1);
-	}
-	else if (PLAYER_SAID (R, how_impressed_urquan_2))
-	{
-		NPCPhrase (IMPRESSED_LIKE_SO_2);
-
-		SET_GAME_STATE (THRADD_MISSION, 5);
-	}
-
-	if (GET_GAME_STATE (THRADD_INFO) == 0)
-		Response (whats_up_hostile_1, ThraddHostile);
-	else if (PHRASE_ENABLED (whats_up_hostile_2))
-		Response (whats_up_hostile_2, ThraddHostile);
-	switch (GET_GAME_STATE (THRADD_STACK_1))
-	{
-		case 0:
-			Response (what_about_you_1, ThraddHostile);
-			break;
-		case 1:
-			Response (what_about_you_2, ThraddHostile);
-			break;
-		case 2:
-			Response (what_about_urquan_1, ThraddHostile);
-			break;
-		case 3:
-			Response (what_about_urquan_2, ThraddHostile);
-			break;
-		case 4:
-			if (!GET_GAME_STATE (KOHR_AH_FRENZY))
-				Response (got_idea, ExitConversation);
-			else
-			{
-				SET_GAME_STATE (THRADD_STACK_1, 5);
-			}
-			break;
-	}
-	if (GET_GAME_STATE (THRADD_HOSTILE_STACK_2) == 0)
-		Response (submit_1, ExitConversation);
-	else
-		Response (submit_2, ExitConversation);
-	if (GET_GAME_STATE (THRADD_HOSTILE_STACK_3) == 0)
-		Response (be_friends_1, ThraddHostile);
-	else if (PHRASE_ENABLED (be_friends_2))
-		Response (be_friends_2, ThraddHostile);
-	if (GET_GAME_STATE (THRADD_MISSION) == 4)
-	{
-		if (GET_GAME_STATE (THRADD_HOSTILE_STACK_4) == 0)
-			Response (how_impressed_urquan_1, ThraddHostile);
+		else if (EscortFeasibilityStudy (THRADDASH_SHIP) == 0)
+		{
+			DrawSISMessage ("ESCORT FLEET FULL");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_fleet_full.ogg",
+					"Your formation bays are packed stem to stern already! Free up an escort berth and my cutters will lock right onto your wake.");
+		}
 		else
-			Response (how_impressed_urquan_2, ThraddHostile);
+		{
+			COUNT n = (EscortFeasibilityStudy (THRADDASH_SHIP) >= 2) ? 2 : 1;
+			DeltaSISGauges (0, 0, -900);
+			AddEscortShips (THRADDASH_SHIP, n);
+			DrawSISMessage ("+KESH TORCH-CUTTER ESCORTS (-900 RU)");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_hire.ogg",
+					"Afterburners primed and plasma nozzles hot! My quickest Torch-Cutter pilots are sliding onto your wing -- point them at a hostile keel and watch them carve figure-eights!");
+		}
 	}
-	if (GET_GAME_STATE (THRADD_HOSTILE_STACK_5) == 0)
-		Response (bye_hostile_1, ExitConversation);
-	else
-		Response (bye_hostile_2, ExitConversation);
+
+	if (kState == PD16_KESH_UNMET || kState == PD16_KESH_FOUGHT_WON)
+		DoResponsePhrase (RASK_R_BUY_REQUIEM, RaskMainMenu, optBuy);
+	if (!allied)
+		DoResponsePhrase (RASK_R_PACT, RaskMainMenu, optPact);
+	if (allied && EscortFeasibilityStudy (THRADDASH_SHIP) > 0)
+		DoResponsePhrase (RASK_R_HIRE_WING, RaskMainMenu, optHire);
+	PD21_OfferBarterMenu (PD21_HUB_RASK, RaskMainMenu);
+	DoResponsePhrase (RASK_R_ASK_MENU, RaskMainMenu, optAsk);
+	if (allied || kState == PD16_KESH_BOUGHT)
+		DoResponsePhrase (RASK_R_LEAVE_PEACE, RaskExit, optPeace);
+	if (!allied)
+		DoResponsePhrase (RASK_R_FIGHT, RaskExit, optFight);
 }
 
 static void
 Intro (void)
 {
-	BYTE NumVisits;
-	HFLEETINFO hThradd = GetStarShipFromIndex (&GLOBAL (avail_race_q), THRADDASH_SHIP);
-	FLEET_INFO *ThraddPtr = LockFleetInfo (&GLOBAL (avail_race_q), hThradd);
+	int kState = PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK);
+	BYTE visits = GET_GAME_STATE (THRADD_VISITS);
 
-	if (LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
+	s_q_who = FALSE;
+	s_q_tally = FALSE;
+	s_q_krag = FALSE;
+	s_q_hollow = FALSE;
+
+	if (visits < 250)
+		SET_GAME_STATE (THRADD_VISITS, visits + 1);
+	StartSphereTracking (THRADDASH_SHIP);
+	PD15_GrantKnowledge (PD15_KNOW_KESH | PD15_KNOW_CONCORD);
+	PD15_AddStarLead (4879, 7201, "EPSILON SHIFTING YARDS", "CAPT. RASK");
+
+	if (CheckAlliance (THRADDASH_SHIP) == GOOD_GUY || kState == PD16_KESH_TRUCE)
 	{
-		NPCPhrase (OUT_TAKES);
-
 		setSegue (Segue_peace);
-		return;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_intro_allied.ogg",
+				"Four-handed salute, pact-partner! Salvage Captain Rask on the horn -- all Kesh cutters have kept Hollowed roofs off-limits, and our Epsilon Shifting yards have fresh Torch-Cutters fuelled whenever your fleet needs fast outriders!");
 	}
-
-	if (GET_GAME_STATE (AQUA_HELIX) && !(EXTENDED && ThraddPtr->allied_state == GOOD_GUY))
+	else if (kState == PD16_KESH_FOUGHT_WON)
 	{
-		NumVisits = GET_GAME_STATE (HELIX_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (DIE_THIEF_1);
-				break;
-			case 1:
-				NPCPhrase (DIE_THIEF_2);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (HELIX_VISITS, NumVisits);
-
-		setSegue (Segue_hostile);
-	}
-	else if (GET_GAME_STATE (ILWRATH_FIGHT_THRADDASH))
-	{
-		if (DIF_HARD && GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
-		{
-			RESPONSE_REF pStr0, pStr1;
-
-			if (GET_GAME_STATE (THRADD_MANNER))
-			{
-				pStr0 = WELCOME_HELIX0;
-				pStr1 = WELCOME_HELIX1;
-
-				NPCPhrase (pStr0);
-				NPCPhrase_splice (GetCultureName ());
-				NPCPhrase (pStr1);
-
-				ThraddAllies ((RESPONSE_REF)0);
-			}
-			else
-			{
-				NumVisits = GET_GAME_STATE (HELIX_VISITS);
-				switch (NumVisits++)
-				{
-				case 0:
-					NPCPhrase (HOSTILE_HELIX_HELLO_1);
-					break;
-				case 1:
-					NPCPhrase (HOSTILE_HELIX_HELLO_2);
-					--NumVisits;
-					break;
-				}
-				SET_GAME_STATE (HELIX_VISITS, NumVisits);
-
-				HelixWorld ((RESPONSE_REF)0);
-			}
-		}
-		else
-		{
-			NumVisits = GET_GAME_STATE (THRADD_VISITS);
-			NumVisits = NumVisits > 1 ? 0 : NumVisits;
-
-			if (GET_GAME_STATE (THRADD_MANNER))
-			{
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase (HAVING_FUN_WITH_ILWRATH_1);
-						break;
-					case 1:
-						NPCPhrase (HAVING_FUN_WITH_ILWRATH_2);
-						--NumVisits;
-						break;
-				}
-			}
-			else
-			{
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase (GO_AWAY_FIGHTING_ILWRATH_1);
-						break;
-					case 1:
-						NPCPhrase (GO_AWAY_FIGHTING_ILWRATH_2);
-						--NumVisits;
-						break;
-				}
-			}
-			SET_GAME_STATE (THRADD_VISITS, NumVisits);
-	
-			setSegue (Segue_peace);
-		}
-	}
-	else if (GET_GAME_STATE (THRADD_MANNER))
-	{
-		RESPONSE_REF pStr0, pStr1;
-
-		NumVisits = GET_GAME_STATE (THRADD_VISITS);
-		switch (GET_GAME_STATE (THRADD_INTRO))
-		{
-			case 0:
-				PolitePhrase (NumVisits);
-				break;
-			case 1:
-				RhymePhrase (NumVisits);
-				break;
-			case 2:
-				PigLatinPhrase (NumVisits);
-				break;
-			case 3:
-				LikeYouPhrase (NumVisits);
-				break;
-		}
-		if (++NumVisits < 4)
-		{
-			SET_GAME_STATE (THRADD_VISITS, NumVisits);
-		}
-
-		if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
-		{
-			pStr0 = WELCOME_HELIX0;
-			pStr1 = WELCOME_HELIX1;
-		}
-		else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-		{
-			pStr0 = WELCOME_HOMEWORLD0;
-			pStr1 = WELCOME_HOMEWORLD1;
-			SetHomeworldKnown (THRADDASH_HOME);
-		}
-		else
-		{
-			pStr0 = WELCOME_SPACE0;
-			pStr1 = WELCOME_SPACE1;
-		}
-		NPCPhrase (pStr0);
-		NPCPhrase_splice (GetCultureName ());
-		NPCPhrase (pStr1);
-
-		ThraddAllies ((RESPONSE_REF)0);
-	}
-	else if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 6))
-	{
-		NumVisits = GET_GAME_STATE (HELIX_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase (HOSTILE_HELIX_HELLO_1);
-				break;
-			case 1:
-				NPCPhrase (HOSTILE_HELIX_HELLO_2);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (HELIX_VISITS, NumVisits);
-
-		HelixWorld ((RESPONSE_REF)0);
-	}
-	else if (GET_GAME_STATE (THRADDASH_BODY_COUNT)
-			>= (BYTE)THRADDASH_BODY_THRESHOLD)
-	{
-		NPCPhrase (AMAZING_PERFORMANCE);
-
-		ThraddWorship ((RESPONSE_REF)0);
+		setSegue (Segue_peace);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_intro_beaten.ogg",
+				"Whoa, hold your batteries! My hull welders just finished patching the scorch marks you left across my rudder! Maybe we talk salvage business like civilized captains before anybody lights an afterburner?");
 	}
 	else
 	{
-		NumVisits = GET_GAME_STATE (THRADDASH_BODY_COUNT);
-		if (NumVisits >= 16
-				&& GET_GAME_STATE (THRADD_BODY_LEVEL) == 1)
-		{
-			SET_GAME_STATE (THRADD_BODY_LEVEL, 2);
-			NPCPhrase (IMPRESSIVE_PERFORMANCE);
-		}
-		else if (NumVisits >= 8
-				&& GET_GAME_STATE (THRADD_BODY_LEVEL) == 0)
-		{
-			SET_GAME_STATE (THRADD_BODY_LEVEL, 1);
-			NPCPhrase (ADEQUATE_PERFORMANCE);
-		}
-
-		{
-			if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-			{
-				NumVisits = GET_GAME_STATE (THRADD_HOME_VISITS);
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase (HOSTILE_HOMEWORLD_HELLO_1);
-						break;
-					case 1:
-						NPCPhrase (HOSTILE_HOMEWORLD_HELLO_2);
-						break;
-					case 2:
-						NPCPhrase (HOSTILE_HOMEWORLD_HELLO_3);
-						break;
-					case 3:
-						NPCPhrase (HOSTILE_HOMEWORLD_HELLO_4);
-						--NumVisits;
-						break;
-				}
-				SET_GAME_STATE (THRADD_HOME_VISITS, NumVisits);
-				SetHomeworldKnown (THRADDASH_HOME);
-			}
-			else if ((NumVisits = GET_GAME_STATE (THRADD_MISSION)) == 0
-					|| NumVisits > 3)
-			{
-				NumVisits = GET_GAME_STATE (THRADD_VISITS);
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase (HOSTILE_SPACE_HELLO_1);
-						break;
-					case 1:
-						NPCPhrase (HOSTILE_SPACE_HELLO_2);
-						break;
-					case 2:
-						NPCPhrase (HOSTILE_SPACE_HELLO_3);
-						break;
-					case 3:
-						NPCPhrase (HOSTILE_SPACE_HELLO_4);
-						--NumVisits;
-						break;
-				}
-				SET_GAME_STATE (THRADD_VISITS, NumVisits);
-			}
-			else
-			{
-				switch (NumVisits)
-				{
-					case 1:
-						if (GET_GAME_STATE (THRADD_MISSION_VISITS) == 0)
-							NPCPhrase (WE_GO_TO_IMPRESS_URQUAN_1);
-						else
-							NPCPhrase (WE_GO_TO_IMPRESS_URQUAN_2);
-						break;
-					case 2:
-						if (GET_GAME_STATE (THRADD_MISSION_VISITS) == 0)
-							NPCPhrase (WE_IMPRESSING_URQUAN_1);
-						else
-							NPCPhrase (WE_IMPRESSING_URQUAN_2);
-						break;
-					case 3:
-						if (GET_GAME_STATE (THRADD_MISSION_VISITS) == 0)
-							NPCPhrase (WE_IMPRESSED_URQUAN_1);
-						else
-							NPCPhrase (WE_IMPRESSED_URQUAN_2);
-						break;
-				}
-				SET_GAME_STATE (THRADD_MISSION_VISITS, 1);
-			}
-
-			ThraddHostile ((RESPONSE_REF)0);
-		}
+		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/rask_intro_hostile.ogg",
+				"Hold right there, shiny Orion flagship! Salvage Captain Rask of the Kesh Salvage Clans, and you are drifting across our frost-claim! I have an uncracked First-Hush Black-Box cylinder in one hand and a hot torch-trigger in the other -- state your bid or clear the lane!");
 	}
+
+	RaskMainMenu ((RESPONSE_REF)0);
 }
 
 static COUNT
@@ -965,36 +314,36 @@ uninit_thradd (void)
 static void
 post_thradd_enc (void)
 {
-	// nothing defined so far
+	/* Record victory if player fought Kesh cutters via comm and won */
+	if (PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK) == PD16_KESH_UNMET
+			&& !(GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
+			&& GLOBAL_SIS (CrewEnlisted) != (COUNT)~0
+			&& GetHeadLink (&GLOBAL (npc_built_ship_q)) == 0)
+	{
+		rask_record_bonus_requiem ();
+		PD16_SET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK, PD16_KESH_FOUGHT_WON);
+		DeltaSISGauges (0, 0, 900);
+		DrawSISMessage ("KESH CUTTERS ROUTED! +REQUIEM +900 RU");
+	}
 }
 
 LOCDATA*
 init_thradd_comm (void)
 {
-	LOCDATA *retval;
-
 	thradd_desc.init_encounter_func = Intro;
 	thradd_desc.post_encounter_func = post_thradd_enc;
 	thradd_desc.uninit_encounter_func = uninit_thradd;
 
 	luaUqm_comm_init (NULL, NULL_RESOURCE);
-			// Initialise Lua for string interpolation. This will be
-			// generalised in the future.
 
 	thradd_desc.AlienTextBaseline.x = TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
 	thradd_desc.AlienTextBaseline.y = 0;
 	thradd_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
-	if (GET_GAME_STATE (THRADD_MANNER)
-			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
-	{
+	if (CheckAlliance (THRADDASH_SHIP) == GOOD_GUY)
 		setSegue (Segue_peace);
-	}
 	else
-	{
 		setSegue (Segue_hostile);
-	}
-	retval = &thradd_desc;
 
-	return (retval);
+	return (&thradd_desc);
 }

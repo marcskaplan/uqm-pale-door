@@ -4,6 +4,7 @@
 
 #include "pd8_modules.h"
 #include "pd9_wonders.h"
+#include "pd21_barter.h"
 #include "globdata.h"
 #include "planets/planets.h"
 #include "libs/graphics/gfx_common.h"
@@ -340,7 +341,11 @@ PD8_IsModuleUnlocked (BYTE id)
 	if (id < NUM_PURCHASE_MODULES)
 		return (GLOBAL (ModuleCost[id]) != 0) ? TRUE : FALSE;
 	if (PD8_IsExtendedModule (id))
+	{
+		if (PD21_IsFactionExclusiveModule (id))
+			return PD21_IsFactionTechUnlocked (id);
 		return HasKrellTech (g_pd8_modules[id - PD8_MOD_FIRST].krellTechId);
+	}
 	return FALSE;
 }
 
@@ -364,29 +369,29 @@ PD8_GetKrellTechBonusDesc (int techId)
 		case KTECH_BLASTER:
 			return "Singular Lance + Whisper Needle, Mass Railgun & Arc-Ion Pulse";
 		case KTECH_LANDER_SPEED:
-			return "Fast Lander + Lead-Mesh Baffle & Bulk Compress Hold";
+			return "High-Speed Lander Drive (+50% Surface Speed)";
 		case KTECH_ANTIMISSILE:
-			return "Antimatter Bomb + Lullaby Cloak Field & Aegis Barrier Dome";
+			return "Antimatter Bomb + Aegis Barrier Dome";
 		case KTECH_SHIELD_BIO:
-			return "Bio Shield + Xenobiology Cryo-Pod & Static Lullaby Gun";
+			return "Lander Biological Hazard Shield";
 		case KTECH_LANDER_CARGO:
-			return "Lander Cargo + Static Lullaby Coil (Echo -3)";
+			return "Expanded Lander Cargo Hold (2x Surface Capacity)";
 		case KTECH_BIGFUELTANK:
 			return "Quasi FuelPod + Deep-Drift MegaTank & Gravity Flak Pod";
 		case KTECH_LANDER_RAPIDFIRE:
-			return "Rapid Lander + EMP Shockwave Ring";
+			return "Rapid-Fire Lander Stunner + EMP Shockwave Ring";
 		case KTECH_SHIELD_QUAKE:
-			return "Quake Shield + Rift Harmonic Beam";
+			return "Lander Tectonic & Harmonic Quake Shield";
 		case KTECH_TRACKING:
 			return "Phase-Lock AI + Ghost-Echo Scanner, Amber Seeker & Drone Bay";
 		case KTECH_SHIELD_LIGHTNING:
-			return "Lightning Shield + Orz Fold-Skin Hull (Echo -3 + Agility)";
+			return "Lander Electrical Storm & Refraction Shield";
 		case KTECH_SHIELD_HEAT:
-			return "Heat Shield + Corona Nova Mortar";
+			return "Lander Thermal Shield + Corona Nova Mortar";
 		case KTECH_CANNON:
-			return "Hellfire Plasma + Lattice Prism Ray & Abyssal Rift Cannon";
+			return "Hellfire Plasma Cannon (4-Way Heavy Nova)";
 		case KTECH_FURNACE:
-			return "Veshari Core + Amber Zero-Point Core";
+			return "Veshari Core Reactor (High Regen + Ore Refinery)";
 		default:
 			return "";
 	}

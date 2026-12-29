@@ -38,6 +38,7 @@
 #include "shipcont.h"
 #include "pd8_modules.h"
 #include "pd9_wonders.h"
+#include "pd21_barter.h"
 
 // How manyeth .png in the module.ani file is the first lander shield.
 #define SHIELD_LOCATION_IN_MODULE_ANI (23 + 2 * NUM_PURCHASE_MODULES)
@@ -559,14 +560,31 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 
 			SetContextFont (TinyFont);
 			t.baseline.y = r.corner.y + r.extent.height - RES_SCALE (3);
-			t.pStr = "REPAIR: 1500";
-			SetContextForeGroundColor (GLOBAL_SIS (ResUnits) >= PD16_BAY_REPAIR_COST_RU
-					? BRIGHT_GREEN_COLOR : BRIGHT_RED_COLOR);
+			if (PD21_GetCommodity (PD21_COM_HULL_PATCH) > 0)
+			{
+				t.pStr = "USE PATCH KIT";
+				SetContextForeGroundColor (BRIGHT_GREEN_COLOR);
+			}
+			else
+			{
+				t.pStr = "REPAIR: 1500";
+				SetContextForeGroundColor (GLOBAL_SIS (ResUnits) >= PD16_BAY_REPAIR_COST_RU
+						? BRIGHT_GREEN_COLOR : BRIGHT_RED_COLOR);
+			}
 			font_DrawText (&t);
 
-			snprintf (bannerBuf, sizeof bannerBuf,
-					"DAMAGED BAY - REPAIR (%u RU)",
-					(unsigned)PD16_BAY_REPAIR_COST_RU);
+			if (PD21_GetCommodity (PD21_COM_HULL_PATCH) > 0)
+			{
+				snprintf (bannerBuf, sizeof bannerBuf,
+						"DAMAGED BAY - PATCH KIT x%d (0 RU)",
+						PD21_GetCommodity (PD21_COM_HULL_PATCH));
+			}
+			else
+			{
+				snprintf (bannerBuf, sizeof bannerBuf,
+						"DAMAGED BAY - REPAIR (%u RU)",
+						(unsigned)PD16_BAY_REPAIR_COST_RU);
+			}
 			DrawSISMessage (bannerBuf);
 		}
 		else
@@ -577,11 +595,13 @@ DrawModuleStrings (MENU_STATE *pMS, BYTE NewModule)
 
 			if (dmgLeft > 0)
 				snprintf (bannerBuf, sizeof bannerBuf,
-						"INTACT BAY (%d DAMAGED LEFT)", dmgLeft);
+						"INTACT BAY (%d CRK | ALIEN:%d/11 F:5:TRADE)",
+						dmgLeft, PD21_GetUnlockedFactionTechCount ());
 			else
 				snprintf (bannerBuf, sizeof bannerBuf,
-						"Empty Bay (Krell Tech: %d/13)",
-						PD8_GetUnlockedKrellTechCount ());
+						"Empty Bay (Krell:%d/13 Alien:%d/11 F:5:TRADE)",
+						PD8_GetUnlockedKrellTechCount (),
+						PD21_GetUnlockedFactionTechCount ());
 			DrawSISMessage (bannerBuf);
 		}
 	}
@@ -1057,10 +1077,11 @@ DoInstallModule (MENU_STATE *pMS)
 					&& IS_EMPTY_SLOT_ID (old_slot_piece)
 					&& PD16_IS_SLOT_DAMAGED (pMS->delta_item))
 			{
-				if (GLOBAL_SIS (ResUnits) < PD16_BAY_REPAIR_COST_RU)
+				BOOLEAN usedPatchKit = (PD21_GetCommodity (PD21_COM_HULL_PATCH) > 0) ? TRUE : FALSE;
+				if (!usedPatchKit && GLOBAL_SIS (ResUnits) < PD16_BAY_REPAIR_COST_RU)
 				{
 					PlayMenuSound (MENU_SOUND_FAILURE);
-					DrawSISMessage ("NEED 1500 RU TO REPAIR THIS BAY");
+					DrawSISMessage ("NEED 1500 RU OR HULL-PATCH KIT");
 					return (TRUE);
 				}
 
@@ -1068,8 +1089,16 @@ DoInstallModule (MENU_STATE *pMS)
 				SetFlashRect (NULL, FALSE);
 
 				PD16_REPAIR_SLOT (pMS->delta_item);
-				DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA,
-						-(int)PD16_BAY_REPAIR_COST_RU);
+				if (usedPatchKit)
+				{
+					PD21_AddCommodity (PD21_COM_HULL_PATCH, -1);
+					DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA, UNDEFINED_DELTA);
+				}
+				else
+				{
+					DeltaSISGauges (UNDEFINED_DELTA, UNDEFINED_DELTA,
+							-(int)PD16_BAY_REPAIR_COST_RU);
+				}
 				PlayMenuSound (MENU_SOUND_SUCCESS);
 
 				BatchGraphics ();
@@ -1083,7 +1112,9 @@ DoInstallModule (MENU_STATE *pMS)
 				pMS->CurState = EMPTY_SLOT + 2;
 				DrawModuleStrings (pMS, new_slot_piece);
 				ManipulateModules (new_slot_piece);
-				DrawSISMessage ("BAY REPAIRED! SELECT TO INSTALL");
+				DrawSISMessage (usedPatchKit
+						? "PATCH KIT USED! BAY REPAIRED (0 RU)"
+						: "BAY REPAIRED! SELECT TO INSTALL");
 				if (optWhichMenu == OPT_PC)
 				{
 					DumpAdditionalRect ();

@@ -108,8 +108,10 @@ extern BOOLEAN isStarMarked (const int star_index,
 		const char *marker_state);
 extern void setStarMarked (const int star_index, const char *marker_state);
 
-#define NUM_UNDERSPACE_NODES 8
+#define NUM_UNDERSPACE_NODES 11
 extern STAR_DESC underspace_array[NUM_UNDERSPACE_NODES + 1];
+extern BOOLEAN g_pd20_mirror_device_hail;
+extern int g_pd20_pending_underspace_node;
 
 extern BOOLEAN PD5_IsStarDimmedBySilence (const STAR_DESC *sd);
 extern BOOLEAN PD14_IsHushedHomeworld (const STAR_DESC *sd);

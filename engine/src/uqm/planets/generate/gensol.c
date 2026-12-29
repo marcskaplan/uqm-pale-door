@@ -138,13 +138,13 @@ GenerateSol_generatePlanets (SOLARSYS_STATE *solarSys)
 
 		switch (planetI)
 		{
-			case 0: /* Shards of Falay — fractured crystal-metal world rich in exotics */
-				pCurDesc->data_index = SHATTERED_WORLD;
+			case 0: /* Shards of Falay — fractured chondrite inner world */
+				pCurDesc->data_index = CHONDRITE_WORLD;
 				pCurDesc->radius = EARTH_RADIUS * 42L / 100;
 				pCurDesc->NumPlanets = 0;
 				break;
-			case 1: /* Beacon Hollow — opalescent inner sanctuary */
-				pCurDesc->data_index = OPALESCENT_WORLD;
+			case 1: /* Beacon Hollow — alkali inner sanctuary */
+				pCurDesc->data_index = ALKALI_WORLD;
 				pCurDesc->radius = EARTH_RADIUS * 75L / 100;
 				pCurDesc->NumPlanets = 0;
 				pCurDesc->angle =
@@ -206,7 +206,7 @@ GenerateSol_generateMoons (SOLARSYS_STATE *solarSys, PLANET_DESC *planet)
 			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 11.46;
 
 			/* Moon 1: Lantern Tether (Arilou Rift Relay moon) */
-			solarSys->MoonDesc[1].data_index = PELLUCID_WORLD;
+			solarSys->MoonDesc[1].data_index = SELENIC_WORLD;
 			solarSys->MoonDesc[1].radius = MIN_MOON_RADIUS
 					+ (4 - 1) * MOON_DELTA;
 			rand_val = RandomContext_Random (SysGenRNG);
@@ -223,11 +223,11 @@ GenerateSol_generateMoons (SOLARSYS_STATE *solarSys, PLANET_DESC *planet)
 			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 3.5;
 			solarSys->MoonDesc[1].data_index = AZURE_WORLD;
 			solarSys->MoonDesc[1].orb_speed = FULL_CIRCLE / 7.2;
-			solarSys->MoonDesc[2].data_index = EMERALD_WORLD;
+			solarSys->MoonDesc[2].data_index = HALIDE_WORLD;
 			solarSys->MoonDesc[2].orb_speed = FULL_CIRCLE / 14.8;
 			break;
 		case 4: /* Moon of Still Deep */
-			solarSys->MoonDesc[0].data_index = RADIOACTIVE_WORLD;
+			solarSys->MoonDesc[0].data_index = UREA_WORLD;
 			solarSys->MoonDesc[0].orb_speed = FULL_CIRCLE / 9.4;
 			break;
 	}
@@ -408,12 +408,7 @@ static COUNT
 GenerateSol_generateMinerals (const SOLARSYS_STATE *solarSys,
 		const PLANET_DESC *world, COUNT whichNode, NODE_INFO *info)
 {
-	if (matchWorld (solarSys, world, 0, MATCH_PLANET))
-	{
-		/* Shards of Falay: rich exotic & radioactive crystal deposits */
-		return CustomMineralDeposits (&solarSys->SysInfo, whichNode, info,
-				8, RADIOACTIVE_COMPOUNDS, MEDIUM);
-	}
+	(void) world;
 	return GenerateMineralDeposits (&solarSys->SysInfo, whichNode, info);
 }
 

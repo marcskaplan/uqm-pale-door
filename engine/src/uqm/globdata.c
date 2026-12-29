@@ -47,6 +47,7 @@
 #include "pd5_testbridge.h"
 #include "pd8_modules.h"
 #include "pd15_world_depth.h"
+#include "pd21_barter.h"
 
 #include <time.h>//required to use 'srand(time(NULL))'
 
@@ -473,12 +474,8 @@ LoadFleetInfo (void)
 			switch (i)
 			{
 				case SHOFIXTI_SHIP:
-				case YEHAT_SHIP:
 				case YEHAT_REBEL_SHIP:
 				case PKUNK_SHIP:
-				case ZOQFOTPIK_SHIP:
-				case THRADDASH_SHIP:
-				case ILWRATH_SHIP:
 				case VUX_SHIP:
 				case MYCON_SHIP:
 				case CHENJESU_SHIP:
@@ -486,6 +483,22 @@ LoadFleetInfo (void)
 				case ANDROSYNTH_SHIP:
 					FleetPtr->actual_strength = 0;
 					FleetPtr->allied_state = DEAD_GUY;
+					break;
+				case ZOQFOTPIK_SHIP: /* v0.32: The Hollowed (Theta Lanthorn Fifth-Lamp Refuge) */
+					FleetPtr->actual_strength = 95;
+					FleetPtr->allied_state = GOOD_GUY;
+					break;
+				case THRADDASH_SHIP: /* v0.32: Kesh Salvage Clans (Epsilon Shifting Raider Sphere) */
+					FleetPtr->actual_strength = 175;
+					FleetPtr->allied_state = BAD_GUY;
+					break;
+				case ILWRATH_SHIP: /* v0.32: Bellwrights' Exiles (Epsilon Silverwing Cloaked Sphere) */
+					FleetPtr->actual_strength = 180;
+					FleetPtr->allied_state = BAD_GUY;
+					break;
+				case YEHAT_SHIP: /* v0.32: The Undertow Court (Under-Space Arbiter Galleons) */
+					FleetPtr->actual_strength = 0;
+					FleetPtr->allied_state = BAD_GUY;
 					break;
 				case SLYLANDRO_SHIP: /* Pale Drift 11.2: Runaway Drift Relay Hunter-Drones */
 					FleetPtr->actual_strength = INFINITE_RADIUS;
@@ -600,19 +613,19 @@ InitGameStructures (void)
 	
 	GLOBAL (ElementWorth[COMMON]) = 1;
 	GLOBAL_SIS (ElementAmounts[COMMON]) = 0;
-	GLOBAL (ElementWorth[CORROSIVE]) = 2;
+	GLOBAL (ElementWorth[CORROSIVE]) = 1;
 	GLOBAL_SIS (ElementAmounts[CORROSIVE]) = 0;
-	GLOBAL (ElementWorth[BASE_METAL]) = 3;
+	GLOBAL (ElementWorth[BASE_METAL]) = 2;
 	GLOBAL_SIS (ElementAmounts[BASE_METAL]) = 0;
-	GLOBAL (ElementWorth[NOBLE]) = 4;
+	GLOBAL (ElementWorth[NOBLE]) = 2;
 	GLOBAL_SIS (ElementAmounts[NOBLE]) = 0;
-	GLOBAL (ElementWorth[RARE_EARTH]) = 5;
+	GLOBAL (ElementWorth[RARE_EARTH]) = 3;
 	GLOBAL_SIS (ElementAmounts[RARE_EARTH]) = 0;
-	GLOBAL (ElementWorth[PRECIOUS]) = 6;
+	GLOBAL (ElementWorth[PRECIOUS]) = 4;
 	GLOBAL_SIS (ElementAmounts[PRECIOUS]) = 0;
-	GLOBAL (ElementWorth[RADIOACTIVE]) = 8;
+	GLOBAL (ElementWorth[RADIOACTIVE]) = 5;
 	GLOBAL_SIS (ElementAmounts[RADIOACTIVE]) = 0;
-	GLOBAL (ElementWorth[EXOTIC]) = 25;
+	GLOBAL (ElementWorth[EXOTIC]) = 10;
 	GLOBAL_SIS (ElementAmounts[EXOTIC]) = 0;
 
 	switch (DIFFICULTY)
@@ -620,11 +633,11 @@ InitGameStructures (void)
 		int i;
 		case EASY:
 			for (i = 0; i < NUM_ELEMENT_CATEGORIES; i++) {
-				GLOBAL (ElementWorth[i]) *= 2;
+				GLOBAL (ElementWorth[i]) = (GLOBAL (ElementWorth[i]) * 3 + 1) / 2;
 			}
 			break;
 		case HARD:
-			GLOBAL (ElementWorth[EXOTIC]) = 16;
+			GLOBAL (ElementWorth[EXOTIC]) = 8;
 			SET_GAME_STATE (CREW_PURCHASED0, LOBYTE (100));
 			SET_GAME_STATE (CREW_PURCHASED1, HIBYTE (100));
 			break;
@@ -689,7 +702,7 @@ InitGameStructures (void)
 
 	GLOBAL (CurrentActivity) = IN_INTERPLANETARY | START_INTERPLANETARY;
 
-	GLOBAL_SIS (ResUnits) = IF_EASY(4000, 6000);
+	GLOBAL_SIS (ResUnits) = IF_EASY(500, 800);
 	GLOBAL (CrewCost) = 3;
 	GLOBAL (FuelCost) = FUEL_COST_RU;
 	GLOBAL (ModuleCost[PLANET_LANDER]) = 500 / MODULE_COST_SCALE;
@@ -756,6 +769,7 @@ InitGameStructures (void)
 			if (chap >= 4)
 			{
 				PD8_UnlockAllKrellTech ();
+				PD21_UnlockAllFactionTech ();
 			}
 
 			if (chap == 2)
@@ -1367,6 +1381,8 @@ PD5_GetEchoLevel (void)
 		echo -= 1; /* Hollowed Child's Letters kept in Canopy or Vael-Orr's astrolabe (-1 Echo) */
 	if (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) == PD16_HOLLOWED_HIDDEN)
 		echo -= 1; /* Hollowed quiet-lane chart reduces hull Echo by 1 */
+	if (PD14_HAS (PD20_TWO_BELLS_CHORD))
+		echo -= 1; /* Two-Bells Standing Wave (Cantor Sola + Exile Master Vex) dampens wake (-1 Echo) */
 	scars = PD13_GetStrippedStarsCount ();
 	if (scars > 3)
 		scars = 3;
@@ -1753,6 +1769,7 @@ PD13_RecordRequiem (int slot)
 		++rec;
 	SET_GAME_STATE (PD13_FLAGS,
 			(cur & ~PD13_REQUIEMS_MASK) | (((DWORD)rec & 0xFu) << PD13_REQUIEMS_SHIFT));
+	PD21_TryHarvestDimmedStarGlass ();
 	log_add (log_Info, "Pale Drift v0.26: Recorded Dimmed-Star Requiem #%d (slot=%d)", rec, slot);
 	return TRUE;
 }
@@ -1771,6 +1788,7 @@ PD13_StripMineStaticStar (int slot)
 		++stp;
 	SET_GAME_STATE (PD13_FLAGS,
 			(cur & ~PD13_STRIPPED_MASK) | (((DWORD)stp & 0xFu) << PD13_STRIPPED_SHIFT));
+	PD21_TryHarvestDimmedStarGlass ();
 	log_add (log_Info, "Pale Drift v0.23: Strip-Mined Dimmed Star #%d (slot=%d, echo=%d)",
 			stp, slot, PD5_GetEchoLevel ());
 	return TRUE;
@@ -2117,6 +2135,144 @@ PD14_ShowStillnessTransmission (int tier)
 	}
 	FlushInput ();
 	SetContext (oldCtx);
+}
+
+BOOLEAN
+PD20_CheckMidgameSurgeAndMirrorBeats (void)
+{
+	int arcs = 0;
+	HFLEETINFO hStill;
+	CONTEXT oldCtx;
+	RECT box, edge;
+	TEXT t;
+	int ticks = 0;
+	const char *statusLine;
+
+	if (PD16_HAS (PD20_MIDGAME_SURGE_SEEN) || pd5_test_is_enabled ())
+		return FALSE;
+	if (!PD5_HAS (PD5_INTERLUDE_2))
+		return FALSE;
+
+	if (PD14_HAS (PD14_MYCELID_FREED)) ++arcs;
+	if (PD8_HAS (PD11_TAALO_URQUAN_HEALED)) ++arcs;
+	if (GET_GAME_STATE (UTWIG_HAVE_ULTRON)) ++arcs;
+	if (PD14_HAS (PD20_TWO_BELLS_CHORD)) ++arcs;
+	if (PD5_HAS (PD5_JAMMER_DECODED)) ++arcs;
+	if (PD16_GET_FIELD (PD16_KESH_SHIFT, PD16_KESH_MASK) == PD16_KESH_TRUCE) ++arcs;
+	if (PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK) != PD16_HOLLOWED_UNMET) ++arcs;
+
+	if (PD5_GetSilenceCount () < 4 && arcs < 2)
+		return FALSE;
+
+	PD16_SET (PD20_MIDGAME_SURGE_SEEN);
+	StartSphereTracking (BLACK_URQUAN_SHIP);
+	PD15_AddStarLead (5039, 373, "OPEN-LANTERN SUMMIT", "SUBSPACE ALERT");
+
+	/* Physical Star Map Fleet Shakeup: Void-Shards surge south unless countered by
+	 * the Penitent-Taalo Cordon and Two-Bells Standing Wave! */
+	hStill = GetStarShipFromIndex (&GLOBAL (avail_race_q), BLACK_URQUAN_SHIP);
+	if (hStill)
+	{
+		FLEET_INFO *StillPtr = LockFleetInfo (&GLOBAL (avail_race_q), hStill);
+		SIZE next = (SIZE)StillPtr->actual_strength + 55;
+		if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+			next -= 90;
+		if (PD14_HAS (PD20_TWO_BELLS_CHORD))
+		{
+			next -= 45;
+			if (StillPtr->growth_fract > 5)
+				StillPtr->growth_fract = 5;
+		}
+		if (next < 95)
+			next = 95;
+		if (next > 380)
+			next = 380;
+		StillPtr->actual_strength = (COUNT)next;
+		StillPtr->known_strength = StillPtr->actual_strength;
+		UnlockFleetInfo (&GLOBAL (avail_race_q), hStill);
+	}
+
+	if (PD8_HAS (PD11_TAALO_URQUAN_HEALED) && PD14_HAS (PD20_TWO_BELLS_CHORD))
+		statusLine = "PENITENT CORDON & TWO-BELLS LINE HOLD THE SURGE!";
+	else if (PD8_HAS (PD11_TAALO_URQUAN_HEALED))
+		statusLine = "WARDEN KAEL'S BRONZE CORDON BLUNTS THE NORTHERN SURGE!";
+	else if (PD14_HAS (PD20_TWO_BELLS_CHORD))
+		statusLine = "SOLA & VEX'S TWO-BELLS WAVE DAMPENS THE SURGE!";
+	else
+		statusLine = "VOID-SHARD SPHERE EXPANDING -- DOCK AT THE LANTERN!";
+
+	DrawSISMessage ("SECOND HUSH SURGE! SUMMIT AT LANTERN");
+
+	oldCtx = SetContext (SpaceContext);
+	BatchGraphics ();
+
+	box.corner.x = RES_SCALE (8);
+	box.corner.y = RES_SCALE (40);
+	box.extent.width = SIS_SCREEN_WIDTH - RES_SCALE (16);
+	box.extent.height = RES_SCALE (118);
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x0B, 0x09, 0x1E, 0xFF));
+	DrawFilledRectangle (&box);
+
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x38, 0xBD, 0xF8, 0xFF));
+	edge.corner = box.corner; edge.extent.width = box.extent.width; edge.extent.height = RES_SCALE (1);
+	DrawFilledRectangle (&edge);
+	edge.corner.y = box.corner.y + box.extent.height - RES_SCALE (1);
+	DrawFilledRectangle (&edge);
+	edge.corner = box.corner; edge.extent.width = RES_SCALE (1); edge.extent.height = box.extent.height;
+	DrawFilledRectangle (&edge);
+	edge.corner.x = box.corner.x + box.extent.width - RES_SCALE (1);
+	DrawFilledRectangle (&edge);
+
+	SetContextFont (TinyFontBold);
+	t.align = ALIGN_CENTER;
+	t.baseline.x = SIS_SCREEN_WIDTH / 2;
+	t.baseline.y = RES_SCALE (56);
+	t.pStr = "FRONTIER ALERT: THE SECOND HUSH SURGE";
+	t.CharCount = (COUNT)~0;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+	font_DrawText (&t);
+
+	SetContextFont (TinyFont);
+	t.baseline.y = RES_SCALE (72);
+	t.pStr = (UNICODE *)statusLine;
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
+	font_DrawText (&t);
+
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0xF8, 0xFA, 0xFC, 0xFF));
+	t.baseline.y = RES_SCALE (90);
+	t.pStr = "A COLD PRESSURE WAVE HAS BREACHED THE NORTHERN RIM.";
+	font_DrawText (&t);
+	t.baseline.y = RES_SCALE (102);
+	t.pStr = "STILLNESS VOID-SHARD VANGUARDS ARE SHIFTING ACROSS";
+	font_DrawText (&t);
+	t.baseline.y = RES_SCALE (114);
+	t.pStr = "THE STARMAP -- CARETAKER LALEEL CALLS AN EMERGENCY";
+	font_DrawText (&t);
+	t.baseline.y = RES_SCALE (126);
+	t.pStr = "OPEN-LANTERN SUMMIT TO UNSEAL WATCH DEPTH CHARTS!";
+	font_DrawText (&t);
+
+	t.baseline.y = RES_SCALE (146);
+	t.pStr = "PRESS SPACE / ESC TO CONTINUE";
+	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
+	font_DrawText (&t);
+
+	UnbatchGraphics ();
+
+	FlushInput ();
+	while (!(GLOBAL (CurrentActivity) & CHECK_ABORT) && ticks < 200)
+	{
+		UpdateInputState ();
+		if (ticks >= 12 && (PulsedInputState.menu[KEY_MENU_SELECT]
+				|| PulsedInputState.menu[KEY_MENU_CANCEL]
+				|| PulsedInputState.menu[KEY_MENU_SPECIAL]))
+			break;
+		SleepThread (ONE_SECOND / 20);
+		++ticks;
+	}
+	FlushInput ();
+	SetContext (oldCtx);
+	return TRUE;
 }
 
 BOOLEAN

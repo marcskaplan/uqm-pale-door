@@ -1,45 +1,37 @@
 //Copyright Paul Reiche, Fred Ford. 1992-2002
-
 /*
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ * Beyond the Pale Door v0.32 — HEARTH-ELDER MARA & THE HOLLOWED
+ * Full animated & voiced communications screen (ZOQFOTPIK_CONVERSATION)
+ * encountered inside dimmed [STATIC] frontier stars and at the hidden
+ * Fifth-Lamp Sanctuary at Theta Lanthorn I (201.1 : 304.3).
  */
 
 #include "../commall.h"
 #include "resinst.h"
 #include "strings.h"
 
+#include <stdio.h>
 #include "uqm/lua/luacomm.h"
 #include "uqm/build.h"
 #include "uqm/gameev.h"
+#include "uqm/setup.h"
+#include "uqm/sis.h"
+#include "uqm/starmap.h"
+#include "uqm/pd15_world_depth.h"
+#include "uqm/pd21_barter.h"
 
+#define MARA_R_HIDE        ((RESPONSE_REF)0x7501)
+#define MARA_R_SUPPLY      ((RESPONSE_REF)0x7502)
+#define MARA_R_EVACUATE    ((RESPONSE_REF)0x7503)
+#define MARA_R_FIFTH_GIFT  ((RESPONSE_REF)0x7504)
+#define MARA_R_ASK_MENU    ((RESPONSE_REF)0x7505)
+#define MARA_R_BYE         ((RESPONSE_REF)0x7506)
 
-#define ZOQ_FG_COLOR WHITE_COLOR
-#define ZOQ_BG_COLOR BLACK_COLOR
-#define ZOQ_BASE_X (TEXT_X_OFFS + ((SIS_TEXT_WIDTH >> 1) >> 1))
-#define ZOQ_BASE_Y RES_SCALE (24)
-#define ZOQ_TALK_INDEX 18
-#define ZOQ_TALK_FRAMES 5
-#define FOT_TO_ZOQ 23
-
-#define PIK_FG_COLOR WHITE_COLOR
-#define PIK_BG_COLOR BLACK_COLOR
-#define PIK_BASE_X (SIS_SCREEN_WIDTH - (TEXT_X_OFFS + ((SIS_TEXT_WIDTH >> 1) >> 1)))
-#define PIK_BASE_Y RES_SCALE (24)
-#define PIK_TALK_INDEX 29
-#define PIK_TALK_FRAMES 2
-#define FOT_TO_PIK 26
+#define MARA_R_Q_SURVIVE   ((RESPONSE_REF)0x7510)
+#define MARA_R_Q_WATCH     ((RESPONSE_REF)0x7511)
+#define MARA_R_Q_FIFTH     ((RESPONSE_REF)0x7512)
+#define MARA_R_Q_KESH      ((RESPONSE_REF)0x7513)
+#define MARA_R_Q_BACK      ((RESPONSE_REF)0x751F)
 
 static LOCDATA zoqfot_desc =
 {
@@ -49,13 +41,13 @@ static LOCDATA zoqfot_desc =
 	NULL, /* uninit_encounter_func */
 	ZOQFOTPIK_PMAP_ANIM, /* AlienFrame */
 	ZOQFOTPIK_FONT, /* AlienFont */
-	UNDEFINED_COLOR_INIT, /* AlienTextFColor */
-	UNDEFINED_COLOR_INIT, /* AlienTextBColor */
+	WHITE_COLOR_INIT, /* AlienTextFColor */
+	BLACK_COLOR_INIT, /* AlienTextBColor */
 	{0, 0}, /* AlienTextBaseline */
 	0, /* AlienTextWidth */
 	ALIGN_CENTER, /* AlienTextAlign */
-	VALIGN_MIDDLE, /* AlienTextValign */
-	ZOQFOTPIK_COLOR_MAP, /* AlienColorMap */
+	VALIGN_TOP, /* AlienTextValign */
+	NULL_RESOURCE, /* AlienColorMap */
 	ZOQFOTPIK_MUSIC, /* AlienSong */
 	{
 		NULL_RESOURCE, /* AlienAltFrame */
@@ -63,870 +55,254 @@ static LOCDATA zoqfot_desc =
 		NULL_RESOURCE, /* AlienAltSong */
 	},
 	ZOQFOTPIK_CONVERSATION_PHRASES, /* PlayerPhrases */
-	3, /* NumAnimations */
-	{ /* AlienAmbientArray (ambient animations) */
-		{ /* Eye blink */
-			1, /* StartIndex */
-			4, /* NumFrames */
-			YOYO_ANIM /* AnimFlags */
-			| WAIT_TALKING,
-			ONE_SECOND / 24, 0, /* FrameRate */
-			0, ONE_SECOND * 10, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{ /* Blow smoke */
-			5, /* StartIndex */
-			5, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND * 7 / 120, 0, /* FrameRate */
-			ONE_SECOND * 2, 0, /* RestartRate */
-			0, /* BlockMask */
-		},
-		{ /* Gulp */
-			10, /* StartIndex */
-			8, /* NumFrames */
-			CIRCULAR_ANIM, /* AnimFlags */
-			ONE_SECOND / 15, 0, /* FrameRate */
-			0, ONE_SECOND * 10, /* RestartRate */
-			0, /* BlockMask */
-		},
+	0, /* NumAnimations (custom 4-frame 243x107 Hearth-Elder Mara portrait) */
+	{
+		{ 0, 0, 0, 0, 0, 0, 0, 0 },
 	},
-	{ /* AlienTransitionDesc - Move Eye */
-		FOT_TO_ZOQ, /* StartIndex */
+	{ 0, 0, 0, 0, 0, 0, 0, 0 },
+	{ /* AlienTalkDesc - 4-frame lamp flicker */
+		1, /* StartIndex */
 		3, /* NumFrames */
 		0, /* AnimFlags */
-		ONE_SECOND / 30, 0, /* FrameRate */
-		0, 0, /* RestartRate */
+		ONE_SECOND / 14, 0, /* FrameRate */
+		ONE_SECOND / 10, 0, /* RestartRate */
 		0, /* BlockMask */
 	},
-	{ /* AlienTalkDesc */
-		ZOQ_TALK_INDEX, /* StartIndex */
-		ZOQ_TALK_FRAMES, /* NumFrames */
-		0, /* AnimFlags */
-		ONE_SECOND / 15, 0, /* FrameRate */
-		ONE_SECOND / 12, 0, /* RestartRate */
-		0, /* BlockMask */
-	},
-	NULL, /* AlienNumberSpeech - none */
-	/* Filler for loaded resources */
+	NULL, /* AlienNumberSpeech */
 	NULL, NULL, NULL,
 	NULL,
 	NULL,
 };
 
-enum
-{
-	ZOQ_ALIEN,
-	FOT_ALIEN,
-	PIK_ALIEN
-};
+static BOOLEAN s_q_survive = FALSE;
+static BOOLEAN s_q_watch = FALSE;
+static BOOLEAN s_q_fifth = FALSE;
+static BOOLEAN s_q_kesh = FALSE;
 
-static int LastAlien;
+static void MaraMainMenu (RESPONSE_REF R);
 
-// Queued and executes synchronously on the Starcon2Main thread
 static void
-SelectAlienZOQ (CallbackArg arg)
+mara_record_bonus_requiem (void)
 {
-	if (LastAlien != ZOQ_ALIEN)
+	int s;
+	for (s = 0; s < 12; ++s)
 	{
-		// Transition to neutral state first if Pik was talking
-		if (LastAlien != FOT_ALIEN)
-			CommData.AlienTransitionDesc.AnimFlags |= TALK_DONE;
-		LastAlien = ZOQ_ALIEN;
-		CommData.AlienTransitionDesc.AnimFlags |= TALK_INTRO;
-		CommData.AlienTransitionDesc.StartIndex = FOT_TO_ZOQ;
-		CommData.AlienTalkDesc.StartIndex = ZOQ_TALK_INDEX;
-		CommData.AlienTalkDesc.NumFrames = ZOQ_TALK_FRAMES;
-		CommData.AlienAmbientArray[1].AnimFlags &= ~WAIT_TALKING;
-
-		CommData.AlienTextBaseline.x = (SWORD)ZOQ_BASE_X;
-		CommData.AlienTextBaseline.y = ZOQ_BASE_Y;
-		CommData.AlienTextFColor = ZOQ_FG_COLOR;
-		CommData.AlienTextBColor = ZOQ_BG_COLOR;
+		if (!(GET_GAME_STATE (PD14_FLAGS) & (1u << (unsigned)s)))
+		{
+			PD13_RecordRequiem (s);
+			return;
+		}
 	}
-
-	(void)arg; // ignored
-}
-
-// Queued and executes synchronously on the Starcon2Main thread
-static void
-SelectAlienPIK (CallbackArg arg)
-{
-	if (LastAlien != PIK_ALIEN)
-	{
-		// Transition to neutral state first if Zoq was talking
-		if (LastAlien != FOT_ALIEN)
-			CommData.AlienTransitionDesc.AnimFlags |= TALK_DONE;
-		LastAlien = PIK_ALIEN;
-		CommData.AlienTransitionDesc.AnimFlags |= TALK_INTRO;
-		CommData.AlienTransitionDesc.StartIndex = FOT_TO_PIK;
-		CommData.AlienTalkDesc.StartIndex = PIK_TALK_INDEX;
-		CommData.AlienTalkDesc.NumFrames = PIK_TALK_FRAMES;
-		CommData.AlienAmbientArray[1].AnimFlags |= WAIT_TALKING;
-
-		CommData.AlienTextBaseline.x = (SWORD)PIK_BASE_X;
-		CommData.AlienTextBaseline.y = PIK_BASE_Y;
-		CommData.AlienTextFColor = PIK_FG_COLOR;
-		CommData.AlienTextBColor = PIK_BG_COLOR;
-	}
-
-	(void)arg; // ignored
 }
 
 static void
-ZFPTalkSegue (COUNT wait_track)
+MaraBye (RESPONSE_REF R)
 {
-	LastAlien = FOT_ALIEN;
-	SelectAlienZOQ (0);
-	AlienTalkSegue (wait_track);
-}
-
-static void
-ExitConversation (RESPONSE_REF R)
-{
+	(void)R;
 	setSegue (Segue_peace);
-
-	if (PLAYER_SAID (R, bye_homeworld))
-	{
-		NPCPhrase_cb (GOODBYE_HOME0, &SelectAlienZOQ);
-		NPCPhrase_cb (GOODBYE_HOME1, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-	}
-	else if (PLAYER_SAID (R, decide_later))
-	{
-		NPCPhrase_cb (PLEASE_HURRY0, &SelectAlienZOQ);
-		NPCPhrase_cb (PLEASE_HURRY1, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-	}
-	else if (PLAYER_SAID (R, valuable_info))
-	{
-		NPCPhrase_cb (GOODBYE0, &SelectAlienZOQ);
-		NPCPhrase_cb (GOODBYE1, &SelectAlienPIK);
-		NPCPhrase_cb (GOODBYE2, &SelectAlienZOQ);
-		NPCPhrase_cb (GOODBYE3, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-	}
-	else if (PLAYER_SAID (R, how_can_i_help))
-	{
-		NPCPhrase_cb (EMMISSARIES0, &SelectAlienZOQ);
-		NPCPhrase_cb (EMMISSARIES1, &SelectAlienPIK);
-		NPCPhrase_cb (EMMISSARIES2, &SelectAlienZOQ);
-		NPCPhrase_cb (EMMISSARIES3, &SelectAlienPIK);
-		NPCPhrase_cb (EMMISSARIES4, &SelectAlienZOQ);
-		NPCPhrase_cb (EMMISSARIES5, &SelectAlienPIK);
-		NPCPhrase_cb (EMMISSARIES6, &SelectAlienZOQ);
-		NPCPhrase_cb (EMMISSARIES7, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		SetHomeworldKnown (ZOQFOTPIK_HOME);
-	}
-	else if (PLAYER_SAID (R, sure))
-	{
-		NPCPhrase_cb (WE_ALLY0, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ALLY1, &SelectAlienPIK);
-		NPCPhrase_cb (WE_ALLY2, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ALLY3, &SelectAlienPIK);
-		NPCPhrase_cb (WE_ALLY4, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ALLY5, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-		SetRaceAllied (ZOQFOTPIK_SHIP, TRUE);
-		AddEvent (RELATIVE_EVENT, 3, 0, 0, ZOQFOT_DISTRESS_EVENT);
-		SET_GAME_STATE (ZOQFOT_HOME_VISITS, 0);
-	}
-	else if (PLAYER_SAID (R, all_very_interesting))
-	{
-		NPCPhrase_cb (SEE_TOLD_YOU0, &SelectAlienZOQ);
-		NPCPhrase_cb (SEE_TOLD_YOU1, &SelectAlienPIK);
-		NPCPhrase_cb (SEE_TOLD_YOU2, &SelectAlienZOQ);
-		NPCPhrase_cb (SEE_TOLD_YOU3, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		SET_GAME_STATE (ZOQFOT_HOSTILE, 1);
-		SET_GAME_STATE (ZOQFOT_HOME_VISITS, 0);
-		setSegue (Segue_hostile);
-	}
-	else if (PLAYER_SAID (R, never))
-	{
-		NPCPhrase_cb (WE_ENEMIES0, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ENEMIES1, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		SET_GAME_STATE (ZOQFOT_HOME_VISITS, 0);
-		SET_GAME_STATE (ZOQFOT_HOSTILE, 1);
-		setSegue (Segue_hostile);
-	}
+	PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_bye.ogg",
+			"Dim your running lamps as you clear our ice-shelf, Captain. May your keel pass gently over every sleeping roof between here and home.");
 }
 
 static void
-FormAlliance (RESPONSE_REF R)
+MaraQuestionMenu (RESPONSE_REF R)
 {
-	(void) R;  // ignored
-	NPCPhrase_cb (ALLY_WITH_US0, &SelectAlienZOQ);
-	NPCPhrase_cb (ALLY_WITH_US1, &SelectAlienPIK);
-	NPCPhrase_cb (ALLY_WITH_US2, &SelectAlienZOQ);
-	NPCPhrase_cb (ALLY_WITH_US3, &SelectAlienPIK);
-	NPCPhrase_cb (ALLY_WITH_US4, &SelectAlienZOQ);
-	NPCPhrase_cb (ALLY_WITH_US5, &SelectAlienPIK);
-	ZFPTalkSegue ((COUNT)~0);
+	static char qSurvive[] = "How do families survive beneath a blackened sun without being erased?";
+	static char qWatch[]   = "What happened on the night of the First Hush three centuries ago?";
+	static char qFifth[]   = "The Lamp One charter has a fifth seal chiselled off. Was that your people?";
+	static char qKesh[]    = "Have the Kesh Salvage Clans been stripping your darkened shelters?";
+	static char qBack[]    = "Let us discuss how our ships can help each other.";
 
-	Response (sure, ExitConversation);
-	Response (never, ExitConversation);
-	Response (decide_later, ExitConversation);
-}
+	if (R == MARA_R_Q_BACK)
+	{
+		MaraMainMenu (R);
+		return;
+	}
 
-static void
-ZoqFotIntro (RESPONSE_REF R)
-{
-	if (PLAYER_SAID (R, we_are_vindicator))
+	if (R == MARA_R_Q_SURVIVE)
 	{
-		NPCPhrase_cb (WE_GLAD0, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_GLAD1, &SelectAlienPIK);
-		NPCPhrase_cb (WE_GLAD2, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_GLAD3, &SelectAlienPIK);
-		NPCPhrase_cb (WE_GLAD4, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_GLAD5, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-		
-		DISABLE_PHRASE (we_are_vindicator);
+		s_q_survive = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_HOLLOWED | PD15_KNOW_FIRST_HUSH);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_q_survive.ogg",
+				"We bank our reactors down to candle-heat, grow pale moss-grain along geothermal vents, and teach our children to sing below breath. Everyone in bright space calls the Stillness a monster, Captain, yet up close it is more like winter over an exhausted sea -- keep your mind calm and quiet, and the frost drifts past your window without breaking the glass.");
 	}
-	else if (PLAYER_SAID (R, your_race))
+	else if (R == MARA_R_Q_WATCH)
 	{
-		NPCPhrase_cb (YEARS_AGO0, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO1, &SelectAlienPIK);
-		NPCPhrase_cb (YEARS_AGO2, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO3, &SelectAlienPIK);
-		NPCPhrase_cb (YEARS_AGO4, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO5, &SelectAlienPIK);
-		NPCPhrase_cb (YEARS_AGO6, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO7, &SelectAlienPIK);
-		NPCPhrase_cb (YEARS_AGO8, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO9, &SelectAlienPIK);
-		NPCPhrase_cb (YEARS_AGO10, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO11, &SelectAlienPIK);
-		NPCPhrase_cb (YEARS_AGO12, &SelectAlienZOQ);
-		NPCPhrase_cb (YEARS_AGO13, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-		
-		DISABLE_PHRASE (your_race);
+		s_q_watch = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_FIRST_HUSH | PD15_KNOW_ARILOU | PD15_KNOW_HOLLOWED);
+		PD15_AddStarLead (4588, 308, "BRIGHTDOOR CRASHED SKIFF", "ELDER MARA");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_q_watch.ogg",
+				"My grandmother kept the roof-watch that night. Six hours before fourteen outer suns froze black, a pale blue Lantern skiff hovered above our sky, measured the frost surging up from Below, and slipped back into QuasiSpace without firing a single warning flare. One young Arilou scout crashed later near Brightdoor trying to carry the truth -- ask Caretaker Laleel why the Watch left fourteen worlds in the dark.");
 	}
-	else if (PLAYER_SAID (R, where_from))
+	else if (R == MARA_R_Q_FIFTH)
 	{
-		NPCPhrase_cb (TRAVELED_FAR0, &SelectAlienZOQ);
-		NPCPhrase_cb (TRAVELED_FAR1, &SelectAlienPIK);
-		NPCPhrase_cb (TRAVELED_FAR2, &SelectAlienZOQ);
-		NPCPhrase_cb (TRAVELED_FAR3, &SelectAlienPIK);
-		NPCPhrase_cb (TRAVELED_FAR4, &SelectAlienZOQ);
-		NPCPhrase_cb (TRAVELED_FAR5, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (where_from);
+		s_q_fifth = TRUE;
+		PD14_SET (PD20_HOLLOWED_FIFTH_LAMP);
+		PD15_GrantKnowledge (PD15_KNOW_CONCORD | PD15_KNOW_HOLLOWED);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_q_fifth.ogg",
+				"You read the bronze ring at Gamma Braidstar... Look at the five-sided lantern in my hands, Captain. Five thousand years ago our ancestors were the Fifth Signatory of the Concord. Our deep-listening towers heard something stirring Below whenever all five great lamps blazed at full power. When the inner guilds refused to dim their trade beacons, our elders chiselled our own seal off the charter in protest and retreated to the quiet rim -- and during the First Hush, our great Fifth Lighthouse sank straight into the abyss Below.");
 	}
-	else if (PLAYER_SAID (R, what_emergency))
+	else if (R == MARA_R_Q_KESH)
 	{
-		NPCPhrase_cb (UNDER_ATTACK0, &SelectAlienZOQ);
-		NPCPhrase_cb (UNDER_ATTACK1, &SelectAlienPIK);
-		NPCPhrase_cb (UNDER_ATTACK2, &SelectAlienZOQ);
-		NPCPhrase_cb (UNDER_ATTACK3, &SelectAlienPIK);
-		NPCPhrase_cb (UNDER_ATTACK4, &SelectAlienZOQ);
-		NPCPhrase_cb (UNDER_ATTACK5, &SelectAlienPIK);
-		NPCPhrase_cb (UNDER_ATTACK6, &SelectAlienZOQ);
-		NPCPhrase_cb (UNDER_ATTACK7, &SelectAlienPIK);
-		NPCPhrase_cb (UNDER_ATTACK8, &SelectAlienZOQ);
-		NPCPhrase_cb (UNDER_ATTACK9, &SelectAlienPIK);
-		NPCPhrase_cb (UNDER_ATTACK10, &SelectAlienZOQ);
-		NPCPhrase_cb (UNDER_ATTACK11, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_emergency);
-	}
-	else if (PLAYER_SAID (R, tough_luck))
-	{
-		NPCPhrase_cb (NOT_HELPFUL0, &SelectAlienZOQ);
-		NPCPhrase_cb (NOT_HELPFUL1, &SelectAlienPIK);
-		NPCPhrase_cb (NOT_HELPFUL2, &SelectAlienZOQ);
-		NPCPhrase_cb (NOT_HELPFUL3, &SelectAlienPIK);
-		NPCPhrase_cb (NOT_HELPFUL4, &SelectAlienZOQ);
-		NPCPhrase_cb (NOT_HELPFUL5, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (tough_luck);
-	}
-	else if (PLAYER_SAID (R, what_look_like))
-	{
-		NPCPhrase_cb (LOOK_LIKE0, &SelectAlienZOQ);
-		NPCPhrase_cb (LOOK_LIKE1, &SelectAlienPIK);
-		NPCPhrase_cb (LOOK_LIKE2, &SelectAlienZOQ);
-		NPCPhrase_cb (LOOK_LIKE3, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_look_like);
-	}
-	
-	if (PHRASE_ENABLED (your_race)
-			|| PHRASE_ENABLED (where_from)
-			|| PHRASE_ENABLED (what_emergency))
-	{
-		if (PHRASE_ENABLED (your_race))
-			 Response (your_race, ZoqFotIntro);
-		if (PHRASE_ENABLED (where_from))
-			 Response (where_from, ZoqFotIntro);
-		if (PHRASE_ENABLED (what_emergency))
-			 Response (what_emergency, ZoqFotIntro);
+		s_q_kesh = TRUE;
+		PD15_GrantKnowledge (PD15_KNOW_KESH | PD15_KNOW_HOLLOWED);
+		PD15_AddStarLead (4879, 7201, "KESH CLAN ANCHORAGE", "ELDER MARA");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_q_kesh.ogg",
+				"Salvage Captain Rask and his four-armed Kesh cutters prowl out of Epsilon Shifting whenever a sun goes cold. Rask himself avoids occupied domes when he hears children breathing inside, yet his hungrier cousin-crews pry Requiem black boxes off frozen relays before the ice even settles. If you ever strike a pact with Rask, make him swear to leave our roofs intact.");
 	}
 	else
 	{
-		if (PHRASE_ENABLED (tough_luck))
-			 Response (tough_luck, ZoqFotIntro);
-		if (PHRASE_ENABLED (what_look_like))
-			 Response (what_look_like, ZoqFotIntro);
-		Response (all_very_interesting, ExitConversation);
-		if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-		{
-			Response (how_can_i_help, FormAlliance);
-		}
-		else
-		{
-			Response (how_can_i_help, ExitConversation);
-		}
-		Response (valuable_info, ExitConversation);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_q_open.ogg",
+				"Speak softly around the lamp, Captain. Three centuries under dark skies leave plenty of time to remember what bright space forgot.");
 	}
+
+	if (!s_q_survive)
+		DoResponsePhrase (MARA_R_Q_SURVIVE, MaraQuestionMenu, qSurvive);
+	if (!s_q_watch)
+		DoResponsePhrase (MARA_R_Q_WATCH, MaraQuestionMenu, qWatch);
+	if (!s_q_fifth && PD15_HasKnowledge (PD15_KNOW_CONCORD))
+		DoResponsePhrase (MARA_R_Q_FIFTH, MaraQuestionMenu, qFifth);
+	if (!s_q_kesh && PD15_HasKnowledge (PD15_KNOW_KESH))
+		DoResponsePhrase (MARA_R_Q_KESH, MaraQuestionMenu, qKesh);
+	DoResponsePhrase (MARA_R_Q_BACK, MaraQuestionMenu, qBack);
 }
 
 static void
-AquaintZoqFot (RESPONSE_REF R)
+MaraMainMenu (RESPONSE_REF R)
 {
-	if (PLAYER_SAID (R, which_fot))
-	{
-		NPCPhrase_cb (HE_IS0, &SelectAlienZOQ);
-		NPCPhrase_cb (HE_IS1, &SelectAlienPIK);
-		NPCPhrase_cb (HE_IS2, &SelectAlienZOQ);
-		NPCPhrase_cb (HE_IS3, &SelectAlienPIK);
-		NPCPhrase_cb (HE_IS4, &SelectAlienZOQ);
-		NPCPhrase_cb (HE_IS5, &SelectAlienPIK);
-		NPCPhrase_cb (HE_IS6, &SelectAlienZOQ);
-		NPCPhrase_cb (HE_IS7, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
+	static char optHide[]   = "Scrub your coordinates from our log and keep your refuge hidden (-1 Echo, +500 RU).";
+	static char optSupply[] = "Transfer 15 Fuel to warm your domes in trade for your First-Hush Requiem (+Requiem, +900 RU).";
+	static char optEvac[]   = "Board our shuttle bays -- we will carry all forty-two families to The Lantern.";
+	static char optFifth[]  = "Present the Drowned Fifth Lamp core recovered from Under-Space.";
+	static char optAsk[]    = "Ask Hearth-Elder Mara about the First Hush and the dark rim...";
+	static char optBye[]    = "May your lamp burn steady, Elder Mara. Clearing orbit quietly.";
 
-		DISABLE_PHRASE (which_fot);
+	int hState = PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK);
+
+	if (R == MARA_R_ASK_MENU)
+	{
+		MaraQuestionMenu ((RESPONSE_REF)0);
+		return;
 	}
-	else if (PLAYER_SAID (R, quiet_toadies))
+	else if (R == MARA_R_HIDE)
 	{
-		NPCPhrase_cb (TOLD_YOU0, &SelectAlienZOQ);
-		NPCPhrase_cb (TOLD_YOU1, &SelectAlienPIK);
-		NPCPhrase_cb (TOLD_YOU2, &SelectAlienZOQ);
-		NPCPhrase_cb (TOLD_YOU3, &SelectAlienPIK);
-		NPCPhrase_cb (TOLD_YOU4, &SelectAlienZOQ);
-		NPCPhrase_cb (TOLD_YOU5, &SelectAlienPIK);
-		NPCPhrase_cb (TOLD_YOU6, &SelectAlienZOQ);
-		NPCPhrase_cb (TOLD_YOU7, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (quiet_toadies);
-	}
-
-	if (PHRASE_ENABLED (which_fot))
-		Response (which_fot, AquaintZoqFot);
-	if (PHRASE_ENABLED (we_are_vindicator))
-		Response (we_are_vindicator, ZoqFotIntro);
-	if (PHRASE_ENABLED (quiet_toadies))
-		Response (quiet_toadies, AquaintZoqFot);
-	Response (all_very_interesting, ExitConversation);
-	Response (valuable_info, ExitConversation);
-}
-
-static void ZoqFotHome (RESPONSE_REF R);
-
-static void
-ZoqFotInfo (RESPONSE_REF R)
-{
-	BYTE InfoLeft;
-
-	if (PLAYER_SAID (R, want_specific_info))
-	{
-		NPCPhrase_cb (WHAT_SPECIFIC_INFO0, &SelectAlienZOQ);
-		NPCPhrase_cb (WHAT_SPECIFIC_INFO1, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-	}
-	else if (PLAYER_SAID (R, what_about_others))
-	{
-		NPCPhrase_cb (ABOUT_OTHERS0, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS1, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_OTHERS2, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS3, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_OTHERS4, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS5, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_OTHERS6, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS7, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_OTHERS8, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS9, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_OTHERS10, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS11, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_OTHERS12, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_OTHERS13, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_about_others);
-	}
-	else if (PLAYER_SAID (R, what_about_zebranky))
-	{
-		NPCPhrase_cb (ABOUT_ZEBRANKY0, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_ZEBRANKY1, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_ZEBRANKY2, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_ZEBRANKY3, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_ZEBRANKY4, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_ZEBRANKY5, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_ZEBRANKY6, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_ZEBRANKY7, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_about_zebranky);
-	}
-	else if (PLAYER_SAID (R, what_about_stinger))
-	{
-		NPCPhrase_cb (ABOUT_STINGER0, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_STINGER1, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_STINGER2, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_STINGER3, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_STINGER4, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_STINGER5, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_about_stinger);
-	}
-	else if (PLAYER_SAID (R, what_about_guy_in_back))
-	{
-		NPCPhrase_cb (ABOUT_GUY0, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_GUY1, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_about_guy_in_back);
-	}
-	else if (PLAYER_SAID (R, what_about_past))
-	{
-		NPCPhrase_cb (ABOUT_PAST0, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_PAST1, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_PAST2, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_PAST3, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_PAST4, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_PAST5, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_PAST6, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_PAST7, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_PAST8, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_PAST9, &SelectAlienPIK);
-		NPCPhrase_cb (ABOUT_PAST10, &SelectAlienZOQ);
-		NPCPhrase_cb (ABOUT_PAST11, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
-		DISABLE_PHRASE (what_about_past);
-	}
-
-	InfoLeft = FALSE;
-	if (PHRASE_ENABLED (what_about_others))
-	{
-		Response (what_about_others, ZoqFotInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_zebranky))
-	{
-		Response (what_about_zebranky, ZoqFotInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_stinger))
-	{
-		Response (what_about_stinger, ZoqFotInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_guy_in_back))
-	{
-		Response (what_about_guy_in_back, ZoqFotInfo);
-		InfoLeft = TRUE;
-	}
-	if (PHRASE_ENABLED (what_about_past))
-	{
-		Response (what_about_past, ZoqFotInfo);
-		InfoLeft = TRUE;
-	}
-	Response (enough_info, ZoqFotHome);
-
-	if (!InfoLeft)
-	{
-		DISABLE_PHRASE (want_specific_info);
-	}
-}
-
-static void
-ZoqFotHome (RESPONSE_REF R)
-{
-	BYTE NumVisits;
-
-	if (PLAYER_SAID (R, whats_up_homeworld))
-	{
-		NumVisits = GET_GAME_STATE (ZOQFOT_INFO);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase_cb (GENERAL_INFO_10, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_11, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_12, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_13, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				break;
-			case 1:
-				NPCPhrase_cb (GENERAL_INFO_20, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_21, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_22, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_23, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_24, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_25, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_26, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_27, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				break;
-			case 2:
-				NPCPhrase_cb (GENERAL_INFO_30, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_31, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_32, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_33, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_34, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_35, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				break;
-			case 3:
-				NPCPhrase_cb (GENERAL_INFO_40, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_41, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_42, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_43, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_44, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_45, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_46, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_47, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_48, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_49, &SelectAlienPIK);
-				NPCPhrase_cb (GENERAL_INFO_410, &SelectAlienZOQ);
-				NPCPhrase_cb (GENERAL_INFO_411, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (ZOQFOT_INFO, NumVisits);
-
-		DISABLE_PHRASE (whats_up_homeworld);
-	}
-	else if (PLAYER_SAID (R, any_war_news))
-	{
-#define UTWIG_BUY_TIME (1 << 0)
-#define KOHR_AH_WIN (1 << 1)
-#define URQUAN_LOSE (1 << 2)
-#define KOHR_AH_KILL (1 << 3)
-#define KNOW_ALL (UTWIG_BUY_TIME | KOHR_AH_WIN | URQUAN_LOSE | KOHR_AH_KILL)
-		BYTE KnowMask;
-
-		NumVisits = GET_GAME_STATE (UTWIG_SUPOX_MISSION);
-		KnowMask = GET_GAME_STATE (ZOQFOT_KNOW_MASK);
-		if (!(KnowMask & KOHR_AH_KILL) && GET_GAME_STATE (KOHR_AH_FRENZY))
-		{
-			NPCPhrase_cb (KOHRAH_FRENZY0, &SelectAlienZOQ);
-			NPCPhrase_cb (KOHRAH_FRENZY1, &SelectAlienPIK);
-			NPCPhrase_cb (KOHRAH_FRENZY2, &SelectAlienZOQ);
-			NPCPhrase_cb (KOHRAH_FRENZY3, &SelectAlienPIK);
-			NPCPhrase_cb (KOHRAH_FRENZY4, &SelectAlienZOQ);
-			NPCPhrase_cb (KOHRAH_FRENZY5, &SelectAlienPIK);
-			NPCPhrase_cb (KOHRAH_FRENZY6, &SelectAlienZOQ);
-			NPCPhrase_cb (KOHRAH_FRENZY7, &SelectAlienPIK);
-			NPCPhrase_cb (KOHRAH_FRENZY8, &SelectAlienZOQ);
-			NPCPhrase_cb (KOHRAH_FRENZY9, &SelectAlienPIK);
-			NPCPhrase_cb (KOHRAH_FRENZY10, &SelectAlienZOQ);
-			NPCPhrase_cb (KOHRAH_FRENZY11, &SelectAlienPIK);
-			ZFPTalkSegue ((COUNT)~0);
-
-			KnowMask = KNOW_ALL;
-		}
-		else if (!(KnowMask & UTWIG_BUY_TIME)
-				&& NumVisits > 0 && NumVisits < 5)
-		{
-			NPCPhrase_cb (UTWIG_DELAY0, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY1, &SelectAlienPIK);
-			NPCPhrase_cb (UTWIG_DELAY2, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY3, &SelectAlienPIK);
-			NPCPhrase_cb (UTWIG_DELAY4, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY5, &SelectAlienPIK);
-			NPCPhrase_cb (UTWIG_DELAY6, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY7, &SelectAlienPIK);
-			NPCPhrase_cb (UTWIG_DELAY8, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY9, &SelectAlienPIK);
-			NPCPhrase_cb (UTWIG_DELAY10, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY11, &SelectAlienPIK);
-			NPCPhrase_cb (UTWIG_DELAY12, &SelectAlienZOQ);
-			NPCPhrase_cb (UTWIG_DELAY13, &SelectAlienPIK);
-			ZFPTalkSegue ((COUNT)~0);
-
-			KnowMask |= UTWIG_BUY_TIME;
-		}
-		else
-		{
-			SIZE i;
-
-			i = START_YEAR + (YEARS_TO_KOHRAH_VICTORY + DIF_CASE(0, 2, -1));
-			if (NumVisits)
-				++i;
-			if ((i -= GLOBAL (GameClock.year_index)) == 1
-					&& GLOBAL (GameClock.month_index) > 2)
-				i = 0;
-			if (!(KnowMask & URQUAN_LOSE) && i <= 0)
-			{
-				NPCPhrase_cb (URQUAN_NEARLY_GONE0, &SelectAlienZOQ);
-				NPCPhrase_cb (URQUAN_NEARLY_GONE1, &SelectAlienPIK);
-				NPCPhrase_cb (URQUAN_NEARLY_GONE2, &SelectAlienZOQ);
-				NPCPhrase_cb (URQUAN_NEARLY_GONE3, &SelectAlienPIK);
-				NPCPhrase_cb (URQUAN_NEARLY_GONE4, &SelectAlienZOQ);
-				NPCPhrase_cb (URQUAN_NEARLY_GONE5, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-
-				KnowMask |= KOHR_AH_WIN | URQUAN_LOSE;
-			}
-			else if (!(KnowMask & KOHR_AH_WIN) && i == 1)
-			{
-				NPCPhrase_cb (KOHRAH_WINNING0, &SelectAlienZOQ);
-				NPCPhrase_cb (KOHRAH_WINNING1, &SelectAlienPIK);
-				NPCPhrase_cb (KOHRAH_WINNING2, &SelectAlienZOQ);
-				NPCPhrase_cb (KOHRAH_WINNING3, &SelectAlienPIK);
-				NPCPhrase_cb (KOHRAH_WINNING4, &SelectAlienZOQ);
-				NPCPhrase_cb (KOHRAH_WINNING5, &SelectAlienPIK);
-				NPCPhrase_cb (KOHRAH_WINNING6, &SelectAlienZOQ);
-				NPCPhrase_cb (KOHRAH_WINNING7, &SelectAlienPIK);
-				NPCPhrase_cb (KOHRAH_WINNING8, &SelectAlienZOQ);
-				NPCPhrase_cb (KOHRAH_WINNING9, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-
-				KnowMask |= KOHR_AH_WIN;
-			}
-			else
-			{
-				NPCPhrase_cb (NO_WAR_NEWS0, &SelectAlienZOQ);
-				NPCPhrase_cb (NO_WAR_NEWS1, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-			}
-		}
-		SET_GAME_STATE (ZOQFOT_KNOW_MASK, KnowMask);
-
-		DISABLE_PHRASE (any_war_news);
-	}
-	else if (PLAYER_SAID (R, i_want_alliance))
-	{
-		NPCPhrase_cb (GOOD0, &SelectAlienZOQ);
-		NPCPhrase_cb (GOOD1, &SelectAlienPIK);
-		NPCPhrase_cb (GOOD2, &SelectAlienZOQ);
-		NPCPhrase_cb (GOOD3, &SelectAlienPIK);
-		NPCPhrase_cb (GOOD4, &SelectAlienZOQ);
-		NPCPhrase_cb (GOOD5, &SelectAlienPIK);
-		NPCPhrase_cb (GOOD6, &SelectAlienZOQ);
-		NPCPhrase_cb (GOOD7, &SelectAlienPIK);
-		NPCPhrase_cb (GOOD8, &SelectAlienZOQ);
-		NPCPhrase_cb (GOOD9, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-
+		PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_HIDDEN);
 		SetRaceAllied (ZOQFOTPIK_SHIP, TRUE);
-		AddEvent (RELATIVE_EVENT, 3, 0, 0, ZOQFOT_DISTRESS_EVENT);
+		StartSphereTracking (ZOQFOTPIK_SHIP);
+		if (EscortFeasibilityStudy (ZOQFOTPIK_SHIP) > 0)
+			AddEscortShips (ZOQFOTPIK_SHIP, 1);
+		DeltaSISGauges (0, 0, 500);
+		DrawSISMessage ("HOLLOWED HIDDEN (-1 ECHO, +WHISPER-SKIFF)");
+		hState = PD16_HOLLOWED_HIDDEN;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_choose_hide.ogg",
+				"Bless your gentle helm. Take our quiet-lane charts so your hull slips softer through the dark, and let one of our Whisper-Skiffs run silent picket off your wing. Our children will sleep undisturbed beneath the frost tonight.");
 	}
-	else if (PLAYER_SAID (R, enough_info))
+	else if (R == MARA_R_SUPPLY)
 	{
-		NPCPhrase_cb (OK_ENOUGH_INFO, &SelectAlienZOQ);
-		ZFPTalkSegue ((COUNT)~0);
+		if (GLOBAL_SIS (FuelOnBoard) <= 15 * FUEL_TANK_SCALE)
+		{
+			DrawSISMessage ("NEED MORE THAN 15 FUEL TO SHARE");
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_low_fuel.ogg",
+					"Your own fuel gauges are running dangerously thin, Captain -- do not strand your crew in the cold on our account. Come back when your tanks are full, or choose another way.");
+		}
+		else
+		{
+			DeltaSISGauges (0, -(SIZE)(15 * FUEL_TANK_SCALE), 900);
+			mara_record_bonus_requiem ();
+			PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_SUPPLIED);
+			SetRaceAllied (ZOQFOTPIK_SHIP, TRUE);
+			StartSphereTracking (ZOQFOTPIK_SHIP);
+			if (EscortFeasibilityStudy (ZOQFOTPIK_SHIP) > 0)
+				AddEscortShips (ZOQFOTPIK_SHIP, (EscortFeasibilityStudy (ZOQFOTPIK_SHIP) >= 2) ? 2 : 1);
+			DrawSISMessage ("HOLLOWED SUPPLIED! +REQUIEM +2 SKIFFS");
+			hState = PD16_HOLLOWED_SUPPLIED;
+			PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_choose_supply.ogg",
+					"Warm reactor fuel enough to heat our moss-terraces for three whole winters! Take the uncorrupted Black-Box Requiem our elders recorded the night this sun dimmed, along with our hand-cut drift crystals and two Whisper-Skiff outriders.");
+		}
+	}
+	else if (R == MARA_R_EVACUATE)
+	{
+		PD16_SET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK, PD16_HOLLOWED_EVACUATED);
+		SetRaceAllied (ZOQFOTPIK_SHIP, TRUE);
+		StartSphereTracking (ZOQFOTPIK_SHIP);
+		DeltaSISGauges (0, 0, 400);
+		DrawSISMessage ("42 HOLLOWED FAMILIES ABOARD -> LANTERN!");
+		hState = PD16_HOLLOWED_EVACUATED;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_choose_evac.ogg",
+				"Three hundred years beneath an eclipsed sky... and my grandchildren will finally see a warm harbour lamp. All forty-two families are aboard your shuttle bays, Captain -- carry us home to Caretaker Laleel at The Lantern whenever safe space opens.");
+	}
+	else if (R == MARA_R_FIFTH_GIFT)
+	{
+		DWORD f13 = GET_GAME_STATE (PD13_FLAGS);
+		int strain = (int)((f13 & PD13_RIFT_STRAIN_MASK) >> PD13_RIFT_STRAIN_SHIFT);
+		if (strain >= 2)
+			strain -= 2;
+		else
+			strain = 0;
+		f13 = (f13 & ~PD13_RIFT_STRAIN_MASK) | (((DWORD)strain << PD13_RIFT_STRAIN_SHIFT) & PD13_RIFT_STRAIN_MASK);
+		SET_GAME_STATE (PD13_FLAGS, f13);
+		PD14_SET (PD20_FIFTH_LAMP_RETURNED | PD20_HOLLOWED_FIFTH_LAMP);
+		SetRaceAllied (ZOQFOTPIK_SHIP, TRUE);
+		if (EscortFeasibilityStudy (ZOQFOTPIK_SHIP) > 0)
+			AddEscortShips (ZOQFOTPIK_SHIP, (EscortFeasibilityStudy (ZOQFOTPIK_SHIP) >= 2) ? 2 : 1);
+		DeltaSISGauges (0, 0, 1400);
+		DrawSISMessage ("FIFTH LAMP RESTORED! -2 STRAIN +1400 RU");
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_fifth_restored.ogg",
+				"By the five quiet stars... you pulled our ancestors' Drowned Fifth Lamp out of the abyss Below! Feel how softly its amber filament hums -- bright enough to warm a room, gentle enough never to scald the sleeper underneath. Our long penance is over, Captain. The Fifth Signatory stands beside your flagship!");
 	}
 
-	if (PHRASE_ENABLED (whats_up_homeworld))
-		Response (whats_up_homeworld, ZoqFotHome);
-	if (PHRASE_ENABLED (any_war_news))
-		Response (any_war_news, ZoqFotHome);
-	if (CheckAlliance (ZOQFOTPIK_SHIP) != GOOD_GUY)
-		Response (i_want_alliance, ZoqFotHome);
-	else if (PHRASE_ENABLED (want_specific_info))
+	if (hState == PD16_HOLLOWED_UNMET)
 	{
-		Response (want_specific_info, ZoqFotInfo);
+		DoResponsePhrase (MARA_R_HIDE, MaraMainMenu, optHide);
+		DoResponsePhrase (MARA_R_SUPPLY, MaraMainMenu, optSupply);
+		DoResponsePhrase (MARA_R_EVACUATE, MaraMainMenu, optEvac);
 	}
-	Response (bye_homeworld, ExitConversation);
+	if (PD16_HAS (PD20_FIFTH_LAMP_CLAIM) && !PD14_HAS (PD20_FIFTH_LAMP_RETURNED))
+		DoResponsePhrase (MARA_R_FIFTH_GIFT, MaraMainMenu, optFifth);
+	PD21_OfferBarterMenu (PD21_HUB_MARA, MaraMainMenu);
+	DoResponsePhrase (MARA_R_ASK_MENU, MaraMainMenu, optAsk);
+	DoResponsePhrase (MARA_R_BYE, MaraBye, optBye);
 }
 
 static void
 Intro (void)
 {
-	BYTE NumVisits;
+	int hState = PD16_GET_FIELD (PD16_HOLLOWED_SHIFT, PD16_HOLLOWED_MASK);
+	BYTE visits = GET_GAME_STATE (ZOQFOT_VISITS);
 
-	SetHomeworldKnown (ZOQFOTPIK_HOME);
+	s_q_survive = FALSE;
+	s_q_watch = FALSE;
+	s_q_fifth = FALSE;
+	s_q_kesh = FALSE;
 
-	if (LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
+	if (visits < 250)
+		SET_GAME_STATE (ZOQFOT_VISITS, visits + 1);
+	PD15_GrantKnowledge (PD15_KNOW_HOLLOWED | PD15_KNOW_FIRST_HUSH);
+	PD15_AddStarLead (2011, 3043, "THETA LANTHORN REFUGE", "THE HOLLOWED");
+	setSegue (Segue_peace);
+
+	if (hState == PD16_HOLLOWED_UNMET)
 	{
-		NPCPhrase_cb (OUT_TAKES0, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES1, &SelectAlienPIK);
-		NPCPhrase_cb (OUT_TAKES2, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES3, &SelectAlienPIK);
-		NPCPhrase_cb (OUT_TAKES4, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES5, &SelectAlienPIK);
-		NPCPhrase_cb (OUT_TAKES6, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES7, &SelectAlienPIK);
-		NPCPhrase_cb (OUT_TAKES8, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES9, &SelectAlienPIK);
-		NPCPhrase_cb (OUT_TAKES10, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES11, &SelectAlienPIK);
-		NPCPhrase_cb (OUT_TAKES12, &SelectAlienZOQ);
-		NPCPhrase_cb (OUT_TAKES13, &SelectAlienPIK);
-		ZFPTalkSegue ((COUNT)~0);
-		setSegue (Segue_peace);
-		return;
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_intro.ogg",
+				"Whisper-band hail, bright keel... please, lower your floodlights before the ice reflects them! I am Hearth-Elder Mara of the Hollowed -- forty-two border families living dark beneath frosted suns since the First Hush. What brings a Precursor-ribbed starship into a dead sky?");
 	}
-
-	if (GET_GAME_STATE (ZOQFOT_HOSTILE))
+	else if (hState == PD16_HOLLOWED_EVACUATED)
 	{
-		NumVisits = GET_GAME_STATE (ZOQFOT_HOME_VISITS);
-		switch (NumVisits++)
-		{
-			case 0:
-				NPCPhrase_cb (HOSTILE_HELLO_10, &SelectAlienZOQ);
-				NPCPhrase_cb (HOSTILE_HELLO_11, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				break;
-			case 1:
-				NPCPhrase_cb (HOSTILE_HELLO_20, &SelectAlienZOQ);
-				NPCPhrase_cb (HOSTILE_HELLO_21, &SelectAlienPIK);
-				NPCPhrase_cb (HOSTILE_HELLO_22, &SelectAlienZOQ);
-				NPCPhrase_cb (HOSTILE_HELLO_23, &SelectAlienPIK);
-				NPCPhrase_cb (HOSTILE_HELLO_24, &SelectAlienZOQ);
-				NPCPhrase_cb (HOSTILE_HELLO_25, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				break;
-			case 2:
-				NPCPhrase_cb (HOSTILE_HELLO_30, &SelectAlienZOQ);
-				NPCPhrase_cb (HOSTILE_HELLO_31, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				break;
-			case 3:
-				NPCPhrase_cb (HOSTILE_HELLO_40, &SelectAlienZOQ);
-				NPCPhrase_cb (HOSTILE_HELLO_41, &SelectAlienPIK);
-				ZFPTalkSegue ((COUNT)~0);
-				--NumVisits;
-				break;
-		}
-		SET_GAME_STATE (ZOQFOT_HOME_VISITS, NumVisits);
-
-		setSegue (Segue_hostile);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_ret_evac.ogg",
+				"Warm greetings from our caretaker watch at Theta Lanthorn, Captain! Word reached our whisper-relays that our forty-two families have clean air and warm lamps waiting at The Lantern. Our remaining outriders keep every dark-lane chart open for your helm.");
 	}
-	else if (!GET_GAME_STATE (MET_ZOQFOT))
+	else if (hState == PD16_HOLLOWED_SUPPLIED)
 	{
-		SET_GAME_STATE (MET_ZOQFOT, 1);
-
-		NPCPhrase_cb (WE_ARE0, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ARE1, &SelectAlienPIK);
-		NPCPhrase_cb (WE_ARE2, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ARE3, &SelectAlienPIK);
-		NPCPhrase_cb (WE_ARE4, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ARE5, &SelectAlienPIK);
-		NPCPhrase_cb (WE_ARE6, &SelectAlienZOQ);
-		NPCPhrase_cb (WE_ARE7, &SelectAlienPIK);
-
-		if (GET_GAME_STATE (GLOBAL_FLAGS_AND_DATA) & (1 << 7))
-		{
-			NPCPhrase_cb (INIT_HOME_HELLO0, &SelectAlienZOQ);
-			NPCPhrase_cb (INIT_HOME_HELLO1, &SelectAlienPIK);
-			NPCPhrase_cb (INIT_HOME_HELLO2, &SelectAlienZOQ);
-			NPCPhrase_cb (INIT_HOME_HELLO3, &SelectAlienPIK);
-		}
-		else
-		{
-			NPCPhrase_cb (SCOUT_HELLO0, &SelectAlienZOQ);
-			NPCPhrase_cb (SCOUT_HELLO1, &SelectAlienPIK);
-			NPCPhrase_cb (SCOUT_HELLO2, &SelectAlienZOQ);
-			NPCPhrase_cb (SCOUT_HELLO3, &SelectAlienPIK);
-		}
-
-		ZFPTalkSegue ((COUNT)~0);
-
-		AquaintZoqFot (0);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_ret_supplied.ogg",
+				"Welcome back to the warm side of the frost, Captain. Your reactor fuel still has green moss sprouting across every lower dome, and our Whisper-Skiffs keep quiet watch along your flank.");
 	}
 	else
 	{
-		if (GET_GAME_STATE (ZOQFOT_DISTRESS))
-		{
-#define MAX_ZFP_SHIPS DIF_CASE (4, 4, 2)
-			NPCPhrase_cb (THANKS_FOR_RESCUE0, &SelectAlienZOQ);
-			NPCPhrase_cb (THANKS_FOR_RESCUE1, &SelectAlienPIK);
-			NPCPhrase_cb (THANKS_FOR_RESCUE2, &SelectAlienZOQ);
-			NPCPhrase_cb (THANKS_FOR_RESCUE3, &SelectAlienPIK);
-			NPCPhrase_cb (THANKS_FOR_RESCUE4, &SelectAlienZOQ);
-			NPCPhrase_cb (THANKS_FOR_RESCUE5, &SelectAlienPIK);
-			NPCPhrase_cb (THANKS_FOR_RESCUE6, &SelectAlienZOQ);
-			NPCPhrase_cb (THANKS_FOR_RESCUE7, &SelectAlienPIK);
-			NPCPhrase_cb (THANKS_FOR_RESCUE8, &SelectAlienZOQ);
-			NPCPhrase_cb (THANKS_FOR_RESCUE9, &SelectAlienPIK);
-			NPCPhrase_cb (THANKS_FOR_RESCUE10, &SelectAlienZOQ);
-			NPCPhrase_cb (THANKS_FOR_RESCUE11, &SelectAlienPIK);
-			ZFPTalkSegue ((COUNT)~0);
-
-			SET_GAME_STATE (ZOQFOT_DISTRESS, 0);
-			AddEscortShips (ZOQFOTPIK_SHIP, MAX_ZFP_SHIPS);
-		}
-		else
-		{
-			NumVisits = GET_GAME_STATE (ZOQFOT_HOME_VISITS);
-			if (CheckAlliance (ZOQFOTPIK_SHIP) != GOOD_GUY)
-			{
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_10, &SelectAlienZOQ);
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_11, &SelectAlienPIK);
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_12, &SelectAlienZOQ);
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_13, &SelectAlienPIK);
-						break;
-					case 1:
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_20, &SelectAlienZOQ);
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_21, &SelectAlienPIK);
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_22, &SelectAlienZOQ);
-						NPCPhrase_cb (NEUTRAL_HOME_HELLO_23, &SelectAlienPIK);
-						--NumVisits;
-						break;
-				}
-				ZFPTalkSegue ((COUNT)~0);
-			}
-			else
-			{
-				switch (NumVisits++)
-				{
-					case 0:
-						NPCPhrase_cb (ALLIED_HOME_HELLO_10, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_11, &SelectAlienPIK);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_12, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_13, &SelectAlienPIK);
-						ZFPTalkSegue ((COUNT)~0);
-						break;
-					case 1:
-						NPCPhrase_cb (ALLIED_HOME_HELLO_20, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_21, &SelectAlienPIK);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_22, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_23, &SelectAlienPIK);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_24, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_25, &SelectAlienPIK);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_26, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_27, &SelectAlienPIK);
-						ZFPTalkSegue ((COUNT)~0);
-						break;
-					case 2:
-						NPCPhrase_cb (ALLIED_HOME_HELLO_30, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_31, &SelectAlienPIK);
-						ZFPTalkSegue ((COUNT)~0);
-						break;
-					case 3:
-						NPCPhrase_cb (ALLIED_HOME_HELLO_40, &SelectAlienZOQ);
-						NPCPhrase_cb (ALLIED_HOME_HELLO_41, &SelectAlienPIK);
-						ZFPTalkSegue ((COUNT)~0);
-						--NumVisits;
-						break;
-				}
-			}
-			SET_GAME_STATE (ZOQFOT_HOME_VISITS, NumVisits);
-		}
-
-		ZoqFotHome (0);
+		PD15_SpeakTrack ("addons/pale-door-voices/base/comm/pd20/mara_ret_hidden.ogg",
+				"Softly met again, quiet friend. Because you scrubbed our bearings from the open lanes, not a single Void-Shard or salvage raider has disturbed our children's sleep.");
 	}
+
+	MaraMainMenu ((RESPONSE_REF)0);
 }
 
 static COUNT
@@ -939,36 +315,21 @@ uninit_zoqfot (void)
 static void
 post_zoqfot_enc (void)
 {
-	// nothing defined so far
 }
 
 LOCDATA*
 init_zoqfot_comm (void)
 {
-	LOCDATA *retval;
-
 	zoqfot_desc.init_encounter_func = Intro;
 	zoqfot_desc.post_encounter_func = post_zoqfot_enc;
 	zoqfot_desc.uninit_encounter_func = uninit_zoqfot;
 
 	luaUqm_comm_init (NULL, NULL_RESOURCE);
-			// Initialise Lua for string interpolation. This will be
-			// generalised in the future.
 
-	zoqfot_desc.AlienTextWidth = (SIS_TEXT_WIDTH >> 1) - TEXT_X_OFFS;
+	zoqfot_desc.AlienTextBaseline.x = TEXT_X_OFFS + (SIS_TEXT_WIDTH >> 1);
+	zoqfot_desc.AlienTextBaseline.y = 0;
+	zoqfot_desc.AlienTextWidth = SIS_TEXT_WIDTH - RES_SCALE (16);
 
-	if (CheckAlliance (ZOQFOTPIK_SHIP) == GOOD_GUY
-			|| LOBYTE (GLOBAL (CurrentActivity)) == WON_LAST_BATTLE)
-	{
-		setSegue (Segue_peace);
-	}
-	else
-	{
-		setSegue (Segue_hostile);
-	}
-	
-	retval = &zoqfot_desc;
-
-	return (retval);
+	setSegue (Segue_peace);
+	return (&zoqfot_desc);
 }
-

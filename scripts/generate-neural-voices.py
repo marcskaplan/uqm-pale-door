@@ -106,9 +106,9 @@ VOICE_CAST = {
     },
     "syreen": {
         "label": "Chief Vance (Androsynth Echoes)",
-        "voice": "en-US-AriaNeural",
-        "rate": "+2%",
-        "pitch": "-4Hz",
+        "voice": "en-US-EricNeural",
+        "rate": "+0%",
+        "pitch": "-6Hz",
         "af": "highpass=f=160,lowpass=f=5000,aecho=0.88:0.5:20:0.14,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
     },
     "chmmr": {
@@ -173,6 +173,41 @@ VOICE_CAST = {
         "rate": "-12%",
         "pitch": "-24Hz",
         "af": "bass=g=5.5:f=120,treble=g=2.0:f=3200,chorus=0.68:0.88:44|76:0.38|0.30:0.22|0.28:1.8|2.2,aecho=0.84:0.82:85|170:0.34|0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "zoqfotpik": {
+        "label": "Hearth-Elder Mara (The Hollowed)",
+        "voice": "en-GB-SoniaNeural",
+        "rate": "-9%",
+        "pitch": "-5Hz",
+        "af": "highpass=f=110,lowpass=f=5200,aecho=0.88:0.65:38:0.18,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.93",
+    },
+    "thraddash": {
+        "label": "Salvage Captain Rask (Kesh Salvage Clans)",
+        "voice": "en-AU-WilliamNeural",
+        "rate": "+7%",
+        "pitch": "+3Hz",
+        "af": "highpass=f=170,lowpass=f=4800,equalizer=f=2400:width_type=q:w=1.3:g=2.5,aecho=0.88:0.55:24:0.14,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "ilwrath": {
+        "label": "Exile Master Vex (Bellwrights' Exiles)",
+        "voice": "en-GB-ThomasNeural",
+        "rate": "-10%",
+        "pitch": "-16Hz",
+        "af": "bass=g=4.0:f=135,flanger=delay=4.5:depth=1.5:regen=20:speed=0.5,aecho=0.84:0.78:62|124:0.26|0.13,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
+    },
+    "yehat": {
+        "label": "Magistrate Vero (The Undertow Court)",
+        "voice": "en-GB-LibbyNeural",
+        "rate": "-3%",
+        "pitch": "+5Hz",
+        "af": "highpass=f=125,chorus=0.74:0.86:26|46:0.28|0.20:0.30|0.38:1.5|1.8,aecho=0.84:0.74:54|108:0.24|0.12,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.93",
+    },
+    "shofixti": {
+        "label": "The Mirror Captain (Phase-Silver Bridge)",
+        "voice": "en-US-BrianNeural",
+        "rate": "-5%",
+        "pitch": "-6Hz",
+        "af": "highpass=f=135,lowpass=f=5400,flanger=delay=3.2:depth=1.2:regen=18:speed=0.7,aecho=0.86:0.68:36|72:0.20|0.10,dynaudnorm=f=120:g=9:m=6,alimiter=limit=0.94",
     },
 }
 
@@ -467,7 +502,9 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
     for race in races:
         txt_path = COMM_SRC_DIR / race / f"{race}.txt"
         if not txt_path.exists():
-            raise FileNotFoundError(f"Missing dialogue file: {txt_path}")
+            if races_filter:
+                raise FileNotFoundError(f"Missing dialogue file: {txt_path}")
+            continue
         raw = txt_path.read_text(encoding="utf-8")
         entries = []
         for m in TAG_RE.finditer(raw):
@@ -481,9 +518,9 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
                 unique_clips.append((race, tag, clip, body))
         race_entries[race] = entries
 
-    # Also synthesize ALL Pale Drift v0.27 interactive clips (Gossip, Krell Rumor Market,
-    # The Tally Q&A/Audits, Spathi Mirror Clue, & Hushed Spore-Heart) into base/comm/pd15/!
+    # Also synthesize ALL Pale Drift v0.27+ interactive clips into base/comm/pd15/ and base/comm/pd20/!
     pd15_clips: list[tuple[str, str, str]] = []  # (voice_race, clip_filename, text)
+    pd20_clips: list[tuple[str, str, str]] = []  # (voice_race, clip_filename, text)
     if not races_filter:
         sys.path.insert(0, str(ROOT / "scripts"))
         from story import world_depth_data as wd
@@ -562,14 +599,26 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         for voice_race, cname, ctxt in w19.PD19_INTERACTIVE_CLIPS:
             pd15_clips.append((voice_race, cname, ctxt))
 
+        # Pale Drift v0.32: 5 full new voiced comm drivers (Mara, Rask, Vex, Vero, Mirror Bridge) + Summit/Two-Bells!
+        from story import wave20_v032_living_frontier as w20
+        for voice_race, cname, ctxt in w20.PD20_PD15_UPDATES:
+            pd15_clips.append((voice_race, cname, ctxt))
+        pd20_clips = list(w20.PD20_INTERACTIVE_CLIPS)
+
+        # Pale Drift v0.33: 14-Hub Drift Barter Network & 11 Faction-Exclusive Precursor Schematics!
+        from story import wave21_v033_barter as w21
+        pd21_clips = list(w21.PD21_INTERACTIVE_CLIPS)
+
         # Deduplicate by clip filename so newer wave overrides cleanly supersede earlier waves!
         pd15_by_name = {cname: (vr, cname, ctxt) for vr, cname, ctxt in pd15_clips}
         pd15_clips = list(pd15_by_name.values())
+    else:
+        pd21_clips = []
 
-    total_clips = len(unique_clips) + len(pd15_clips)
+    total_clips = len(unique_clips) + len(pd15_clips) + len(pd20_clips) + len(pd21_clips)
     print(
-        f"Synthesizing Neural AI Voices for {len(races)} Pale Drift factions "
-        f"({len(unique_clips)} comm + {len(pd15_clips)} interactive = {total_clips} clips, concurrency={concurrency})...",
+        f"Synthesizing Neural AI Voices for {len(VOICE_CAST)} Pale Drift voices "
+        f"({len(unique_clips)} comm + {len(pd15_clips)} pd15 + {len(pd20_clips)} pd20 + {len(pd21_clips)} pd21 = {total_clips} clips, concurrency={concurrency})...",
         flush=True,
     )
     sem = asyncio.Semaphore(concurrency)
@@ -592,10 +641,28 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
         meta_path = CACHE_DIR / "pd15" / f"{clip}.json"
         await synth_one_clip(sem, f"pd15/{voice_race}", clip, spoken, spec, out_ogg, meta_path, stats)
 
+    async def run_pd20_clip(voice_race, clip, body):
+        spec = VOICE_CAST[voice_race]
+        spoken = clean_text_for_tts(body, voice_race)
+        out_ogg = CACHE_DIR / "pd20" / clip
+        meta_path = CACHE_DIR / "pd20" / f"{clip}.json"
+        await synth_one_clip(sem, f"pd20/{voice_race}", clip, spoken, spec, out_ogg, meta_path, stats)
+
+    async def run_pd21_clip(voice_race, clip, body):
+        spec = VOICE_CAST[voice_race]
+        spoken = clean_text_for_tts(body, voice_race)
+        out_ogg = CACHE_DIR / "pd21" / clip
+        meta_path = CACHE_DIR / "pd21" / f"{clip}.json"
+        await synth_one_clip(sem, f"pd21/{voice_race}", clip, spoken, spec, out_ogg, meta_path, stats)
+
     for race, tag, clip, body in unique_clips:
         tasks.append(asyncio.create_task(run_clip(race, tag, clip, body)))
     for voice_race, clip, body in pd15_clips:
         tasks.append(asyncio.create_task(run_pd15_clip(voice_race, clip, body)))
+    for voice_race, clip, body in pd20_clips:
+        tasks.append(asyncio.create_task(run_pd20_clip(voice_race, clip, body)))
+    for voice_race, clip, body in pd21_clips:
+        tasks.append(asyncio.create_task(run_pd21_clip(voice_race, clip, body)))
 
     await asyncio.gather(*tasks)
 
@@ -608,7 +675,7 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
 
     # Generate exact .ts subtitle sync files + pale-door-voices.rmp + pack .uqm!
     rmp_lines = [
-        "# Beyond the Pale Door 5.0 — Neural AI Spoken Voice Pack (17 Factions + PD15 Interactive)",
+        "# Beyond the Pale Door v0.33 — Neural AI Spoken Voice Pack (22 Voice Actors + PD15/PD20/PD21 Interactive)",
         "# Maps every Pale Drift dialogue tree to its bespoke neural OGG voice clips & .ts timestamps",
         "",
     ]
@@ -666,11 +733,29 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
                 f"addons/pale-door-voices/base/comm/{race}/{race}.ts"
             )
 
-        # Pack all PD15 interactive voice clips (Gossip, Krell Rumors, Tally, Spathi Mirror, Hushed Spore-Heart)
+        # Pack all PD15 interactive voice clips
         for _vr, clip, _body in pd15_clips:
             ogg_path = CACHE_DIR / "pd15" / clip
             assert ogg_path.exists(), f"Missing synthesized PD15 OGG: {ogg_path}"
             ogg_arc = f"pale-door-voices/base/comm/pd15/{clip}"
+            zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
+            ogg_count += 1
+            ogg_bytes += ogg_path.stat().st_size
+
+        # Pack all PD20 (v0.32 Living Frontier & Undertow) interactive voice clips
+        for _vr, clip, _body in pd20_clips:
+            ogg_path = CACHE_DIR / "pd20" / clip
+            assert ogg_path.exists(), f"Missing synthesized PD20 OGG: {ogg_path}"
+            ogg_arc = f"pale-door-voices/base/comm/pd20/{clip}"
+            zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
+            ogg_count += 1
+            ogg_bytes += ogg_path.stat().st_size
+
+        # Pack all PD21 (v0.33 Drift Barter Network & Faction-Exclusive Tech) interactive voice clips
+        for _vr, clip, _body in pd21_clips:
+            ogg_path = CACHE_DIR / "pd21" / clip
+            assert ogg_path.exists(), f"Missing synthesized PD21 OGG: {ogg_path}"
+            ogg_arc = f"pale-door-voices/base/comm/pd21/{clip}"
             zout.write(ogg_path, ogg_arc, compress_type=zipfile.ZIP_STORED)
             ogg_count += 1
             ogg_bytes += ogg_path.stat().st_size
@@ -686,7 +771,7 @@ async def build_all_voices(races_filter: list[str] | None, concurrency: int):
     size_mb = OUT_UQM.stat().st_size / (1024.0 * 1024.0)
     print(
         f"[OK] Built {OUT_UQM.relative_to(ROOT)} "
-        f"({ogg_count} OGG clips across {len(races)} races + {len(pd15_clips)} interactive clips, {size_mb:.2f} MB)!"
+        f"({ogg_count} OGG clips across {len(VOICE_CAST)} voices, {size_mb:.2f} MB)!"
     )
 
 

@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 #include "uqm/gameev.h"
@@ -619,6 +620,7 @@ NormalSyreen (RESPONSE_REF R)
 		if (i != LastStack && pStr[i])
 			Response (pStr[i], NormalSyreen);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_VANCE, NormalSyreen);
 	PD15_OfferGossip (PD15_FAC_SYREEN, NormalSyreen);
 	Response (bye, FriendlyExit);
 }
@@ -709,6 +711,7 @@ PlanAmbush (RESPONSE_REF R)
 	{
 		Response (whats_my_reward, Foreplay);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_VANCE, PlanAmbush);
 	PD15_OfferGossip (PD15_FAC_SYREEN, PlanAmbush);
 	Response (bye_after_vault, FriendlyExit);
 }
@@ -735,6 +738,7 @@ SyreenVault (RESPONSE_REF R)
 	{
 		Response (vault_hint, SyreenVault);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_VANCE, SyreenVault);
 	PD15_OfferGossip (PD15_FAC_SYREEN, SyreenVault);
 	Response (bye_before_vault, FriendlyExit);
 }

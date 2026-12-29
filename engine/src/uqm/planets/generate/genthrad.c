@@ -111,9 +111,7 @@ GenerateThraddash_generateOrbital (SOLARSYS_STATE *solarSys,
 	if (matchWorld (solarSys, world, MATCH_PBYTE, MATCH_PLANET))
 	{
 		if (StartSphereTracking (THRADDASH_SHIP)
-				&& (CurStarDescPtr->Index == THRADD_DEFINED
-				|| (!GET_GAME_STATE (HELIX_UNPROTECTED)
-				&& (BYTE)(GET_GAME_STATE (THRADD_MISSION) - 1) >= 3)))
+				&& CurStarDescPtr->Index == THRADD_DEFINED)
 		{
 			NotifyOthers (THRADDASH_SHIP, IPNL_ALL_CLEAR);
 			PutGroupInfo (GROUPS_RANDOM, GROUP_SAVE_IP);
@@ -124,14 +122,7 @@ GenerateThraddash_generateOrbital (SOLARSYS_STATE *solarSys,
 					INFINITE_FLEET);
 
 			GLOBAL (CurrentActivity) |= START_INTERPLANETARY;
-			if (CurStarDescPtr->Index == THRADD_DEFINED)
-			{
-				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
-			}
-			else
-			{
-				SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 6);
-			}
+			SET_GAME_STATE (GLOBAL_FLAGS_AND_DATA, 1 << 7);
 			InitCommunication (THRADD_CONVERSATION);
 
 			if (GLOBAL (CurrentActivity) & (CHECK_ABORT | CHECK_LOAD))
@@ -140,22 +131,9 @@ GenerateThraddash_generateOrbital (SOLARSYS_STATE *solarSys,
 			GLOBAL (CurrentActivity) &= ~START_INTERPLANETARY;
 			ReinitQueue (&GLOBAL (npc_built_ship_q));
 			GetGroupInfo (GROUPS_RANDOM, GROUP_LOAD_IP);
-
-			if (CurStarDescPtr->Index == THRADD_DEFINED
-					|| (!GET_GAME_STATE (HELIX_UNPROTECTED)
-					&& (BYTE)(GET_GAME_STATE (THRADD_MISSION) - 1) >= 3))
-				return true;
-
-			RepairSISBorder ();
-				// reachable if you're frendly with thraddsh and talk to
-				// them at helix world
+			return true;
 		}
-		else if (DIF_HARD
-					&& CurStarDescPtr->Index == AQUA_HELIX_DEFINED
-					&& !GET_GAME_STATE (HELIX_UNPROTECTED)
-					&& !(GET_GAME_STATE (HM_ENCOUNTERS)
-						& 1 << THRADDASH_ENCOUNTER)
-					&& StartSphereTracking (THRADDASH_SHIP))
+		else if (FALSE)
 		{
 			COUNT sum, i;
 

@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -468,6 +469,7 @@ OrzAllied (RESPONSE_REF R)
 		Response (whats_up_ally, OrzAllied);
 	if (PHRASE_ENABLED (more_about_you))
 		Response (more_about_you, OrzAllied);
+	PD21_OfferBarterMenu (PD21_HUB_ORZ, OrzAllied);
 	PD15_OfferGossip (PD15_FAC_ORZ, OrzAllied);
 	Response (bye_ally, ExitConversation);
 }
@@ -608,6 +610,7 @@ OrzNeutral (RESPONSE_REF R)
 		if (i != LastStack && pStr[i])
 			Response (pStr[i], OrzNeutral);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_ORZ, OrzNeutral);
 	PD15_OfferGossip (PD15_FAC_ORZ, OrzNeutral);
 	Response (bye_neutral, ExitConversation);
 }

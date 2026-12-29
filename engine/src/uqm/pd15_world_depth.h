@@ -50,7 +50,8 @@ extern void PD15_OfferGossip (PD15FactionId fac, RESPONSE_FUNC returnFunc);
 extern void PD15_AppendReactiveGreeting (PD15FactionId fac);
 
 /* Trader Krell's 12-Item Rumor Market (call in melnorm.c main menu) */
-extern void PD15_OfferKrellRumorMarket (RESPONSE_FUNC returnFunc);
+extern void PD15_OfferKrellRumorMarket (RESPONSE_FUNC returnFunc,
+		BOOLEAN (*spendCreditsFn) (int cost));
 
 /* 56 Authored Frontier Sites (5 Lore Trails + 36 One-Off POIs) & 14 Biome Reports */
 extern BOOLEAN PD15_HasFrontierSiteAtStar (int ux10, int uy10);
@@ -88,6 +89,9 @@ extern BOOLEAN PD15_FormatBiomeReport (const char *planetTypeName, char *buf, si
 #define PD15_KNOW_FIRST_HUSH  (1u << 16)
 #define PD15_KNOW_KESH        (1u << 17)
 #define PD15_KNOW_TALLY       (1u << 18)
+#define PD15_KNOW_HOLLOWED    (1u << 19)
+#define PD15_KNOW_EXILES      (1u << 20)
+#define PD15_KNOW_UNDERTOW    (1u << 21)
 
 extern unsigned int PD15_GetKnowledgeMask (void);
 extern void PD15_GrantKnowledge (unsigned int mask);

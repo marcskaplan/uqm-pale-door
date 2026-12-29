@@ -998,6 +998,9 @@ START_GAME_STATE
 	ADD_GAME_STATE (PD16_FLAGS, 32)
 	/* Pale Drift v0.28.1 Rift-Damaged Flagship Module Bays bitmask (16 bays, rev 13) */
 	ADD_GAME_STATE (PD16_DAMAGED_SLOTS, 16)
+	/* Pale Drift v0.33 Drift Barter Commodities & 11 Faction-Exclusive Precursor Schematics (rev 14) */
+	ADD_GAME_STATE (PD21_TRADE_INV, 32)
+	ADD_GAME_STATE (PD21_FACTION_TECH, 32)
 
 	/* end rev 5, MegaMod v0.8.4 */
 
@@ -1547,6 +1550,38 @@ extern void PD16_SetActiveTetherBossId (int id);
 #define PD16_IS_SLOT_DAMAGED(slot)  (((COUNT)(slot) < NUM_MODULE_SLOTS) && ((PD16_GET_DAMAGED_SLOTS () & (1u << (slot))) != 0u))
 #define PD16_REPAIR_SLOT(slot)      do { if ((COUNT)(slot) < NUM_MODULE_SLOTS) PD16_SET_DAMAGED_SLOTS (PD16_GET_DAMAGED_SLOTS () & ~(1u << (slot))); } while (0)
 extern int PD16_GetDamagedSlotCount (void);
+
+/* Pale Drift v0.32 ("The Living Frontier & The Undertow") — uses spare bits in PD16_FLAGS (21..31) & PD14_FLAGS (22..26) */
+#define PD20_EXILE_SHIFT            21u        /* 2 bits in PD16_FLAGS: 0=unmet, 1=fought, 2=clapper_given, 3=reconciled */
+#define PD20_EXILE_MASK             (3u << PD20_EXILE_SHIFT)
+#define PD20_EXILE_UNMET            0
+#define PD20_EXILE_FOUGHT           1
+#define PD20_EXILE_CLAPPER          2
+#define PD20_EXILE_RECONCILED       3
+
+#define PD20_UNDERTOW_SHIFT         23u        /* 2 bits in PD16_FLAGS: 0=unmet, 1=fought_won, 2=paid_easement, 3=charter_precedent */
+#define PD20_UNDERTOW_MASK          (3u << PD20_UNDERTOW_SHIFT)
+#define PD20_UNDERTOW_UNMET         0
+#define PD20_UNDERTOW_FOUGHT_WON    1
+#define PD20_UNDERTOW_PAID          2
+#define PD20_UNDERTOW_PRECEDENT     3
+
+#define PD20_UNDERTOW_SUBPOENA      (1u << 25) /* PD16_FLAGS: Recovered Undertow Subpoenaed Watch-Ledger on Order 44-Null */
+#define PD20_FIFTH_LAMP_CLAIM       (1u << 26) /* PD16_FLAGS: Claimed the Drowned Fifth Lamp in Under-Space (US 628.0 : 496.0) */
+#define PD20_GRAVEYARD_VISITED      (1u << 27) /* PD16_FLAGS: Visited The Amber Graveyard wreck in Under-Space (US 384.0 : 576.0) */
+#define PD20_MIRROR_TALK_LOOP1      (1u << 28) /* PD16_FLAGS: Completed Mirror Bridge Dialogue #1 ("What Broke Us in Loop One") */
+#define PD20_MIRROR_TALK_HEART      (1u << 29) /* PD16_FLAGS: Completed Mirror Bridge Dialogue #2 ("Last Watch Before the Heart") */
+#define PD20_MIDGAME_SURGE_SEEN     (1u << 30) /* PD16_FLAGS: Mid-Game Second Hush Surge event fired */
+#define PD20_LANTERN_SUMMIT_HELD    (1u << 31) /* PD16_FLAGS: Held Open-Lantern Coalition Summit with Caretaker Laleel */
+
+/* Spare bits in PD14_FLAGS (bits 22..26) */
+#define PD20_HOLLOWED_FIFTH_LAMP    (1u << 22) /* PD14_FLAGS: Hearth-Elder Mara revealed the Chiselled Fifth Lamp truth */
+#define PD20_KESH_CITATIONS_ASKED   (1u << 23) /* PD14_FLAGS: Discussed Captain Rask's 47 welded Tally plaques */
+#define PD20_PENITENT_CORDON        (1u << 24) /* PD14_FLAGS: Reunited Penitents & Taalo deployed Alpha Plumbline Cordon */
+#define PD20_TWO_BELLS_CHORD        (1u << 25) /* PD14_FLAGS: Cantor Sola & Exile Master Vex united High Chime + Dampening Clapper */
+#define PD20_FIFTH_LAMP_RETURNED    (1u << 26) /* PD14_FLAGS: Delivered Drowned Fifth Lamp core back to Hearth-Elder Mara */
+
+extern BOOLEAN PD20_CheckMidgameSurgeAndMirrorBeats (void);
 
 #if defined(__cplusplus)
 }

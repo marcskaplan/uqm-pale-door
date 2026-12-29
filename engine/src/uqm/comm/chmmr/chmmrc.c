@@ -18,6 +18,7 @@
 
 #include "../commall.h"
 #include "../../pd15_world_depth.h"
+#include "../../pd21_barter.h"
 #include "resinst.h"
 #include "strings.h"
 
@@ -524,6 +525,7 @@ ChmmrShielded (RESPONSE_REF R)
 	{
 		Response (need_advice, ChmmrAdvice);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_ARCHITECTS, ChmmrShielded);
 	PD15_OfferGossip (PD15_FAC_CHMMR, ChmmrShielded);
 	Response (bye_shielded, ExitConversation);
 }
@@ -555,6 +557,7 @@ AfterBomb (RESPONSE_REF R)
 		Response (whats_up_after_bomb, AfterBomb);
 	if (PHRASE_ENABLED (what_do_after_bomb))
 		Response (what_do_after_bomb, AfterBomb);
+	PD21_OfferBarterMenu (PD21_HUB_ARCHITECTS, AfterBomb);
 	PD15_OfferGossip (PD15_FAC_CHMMR, AfterBomb);
 	Response (bye_after_bomb, ExitConversation);
 }

@@ -28,6 +28,7 @@
 #include "uqm/planets/generate/gendefault.h"
 #include "uqm/lua/luacomm.h"
 #include "uqm/pd8_modules.h"
+#include "uqm/pd21_barter.h"
 
 
 static LOCDATA druuge_desc =
@@ -578,6 +579,7 @@ TradeWorld (RESPONSE_REF R)
 		Response (want_to_buy, Buy);
 	else
 		Response (want_to_buy, ExplainSlaveTrade);
+	PD21_OfferBarterMenu (PD21_HUB_KRAG, TradeWorld);
 	PD15_OfferGossip (PD15_FAC_DRUUGE, TradeWorld);
 	Response (bye, ExitConversation);
 }
@@ -644,6 +646,7 @@ Space (RESPONSE_REF R)
 	{
 		Response (whats_up_in_space, Space);
 	}
+	PD21_OfferBarterMenu (PD21_HUB_KRAG, Space);
 	PD15_OfferGossip (PD15_FAC_DRUUGE, Space);
 	Response (bye, ExitConversation);
 }

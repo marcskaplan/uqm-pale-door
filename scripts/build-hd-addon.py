@@ -66,6 +66,12 @@ HIGHRES_SLIDE_SOURCES: Dict[str, str] = {
     "base/cutscene/gameover/gameover-002.png": "cutscene-surrendered.jpg",
     "base/ui/newgame-000.png": "hero-pale-door.jpg",
     "base/ui/title.png": "hero-pale-door.jpg",
+    # v0.32 Master 16:9 paintings for crisp native 972x428 HD comm screens (frame 000 resting face)
+    "base/comm/zoqfotpik/zoqfotpik-000.png": "race-hollowed.jpg",
+    "base/comm/thraddash/thraddash-000.png": "race-kesh.jpg",
+    "base/comm/ilwrath/ilwrath-000.png": "race-exiles.jpg",
+    "base/comm/yehat/yehat-000.png": "race-undertow.jpg",
+    "base/comm/shofixti/shofixti-000.png": "race-mirror-bridge.jpg",
 }
 
 # Cutscene .ani packs loaded directly via ANI4X (not listed in pale-door.rmp)
@@ -83,6 +89,7 @@ HD_COMM_ALIASES = [
     ("comm.starbas.graphics", "GFXRES:addons/pale-door-hd/base/comm/commander/commander.ani"),
     ("comm.chmmr.red.graphics", "GFXRES:addons/pale-door-hd/base/comm/chmmr/chmmr.ani"),
     ("comm.orz.angry.graphics", "GFXRES:addons/pale-door-hd/base/comm/orz/orz.ani"),
+    ("comm.shofixti.alt.graphics", "GFXRES:addons/pale-door-hd/base/comm/shofixti/shofixti.ani"),
 ]
 
 

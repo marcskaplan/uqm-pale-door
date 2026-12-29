@@ -1,30 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Generate a comprehensive 1280x720 @ 24fps walkthrough & visual QA showcase video
-for UQM: Beyond the Pale Door directly from live repository assets.
+for UQM: Beyond the Pale Door (v0.32 — The Living Frontier & The Undertow)
+directly from live repository assets.
 
 Automatically pulls:
 - Current packVersion & metadata from public/addons.json
 - Current RMP override count from addon-src/pale-door/pale-door.rmp
-- Bespoke dialogue & planetary discovery log counts from scripts/story/
-- Live 16-angle ship hulls, weapon/special projectiles, Super Melee icons, and
-  custom animated 55x30 combat captains from addon-src/pale-door/base/ships/
-- All 15 custom painted faction portraits from public/img/
-
-Scenes (~116s total):
-  1. Title Card (live build stats)
-  2. Full 15-Faction Cast Gallery (Waves 1 & 2)
-  3. 10-Ship Rework Hangar (spinning hulls + animated 55x30 captains + melee icons)
-  4. Live 2x2 Combat & Weapons Demo (actual reworked projectiles + captain sync)
-  5. Act I: Lantern Sanctuary & Scout Clench (StarMap + Wave 1 Q&A)
-  6. Trader Krell & Eleventh Rainbow World (StarMap + Wave 1 Intel)
-  7. Anchors 1-2: Arilou Watchers, Orz & Stillness Ward
-  8. Anchor 3: Archivist Vance & Faraday Chamber Zero
-  9. Anchor 4: Mycelids, Korrak & Veshari Great Chime
- 10. Planetary Discovery Black-Box Archive (6 rewritten ruin logs from 33/33)
- 11. Story Wave 2 Spotlight: Echo Translator, Static Cultists & Relay Drones
- 12. Finale & Game Over Preview: Stillness Mirror Archive + The Pale Silence
- 13. Closing Card
+- Bespoke dialogue, voice clip & planetary discovery log counts from scripts/story/
+- All 14 custom 16-angle ship hulls, weapon/special projectiles, Super Melee icons,
+  and animated 55x30 combat captains from addon-src/pale-door/base/ships/
+- All 22 custom painted faction & character portraits from public/img/
 
 Requires: Pillow (PIL) and ffmpeg on PATH.
 """
@@ -36,6 +22,7 @@ import math
 import subprocess
 import sys
 import textwrap
+import zipfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -44,11 +31,11 @@ IMG_DIR = ROOT / "public" / "img"
 SHIPS_DIR = ROOT / "addon-src" / "pale-door" / "base" / "ships"
 RMP_PATH = ROOT / "addon-src" / "pale-door" / "pale-door.rmp"
 ADDONS_JSON = ROOT / "public" / "addons.json"
+VOICES_UQM = ROOT / "public" / "assets" / "pale-door-voices.uqm"
 
 W, H = 1280, 720
 FPS = 24
 
-# Palette matching the Pale Door tactical HUD aesthetic
 BG_DEEP = (7, 13, 21)
 PANEL_BG = (11, 20, 31)
 PANEL_ALT = (14, 26, 39)
@@ -65,49 +52,65 @@ TEXT_MAIN = (228, 240, 248)
 TEXT_MUTED = (144, 176, 196)
 
 FLEET_SHIPS = [
-    ("kohrah",   "marauder",    "buzzsaw",   "gas",       "Void-Shard",         "Void-disk + plasma burst"),
-    ("urquan",   "dreadnought", "fusion",    "fighter",   "Penitent Anchorite", "Twin plasma + 3-drone pods"),
-    ("utwig",    "jugger",      "lance",     None,        "Veshari Resonator",  "Fast harmonic lances + shield"),
-    ("druuge",   "mauler",      "cannon",    None,        "Korrak Dredger",     "Slag cannon + 3x shrapnel"),
-    ("supox",    "blade",       "glob",      None,        "Mycelid Spore-Pod",  "Twin parallel spore volleys"),
-    ("syreen",   "penetrator",  "dagger",    None,        "Androsynth Echo",    "Twin stilettos + echo call"),
-    ("chmmr",    "avatar",      "satellite", None,        "Architect Conduit",  "Diamond laser + 4 satellites"),
-    ("orz",      "nemesis",     "howitzer",  None,        "Orz Nemesis",        "Twin-barrel turret + marines"),
-    ("spathi",   "eluder",      "missile",   "butt",      "Clench Eluder",      "Twin blasters + 2x rear torps"),
-    ("melnorme", "trader",      "pumpup",    "confuse",   "Trader Krell",       "Rapid plasma pump + EMP"),
+    ("kohrah",    "marauder",    "buzzsaw", "gas",       "Void-Shard",         "Void-disk + hush burst"),
+    ("urquan",    "dreadnought", "fusion",  "fighter",   "Penitent Anchorite", "Twin plasma + 3-drone pods"),
+    ("utwig",     "jugger",      "lance",   None,        "Veshari Resonator",  "Harmonic lances + shield"),
+    ("druuge",    "mauler",      "cannon",  None,        "Korrak Dredger",     "Slag cannon + 3x shrapnel"),
+    ("supox",     "blade",       "glob",    None,        "Mycelid Spore-Pod",  "Twin spore volleys + dodge"),
+    ("syreen",    "penetrator",  "dagger",  None,        "Androsynth Echo",    "Phase stilettos + echo call"),
+    ("chmmr",     "avatar",      "satellite", None,      "Architect Conduit",  "Prism beam + 4 satellites"),
+    ("orz",       "nemesis",     "howitzer", None,       "Orz Nemesis",        "Rotating turret + boarders"),
+    ("spathi",    "eluder",      "missile", "butt",      "Spathi Eluder",      "Blaster + 2x rear torpedoes"),
+    ("melnorme",  "trader",      "pumpup",  "confuse",   "Melnorme Bridge",    "Charge plasma + EMP spin"),
+    ("zoqfotpik", "stinger",     "spit",    "proboscis", "Whisper-Skiff",      "NEW v0.32 • Stealth dart + lash"),
+    ("thraddash", "torch",       "horn",    "napalm",    "Torch-Cutter",       "NEW v0.32 • Plasma cutter + wake"),
+    ("ilwrath",   "avenger",     "fire",    None,        "Null-Chime Skiff",   "NEW v0.32 • Phase cloak + chime"),
+    ("yehat",     "terminator",  "missile", "shield",    "Arbiter Galleon",    "NEW v0.32 • Twin pulse + aegis"),
 ]
 
-CAST_15 = [
-    ("laleel",          "Caretaker Laleel",  "Lantern Hub • W1"),
-    ("arilou",          "Arilou Watchers",   "QuasiSpace Key"),
-    ("krell",           "Trader Krell",      "Intel & Tech • W1"),
-    ("clench",          "Scout Clench",      "Quiet Rim • W1"),
-    ("orz",             "Orz Unmasked",      "Smiling Reef"),
-    ("androsynth",      "Archivist Vance",   "Faraday Zero • W1"),
-    ("mycelid",         "Mycelid Chorus",    "Spore Archivists"),
-    ("korrak",          "Korrak Syndicate",  "Slag & Chime"),
-    ("veshari",         "The Veshari",       "Great Chime"),
-    ("architect",       "Lattice Architects","Harmonic Forge"),
-    ("penitent",        "Iron Penitents",   "3rd Doctrine • W1"),
-    ("stillness",       "The Stillness",     "Mirror Archive • W1"),
-    ("echo-translator", "Echo Translator",   "NEW ART • Wave 2"),
-    ("static-cultist",  "Static Cultists",   "NEW ART • Wave 2"),
-    ("relay-drone",     "Relay Drones",      "NEW ART • Wave 2"),
+CAST_ROLES = [
+    ("vanguard-damaged",   "Vindicator Flagship", "Custom-Named Hull"),
+    ("lantern-station",    "The Lantern",         "AY 51725 Sanctuary"),
+    ("laleel",             "Caretaker Laleel",    "Warden 04 • Summit"),
+    ("arilou",             "Arilou Watchers",     "Falayalaralfali (QS)"),
+    ("krell",              "Trader Krell",        "Deep-Rim Melnorme"),
+    ("clench",             "Scout Clench",        "Quiet Rim • Eluders"),
+    ("orz",                "The Orz",             "Orz Phase Key"),
+    ("androsynth",         "Chief Vance",         "Abyssal Siphon"),
+    ("mycelid",            "Mycelid Chorus",      "Rhyming Requiems"),
+    ("korrak",             "Factor Krag",         "Section 4 Bleed-Off"),
+    ("veshari",            "Cantor Sola",         "Bell-Spire • Core"),
+    ("architect",          "Lattice Architects",  "Non-Destructive Fuse"),
+    ("penitent",           "Warden Kael",         "20,000-Yr Cordon"),
+    ("stillness",          "The Stillness",       "Voice of Below"),
+    ("static-cultist",     "Null-Nine",           "White-Noise Lullaby"),
+    ("relay-drone",        "Tally-Keeper 09",     "Five-Lamp Auditor"),
+    ("taalo-korrath",      "Korrath (Taalo)",     "Resonance Stone"),
+    ("precursor-vaelorr",  "Archon Vael-Orr",     "Last Precursor"),
+    ("race-hollowed",      "Elder Mara",          "NEW v0.32 • Hollowed"),
+    ("race-kesh",          "Captain Rask",        "NEW v0.32 • Kesh Clans"),
+    ("race-exiles",        "Master Vex",          "NEW v0.32 • Exiles"),
+    ("race-undertow",      "Magistrate Vero",     "NEW v0.32 • Undertow"),
+    ("race-mirror-bridge", "Mirror Captain",      "NEW v0.32 • Bridge Link"),
+    ("ending-precursor",   "Precursor Accord",    "4 Earned Endings"),
 ]
 
 STARS = {
-    "Lantern":     (0.54, 0.56, CYAN,   "Lantern Prime"),
-    "Krell":       (0.68, 0.44, GOLD,   "Krell Bridge"),
-    "Arilou":      (0.30, 0.34, CYAN,   "Pale Door / QS"),
-    "Penitent":    (0.75, 0.25, AMBER,  "Anchor Core"),
-    "Orz":         (0.62, 0.75, PURPLE, "Smiling Reef"),
-    "Vance":       (0.24, 0.66, GREEN,  "Echo Vault"),
-    "Vault":       (0.18, 0.48, AMBER,  "Stabilizer Vault"),
-    "Mycelid":     (0.78, 0.66, GREEN,  "Mycelid Chorus"),
-    "Korrak":      (0.84, 0.50, AMBER,  "Korrak Prime"),
-    "Veshari":     (0.42, 0.80, GOLD,   "Veshari Spire"),
-    "Architect":   (0.45, 0.24, CYAN,   "Lattice Forge"),
-    "Threshold":   (0.32, 0.52, PINK,   "THE THRESHOLD"),
+    "Lantern":    (0.52, 0.88, CYAN,   "Lantern (503.9:37.3)"),
+    "Krell":      (0.49, 0.92, GOLD,   "Alpha Braidstar"),
+    "Hollowed":   (0.22, 0.64, GREEN,  "Theta Lanthorn"),
+    "Exiles":     (0.08, 0.50, PURPLE, "Epsilon Silverwing"),
+    "Kesh":       (0.50, 0.25, AMBER,  "Epsilon Shifting"),
+    "Taalo":      (0.19, 0.89, CYAN,   "Eta Ephemeris"),
+    "Orz":        (0.24, 0.84, PURPLE, "Alpha Ephemeris"),
+    "Vance":      (0.11, 0.72, GREEN,  "Threshold Key"),
+    "Krag":       (0.38, 0.70, AMBER,  "Beta Smiling Reef"),
+    "Cunning":    (0.58, 0.50, GREEN,  "Cunning"),
+    "Veshari":    (0.64, 0.55, GOLD,   "Eta Longreach"),
+    "Architect":  (0.74, 0.50, CYAN,   "Delta Lattice"),
+    "Static":     (0.88, 0.60, AMBER,  "Beta Shoalstar"),
+    "Mirror":     (0.16, 0.42, PINK,   "Alpha Plumbline"),
+    "UnderSpace": (0.50, 0.36, PINK,   "11-Node Under-Space"),
 }
 
 
@@ -119,8 +122,8 @@ def load_font(name, size):
 
 
 FONTS = {
-    "hero_title": load_font("DejaVuSans-Bold.ttf", 48),
-    "hero_sub":   load_font("DejaVuSans.ttf", 20),
+    "hero_title": load_font("DejaVuSans-Bold.ttf", 46),
+    "hero_sub":   load_font("DejaVuSans.ttf", 19),
     "hero_tag":   load_font("DejaVuSansMono-Bold.ttf", 14),
     "hdr":        load_font("DejaVuSans-Bold.ttf", 16),
     "pill":       load_font("DejaVuSansMono-Bold.ttf", 11),
@@ -128,14 +131,14 @@ FONTS = {
     "speaker":    load_font("DejaVuSans-Bold.ttf", 15),
     "body":       load_font("DejaVuSans.ttf", 14),
     "mono":       load_font("DejaVuSansMono.ttf", 12),
-    "tiny":       load_font("DejaVuSansMono.ttf", 11),
-    "ship_name":  load_font("DejaVuSans-Bold.ttf", 13),
+    "tiny":       load_font("DejaVuSansMono.ttf", 10),
+    "ship_name":  load_font("DejaVuSans-Bold.ttf", 12),
 }
 
 
 def collect_repo_stats():
     addons = json.loads(ADDONS_JSON.read_text(encoding="utf-8"))
-    pack_ver = addons.get("paleDoorPack", {}).get("packVersion", 1)
+    pack_ver = addons.get("paleDoorPack", {}).get("packVersion", 52)
     rmp_count = 0
     if RMP_PATH.exists():
         for line in RMP_PATH.read_text(encoding="utf-8").splitlines():
@@ -143,20 +146,24 @@ def collect_repo_stats():
             if s and not s.startswith("#") and "=" in s:
                 rmp_count += 1
 
+    voice_clips = 1807
+    if VOICES_UQM.exists():
+        with zipfile.ZipFile(VOICES_UQM, "r") as zf:
+            voice_clips = sum(1 for n in zf.namelist() if n.endswith(".ogg"))
+
     sys.path.insert(0, str(ROOT / "scripts"))
-    from story import world, hub_dialogues, faction_dialogues
+    from story import world
     lander_count = len(world.LANDER_TEXT_OVERRIDES)
-    bespoke_total = 0
-    for dict_name in faction_dialogues.DIALOGUE_OVERRIDE_MAP.values():
-        mod = hub_dialogues if hasattr(hub_dialogues, dict_name) else faction_dialogues
-        bespoke_total += len(getattr(mod, dict_name))
 
     return {
+        "release": "v0.32",
         "pack_version": pack_ver,
         "rmp_count": rmp_count,
         "lander_count": lander_count,
-        "bespoke_total": bespoke_total,
+        "voice_clips": voice_clips,
+        "voice_roles": 24,
         "ship_count": len(FLEET_SHIPS),
+        "us_nodes": 11,
     }
 
 
@@ -240,7 +247,7 @@ def draw_header_bar(draw, title, active_idx):
     draw.line([(0, 46), (W, 46)], fill=BORDER_TEAL, width=1)
     draw.text((22, 14), title, font=FONTS["hdr"], fill=CYAN)
 
-    pills = ["CAST", "FLEET", "COMBAT", "STORY W1", "RUINS", "WAVE 2", "FINALE"]
+    pills = ["24 ROLES", "14 SHIPS", "COMBAT", "CAMPAIGN", "FRONTIER", "UNDER-SPACE", "4 ENDINGS"]
     px = W - 18
     for idx in range(len(pills) - 1, -1, -1):
         label = pills[idx]
@@ -256,23 +263,23 @@ def draw_header_bar(draw, title, active_idx):
         px -= 5
 
 
-def draw_bottom_anchor_bar(draw, completed_anchors, status_note):
+def draw_bottom_progress_bar(draw, completed_stages, status_note):
     y0 = H - 56
     draw.rectangle([0, y0, W, H], fill=(9, 17, 27))
     draw.line([(0, y0), (W, y0)], fill=BORDER_TEAL, width=1)
-    draw.text((22, y0 + 20), "FIVE HARMONIC ANCHORS", font=FONTS["label"], fill=TEXT_MUTED)
+    draw.text((22, y0 + 20), "PALE DRIFT ARC", font=FONTS["label"], fill=TEXT_MUTED)
 
-    anchors = [
-        "1. Pale Door Key",
-        "2. Stillness Ward",
-        "3. Stabilizer Vault",
-        "4. Great Chime",
-        "5. Harmonic Core",
+    stages = [
+        "1. Lantern AY 51725",
+        "2. Siphon & Lullaby",
+        "3. Living Frontier",
+        "4. Taalo & Mirror",
+        "5. Under-Space Heart",
     ]
-    x = 206
-    for i, label in enumerate(anchors):
-        lit = (i + 1) <= completed_anchors
-        tw = 158
+    x = 166
+    for i, label in enumerate(stages):
+        lit = (i + 1) <= completed_stages
+        tw = 166
         fill = (16, 56, 52) if lit else (13, 22, 34)
         outline = GREEN if lit else BORDER_TEAL
         tcol = GREEN if lit else TEXT_MUTED
@@ -289,8 +296,8 @@ def draw_starmap_panel(img, draw, box, still_radius, route_keys, progress, highl
     x0, y0, x1, y1 = box
     mw, mh = x1 - x0, y1 - y0
     draw_rounded_box(draw, box, fill=PANEL_BG, outline=BORDER_TEAL, width=1, radius=6)
-    draw.text((x0 + 14, y0 + 10), "PALE DRIFT STARMAP", font=FONTS["label"], fill=CYAN_DIM)
-    draw.text((x1 - 155, y0 + 10), f"STILLNESS: {int(still_radius)} RAD", font=FONTS["tiny"], fill=PURPLE)
+    draw.text((x0 + 14, y0 + 10), "SEED 215908 STARMAP (502 STARS)", font=FONTS["label"], fill=CYAN_DIM)
+    draw.text((x1 - 155, y0 + 10), f"MORAL CLOCK: {int(still_radius)}", font=FONTS["tiny"], fill=PURPLE)
 
     for gx in range(1, 6):
         xx = x0 + int(mw * gx / 6)
@@ -303,15 +310,13 @@ def draw_starmap_panel(img, draw, box, still_radius, route_keys, progress, highl
         nx, ny, _, _ = STARS[key]
         return (x0 + 24 + int(nx * (mw - 48)), y0 + 44 + int(ny * (mh - 84)))
 
-    tx, ty = to_xy("Threshold")
-    r_px = max(8, int(still_radius * 0.72))
+    tx, ty = to_xy("Mirror")
+    r_px = max(12, int(still_radius * 0.65))
     pulse = int(2 * math.sin(frame_idx * 0.25))
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
     od.ellipse([tx - r_px - pulse, ty - r_px - pulse, tx + r_px + pulse, ty + r_px + pulse],
                fill=(132, 34, 146, 52), outline=(218, 92, 232, 210), width=2)
-    od.ellipse([tx - r_px // 2, ty - r_px // 2, tx + r_px // 2, ty + r_px // 2],
-               outline=(245, 110, 175, 95), width=1)
     img.paste(Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB"))
     draw = ImageDraw.Draw(img)
 
@@ -346,17 +351,17 @@ def draw_starmap_panel(img, draw, box, still_radius, route_keys, progress, highl
             ring = 9 + int(2.5 * math.sin(frame_idx * 0.35))
             draw.ellipse([sx - ring, sy - ring, sx + ring, sy + ring], outline=col, width=2)
         draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=col)
-        if is_hi or key in route_keys or key in ("Lantern", "Threshold"):
+        if is_hi or key in route_keys or key in ("Lantern", "Mirror"):
             draw.text((sx + 8, sy - 6), label, font=FONTS["tiny"], fill=(255, 255, 255) if is_hi else TEXT_MUTED)
 
-    draw.text((x0 + 14, y1 - 22), "QUASISPACE WEB: 15 PORTALS ACTIVE", font=FONTS["tiny"], fill=CYAN_DIM)
+    draw.text((x0 + 14, y1 - 22), "3 REALMS: TRUESPACE • QUASISPACE • 11-NODE UNDER-SPACE", font=FONTS["tiny"], fill=CYAN_DIM)
     return draw
 
 
 def draw_waveform(draw, box, frame_idx, color=CYAN):
     x0, y0, x1, y1 = box
     draw_rounded_box(draw, box, fill=(8, 16, 24), outline=BORDER_TEAL, radius=4)
-    draw.text((x0 + 8, y0 + 5), "SUBSPACE COMM LINK", font=FONTS["tiny"], fill=CYAN_DIM)
+    draw.text((x0 + 8, y0 + 5), "NEURAL AI VOICE LINK (48 KHZ)", font=FONTS["tiny"], fill=CYAN_DIM)
     cy = (y0 + y1 + 12) // 2
     pts = []
     for x in range(x0 + 8, x1 - 8, 3):
@@ -387,10 +392,6 @@ def paste_centered(img, sprite, cx, cy, scale=2):
     img.paste(z, (int(cx - z.width // 2), int(cy - z.height // 2)), z if z.mode == "RGBA" else None)
 
 
-# ---------------------------------------------------------------------------
-# Scene Renderers
-# ---------------------------------------------------------------------------
-
 def render_title_card(portraits, stats, t_sec, dur_sec, closing=False):
     img = Image.new("RGB", (W, H), BG_DEEP)
     zoom = 1.0 + 0.06 * (t_sec / max(0.1, dur_sec))
@@ -411,48 +412,48 @@ def render_title_card(portraits, stats, t_sec, dur_sec, closing=False):
     draw = ImageDraw.Draw(img)
 
     if not closing:
-        tag = f"BEYOND THE PALE DOOR  •  PACK v{stats['pack_version']}  •  COMPREHENSIVE WALKTHROUGH & SHOWCASE"
-        draw.text((54, 336), tag, font=FONTS["hero_tag"], fill=CYAN)
-        draw.text((54, 368), "The Ur-Quan Masters:", font=FONTS["hero_title"], fill=(255, 255, 255))
-        draw.text((54, 426), "Beyond the Pale Door", font=FONTS["hero_title"], fill=CYAN)
-        draw.text((56, 496),
-                  "15 Custom Factions  •  10 Reworked Ships & Combat Captains  •  Story Waves 1 & 2",
+        tag = f"BEYOND THE PALE DOOR  •  {stats['release'].upper()} (PACK v{stats['pack_version']})  •  THE LIVING FRONTIER & THE UNDERTOW"
+        draw.text((54, 332), tag, font=FONTS["hero_tag"], fill=CYAN)
+        draw.text((54, 366), "The Ur-Quan Masters:", font=FONTS["hero_title"], fill=(255, 255, 255))
+        draw.text((54, 422), "Beyond the Pale Door", font=FONTS["hero_title"], fill=CYAN)
+        draw.text((56, 492),
+                  "24 Voiced Roles (1,807 Clips)  •  14 Custom Ships & Captains  •  11-Node Under-Space  •  MegaMod HD",
                   font=FONTS["hero_sub"], fill=TEXT_MAIN)
 
         badges = [
-            "15 Painted Factions",
-            f"{stats['ship_count']} Reworked Ships & Captains",
-            f"{stats['bespoke_total']}+ Bespoke Lines",
-            f"{stats['lander_count']}/{stats['lander_count']} Planetary Logs",
+            f"{stats['voice_roles']} Voiced Roles ({stats['voice_clips']:,} Clips)",
+            f"{stats['ship_count']} Custom Ships & Captains",
+            "11-Node Under-Space",
+            "5 Lore Trails + 36 POIs",
             f"{stats['rmp_count']} RMP Overrides",
         ]
         bx = 56
         for b in badges:
-            bw = int(draw.textlength(b, font=FONTS["pill"])) + 20
-            draw_rounded_box(draw, [bx, 554, bx + bw, 584], fill=(12, 34, 48), outline=BORDER_BRIGHT, radius=5)
-            draw.text((bx + 10, 562), b, font=FONTS["pill"], fill=GOLD)
+            bw = int(draw.textlength(b, font=FONTS["pill"])) + 18
+            draw_rounded_box(draw, [bx, 552, bx + bw, 582], fill=(12, 34, 48), outline=BORDER_BRIGHT, radius=5)
+            draw.text((bx + 9, 560), b, font=FONTS["pill"], fill=GOLD)
             bx += bw + 10
-        draw.text((56, 618), "Play live in your browser (zero install):  https://uqm-web-new.web.app",
+        draw.text((56, 616), "Play free in your browser (MegaMod HD 1280x960):  https://uqm-web-new.web.app/?hd=1",
                   font=FONTS["mono"], fill=TEXT_MUTED)
     else:
-        draw.text((56, 236), "THE LONG DOOR HOME AWAITS", font=FONTS["hero_tag"], fill=GOLD)
-        draw.text((56, 270), "Beyond the Pale Door", font=FONTS["hero_title"], fill=(255, 255, 255))
-        draw.text((56, 332), f"Pack v{stats['pack_version']}  •  Full 10-Ship Rework + Animated Captains + Story Waves 1 & 2",
+        draw.text((56, 224), "FOUR EARNED ENDINGS  •  THREE-PAGE PROSE EPILOGUES", font=FONTS["hero_tag"], fill=GOLD)
+        draw.text((56, 258), "Beyond the Pale Door v0.32", font=FONTS["hero_title"], fill=(255, 255, 255))
+        draw.text((56, 320), f"Pack v{stats['pack_version']}  •  The Living Frontier & The Undertow  •  Arilou Year AY 51725",
                   font=FONTS["hero_sub"], fill=CYAN)
 
         summary = [
-            f"• 10 reworked ships + live combat weapons + animated 55x30 combat captains (Arilou classic)",
-            f"• 15 custom painted comm portraits (including Wave 2 Echo Translator, Static Cultists & Relay Drones)",
-            f"• {stats['bespoke_total']}+ bespoke dialogue lines, 33/33 rewritten planetary discovery logs, 4 rewritten Game Overs",
-            f"• Ready to play in Super Melee or Full Campaign right inside your browser!",
+            "• 5 new animated & voiced roles: Elder Mara, Captain Rask, Master Vex, Magistrate Vero & Mirror Link",
+            "• 14 custom 16-rotation combat ships + 4x HD sprites + 15-frame animated combat captains",
+            "• 11-node Under-Space (Undertow Toll-Court, Drowned Fifth Lamp, Amber Graveyard & True Heart)",
+            "• Mid-Game Second Hush Surge, Two-Bells Standing Wave (-1 Echo) & Open-Lantern Coalition Summit",
         ]
-        yy = 392
+        yy = 382
         for s in summary:
             draw.text((58, yy), s, font=FONTS["body"], fill=TEXT_MAIN)
             yy += 28
 
-        draw_rounded_box(draw, [56, 548, 536, 602], fill=(16, 62, 74), outline=CYAN, width=2, radius=8)
-        draw.text((78, 566), "PLAY NOW:  https://uqm-web-new.web.app", font=FONTS["hdr"], fill=(255, 255, 255))
+        draw_rounded_box(draw, [56, 538, 612, 594], fill=(16, 62, 74), outline=CYAN, width=2, radius=8)
+        draw.text((78, 558), "PLAY NOW:  https://uqm-web-new.web.app/?hd=1", font=FONTS["hdr"], fill=(255, 255, 255))
 
     fade = 1.0
     if t_sec < 0.7:
@@ -465,110 +466,106 @@ def render_title_card(portraits, stats, t_sec, dur_sec, closing=False):
 
 
 def render_cast_gallery(portraits, stats, t_sec, dur_sec, global_frame):
-    """3x5 full-cast gallery showcasing all 15 custom painted Pale Drift factions."""
+    """6x4 full-cast gallery showcasing all 24 Pale Drift Codex roles & custom paintings."""
     img = Image.new("RGB", (W, H), BG_DEEP)
     draw_starfield_bg(img, seed_offset=global_frame * 0.25)
     draw = ImageDraw.Draw(img)
 
-    draw_header_bar(draw, "FULL PALE DRIFT CAST — ALL 15 CUSTOM PAINTED FACTIONS", 0)
+    draw_header_bar(draw, "ALL 24 VOICED PALE DRIFT ROLES — INCLUDING 5 NEW v0.32 FRONTIER FACTIONS", 0)
 
-    cols, rows = 5, 3
-    pad_x, pad_y = 12, 10
+    cols, rows = 6, 4
+    pad_x, pad_y = 10, 8
     cw = (W - 44 - (cols - 1) * pad_x) // cols
-    ch = (H - 126 - (rows - 1) * pad_y) // rows
-    hi_idx = int((t_sec / max(0.1, dur_sec)) * 15) % 15
+    ch = (H - 124 - (rows - 1) * pad_y) // rows
+    hi_idx = int((t_sec / max(0.1, dur_sec)) * len(CAST_ROLES)) % len(CAST_ROLES)
 
-    for idx, (pkey, name, tag) in enumerate(CAST_15):
+    for idx, (pkey, name, tag) in enumerate(CAST_ROLES):
         c = idx % cols
         r = idx // cols
         x0 = 22 + c * (cw + pad_x)
-        y0 = 60 + r * (ch + pad_y)
+        y0 = 56 + r * (ch + pad_y)
         x1, y1 = x0 + cw, y0 + ch
-        is_w2 = "Wave 2" in tag
+        is_new = "v0.32" in tag
         is_hi = (idx == hi_idx)
-        outline = GOLD if is_w2 else (CYAN if is_hi else BORDER_TEAL)
-        draw_rounded_box(draw, (x0, y0, x1, y1), fill=PANEL_BG, outline=outline, width=2 if (is_hi or is_w2) else 1, radius=6)
+        outline = GOLD if is_new else (CYAN if is_hi else BORDER_TEAL)
+        draw_rounded_box(draw, (x0, y0, x1, y1), fill=PANEL_BG, outline=outline, width=2 if (is_hi or is_new) else 1, radius=5)
         if pkey in portraits:
-            port = portraits[pkey].resize((cw - 12, ch - 46), Image.Resampling.LANCZOS)
-            img.paste(port, (x0 + 6, y0 + 6))
-        draw.text((x0 + 8, y1 - 36), name, font=FONTS["ship_name"], fill=GOLD if is_w2 else TEXT_MAIN)
-        draw.text((x0 + 8, y1 - 19), tag, font=FONTS["tiny"], fill=GREEN if is_w2 else TEXT_MUTED)
+            port = portraits[pkey].resize((cw - 10, ch - 38), Image.Resampling.LANCZOS)
+            img.paste(port, (x0 + 5, y0 + 5))
+        draw.text((x0 + 6, y1 - 31), name, font=FONTS["ship_name"], fill=GOLD if is_new else TEXT_MAIN)
+        draw.text((x0 + 6, y1 - 15), tag, font=FONTS["tiny"], fill=GREEN if is_new else TEXT_MUTED)
 
-    draw_bottom_anchor_bar(draw, 5, "15 CUSTOM FACTIONS • 0 VANILLA")
+    draw_bottom_progress_bar(draw, 5, f"24 VOICED ROLES • {stats['voice_clips']:,} CLIPS")
     return img
 
 
 def render_fleet_showcase(ship_assets, stats, t_sec, dur_sec, global_frame):
-    """2x5 hangar where all 10 reworked ships spin live beside their animated captains & melee icons."""
+    """7x2 hangar where all 14 custom ships spin live beside their animated captains & melee icons."""
     img = Image.new("RGB", (W, H), BG_DEEP)
     draw_starfield_bg(img, seed_offset=global_frame * 0.35)
     draw = ImageDraw.Draw(img)
 
-    draw_header_bar(draw, "FLEET REWORK — 10 CUSTOM SHIPS, ICONS & ANIMATED CAPTAINS", 1)
+    draw_header_bar(draw, "14 BESPOKE 16-ROTATION COMBAT SHIPS & ANIMATED 55x30 CAPTAINS", 1)
 
-    cols, rows = 5, 2
-    pad_x, pad_y = 14, 14
+    cols, rows = 7, 2
+    pad_x, pad_y = 10, 12
     card_w = (W - 44 - (cols - 1) * pad_x) // cols
-    card_h = (H - 134 - (rows - 1) * pad_y) // rows
-    active_card = int((t_sec / max(0.1, dur_sec)) * 10) % 10
+    card_h = (H - 132 - (rows - 1) * pad_y) // rows
+    active_card = int((t_sec / max(0.1, dur_sec)) * len(FLEET_SHIPS)) % len(FLEET_SHIPS)
 
     for idx, (ship_dir, _prefix, _w, _s, title, role) in enumerate(FLEET_SHIPS):
         c = idx % cols
         r = idx // cols
         x0 = 22 + c * (card_w + pad_x)
-        y0 = 64 + r * (card_h + pad_y)
+        y0 = 60 + r * (card_h + pad_y)
         x1, y1 = x0 + card_w, y0 + card_h
-
-        border = CYAN if idx == active_card else BORDER_TEAL
-        draw_rounded_box(draw, (x0, y0, x1, y1), fill=PANEL_BG, outline=border, width=2 if idx == active_card else 1, radius=7)
-        draw.text((x0 + 10, y0 + 10), title, font=FONTS["ship_name"], fill=GOLD if idx == active_card else TEXT_MAIN)
-        draw.text((x0 + 10, y0 + 28), ship_dir.upper(), font=FONTS["tiny"], fill=CYAN_DIM)
+        is_new = "v0.32" in role
+        border = GOLD if is_new else (CYAN if idx == active_card else BORDER_TEAL)
+        draw_rounded_box(draw, (x0, y0, x1, y1), fill=PANEL_BG, outline=border, width=2 if (idx == active_card or is_new) else 1, radius=6)
+        draw.text((x0 + 8, y0 + 8), title, font=FONTS["ship_name"], fill=GOLD if is_new else TEXT_MAIN)
+        draw.text((x0 + 8, y0 + 24), ship_dir.upper(), font=FONTS["tiny"], fill=CYAN_DIM)
 
         sdata = ship_assets[ship_dir]
-        # Top-right custom Super Melee icon
         if sdata["melee_icon"] is not None:
-            mi = sdata["melee_icon"].resize((28, 28), Image.Resampling.NEAREST)
-            img.paste(mi, (x1 - 38, y0 + 8), mi)
+            mi = sdata["melee_icon"].resize((24, 24), Image.Resampling.NEAREST)
+            img.paste(mi, (x1 - 32, y0 + 7), mi)
 
-        # Rotating ship hull
         hulls = sdata["hulls"]
         if hulls:
             hull = hulls[(global_frame // 2 + idx) % len(hulls)]
             hw, hh = hull.size
-            scale = min(3, max(2, int(86 / max(1, max(hw, hh)))))
-            paste_centered(img, hull, x0 + card_w // 2, y0 + 96, scale=scale)
+            scale = min(3, max(2, int(74 / max(1, max(hw, hh)))))
+            paste_centered(img, hull, x0 + card_w // 2, y0 + 92, scale=scale)
 
-        # Live animated 55x30 combat captain (2x = 110x60)
         cap_im = composite_captain(sdata["cap_frames"], global_frame + idx * 5)
         cap_z = cap_im.resize((110, 60), Image.Resampling.NEAREST)
         cx0 = x0 + card_w // 2 - 55
-        cy0 = y0 + 154
+        cy0 = y0 + 150
         draw.rectangle([cx0 - 2, cy0 - 2, cx0 + 111, cy0 + 61], outline=BORDER_BRIGHT, width=1)
         img.paste(cap_z, (cx0, cy0))
 
-        yy = y0 + 224
-        for ln in textwrap.wrap(role, width=28)[:2]:
-            draw.text((x0 + 10, yy), ln, font=FONTS["tiny"], fill=GREEN if idx == active_card else TEXT_MUTED)
-            yy += 15
+        yy = y0 + 220
+        for ln in textwrap.wrap(role, width=22)[:2]:
+            draw.text((x0 + 8, yy), ln, font=FONTS["tiny"], fill=GREEN if is_new else TEXT_MUTED)
+            yy += 14
 
-    draw_bottom_anchor_bar(draw, 2, "TEST ALL 10 IN SUPER MELEE!")
+    draw_bottom_progress_bar(draw, 2, "14 CUSTOM SHIPS • 4x HD READY")
     return img
 
 
 def render_combat_weapons_demo(ship_assets, stats, t_sec, dur_sec, global_frame):
-    """2x2 live simulated Super Melee arena showing actual reworked ships firing
-    their real reworked weapon & special sprites with synchronized combat captains!"""
+    """2x2 live simulated arena showcasing the 4 new v0.32 frontier ships & signature fleet duels!"""
     img = Image.new("RGB", (W, H), BG_DEEP)
     draw_starfield_bg(img, seed_offset=global_frame * 0.45)
     draw = ImageDraw.Draw(img)
 
-    draw_header_bar(draw, "LIVE SUPER MELEE SHOWCASE — WEAPONS, SPECIALS & CAPTAIN SYNC", 2)
+    draw_header_bar(draw, "v0.32 FRONTIER FLEET DUELS — NEW SHIPS, WEAPONS & CAPTAIN SYNC", 2)
 
     duels = [
-        ("kohrah",   "urquan",   "Void-Shard (Void-Disk + Plasma)  vs  Penitent Anchorite (Twin Plasma + Drones)"),
-        ("druuge",   "utwig",    "Korrak Dredger (Slag + 3x Shrapnel)  vs  Veshari Resonator (Fast Lances)"),
-        ("chmmr",    "orz",      "Architect Conduit (4 Satellites + Beam)  vs  Orz Nemesis (Twin-Barrel Turret)"),
-        ("spathi",   "melnorme", "Clench Eluder (Blasters + 2x Rear Torps)  vs  Trader Krell (Pumpup + EMP)"),
+        ("thraddash", "yehat",     "NEW: Kesh Torch-Cutter (Plasma + Wake)  vs  Undertow Arbiter Galleon (Pulse + Shield)"),
+        ("ilwrath",   "zoqfotpik", "NEW: Exile Null-Chime Skiff (Cloak + Chime)  vs  Hollowed Whisper-Skiff (Dart + Lash)"),
+        ("kohrah",    "urquan",    "Stillness Void-Shard (Void-Disk + Hush)  vs  Penitent Anchorite (Plasma + Drones)"),
+        ("chmmr",     "druuge",    "Lattice Architect Conduit (Beam + Satellites)  vs  Korrak Dredger (Slag Shrapnel)"),
     ]
 
     pad_x, pad_y = 18, 16
@@ -586,7 +583,6 @@ def render_combat_weapons_demo(ship_assets, stats, t_sec, dur_sec, global_frame)
         draw.rectangle([x0 + 1, y0 + 1, x1 - 1, y0 + 28], fill=(13, 25, 38))
         draw.text((x0 + 12, y0 + 8), title, font=FONTS["tiny"], fill=GOLD)
 
-        # Arena space stars
         for si in range(28):
             sx = x0 + 10 + ((si * 211 + idx * 71 + global_frame * (1 + si % 2)) % (aw - 20))
             sy = y0 + 34 + ((si * 137 + idx * 43) % (ah - 108))
@@ -600,13 +596,11 @@ def render_combat_weapons_demo(ship_assets, stats, t_sec, dur_sec, global_frame)
         rx = x1 - 130 - int(16 * math.cos(global_frame * 0.13 + idx))
         ry = cy + int(22 * math.sin(global_frame * 0.12 + idx))
 
-        # Ships facing right (frame 4) and left (frame 12) in UQM 16-angle order (0=up, 4=right, 12=left)
         if ls["hulls"]:
             paste_centered(img, ls["hulls"][4 % len(ls["hulls"])], lx, ly, scale=2)
         if rs["hulls"]:
             paste_centered(img, rs["hulls"][12 % len(rs["hulls"])], rx, ry, scale=2)
 
-        # Real weapon sprites flying between ships!
         phase = ((global_frame * 6 + idx * 45) % 240) / 240.0
         firing_l = (phase < 0.72)
         firing_r = (0.18 < phase < 0.90)
@@ -617,46 +611,21 @@ def render_combat_weapons_demo(ship_assets, stats, t_sec, dur_sec, global_frame)
             wx = lx + 30 + int((rx - lx - 60) * min(1.0, phase / 0.72))
             w_im = ls["weapons"][(global_frame // 2) % len(ls["weapons"])]
             paste_centered(img, w_im, wx, ly, scale=2)
-            # Extra visual flair for signature mechanics
-            if left_k == "druuge" and phase > 0.56:
-                # 3-way slag shrapnel burst!
-                for ang in (-0.6, 0.0, 0.6):
-                    dx = int(26 * math.cos(ang) * (phase - 0.56) * 5)
-                    dy = int(26 * math.sin(ang) * (phase - 0.56) * 5)
-                    draw.ellipse([wx + dx - 3, ly + dy - 3, wx + dx + 3, ly + dy + 3], fill=AMBER)
-            elif left_k == "chmmr":
-                # Diamond-cyan laser + 4 orbiting satellites!
+            if left_k == "chmmr":
                 draw.line([(lx + 24, ly), (rx - 22, ry)], fill=(165, 250, 255), width=3)
-                for sat_i in range(4):
-                    a = global_frame * 0.18 + sat_i * (math.pi / 2)
-                    sx = lx + int(42 * math.cos(a))
-                    sy = ly + int(34 * math.sin(a))
-                    paste_centered(img, ls["weapons"][sat_i % len(ls["weapons"])], sx, sy, scale=2)
-            elif left_k == "spathi" and ls["specials"]:
-                # Double rear homing torpedoes!
-                bx = lx - 24 - int(48 * phase)
-                paste_centered(img, ls["specials"][12 % len(ls["specials"])], bx, ly - 10, scale=2)
-                paste_centered(img, ls["specials"][12 % len(ls["specials"])], bx, ly + 10, scale=2)
-
-        if left_k == "kohrah" and ls["specials"] and special_l:
-            # Expanding plasma hush-nova ring around Void-Shard!
-            rad = int(18 + 38 * ((phase - 0.45) / 0.40))
-            draw.ellipse([lx - rad, ly - rad, lx + rad, ly + rad], outline=PINK, width=2)
-            paste_centered(img, ls["specials"][(global_frame // 2) % len(ls["specials"])], lx + rad, ly, scale=2)
+        if ls["specials"] and special_l:
+            sp_l = ls["specials"][(global_frame // 2) % len(ls["specials"])]
+            paste_centered(img, sp_l, lx - 26, ly, scale=2)
 
         if rs["weapons"] and firing_r:
             p2 = min(1.0, (phase - 0.18) / 0.72)
             wx2 = rx - 30 - int((rx - lx - 60) * p2)
             w2 = rs["weapons"][(global_frame // 2) % len(rs["weapons"])]
-            paste_centered(img, w2, wx2, ry - 6, scale=2)
-            if right_k in ("urquan", "utwig", "orz"):
-                paste_centered(img, w2, wx2, ry + 8, scale=2)
+            paste_centered(img, w2, wx2, ry - 5, scale=2)
         if rs["specials"] and special_r:
             sp_im = rs["specials"][(global_frame // 2) % len(rs["specials"])]
-            paste_centered(img, sp_im, rx - 36, ry - 26, scale=2)
-            paste_centered(img, sp_im, rx - 36, ry + 26, scale=2)
+            paste_centered(img, sp_im, rx, ry, scale=2)
 
-        # Bottom synchronized animated combat captain strip (left captain & right captain!)
         strip_y = y1 - 68
         draw.line([(x0 + 6, strip_y - 4), (x1 - 6, strip_y - 4)], fill=BORDER_TEAL, width=1)
         cap_l = composite_captain(ls["cap_frames"], global_frame + idx * 3, force_weapon=firing_l, force_special=special_l)
@@ -673,7 +642,7 @@ def render_combat_weapons_demo(ship_assets, stats, t_sec, dur_sec, global_frame)
         draw.text((x1 - 132 - int(draw.textlength("LIVE CAPTAIN SYNC", font=FONTS["tiny"])), strip_y + 30),
                   "LIVE CAPTAIN SYNC", font=FONTS["tiny"], fill=TEXT_MUTED)
 
-    draw_bottom_anchor_bar(draw, 3, "SUPER MELEE READY • ZERO HANG")
+    draw_bottom_progress_bar(draw, 3, "9 ACTIVE SPHERE FLEETS • SUPER MELEE READY")
     return img
 
 
@@ -718,7 +687,6 @@ def render_tactical_scene(scene, portraits, ship_assets, stats, t_sec, dur_sec, 
 
     draw_waveform(draw, (970, 254, 1240, 322), global_frame, color=scene.get("wave_col", CYAN))
 
-    # Middle-right: Player Prompt + NPC Response exchange!
     draw_rounded_box(draw, (514, 336, 1240, 540), fill=(9, 18, 28), outline=BORDER_TEAL, radius=5)
     draw.text((528, 345), scene["dialogue_label"], font=FONTS["pill"], fill=CYAN_DIM)
     if scene.get("player_prompt"):
@@ -733,96 +701,46 @@ def render_tactical_scene(scene, portraits, ship_assets, stats, t_sec, dur_sec, 
     draw_wrapped_typewriter(draw, 528, q_y, quote, 80, chars_vis, FONTS["body"], TEXT_MAIN, line_h=21, max_lines=max_l)
 
     draw_rounded_box(draw, (514, 552, 1240, 634), fill=(12, 25, 36), outline=BORDER_BRIGHT, radius=5)
-    draw.text((528, 563), f"ROUTE:   {scene['route_text']}", font=FONTS["mono"], fill=CYAN)
-    draw.text((528, 587), f"UNLOCKS: {scene['unlock_text']}", font=FONTS["mono"], fill=GREEN)
-    draw.text((528, 610), f"NEW IN v{stats['pack_version']}: {scene['new_badge']}", font=FONTS["tiny"], fill=GOLD)
+    draw.text((528, 563), f"COORDS:  {scene['route_text']}", font=FONTS["mono"], fill=CYAN)
+    draw.text((528, 587), f"PAYOFF:  {scene['unlock_text']}", font=FONTS["mono"], fill=GREEN)
+    draw.text((528, 610), f"v0.32:   {scene['new_badge']}", font=FONTS["tiny"], fill=GOLD)
 
-    draw_bottom_anchor_bar(draw, scene["anchors_done"], f"PACK v{stats['pack_version']} • LIVE")
+    draw_bottom_progress_bar(draw, scene["stage_done"], f"{stats['release'].upper()} • PACK v{stats['pack_version']}")
     return img
 
 
-def render_planetary_logs_scene(stats, t_sec, dur_sec, global_frame):
-    """2x3 Field Terminal Gallery showcasing 6 rewritten planetary discovery logs from all 33/33."""
-    img = Image.new("RGB", (W, H), BG_DEEP)
-    draw_starfield_bg(img, seed_offset=global_frame * 0.22)
-    draw = ImageDraw.Draw(img)
-
-    draw_header_bar(draw, "PLANETARY BLACK-BOX ARCHIVE — ALL 33/33 DISCOVERY LOGS REWRITTEN", 4)
-
-    logs = [
-        ("ANDROSYNTH ECHO BUNKER 01", "androsynth_ruins.txt", CYAN,
-         "Lead-lined domes half-buried in ash. A scratched warning reads: 'DO NOT OPEN THE BLUE CHANNELS. BELOW LISTENS THROUGH CURIOSITY.'"),
-        ("KORRAK DECOY BEACON", "burvixeseruins.txt", AMBER,
-         "'THE KORRAK PLANTED A SCREAMING BEACON ON OUR MOON. VOID-SHARDS IN ORBIT. NO WEAPONS FIRED... ONLY A PALE HUSH FALLING THROUGH THE CEILING...'"),
-        ("DEEP-CRUST SPORE CASING", "eggcase.txt", GREEN,
-         "Diamond-hard fungal shell impervious to mantle magma. Isotopes match the crust fracture that destroyed First Haven — Vance needs this proof!"),
-        ("IRON PENITENT OATH-STELE", "stele.txt", GOLD,
-         "'We rejected both the Slave Shield and Eternal Cleansing. We chose the Third Doctrine: THE PATH OF THE ANCHOR. Until the Bleed is sealed, we hold Watch.'"),
-        ("CLENCH'S REFUGE NOTE", "umgahcaster.txt", PURPLE,
-         "'DEAR LOUD HUMANS: WE BOLTED OUR PLANET BEHIND TWELVE LAYERS OF STASIS GLASS! P.S. TAKE THIS STATIC-CULT PRANK CASTER FAR AWAY FROM US!'"),
-        ("PALE DRIFT SILENT RUINS", "ruins.txt", PINK,
-         "Weathered spires of pale glass beneath an alien sky. No scorch marks, no signs of war — only tables set for meals no one finished when Stillness took their names."),
-    ]
-
-    cols, rows = 3, 2
-    pad_x, pad_y = 16, 16
-    cw = (W - 44 - (cols - 1) * pad_x) // cols
-    ch = (H - 136 - (rows - 1) * pad_y) // rows
-    hi = int((t_sec / max(0.1, dur_sec)) * 6) % 6
-
-    for i, (title, fname, col, body) in enumerate(logs):
-        c, r = i % cols, i // cols
-        x0 = 22 + c * (cw + pad_x)
-        y0 = 64 + r * (ch + pad_y)
-        x1, y1 = x0 + cw, y0 + ch
-        draw_rounded_box(draw, (x0, y0, x1, y1), fill=PANEL_BG, outline=col if i == hi else BORDER_TEAL,
-                         width=2 if i == hi else 1, radius=7)
-        draw.rectangle([x0 + 1, y0 + 1, x1 - 1, y0 + 44], fill=(13, 24, 36))
-        draw.text((x0 + 12, y0 + 8), title, font=FONTS["ship_name"], fill=col)
-        draw.text((x0 + 12, y0 + 26), f"base/lander/energy/{fname}", font=FONTS["tiny"], fill=TEXT_MUTED)
-
-        yy = y0 + 58
-        for ln in textwrap.wrap(body, width=44)[:8]:
-            draw.text((x0 + 14, yy), ln, font=FONTS["body"], fill=TEXT_MAIN)
-            yy += 23
-
-    draw_bottom_anchor_bar(draw, 4, "33/33 PLANETARY LOGS • 0 VANILLA")
-    return img
-
-
-def render_wave2_showcase(portraits, stats, t_sec, dur_sec, global_frame):
-    """3-column Story Wave 2 showcase featuring the brand-new painted portraits
-    for Echo Translator, Static Cultists, and Corrupted Relay Drones + Game Over rewrites."""
+def render_v032_living_frontier(portraits, stats, t_sec, dur_sec, global_frame):
+    """3-column v0.32 Living Frontier & Undertow Spotlight showcasing Mara, Vex, Vero & Mirror Link."""
     img = Image.new("RGB", (W, H), BG_DEEP)
     draw_starfield_bg(img, seed_offset=global_frame * 0.28)
     draw = ImageDraw.Draw(img)
 
-    draw_header_bar(draw, "STORY WAVE 2 — NEW FACTIONS, PORTRAITS & GAME OVER ENDINGS", 5)
+    draw_header_bar(draw, "NEW IN v0.32 — THE LIVING FRONTIER, TWO BELLS & THE UNDERTOW COURT", 4)
 
     cards = [
         (
-            "echo-translator",
-            "ECHO TRANSLATOR",
-            "talkingpet.txt • 112/112 Bespoke + NEW ART",
-            "Fractured Precursor-era psychic eye inside a brass containment ring. Trash-talks from cargo bay 3 & shatters the Threshold cordon!",
-            "\"CAPTAIN!! YOU'RE EJECTING AND LEAVING MY RING BOLTED TO THE BOMB?! HELP!!\"",
-            GOLD,
-        ),
-        (
-            "static-cultist",
-            "STATIC CULTISTS",
-            "umgah.txt • 85/85 Bespoke + NEW ART",
-            "Eccentric signal scavengers in copper antenna crowns & oscilloscope goggles who wired the Echo Translator into a 50MW HyperWave dish!",
-            "\"FREE SKULL-ANTENNA SURGERY!! THREE BRASS DIPOLES RIGHT ON YOUR FOREHEAD!!\"",
+            "race-hollowed",
+            "HEARTH-ELDER MARA",
+            "Theta Lanthorn (201.1 : 304.3) • Whisper-Skiff",
+            "First-Hush survivors & descendants of the Concord's chiselled Fifth Lamp. Recover their Drowned Fifth Lamp from Under-Space (US 628.0 : 496.0)!",
+            "\"Six days before the First Hush dimmed our sun, an Arilou skiff folded its wings and left without warning.\"",
             GREEN,
         ),
         (
-            "relay-drone",
-            "CORRUPTED RELAY DRONES",
-            "probe.txt • 100% Dialogue + NEW ART",
-            "Bleed-warped Melnorme survey probes that leak chilling black-box fragments of vanished Drift worlds while hunting your alloy!",
-            "\"WE COME IN PEACE. [BLACK-BOX: '...ELEVENTH BEACON LOCKED...'] [999%]\"",
+            "race-exiles",
+            "EXILE MASTER VEX",
+            "Epsilon Silverwing (025.0 : 458.3) • Null-Chime Skiff",
+            "Cantor Sola's banished mentor tending the black Dampening Clapper. Reunite both bells at Eta Longreach for the -1 Echo Standing Wave!",
+            "\"Wedded together, high bronze and dark counter-phase lock into a standing wave that leaks nothing Below.\"",
             CYAN,
+        ),
+        (
+            "race-undertow",
+            "MAGISTRATE VERO",
+            "Undertow Toll-Court (US 368.0 : 492.0) • Arbiter Galleon",
+            "Dimensional easement tribunal inside Under-Space holding Caretaker Laleel's notarized Subpoenaed Watch-Ledger on Order 44-Null!",
+            "\"Under Article Nine of the Five-Lamp Easement Compact, your flagship holds diplomatic immunity in Below!\"",
+            GOLD,
         ),
     ]
 
@@ -857,167 +775,142 @@ def render_wave2_showcase(portraits, stats, t_sec, dur_sec, global_frame):
             qy += 21
 
     draw_rounded_box(draw, (22, 574, W - 22, 646), fill=(18, 16, 30), outline=PURPLE, width=1, radius=6)
-    draw.text((38, 586), "ALL 4 GAME OVER SEQUENCES REWRITTEN (THE PALE SILENCE REPLACES VANILLA DEATH MARCH):", font=FONTS["label"], fill=PURPLE)
+    draw.text((38, 586), "PLUS CAPTAIN RASK'S KESH SALVAGE CLANS, MIRROR LINK DEVICE & OPEN-LANTERN COALITION SUMMIT:", font=FONTS["label"], fill=PURPLE)
     draw.text((38, 610),
-              "• The Pale Silence (deathmarch.txt, 9 slides)   • Vanguard Lost (defeated.txt)   • Unanchored Core (suicide.txt)   • Cordon Quarantine (surrendered.txt)",
+              "• Captain Rask (487.9:720.1)   • Mirror Link Bridge Channel & Amber Graveyard (US 384:576)   • Open-Lantern Summit (Mends 2 Cracked Bays!)",
               font=FONTS["mono"], fill=TEXT_MAIN)
 
-    draw_bottom_anchor_bar(draw, 5, f"PACK v{stats['pack_version']} • STORY WAVE 2")
+    draw_bottom_progress_bar(draw, 4, f"v0.32 • 11-NODE UNDER-SPACE")
     return img
 
 
 SCENES = [
-    {"type": "title",  "dur": 5.5},
-    {"type": "cast",   "dur": 9.5},
-    {"type": "fleet",  "dur": 10.5},
-    {"type": "combat", "dur": 11.0},
+    {"type": "title",    "dur": 5.5},
+    {"type": "cast",     "dur": 9.5},
+    {"type": "fleet",    "dur": 10.5},
+    {"type": "combat",   "dur": 10.5},
     {
         "type": "tactical",
-        "dur": 8.5,
-        "header": "ACT I — THE LANTERN SANCTUARY & SCOUT CLENCH",
+        "dur": 8.0,
+        "header": "ACT I — THE LANTERN WAYSTATION (AY 51725) & CRACKED PRECURSOR BAYS",
         "pill_idx": 3,
         "portrait": "laleel",
-        "speaker": "Caretaker Laleel — The Lantern Waystation",
+        "speaker": "Caretaker Laleel — The Lantern Sanctuary (50,000+ Earth Years)",
         "ship": "spathi",
         "wave_col": CYAN,
-        "still_start": 165, "still_end": 160,
-        "route": ["Lantern"],
-        "focus_star": "Lantern",
-        "dialogue_label": "STORY WAVE 1 — 100% BESPOKE LALEEL & SCOUT CLENCH",
-        "player_prompt": "Wait -- why did the Arilou really bring humanity through the Pale Door?",
-        "quote": (
-            "\"Something ancient -- the Stillness, the Voice of Below -- is bleeding into QuasiSpace. "
-            "We brought humanity here because human minds carry a fierce, chaotic static Below cannot erase. "
-            "Fire your Pale Door Key for 3 fuel -- and check Quiet Rim for Scout Clench!\""
-        ),
-        "route_text": "Dock at The Lantern (Lantern Prime) -> Swing by Quiet Rim for Scout Clench",
-        "unlock_text": "Prototype Pale Door Key (3 fuel) + 2 Arilou Skiffs + Clench Eluder escort",
-        "new_badge": "100% bespoke Caretaker Laleel & Scout Clench dialogue + custom Clench captain!",
-        "anchors_done": 0,
-    },
-    {
-        "type": "tactical",
-        "dur": 8.5,
-        "header": "TRADER KRELL — THE ELEVENTH RAINBOW WORLD",
-        "pill_idx": 3,
-        "portrait": "krell",
-        "speaker": "Trader Krell — Stranded Melnorme Bridge-Ship",
-        "ship": "melnorme",
-        "wave_col": GOLD,
-        "still_start": 160, "still_end": 150,
+        "still_start": 28, "still_end": 34,
         "route": ["Lantern", "Krell"],
-        "focus_star": "Krell",
-        "dialogue_label": "STORY WAVE 1 — COMPLETE INTEL LEDGER (224/281 BESPOKE)",
-        "player_prompt": "Sell me deep history: the Precursors, Below, and the Pale Door.",
+        "focus_star": "Lantern",
+        "dialogue_label": "CRATERIS TWIN RIFT ARRIVAL • SCRAMBLED CLOCK -> AY 51725",
+        "player_prompt": "Our clocks scrambled coming through the Crateris rift — and eleven hull bays cracked.",
         "quote": (
-            "\"Two hundred thousand years ago, something Below pressed a single pale finger against "
-            "QuasiSpace. The Precursors seeded ten Rainbow Beacons — and my encrypted Bridge chart "
-            "reveals an Eleventh frequency pointing past the far rim of the Pale Drift.\""
+            "\"Five Earth years since your Sa-Matra tore the outer *hinge*, Captain. Dock at our cradle to sync "
+            "your bridge to Arilou Year AY 51725, mend your fractured Precursor bays, check Quiet Rim VI, "
+            "and trade rare world surveys with the Deep-Rim Melnorme at supergiant suns.\""
         ),
-        "route_text": "Trade Drift bio-scans & Rainbow Beacons -> Buy Anchor intel & Precursor blueprints",
-        "unlock_text": "Hellbore Cannons, Shiva Furnaces, Tracking Matrix & full Drift conspiracy archive",
-        "new_badge": "All 11 alien dossiers, 4 deep history chapters & 13 tech blueprints rewritten!",
-        "anchors_done": 1,
+        "route_text": "Lantern (503.9 : 37.3) -> Quiet Rim VI (Clench) -> Alpha Braidstar (486.1 : 26.2, Krell)",
+        "unlock_text": "AY 51725 Clock Sync + Drift Refinery + 13 Melnorme Tech Tiers + 4 Swappable Hulls",
+        "new_badge": "Open-Lantern Coalition Summit mends 2 cracked Precursor bays free of charge after the Surge!",
+        "stage_done": 1,
     },
     {
         "type": "tactical",
         "dur": 8.0,
-        "header": "ANCHORS 1–2 — ARILOU, ORZ & STILLNESS WARD",
-        "pill_idx": 3,
-        "portrait": "orz",
-        "speaker": "Orz Unmasked — Smiling Reef (Below's Fingers)",
-        "ship": "orz",
-        "wave_col": PURPLE,
-        "still_start": 150, "still_end": 120,
-        "route": ["Lantern", "Arilou", "Penitent", "Orz"],
-        "focus_star": "Orz",
-        "dialogue_label": "QUASISPACE WEB & STILLNESS WARD ROUTE",
-        "player_prompt": "Are the Orz causing the Still Zones and the Bleed?!",
-        "quote": (
-            "\"Oh no, no! *Stillness* is the *Quiet Neighbor* down *Below* — very rude, eats all the *party*! "
-            "Deliver the Penitent Anchor Core to Falayalaralfali for 1-fuel jumps & Flare Stabilizer, "
-            "then claim the Stillness Ward near our Smiling Reef!\""
-        ),
-        "route_text": "Salvage Anchor Core -> Arilou at Falayalaralfali -> Stillness Ward near Smiling Reef",
-        "unlock_text": "1-Fuel Pale Door Key + Precursor Flare Stabilizer + Stillness Ward",
-        "new_badge": "Reworked twin-barrel Orz Nemesis + live animated iridescent Orz captain!",
-        "anchors_done": 2,
-    },
-    {
-        "type": "tactical",
-        "dur": 8.5,
-        "header": "ANCHOR 3 — ARCHIVIST VANCE & FARADAY CHAMBER ZERO",
+        "header": "THE SIPHON TRAIL — KRAG, NULL-NINE'S LULLABY, VESHARI & CHIEF VANCE",
         "pill_idx": 3,
         "portrait": "androsynth",
-        "speaker": "Archivist Vance — Androsynth Echo Vault",
+        "speaker": "Chief Researcher Vance — Androsynth Echo Vault (Faraday Zero)",
         "ship": "syreen",
         "wave_col": GREEN,
-        "still_start": 120, "still_end": 95,
-        "route": ["Lantern", "Vance", "Vault", "Vance"],
+        "still_start": 34, "still_end": 44,
+        "route": ["Lantern", "Krag", "Static", "Veshari", "Vance"],
         "focus_star": "Vance",
-        "dialogue_label": "STORY WAVE 1 — 100% BESPOKE VANCE + FARADAY CHAMBER ZERO",
-        "player_prompt": "Why did we have to cut every light in the chamber just to watch a recording?",
+        "dialogue_label": "FIRST-HUSH BLACK-BOX DETECTIVE ARC & NON-DESTRUCTIVE CORE FUSION",
+        "player_prompt": "We brought the Fatigue Black Boxes and the Orz Phase Key — can we descend Below?",
         "quote": (
-            "\"Everything Below isn't empty space at all — it's a single vast ocean of attention! "
-            "The Orz are its playful fingers, and the Stillness is what happens when it breathes IN. "
-            "Take our lead-shielded Echo Shuttle and unseal the Iron Penitent Stabilizer Vault.\""
+            "\"Our oldest black box came from a crashed First-Hush Arilou watch-skiff: they saw the surge coming "
+            "three centuries ago and kept silent so panic wouldn't wake Below. Step into Faraday Chamber Zero — "
+            "we will forge the Abyssal Siphon for your descent into Under-Space!\""
         ),
-        "route_text": "Echo Vault -> Verify Stabilizer Vault -> Return for Echo Shuttle -> Unseal Fleet",
-        "unlock_text": "Androsynth Echo interceptors unlocked at Lantern Dockyard + Vault Anchor Seal",
-        "new_badge": "Zero vanilla Syreen bleed-through — brand-new Faraday Chamber Zero black-box reveal!",
-        "anchors_done": 3,
+        "route_text": "Beta Smiling Reef -> Beta Shoalstar -> Eta Longreach -> Delta Lattice -> Threshold Key",
+        "unlock_text": "Peacefully Decoded Jammer + Fused Harmonic Core + Portal Spawner #2 (Abyssal Siphon)",
+        "new_badge": "Reunite Master Vex's Dampening Clapper with Cantor Sola for the -1 Echo Two-Bells Wave!",
+        "stage_done": 2,
+    },
+    {"type": "frontier", "dur": 10.5},
+    {
+        "type": "tactical",
+        "dur": 8.5,
+        "header": "LIVING TAALO, 20,000-YR UR-QUAN CORDON & CAPTAIN RASK'S KESH CLANS",
+        "pill_idx": 4,
+        "portrait": "race-kesh",
+        "speaker": "Salvage Captain Rask — Kesh Salvage Clans (Epsilon Shifting)",
+        "ship": "thraddash",
+        "wave_col": AMBER,
+        "still_start": 44, "still_end": 30,
+        "route": ["Taalo", "Cunning", "Hollowed", "Kesh"],
+        "focus_star": "Kesh",
+        "dialogue_label": "NEW IN v0.32 — VOICED KESH SALVAGE DIPLOMACY & PENITENT REDEPLOYMENT",
+        "player_prompt": "The Tally says you welded forty-seven brass acoustic citations onto your bridge!",
+        "quote": (
+            "\"Free bronze armor plating, Captain! Sign a Frontier Salvage Pact with my cutters — we'll leave "
+            "Elder Mara's Hollowed ice-domes untouched, turn over our First-Hush Requiems, and put two "
+            "Torch-Cutters right on your wing while Warden Kael's dreadnoughts hold Alpha Plumbline!\""
+        ),
+        "route_text": "Eta Ephemeris (174.0:42.3) -> Cunning (570.8:460.4) -> Epsilon Shifting (487.9:720.1)",
+        "unlock_text": "Taalo Stone (-2 Echo) + Cunning Rekindled (-1 Echo) + Penitent Cordon + Kesh Torch-Cutters",
+        "new_badge": "Penitent Cordon & Two-Bells Wave physically blunt the Mid-Game Second Hush Surge!",
+        "stage_done": 3,
     },
     {
         "type": "tactical",
-        "dur": 8.0,
-        "header": "ANCHOR 4 — MYCELIDS, KORRAK & GREAT CHIME",
-        "pill_idx": 3,
-        "portrait": "veshari",
-        "speaker": "The Veshari Bell-Makers — Harmonic Core",
-        "ship": "utwig",
-        "wave_col": GOLD,
-        "still_start": 95, "still_end": 68,
-        "route": ["Lantern", "Mycelid", "Korrak", "Veshari"],
-        "focus_star": "Veshari",
-        "dialogue_label": "THREE CHIME CRYSTALS & HARMONIC CORE",
-        "player_prompt": "How do we restore the Great Chime and claim the Precursor Harmonic Core?",
+        "dur": 8.5,
+        "header": "MIRROR LINK BRIDGE CHANNEL & 11-NODE UNDER-SPACE",
+        "pill_idx": 5,
+        "portrait": "race-mirror-bridge",
+        "speaker": "The Mirror Captain — Phase-Silver Bridge Channel & Amber Graveyard",
+        "ship": "yehat",
+        "wave_col": PURPLE,
+        "still_start": 30, "still_end": 22,
+        "route": ["Mirror", "UnderSpace"],
+        "focus_star": "UnderSpace",
+        "dialogue_label": "NEW IN v0.32 — MIRROR LINK DEVICE, AMBER GRAVEYARD & ARCHON VAEL-ORR",
+        "player_prompt": "Tell me everything: what really broke us in your first timeline?",
         "quote": (
-            "\"Take the Cracked Chime from the Mycelids, buy the Chime Sphere on Korrak Prime "
-            "(2,500 RU), salvage the Crystal Spindle & Resonance Helix from the Drift's silent ruins — "
-            "and let the Great Chime ring again to unlock the Precursor Harmonic Core!\""
+            "\"I fought the Drift like a second Ur-Quan war — bolted on loud cannons, skipped Cunning, and "
+            "reached the Heart alone while nine suns went dark. Synchronize our timelines, visit Archon "
+            "Vael-Orr at US 500:540, and hail me anytime on our private Mirror Link band.\""
         ),
-        "route_text": "Mycelid Chorus -> Korrak Prime + Ruins -> Restore Great Chime -> Claim Harmonic Core",
-        "unlock_text": "Veshari Resonators + Mycelid Spore-Pods + Precursor Harmonic Core",
-        "new_badge": "Korrak Dredger slag shrapnel + Veshari fast harmonic lances + animated captains!",
-        "anchors_done": 4,
+        "route_text": "Alpha Plumbline (142.5:540.4) -> Toll-Court (US 368:492) -> Graveyard (US 384:576) -> Vael-Orr",
+        "unlock_text": "Mirror Wingman + Mirror Link Transceiver + Drowned Fifth Lamp + Archon Vael-Orr's Chord",
+        "new_badge": "Automatic bridge-to-bridge farewell with your Mirror right after breaking the 3rd Tether!",
+        "stage_done": 4,
     },
-    {"type": "logs",   "dur": 9.0},
-    {"type": "wave2",  "dur": 10.5},
     {
         "type": "tactical",
-        "dur": 9.5,
-        "header": "FINALE — ARCHITECTS, PENITENTS & THE STILLNESS",
+        "dur": 8.5,
+        "header": "CLIMAX — TRUE THRESHOLD HEART PARLEY & 4 EARNED 3-PAGE EPILOGUES",
         "pill_idx": 6,
         "portrait": "stillness",
-        "speaker": "The Stillness — Voice of Below (The Mirror Archive)",
+        "speaker": "The Voice of the Stillness — True Threshold Heart (US 500.0 : 615.0)",
         "ship": "kohrah",
         "wave_col": PINK,
-        "still_start": 68, "still_end": 18,
-        "route": ["Lantern", "Architect", "Threshold"],
-        "focus_star": "Threshold",
-        "dialogue_label": "STORY WAVE 1 & 2 — STILLNESS REVELATION & THE THRESHOLD",
-        "player_prompt": "Wait -- what you are doing to the Drift is wrong! Why do you do this thing?",
+        "still_start": 22, "still_end": 12,
+        "route": ["Mirror", "UnderSpace", "Lantern"],
+        "focus_star": "UnderSpace",
+        "dialogue_label": "FACE-TO-FACE PHILOSOPHICAL PARLEY WITH BELOW & THE PRECURSOR ACCORD",
+        "player_prompt": "Why try to hush two halves of the galaxy when living voices can harmonize?",
         "quote": (
-            "\"Each shard of white glass in my Mirror Archive holds the erased name of a world we soothed. "
-            "Half the Ur-Quan wept and surrendered their Excruciator agony to become our Void-Shards. "
-            "Come then, loud spark — let us see whether your Five Anchors can drown out Below!\""
+            "\"For a quarter-million years your Precursors hammered sparks across our ceiling. Yet you come "
+            "bearing Taalo stone, Vael-Orr's chord, two reconciled bells, and a twin willing to hold the "
+            "Anchor Watch in amber peace. Choose how the Pale Door closes, Captain.\""
         ),
-        "route_text": "Wake Lattice Architects -> Fuse Core -> Swear Penitent Oath / Echo Chord -> Threshold",
-        "unlock_text": "Amplified Vanguard + Architect Conduits + Penitent Anchorites -> Long Door Home!",
-        "new_badge": "100% bespoke Stillness & Penitent philosophy + 'The Pale Silence' Game Over rewrite!",
-        "anchors_done": 5,
+        "route_text": "3 Abyssal Tethers -> Mirror Pre-Heart Farewell -> True Threshold Heart (US 500.0 : 615.0)",
+        "unlock_text": "Laleel's Seal • Krag's Bleed-Off • Static Lullaby • THE PRECURSOR ACCORD (3-Page Epilogues)",
+        "new_badge": "3-page Dynamic Narrative Prose & Voyage Ledger reflecting all v0.32 factions & Requiems!",
+        "stage_done": 5,
     },
-    {"type": "closing", "dur": 5.5},
+    {"type": "closing",  "dur": 5.5},
 ]
 
 
@@ -1029,9 +922,8 @@ def build_video(out_path: Path):
     total_dur = sum(s["dur"] for s in SCENES)
     total_frames = int(round(total_dur * FPS))
     print(f"Generating {out_path.name} ({W}x{H} @ {FPS}fps, {total_dur:.1f}s / {total_frames} frames)...")
-    print(f"  Repo stats: packVersion={stats['pack_version']}, {stats['rmp_count']} RMP overrides, "
-          f"{stats['ship_count']} reworked ships/captains, {stats['bespoke_total']} bespoke lines, "
-          f"{stats['lander_count']} lander logs")
+    print(f"  Repo stats: {stats['release']} packVersion={stats['pack_version']}, {stats['rmp_count']} RMP overrides, "
+          f"{stats['ship_count']} custom ships, {stats['voice_roles']} voices ({stats['voice_clips']} clips)")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -1082,10 +974,8 @@ def build_video(out_path: Path):
                     frame = render_fleet_showcase(ship_assets, stats, t_sec, scene["dur"], global_frame)
                 elif stype == "combat":
                     frame = render_combat_weapons_demo(ship_assets, stats, t_sec, scene["dur"], global_frame)
-                elif stype == "logs":
-                    frame = render_planetary_logs_scene(stats, t_sec, scene["dur"], global_frame)
-                elif stype == "wave2":
-                    frame = render_wave2_showcase(portraits, stats, t_sec, scene["dur"], global_frame)
+                elif stype == "frontier":
+                    frame = render_v032_living_frontier(portraits, stats, t_sec, scene["dur"], global_frame)
                 else:
                     frame = render_tactical_scene(scene, portraits, ship_assets, stats, t_sec, scene["dur"], global_frame)
                 proc.stdin.write(frame.tobytes())
@@ -1104,14 +994,14 @@ def build_video(out_path: Path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate comprehensive Beyond the Pale Door walkthrough & QA MP4")
+    parser = argparse.ArgumentParser(description="Generate comprehensive Beyond the Pale Door v0.32 walkthrough & QA MP4")
     parser.add_argument("--out", type=Path, default=None, help="Output .mp4 path")
     args = parser.parse_args()
 
     if args.out is None:
         stats = collect_repo_stats()
         today = datetime.date.today().isoformat()
-        out_path = ROOT / f"Pale_Door_v{stats['pack_version']}_{today}.mp4"
+        out_path = Path(f"/tmp/Pale_Door_v0_32_{today}.mp4")
     else:
         out_path = args.out
 

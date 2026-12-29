@@ -43,6 +43,7 @@
 #include "uqm/menustat.h"
 #include "../pd5_testbridge.h"
 #include "../pd9_wonders.h"
+#include "../pd21_barter.h"
 #include "../util.h"
 
 /* Pale Drift v0.30: Distinct surface storm & hazard state for Diamond / Obsidian Black Wonders */
@@ -3153,13 +3154,31 @@ PlanetSide (POINT planetLoc)
 	}
 	else if (g_pd30_wonder_kind == PD9_WONDER_DIAMOND)
 	{
-		DrawSISMessage ("PRISM-DIAMOND STORM: REFRACTION ARCS");
-		DrawStatusMessage ("PRISM STORM");
+		int dSlot = CurStarDescPtr ? PD9_GetDiamondStarSlot (CurStarDescPtr) : -1;
+		if (PD21_TryHarvestDiamondWorld (dSlot))
+		{
+			DrawSISMessage ("PRISM-DIAMOND RIFT: +1 LATTICE FILAMENT!");
+			DrawStatusMessage ("+1 FILAMENT");
+		}
+		else
+		{
+			DrawSISMessage ("PRISM-DIAMOND STORM: REFRACTION ARCS");
+			DrawStatusMessage ("PRISM STORM");
+		}
 	}
 	else if (g_pd30_wonder_kind == PD9_WONDER_BLACK)
 	{
-		DrawSISMessage ("OBSIDIAN VOID-RIFT: GRAVITY FISSURES");
-		DrawStatusMessage ("VOID RIFTS");
+		int bSlot = CurStarDescPtr ? PD9_GetBlackStarSlot (CurStarDescPtr) : -1;
+		if (PD21_TryHarvestBlackWorld (bSlot))
+		{
+			DrawSISMessage ("OBSIDIAN VOID-RIFT: +1 VOID-GLASS!");
+			DrawStatusMessage ("+1 V-GLASS");
+		}
+		else
+		{
+			DrawSISMessage ("OBSIDIAN VOID-RIFT: GRAVITY FISSURES");
+			DrawStatusMessage ("VOID RIFTS");
+		}
 	}
 
 	landerInputState.Initialized = FALSE;

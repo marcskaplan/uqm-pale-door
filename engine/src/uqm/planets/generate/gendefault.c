@@ -252,8 +252,8 @@ GenerateDefault_generateOrbital (SOLARSYS_STATE *solarSys, PLANET_DESC *world)
 	else if (newlyLogged)
 	{
 		DrawSISMessage (wonderKind == PD9_WONDER_DIAMOND
-				? "DIAMOND WORLD LOGGED! (+4K RU)"
-				: "BLACK WORLD LOGGED! (+5.5K RU)");
+				? "DIAMOND WORLD! LAND FOR FILAMENT"
+				: "BLACK WORLD! LAND FOR VOID-GLASS");
 		DrawStatusMessage (wonderKind == PD9_WONDER_DIAMOND
 				? "DIAMOND!"
 				: "BLACK WRLD!");
