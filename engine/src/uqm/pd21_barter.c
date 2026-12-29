@@ -1776,7 +1776,19 @@ pd21_barter_render (PD21BarterUIState *pBS)
 	t.align = ALIGN_CENTER;
 	t.baseline.x = SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (214);
-	t.pStr = "UP / DOWN: SELECT DEAL   |   ENTER / SPACE: EXECUTE TRADE";
+	if (pBS->itemCount > maxVis)
+	{
+		const char *hint = (startIdx + maxVis < pBS->itemCount)
+				? "MORE BELOW"
+				: "MORE ABOVE";
+		snprintf (buf, sizeof buf, "DEAL %d/%d (%s)  |  UP/DN: SCROLL  |  ENTER: TRADE",
+				pBS->selIdx + 1, pBS->itemCount, hint);
+		t.pStr = buf;
+	}
+	else
+	{
+		t.pStr = "UP / DOWN: SELECT DEAL   |   ENTER / SPACE: EXECUTE TRADE";
+	}
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 	font_DrawText (&t);
 
@@ -2411,9 +2423,16 @@ pd21_ledger_render (PD21LedgerUIState *pLS)
 	t.align = ALIGN_CENTER;
 	t.baseline.x = SCREEN_WIDTH / 2;
 	t.baseline.y = RES_SCALE (218);
-	t.pStr = (pLS->tab == 0)
-			? "UP/DOWN: MINERAL  |  LEFT/RIGHT: BUYER  |  TAB/1/2: 11 TECH"
-			: "UP/DOWN: SCHEMATIC   |   TAB / 1 / 2: MINERAL PRICES";
+	if (pLS->tab == 0)
+	{
+		t.pStr = "UP/DOWN: MINERAL  |  LEFT/RIGHT: BUYER  |  TAB/1/2: 11 TECH";
+	}
+	else
+	{
+		snprintf (buf, sizeof buf, "SCHEMATIC %d/%d  |  UP/DN: SCROLL  |  TAB/1/2: MINERALS",
+				pLS->itemSel + 1, PD21_GetSchematicCatalogCount ());
+		t.pStr = buf;
+	}
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x7D, 0xD3, 0xFC, 0xFF));
 	font_DrawText (&t);
 
