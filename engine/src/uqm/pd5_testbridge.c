@@ -18,6 +18,7 @@
 #include "pd10_music.h"
 #include "pd15_world_depth.h"
 #include "pd21_barter.h"
+#include "pd22_living_drydock.h"
 #include "starmap.h"
 #include "planets/lander.h"
 #include "planets/planets.h"
@@ -393,7 +394,7 @@ refresh_json_snapshot (void)
 			"\"inStarMap\":%s,\"starmapZoom\":%d,\"starmapMode\":%d,"
 			"\"starmapDeclutter\":%s,\"starmapLrsOpen\":%s,\"starmapLrsStarIdx\":%d,"
 			"\"autopilotX\":%d,\"autopilotY\":%d,"
-			"\"inBlueprintViewer\":%s,\"inBarterScreen\":%s,\"inPriceLedger\":%s,\"inRumorMarket\":%s,\"deviceCount\":%d,"
+			"\"inBlueprintViewer\":%s,\"inBarterScreen\":%s,\"inPriceLedger\":%s,\"inRumorMarket\":%s,\"inDrydockScreen\":%s,\"inDistressModal\":%s,\"deviceCount\":%d,"
 			"\"hasSignetDevice\":%s,\"hasBlueprintDevice\":%s,\"hasTaaloDevice\":%s,"
 			"\"activeInterlude\":%d,\"lastInterlude\":%d,\"interludesSeen\":%u,"
 			"\"silenceCount\":%d,\"echoLevel\":%d,\"jammerDecoded\":%s,"
@@ -440,6 +441,8 @@ refresh_json_snapshot (void)
 			PD21_IsInBarterScreen () ? "true" : "false",
 			PD21_IsInPriceLedger () ? "true" : "false",
 			PD15_IsInRumorMarket () ? "true" : "false",
+			PD22_IsInDrydockScreen () ? "true" : "false",
+			PD22_IsInDistressModal () ? "true" : "false",
 			deviceCount,
 			hasSignetDevice ? "true" : "false",
 			hasBlueprintDevice ? "true" : "false",
@@ -586,7 +589,8 @@ refresh_json_snapshot (void)
 			"\"knowledgeMask\":%u,\"leadCount\":%d,\"pd15SiteMaskLo\":%u,\"pd15SiteMaskHi\":%u,"
 			"\"pd15GossipMaskLo\":%u,\"pd15GossipMaskHi\":%u,"
 			"\"pd15RumorMask\":%u,\"pd15ReactMask\":%u,\"lastSaveOk\":%d,\"lastLoadOk\":%d,"
-			"\"voidGlass\":%d,\"sporeAmber\":%d,\"bellBronze\":%d,\"latticeFilament\":%d,\"hullPatchKits\":%d,"
+			"\"voidGlass\":%d,\"sporeAmber\":%d,\"bellBronze\":%d,\"latticeFilament\":%d,\"hullPatchKits\":%d,\"lanternRelays\":%d,"
+			"\"relitCount\":%d,\"distressRescued\":%d,\"coalitionCount\":%d,\"coalitionMask\":%u,"
 			"\"factionTechMask\":%u,\"factionTechCount\":%d,\"lastMirrorBark\":",
 			PD15_GetLoreTrailsFound (),
 			PD15_GetPoisFound (),
@@ -607,6 +611,11 @@ refresh_json_snapshot (void)
 			PD21_GetCommodity (PD21_COM_BELL_BRONZE),
 			PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT),
 			PD21_GetCommodity (PD21_COM_HULL_PATCH),
+			PD21_GetCommodity (PD21_COM_LANTERN_RELAY),
+			PD22_GetRelayRelitCount (),
+			PD22_GetDistressRescuedCount (),
+			PD22_GetCoalitionAllyCount (),
+			PD22_GetCoalitionAllyMask (),
 			(unsigned)PD21_GetEffectiveFactionTechMask (),
 			PD21_GetUnlockedFactionTechCount ());
 	append_json_escaped (buf, cap, &pos, PD13_GetLastMirrorBark ());
@@ -823,6 +832,28 @@ refresh_nav_json_snapshot (void)
 			pos += (size_t)snprintf (buf + pos, cap - pos, ",\"requiemWorlds\":");
 			append_json_escaped (buf, cap, &pos, reqList);
 		}
+
+		pos += (size_t)snprintf (buf + pos, cap - pos,
+				",\"knowledgeMask\":%u,\"factionTechMask\":%u,\"coalitionMask\":%u,"
+				"\"coalitionCount\":%d,\"relitCount\":%d,\"distressRescued\":%d,"
+				"\"commodities\":[%d,%d,%d,%d,%d,%d],"
+				"\"cargo\":[%u,%u,%u,%u,%u,%u,%u,%u]",
+				PD15_GetKnowledgeMask (),
+				(unsigned)PD21_GetEffectiveFactionTechMask (),
+				PD22_GetCoalitionAllyMask (),
+				PD22_GetCoalitionAllyCount (),
+				PD22_GetRelayRelitCount (),
+				PD22_GetDistressRescuedCount (),
+				PD21_GetCommodity (PD21_COM_VOID_GLASS),
+				PD21_GetCommodity (PD21_COM_SPORE_AMBER),
+				PD21_GetCommodity (PD21_COM_BELL_BRONZE),
+				PD21_GetCommodity (PD21_COM_LATTICE_FILAMENT),
+				PD21_GetCommodity (PD21_COM_HULL_PATCH),
+				PD21_GetCommodity (PD21_COM_LANTERN_RELAY),
+				(unsigned)GLOBAL_SIS (ElementAmounts[0]), (unsigned)GLOBAL_SIS (ElementAmounts[1]),
+				(unsigned)GLOBAL_SIS (ElementAmounts[2]), (unsigned)GLOBAL_SIS (ElementAmounts[3]),
+				(unsigned)GLOBAL_SIS (ElementAmounts[4]), (unsigned)GLOBAL_SIS (ElementAmounts[5]),
+				(unsigned)GLOBAL_SIS (ElementAmounts[6]), (unsigned)GLOBAL_SIS (ElementAmounts[7]));
 	}
 
 	/* Visited star indices */
@@ -1452,6 +1483,13 @@ pd5_test_on_input_frame (void)
 				break;
 			}
 
+			case PD5_TCMD_SET_COALITION:
+			{
+				PD22_SeedCoalitionAllies ((unsigned int)g_cmd_a1);
+				pd5_test_complete_command ();
+				break;
+			}
+
 			default:
 				/* Handled by IP or Comm loop */
 				break;
@@ -1630,7 +1668,8 @@ pd5_test_has_pending_ip_command (void)
 	return (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD
 			|| g_cmd_type == PD5_TCMD_START_SKIRMISH
 			|| g_cmd_type == PD5_TCMD_HOLLOWED_ENC
-			|| g_cmd_type == PD5_TCMD_KESH_ENC) ? TRUE : FALSE;
+			|| g_cmd_type == PD5_TCMD_KESH_ENC
+			|| g_cmd_type == PD5_TCMD_TRIGGER_DISTRESS) ? TRUE : FALSE;
 }
 
 BOOLEAN
@@ -1648,7 +1687,8 @@ pd5_test_poll_ip_command (int *outCmd, int *outA1, int *outA2, int *outA3)
 	if (g_cmd_type == PD5_TCMD_DOCK_STARBASE || g_cmd_type == PD5_TCMD_ORBIT_WORLD
 			|| g_cmd_type == PD5_TCMD_START_SKIRMISH
 			|| g_cmd_type == PD5_TCMD_HOLLOWED_ENC
-			|| g_cmd_type == PD5_TCMD_KESH_ENC)
+			|| g_cmd_type == PD5_TCMD_KESH_ENC
+			|| g_cmd_type == PD5_TCMD_TRIGGER_DISTRESS)
 	{
 		*outCmd = g_cmd_type;
 		*outA1 = g_cmd_a1;

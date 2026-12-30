@@ -49,6 +49,7 @@
 #include "../pd9_wonders.h"
 #include "../pd10_music.h"
 #include "../pd15_world_depth.h"
+#include "../pd22_living_drydock.h"
 #include "../fmv.h"
 #include "options.h"
 #include "libs/graphics/gfx_common.h"
@@ -2066,6 +2067,11 @@ IP_frame (void)
 			RepairSISBorder ();
 			return;
 		}
+		else if (tCmd == PD5_TCMD_TRIGGER_DISTRESS)
+		{
+			PD22_ShowDistressModal (tA1);
+			return;
+		}
 	}
 
 	/* Pale Drift v0.32: Full Animated & Voiced Frontier Encounters inside Dimmed [STATIC] Stars!
@@ -2074,6 +2080,7 @@ IP_frame (void)
 	if (CurStarDescPtr != NULL && !pSolarSysState->InOrbit && !pd5_test_is_enabled ())
 	{
 		static const STAR_DESC *s_pd16_last_static_star = NULL;
+		static const STAR_DESC *s_pd22_last_distress_star = NULL;
 		int sslot = PD8_GetStaticStarSlot (CurStarDescPtr);
 		if (sslot >= 0 && CurStarDescPtr != s_pd16_last_static_star)
 		{
@@ -2124,6 +2131,11 @@ IP_frame (void)
 		else if (sslot < 0)
 		{
 			s_pd16_last_static_star = NULL;
+			if (CurStarDescPtr->Index == 0 && CurStarDescPtr != s_pd22_last_distress_star)
+			{
+				s_pd22_last_distress_star = CurStarDescPtr;
+				PD22_MaybeTriggerDistress ();
+			}
 		}
 	}
 
@@ -2167,6 +2179,13 @@ IP_frame (void)
 			}
 		}
 		RedrawQueue (FALSE);
+		if (CurStarDescPtr && CurStarDescPtr->Index == SOL_DEFINED)
+		{
+			BOOLEAN isInner = playerInInnerSystem ();
+			PD22_DrawLanternCoalitionArmada (isInner,
+					(BOOLEAN)(isInner && pSolarSysState->pOrbitalDesc == &pSolarSysState->PlanetDesc[2]),
+					&pSolarSysState->PlanetDesc[2]);
+		}
 		DrawAutoPilotMessage (FALSE);
 		UnbatchGraphics ();
 	}

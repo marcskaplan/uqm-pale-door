@@ -1581,6 +1581,12 @@ extern int PD16_GetDamagedSlotCount (void);
 #define PD20_TWO_BELLS_CHORD        (1u << 25) /* PD14_FLAGS: Cantor Sola & Exile Master Vex united High Chime + Dampening Clapper */
 #define PD20_FIFTH_LAMP_RETURNED    (1u << 26) /* PD14_FLAGS: Delivered Drowned Fifth Lamp core back to Hearth-Elder Mara */
 
+/* Pale Drift v0.35 ("Living Coalition, Visual Drydock & Two-Way Atlas") — free bits 27..31 of PD14_FLAGS */
+#define PD22_RELAY_RELIT_SHIFT      27u        /* 3 bits (0..7): dimmed stars relit via Harmonic Lantern Relays */
+#define PD22_RELAY_RELIT_MASK       (0x7u << PD22_RELAY_RELIT_SHIFT)
+#define PD22_DISTRESS_SHIFT         30u        /* 2 bits (0..3): Coalition distress signals rescued */
+#define PD22_DISTRESS_MASK          (0x3u << PD22_DISTRESS_SHIFT)
+
 extern BOOLEAN PD20_CheckMidgameSurgeAndMirrorBeats (void);
 
 #if defined(__cplusplus)

@@ -41,6 +41,7 @@
  *   0..10  (11 bits): 11 Faction-Exclusive Precursor & Alien Schematics
  *  11..18  (8 bits) : Prism-Diamond World surface Lattice Filament drops (slots 0..7)
  *  19..26  (8 bits) : Obsidian Black World surface Void-Glass drops (slots 0..7)
+ *  27..29  (3 bits) : Harmonic Lantern Relays held (0..7)
  */
 
 #define PD21_INV_ARCHIVE_WEST_BIT  (1u << 25)
@@ -50,6 +51,9 @@
 
 #define PD21_DIAMOND_DROP_SHIFT    11u
 #define PD21_BLACK_DROP_SHIFT      19u
+#define PD21_RELAY_SHIFT           27u
+#define PD21_RELAY_MASK            (0x7u << PD21_RELAY_SHIFT)
+#define PD21_RELAY_MAX_STACK       7
 
 int
 PD21_GetCommodity (PD21_CommodityId id)
@@ -58,6 +62,8 @@ PD21_GetCommodity (PD21_CommodityId id)
 	unsigned shift;
 	if ((int)id < 0 || id >= PD21_COM_COUNT)
 		return 0;
+	if (id == PD21_COM_LANTERN_RELAY)
+		return (int)(((DWORD)GET_GAME_STATE (PD21_FACTION_TECH) & PD21_RELAY_MASK) >> PD21_RELAY_SHIFT);
 	raw = (DWORD)GET_GAME_STATE (PD21_TRADE_INV);
 	shift = (unsigned)id * 5u;
 	return (int)((raw >> shift) & 0x1Fu);
@@ -70,6 +76,17 @@ PD21_SetCommodity (PD21_CommodityId id, int count)
 	unsigned shift;
 	if ((int)id < 0 || id >= PD21_COM_COUNT)
 		return;
+	if (id == PD21_COM_LANTERN_RELAY)
+	{
+		if (count < 0)
+			count = 0;
+		else if (count > PD21_RELAY_MAX_STACK)
+			count = PD21_RELAY_MAX_STACK;
+		raw = (DWORD)GET_GAME_STATE (PD21_FACTION_TECH);
+		raw = (raw & ~PD21_RELAY_MASK) | (((DWORD)count & 0x7u) << PD21_RELAY_SHIFT);
+		SET_GAME_STATE (PD21_FACTION_TECH, raw);
+		return;
+	}
 	if (count < 0)
 		count = 0;
 	else if (count > PD21_COM_MAX_STACK)
@@ -85,11 +102,12 @@ int
 PD21_AddCommodity (PD21_CommodityId id, int delta)
 {
 	int cur = PD21_GetCommodity (id);
+	int maxStack = (id == PD21_COM_LANTERN_RELAY) ? PD21_RELAY_MAX_STACK : PD21_COM_MAX_STACK;
 	int next = cur + delta;
 	if (next < 0)
 		next = 0;
-	else if (next > PD21_COM_MAX_STACK)
-		next = PD21_COM_MAX_STACK;
+	else if (next > maxStack)
+		next = maxStack;
 	PD21_SetCommodity (id, next);
 	return next - cur;
 }
@@ -113,6 +131,7 @@ PD21_GetCommodityName (PD21_CommodityId id)
 		case PD21_COM_BELL_BRONZE:      return "Bell-Bronze";
 		case PD21_COM_LATTICE_FILAMENT: return "Lattice Filament";
 		case PD21_COM_HULL_PATCH:       return "Hull-Patch Kit";
+		case PD21_COM_LANTERN_RELAY:    return "Lantern Relay";
 		default:                        return "Unknown";
 	}
 }
@@ -127,6 +146,7 @@ PD21_GetCommodityShortName (PD21_CommodityId id)
 		case PD21_COM_BELL_BRONZE:      return "Bell-Bronze";
 		case PD21_COM_LATTICE_FILAMENT: return "Filament";
 		case PD21_COM_HULL_PATCH:       return "Patch Kit";
+		case PD21_COM_LANTERN_RELAY:    return "Relay";
 		default:                        return "Unknown";
 	}
 }
@@ -617,6 +637,17 @@ static const PD21_DealDef g_pd21_deals[] =
 		"addons/pale-door-voices/base/comm/pd21/laleel_patch.ogg",
 		"*Vitrified* rift-slag braided through rare-earth mesh -- stow this *Hull-Patch Kit* in your Devices bay, and you can mend a cracked rib anywhere in the *dark*."
 	},
+	{
+		PD21_HUB_LALEEL, 2,
+		-1, 0, -1, 0,
+		PD21_COM_LATTICE_FILAMENT, 1, PD21_COM_BELL_BRONZE, 1,
+		PD21_COM_LANTERN_RELAY, 1, -1, 0, 0, 0, 0, 0,
+		0, 0, FALSE, 0u,
+		"Forge 1 Lattice Filament + 1 Bell-Bronze into +1 Harmonic Lantern Relay.",
+		"FORGED +1 HARMONIC LANTERN RELAY!",
+		"addons/pale-door-voices/base/comm/pd21/laleel_relay.ogg",
+		"Set this *Harmonic Lantern Relay* inside a hushed system's *Devices* bay, Captain -- its *bell-bronze* chime and *lattice* prism will kindle one dimmed sun back to life."
+	},
 
 	/* ---- Factor Krag (Korrak Furnace) ---- */
 	{
@@ -791,6 +822,17 @@ static const PD21_DealDef g_pd21_deals[] =
 		"UNLOCKED: RIFT HARMONIC BEAM!",
 		"addons/pale-door-voices/base/comm/pd21/sola_beam.ogg",
 		"No Melnorme broker has ever held this Chimekeeper score. We transmit the Rift Harmonic Beam schematic to your Lantern drydock -- an instant hitscan harmonic laser tuned to shatter Abyssal hulls!"
+	},
+	{
+		PD21_HUB_SOLA, 2,
+		-1, 0, -1, 0,
+		PD21_COM_BELL_BRONZE, 1, PD21_COM_LATTICE_FILAMENT, 1,
+		PD21_COM_LANTERN_RELAY, 1, -1, 0, 0, 0, 0, 0,
+		0, 0, FALSE, 0u,
+		"Tune 1 Bell-Bronze + 1 Lattice Filament into +1 Harmonic Lantern Relay.",
+		"FORGED +1 HARMONIC LANTERN RELAY!",
+		"addons/pale-door-voices/base/comm/pd21/sola_relay.ogg",
+		"One Harmonic Lantern Relay cast and tuned to the old Chimeheart fifth! Carry it into a darkened star, sound it from your Devices bay, and push the Stillness back!"
 	},
 
 	/* ---- Exile Master Vex (Silent Bellwrights) ---- */
@@ -1160,6 +1202,7 @@ pd21_commodity_icon_idx (PD21_CommodityId id)
 		case PD21_COM_BELL_BRONZE:      return AQUA_HELIX_DEVICE;
 		case PD21_COM_LATTICE_FILAMENT: return CLEAR_SPINDLE_DEVICE;
 		case PD21_COM_HULL_PATCH:       return TAALO_PROTECTOR_DEVICE;
+		case PD21_COM_LANTERN_RELAY:    return SUN_DEVICE;
 		default:                        return GLOWING_ROD_DEVICE;
 	}
 }
@@ -1642,10 +1685,10 @@ pd21_barter_render (PD21BarterUIState *pBS)
 	SetContextForeGroundColor (BUILD_COLOR_RGBA (0x1E, 0x4D, 0x6B, 0xFF));
 	DrawFilledRectangle (&box);
 
-	/* 5 Drift Commodities & Hull-Patch Kits (2 rows) */
+	/* 6 Drift Commodities, Hull-Patch Kits & Lantern Relays (3x2 grid) */
 	for (i = 0; i < PD21_COM_COUNT; ++i)
 	{
-		static const char *const cTag[PD21_COM_COUNT] = { "GLS", "AMB", "BRZ", "FIL", "KIT" };
+		static const char *const cTag[PD21_COM_COUNT] = { "GLS", "AMB", "BRZ", "FIL", "KIT", "RLY" };
 		int col = i % 3;
 		int row = i / 3;
 		COORD cx = RES_SCALE (196 + col * 40);
@@ -1709,6 +1752,20 @@ pd21_barter_render (PD21BarterUIState *pBS)
 		t.baseline.y = RES_SCALE (158);
 		t.pStr = "immediately for 0 RU!";
 		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+	}
+	else if (selDeal && selDeal->rewardCom == PD21_COM_LANTERN_RELAY)
+	{
+		t.pStr = "Relights 1 dimmed [STATIC] star!";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xFD, 0xE0, 0x47, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (158);
+		t.pStr = "Deploy inside a dark star from";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0xCB, 0xD5, 0xE1, 0xFF));
+		font_DrawText (&t);
+		t.baseline.y = RES_SCALE (168);
+		t.pStr = "Manifest -> Devices (-1 Dark).";
+		SetContextForeGroundColor (BUILD_COLOR_RGBA (0x94, 0xA3, 0xB8, 0xFF));
 		font_DrawText (&t);
 	}
 	else if (selDeal)

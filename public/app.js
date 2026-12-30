@@ -1101,7 +1101,7 @@ function patchCheatsConfig(FS, settings) {
 }
 
 /* ==================== WASM Engine Boot Sequence ==================== */
-const WASM_BUILD_TAG = 'v72';
+const WASM_BUILD_TAG = 'v73';
 
 function loadEmscriptenScript() {
   return new Promise((resolve, reject) => {
@@ -1897,7 +1897,7 @@ function buildVoyageTextSummary(navOverride = null) {
   const spared = Math.max(0, 12 - (Number(n.silenceCount) || 0));
   const eld = describeEldersOutcome(Number(n.eldersChoice) || 0).label;
   return [
-    `UQM: Beyond the Pale Door (v0.33 · Seed 215908) — Voyage Ledger`,
+    `UQM: Beyond the Pale Door (v0.35 · Seed 215908) — Voyage Ledger`,
     `Flagship: ${n.shipName || 'Vindicator'} (${n.chassisName || 'Vindicator-Class'}) · Date: ${n.hudDateStr || 'AY51725'}`,
     `Outcome: ${describeEndingName(n.endingChoice)} (${unlockedCount}/4 Endings Unlocked)`,
     `Moral Clock: ${spared}/12 Stars Spared (Silence Tier ${n.silenceTier || 0}) · Hull Echo: ${n.echoLevel || 0}/10${n.mycelidFreed ? ' [Cunning Freed -1]' : ''}${n.chorusResonance ? ' [Chorus Resonance -1]' : ''}`,
@@ -3311,6 +3311,9 @@ function setupAutotestBridge(mod) {
     KESH_ENC: 36,
     COMPLETE_TRAILS: 37,
     SET_COMMODITY: 38,
+    TRIGGER_DISTRESS: 39,
+    SET_COALITION: 40,
+    OPEN_DRYDOCK: 41,
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -3410,6 +3413,8 @@ function setupAutotestBridge(mod) {
     startKeshEncounter: (cyborg = 1) => exec(TCMD.KESH_ENC, cyborg),
     completeAllTrails: (trailId = 0) => exec(TCMD.COMPLETE_TRAILS, trailId),
     setCommodity: (type = 0, qty = 0) => exec(TCMD.SET_COMMODITY, type, qty),
+    triggerDistress: (idx = 0) => exec(TCMD.TRIGGER_DISTRESS, idx),
+    setCoalition: (mask = 0xFF) => exec(TCMD.SET_COALITION, mask),
     dumpGalaxyAtlas,
   };
   window.__uqmTest = api;

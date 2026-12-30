@@ -38,6 +38,7 @@
 #include "util.h"
 #include "pd5_testbridge.h"
 #include "pd8_modules.h"
+#include "pd22_living_drydock.h"
 
 
 static void CleanupAfterStarBase (void);
@@ -450,6 +451,7 @@ ExitStarBase:
 		else
 		{
 			BYTE OldState;
+			BOOLEAN runClassic = TRUE;
 
 			if (IS_HD && !hdFuelFrame)
 				hdFuelFrame =
@@ -458,15 +460,20 @@ ExitStarBase:
 			switch (OldState = pMS->CurState)
 			{
 				case OUTFIT_STARSHIP:
-					pMS->InputFunc = DoOutfit;
+					runClassic = PD22_ShowDrydockScreen ();
+					if (runClassic)
+						pMS->InputFunc = DoOutfit;
 					break;
 				case SHIPYARD:
 					pMS->InputFunc = DoShipyard;
 					break;
 			}
 
-			SetMenuSounds (MENU_SOUND_ARROWS, MENU_SOUND_SELECT);
-			DoInput (pMS, TRUE);
+			if (runClassic)
+			{
+				SetMenuSounds (MENU_SOUND_ARROWS, MENU_SOUND_SELECT);
+				DoInput (pMS, TRUE);
+			}
 
 			if (IS_HD)
 			{
