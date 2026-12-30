@@ -24,7 +24,8 @@ typedef enum
 	PD21_COM_BELL_BRONZE = 2,      /* Counter-phase acoustic alloy (Cantor Sola / Exile Master Vex) */
 	PD21_COM_LATTICE_FILAMENT = 3, /* Precursor phase-crystal (Prism-Diamond Worlds / Under-Space / Architects) */
 	PD21_COM_HULL_PATCH = 4,       /* Field Hull-Patch Kit — mends 1 cracked flagship bay anywhere (0 RU) */
-	PD21_COM_COUNT = 5
+	PD21_COM_LANTERN_RELAY = 5,    /* Harmonic Lantern Relay — relights 1 dimmed [STATIC] star (-1 Silence) */
+	PD21_COM_COUNT = 6
 } PD21_CommodityId;
 
 #define PD21_COM_MAX_STACK 31

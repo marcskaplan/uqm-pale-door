@@ -11,7 +11,7 @@
   },
   "paleDoorPack": {
     "id": "pale-door",
-    "name": "Beyond the Pale Door v0.33 \u2014 The Drift Barter Network & Faction-Exclusive Precursor Tech (24 Voiced Roles & 14 Custom Ships)",
+    "name": "Beyond the Pale Door v0.35 \u2014 Living Coalition, Visual Drydock & Two-Way Trade Atlas (24 Voiced Roles & 14 Custom Ships)",
     "filename": "pale-door.uqm",
     "url": "/assets/pale-door.uqm?v=52",
     "packVersion": 52,
@@ -29,7 +29,7 @@
   },
   "paleDoorHdPack": {
     "id": "pale-door-hd",
-    "name": "Beyond the Pale Door v0.33 \u2014 4\u00d7 HD Art, 14 Ships, Captains, 24 Portraits & Cutscenes",
+    "name": "Beyond the Pale Door v0.35 \u2014 4\u00d7 HD Art, 14 Ships, Captains, 24 Portraits & Cutscenes",
     "filename": "pale-door-hd.uqm",
     "url": "/assets/pale-door-hd.uqm?v=4",
     "packVersion": 4,
@@ -38,11 +38,11 @@
   },
   "paleDoorVoicesPack": {
     "id": "pale-door-voices",
-    "name": "Beyond the Pale Door v0.33 \u2014 100% Voiced 24-Role Neural AI Pack (1,873 Clips)",
+    "name": "Beyond the Pale Door v0.35 \u2014 100% Voiced 24-Role Neural AI Pack (1,875 Clips)",
     "filename": "pale-door-voices.uqm",
-    "url": "/assets/pale-door-voices.uqm?v=36",
-    "packVersion": 36,
-    "sizeBytes": 67487919,
+    "url": "/assets/pale-door-voices.uqm?v=37",
+    "packVersion": 37,
+    "sizeBytes": 67550519,
     "required": false
   },
   "addons": [

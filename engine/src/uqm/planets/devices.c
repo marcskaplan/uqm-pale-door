@@ -56,6 +56,7 @@
 #define PD21_DEV_BELL_BRONZE      (PD21_DEV_FIRST + PD21_COM_BELL_BRONZE)
 #define PD21_DEV_LATTICE_FILAMENT (PD21_DEV_FIRST + PD21_COM_LATTICE_FILAMENT)
 #define PD21_DEV_HULL_PATCH       (PD21_DEV_FIRST + PD21_COM_HULL_PATCH)
+#define PD21_DEV_LANTERN_RELAY    (PD21_DEV_FIRST + PD21_COM_LANTERN_RELAY)
 #define PD21_MAX_DEVICE_LIST      (NUM_DEVICES + PD21_COM_COUNT)
 
 #define DEVICE_ICON_WIDTH  RES_SCALE (16)
@@ -105,6 +106,7 @@ PD21_GetDeviceIconSprite (COUNT device)
 		case PD21_DEV_BELL_BRONZE:      return AQUA_HELIX_DEVICE;
 		case PD21_DEV_LATTICE_FILAMENT: return CLEAR_SPINDLE_DEVICE;
 		case PD21_DEV_HULL_PATCH:       return TAALO_PROTECTOR_DEVICE;
+		case PD21_DEV_LANTERN_RELAY:    return SUN_DEVICE;
 		default:                        return (BYTE)device;
 	}
 }
@@ -182,6 +184,10 @@ DrawDevice (COUNT device, COUNT pos, bool selected)
 			case PD21_COM_HULL_PATCH:
 				line1 = "Hull-Patch";
 				unit = "Kit";
+				break;
+			case PD21_COM_LANTERN_RELAY:
+				line1 = "Lantern";
+				unit = "Relay";
 				break;
 			default:
 				break;
@@ -621,6 +627,29 @@ InvokeDevice (BYTE which_device)
 			snprintf (msg, sizeof msg, "FIELD PATCHED 1 BAY! (%d CRACKED LEFT)",
 					PD16_GetDamagedSlotCount ());
 			DrawSISMessage (msg);
+			return DEVICE_SUCCESS;
+		}
+		case PD21_DEV_LANTERN_RELAY:
+		{
+			int silence = PD5_GetSilenceCount ();
+			DWORD flags;
+			int relit;
+			if (PD21_GetCommodity (PD21_COM_LANTERN_RELAY) <= 0)
+				return DEVICE_FAILURE;
+			if (!CurStarDescPtr || PD8_GetStaticStarSlot (CurStarDescPtr) < 0 || silence <= 0)
+			{
+				DrawSISMessage ("DEPLOY AT A DIMMED [STATIC] STAR!");
+				return DEVICE_FAILURE;
+			}
+			PD21_AddCommodity (PD21_COM_LANTERN_RELAY, -1);
+			PD5_SetSilenceCount (silence - 1);
+			flags = (DWORD)GET_GAME_STATE (PD14_FLAGS);
+			relit = (int)((flags & PD22_RELAY_RELIT_MASK) >> PD22_RELAY_RELIT_SHIFT);
+			if (relit < 7)
+				++relit;
+			flags = (flags & ~PD22_RELAY_RELIT_MASK) | (((DWORD)relit & 0x7u) << PD22_RELAY_RELIT_SHIFT);
+			SET_GAME_STATE (PD14_FLAGS, flags);
+			DrawSISMessage ("RELAY LIT! STAR SAVED (-1 DARK)");
 			return DEVICE_SUCCESS;
 		}
 	}

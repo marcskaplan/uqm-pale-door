@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door v0.33</title>
+  <title>Stillness Frontier Star Atlas — UQM: Beyond the Pale Door v0.35</title>
   <style>
     :root {
       --bg: #040711;
@@ -272,6 +272,48 @@
     .b-cool { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
     .b-visited { background: rgba(250, 204, 21, 0.22); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.48); }
     .b-lrs { background: rgba(45, 212, 191, 0.20); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.48); }
+    .b-barter { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.55); }
+    .b-tech { background: rgba(56, 189, 248, 0.24); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .b-dimmed { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.55); }
+
+    .coalition-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700;
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fde68a; white-space: nowrap;
+    }
+    .trade-strip {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 6px 7px; border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: rgba(20, 26, 48, 0.62);
+    }
+    .trade-strip-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .pill[data-filter="barter"].active { background: rgba(251, 191, 36, 0.28); border-color: #fbbf24; color: #fef3c7; }
+    .pill[data-filter="tech"].active { background: rgba(56, 189, 248, 0.30); border-color: #38bdf8; color: #e0f2fe; }
+    .trade-select {
+      width: 100%; padding: 4px 7px; border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: #050916; color: #fde68a; font-size: 11px; font-weight: 600;
+      outline: none; cursor: pointer;
+    }
+    .trade-select:focus { border-color: var(--gold); }
+    .ins-trade-box {
+      background: rgba(251, 191, 36, 0.10);
+      border: 1px solid rgba(251, 191, 36, 0.40);
+      border-radius: 8px; padding: 6px 9px; margin-bottom: 7px;
+      font-size: 11px; line-height: 1.45; color: #fef3c7;
+    }
+    .ins-trade-box strong { color: #fbbf24; }
+    .row-plot-btn {
+      float: right; margin-left: 6px; padding: 1px 6px; border-radius: 5px;
+      font-size: 9.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      background: rgba(16, 185, 129, 0.22); color: #a7f3d0;
+    }
+    .row-plot-btn:hover { background: rgba(16, 185, 129, 0.38); color: #fff; }
 
     /* Full-Bleed Star Chart Stage */
     main {
@@ -640,12 +682,15 @@
         <div class="brand-dot"></div>
         <div>
           <h1>Stillness Frontier Star Atlas</h1>
-          <p>Beyond the Pale Door v0.33 · Seed 215908</p>
+          <p>Beyond the Pale Door v0.35 · Seed 215908</p>
         </div>
       </div>
       <div class="live-pill" id="live-sync-pill" title="Automatically syncs live ship position, fuel, visited stars &amp; discovered spheres when the game is open">
         <span class="live-dot"></span>
         <span id="live-sync-text">STANDALONE · Seed 215908</span>
+      </div>
+      <div class="coalition-pill hidden" id="coalition-sync-pill" title="Live Lantern Coalition Armada, unlocked Faction Tech &amp; Harmonic Relays">
+        <span id="coalition-sync-text">Coalition 0/8 · Tech 0/11 · Relays 0</span>
       </div>
     </div>
 
@@ -683,9 +728,35 @@
           <button class="pill" data-filter="plot">Story</button>
           <button class="pill" data-filter="krell">Krell</button>
           <button class="pill" data-filter="rich">Rich</button>
-          <button class="pill" data-filter="static">Static (12)</button>
+          <button class="pill" data-filter="static">Dimmed (<span id="st-dimmed-pill">12</span>)</button>
           <button class="pill" data-filter="visited">Visited (<span id="st-visited-pill">0</span>)</button>
           <button class="pill" data-filter="all">All 502</button>
+        </div>
+        <div class="trade-strip" id="trade-filter-strip">
+          <div class="trade-strip-row">
+            <button class="pill" data-filter="barter" title="Show Drift Barter Hubs (spoiler-safe in Fog-of-War)">Barter Hubs</button>
+            <button class="pill" data-filter="tech" title="Show hubs offering unowned faction-exclusive Precursor/alien tech">Unowned Alien Tech</button>
+          </div>
+          <select id="mineral-buyer-filter" class="trade-select" title="Highlight hubs that buy this mineral or Drift commodity (Shift+Click star or dbl-click row to plot Autopilot)">
+            <option value="">Mineral / Commodity Buyer: Any</option>
+            <optgroup label="Raw Minerals">
+              <option value="m:0">Common Elements</option>
+              <option value="m:1">Corrosives</option>
+              <option value="m:2">Base Metal</option>
+              <option value="m:3">Noble Gases</option>
+              <option value="m:4">Precious Metals</option>
+              <option value="m:5">Rare Earths</option>
+              <option value="m:6">Radioactives</option>
+              <option value="m:7">Exotics</option>
+            </optgroup>
+            <optgroup label="Drift Commodities">
+              <option value="c:0">Void-Glass</option>
+              <option value="c:1">Spore-Amber</option>
+              <option value="c:2">Bell-Bronze</option>
+              <option value="c:3">Lattice Filament</option>
+              <option value="c:4">Hull-Patch Kit</option>
+            </optgroup>
+          </select>
         </div>
         <div class="stats-strip" id="stats-strip">
           <div class="stat-box"><strong id="st-total">502</strong><span>Systems</span></div>
@@ -803,6 +874,7 @@
           <button class="btn btn-sm" id="btn-copy-coords">Copy</button>
         </div>
         <div class="route-box" id="ins-route" style="display:none;"></div>
+        <div class="ins-trade-box" id="ins-trade" style="display:none;"></div>
         <div class="meta" id="ins-desc"></div>
         <div class="reward" id="ins-reward" style="display:none;"></div>
         <div class="planet-chips" id="ins-planets"></div>
@@ -907,6 +979,89 @@
     let liveVisitedSet = new Set();
     let liveMarkedSet = new Set();
     let liveDimmedSet = new Set();
+    let currentBuyerFilter = '';
+
+    // v0.35 Drift Barter Hubs registry (matched by exact s.plot or s.category === 'krell')
+    const MINERAL_NAMES = [
+      'Common Elements', 'Corrosives', 'Base Metal', 'Noble Gases',
+      'Precious Metals', 'Rare Earths', 'Radioactives', 'Exotics'
+    ];
+    const COMMODITY_NAMES = [
+      'Void-Glass', 'Spore-Amber', 'Bell-Bronze', 'Lattice Filament', 'Hull-Patch Kit'
+    ];
+    const BARTER_HUBS = {
+      1:  { name: 'Caretaker Laleel (The Lantern)', knowBit: 1 << 0,  buysMinerals: [5],             buysCommodities: [0, 2, 3], offers: 'Hull-Patch Kit, Lantern Relay, Fuel', techs: [] },
+      21: { name: 'Factor Krag (Korrak Furnace)',   knowBit: 1 << 3,  buysMinerals: [0, 1, 2, 3, 6], buysCommodities: [0],       offers: 'Fuel, Patch Kit, Bulk Hold, Abyssal Cannon', techs: [{ bit: 1 << 1, name: 'Bulk Compress Hold', cost: '25 Base + 15 Corrosive' }, { bit: 1 << 10, name: 'Abyssal Rift Cannon', cost: '2 Void-Glass + 15 Exotics' }] },
+      41: { name: 'Capt. Rask (Kesh Salvage)',      knowBit: 1 << 17, buysMinerals: [1, 2],          buysCommodities: [],        offers: 'Void-Glass, Exotics, Bulk Hold', techs: [{ bit: 1 << 1, name: 'Bulk Compress Hold', cost: '20 Corrosive + 20 Base' }] },
+      37: { name: 'Mycelid Chorus (Cunning)',       knowBit: 1 << 5,  buysMinerals: [0, 3],          buysCommodities: [],        offers: 'Spore-Amber, Bio Cryo-Pod', techs: [{ bit: 1 << 2, name: 'Xenobiology Cryo-Pod', cost: '20 Noble + 15 Common' }] },
+      6:  { name: 'Elder Mara (The Hollowed)',      knowBit: 1 << 19, buysMinerals: [3],             buysCommodities: [1],       offers: 'Patch Kit, Bio Cryo-Pod', techs: [{ bit: 1 << 2, name: 'Xenobiology Cryo-Pod', cost: '1 Spore-Amber + 15 Noble' }] },
+      36: { name: 'Cantor Sola (Chimekeepers)',     knowBit: 1 << 4,  buysMinerals: [4, 5],          buysCommodities: [2, 3],    offers: 'Bell-Bronze, Lantern Relay, Rift Beam', techs: [{ bit: 1 << 6, name: 'Rift Harmonic Beam', cost: '2 Bell-Bronze + 15 Precious' }] },
+      52: { name: 'Master Vex (Bellwrights)',       knowBit: 1 << 20, buysMinerals: [1, 4],          buysCommodities: [2],       offers: 'Bell-Bronze, Phase Cloak, Lullaby Tech', techs: [{ bit: 1 << 5, name: 'Lullaby Cloak Field', cost: '1 Bell-Bronze + 15 Corrosive' }, { bit: 1 << 3, name: 'Static Lullaby Gun', cost: '1 Bell-Bronze + 15 Precious' }, { bit: 1 << 4, name: 'Static Lullaby Coil', cost: '1 Bell-Bronze + 15 Corrosive' }] },
+      16: { name: 'Null-Nine (Static Cult)',        knowBit: 1 << 6,  buysMinerals: [1, 6],          buysCommodities: [],        offers: 'Void-Glass, Lullaby Gun & Coil', techs: [{ bit: 1 << 3, name: 'Static Lullaby Gun', cost: '15 Radioactive + 15 Corrosive' }, { bit: 1 << 4, name: 'Static Lullaby Coil', cost: '15 Radioactive + 10 Corrosive' }] },
+      18: { name: 'Chief Vance (Echo Vault)',       knowBit: 1 << 8,  buysMinerals: [2, 5],          buysCommodities: [0],       offers: 'Patch Kit, Lead-Mesh Baffle', techs: [{ bit: 1 << 0, name: 'Lead-Mesh Baffle', cost: '15 Base + 10 Rare Earth' }] },
+      40: { name: 'The Orz (Alpha Ephemeris)',      knowBit: 1 << 11, buysMinerals: [7],             buysCommodities: [1],       offers: 'Orz Fold-Skin Hull', techs: [{ bit: 1 << 7, name: 'Orz Fold-Skin Hull', cost: '1 Spore-Amber + 10 Exotics' }] },
+      17: { name: 'Lattice Architects',             knowBit: 1 << 7,  buysMinerals: [6, 7],          buysCommodities: [3],       offers: 'Lattice Filament, Prism Ray, Amber Core', techs: [{ bit: 1 << 8, name: 'Lattice Prism Ray', cost: '1 Filament + 10 Exotics' }, { bit: 1 << 9, name: 'Amber Zero-Point Core', cost: '2 Filament + 15 Radioactives' }] },
+      38: { name: 'Magistrate Vero (Undertow)',     knowBit: 1 << 21, buysMinerals: [],              buysCommodities: [0, 2],    offers: 'Abyssal Rift Cannon', techs: [{ bit: 1 << 10, name: 'Abyssal Rift Cannon', cost: '1 Bell-Bronze + 1 Void-Glass' }] },
+      krell: { name: 'Trader Krell (Melnorme)',     knowBit: 1 << 1,  buysMinerals: [],              buysCommodities: [0, 1, 2, 3], offers: 'Buys Drift Commodities for Melnorme Credits', techs: [] },
+    };
+
+    function getBarterHub(s) {
+      if (!s) return null;
+      if (s.category === 'krell') return BARTER_HUBS.krell;
+      return BARTER_HUBS[s.plot] || null;
+    }
+
+    function isHubRevealed(s, hub) {
+      if (!s || !hub) return false;
+      if (!isFogActive()) return true;
+      if (s.plot === 1 || s.category === 'krell' || isVisited(s)) return true;
+      const km = (liveNav && typeof liveNav.knowledgeMask === 'number') ? liveNav.knowledgeMask : 0;
+      return (km & hub.knowBit) !== 0;
+    }
+
+    function getUnownedTechs(hub) {
+      if (!hub || !Array.isArray(hub.techs) || !hub.techs.length) return [];
+      const tm = (liveNav && typeof liveNav.factionTechMask === 'number') ? liveNav.factionTechMask : 0;
+      return hub.techs.filter(t => (tm & t.bit) === 0);
+    }
+
+    function matchesBuyerFilter(s, hub) {
+      if (!currentBuyerFilter) return true;
+      if (!hub || !isHubRevealed(s, hub)) return false;
+      const [kind, rawIdx] = currentBuyerFilter.split(':');
+      const idx = Number(rawIdx);
+      if (kind === 'm') return hub.buysMinerals.includes(idx);
+      if (kind === 'c') return hub.buysCommodities.includes(idx);
+      return false;
+    }
+
+    function isTradeHighlightStar(s) {
+      const hub = getBarterHub(s);
+      if (!hub || !isHubRevealed(s, hub)) return false;
+      if (currentBuyerFilter) return matchesBuyerFilter(s, hub);
+      if (currentFilter === 'barter') return true;
+      if (currentFilter === 'tech') return getUnownedTechs(hub).length > 0;
+      return false;
+    }
+
+    function updateTradeDropdownCounts() {
+      const sel = document.getElementById('mineral-buyer-filter');
+      if (!sel) return;
+      const cargo = (liveNav && Array.isArray(liveNav.cargo)) ? liveNav.cargo : null;
+      const coms = (liveNav && Array.isArray(liveNav.commodities)) ? liveNav.commodities : null;
+      for (const opt of sel.querySelectorAll('option[value]')) {
+        if (!opt.value) continue;
+        const [kind, rawIdx] = opt.value.split(':');
+        const idx = Number(rawIdx);
+        if (kind === 'm') {
+          const hold = cargo && typeof cargo[idx] === 'number' ? ` (${cargo[idx]})` : '';
+          opt.textContent = MINERAL_NAMES[idx] + hold;
+        } else if (kind === 'c') {
+          const hold = coms && typeof coms[idx] === 'number' ? ` (${coms[idx]})` : '';
+          opt.textContent = COMMODITY_NAMES[idx] + hold;
+        }
+      }
+    }
 
     // Persisted local visited stars & notes
     let savedState = { visited: {}, notes: {} };
@@ -1133,21 +1288,34 @@
           : `${s.name} ${s.role || ''} ${s.notes || ''} ${s.region || ''} ${fmtCoord(s.x, s.y)} ${(s.planets || []).join(' ')} ${note}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
+      if (currentBuyerFilter) {
+        const hub = getBarterHub(s);
+        if (!matchesBuyerFilter(s, hub)) return false;
+      }
       if (currentFilter === 'all') return true;
+      if (currentFilter === 'barter') {
+        const hub = getBarterHub(s);
+        return Boolean(hub && isHubRevealed(s, hub));
+      }
+      if (currentFilter === 'tech') {
+        const hub = getBarterHub(s);
+        return Boolean(hub && isHubRevealed(s, hub) && getUnownedTechs(hub).length > 0);
+      }
       if (currentFilter === 'lrs') return isInLrsRange(s);
       if (currentFilter === 'visited') return isVisited(s);
       if (currentFilter === 'krell') return s.category === 'krell';
+      if (currentFilter === 'static') return isLiveConnected() ? liveDimmedSet.has(s.idx) : (s.silence >= 0);
       if (isFogActive() && isSpoiledHidden(s)) {
         if (currentFilter === 'rich') return false;
-        if (currentFilter === 'cool') return s.category === 'krell' || s.size === 2 || isVisited(s) || isInLrsRange(s) || isPinned(s);
-        if (currentFilter === 'diamond' || currentFilter === 'black' || currentFilter === 'rainbow' || currentFilter === 'plot' || currentFilter === 'static') return false;
+        if (currentFilter === 'cool') return s.category === 'krell' || s.size === 2 || isVisited(s) || isInLrsRange(s) || isPinned(s) || Boolean(currentBuyerFilter);
+        if (currentFilter === 'diamond' || currentFilter === 'black' || currentFilter === 'rainbow' || currentFilter === 'plot') return false;
       }
       if (currentFilter === 'diamond') return s.diamond >= 0;
       if (currentFilter === 'black') return s.black >= 0;
       if (currentFilter === 'rainbow') return s.category === 'rainbow';
       if (currentFilter === 'plot') return s.category === 'plot' || s.category === 'faction';
-      if (currentFilter === 'static') return s.silence >= 0;
       if (currentFilter === 'rich') return s.hasRichWorld || s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow';
+      if (currentBuyerFilter) return true;
       return s.plot === 1 || s.diamond >= 0 || s.black >= 0 || s.category === 'rainbow'
         || s.category === 'plot' || s.category === 'faction' || s.category === 'krell'
         || s.silence >= 0 || isPinned(s);
@@ -1605,6 +1773,22 @@
           ctx.fillStyle = '#facc15';
           ctx.beginPath(); ctx.arc(p.x - 5.5, p.y - 5.5, 2.1, 0, Math.PI * 2); ctx.fill();
         }
+        if (isTradeHighlightStar(s)) {
+          const dr = 11.5 + Math.sin(sweepAngle * 3.5) * 1.4;
+          ctx.save();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - dr);
+          ctx.lineTo(p.x + dr, p.y);
+          ctx.lineTo(p.x, p.y + dr);
+          ctx.lineTo(p.x - dr, p.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
         if (isPinned(s)) {
           ctx.strokeStyle = '#34d399';
           ctx.lineWidth = 1.5;
@@ -1822,6 +2006,28 @@
       document.getElementById('btn-set-autopilot').classList.toggle('hidden', !isLiveConnected());
 
       updateRouteBox(s);
+
+      const tradeBox = document.getElementById('ins-trade');
+      const hub = getBarterHub(s);
+      if (tradeBox && hub && isHubRevealed(s, hub)) {
+        const unowned = getUnownedTechs(hub);
+        const mList = hub.buysMinerals.map(i => MINERAL_NAMES[i]).join(', ');
+        const cList = hub.buysCommodities.map(i => COMMODITY_NAMES[i]).join(', ');
+        const lines = [`<strong>&#9878; ${hub.name}</strong> — ${hub.offers}`];
+        if (mList || cList) {
+          lines.push(`Buys: ${[mList, cList].filter(Boolean).join(' · ')}`);
+        }
+        if (unowned.length) {
+          lines.push(`Unowned Tech: ${unowned.map(t => `${t.name} (${t.cost})`).join(' · ')}`);
+        }
+        if (isLiveConnected()) {
+          lines.push(`<span style="color:#6ee7b7;">Shift+Click star or dbl-click row to plot Autopilot</span>`);
+        }
+        tradeBox.innerHTML = lines.join('<br/>');
+        tradeBox.style.display = 'block';
+      } else if (tradeBox) {
+        tradeBox.style.display = 'none';
+      }
 
       if (hidden) {
         document.getElementById('ins-desc').textContent = `Fog-of-War active — fly within ${getScannerRangeUnits() / 10} ly for Long-Range Scanner telemetry, mark Visited, or switch to Full Atlas. Sector: ${s.region}.`;
@@ -2131,20 +2337,33 @@
         const distHtml = refPt ? `<span class="dist-tag">${distUnits(refPt, s).toFixed(0)}ly</span>` : '';
         const hidden = isSpoiledHidden(s);
         const mystery = isMysteryScan(s);
-        const subText = hidden
-          ? `${s.region || 'Uncharted Frontier'}`
-          : mystery
-            ? (isSystemAnomaly(s)
-                ? 'Planetary Anomaly Detected — enter orbit to classify'
-                : `${(s.planets || []).length} orbit(s) in LRS sweep`)
-            : (s.role || (s.planets || []).slice(0, 3).join(', '));
+        const hub = getBarterHub(s);
+        const hubOpen = hub && isHubRevealed(s, hub);
+        const unowned = hubOpen ? getUnownedTechs(hub) : [];
+        const extraBadges = [
+          hubOpen ? `<span class="badge b-barter">BARTER</span>` : '',
+          unowned.length ? `<span class="badge b-tech">${unowned.length} TECH</span>` : '',
+          (isLiveConnected() && liveDimmedSet.has(s.idx)) ? `<span class="badge b-dimmed">STATIC</span>` : '',
+        ].join('');
+        const plotBtn = isLiveConnected()
+          ? `<button class="row-plot-btn" data-plot-idx="${s.idx}" title="Plot Autopilot to ${s.name}">Plot</button>`
+          : '';
+        const subText = (hubOpen && (currentFilter === 'barter' || currentFilter === 'tech' || currentBuyerFilter))
+          ? `${hub.name} — ${unowned.length ? unowned.map(t => t.name).join(', ') : hub.offers}`
+          : hidden
+            ? `${s.region || 'Uncharted Frontier'}`
+            : mystery
+              ? (isSystemAnomaly(s)
+                  ? 'Planetary Anomaly Detected — enter orbit to classify'
+                  : `${(s.planets || []).length} orbit(s) in LRS sweep`)
+              : (s.role || (s.planets || []).slice(0, 3).join(', '));
         return `
           <div class="star-row ${selectedStar && selectedStar.idx === s.idx ? 'selected' : ''} ${originStar && originStar.idx === s.idx ? 'is-origin' : ''}" data-idx="${s.idx}">
             <div class="star-row-top">
               <span class="star-name">${isVisited(s) ? '★ ' : ''}${s.name}</span>
               <span class="star-coord">${fmtCoord(s.x, s.y)}${distHtml}</span>
             </div>
-            <div class="star-sub">${renderBadges(s)}${subText}</div>
+            <div class="star-sub">${plotBtn}${extraBadges}${renderBadges(s)}${subText}</div>
           </div>
         `;
       }).join('') + (list.length > 260 ? `<div class="star-sub" style="padding:8px;text-align:center;">Showing first 260 of ${list.length} — use search to narrow.</div>` : '');
@@ -2190,6 +2409,7 @@
       }
     }
 
+    let lastAtlasTradeSig = '';
     function applyLiveNavSnapshot(data) {
       if (!data || typeof data !== 'object') return;
       const wasConnected = isLiveConnected();
@@ -2201,8 +2421,26 @@
 
       const pill = document.getElementById('live-sync-pill');
       const txt = document.getElementById('live-sync-text');
+      const coalPill = document.getElementById('coalition-sync-pill');
+      const coalTxt = document.getElementById('coalition-sync-text');
+      const dimmedPill = document.getElementById('st-dimmed-pill');
       const shipJumpBtn = document.getElementById('btn-jump-ship');
       const hudLrs = document.getElementById('hud-lrs-stat');
+
+      if (dimmedPill) {
+        dimmedPill.textContent = data.active ? String(liveDimmedSet.size) : '12';
+      }
+      updateTradeDropdownCounts();
+
+      const tradeSig = [
+        data.knowledgeMask || 0,
+        data.factionTechMask || 0,
+        liveDimmedSet.size,
+        data.coalitionMask || 0,
+        Array.isArray(data.commodities) ? data.commodities.join(',') : '',
+      ].join('|');
+      const tradeSigChanged = tradeSig !== lastAtlasTradeSig;
+      lastAtlasTradeSig = tradeSig;
 
       if (data.active) {
         pill.classList.add('online');
@@ -2210,6 +2448,15 @@
         const fCap = (data.fuelCap / 100).toFixed(0);
         const lrsLy = Math.round((data.scannerRange || 1200) / 10);
         txt.textContent = `LIVE · ${data.shipName || 'Vindicator'} · ${data.hudDateStr || ''} · ${fNow}/${fCap}F · LRS ${lrsLy}ly`;
+        if (coalPill && coalTxt) {
+          const ftMask = typeof data.factionTechMask === 'number' ? data.factionTechMask : 0;
+          let techCnt = 0;
+          for (let b = 0; b < 11; b++) if (ftMask & (1 << b)) techCnt++;
+          const coalCnt = typeof data.coalitionCount === 'number' ? data.coalitionCount : 0;
+          const rlyCnt = Array.isArray(data.commodities) ? (data.commodities[5] || 0) : 0;
+          coalTxt.textContent = `Coalition ${coalCnt}/8 · Tech ${techCnt}/11 · Relays ${rlyCnt}`;
+          coalPill.classList.remove('hidden');
+        }
         if (hudLrs) hudLrs.textContent = `LRS ${lrsLy}ly${data.astrolabeLevel >= 2 ? ' (Mk II)' : (data.astrolabeLevel === 1 ? ' (Mk I)' : '')}`;
         shipJumpBtn.classList.remove('hidden');
 
@@ -2220,6 +2467,9 @@
             const curS = atlas.stars.find(x => x.idx === data.curStarIdx);
             if (curS) originStar = curS;
           }
+          renderList();
+        } else if (tradeSigChanged && (currentFilter === 'barter' || currentFilter === 'tech' || currentFilter === 'static' || currentBuyerFilter)) {
+          renderList();
         }
         updateVisitedPill();
         document.getElementById('btn-set-autopilot').classList.toggle('hidden', false);
@@ -2228,6 +2478,7 @@
         if (lrsOpen && lrsCluster.length) renderLrsDetails();
       } else {
         pill.classList.remove('online');
+        if (coalPill) coalPill.classList.add('hidden');
         txt.textContent = 'STANDALONE · Seed 215908';
         shipJumpBtn.classList.add('hidden');
       }
@@ -2390,6 +2641,16 @@
     });
 
     document.getElementById('star-list').addEventListener('click', (ev) => {
+      const plotBtn = ev.target.closest('.row-plot-btn');
+      if (plotBtn && atlas) {
+        ev.stopPropagation();
+        const s = atlas.stars.find(x => x.idx === Number(plotBtn.dataset.plotIdx));
+        if (s) {
+          selectStar(s, true, !lrsOpen);
+          plotAutopilotInGame(s);
+        }
+        return;
+      }
       const row = ev.target.closest('.star-row');
       if (!row || !atlas) return;
       const s = atlas.stars.find(x => x.idx === Number(row.dataset.idx));
@@ -2399,11 +2660,40 @@
       }
     });
 
+    document.getElementById('star-list').addEventListener('dblclick', (ev) => {
+      const row = ev.target.closest('.star-row');
+      if (!row || !atlas) return;
+      const s = atlas.stars.find(x => x.idx === Number(row.dataset.idx));
+      if (s && isLiveConnected()) plotAutopilotInGame(s);
+    });
+
+    function setActiveFilterPill(filterVal) {
+      currentFilter = filterVal;
+      document.querySelectorAll('#filter-bar .pill, #trade-filter-strip .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filterVal);
+      });
+      renderList();
+      draw();
+    }
+
     document.getElementById('filter-bar').addEventListener('click', (ev) => {
       const btn = ev.target.closest('.pill');
       if (!btn) return;
-      currentFilter = btn.dataset.filter;
-      document.querySelectorAll('#filter-bar .pill').forEach(b => b.classList.toggle('active', b === btn));
+      setActiveFilterPill(btn.dataset.filter);
+    });
+
+    document.getElementById('trade-filter-strip').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.pill');
+      if (!btn) return;
+      setActiveFilterPill(btn.dataset.filter);
+    });
+
+    document.getElementById('mineral-buyer-filter').addEventListener('change', (ev) => {
+      currentBuyerFilter = ev.target.value || '';
+      if (currentBuyerFilter && currentFilter !== 'all' && currentFilter !== 'barter' && currentFilter !== 'tech') {
+        setActiveFilterPill('barter');
+        return;
+      }
       renderList();
       draw();
     });
@@ -2546,8 +2836,12 @@
       miniDrag = false;
       if (drag.active && !drag.moved && hoveredStar) {
         if (ev.shiftKey || drag.shift) {
-          originStar = hoveredStar;
-          renderList();
+          if (isLiveConnected()) {
+            plotAutopilotInGame(hoveredStar);
+          } else {
+            originStar = hoveredStar;
+            renderList();
+          }
         }
         selectStar(hoveredStar, false, !lrsOpen);
         if (lrsOpen) openLrsForStar(hoveredStar, 0);

@@ -52,7 +52,10 @@ enum
 	PD5_TCMD_HOLLOWED_ENC = 35,          /* launch voiced The Hollowed living encounter modal */
 	PD5_TCMD_KESH_ENC = 36,              /* launch voiced Kesh Salvage Clans living encounter modal */
 	PD5_TCMD_COMPLETE_TRAILS = 37,       /* a1 = 0 all 5 Lore Trails or 1..5 specific trail */
-	PD5_TCMD_SET_COMMODITY = 38,         /* a1 = PD21_CommodityId 0..4, a2 = count 0..31 */
+	PD5_TCMD_SET_COMMODITY = 38,         /* a1 = PD21_CommodityId 0..5, a2 = count 0..31 */
+	PD5_TCMD_TRIGGER_DISTRESS = 39,      /* a1 = distressIdx 0..2 (launches Coalition Distress Modal) */
+	PD5_TCMD_SET_COALITION = 40,         /* a1 = bitmask of coalition allies to seed (testing armada) */
+	PD5_TCMD_OPEN_DRYDOCK = 41,          /* launch Visual Lantern Drydock directly */
 };
 
 extern BOOLEAN pd5_test_is_enabled (void);
